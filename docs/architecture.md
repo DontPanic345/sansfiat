@@ -4,10 +4,10 @@ The shape the code is growing into. `engine/CLAUDE.md` is the map of what's ther
 is what each system of a finished game needs from the code, what exists on main, and which
 piece builds the rest.
 
-## The engine
+## 1. The engine
 
-One deterministic world that changes only through orders, replays from a seed and a log, and
-runs the same in native and wasm. That holds, and it stays the first rule.
+1. One deterministic world that changes only through orders, replays from a seed and a log, and
+   runs the same in native and wasm. That holds, and it stays the first rule.
 
 | System | Target | On main | Built by |
 |---|---|---|---|
@@ -30,7 +30,7 @@ runs the same in native and wasm. That holds, and it stays the first rule.
 | Stage | A known map, units placed, orders given, outcomes asserted, with the real engine | Holds: `Stage` and `StageSpec`, `map::parse`, the retro cache; `tests/common` is built on it | Done in M4 S |
 | Scale | Per-clan work flat in the number of clans; a large map under 10 ms a turn past the pick, measured by `bench --after` | Large 8 past the pick (`bench --size large 8 --after 50`) is 0.40 of the turn before #156 in the same session: 25.5 and 25.8 ms against 65.3 and 65.2 on the Relay runner, about 2.4 times slower than the machine of the old 23 ms, so about 10 ms there. The festival search runs once per home tile on flat arrays, clans are indexed by market, the AI's paths are cached per turn and the scouts' search is bounded by their labour. The bound is at most 0.45 of the turn before #156, measured in one session. In #340's session, main's large 8 turn is 41.6 ms and the branch's 35.8 ms (median of five, `relay/specs/340/bench.md`): the planner's paths and reach are cached a turn, and `near` is bounded by the march | Holds, with towns (#156) |
 
-## The front ends
+## 2. The front ends
 
 | System | Target | On main | Built by |
 |---|---|---|---|
@@ -42,14 +42,14 @@ runs the same in native and wasm. That holds, and it stays the first rule.
 | Sound | A sound bus fed by feed events; `www/assets/sounds.json` maps event kinds to files | Holds, silent | Done in M3 P; paid sound after M7 |
 | Play scripts | One driver, `play.mjs`, a script per touch point, and one that presses every button and checks the world | The driver, the touch points and `buttons.mjs` | Done in M4 S |
 
-## Rules that hold
+## 3. Rules that hold
 
-- A refactor is digest-safe: `stats::digest` unchanged for every seed. Otherwise it's a rule
-  change, with a `SAVE_VERSION` bump.
-- Shared actor behaviour goes in `actors.rs`. A new actor is a new state on it, not new
-  machinery.
-- A brief names the module that should grow, not only the code to reuse.
-- A file a session can read whole: split anything past about 800 lines when a piece touches it,
-  and a brief that adds to a file over 600 lines names the file to split it into.
-- Floating point goes through `libm`; randomness through `rng::rand`.
-- Every number lives in `core/src/data/`.
+1. A refactor is digest-safe: `stats::digest` unchanged for every seed. Otherwise it's a rule
+   change, with a `SAVE_VERSION` bump.
+2. Shared actor behaviour goes in `actors.rs`. A new actor is a new state on it, not new
+   machinery.
+3. A brief names the module that should grow, not only the code to reuse.
+4. A file a session can read whole: split anything past about 800 lines when a piece touches it,
+   and a brief that adds to a file over 600 lines names the file to split it into.
+5. Floating point goes through `libm`; randomness through `rng::rand`.
+6. Every number lives in `core/src/data/`.

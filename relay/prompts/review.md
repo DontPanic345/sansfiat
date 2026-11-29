@@ -34,7 +34,9 @@ decision of that weight: a rule of the game chosen over another the design allow
 game's words, with the reason in a clause, ending with the piece's number, such as `(#54)`.
 Most pieces add one line or none. How a rule is built, a number, what the AI does this
 milestone and anything a later piece is free to change are the code as built, not ledger
-lines. Never edit the prose above the ledger.
+lines. A new line goes below the ledger's `---`, numbered after its last line; the owner moves a
+line above the `---` once they accept it. Never edit the prose above the ledger, or the lines
+above the `---`.
 
 ## The PR description
 
