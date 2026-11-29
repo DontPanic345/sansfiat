@@ -32,10 +32,9 @@ Built in #542 unless marked otherwise.
 
 1. A PR answers an issue: its description opens `Closes #<n>`. **done** (root `CLAUDE.md`, #526)
 2. A PR opens as a draft and is marked ready when it is ready for review. **done** (#526)
-3. CI fails a PR whose description closes no issue (`.github/workflows/pr.yml`).
-4. A hand session's branch is `issue/<n>-<slug>`; Relay's stays `relay/<n>`. The desktop app
+3. A hand session's branch is `issue/<n>-<slug>`; Relay's stays `relay/<n>`. The desktop app
    names its own worktrees; only its branch prefix is settable.
-5. A piece with no milestone is held, so its ideas always go to a milestone's ideas issue.
+4. A piece with no milestone is held, so its ideas always go to a milestone's ideas issue.
 
 ### 1.2 The owner's inbox
 
