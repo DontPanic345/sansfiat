@@ -42,10 +42,9 @@ import {
     sortFindings,
     findingText,
     withTable,
-    isBuilt,
     parseProposal,
     withNumbers,
-    fixesWaitsFor,
+    waitsFor,
     retroBody,
     milestoneTag,
     promptPath,
@@ -212,7 +211,7 @@ test("a retro or a fixes piece the crew opened can run; a retro needs no Spec li
     const m4 = { number: 7, title: "M4" };
     const fixes = piece(8, ["relay:fixes"], [], { author: BOT, milestone: m4 });
     const others = [piece(3, [], [], { milestone: m4 }), piece(4, ["relay:paused"], [], { milestone: m4 }), piece(6, [], [], { milestone: { number: 2 } }), fixes];
-    assert.deepEqual(fixesWaitsFor(others, fixes), [3]);
+    assert.deepEqual(waitsFor(others, fixes), [3]);
     assert.match(holdReason({ ...fixes, before: [3] }), /other pieces \(#3\)/);
     assert.equal(holdReason({ ...fixes, before: [] }), null);
 });
@@ -250,10 +249,13 @@ test("a PR description the review rewrote without Closes gets it back", () => {
     assert.equal(withTable(null, table, 9), `Closes #9.\n\n${table}\n\n\n`);
 });
 
-test("a milestone is built when every open piece is paused", () => {
-    assert.equal(isBuilt([]), true);
-    assert.equal(isBuilt([{ labels: ["relay:paused"] }]), true);
-    assert.equal(isBuilt([{ labels: ["relay:paused"] }, { labels: ["relay:ready"] }]), false);
+test("a retro waits for its milestone's open pieces that aren't paused, the fixes piece included", () => {
+    const m4 = { number: 7, title: "M4" };
+    const retro = piece(9, ["kind:retro"], [], { author: BOT, milestone: m4 });
+    const fixes = piece(8, ["relay:fixes"], [], { author: BOT, milestone: m4 });
+    const others = [piece(3, [], [], { milestone: m4 }), piece(4, ["relay:paused"], [], { milestone: m4 }), piece(6, [], [], { milestone: { number: 2 } }), fixes, retro];
+    assert.deepEqual(waitsFor(others, retro), [3, 8]);
+    assert.deepEqual(waitsFor([piece(4, ["relay:paused"], [], { milestone: m4 }), retro], retro), []);
     assert.equal(milestoneTag({ title: "M4: Settling" }), "m4");
     assert.equal(milestoneTag({ title: "Later" }), null);
     assert.match(retroBody({ title: "M4" }), /docs\/proposals\/m5\.md/);
