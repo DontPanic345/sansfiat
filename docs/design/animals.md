@@ -31,3 +31,5 @@ sooner than anyone expects and need feeding when they get there.
 1. Milk, wool and hides; the camel, which comes as a knack (`technology.md`); chariots.
 
 ## 3. Decided
+
+---

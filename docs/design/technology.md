@@ -42,3 +42,7 @@ strategy, not losing.
 
 1. No tech tree, no eras, no research points.
 2. Not a race: lagging is a strategy because contact closes the gap.
+
+## 6. Decided
+
+---

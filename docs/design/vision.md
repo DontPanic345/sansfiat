@@ -81,3 +81,5 @@ domestication.
 4. After the end the world runs on with every rule and the AI keeps playing; the result never changes, and the player's orders are refused with "the game is over". A player whose capital fell may keep watching. (#152)
 5. A led game is in doubt when the led civ's place in Standing changes after the pick, a rival passing it or being passed only by more than half a point, or when it ends before the limit. The judge reads it on every civ of the retro maps, led by the AI's planner and led idle. (#157)
 6. How many starve is a consequence of growth, not a score. A world where everyone is fed is not this game: hunger is what makes land, stores and walks matter. No test bounds it and no rule is tuned to lower it; health asks only that no clan starves for a reason the rules don't intend. (#156, M4 retro)
+
+---

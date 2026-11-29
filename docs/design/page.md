@@ -65,3 +65,5 @@ player has, shows what changed and why, and stays out of the map's way.
 4. The led civ's panel always carries a Reach line, which names the nearest claim, gift or army that brings a clan or a rival's land, with its order, or says nothing does and what would. It also carries a Capital line: who holds the capital and the nearest rival army. A claim always reaches a clan on the real maps, so a line shown only when nothing is in reach would never be seen. (#338)
 5. A Tests screen sits beside the four, reached from Start: each stage test is listed by name and claim, watched on its small map and marked held or failed by core's verdict, never the page's, so a rule's proof can be seen. (#339)
 6. Close in, a clan is drawn as it lives: a tent while it gathers, a hearth once settled, walkers the turn it comes to its home, its cloth in its civ's colour (pale for a clan of no civ) and an unaligned clan's leaning a disc on the ground under it; zoomed out to where the tents would crowd, it keeps its circle. The model's states are what the map tells apart, and no more. (#444)
+
+---

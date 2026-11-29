@@ -88,3 +88,5 @@ rules are kept unless this file changes them. The numbers are starting values to
 ## 9. Decided
 
 1. Desert costs 2 to cross, as forest and hills do. (#102)
+
+---

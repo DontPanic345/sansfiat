@@ -84,3 +84,5 @@ numbers are a place to start tuning from.
 
 1. Trails, worn or built, make a route cheaper; a marsh trail only bridges its river. (#74, #76)
 2. A trail brings plains and coast to three quarters of their bare cost, worn by traffic as on rough ground; marsh and desert gain nothing. The scout builds no flat trail. (#153)
+
+---

@@ -70,3 +70,5 @@ units; the rest of a civ comes in later pieces.
 10. A unit is raised at any store, capital or settlement, from the clans that go to its market, with a pack from it. Warriors added to an army come from the store its line ends at. A settlement's store feeds the units whose line ends there. (#354)
 11. The gift's readout is the clans it reaches now (those not the civ's own that trade at its capital market), what it gave, and what was left unspent. (#338)
 12. The clan a civ is founded on is settled at founding, whatever its ground; after that it goes back to gathering as any clan does. (#427)
+
+---

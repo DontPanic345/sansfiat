@@ -61,3 +61,5 @@ fields better warriors than one that has to trade for blades.
 7. A tenth of a unit of obsidian tools a person, who gathers a fifth more; a tenth of a clan's tools wear out a turn, and a clan wants tools as it wants a food. (#356)
 8. A starving clan gives none of its days to a source: digging cost a clan its food. (#355)
 9. A good passes from one market to the next by a clan's festival, the levy into a store, and an army's pay from that store to the market its line ends at; clans don't walk to a second festival. (#356)
+
+---

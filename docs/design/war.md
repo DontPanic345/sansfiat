@@ -88,3 +88,5 @@ There's no need. The army eats its pack, goes hungry, and surrenders.
 12. The AI plays every civ the player doesn't lead with the player's orders and no others. Once a turn it sees to the first of these that wants something: its armies fed, its land held, its Standing grown, its nearest rival hurt, a capital it outweighs taken. This ends the stand-in claim of #102 and the AI's raising no army of #152. (#157)
 13. The AI's army goes home to the store its line ends at, is posted at its civ's store nearest a rival's capital, and is raised there when that store can raise it. A rival is within a march once any of the civ's stores is. (#354)
 14. A rival army that stands on a scout's tile kills it, and a scout can't enter or leave a tile a rival army holds: it stays until the zone lifts or the army leaves. Killing a scout is not a fight. (#337)
+
+---

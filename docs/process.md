@@ -97,9 +97,10 @@ the owner's time on taste and decisions, and the plan's tokens on everything els
    settles by reading first and running second, and asks only when a choice would change the
    goal.
 5. **Design keeps up.** What a piece decides, its review appends to the `## Decided` ledger
-   at the foot of the design file, one line per decision with the piece's number, in the
-   same PR. The prose above the ledger is the owner's: in the weekly planning session they
-   promote a line into it, reword it, or strike it. Designers read the whole file, ledger
+   at the foot of the design file, below its `---`, one line per decision with the piece's
+   number, in the same PR. The prose above the ledger is the owner's: in the weekly planning
+   session they accept a line by moving it above the `---`, promote it into the prose, reword
+   it, or strike it. Designers read the whole file, ledger
    included, so nothing waits.
 
 ## 6. The plan
