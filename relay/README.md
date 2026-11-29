@@ -123,14 +123,14 @@ The crew files them:
 
 ## The milestone and its retro
 
-A milestone is built when none of its pieces can run: each merged, closed or paused, the fixes
-piece included. The crew then tags main `m<n>` and opens a `kind:retro` issue, "M<n> retro". The
-retro runs as a piece does, under the same pacing, from fixed steps (`prompts/retro.md`): the
+A milestone's retro is a `kind:retro` issue, "M<n> retro", opened with the milestone's pieces. It
+waits until every other piece in its milestone is closed or paused, the fixes piece included; the
+milestone is then built, and the retro's start tags main `m<n>`. The retro runs as a piece does, under the same pacing, from fixed steps (`prompts/retro.md`): the
 play check and the ladder, architecture and relay angles; a wait of up to 72 hours for the owner's
 notes, a comment on the retro issue, or `/relay retro go`; the game and players angles; the retro;
 and the proposal, which ends with a PR for the owner. Merging it closes the retro, and the crew
 opens each `### X.` section of `docs/proposals/m<n+1>.md` as a piece, `relay:ready`, in milestone
-`M<n+1>`, with `#X` in an After line made the issue's number.
+`M<n+1>`, with `#X` in an After line made the issue's number, and then `M<n+1>`'s retro.
 
 ## Commands
 
@@ -144,7 +144,7 @@ On a piece's or a retro's issue, from the owner only (`relay-events.yml`):
 | `/relay model <step> <model> [effort]` | Change an open step's model or effort |
 | `/relay pause` / `resume` | Hold the piece, or let it go again |
 | `/relay status` | The piece's steps, with their state and spend |
-| `/relay retro` | On a piece: open its milestone's retro now. On a retro: `/relay retro go` ends the wait for notes |
+| `/relay retro go` | On a retro: end the wait for notes |
 
 ## What a session gets
 
