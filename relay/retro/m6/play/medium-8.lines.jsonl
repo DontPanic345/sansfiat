@@ -1,0 +1,159 @@
+{"turn":280,"line":"view","result":"ok"}
+{"turn":280,"line":"view","result":"ok"}
+{"turn":280,"line":"view","result":"ok"}
+{"turn":280,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: claims bring the clan at once, no gift","result":"noted"}
+{"turn":280,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,418]}","result":"ok"}
+{"turn":280,"line":"note meant: hold the capital did: raise 1 warrior surprised: nothing","result":"noted"}
+{"turn":280,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":283,"line":"end 3","result":"ok"}
+{"turn":283,"line":"view","result":"ok"}
+{"turn":283,"line":"view","result":"ok"}
+{"turn":283,"line":"view","result":"ok"}
+{"turn":283,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":283,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,418]}","result":"ok"}
+{"turn":283,"line":"note meant: let the levy build did: end 4 surprised: nothing","result":"noted"}
+{"turn":287,"line":"end 4","result":"ok"}
+{"turn":287,"line":"view","result":"ok"}
+{"turn":287,"line":"view","result":"ok"}
+{"turn":287,"line":"view","result":"ok"}
+{"turn":287,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":287,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,418,456,494]}","result":"ok"}
+{"turn":287,"line":"note meant: let the levy build did: end 4 surprised: nothing","result":"noted"}
+{"turn":291,"line":"end 4","result":"ok"}
+{"turn":291,"line":"view","result":"ok"}
+{"turn":291,"line":"view","result":"ok"}
+{"turn":291,"line":"view","result":"ok"}
+{"turn":291,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":291,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,418,456,494,534]}","result":"ok"}
+{"turn":291,"line":"note meant: let the levy build did: end 4 surprised: nothing","result":"noted"}
+{"turn":295,"line":"end 4","result":"ok"}
+{"turn":295,"line":"view","result":"ok"}
+{"turn":295,"line":"view","result":"ok"}
+{"turn":295,"line":"view","result":"ok"}
+{"turn":295,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":295,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,418,419,420,456,494,534]}","result":"ok"}
+{"turn":295,"line":"note meant: let the levy build did: end 4 surprised: nothing","result":"noted"}
+{"turn":299,"line":"end 4","result":"ok"}
+{"turn":299,"line":"view","result":"ok"}
+{"turn":299,"line":"view","result":"ok"}
+{"turn":299,"line":"view","result":"ok"}
+{"turn":299,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":299,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,418,419,420,456,494,534,574,615,658]}","result":"ok"}
+{"turn":299,"line":"note meant: let the levy build did: end 4 surprised: nothing","result":"noted"}
+{"turn":303,"line":"end 4","result":"ok"}
+{"turn":303,"line":"view","result":"ok"}
+{"turn":303,"line":"view","result":"ok"}
+{"turn":303,"line":"view","result":"ok"}
+{"turn":303,"line":"why 746","result":"ok"}
+{"turn":303,"line":"view","result":"ok"}
+{"turn":303,"line":"view","result":"ok"}
+{"turn":303,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,418,419,420,456,494,534,574,615,658,701,745]}","result":"ok"}
+{"turn":303,"line":"note meant: let levy build did: end 5 surprised: nothing","result":"noted"}
+{"turn":308,"line":"end 5","result":"ok"}
+{"turn":308,"line":"view","result":"ok"}
+{"turn":308,"line":"view","result":"ok"}
+{"turn":308,"line":"view","result":"ok"}
+{"turn":308,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":308,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,418,419,420,456,494,534,574,615,658,701,745,746,792]}","result":"ok"}
+{"turn":308,"line":"note meant: let levy build did: end 5 surprised: nothing","result":"noted"}
+{"turn":313,"line":"end 5","result":"ok"}
+{"turn":313,"line":"view","result":"ok"}
+{"turn":313,"line":"view","result":"ok"}
+{"turn":313,"line":"view","result":"ok"}
+{"turn":313,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":313,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,384,385,386,418,419,420,456,494,534,574,615,658,701,745,746,792]}","result":"ok"}
+{"turn":313,"line":"note meant: let levy build did: end 5 surprised: nothing","result":"noted"}
+{"turn":318,"line":"end 5","result":"ok"}
+{"turn":318,"line":"view","result":"ok"}
+{"turn":318,"line":"view","result":"ok"}
+{"turn":318,"line":"view","result":"ok"}
+{"turn":318,"line":"view","result":"ok"}
+{"turn":318,"line":"view","result":"ok"}
+{"turn":318,"line":"note meant: bring clan did: claim surprised: my turn-1 warrior is gone: the army count says -0.0 and the capital has no army with Red 25 steps off","result":"noted"}
+{"turn":318,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,384,385,386,418,419,420,423,456,494,534,574,615,658,701,745,746,792]}","result":"ok"}
+{"turn":318,"line":"note meant: guard the capital did: raise 1 warrior surprised: nothing","result":"noted"}
+{"turn":318,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":318,"line":"note meant: try the scout did: route scout 749 to a tile from its list surprised: nothing","result":"noted"}
+{"turn":322,"line":"end 4","result":"ok"}
+{"turn":322,"line":"view","result":"ok"}
+{"turn":322,"line":"why 749","result":"ok"}
+{"turn":322,"line":"view","result":"ok"}
+{"turn":322,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":322,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,384,385,386,387,388,418,419,420,423,456,494,534,574,615,658,701,745,746,792]}","result":"ok"}
+{"turn":322,"line":"note meant: keep growing did: end 5 surprised: nothing","result":"noted"}
+{"turn":327,"line":"end 5","result":"ok"}
+{"turn":327,"line":"view","result":"ok"}
+{"turn":327,"line":"view","result":"ok"}
+{"turn":327,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":327,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,384,385,386,387,388,418,419,420,423,424,456,462,494,534,574,615,658,701,745,746,792]}","result":"ok"}
+{"turn":327,"line":"note meant: keep growing did: end 5 surprised: nothing","result":"noted"}
+{"turn":332,"line":"end 5","result":"ok"}
+{"turn":332,"line":"view","result":"ok"}
+{"turn":332,"line":"view","result":"ok"}
+{"turn":332,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":332,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,384,385,386,387,388,418,419,420,423,424,456,462,494,501,534,574,615,658,701,745,746,792]}","result":"ok"}
+{"turn":332,"line":"note meant: keep growing did: end 5 surprised: nothing","result":"noted"}
+{"turn":337,"line":"end 5","result":"ok"}
+{"turn":337,"line":"view","result":"ok"}
+{"turn":337,"line":"view","result":"ok"}
+{"turn":337,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":337,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,384,385,386,387,388,418,419,420,423,424,456,462,494,501,534,540,574,615,658,701,745,746,792]}","result":"ok"}
+{"turn":337,"line":"note meant: keep growing did: end 5 surprised: nothing","result":"noted"}
+{"turn":342,"line":"end 5","result":"ok"}
+{"turn":342,"line":"view","result":"ok"}
+{"turn":342,"line":"view","result":"ok"}
+{"turn":342,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":342,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,384,385,386,387,388,418,419,420,423,424,456,462,494,501,534,540,541,574,615,658,701,745,746,792]}","result":"ok"}
+{"turn":342,"line":"note meant: keep growing did: end 5 surprised: nothing","result":"noted"}
+{"turn":347,"line":"end 5","result":"ok"}
+{"turn":347,"line":"view","result":"ok"}
+{"turn":347,"line":"view","result":"ok"}
+{"turn":347,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":347,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,384,385,386,387,388,418,419,420,423,424,456,462,494,501,534,540,541,574,581,615,623,658,701,745,746,792]}","result":"ok"}
+{"turn":347,"line":"note meant: keep growing did: end 5 surprised: nothing","result":"noted"}
+{"turn":352,"line":"end 5","result":"ok"}
+{"turn":352,"line":"view","result":"ok"}
+{"turn":352,"line":"view","result":"ok"}
+{"turn":352,"line":"view","result":"ok"}
+{"turn":352,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":352,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,384,385,386,387,388,418,419,420,423,424,456,462,494,501,534,540,541,574,581,615,623,624,658,701,745,746,792]}","result":"ok"}
+{"turn":352,"line":"note meant: see whether gift 0 vs 2 matters; gift reaches no clan anyway did: setGift 0 surprised: nothing","result":"noted"}
+{"turn":352,"line":"{\"type\":\"setGift\",\"food\":0}","result":"ok"}
+{"turn":357,"line":"end 5","result":"ok"}
+{"turn":357,"line":"view","result":"ok"}
+{"turn":357,"line":"view","result":"ok"}
+{"turn":357,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":357,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,384,385,386,387,388,418,419,420,423,424,456,462,494,501,534,540,541,574,581,615,623,624,658,666,701,745,746,792]}","result":"ok"}
+{"turn":357,"line":"note meant: keep growing did: end 5 surprised: nothing","result":"noted"}
+{"turn":362,"line":"end 5","result":"ok"}
+{"turn":362,"line":"view","result":"ok"}
+{"turn":362,"line":"view","result":"ok"}
+{"turn":362,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":362,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,384,385,386,387,388,418,419,420,423,424,456,462,494,501,534,540,541,574,581,615,623,624,658,666,701,710,745,746,792]}","result":"ok"}
+{"turn":362,"line":"note meant: keep growing did: end 5 surprised: nothing","result":"noted"}
+{"turn":367,"line":"end 5","result":"ok"}
+{"turn":367,"line":"view","result":"ok"}
+{"turn":367,"line":"view","result":"ok"}
+{"turn":367,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":367,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,384,385,386,387,388,418,419,420,423,424,456,462,494,501,534,540,541,574,581,615,623,624,658,666,701,710,745,746,754,792]}","result":"ok"}
+{"turn":367,"line":"note meant: keep growing did: end 5 surprised: nothing","result":"noted"}
+{"turn":372,"line":"end 5","result":"ok"}
+{"turn":372,"line":"view","result":"ok"}
+{"turn":372,"line":"view","result":"ok"}
+{"turn":372,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":372,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,384,385,386,387,388,418,419,420,423,424,456,462,494,501,534,540,541,574,581,615,623,624,658,666,701,710,745,746,754,792,798,799]}","result":"ok"}
+{"turn":372,"line":"note meant: keep growing did: end 5 surprised: nothing","result":"noted"}
+{"turn":377,"line":"end 5","result":"ok"}
+{"turn":377,"line":"view","result":"ok"}
+{"turn":377,"line":"view","result":"ok"}
+{"turn":377,"line":"note meant: bring the next clan by land did: claim the offered tiles surprised: nothing","result":"noted"}
+{"turn":377,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,384,385,386,387,388,418,419,420,423,424,456,462,494,501,534,540,541,574,581,615,623,624,658,666,701,710,745,746,754,792,797,798,799]}","result":"ok"}
+{"turn":377,"line":"note meant: keep growing did: end 5 surprised: nothing","result":"noted"}
+{"turn":382,"line":"end 5","result":"ok"}
+{"turn":382,"line":"view","result":"ok"}
+{"turn":382,"line":"view","result":"ok"}
+{"turn":382,"line":"note could not tell: gift: gift 2 and 0 changed nothing for 100 turns; no clan at my market was ever reachable","result":"noted"}
+{"turn":382,"line":"note could not tell: land and guard: how many tiles guard holds, and whether one warrior would hold the capital against Red 24 steps off","result":"noted"}
+{"turn":382,"line":"note could not tell: army: why my first warrior vanished (store 0.6, pack unrefilled); the view never said it was gone","result":"noted"}
+{"turn":382,"line":"note could not tell: scout: it was gone from the view by turn 303 and why 749 has no reasons","result":"noted"}

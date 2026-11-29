@@ -1,0 +1,23 @@
+turn 280 (+0): civ 744 5.9%, civ 745 3.8%, civ 746 4.2%; leader civ 744
+turn 290 (+10): civ 744 9.9%, civ 745 3.6%, civ 746 6.7%; leader civ 744
+turn 300 (+20): civ 744 13.1%, civ 745 3.5%, civ 746 7.9%; leader civ 744
+turn 310 (+30): civ 744 14.5%, civ 745 3.4%, civ 746 9.1%; leader civ 744
+turn 320 (+40): civ 744 15.0%, civ 745 3.3%, civ 746 9.9%; leader civ 744
+turn 330 (+50): civ 744 14.7%, civ 745 3.3%, civ 746 10.7%; leader civ 744
+turn 340 (+60): civ 744 14.8%, civ 745 3.3%, civ 746 11.1%; leader civ 744
+turn 350 (+70): civ 744 14.8%, civ 745 3.3%, civ 746 11.8%; leader civ 744
+turn 360 (+80): civ 744 15.0%, civ 745 3.3%, civ 746 12.2%; leader civ 744
+turn 370 (+90): civ 744 14.9%, civ 745 3.3%, civ 746 13.5%; leader civ 744
+turn 380 (+100): civ 744 15.2%, civ 745 3.3%, civ 746 14.4%; leader civ 744
+led civ 746: Standing at +102 14.4% (rank 2) in the game, 8.2% (rank 2) with every civ on the AI, 6.8% (rank 2) idle led civ
+end (game / control / idle): goes on +102 rank 2 / goes on +102 rank 2 / goes on +102 rank 2
+land (game / control): 56 / 27 tiles claimed
+doubt (game / control): lead changes 0 / 0, spread +102 0.119 / 0.123, swings 0 / 0
+motion (game / control): clans changed 40 / 20, people 214.9 / 97.9, land tiles 64 / 35, clans left 0 / 0, claimed tiles taken 0 / 0
+fight (game / control): people fallen 0.00 / 0.00, tiles taken 0 / 0, armies surrendered 0 / 0
+fight by civ (game): 744: fallen 0.00 taken 0 surrendered 0; 745: fallen 0.00 taken 0 surrendered 0; 746: fallen 0.00 taken 0 surrendered 0
+fields (game / control): farming share at +200 - / -, field tiles at +200 - / -, store turns at a pack 0 / 0 of 102
+trade (game): army-turns fed at a foreign market 4 (food 3.7 of 13.0 needed), at its own 0, unit-turns trading 4; trades 28070, largest count share at +200 obsidian 0.0%, by worth obsidian 0.0%
+settling, led civ (game / control): settled at +100 10/39 clans (83/248 people) / 10/20 clans (84/141 people), at +200 - / -, settles 5 / 7, back to gathering 1 / 1; towns at +200 0 / 0, capital towns 0 / 0
+player orders: 25 (claim 22, raise 2, setGift 1), 24.51 per 100 turns; turns with none 80 of 102, longest run 4
+player lines: 0 refused, 49 noted
