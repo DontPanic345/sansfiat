@@ -8,7 +8,10 @@ play or measure what the spec says proves the piece.
 
 Merge `origin/main` first if it has moved, so the PR is what would land.
 
-Fix what is small and substantive yourself, and leave nits. A change to a rule, or a step's
+Fix what is small and substantive yourself, and leave nits. A workaround that leaves its cause
+is a defect: fix the cause, or file it as a `fix` for the fixes piece, or name it in `notes.md`
+for the next designer. The PR merges without the owner, so follow-up work goes to a session,
+not to them. A change to a rule, or a step's
 work missing, goes in your verdict for the owner, not in a quiet fix. So does a band, a test floor
 or a fail check that encodes a rule: name it in the verdict as a rule.
 
@@ -31,7 +34,9 @@ decision of that weight: a rule of the game chosen over another the design allow
 game's words, with the reason in a clause, ending with the piece's number, such as `(#54)`.
 Most pieces add one line or none. How a rule is built, a number, what the AI does this
 milestone and anything a later piece is free to change are the code as built, not ledger
-lines. Never edit the prose above the ledger.
+lines. A new line goes below the ledger's `---`, numbered after its last line; the owner moves a
+line above the `---` once they accept it. Never edit the prose above the ledger, or the lines
+above the `---`.
 
 ## The PR description
 

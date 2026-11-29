@@ -12,9 +12,10 @@ Jogging, with GitHub instead of `state.json` holding the state.
 
 ## Pieces and steps
 
-A **piece** starts as a proposal Claude brings to the owner. Once the owner is happy with it, Claude
-opens it as an issue labelled `kind:piece` and `relay:ready`, and starts a run. Relay reads
-these lines from its body, in any order:
+A **piece** starts as a section of a milestone's proposal. Merging the proposal opens each piece
+as a `kind:piece` issue in its milestone, not ready; the owner's `/relay run` on a piece approves
+it, so a milestone starts before all its pieces are approved. A piece with no milestone is held.
+Relay reads these lines from its body, in any order:
 
 ```
 **Goal:** what the piece delivers, and its question in the scores with its control
@@ -96,7 +97,8 @@ writes `relay/runs/result.json`:
   (a crash or timeout counts) block the step.
 - `blocked`, with a `blocker`: the step can't go on as it stands.
 
-A blocked step labels the piece `waiting`. The owner's reply on the piece unblocks it, goes to the
+A blocked step labels the piece `waiting` and assigns it to the owner, as a verdict that isn't
+merge and a proposal ready for its merge do. The owner's reply on the piece unblocks it, goes to the
 next session, and starts a run.
 
 ## Fix or idea
@@ -124,14 +126,14 @@ The crew files them:
 
 ## The milestone and its retro
 
-A milestone is built when none of its pieces can run: each merged, closed or paused, the fixes
-piece included, and so are pieces opened with no milestone. The crew then tags main `m<n>` and opens a `kind:retro` issue, "M<n> retro". The
-retro runs as a piece does, under the same pacing, from fixed steps (`prompts/retro.md`): the
+A milestone's retro is a `kind:retro` issue, "M<n> retro", opened with the milestone's pieces. It
+waits until every other piece in its milestone is closed or paused, the fixes piece included; the
+milestone is then built, and the retro's start tags main `m<n>`. The retro runs as a piece does, under the same pacing, from fixed steps (`prompts/retro.md`): the
 play check and the ladder, architecture and relay angles; a wait of up to 72 hours for the owner's
 notes, a comment on the retro issue, or `/relay retro go`; the game and players angles; the retro;
 and the proposal, which ends with a PR for the owner. Merging it closes the retro, and the crew
-opens each `### X.` section of `docs/proposals/m<n+1>.md` as a piece, `relay:ready`, in milestone
-`M<n+1>`, with `#X` in an After line made the issue's number.
+opens each `### X.` section of `docs/proposals/m<n+1>.md` as a piece, not ready, in milestone
+`M<n+1>`, with `#X` in an After line made the issue's number, and then `M<n+1>`'s retro.
 
 ## Commands
 
@@ -139,14 +141,13 @@ On a piece's or a retro's issue, from the owner only (`relay-events.yml`):
 
 | Command | Effect |
 |---|---|
-| `/relay run` | Label the piece `relay:ready` if it isn't, and start a crew run now |
+| `/relay run` | Approve the piece: label it `relay:ready` if it isn't (a proposed issue becomes a piece), and start a crew run now |
 | `/relay retry [step]` | Give a blocked step two fresh attempts, and start a run |
 | `/relay skip <step>` | Close a step without running it |
 | `/relay model <step> <model> [effort]` | Change an open step's model or effort |
 | `/relay pause` / `resume` | Hold the piece, or let it go again |
 | `/relay status` | The piece's steps, with their state and spend |
-| `/relay ready` | Make a proposed issue a piece: label it `relay:ready` |
-| `/relay retro` | On a piece: open its milestone's retro now. On a retro: `/relay retro go` ends the wait for notes |
+| `/relay retro go` | On a retro: end the wait for notes |
 
 ## What a session gets
 

@@ -267,10 +267,11 @@ export const checkDone = (kind, result, stepsError) => {
     return { result, handed: false };
 };
 
-// The open pieces a fixes piece waits for: its milestone's others that aren't paused.
-export const fixesWaitsFor = (pieces, fixes) =>
+// The open pieces a fixes piece or a retro waits for: its milestone's others that aren't paused,
+// the fixes piece too for a retro.
+export const waitsFor = (pieces, piece) =>
     pieces
-        .filter((p) => p !== fixes && !isFixes(p) && !isRetro(p) && p.milestone?.number === fixes.milestone?.number && !p.labels.includes("relay:paused"))
+        .filter((p) => p !== piece && !isRetro(p) && (isRetro(piece) || !isFixes(p)) && p.milestone?.number === piece.milestone?.number && !p.labels.includes("relay:paused"))
         .map((p) => p.number);
 
 // A retro issue's body.
@@ -291,6 +292,7 @@ export const holdReason = (piece) => {
     // Anyone can open an issue, but only the owner's and the crew's words reach a session.
     if (piece.author !== OWNER && piece.author !== BOT) return "not opened by the owner";
     if (piece.labels.includes("relay:paused")) return "paused";
+    if (!piece.milestone) return "no milestone";
     if (piece.labels.includes("waiting")) return "waiting on the owner";
     const unmerged = (piece.after ?? []).filter((a) => !a.merged).map((a) => `#${a.number}`);
     if (unmerged.length) return `after ${unmerged.join(", ")}, not merged yet`;
@@ -617,7 +619,6 @@ export const withTable = (body, table, number) => {
 };
 
 // A milestone is built when none of its pieces can run: every open one is paused.
-export const isBuilt = (open) => open.every((p) => p.labels.includes("relay:paused"));
 
 // The pieces in a proposal: each `### X. Title` section with a `**Goal:**` line, as
 // { key, title, body }, in order. `#X` in an After line names another piece by its key.
@@ -786,6 +787,12 @@ const comment = (issue, body) => github("POST", `/issues/${issue}/comments`, { b
 const addLabel = (issue, label) => github("POST", `/issues/${issue}/labels`, { labels: [label] });
 const removeLabel = (issue, label) =>
     github("DELETE", `/issues/${issue}/labels/${encodeURIComponent(label)}`).catch(() => null);
+// A piece that needs the owner is assigned to them, so the notice reaches their phone.
+const askOwner = (issue) => github("POST", `/issues/${issue}/assignees`, { assignees: [OWNER] }).catch((e) => log(`couldn't assign #${issue}: ${e.message}`));
+const stopWaiting = async (issue) => {
+    await removeLabel(issue, "waiting");
+    await github("DELETE", `/issues/${issue}/assignees`, { assignees: [OWNER] }).catch(() => null);
+};
 
 const allPages = async (route) => {
     const items = [];
@@ -830,7 +837,7 @@ const toPiece = async (issue) => ({
 const loadPieces = async () => {
     const issues = [...(await allPages("/issues?state=open&labels=kind:piece")), ...(await allPages("/issues?state=open&labels=kind:retro"))];
     const pieces = await Promise.all(issues.filter((i) => !i.pull_request).map(toPiece));
-    for (const p of pieces.filter(isFixes)) p.before = fixesWaitsFor(pieces, p);
+    for (const p of pieces.filter((p) => p.milestone && (isFixes(p) || isRetro(p)))) p.before = waitsFor(pieces, p);
     return pieces;
 };
 
@@ -1178,9 +1185,21 @@ const createStep = async (piece, s) => {
 };
 
 // A new piece gets its spec step, on the model and effort the piece's body chose, or its whole
-// step when the body has a `Whole:` line. A retro gets all its steps at once.
+// step when the body has a `Whole:` line. A retro tags main `m<n>` and gets all its steps at once.
 const startPiece = async (piece) => {
     if (isRetro(piece)) {
+        const tag = milestoneTag(piece.milestone);
+        try {
+            const main = await github("GET", "/git/ref/heads/main");
+            await github("POST", "/git/refs", { ref: `refs/tags/${tag}`, sha: main.object.sha });
+            log(`${piece.milestone.title} is built: tagged main ${tag}`);
+        } catch (e) {
+            log(`couldn't tag ${tag}: ${e.message}`);
+        }
+        await comment(
+            piece.number,
+            `🔁 The retro starts with the play check and three angles. Play main and comment your notes here within 72 hours, or \`/relay retro go\` to go on without them.`,
+        );
         for (const s of RETRO_STEPS) await createStep(piece, s);
         await setStatus(piece, "Building");
         return;
@@ -1225,6 +1244,7 @@ const plan = async (piece) => {
 
 const blockStep = async (piece, step, why) => {
     await addLabel(piece.number, "waiting");
+    await askOwner(piece.number);
     await comment(
         piece.number,
         `⛔ **${step.meta.id}** is blocked: ${why}\n\nReply here to unblock it (your reply goes to the next session), or \`/relay retry\`, or \`/relay skip ${step.meta.id}\`.`,
@@ -1310,7 +1330,8 @@ const afterStep = async (piece, step, result) => {
     if (kind === "spec" || kind === "spec-review" || step.meta.handed) await plan(await loadPiece(piece.number));
     else if (step.meta.id === "proposal") {
         await markReady(pr);
-        await comment(piece.number, `📝 The proposal is on ${pr?.html_url ?? "the branch"}. Correct it there and merge it: the crew then opens its pieces.`);
+        await comment(piece.number, `📝 The proposal is on ${pr?.html_url ?? "the branch"}. Correct it there and merge it: the crew then opens its pieces, each waiting for your \`/relay run\`.`);
+        await askOwner(piece.number);
         await setStatus(piece, "Review", "your merge");
     } else if (!VERDICTS.includes(kind)) await setStatus(piece, "Building");
     else {
@@ -1326,6 +1347,7 @@ const afterStep = async (piece, step, result) => {
                 piece.number,
                 `🔍 The ${kind === "whole" ? "piece" : "review"} is done on ${pr?.html_url ?? "the PR"}, but ${why}. Its description ends with the verdict. Merge it, which closes this piece, or close this piece to keep the branch as \`proof/${piece.number}\`.`,
             );
+            await askOwner(piece.number);
             await setStatus(piece, "Review", "your merge");
         }
     }
@@ -1379,31 +1401,10 @@ const fileFindings = async (piece, step, result) => {
     log(`#${piece.number} ${step.meta.id}: ${fix.length} fix findings, ${ask.length} ideas, ${took.length} taken`);
 };
 
-// When none of a milestone's pieces can run, main is tagged `m<n>` and its retro opens.
-const milestoneCheck = async (milestone, { early = false } = {}) => {
-    const tag = milestoneTag(milestone);
-    if (!tag) return null;
-    if (!early) {
-        // A piece opened with no milestone holds every milestone open until it closes or pauses.
-        const open = [
-            ...(await allPages(`/issues?state=open&labels=kind:piece&milestone=${milestone.number}`)),
-            ...(await allPages("/issues?state=open&labels=kind:piece&milestone=none")),
-        ].filter((i) => !i.pull_request);
-        if (!isBuilt(open.map((i) => ({ labels: i.labels.map((l) => l.name) })))) return null;
-        try {
-            const main = await github("GET", "/git/ref/heads/main");
-            await github("POST", "/git/refs", { ref: `refs/tags/${tag}`, sha: main.object.sha });
-            log(`${milestone.title} is built: tagged main ${tag}`);
-        } catch (e) {
-            log(`couldn't tag ${tag}: ${e.message}`);
-        }
-    }
-    if ((await allPages(`/issues?state=all&labels=kind:retro&milestone=${milestone.number}`)).length) return null;
+// A milestone's retro opens with its pieces and waits for them all (`waitsFor`).
+const openRetro = async (milestone) => {
+    if ((await allPages(`/issues?state=open&labels=kind:retro&milestone=${milestone.number}`)).length) return null;
     const issue = await github("POST", "/issues", { title: `${milestone.title} retro`, body: retroBody(milestone), labels: ["kind:retro", "relay:ready"], milestone: milestone.number });
-    await comment(
-        issue.number,
-        `🔁 The retro starts with the play check and three angles. Play main and comment your notes here within 72 hours, or \`/relay retro go\` to go on without them.`,
-    );
     log(`opened the ${milestone.title} retro: #${issue.number}`);
     return issue;
 };
@@ -1418,7 +1419,8 @@ const mainFile = async (f) => {
     }
 };
 
-// A merged retro opens the next milestone's pieces from its proposal, `relay:ready`.
+// A merged retro opens the next milestone's pieces from its proposal, each waiting for the owner's
+// `/relay run`, and the next retro behind them.
 const openProposal = async (retro) => {
     const m = milestoneTag(retro.milestone);
     if (!m) return;
@@ -1429,10 +1431,11 @@ const openProposal = async (retro) => {
     const milestone = milestones.find((x) => milestoneTag(x) === next.toLowerCase()) ?? (await github("POST", "/milestones", { title: next }));
     const numbers = {};
     for (const p of pieces) {
-        const issue = await github("POST", "/issues", { title: p.title, body: withNumbers(p.body, numbers), labels: ["kind:piece", "relay:ready"], milestone: milestone.number });
+        const issue = await github("POST", "/issues", { title: p.title, body: withNumbers(p.body, numbers), labels: ["kind:piece"], milestone: milestone.number });
         numbers[p.key] = issue.number;
     }
-    await comment(retro.number, `🚀 Opened ${next}'s pieces: ${pieces.map((p) => `${p.key} #${numbers[p.key]}`).join(", ")}.`);
+    const nextRetro = await openRetro(milestone);
+    await comment(retro.number, `🚀 Opened ${next}'s pieces: ${pieces.map((p) => `${p.key} #${numbers[p.key]}`).join(", ")}${nextRetro ? `, and its retro #${nextRetro.number} after them` : ""}. None runs until you \`/relay run\` it.`);
     await settleIdeas(retro, `docs/proposals/${next.toLowerCase()}.md`);
 };
 
@@ -1708,7 +1711,7 @@ const unblock = async (piece, step, reply) => {
     delete meta.note;
     step.body = withStatus(step.body, reply ? "ready, with your reply" : "ready, retrying");
     await saveMeta(step, meta);
-    if (!piece.steps.some((s) => s !== step && s.state === "open" && s.meta.status === "blocked")) await removeLabel(piece.number, "waiting");
+    if (!piece.steps.some((s) => s !== step && s.state === "open" && s.meta.status === "blocked")) await stopWaiting(piece.number);
     await setStatus(piece, "Building");
 };
 
@@ -1736,34 +1739,20 @@ const COMMANDS = {
         await setStepStatus(step, "skipped by the owner");
         await closeStep(step, "not_planned");
         step.state = "closed";
-        if (!piece.steps.some((s) => s.state === "open" && s.meta.status === "blocked")) await removeLabel(piece.number, "waiting");
+        if (!piece.steps.some((s) => s.state === "open" && s.meta.status === "blocked")) await stopWaiting(piece.number);
         return `${id} skipped.`;
     },
     pause: async (piece) => {
         await addLabel(piece.number, "relay:paused");
-        if (piece.milestone) await milestoneCheck(piece.milestone);
         return "Paused. A step that's running finishes first.";
     },
-    ready: async (piece) => {
-        if (piece.labels.includes("relay:proposed")) await removeLabel(piece.number, "relay:proposed");
-        if (!piece.labels.includes("relay:ready")) await addLabel(piece.number, "relay:ready");
-        const hold = holdReason({ ...piece, labels: ["relay:ready"] });
-        return `Labelled \`relay:ready\`.${hold ? ` It's held: ${hold}.` : " The next run picks it up."}`;
-    },
     retro: async (piece, [word]) => {
-        if (isRetro(piece)) {
-            const wait = findStep(piece, "wait");
-            if (word !== "go") return "On a retro, `/relay retro go` ends the wait for your notes.";
-            if (!wait) return "This retro isn't waiting.";
-            await saveMeta(wait, { ...wait.meta, go: true });
-            await dispatchRun();
-            return "Going on without notes, starting now.";
-        }
-        if (!piece.milestone) return "This piece has no milestone, so there's no retro to start.";
-        const issue = await milestoneCheck(piece.milestone, { early: true });
-        if (!issue) return `${piece.milestone.title}'s retro is already open.`;
+        if (!isRetro(piece) || word !== "go") return "On a retro, `/relay retro go` ends the wait for your notes. A retro starts once its milestone's other pieces are closed or paused.";
+        const wait = findStep(piece, "wait");
+        if (!wait) return "This retro isn't waiting.";
+        await saveMeta(wait, { ...wait.meta, go: true });
         await dispatchRun();
-        return `Opened #${issue.number}, starting now.`;
+        return "Going on without notes, starting now.";
     },
     resume: async (piece) => {
         await removeLabel(piece.number, "relay:paused");
@@ -1772,6 +1761,7 @@ const COMMANDS = {
     status: async (piece) => (piece.steps.length ? stepsTable(piece.steps) : "No steps yet: the next run starts the spec."),
     run: async (piece) => {
         // Asking for a run on a piece says it's ready, so the run has it to work on.
+        if (piece.labels.includes("relay:proposed")) await removeLabel(piece.number, "relay:proposed");
         const readied = !piece.labels.includes("relay:ready");
         if (readied) await addLabel(piece.number, "relay:ready");
         await dispatchRun();
@@ -1781,7 +1771,7 @@ const COMMANDS = {
 };
 
 export const HELP =
-    "Commands: `run`, `retry [step]`, `skip <step>`, `model <step> <model> [effort]`, `pause`, `resume`, `status`, `ready`, `retro` (on a piece: start its milestone's retro now; on a retro: `retro go` ends the wait).";
+    "Commands: `run`, `retry [step]`, `skip <step>`, `model <step> <model> [effort]`, `pause`, `resume`, `status`, `retro go` (on a retro: ends the wait for your notes).";
 
 // A closed piece closes its open steps. Closed without merging, its branch head is tagged
 // `proof/<n>` and its PR closed.
@@ -1802,9 +1792,7 @@ const closePiece = async (number) => {
         }
     }
     await setStatus(piece, "Done");
-    if (isRetro(piece)) {
-        if (await isMerged(number)) await openProposal(piece);
-    } else if (piece.milestone) await milestoneCheck(piece.milestone);
+    if (isRetro(piece) && (await isMerged(number))) await openProposal(piece);
     // A close frees the pieces waiting on it, so the next run needn't wait for the schedule.
     await dispatchRun().catch((e) => log(`couldn't start a run: ${e.message}`));
 };

@@ -1,8 +1,8 @@
 # The retro
 
 A milestone ends in a retro: the milestone read back from five angles, then the retro and the
-next proposal written from what they found. Relay runs it once the milestone is built, as a
-`kind:retro` issue whose steps are fixed. Each step is one cold session on the retro's branch, and
+next proposal written from what they found. Relay opens it with the milestone's pieces, as a
+`kind:retro` issue whose steps are fixed, and runs it once the rest are closed or paused. Each step is one cold session on the retro's branch, and
 its files go in `relay/retro/<m>/`.
 
 | Step | Writes | Reads |

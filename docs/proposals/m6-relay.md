@@ -17,9 +17,9 @@ and if you take it, it goes in here as its own section.
   only the open lines.
 - **A Haiku session has no Monitor tool** (`barredTools`, `--disallowedTools Monitor`). Two Haiku
   builds re-armed it 89 and 124 times, 28% of Haiku's spend, even though `build.md` said not to.
-- **A piece with no milestone holds the milestone open.** The eight art pieces were opened
-  with no milestone, so `m5` was tagged at the fixes piece's merge, before #445 and #446 had
-  closed. The built check now counts open pieces with no milestone as well.
+- **A piece with no milestone is held.** The eight art pieces were opened with no milestone, so
+  `m5` was tagged at the fixes piece's merge, before #445 and #446 had closed. #542 holds such a
+  piece instead, and #541 has the retro wait for its milestone's pieces.
 
 Each change has a test in `relay.test.mjs`.
 
