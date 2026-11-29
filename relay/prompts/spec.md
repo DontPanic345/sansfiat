@@ -62,7 +62,8 @@ Each build step plays a **part** in its shape.
   piece splits along seams you can name. A port is settled in its rules, not its numbers: the
   prototype's ran in another economy. Prove them on real maps, or give them a canvas.
 - **Parts:** `ford` steps by area, in order, each with an exact done.
-- **Expect:** Haiku. A refactor proved byte for byte is the cheapest work there is.
+- **Expect:** Haiku or Sonnet by the ladder, and no step that needs Opus: a piece with one is
+  another shape. A refactor proved byte for byte is the cheapest work there is.
 
 ### Easel and Canvas
 
@@ -71,7 +72,7 @@ Each build step plays a **part** in its shape.
 - **Parts:** `easel` steps first, all settled, built for what the painter needs. Then one
   `canvas` step holding all the important unsettled work. Its brief says what the easel
   provides, what proves the painting, and that it may change the easel.
-- **Expect:** Haiku easels, Sonnet medium for an easel at 6–8, and a Sonnet high canvas.
+- **Expect:** an Opus canvas, and easels by the ladder.
 
 ### Clay and Kiln
 
@@ -81,7 +82,7 @@ Each build step plays a **part** in its shape.
   interfaces, invariants and tests. Then `kiln` steps, all settled, each building on the
   clay. Each kiln brief says to keep the clay's shape, and where the clay doesn't hold, to
   make the smallest fix that works and record it as a decision.
-- **Expect:** Sonnet high or Opus medium clay and a cheap kiln.
+- **Expect:** an Opus clay, and kilns by the ladder.
 
 ### Clay, Kiln and Glaze
 
@@ -90,15 +91,15 @@ Each build step plays a **part** in its shape.
 - **Parts:** as Clay and Kiln, ending with one `glaze` step that tunes the kiln's numbers on
   real maps and may change the kiln. Give the kiln starting numbers that run. A kiln that has
   to run stories on real maps to see its own rule work is part of the glaze.
-- **Expect:** Sonnet high or Opus medium clay and glaze, and a cheap kiln.
+- **Expect:** an Opus clay and glaze, and kilns by the ladder.
 
 Where does the unsettled work sit? On top, judged at the end on what the others built:
 Easel and Canvas. Underneath, a shape the others build on: Clay and Kiln.
 
 ### Magnum
 
-- **When:** the design and the build can't be pulled apart. The piece is one tangled thing,
-  and splitting it would cost more seams than it saves.
+- **When:** no seam can be found: the design and the build can't be pulled apart, and nothing
+  settled can be cut off for a cheaper model to build.
 - **Parts:** one `magnum` step.
 - **Expect:** Opus.
 
@@ -119,11 +120,12 @@ The points add up, and the sum climbs the ladder:
 | ------ | --------- | ------------ | ---------- | ------------- | ----------- | ----------- |
 | Step   | haiku low | haiku medium | haiku high | sonnet medium | sonnet high | opus medium |
 
-`canvas`, `glaze` and `clay` run Sonnet high from 8 to 10, and Opus medium from 11.
+`canvas`, `glaze`, `clay` and `magnum` run on Opus, and the ladder picks the effort: Opus low up
+to 10, Opus medium from 11. The cheaper models assist the Opus step where a seam lets them take
+settled work; they never stand in for it.
 
 - Haiku takes the lower half, judgement work included: it's more capable than its training
   data shows.
-- A `magnum` step runs Opus medium.
 - Haiku's cost is its turns: a step that waits on long runs costs as much as its waiting.
 - How many files a step touches costs minutes, not a bigger model. Don't go off the ladder
   for it.
@@ -132,8 +134,8 @@ The points add up, and the sum climbs the ladder:
 The ladder picks the model; the shape says what to expect. When the scores and the part
 disagree, the cut is usually wrong:
 
-- A `canvas`, `glaze` or `clay` step under 8 isn't holding the hard part. Either the piece is
-  Henry Ford, or the hard part is in another step.
+- A `canvas`, `glaze` or `clay` step under 8 isn't holding the hard part. Either nothing needs
+  Opus and the piece is Henry Ford, or the hard part is in another step.
 - A `ford`, `easel` or `kiln` step with Open 2 and Miss 3, or at 9 or more, holds unsettled
   work: move it to the canvas or glaze, or settle it here by running.
 

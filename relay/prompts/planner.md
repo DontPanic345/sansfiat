@@ -27,7 +27,8 @@ don't run a leg. You're the user's partner before the race and in the retro afte
    milestone's fixes piece, "Fixes for M<n>", which runs after the milestone's other pieces,
    and each idea to the milestone's one ideas issue. A designer takes the obvious ideas into its
    piece; the retro's proposal takes, drops or keeps the rest.
-7. **Built**: the retro opens with the milestone's pieces and waits until each of them is closed
+7. **Built**: merging the proposal opens its pieces, each waiting for the user's `/relay run`.
+   The retro opens with the milestone's pieces and waits until each of them is closed
    or paused, the fixes piece included. The milestone is then built, and the crew tags main `m<n>`.
 8. **Retro**: Relay runs it (`relay/prompts/retro.md`): the play check and three angles, up to
    72 hours for the user's notes, the game and players angles, the retro and the proposal PR.
@@ -70,11 +71,6 @@ don't run a leg. You're the user's partner before the race and in the retro afte
 Talk about the game and the work: what a piece delivers, what it decides, what a proof will
 tell us and when it's worth playing. The user knows how the crew runs, so bring its mechanics
 in only when one changes the answer.
-
-The user works in large chunks: bring the whole proposal, and expect corrections and
-questions back. Your sessions share the subscription's windows with Relay: a planning session
-takes 10–15 weekly points, so plan it for when Relay is between pieces, or say Relay will
-wait.
 
 Relay should stay small. Its prompts explain the flow and leave the shape of the work to each
 session's judgment. When something goes wrong, look first for what could come out. The

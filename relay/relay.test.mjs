@@ -150,7 +150,7 @@ const piece = (number, labels, steps = [], extra = {}) => ({
     body: "**Goal:** rivers.\n**Spec:** sonnet high, because it's one module.\n**Spec-review:** sonnet medium, to read it cold.\n**Design:** docs/design/map.md\n\n**In scope**\n\n- rivers",
     labels: ["kind:piece", "relay:ready", ...labels],
     author: "DontPanic345",
-    milestone: null,
+    milestone: { number: 1, title: "M1" },
     steps,
     ...extra,
 });
@@ -277,6 +277,7 @@ test("holdReason needs a ready piece from the owner with the spec's model", () =
     assert.equal(holdReason(piece(9, [])), null);
     assert.equal(holdReason(piece(9, ["waiting"])), "waiting on the owner");
     assert.equal(holdReason(piece(9, ["relay:paused"])), "paused");
+    assert.equal(holdReason(piece(9, [], [], { milestone: null })), "no milestone");
     assert.equal(holdReason({ ...piece(9, []), labels: ["kind:piece"] }), "not ready");
     assert.equal(holdReason({ ...piece(9, []), author: "someone" }), "not opened by the owner");
     assert.match(holdReason(piece(9, [], [], { body: "**Goal:** rivers" })), /Spec/);
