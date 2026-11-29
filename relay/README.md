@@ -138,13 +138,12 @@ On a piece's or a retro's issue, from the owner only (`relay-events.yml`):
 
 | Command | Effect |
 |---|---|
-| `/relay run` | Label the piece `relay:ready` if it isn't, and start a crew run now |
+| `/relay run` | Label the piece `relay:ready` if it isn't (a proposed issue becomes a piece), and start a crew run now |
 | `/relay retry [step]` | Give a blocked step two fresh attempts, and start a run |
 | `/relay skip <step>` | Close a step without running it |
 | `/relay model <step> <model> [effort]` | Change an open step's model or effort |
 | `/relay pause` / `resume` | Hold the piece, or let it go again |
 | `/relay status` | The piece's steps, with their state and spend |
-| `/relay ready` | Make a proposed issue a piece: label it `relay:ready` |
 | `/relay retro` | On a piece: open its milestone's retro now. On a retro: `/relay retro go` ends the wait for notes |
 
 ## What a session gets

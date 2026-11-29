@@ -1720,12 +1720,6 @@ const COMMANDS = {
         if (piece.milestone) await milestoneCheck(piece.milestone);
         return "Paused. A step that's running finishes first.";
     },
-    ready: async (piece) => {
-        if (piece.labels.includes("relay:proposed")) await removeLabel(piece.number, "relay:proposed");
-        if (!piece.labels.includes("relay:ready")) await addLabel(piece.number, "relay:ready");
-        const hold = holdReason({ ...piece, labels: ["relay:ready"] });
-        return `Labelled \`relay:ready\`.${hold ? ` It's held: ${hold}.` : " The next run picks it up."}`;
-    },
     retro: async (piece, [word]) => {
         if (isRetro(piece)) {
             const wait = findStep(piece, "wait");
@@ -1748,6 +1742,7 @@ const COMMANDS = {
     status: async (piece) => (piece.steps.length ? stepsTable(piece.steps) : "No steps yet: the next run starts the spec."),
     run: async (piece) => {
         // Asking for a run on a piece says it's ready, so the run has it to work on.
+        if (piece.labels.includes("relay:proposed")) await removeLabel(piece.number, "relay:proposed");
         const readied = !piece.labels.includes("relay:ready");
         if (readied) await addLabel(piece.number, "relay:ready");
         await dispatchRun();
@@ -1757,7 +1752,7 @@ const COMMANDS = {
 };
 
 export const HELP =
-    "Commands: `run`, `retry [step]`, `skip <step>`, `model <step> <model> [effort]`, `pause`, `resume`, `status`, `ready`, `retro` (on a piece: start its milestone's retro now; on a retro: `retro go` ends the wait).";
+    "Commands: `run`, `retry [step]`, `skip <step>`, `model <step> <model> [effort]`, `pause`, `resume`, `status`, `retro` (on a piece: start its milestone's retro now; on a retro: `retro go` ends the wait).";
 
 // A closed piece closes its open steps. Closed without merging, its branch head is tagged
 // `proof/<n>` and its PR closed.
