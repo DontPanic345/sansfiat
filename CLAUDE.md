@@ -25,6 +25,8 @@ it should be, and everything else serves that.
 - Every number lives in `engine/core/src/data/`, a file per system. A rule's reason is one `note` beside it.
 - Evidence goes in a file under `relay/specs/<n>/`, which the summary names. Never commit
   `relay/runs/`.
+- A PR answers an issue: its description opens `Closes #<n>`. Open it as a draft, and mark it
+  ready when it is ready for review.
 - Write plainly, in the present tense. A comment says what is, not how it came to be: the
   commit carries the history.
 
