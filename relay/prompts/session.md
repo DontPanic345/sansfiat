@@ -57,6 +57,13 @@ The crew puts a `fix` on the milestone's fixes piece and an idea on the mileston
 issue. A designer's prompt lists the open ideas: it takes the obvious ones into its piece and
 names them under `took`.
 
+## Fix the root
+
+Fix a problem where it starts, not where it shows. A workaround becomes the pattern the next
+session copies. PRs merge without the owner, so nothing is left for them to tidy: a root fix
+that is outside your step is a `fix` for the milestone's fixes piece, or a line in
+`relay/specs/<piece>/notes.md` for the next designer, never a patch around it.
+
 ## The runner
 
 - Stable Rust with the wasm target, rustfmt, clippy, `wasm-bindgen-cli`, Node 24 and Google
@@ -90,9 +97,12 @@ names them under `took`.
    ```
 
    - `status` is `done`; or `pending` with a `note` on where the next attempt picks up (two
-     unfinished attempts block the step); or `blocked` with a `blocker` saying what stops the
-     step and the choice it needs, in two or three lines. The crew takes it to the owner, and
-     their reply comes to the next session.
+     unfinished attempts block the step); or `blocked` with a `blocker`. The crew takes it to
+     the owner, and their reply comes to the next session. The blocker is read cold on a phone,
+     so it tells the whole of it: what you were doing, what you tried, what happened, and the
+     evidence. Then the options, the larger fix first where there is one: a piece usually blocks
+     because the design hasn't fleshed out the mechanic, and extending the design is the fix. A
+     stopgap that gets the step past the block is named as a stopgap, with what it leaves undone.
    - `summary` is one paragraph for the later steps: what they build on and must know, not a
      list of what the diff shows. Tables, maps and sweeps go in a file under
      `relay/specs/<piece>/`, which the summary names.

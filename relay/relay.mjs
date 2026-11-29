@@ -292,6 +292,7 @@ export const holdReason = (piece) => {
     // Anyone can open an issue, but only the owner's and the crew's words reach a session.
     if (piece.author !== OWNER && piece.author !== BOT) return "not opened by the owner";
     if (piece.labels.includes("relay:paused")) return "paused";
+    if (!piece.milestone) return "no milestone";
     if (piece.labels.includes("waiting")) return "waiting on the owner";
     const unmerged = (piece.after ?? []).filter((a) => !a.merged).map((a) => `#${a.number}`);
     if (unmerged.length) return `after ${unmerged.join(", ")}, not merged yet`;
@@ -783,6 +784,12 @@ const comment = (issue, body) => github("POST", `/issues/${issue}/comments`, { b
 const addLabel = (issue, label) => github("POST", `/issues/${issue}/labels`, { labels: [label] });
 const removeLabel = (issue, label) =>
     github("DELETE", `/issues/${issue}/labels/${encodeURIComponent(label)}`).catch(() => null);
+// A piece that needs the owner is assigned to them, so the notice reaches their phone.
+const askOwner = (issue) => github("POST", `/issues/${issue}/assignees`, { assignees: [OWNER] }).catch((e) => log(`couldn't assign #${issue}: ${e.message}`));
+const stopWaiting = async (issue) => {
+    await removeLabel(issue, "waiting");
+    await github("DELETE", `/issues/${issue}/assignees`, { assignees: [OWNER] }).catch(() => null);
+};
 
 const allPages = async (route) => {
     const items = [];
@@ -1233,6 +1240,7 @@ const plan = async (piece) => {
 
 const blockStep = async (piece, step, why) => {
     await addLabel(piece.number, "waiting");
+    await askOwner(piece.number);
     await comment(
         piece.number,
         `⛔ **${step.meta.id}** is blocked: ${why}\n\nReply here to unblock it (your reply goes to the next session), or \`/relay retry\`, or \`/relay skip ${step.meta.id}\`.`,
@@ -1303,7 +1311,8 @@ const afterStep = async (piece, step, result) => {
     if (kind === "spec" || kind === "spec-review" || step.meta.handed) await plan(await loadPiece(piece.number));
     else if (step.meta.id === "proposal") {
         await markReady(pr);
-        await comment(piece.number, `📝 The proposal is on ${pr?.html_url ?? "the branch"}. Correct it there and merge it: the crew then opens its pieces.`);
+        await comment(piece.number, `📝 The proposal is on ${pr?.html_url ?? "the branch"}. Correct it there and merge it: the crew then opens its pieces, each waiting for your \`/relay run\`.`);
+        await askOwner(piece.number);
         await setStatus(piece, "Review", "your merge");
     } else if (!VERDICTS.includes(kind)) await setStatus(piece, "Building");
     else {
@@ -1319,6 +1328,7 @@ const afterStep = async (piece, step, result) => {
                 piece.number,
                 `🔍 The ${kind === "whole" ? "piece" : "review"} is done on ${pr?.html_url ?? "the PR"}, but ${why}. Its description ends with the verdict. Merge it, which closes this piece, or close this piece to keep the branch as \`proof/${piece.number}\`.`,
             );
+            await askOwner(piece.number);
             await setStatus(piece, "Review", "your merge");
         }
     }
@@ -1390,7 +1400,8 @@ const mainFile = async (f) => {
     }
 };
 
-// A merged retro opens the next milestone's pieces from its proposal, `relay:ready`.
+// A merged retro opens the next milestone's pieces from its proposal, each waiting for the owner's
+// `/relay run`, and the next retro behind them.
 const openProposal = async (retro) => {
     const m = milestoneTag(retro.milestone);
     if (!m) return;
@@ -1401,11 +1412,11 @@ const openProposal = async (retro) => {
     const milestone = milestones.find((x) => milestoneTag(x) === next.toLowerCase()) ?? (await github("POST", "/milestones", { title: next }));
     const numbers = {};
     for (const p of pieces) {
-        const issue = await github("POST", "/issues", { title: p.title, body: withNumbers(p.body, numbers), labels: ["kind:piece", "relay:ready"], milestone: milestone.number });
+        const issue = await github("POST", "/issues", { title: p.title, body: withNumbers(p.body, numbers), labels: ["kind:piece"], milestone: milestone.number });
         numbers[p.key] = issue.number;
     }
     const nextRetro = await openRetro(milestone);
-    await comment(retro.number, `🚀 Opened ${next}'s pieces: ${pieces.map((p) => `${p.key} #${numbers[p.key]}`).join(", ")}${nextRetro ? `, and its retro #${nextRetro.number} after them` : ""}.`);
+    await comment(retro.number, `🚀 Opened ${next}'s pieces: ${pieces.map((p) => `${p.key} #${numbers[p.key]}`).join(", ")}${nextRetro ? `, and its retro #${nextRetro.number} after them` : ""}. None runs until you \`/relay run\` it.`);
     await settleIdeas(retro, `docs/proposals/${next.toLowerCase()}.md`);
 };
 
@@ -1680,7 +1691,7 @@ const unblock = async (piece, step, reply) => {
     delete meta.note;
     step.body = withStatus(step.body, reply ? "ready, with your reply" : "ready, retrying");
     await saveMeta(step, meta);
-    if (!piece.steps.some((s) => s !== step && s.state === "open" && s.meta.status === "blocked")) await removeLabel(piece.number, "waiting");
+    if (!piece.steps.some((s) => s !== step && s.state === "open" && s.meta.status === "blocked")) await stopWaiting(piece.number);
     await setStatus(piece, "Building");
 };
 
@@ -1708,7 +1719,7 @@ const COMMANDS = {
         await setStepStatus(step, "skipped by the owner");
         await closeStep(step, "not_planned");
         step.state = "closed";
-        if (!piece.steps.some((s) => s.state === "open" && s.meta.status === "blocked")) await removeLabel(piece.number, "waiting");
+        if (!piece.steps.some((s) => s.state === "open" && s.meta.status === "blocked")) await stopWaiting(piece.number);
         return `${id} skipped.`;
     },
     pause: async (piece) => {
