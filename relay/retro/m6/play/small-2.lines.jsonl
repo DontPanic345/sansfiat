@@ -1,0 +1,97 @@
+{"turn":281,"line":"note meant: bring clan 429 into my land and raise the gift did: claim the tile 307 that brings clan 429, since its home is in reach surprised: I start already at 27 clans and 21.5% with a lead of 0.3 over Blue","result":"noted"}
+{"turn":281,"line":"{\"type\":\"claim\",\"tiles\":[56,76,77,97,98,99,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,243,244,245,247,248,249,271,272,273,277,301,307]}","result":"ok"}
+{"turn":281,"line":"note meant: see whether the gift moves anything did: set gift 10 to test, no clan at my market is in reach surprised: nothing","result":"noted"}
+{"turn":281,"line":"{\"type\":\"setGift\",\"food\":10}","result":"ok"}
+{"turn":286,"line":"end 5","result":"ok"}
+{"turn":286,"line":"view","result":"ok"}
+{"turn":286,"line":"note meant: add clan 401 to my land did: claim tile 338 that brings it, the cheapest gain in view surprised: Blue caught me at 24.9 each, Gold fell to 5.6","result":"noted"}
+{"turn":286,"line":"{\"type\":\"claim\",\"tiles\":[56,76,77,97,98,99,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,243,244,245,247,248,249,271,272,273,277,301,307,338]}","result":"ok"}
+{"turn":286,"line":"note meant: have an army for a rival or for defence, Gold army is 11 steps away did: raise 3 warriors into a new army at the capital surprised: nothing","result":"noted"}
+{"turn":286,"line":"{\"type\":\"raise\",\"n\":3}","result":"ok"}
+{"turn":286,"line":"note meant: use the scout did: route to 167 to see what a route shows surprised: nothing","result":"noted"}
+{"turn":286,"line":"{\"type\":\"route\",\"unit\":456,\"from\":166,\"to\":167}","result":"ok"}
+{"turn":286,"line":"note meant: let turns pass did: end 3 surprised: nothing","result":"noted"}
+{"turn":289,"line":"end 3","result":"ok"}
+{"turn":289,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":289,"line":"{\"type\":\"claim\",\"tiles\":[56,76,77,97,98,99,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,243,244,245,247,248,249,271,272,273,277,301,307,338,369]}","result":"ok"}
+{"turn":289,"line":"note meant: let the gift and claims work did: end 5 surprised: nothing","result":"noted"}
+{"turn":294,"line":"end 5","result":"ok"}
+{"turn":294,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":294,"line":"{\"type\":\"claim\",\"tiles\":[56,76,77,97,98,99,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,243,244,245,247,248,249,271,272,273,277,301,307,338,369,402]}","result":"ok"}
+{"turn":294,"line":"note meant: keep gaining reachable clans did: end 5 after claim surprised: nothing","result":"noted"}
+{"turn":299,"line":"end 5","result":"ok"}
+{"turn":299,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":299,"line":"{\"type\":\"claim\",\"tiles\":[56,76,77,97,98,99,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,243,244,245,247,248,249,271,272,273,277,301,307,338,369,402,403]}","result":"ok"}
+{"turn":299,"line":"note meant: keep gaining reachable clans did: end 5 after claim surprised: nothing","result":"noted"}
+{"turn":304,"line":"end 5","result":"ok"}
+{"turn":304,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":304,"line":"{\"type\":\"claim\",\"tiles\":[56,76,77,97,98,99,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,243,244,245,247,248,249,271,272,273,277,300,301,307,338,369,402,403]}","result":"ok"}
+{"turn":304,"line":"note meant: keep gaining reachable clans did: end 5 after claim surprised: nothing","result":"noted"}
+{"turn":309,"line":"end 5","result":"ok"}
+{"turn":309,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":309,"line":"{\"type\":\"claim\",\"tiles\":[56,57,76,77,97,98,99,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,243,244,245,247,248,249,271,272,273,277,300,301,307,338,369,402,403]}","result":"ok"}
+{"turn":309,"line":"note meant: try the army levers did: set forage and zone on army 484 near the capital surprised: nothing","result":"noted"}
+{"turn":309,"line":"{\"type\":\"forage\",\"unit\":484}","result":"ok"}
+{"turn":309,"line":"{\"type\":\"zone\",\"unit\":484,\"tiles\":[167]}","result":"ok"}
+{"turn":312,"line":"end 3","result":"ok"}
+{"turn":312,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":312,"line":"{\"type\":\"claim\",\"tiles\":[38,56,57,76,77,97,98,99,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,243,244,245,247,248,249,271,272,273,277,300,301,307,338,369,402,403]}","result":"ok"}
+{"turn":312,"line":"note meant: keep gaining clans did: end 5 surprised: nothing","result":"noted"}
+{"turn":317,"line":"end 5","result":"ok"}
+{"turn":317,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":317,"line":"{\"type\":\"claim\",\"tiles\":[38,39,40,56,57,76,77,97,98,99,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,243,244,245,247,248,249,271,272,273,277,300,301,307,338,369,402,403]}","result":"ok"}
+{"turn":317,"line":"note meant: keep gaining clans did: end 5 surprised: nothing","result":"noted"}
+{"turn":322,"line":"end 5","result":"ok"}
+{"turn":322,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":322,"line":"{\"type\":\"claim\",\"tiles\":[38,39,40,56,57,76,77,97,98,99,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,223,243,244,245,247,248,249,271,272,273,277,300,301,307,338,369,402,403]}","result":"ok"}
+{"turn":322,"line":"note meant: keep gaining clans did: end 5 surprised: nothing","result":"noted"}
+{"turn":327,"line":"end 5","result":"ok"}
+{"turn":327,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":327,"line":"{\"type\":\"claim\",\"tiles\":[38,39,40,56,57,76,77,97,98,99,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,223,243,244,245,247,248,249,251,271,272,273,277,300,301,307,338,369,402,403]}","result":"ok"}
+{"turn":327,"line":"note meant: keep gaining clans did: end 5 surprised: nothing","result":"noted"}
+{"turn":332,"line":"end 5","result":"ok"}
+{"turn":332,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":332,"line":"{\"type\":\"claim\",\"tiles\":[38,39,40,56,57,76,77,97,98,99,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,223,243,244,245,247,248,249,251,252,271,272,273,277,300,301,307,338,369,402,403]}","result":"ok"}
+{"turn":332,"line":"note meant: keep gaining clans and hold the lead did: end 5 surprised: nothing","result":"noted"}
+{"turn":337,"line":"end 5","result":"ok"}
+{"turn":337,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":337,"line":"{\"type\":\"claim\",\"tiles\":[38,39,40,56,57,76,77,97,98,99,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,223,243,244,245,247,248,249,251,252,253,271,272,273,277,300,301,307,338,369,402,403]}","result":"ok"}
+{"turn":337,"line":"note meant: keep gaining clans and hold the lead did: end 5 surprised: nothing","result":"noted"}
+{"turn":342,"line":"end 5","result":"ok"}
+{"turn":342,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":342,"line":"{\"type\":\"claim\",\"tiles\":[38,39,40,56,57,76,77,97,98,99,100,101,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,223,243,244,245,247,248,249,251,252,253,271,272,273,277,300,301,307,338,369,402,403]}","result":"ok"}
+{"turn":342,"line":"note meant: keep gaining clans and hold the lead did: end 5 surprised: nothing","result":"noted"}
+{"turn":347,"line":"end 5","result":"ok"}
+{"turn":347,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":347,"line":"{\"type\":\"claim\",\"tiles\":[38,39,40,56,57,76,77,97,98,99,100,101,102,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,223,243,244,245,247,248,249,251,252,253,271,272,273,277,300,301,307,338,369,402,403]}","result":"ok"}
+{"turn":347,"line":"note meant: keep gaining clans and hold the lead did: end 5 surprised: nothing","result":"noted"}
+{"turn":352,"line":"end 5","result":"ok"}
+{"turn":352,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":352,"line":"{\"type\":\"claim\",\"tiles\":[38,39,40,56,57,76,77,97,98,99,100,101,102,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,223,243,244,245,247,248,249,251,252,253,271,272,273,277,300,301,307,331,338,362,369,402,403]}","result":"ok"}
+{"turn":352,"line":"note meant: keep gaining clans and hold the lead did: end 5 surprised: nothing","result":"noted"}
+{"turn":357,"line":"end 5","result":"ok"}
+{"turn":357,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":357,"line":"{\"type\":\"claim\",\"tiles\":[38,39,40,56,57,76,77,97,98,99,100,101,102,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,223,243,244,245,247,248,249,251,252,253,271,272,273,277,300,301,307,331,338,362,369,393,394,402,403]}","result":"ok"}
+{"turn":357,"line":"note meant: keep gaining clans and hold the lead did: end 5 surprised: nothing","result":"noted"}
+{"turn":362,"line":"end 5","result":"ok"}
+{"turn":362,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":362,"line":"{\"type\":\"claim\",\"tiles\":[38,39,40,56,57,76,77,97,98,99,100,101,102,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,223,243,244,245,247,248,249,251,252,253,271,272,273,277,300,301,307,331,338,362,369,393,394,402,403,427]}","result":"ok"}
+{"turn":362,"line":"note meant: keep gaining clans and hold the lead did: end 5 surprised: nothing","result":"noted"}
+{"turn":367,"line":"end 5","result":"ok"}
+{"turn":367,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":367,"line":"{\"type\":\"claim\",\"tiles\":[38,39,40,56,57,76,77,97,98,99,100,101,102,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,223,243,244,245,247,248,249,251,252,253,271,272,273,277,300,301,307,331,338,362,369,393,394,402,403,427,459,490]}","result":"ok"}
+{"turn":367,"line":"note meant: keep gaining clans and hold the lead did: end 5 surprised: nothing","result":"noted"}
+{"turn":372,"line":"end 5","result":"ok"}
+{"turn":372,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":372,"line":"{\"type\":\"claim\",\"tiles\":[38,39,40,56,57,76,77,97,98,99,100,101,102,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,223,243,244,245,247,248,249,251,252,253,271,272,273,277,300,301,307,331,338,362,369,393,394,402,403,427,459,490,520,549]}","result":"ok"}
+{"turn":372,"line":"note meant: keep gaining clans and hold the lead did: end 5 surprised: nothing","result":"noted"}
+{"turn":377,"line":"end 5","result":"ok"}
+{"turn":377,"line":"note meant: gain the clan in reach did: claim the tile it sits on surprised: nothing","result":"noted"}
+{"turn":377,"line":"{\"type\":\"claim\",\"tiles\":[38,39,40,56,57,76,77,97,98,99,100,101,102,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,223,243,244,245,247,248,249,251,252,253,271,272,273,277,300,301,307,331,338,362,369,393,394,395,396,402,403,427,459,490,520,549]}","result":"ok"}
+{"turn":377,"line":"note meant: keep gaining clans and hold the lead did: end 5 surprised: nothing","result":"noted"}
+{"turn":382,"line":"end 5","result":"ok"}
+{"turn":382,"line":"note could not tell: gift: it gave 0.0 all game because no clan in reach trades at my market; I could not tell which clan or market a gift would reach, or what to do with the 50 food posted each turn","result":"noted"}
+{"turn":382,"line":"note could not tell: land and guard: claims showed the clan each tile brings, but not how many tiles the army holds nor what the guard adds","result":"noted"}
+{"turn":382,"line":"note could not tell: army: one 2-warrior army stayed at the capital; forage and zone showed no change, and no pillage order was ever listed as no rival was reachable","result":"noted"}
+{"turn":382,"line":"note could not tell: scout: route to an adjacent tile built a route but nothing visible followed","result":"noted"}
+{"turn":382,"line":"note could not tell: disband: not tried","result":"noted"}
