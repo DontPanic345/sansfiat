@@ -25,9 +25,9 @@ pub struct Scores {
     pub economy: EconomyScores,
     /// The ring and the units inside and outside it, and the clans' territory.
     pub supply: SupplyScores,
-    /// Fields and farmers, the store's packs, and how settled farmers and gatherers move and starve.
+    /// Fields and farmers, the store's packs, and how settled farmers and gatherers move.
     pub fields: FieldScores,
-    /// Towns that form, and what town clans, farmers outside towns and all clans walk, trade and starve at.
+    /// Towns that form, and what town clans, farmers outside towns and all clans walk and trade.
     pub towns: TownScores,
     /// Signposts posted, settlements founded and taken, and what each civ has at +100 and +200.
     pub settle: crate::judge_settle::SettleScores,

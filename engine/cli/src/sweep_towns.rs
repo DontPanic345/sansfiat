@@ -2,8 +2,8 @@
 //! seven maps' totals with the numbers of every bound of `spec.md`'s towns table, each beside its
 //! control's. The run's towns are the judge's towns group as the run carries them (`judge_towns`: the
 //! festivals that read as towns at +200, the capitals among them, and the clans' trade). The control
-//! has `Config.towns` off, so no home is shared and it has no towns: its numbers are its clans' trade
-//! and starving alone.
+//! has `Config.towns` off, so no home is shared and it has no towns: its numbers are its clans' walk
+//! and trade alone.
 
 use engine::judge::{per_100, Scores};
 use engine::judge_towns::{TownCiv, TownGroup, TownMoves};
@@ -13,7 +13,7 @@ use crate::sweep_fields::map_fields;
 use crate::sweep_judge::{MapJudged, Report};
 
 /// One map's towns: the run's totals over the clan-turns after +100 and at +200, its home moves over
-/// every turn past the pick, and the control's clans' walk, trade and starving.
+/// every turn past the pick, and the control's clans' walk and trade.
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct MapTowns {
     pub(crate) run: TownCiv,
@@ -103,7 +103,6 @@ pub(crate) fn total_towns(maps: &[MapJudged]) -> TotalTowns {
         t.moves.town_moves_off += mt.moves.town_moves_off;
         t.control_all.clan_turns += mt.control_all.clan_turns;
         t.control_all.traded += mt.control_all.traded;
-        t.control_all.starving += mt.control_all.starving;
         t.control_all.walk += mt.control_all.walk;
         t.formed += mt.formed;
         t.most_homes_200 = t.most_homes_200.max(mt.most_homes_200);
@@ -211,7 +210,7 @@ pub(crate) fn print_towns(r: &Report) {
     for m in &r.maps {
         let t = &m.towns_vs_control;
         println!(
-            "  {:<6} seed {:>3}  towns at +200 {} (clans {}, farmers {}, fields {}), capital towns {} of {}, formed {}, most homes {}; walk {:.3} vs farmers {:.3}; traded {:.4} town, {:.4} outside, {:.4} farmers outside; starving {:.4} vs control {:.4}",
+            "  {:<6} seed {:>3}  towns at +200 {} (clans {}, farmers {}, fields {}), capital towns {} of {}, formed {}, most homes {}; walk {:.3} vs farmers {:.3}; traded {:.4} town, {:.4} outside, {:.4} farmers outside",
             m.size,
             m.seed,
             t.run.towns_200,
@@ -227,18 +226,10 @@ pub(crate) fn print_towns(r: &Report) {
             t.run.town.traded_per_turn,
             t.run.outside.traded_per_turn,
             t.run.farmers_outside.traded_per_turn,
-            t.run.all.starving_share(),
-            t.control_all.starving_share(),
         );
     }
     let t = &r.total.towns_vs_control;
     for b in &t.bounds {
         println!("  {}: {}", b.name, b.detail);
     }
-    println!(
-        "  health: town clans starving {:.4}, farmers outside towns {:.4}, the control's {:.4} (reported, not bound); lead changes and the spread: reported",
-        t.run.town.starving_share(),
-        t.run.farmers_outside.starving_share(),
-        t.control_all.starving_share(),
-    );
 }

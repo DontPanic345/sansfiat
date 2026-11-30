@@ -395,12 +395,10 @@ fn the_judge_counts_settled_farmers_and_gatherers_apart() {
         w.turn += 1;
         let c = w.clans.get_mut(&farmer).unwrap();
         c.fields = 0.5;
-        c.starving = t == 12 || t == 14;
         if t == 13 {
             c.home = f2;
         }
         let c = w.clans.get_mut(&gatherer).unwrap();
-        c.starving = (3..=5).contains(&t);
         if t == 6 {
             c.home = g2;
             w.emit(Event::new(EventKind::ClanMoved, g2).clan(gatherer));
@@ -417,12 +415,9 @@ fn the_judge_counts_settled_farmers_and_gatherers_apart() {
     assert_eq!(mine.settled_turns, 5, "settled from its eleventh farming turn: turns 11 to 15");
     assert_eq!(mine.settled_home_moves, 1, "its move at turn 13, once");
     assert_eq!(mine.settled_moved_on, 0);
-    assert_eq!(mine.settled_starving, 2, "turns 12 and 14");
     assert_eq!(total.settled_turns, 5);
-    assert_eq!(total.gatherer_starving, 3, "the gatherer's turns 3 to 5, apart from the farmer's");
     assert_eq!(total.gatherer_moved_on, 1);
     assert_eq!(total.gatherer_home_moves, 1);
-    assert_eq!(total.starving, 5);
     assert_eq!(mine.store_turns_at_pack, 5);
     assert_eq!(mine.turns, 15);
     let per_civ: u32 = scores.fields.civs.values().map(|c| c.store_turns_at_pack).sum();
