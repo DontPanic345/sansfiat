@@ -374,6 +374,15 @@ export const PROMPTS_FOR = {
 };
 // A step's prompt files: the retro's play check plays as a play step does.
 export const promptsFor = (id) => (id === "check" ? [...PROMPTS_FOR.retro, ...PROMPTS_FOR.play] : PROMPTS_FOR[stepKind(id)]);
+// `retro.md` as one retro step reads it: the shared sections and that step's own.
+export const retroFor = (md, id) =>
+    md
+        .split(/^(?=## )/m)
+        .filter((section) => {
+            const step = /^## `([\w-]+)`/.exec(section)?.[1];
+            return !step || step === id;
+        })
+        .join("");
 export const promptPath = (name) => (name.includes("/") ? `relay/${name}.md` : `relay/prompts/${name}.md`);
 
 // A session's whole prompt: its step first, then only the material that serves it, then
@@ -406,7 +415,7 @@ export const sessionPrompt = (piece, step, files) => {
         parts.push(atLevel(files.brief.trim(), 1));
     } else if (retro) {
         const s = RETRO_STEPS.find((r) => r.id === step.meta.id);
-        parts.push(`# Your step: #${piece.number} ${step.meta.id}\n\n${s.title}, as \`retro.md\` says for the \`${s.id}\` step. The retro:`);
+        parts.push(`# Your step: #${piece.number} ${step.meta.id}\n\n${s.title}, as \`retro.md\` says below under \`${s.id}\`. The retro:`);
         parts.push(atLevel(`# The retro\n\n${piece.body.trim()}`));
         if (step.meta.id === "game") {
             parts.push(
@@ -459,7 +468,8 @@ export const sessionPrompt = (piece, step, files) => {
     const done = kind === "play" ? [] : sortSteps(piece.steps).filter((s) => s.state === "closed" && s.meta.summary);
     if (done.length) parts.push(`# This piece so far\n\n${done.map(soFar).join("\n")}`);
     for (const name of [...promptsFor(step.meta.id), "session"]) {
-        if (files.prompts[name]) parts.push(atLevel(files.prompts[name].trim(), 1));
+        const text = name === "retro" && files.prompts[name] ? retroFor(files.prompts[name], id) : files.prompts[name];
+        if (text) parts.push(atLevel(text.trim(), 1));
     }
     return parts.join("\n\n") + "\n";
 };

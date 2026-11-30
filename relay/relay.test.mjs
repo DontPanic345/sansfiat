@@ -458,11 +458,13 @@ test("a play session gets the piece, its seeds, the player and the judge, and no
 
 test("a retro session works in the milestone's retro folder, and the game step gets the owner's notes", () => {
     const retro = piece(5, ["kind:retro"], [], { body: "**Goal:** M4 read back.", milestone: { number: 7, title: "M4" } });
-    const prompts = { ...files().prompts, retro: "# The retro" };
+    const prompts = { ...files().prompts, retro: "# The retro\n\nShared.\n\n## An angle file\n\nVerdict first.\n\n## `ladder`\n\nCost it.\n\n## `game`\n\nNotes first.\n" };
     const ladder = sessionPrompt(retro, step("ladder"), files({ prompts }));
     assert.match(ladder, /retro #5/);
     assert.match(ladder, /relay\/retro\/m4\//);
-    assert.match(ladder, /The ladder angle, as `retro.md` says for the `ladder` step/);
+    assert.match(ladder, /The ladder angle, as `retro.md` says below under `ladder`/);
+    assert.match(ladder, /Shared\.[\s\S]*Verdict first\.[\s\S]*Cost it\./);
+    assert.doesNotMatch(ladder, /Notes first\./);
     assert.doesNotMatch(ladder, /owner's notes/);
     const game = sessionPrompt(retro, step("game"), files({ prompts, notes: "The scout starves." }));
     assert.match(game, /relay\/retro\/m4\/owner\.md[\s\S]*The scout starves\./);
