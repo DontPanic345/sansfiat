@@ -1,7 +1,7 @@
 // A Claude Code PostToolUse hook: tells a Relay session its usage windows as context after a
 // tool call, every USAGE_EVERY_MIN minutes and as the 5-hour window passes each of MARKS. The
 // crew sets it on every session and keeps the reading in RELAY_USAGE_FILE from the session's
-// own stream (session.mjs, runSession). It never fails the tool call: any trouble is silence.
+// own stream (vendors/claude.mjs, its reader). It never fails the tool call: any trouble is silence.
 
 import fs from "node:fs";
 import os from "node:os";

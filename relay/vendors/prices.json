@@ -1,0 +1,4 @@
+{
+  "gpt-6.2-sol": { "input": 2, "cached": 0.1, "output": 10, "threshold": 272000, "inputOver": 4, "outputOver": 15 },
+  "gpt-6.2-astra": { "input": 8, "cached": 0.4, "output": 40, "threshold": 272000, "inputOver": 16, "outputOver": 60 }
+}

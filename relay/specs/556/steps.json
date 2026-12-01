@@ -1,0 +1,45 @@
+[
+  {
+    "id": "build-1",
+    "title": "The vendor shape, and Claude behind it",
+    "part": "clay",
+    "model": "opus",
+    "effort": "low",
+    "points": 8,
+    "why": "Open 2 (the shape is judged in part by how well build-2's Codex fits it, which the brief can describe but not test), New 3 (nothing like a vendor adapter in the crew), Miss 1 (a real-stream fixture and a fake-vendor runner test it writes catch a Claude regression), Reach 2 (every session runs through it). A clay at 8: Opus low, holding the interface every kiln hangs off. About 13 files, 930 lines: vendors/claude.mjs (~170, mostly moved from session.mjs, counted twice), vendors/index.mjs (~50), session.mjs rewritten (~150), runStep, pace, base, steps, commands' crewCode and relay.mjs's install (~80), balance.mjs stub, relay.yml's install step, prompt.mjs's window line per vendor.hook and its test (~30, moved here from build-4 since it hangs off hook and the runner's own stop), vendors.test.mjs and a fixture (~200), notes.md."
+  },
+  {
+    "id": "build-2",
+    "title": "Codex's adapter, its sign-in and the session token",
+    "part": "kiln",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 7,
+    "why": "Open 0 (done is exact: fixtures from m6-relay.md §6.1 and codex-probe.md give the model, cost $0.0095, windows, a limit and a sign-in failure), New 3 (tailing a rollout file, writing a secret back and a narrowed token have no pattern here), Miss 3 (no session holds a Codex sign-in, so only the owner's first live run shows the real stream against the fixtures; every failure routes to Claude, which bounds the cost), Reach 1 (the session runner and token.mjs). A kiln at 7 with Open 0, so not unsettled work: Sonnet medium. About 9 files, 520 lines: vendors/codex.mjs (~250), prices.json, token.mjs (~25), the registry line, relay.yml and relay.mjs's comments, four fixtures (~40), tests (~180), notes.md."
+  },
+  {
+    "id": "build-3",
+    "title": "The balance, cross-reviews, and the board for two vendors",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "high",
+    "points": 4,
+    "why": "Open 0 (each routing rule is written in the brief, with its test case), New 1 (adapted from pace() and nextWork), Miss 1 (pure functions and the tests it writes catch a misroute), Reach 2 (every crew run routes through it). A kiln at 4: Haiku high; its tests run in seconds, so no waiting. About 9 files, 630 lines: balance.mjs (~200), runSteps' walk and status (~60), steps.mjs's Vendor/Review lines and stepsTable (~30), events.mjs's /relay vendor (~25), board and log lines in transitions and commands (~30), prompt.mjs's sameVendor line, balance.test.mjs (~250), balance.md."
+  },
+  {
+    "id": "build-4",
+    "title": "The words: AGENTS.md, the README and the prompts",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 2,
+    "why": "Open 0 (each change is named, and the code it describes is built), New 0 (README and prompt edits like every piece's; no code), Miss 1 (check.sh catches the moved budget; the review reads the words against the code), Reach 1 (every session's prompt). A kiln at 2: Haiku medium; one check.sh run in the foreground. About 10 files, 350 lines: CLAUDE.md and engine/CLAUDE.md moved to AGENTS.md (224 counted twice) and two one-line files, check.sh, docs/architecture.md, README (~80), session.md, whole.md, spec.md, retro.md (~40) (no .mjs: the window line moved to build-1)."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "A change to how every session starts, is paid for and is judged, most of it unrun until the owner's first Codex piece: Opus medium reads it cold against §6.2 to §6.7 and the spec's decisions, runs the tests and the entry point, checks a Claude-only main runs as before, and writes the PR's answer to the throughput question with control.md's M5 figure and the owner's §6.9 steps."
+  }
+]

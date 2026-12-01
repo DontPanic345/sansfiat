@@ -82,7 +82,7 @@ import {
     sessionStats,
     hitLimit,
     barredTools,
-} from "./session.mjs";
+} from "./vendors/claude.mjs";
 import {
     mergePr,
 } from "./transitions.mjs";
@@ -499,7 +499,7 @@ test("stepsTable shows each step's state and spend", () => {
         { ...step("spec", "closed", { cost: 2 }), stateReason: "completed" },
     ]);
     const rows = table.split("\n");
-    assert.equal(rows[3], "| #100 build-1 | done | canvas | opus | low | 10 | 1 | $1.50 | 13 | 8 | 1 |");
+    assert.equal(rows[3], "| #100 build-1 | done | canvas |  | opus | low | 10 | 1 | $1.50 | 13 | 8 | 1 |");
     assert.match(rows[4], /\| #100 review \| pending \|/);
     assert.equal(rows.at(-1), "$3.50 at list price so far.");
 });

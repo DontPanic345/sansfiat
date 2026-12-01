@@ -3,6 +3,7 @@
 
 import fs from "node:fs";
 import { OWNER, log } from "./base.mjs";
+import { VENDORS } from "./vendors/index.mjs";
 import { MODELS, EFFORTS, isRetro, holdReason, withStatus, stepsTable } from "./steps.mjs";
 import { github, comment, addLabel, removeLabel, stopWaiting, isMerged, loadPiece, saveMeta, closeStep, setStepStatus } from "./github.mjs";
 import { setBoard, setStatus } from "./board.mjs";
@@ -23,6 +24,18 @@ export const applyModel = (meta, args) => {
     const effort = words.findLast((w) => EFFORTS.includes(w));
     if (!model && !effort) return null;
     return { ...meta, model: model ?? meta.model, effort: effort ?? meta.effort };
+};
+
+// `/relay vendor build-2 codex` pins an open step to a vendor, and `auto` unpins it: the block's
+// vendor and pinned, and the board's Vendor (`board`, "" to clear it). Null for a name that's no vendor.
+export const applyVendor = (meta, word) => {
+    const name = (word ?? "").toLowerCase();
+    if (name === "auto") {
+        const { pinned, vendor, ...rest } = meta;
+        return { meta: rest, board: "" };
+    }
+    if (!Object.keys(VENDORS).includes(name)) return null;
+    return { meta: { ...meta, vendor: name, pinned: true }, board: name };
 };
 
 const findStep = (piece, id) => piece.steps.find((s) => s.meta.id === id && s.state === "open");
@@ -82,6 +95,15 @@ const COMMANDS = {
         await dispatchRun();
         return "Going on without notes, starting now.";
     },
+    vendor: async (piece, [id, word]) => {
+        const step = id ? findStep(piece, id) : null;
+        if (!step) return id ? `No open step \`${id}\`.` : "Name a step and a vendor: `vendor <step> <claude|codex|auto>`.";
+        const next = applyVendor(step.meta, word);
+        if (!next) return `Name a vendor (${Object.keys(VENDORS).join(", ")}) or \`auto\`.`;
+        await saveMeta(step, next.meta);
+        await setBoard(step.nodeId, { Vendor: next.board });
+        return next.board ? `${id} runs on ${next.board}.` : `${id} is unpinned: the balance picks its vendor.`;
+    },
     resume: async (piece) => {
         await removeLabel(piece.number, "relay:paused");
         return "Resumed from the next run.";
@@ -99,7 +121,7 @@ const COMMANDS = {
 };
 
 export const HELP =
-    "Commands: `run`, `retry [step]`, `skip <step>`, `model <step> <model> [effort]`, `pause`, `resume`, `status`, `retro go` (on a retro: ends the wait for your notes).";
+    "Commands: `run`, `retry [step]`, `skip <step>`, `model <step> <model> [effort]`, `vendor <step> <claude|codex|auto>`, `pause`, `resume`, `status`, `retro go` (on a retro: ends the wait for your notes).";
 
 // A closed piece closes its open steps. Closed without merging, its branch head is tagged
 // `proof/<n>` and its PR closed.

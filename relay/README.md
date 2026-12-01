@@ -4,10 +4,10 @@ could go alone. Pick up the baton from the runner before you, run your leg and h
 each leg starts right where the last one finished. The support crew marks out the course and
 keeps the race going between legs._
 
-Relay builds Sans Fiat one piece at a time, in cold `claude -p` sessions, with no one
-watching. The crew, `relay/relay.mjs`, runs in GitHub Actions (`relay.yml`). It picks the
-next step, checks the budget, builds the session's prompt, starts the session on the
-step's model and effort, and records how it went. It's ported from Tortoise Spelling's
+Relay builds Sans Fiat one piece at a time, in cold sessions on `claude -p` or `codex exec`, with
+no one watching. The crew, `relay/relay.mjs`, runs in GitHub Actions (`relay.yml`). It picks the
+next step, checks the budget, picks the vendor, builds the session's prompt, starts the session
+on that vendor's model and effort, and records how it went. It's ported from Tortoise Spelling's
 Jogging, with GitHub instead of `state.json` holding the state.
 
 ## Pieces and steps
@@ -24,6 +24,8 @@ Relay reads these lines from its body, in any order:
 **Twin:** opus medium: why
 **Play:** sonnet
 **Shape:** Easel and Canvas: why
+**Vendor:** codex
+**Review:** same
 **Design:** docs/design/clans.md
 **Decided:** …
 **In scope:** …
@@ -39,7 +41,10 @@ plans and builds it (below); it runs Opus medium, since on Fable a whole piece t
 the better.
 `Play` names the play step's model (medium unless it names an effort, and "three seeds" plays
 three maps), or `none`.
-`Shape` is a suggestion the designer may change. A
+`Shape` is a suggestion the designer may change.
+`Vendor` pins every step but its spec-review and review to `claude` or `codex`; a line naming
+neither holds the piece, and leaving the line out is no pin. `Review: same` keeps the reviews on
+the vendor that did the work (see Vendors). A
 field's value carries on over hard-wrapped lines to a blank line or the next field. A piece is
 also held until every piece its `After` line names is merged. Every `docs/design/*.md` path in
 the body goes to the spec, spec-review and review sessions in full.
@@ -66,12 +71,13 @@ run how much of it was `picked`.
 | `review` | Merges `main` in, judges the change against `main` with the rubric in `relay/players/judge.md`, reviews the whole piece against the piece and its design on the axes the builds couldn't check, fixes what is small, adds a decision of the ledger's weight to a design file's `## Decided` ledger, writes the PR description for the owner to read on a phone (the judge's verdict, the steps table, the answer in the scores, the ledger lines, screenshots and a merge verdict), and waits for CI on its own head commit. Its `result.json` must say `"merge": true` or `false`. The crew then rewrites the steps table with the review's row, marks the PR ready, and on a merge verdict waits up to ten minutes for CI to go green and merges it |
 
 A whole step starts only while the 5-hour window is under 50%, and only in a job with five
-hours left, so a run that has already spent its time starts a fresh one. The prompt gives the session both usage windows as it starts, and a hook
-(`usage-hook.mjs`) repeats them every ten minutes, on every session. The crew reads the windows
-from the session's own stream as it runs, helpers included, so the hook also speaks as the
-5-hour window passes 70% (commit) and 85% (stop: commit, push, write the result and end). A
-session the usage limit ends, or that stops itself past 85%, costs its step no attempt: the next
-attempt waits for the reset and is told why the last one ended and the branch's last commit.
+hours left, so a run that has already spent its time starts a fresh one. The prompt gives the session both usage windows as it starts. On Claude a hook
+(`usage-hook.mjs`) repeats them every ten minutes, on every session, and speaks as the 5-hour
+window passes 70% (commit) and 85% (stop: commit, push, write the result and end). Codex has no
+hook: the crew reads its windows from the rollout as it runs and stops the session itself as the
+5-hour window passes 85%. A session the usage limit ends, or that
+stops itself or is stopped past 85%, costs its step no attempt: the next attempt waits for the
+reset and is told why the last one ended and the branch's last commit.
 
 A session ends when its turn does, and its helpers may run until then. When a session ends
 unfinished, the crew commits what it left uncommitted to the piece's branch and tells the next
@@ -152,6 +158,7 @@ On a piece's or a retro's issue, from the owner only (`relay-events.yml`):
 | `/relay retry [step]` | Give a blocked step two fresh attempts, and start a run |
 | `/relay skip <step>` | Close a step without running it |
 | `/relay model <step> <model> [effort]` | Change an open step's model or effort |
+| `/relay vendor <step> <claude\|codex\|auto>` | Pin an open step to a vendor, or `auto` to unpin it |
 | `/relay pause` / `resume` | Hold the piece, or let it go again |
 | `/relay status` | The piece's steps, with their state and spend |
 | `/relay retro go` | On a retro: end the wait for notes |
@@ -174,26 +181,87 @@ git's credential helper and a `gh` wrapper read, so a session never outlives its
 token. Transcripts are redacted of the crew's secrets and of anything shaped like a GitHub
 token before they're written.
 
+## Vendors
+
+A vendor is a CLI a step can run on: Claude (`claude -p`) and Codex (`codex exec`). Each has a
+module in `relay/vendors/` of one shape, set out in the head comment of `vendors/index.mjs`: its
+command and env, a reader that turns its stream into one record (model, cost, context,
+compactions, windows, whether a limit ended it), its usage reading, its install, its models for
+each rung, and its secrets. `claude.mjs` and `codex.mjs` are the two; `prices.json` holds Codex's
+list prices. Nothing outside `relay/vendors/` knows a vendor's CLI, env or stream. The balance
+routes by name only.
+
+A session runs through its vendor's reader. On Claude the windows come from the hook. On Codex
+there is no hook: the crew's runner reads the windows from the rollout Codex writes, and stops the
+session itself as the 5-hour window passes 85%. Codex's rollout is kept beside the transcript as
+`<name>.rollout.jsonl`, redacted.
+
+**Balance.** Each vendor is paced on its own windows: the 5-hour window under 75% (50% for a whole
+step), and the week under its share of the week, each on that vendor's own cycle. A vendor whose
+usage can't be read isn't chosen. A step's vendor is the first of these that applies:
+
+1. A `/relay vendor` pin on the step.
+2. The piece's `**Vendor:**` line, which pins every step but its spec-review and review.
+3. A spec-review or review crosses to the other vendor (below).
+4. A twinned spec's twin and its pick run on the spec's vendor, so the pick compares efforts,
+   not vendors.
+5. The M6 role rule (`ROLE` in `balance.mjs`): spec, twin, pick, play and the retro stay on
+   Claude; builds and whole steps balance; spec-review and review cross.
+6. A balanced step goes to the vendor with the most room under its weekly line; a tie goes to the
+   one with the lower week.
+
+The crew walks the pieces oldest first and runs the first step a vendor with room can take. A step
+waiting on its vendor's window doesn't hold a later piece's step that the other vendor can run, and
+`After` lines still hold a piece. The crew stops only when no ready step has a vendor with room,
+and a `wait` run sleeps until the first of the windows lifts.
+
+**Cross-review.** A spec-review or review runs on the other vendor from the one that ran most List
+$ of the steps it judges (spec-review judges the spec, twin and pick; review judges every step
+before it, a whole piece's whole step counting as one). A tie goes to the vendor that ran more of
+those steps, then to Claude. `**Review:** same` keeps the review on the judged vendor. When the
+other vendor is over its line, the review waits for it, up to six hours from `crossSince`, which
+is stamped the first time the review has to wait and cleared when it runs. After six hours it runs
+on the judged vendor if that has room, with `sameVendor: true`, and its PR says so. When the other
+vendor can't be read (not signed in), it runs on the judged vendor at once with `sameVendor`.
+
+**Sign-in.** Codex signs in with `auth.json`, which the `relay` environment holds as
+`CODEX_AUTH_JSON`: a sign-in Relay made once on a desktop and uses only here. Before a Codex
+session or probe the crew writes it to Codex's home. Codex refreshes its token as it runs, so
+after every Codex session or probe, crashed ones too, the crew compares the file with the one it
+started from. When it changed, the crew seals it with the environment's public key and writes it
+back with `gh secret set CODEX_AUTH_JSON --env relay`, which needs the App's **Environments:
+write**; a failed write-back is logged. When Codex can't sign in, whether the secret is missing or
+the sign-in is refused, the run logs "Codex sign-in: make a new one for `CODEX_AUTH_JSON`", routes
+everything to Claude, and the next run tries again. A Codex session's environment has no
+`CODEX_AUTH_JSON`; it reads its `auth.json`.
+
+**Two tokens.** A session gets an installation token narrowed to what a step does: contents,
+issues and pull requests write, and actions, checks and statuses read. The crew keeps the App's
+full token, which can also write environment secrets, and no session gets it.
+
 ## Spend
 
-Each step records its cost at list price (the CLI's `total_cost_usd`, summed across
-attempts), its minutes, the 5-hour and weekly usage before and after each attempt and the
+Each step records its cost at list price (Claude's `total_cost_usd`, or Codex's tokens priced from
+`prices.json`; summed across attempts), its minutes, the 5-hour and weekly usage before and after each attempt and the
 points it rose by, the context its last turn held as a share of the window, and how many
 times it compacted. On a subscription the cost isn't money spent; it makes steps, models and
-pieces comparable. Both runs of a twinned spec record their own spend, so the steps table puts
+pieces comparable. List $ is on one footing across both vendors, so it adds up; the points are
+each step's own vendor's windows and don't add across vendors. Read List $ to compare, and the
+points for spend. Both runs of a twinned spec record their own spend, so the steps table puts
 their costs side by side, with how much of each landed. The usage probe reads the whole account, so the owner's own sessions in
 the same hours land on Relay's steps. A crashed attempt has no result frame and records no
 cost. Usage is read once at each step boundary and rounded.
 
-A step starts only while the 5-hour window is under 75% (50% for a whole step), and the weekly
-window under its share of the week: day / 7 × 95% on day 1 to 7 of the weekly cycle. A stop on
-either window starts a `wait` run, which sleeps until the window lifts, five hours at most, and
-starts a crew run, which waits again if the lift is further off. So a stop costs the window, not
-the schedule's lateness. The owner's own sessions share both windows.
+A step starts only while its vendor's 5-hour window is under 75% (50% for a whole step), and that
+vendor's weekly window under its share of the week: day / 7 × 95% on day 1 to 7 of the weekly
+cycle. A stop on the windows of every vendor that could take the step starts a `wait` run, which
+sleeps until the first window lifts, five hours at most, and starts a crew run, which waits again
+if the lift is further off. So a stop costs the window, not the schedule's lateness. The owner's
+own sessions share the Claude windows.
 
 Each milestone has one log issue, "Relay log: M<n>". A run that did anything reports there: why
-it stopped, each step it ran with a link to the step's issue, and both windows, the week beside
-the share the day allows.
+it stopped, each step it ran with a link to the step's issue, and each vendor's two windows, the
+week beside the share the day allows.
 
 Before each piece of work the crew fetches `main`, and once the crew's code there differs from
 the code it is running, it starts a fresh run and stops.
@@ -213,14 +281,17 @@ with Status first, so one that fails doesn't stop the rest:
 |---|---|---|
 | Status | Single select | Ready, Spec, Building, Waiting, Review, Done |
 | Step | Single select | spec, spec-review, build, play, review, whole, retro |
-| Model | Single select | haiku, sonnet, opus |
+| Vendor | Single select | claude, codex |
+| Model | Single select | haiku, sonnet, opus, sol, astra |
 | Effort | Single select | low, medium, high |
 | Attempts (sessions run), List $, Minutes, Points, 5-hour points, Weekly points | Number | |
 | Waiting on | Text | Set on a piece: "5-hour usage, until 14:20", "weekly usage, until Thu 09:00", "your answer", "your merge" |
 
 The board is for watching. The retro reads the step blocks, which carry the same figures.
-Two views are worth making: **Pieces**, a board by Status over `kind:piece`; and **Steps**, a
-table grouped by parent issue, summing List $ and the points.
+Three views are worth making: **Pieces**, a board by Status over `kind:piece`; **Steps**, a
+table grouped by parent issue, summing List $ and the points; and **Vendors**, the Steps table
+grouped by Vendor, summing List $ and the points. The board's Model is the short name (sol, astra);
+the step blocks and the steps table carry the vendor's own (`gpt-6.2-sol`).
 
 ## Files
 
@@ -237,21 +308,26 @@ The crew's modules:
 
 | Module | Holds |
 |---|---|
-| `relay.mjs` | The entry point: the four commands, dispatched to `commands.mjs` and `events.mjs` |
+| `relay.mjs` | The entry point: the crew's commands and `install`, dispatched to `commands.mjs` and `events.mjs` |
 | `base.mjs` | Paths, the owner and the bot, secrets and `redact`, `log`, `sh`, `readRepo`, `sleep` |
-| `pace.mjs` | Pacing and usage: `pace`, the stops, the usage report, `usage()` |
+| `pace.mjs` | Pacing: `pace`, the stops, the usage report and the usage points |
+| `balance.mjs` | Which vendor runs a step: the M6 role (`ROLE`), `vendorFor`, the cross-review's wait, `walk`, and the readings and the windows line |
+| `vendors/index.mjs` | The vendor shape, the `VENDORS` registry and `vendorOf` |
+| `vendors/claude.mjs`, `vendors/codex.mjs` | Each vendor: its command, reader, usage, sign-in, install and models |
+| `vendors/prices.json` | Codex's list prices per million tokens |
 | `steps.mjs` | Piece fields and steps: order, kinds, caps, twins and picks, a step's body and status, `applyResult` |
 | `prompt.mjs` | The session's prompt, and the spec and brief it names |
 | `ideas.mjs` | Ideas and findings: their sorting, the ideas issue, `parseProposal` |
 | `github.mjs` | GitHub requests, labels, loading pieces and steps, `saveMeta`, `closeStep` |
 | `board.mjs` | The project board: `loadBoard`, `setBoard`, `setStatus` |
 | `git.mjs` | Git: checkouts of a piece and a step, `push`, `tidyUp` |
-| `session.mjs` | The session runner: the `claude -p` run, its settings, token and identity, stats, `hitLimit`, `barredTools` |
+| `session.mjs` | The session runner for any vendor: `runSession`, its reader and the 85% stop for a vendor with no hook, the transcript and its copies, the session's env and token, identity |
 | `transitions.mjs` | Piece transitions: start, plan, after a step or pick, the PR, findings and the retro, `runStep` |
 | `commands.mjs` | The crew's commands: `run`, `status`, `report`, the deadline, dispatch, `crewCode` |
 | `events.mjs` | The owner's comments: `event`, the commands they can give, `unblock`, `closePiece` |
 
-`node relay/usage.mjs` prints the subscription's usage windows.
+`node relay/usage.mjs` prints the subscription's usage windows, and `node relay/relay.mjs install`
+installs each vendor's CLI.
 
 ## Running it
 
@@ -260,11 +336,13 @@ retro closes, from Actions → relay → Run workflow, from `/relay run`, `/rela
 a blocked step or a retro's notes, or when a `wait` run's window resets. One `wait` run waits at a
 time. The crew refuses to start a session while the branch
 tracks anything under `relay/runs/`. The
-`relay` environment holds `RELAY_APP_ID`, `RELAY_APP_KEY`, `CLAUDE_CODE_OAUTH_TOKEN` and, for
-the board, `RELAY_BOARD_TOKEN`.
+`relay` environment holds `RELAY_APP_ID`, `RELAY_APP_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`,
+`CODEX_AUTH_JSON` (Codex's sign-in, see Vendors) and, for the board, `RELAY_BOARD_TOKEN`. The App
+needs **Environments: write** to write `CODEX_AUTH_JSON` back after a refresh.
 
-Each run installs the latest Claude Code. The run log and each step's block say which version
-and model a session ran on. If a session never sends the init frame the crew
+Each run installs the latest Claude Code and Codex CLIs, through `node relay/relay.mjs install`,
+which `relay.yml` calls. The run log and each step's block say which vendor, version and model a
+session ran on. If a session never sends the init frame the crew
 reads (the CLI's stream-json changed, or it failed to start), the run stops without counting
 an attempt, and the Relay log issue says why.
 

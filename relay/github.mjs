@@ -1,7 +1,7 @@
 // GitHub, which holds the crew's state: the REST and GraphQL calls, and the pieces and steps
 // read from and written to their issues.
 
-import { appToken } from "./token.mjs";
+import { appToken, sessionToken as appSessionToken } from "./token.mjs";
 import { OWNER, GH_REPO, log } from "./base.mjs";
 import { readMeta, writeMeta, afterOf, isRetro, isFixes, waitsFor, withStatus } from "./steps.mjs";
 
@@ -11,6 +11,9 @@ export const LOG_TITLE = "Relay log";
 export const logTitle = (milestone) => (milestone ? `${LOG_TITLE}: ${milestone.title}` : LOG_TITLE);
 
 export const token = () => appToken(GH_REPO);
+
+// The narrowed token a session reads from its token file.
+export const sessionToken = () => appSessionToken(GH_REPO);
 
 const request = async (method, url, body, auth) => {
     const res = await fetch(url, {

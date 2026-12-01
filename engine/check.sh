@@ -2,8 +2,8 @@
 # Every check CI runs on the engine, in its order.
 set -euo pipefail
 cd "$(dirname "$0")"
-size=$(wc -c < CLAUDE.md)
-if [ "$size" -gt 8192 ]; then echo "engine/CLAUDE.md is $size bytes, over its 8 KB budget" >&2; exit 1; fi
+size=$(wc -c < AGENTS.md)
+if [ "$size" -gt 8192 ]; then echo "engine/AGENTS.md is $size bytes, over its 8 KB budget" >&2; exit 1; fi
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 # A test file runs in under a minute: a proof that needs whole games on the retro maps is a

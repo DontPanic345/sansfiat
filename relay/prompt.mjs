@@ -65,13 +65,20 @@ export const sessionPrompt = (piece, step, files) => {
     const clock = files.started
         ? ` The session started at ${files.started}, and the crew stops it after ${files.cap} minutes: check the clock (\`date -u\`) before giving up on time.`
         : "";
-    const used = files.usage
-        ? ` ${usageLine(files.usage)} as you start, and a hook tells you both again every ${USAGE_EVERY_MIN} minutes and as the 5-hour window passes ${MARKS.join("% and ")}%.`
+    // A vendor with no hook hears its windows once; the crew stops it at the last mark.
+    const used = !files.usage
+        ? ""
+        : files.vendor?.hook === false
+          ? ` ${usageLine(files.usage)} as you start. No hook repeats them: the crew stops the session itself as the 5-hour window passes ${MARKS[1]}%, so commit and push as you go.`
+          : ` ${usageLine(files.usage)} as you start, and a hook tells you both again every ${USAGE_EVERY_MIN} minutes and as the 5-hour window passes ${MARKS.join("% and ")}%.`;
+    // A crossing step that fell back to the vendor that did the work says so, and the PR says so.
+    const fell = files.sameVendor
+        ? ` This ${kind === "review" ? "review" : "step"} ran on the same vendor as the work it judges, because the other was over its line for six hours or couldn't sign in: say so in your summary${kind === "review" ? " and in the PR's description" : ""}.`
         : "";
     const parts = [
         `You are a Relay session for Sans Fiat, in GitHub Actions with no other context: one cold session ` +
             `doing one step of ${retro ? "retro" : "piece"} #${piece.number}, "${piece.title}". You are on its branch, ` +
-            `\`${step.meta.branch ?? branchOf(piece)}\`, and ${where}. This prompt holds how Relay works; the design and the code hold the rest.${clock}${used}`,
+            `\`${step.meta.branch ?? branchOf(piece)}\`, and ${where}. This prompt holds how Relay works; the design and the code hold the rest.${clock}${used}${fell}`,
     ];
     if (kind === "build") {
         if (!files.brief) throw new Error(`${specDir(piece)}/${id}.md is missing`);
@@ -181,6 +188,7 @@ export const stepPrompt = (piece, step, extra = {}) => {
         notes: piece.steps.find((s) => s.meta.id === "wait")?.meta.notes ?? null,
         started: new Date().toISOString(),
         cap: capOf(step.meta.id) / 60_000,
+        sameVendor: step.meta.sameVendor === true,
     };
     if (kind === "pick") {
         files.sides = {};

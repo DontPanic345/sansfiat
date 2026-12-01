@@ -2,7 +2,7 @@
 
 ## How Relay works
 
-A piece is an issue the owner agreed with Claude before it was opened, so what it says is decided.
+A piece is an issue the owner agreed with the owner's assistant before it was opened, so what it says is decided.
 Relay builds it as a run of steps, each a cold session like you, on the piece's branch. It runs
 in one of two shapes:
 
@@ -72,8 +72,8 @@ that is outside your step is a `fix` for the milestone's fixes piece, or a line 
   Chrome are installed. `engine/check.sh` runs every check CI runs on the engine.
   `engine/www/play.mjs` drives the page in headless Chrome.
 - The crew stops a session at its cap, which the top of this prompt gives. The top also gives
-  the usage windows as you start, and a hook repeats them every ten minutes and as the 5-hour
-  window passes 70% and 85%. At 85% stop: commit, push, write `result.json` and end. A session
+  the usage windows as you start and says how you hear them again. At 85% stop: commit, push,
+  write `result.json` and end. A session
   the window ends is cut off mid-step.
 - The session ends when your turn does. Take a helper's result before you end your turn, and
   never end on a message that says you are waiting: nothing comes after it.
