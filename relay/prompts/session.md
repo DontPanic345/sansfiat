@@ -12,7 +12,9 @@ in one of two shapes:
 - **Stepped**: **spec** plans the piece (a spec, a brief for each build, and `steps.json`);
   **spec-review** checks the plan by running things and fixes it; **build-1** to **build-n**
   each build what their brief says; **play**, when the piece's `Play:` line names a model, plays
-  the branch; **review** reviews the whole piece and gives the verdict.
+  the branch; **review** reviews the whole piece and gives the verdict. One build may be
+  twinned: it runs twice from the same commit on two branches, and a **pick** lands one version
+  or parts of both.
 
 When a milestone's pieces are built, a retro runs the same way, as `retro.md` says.
 

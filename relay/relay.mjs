@@ -191,12 +191,13 @@ export const stepRank = (id) => {
     if (id === "spec-review") return 1;
     if (id === "play") return 999;
     if (id === "review") return 1000;
-    const m = /^build-(\d+)$/.exec(id);
-    return m ? 1 + Number(m[1]) : 500;
+    const m = /^build-(\d+)(?:-(twin|pick))?$/.exec(id);
+    return m ? 1 + Number(m[1]) + ({ twin: 0.25, pick: 0.5 }[m[2]] ?? 0) : 500;
 };
 export const stepKind = (id) => {
     if (id === "wait") return "wait";
     if (RETRO_IDS.includes(id)) return "retro";
+    if (/^build-\d+-pick$/.test(id)) return "pick";
     return ["spec", "spec-review", "play", "review", "whole"].includes(id) ? id : "build";
 };
 // The steps whose `result.json` carries the merge verdict the crew acts on.
@@ -208,6 +209,41 @@ const sortSteps = (steps) => [...steps].sort((a, b) => stepRank(a.meta.id) - ste
 
 export const branchOf = (piece) => `relay/${piece.number}`;
 export const specDir = (piece) => `relay/specs/${piece.number}`;
+
+// A build step steps.json gives a `twin` runs twice from the same commit, on its own rung and on
+// its twin's, each on its own branch, and a pick on Opus medium lands one version, or parts of
+// both, on the piece's branch. `-a` and `-b` are all the pick sees.
+export const pairBranches = (piece, id) => [`${branchOf(piece)}-${id}-a`, `${branchOf(piece)}-${id}-b`];
+export const sideOf = (branch) => (branch.endsWith("-a") ? "A" : "B");
+
+// The twinned step, its twin and its pick, found by any of their ids.
+export const pairSteps = (steps, id) => {
+    const base = /^build-\d+/.exec(id)?.[0];
+    const find = (want) => steps.find((s) => s.meta.id === want);
+    const twin = base && find(`${base}-twin`);
+    if (!twin) return null;
+    return { ladder: find(base), twin, pick: find(`${base}-pick`) };
+};
+
+// What the pick's `chose` (A, B or both) means: which run won, and how much of each landed.
+export const pickOutcome = (pair, chose) => {
+    if (chose === "both") return { chose: "both", ladder: "part", twin: "part" };
+    const ladder = sideOf(pair.ladder.meta.branch) === chose;
+    return { chose: ladder ? "ladder" : "twin", ladder: ladder ? "all" : "none", twin: ladder ? "none" : "all" };
+};
+
+// Each twinned step followed by its twin and its pick. `coin` puts the step on `-a` or `-b`.
+export const twinSteps = (piece, steps, coin = Math.random) =>
+    steps.flatMap(({ twin, ...s }) => {
+        if (!twin) return [s];
+        const [a, b] = pairBranches(piece, s.id);
+        const [mine, its] = coin() < 0.5 ? [a, b] : [b, a];
+        return [
+            { ...s, branch: mine },
+            { ...s, id: `${s.id}-twin`, title: `${s.title} (twin)`, model: twin.model, effort: twin.effort, of: s.id, branch: its, why: `The twin of ${s.id}: ${twin.why}` },
+            { id: `${s.id}-pick`, title: `Pick between ${s.id}'s two versions`, model: "opus", effort: "medium", of: s.id, why: "Compares the two versions blind and lands one, or parts of both." },
+        ];
+    });
 
 // steps.json's steps as the crew makes them: the play step goes in before the review.
 export const planSteps = (steps, play) => {
@@ -248,7 +284,15 @@ export const checkSteps = (text, builds = 1) => {
         if (s.id !== "review" && !PARTS.includes(s.part)) return { error: `${s.id}: part must be one of ${PARTS.join(", ")}` };
         if (!s.title) return { error: `${s.id}: no title` };
         if (!s.why) return { error: `${s.id}: no why for its model and effort` };
+        if (s.twin != null) {
+            const t = s.twin;
+            if (s.id === "review") return { error: "review: only a build step has a twin" };
+            if (!MODELS.includes(t.model) || !EFFORTS.includes(t.effort)) return { error: `${s.id}: its twin needs a model and an effort` };
+            if (t.model === s.model && t.effort === s.effort) return { error: `${s.id}: its twin runs on its own rung` };
+            if (!t.why) return { error: `${s.id}: no why for its twin` };
+        }
     }
+    if (steps.filter((s) => s.twin != null).length > 1) return { error: "only one build step has a twin" };
     return { steps };
 };
 
@@ -260,6 +304,9 @@ export const checkDone = (kind, result, stepsError) => {
     if (kind === "whole") {
         if (!stepsError) return { result, handed: true };
         return { result: { status: "pending", note: `You reported done, but a whole step hands on to the review, and steps.json can't be read: ${stepsError}.` }, handed: false };
+    }
+    if (kind === "pick" && !["A", "B", "both"].includes(result.chose)) {
+        return { result: { status: "pending", note: 'You reported done without `chose`: result.json needs `"chose": "A"`, `"B"` or `"both"`.' }, handed: false };
     }
     if (VERDICTS.includes(kind) && typeof result.merge !== "boolean") {
         return { result: { status: "pending", note: 'You reported done without `merge`: result.json needs `"merge": true` or `false`.' }, handed: false };
@@ -367,6 +414,7 @@ export const PROMPTS_FOR = {
     spec: ["spec"],
     "spec-review": ["spec-review", "spec"],
     build: ["build"],
+    pick: ["pick"],
     play: ["play", "players/player", "players/judge"],
     review: ["review", "players/judge"],
     whole: ["whole"],
@@ -384,11 +432,13 @@ export const promptPath = (name) => (name.includes("/") ? `relay/${name}.md` : `
 // docs/design/), `diffStat` (review only), `lastSpec` (spec only: the folder of the latest
 // other piece's spec, or null), `notes` (the retro's game step: the owner's notes, or null),
 // `started` and `cap` (when the session started, and the minutes it may run), `usage` (the
-// windows as the session starts, or null) and `ideas` (the milestone's open ideas, or null).
+// windows as the session starts, or null), `ideas` (the milestone's open ideas, or null) and
+// `sides` (pick only: A's and B's diff stats against the piece's branch).
 export const sessionPrompt = (piece, step, files) => {
     const kind = stepKind(step.meta.id);
     const retro = kind === "retro";
-    const id = step.meta.id;
+    // A twin is told it's the step it twins, so the two versions can't be told apart.
+    const id = kind === "pick" ? step.meta.id : step.meta.of ?? step.meta.id;
     const where = retro ? `the milestone's retro files live in \`${retroDir(piece)}/\`` : `its spec lives in \`${specDir(piece)}/\``;
     const clock = files.started
         ? ` The session started at ${files.started}, and the crew stops it after ${files.cap} minutes: check the clock (\`date -u\`) before giving up on time.`
@@ -399,11 +449,28 @@ export const sessionPrompt = (piece, step, files) => {
     const parts = [
         `You are a Relay session for Sans Fiat, in GitHub Actions with no other context: one cold session ` +
             `doing one step of ${retro ? "retro" : "piece"} #${piece.number}, "${piece.title}". You are on its branch, ` +
-            `\`${branchOf(piece)}\`, and ${where}. This prompt holds how Relay works; the design and the code hold the rest.${clock}${used}`,
+            `\`${step.meta.branch ?? branchOf(piece)}\`, and ${where}. This prompt holds how Relay works; the design and the code hold the rest.${clock}${used}`,
     ];
     if (kind === "build") {
         if (!files.brief) throw new Error(`${specDir(piece)}/${id}.md is missing`);
         parts.push(atLevel(files.brief.trim(), 1));
+    } else if (kind === "pick") {
+        const pair = pairSteps(piece.steps, step.meta.id);
+        const [a, b] = pairBranches(piece, step.meta.of);
+        parts.push(
+            `# Your step: #${piece.number} ${step.meta.id}\n\nTwo sessions built \`${step.meta.of}\` from the same commit: version A on \`${a}\` and ` +
+                `version B on \`${b}\`. Pick between them, as the Pick step below says, and land the result on \`${branchOf(piece)}\`.`,
+        );
+        if (files.brief) parts.push(`# The brief both versions built\n\n${atLevel(files.brief.trim(), 2)}`);
+        for (const s of [pair.ladder, pair.twin].sort((x, y) => sideOf(x.meta.branch).localeCompare(sideOf(y.meta.branch)))) {
+            const side = sideOf(s.meta.branch);
+            const decided = (s.meta.decisions ?? []).map((d) => `\n- Decided: ${d.decision}${d.why ? ` (${d.why})` : ""}`).join("");
+            const ideas = ideaList(s.meta.ideas);
+            parts.push(
+                `# Version ${side}\n\n${s.meta.summary ?? "No summary."}${decided}${ideas ? `\n\nIdeas, not built:\n${ideas}` : ""}\n\n` +
+                    `\`\`\`\n${(files.sides?.[side] ?? "").trim()}\n\`\`\``,
+            );
+        }
     } else if (retro) {
         const s = RETRO_STEPS.find((r) => r.id === step.meta.id);
         parts.push(`# Your step: #${piece.number} ${step.meta.id}\n\n${s.title}, as \`retro.md\` says for the \`${s.id}\` step. The retro:`);
@@ -424,7 +491,7 @@ export const sessionPrompt = (piece, step, files) => {
             whole: "Plan and build this whole piece in this one session, then hand it to the review",
         }[kind];
         const like = kind === "spec" && files.lastSpec ? ` Write \`spec.md\` and the briefs as \`${files.lastSpec}/\` did.` : "";
-        parts.push(`# Your step: #${piece.number} ${step.meta.id}\n\n${what}, as agreed with the owner.${like} The piece:`);
+        parts.push(`# Your step: #${piece.number} ${id}\n\n${what}, as agreed with the owner.${like} The piece:`);
         parts.push(atLevel(`# The piece\n\n${piece.body.trim()}`));
     }
     if (step.meta.note) parts.push(`# The last attempt didn't finish\n\nPick up from here.\n\n${step.meta.note}`);
@@ -434,7 +501,7 @@ export const sessionPrompt = (piece, step, files) => {
                 `\`${id}\`, only: a later step is another session's, even if the reply says to carry on.\n\n"""${step.meta.reply}"""`,
         );
     }
-    if (!["build", "play", "retro"].includes(kind)) {
+    if (!["build", "pick", "play", "retro"].includes(kind)) {
         const named = Object.entries(files.design ?? {});
         const builds = named.length
             ? named.map(([f, text]) => `## \`${f}\`\n\n${text ? atLevel(text.trim(), 3) : "That file doesn't exist yet."}`).join("\n\n")
@@ -456,7 +523,8 @@ export const sessionPrompt = (piece, step, files) => {
         parts.push(`# The milestone's open ideas\n\n${what}\n\n${files.ideas}`);
     }
     // The player plays as a player: the piece says what is new, and how it was built isn't its to know.
-    const done = kind === "play" ? [] : sortSteps(piece.steps).filter((s) => s.state === "closed" && s.meta.summary);
+    // The two versions of a twinned step stay apart; the pick's summary says what landed.
+    const done = kind === "play" ? [] : sortSteps(piece.steps).filter((s) => s.state === "closed" && s.meta.summary && !s.meta.branch);
     if (done.length) parts.push(`# This piece so far\n\n${done.map(soFar).join("\n")}`);
     for (const name of [...promptsFor(step.meta.id), "session"]) {
         if (files.prompts[name]) parts.push(atLevel(files.prompts[name].trim(), 1));
@@ -525,7 +593,7 @@ export const withStatus = (body, line) => (STATUS.test(body ?? "") ? body.replac
 export const stepBody = (piece, s, { brief, pr } = {}) => {
     const blob = `https://github.com/${GH_REPO}/blob/${branchOf(piece)}/${specDir(piece)}`;
     const on = `**${s.model} ${s.effort}**${s.points != null ? `, ${s.points} points` : ""}${s.part ? `, ${s.part}` : ""}`;
-    const links = [`Piece #${piece.number}`, ...(pr ? [`PR #${pr}`] : []), `[spec.md](${blob}/spec.md)`, ...(brief ? [`[the brief](${blob}/${s.id}.md)`] : [])];
+    const links = [`Piece #${piece.number}`, ...(pr ? [`PR #${pr}`] : []), `[spec.md](${blob}/spec.md)`, ...(brief ? [`[the brief](${blob}/${s.of ?? s.id}.md)`] : [])];
     const parts = [`**Status:** ready`, `Step \`${s.id}\` on ${on}. ${s.why ?? ""}`.trim(), links.join(" · ")];
     if (brief) {
         const text = brief.trim();
@@ -544,6 +612,13 @@ export const sortFindings = (result, { retro = false, milestone = null } = {}) =
 };
 
 // A finding as a line of the fixes piece or of the ideas issue.
+// Ideas as a list, for the pick to read beside each version.
+export const ideaList = (ideas) =>
+    (Array.isArray(ideas) ? ideas : [])
+        .filter((i) => i?.title)
+        .map((i) => `- **${i.title}**${i.body ? `: ${i.body}` : ""}`)
+        .join("\n");
+
 export const findingText = (i, from) => `**${i.title}**${i.body ? `: ${i.body}` : ""}${i.repro ? ` Repro: ${i.repro}` : ""} (${from})`;
 
 // The one issue that holds a milestone's ideas, a line each, ticked when a piece takes one.
@@ -722,7 +797,8 @@ export const stepsTable = (steps) => {
         "|---|---|---|---|---|---|---|---|---|---|---|",
         ...sorted.map((s) => {
             const m = s.meta;
-            const state = s.state === "closed" ? (s.stateReason === "not_planned" ? "skipped" : "done") : m.status ?? "pending";
+            const landed = m.chose ? `, chose ${m.chose}` : m.picked ? `, ${m.picked} landed` : "";
+            const state = s.state === "closed" ? (s.stateReason === "not_planned" ? "skipped" : `done${landed}`) : m.status ?? "pending";
             return `| #${s.number} ${m.id} | ${state} | ${m.part ?? ""} | ${m.model} | ${m.effort} | ${num(m.points)} | ${m.sessions ?? m.attempts ?? 0} | ${num(m.cost, dollars)} | ${num(m.minutes, Math.round)} | ${num(m.fiveHour)} | ${num(m.weekly)} |`;
         }),
         "",
@@ -978,6 +1054,25 @@ const checkoutPiece = (piece) => {
     return branch;
 };
 
+// Checks out the branch a step runs on. The first of a twinned step's two runs makes both its
+// branches from the piece's branch, so both start from the same commit.
+const checkoutStep = (piece, step) => {
+    const branch = checkoutPiece(piece);
+    const own = step.meta.branch;
+    if (!own) return branch;
+    for (const b of pairBranches(piece, step.meta.of ?? step.meta.id)) {
+        try {
+            git("fetch", "-q", "origin", b);
+        } catch {
+            git("push", "-q", "origin", `origin/${branch}:refs/heads/${b}`);
+            git("fetch", "-q", "origin", b);
+        }
+    }
+    git("checkout", "-q", "-B", own, `origin/${own}`);
+    git("branch", "-q", "-u", `origin/${own}`);
+    return own;
+};
+
 // Whatever the session left behind: unpushed commits are pushed if they rebase cleanly. What
 // is uncommitted is committed under `keep`, the commit's message, so an unfinished step's next
 // attempt starts from it; without `keep` it is dropped. Returns whether it kept anything. The
@@ -1033,6 +1128,13 @@ const setUpIdentity = async () => {
     git("config", "user.email", `${bot.id}+sansfiat-relay[bot]@users.noreply.github.com`);
 };
 
+// The hook tells the session its usage windows as it works (usage-hook.mjs). A twinned step's
+// runs commit without the co-author trailer, since the pick reads both branches blind.
+const sessionSettings = (step) => ({
+    hooks: { PostToolUse: [{ hooks: [{ type: "command", command: `node "${path.join(HERE, "usage-hook.mjs")}"`, timeout: 20 }] }] },
+    ...(step.meta.branch ? { attribution: { commit: "", pr: "" }, includeCoAuthoredBy: false } : {}),
+});
+
 // The prompt goes on stdin and is saved beside the transcript.
 const runSession = (piece, step, prompt) =>
     new Promise((resolve) => {
@@ -1059,8 +1161,7 @@ const runSession = (piece, step, prompt) =>
                 "--permission-mode", "auto",
                 "--output-format", "stream-json",
                 "--verbose",
-                // The hook tells the session its usage windows as it works (usage-hook.mjs).
-                "--settings", JSON.stringify({ hooks: { PostToolUse: [{ hooks: [{ type: "command", command: `node "${path.join(HERE, "usage-hook.mjs")}"`, timeout: 20 }] }] } }),
+                "--settings", JSON.stringify(sessionSettings(step)),
             ],
             { cwd: REPO, env, shell: false, stdio: ["pipe", "pipe", "pipe"] },
         );
@@ -1144,7 +1245,7 @@ const stepPrompt = (piece, step, extra = {}) => {
     const files = {
         prompts,
         ...extra,
-        brief: readRepo(`${specDir(piece)}/${step.meta.id}.md`),
+        brief: readRepo(`${specDir(piece)}/${step.meta.of ?? step.meta.id}.md`),
         spec: readRepo(`${specDir(piece)}/spec.md`),
         design: Object.fromEntries(designPaths(piece.body).map((f) => [f, readRepo(f)])),
         designFiles: fs.existsSync(designDir) ? fs.readdirSync(designDir).map((f) => `docs/design/${f}`) : [],
@@ -1154,6 +1255,13 @@ const stepPrompt = (piece, step, extra = {}) => {
         started: new Date().toISOString(),
         cap: capOf(step.meta.id) / 60_000,
     };
+    if (kind === "pick") {
+        files.sides = {};
+        for (const b of pairBranches(piece, step.meta.of)) {
+            git("fetch", "-q", "origin", b);
+            files.sides[sideOf(b)] = git("diff", "--stat=120", `HEAD...origin/${b}`);
+        }
+    }
     return sessionPrompt(piece, step, files);
 };
 
@@ -1167,8 +1275,8 @@ const findPr = async (piece) => {
 // A step's issue, with its brief as it is on the branch now.
 const createStep = async (piece, s) => {
     const meta = { id: s.id, model: s.model, effort: s.effort, why: s.why ?? "", attempts: 0, status: "pending" };
-    for (const k of ["points", "part"]) if (s[k] != null) meta[k] = s[k];
-    const brief = stepKind(s.id) === "build" ? readRepo(`${specDir(piece)}/${s.id}.md`) : null;
+    for (const k of ["points", "part", "of", "branch"]) if (s[k] != null) meta[k] = s[k];
+    const brief = stepKind(s.id) === "build" ? readRepo(`${specDir(piece)}/${s.of ?? s.id}.md`) : null;
     const pr = (await findPr(piece))?.number;
     const issue = await github("POST", "/issues", {
         title: `#${piece.number} ${s.id}: ${s.title}`,
@@ -1234,11 +1342,27 @@ const plan = async (piece) => {
         log(`#${piece.number}: ${error}; ${review.meta.id} runs again`);
         return;
     }
-    for (const s of planSteps(steps, playChoice(piece.body))) await createStep(piece, s);
+    for (const s of planSteps(twinSteps(piece, steps), playChoice(piece.body))) await createStep(piece, s);
     await setStatus(piece, "Building");
 };
 
+// The other run of a twinned step, when `step` is one of its two.
+const partnerOf = (piece, step) => {
+    const pair = step.meta.branch && pairSteps(piece.steps, step.meta.id);
+    if (!pair) return null;
+    return [pair.ladder, pair.twin].find((s) => s && s.number !== step.number) ?? null;
+};
+
+// A blocker on either run of a twinned step blocks both, so the owner's reply reaches both.
 const blockStep = async (piece, step, why) => {
+    const partner = partnerOf(piece, step);
+    if (partner && partner.meta.status !== "blocked") {
+        if (partner.state === "closed") await github("PATCH", `/issues/${partner.number}`, { state: "open" });
+        partner.state = "open";
+        partner.body = withStatus(partner.body, `blocked with ${step.meta.id}: ${why}`);
+        await saveMeta(partner, { ...partner.meta, status: "blocked" });
+        await setBoard(partner.nodeId, { Status: "Waiting" });
+    }
     await addLabel(piece.number, "waiting");
     await askOwner(piece.number);
     await comment(
@@ -1307,7 +1431,10 @@ const afterStep = async (piece, step, result) => {
         const tree = `https://github.com/${GH_REPO}/tree/${branchOf(piece)}/${specDir(piece)}`;
         await comment(piece.number, `📎 The PR is #${pr.number}, a draft until its verdict, and the spec is in [\`${specDir(piece)}/\`](${tree}).`);
     }
+    // A twinned step's runs file their findings after the pick, for the versions that landed.
+    if (step.meta.branch) return;
     await fileFindings(piece, step, result);
+    if (kind === "pick") await afterPick(piece, step, result.chose);
     if (kind === "spec" || kind === "spec-review" || step.meta.handed) await plan(await loadPiece(piece.number));
     else if (step.meta.id === "proposal") {
         await markReady(pr);
@@ -1331,6 +1458,18 @@ const afterStep = async (piece, step, result) => {
             await askOwner(piece.number);
             await setStatus(piece, "Review", "your merge");
         }
+    }
+};
+
+// After the pick: each run of the twinned step records how much of it landed, and files its
+// findings if any of it landed.
+const afterPick = async (piece, pick, chose) => {
+    const pair = pairSteps((await loadPiece(piece.number)).steps, pick.meta.id);
+    const outcome = pickOutcome(pair, chose);
+    for (const which of ["ladder", "twin"]) {
+        const s = pair[which];
+        await saveMeta(s, { ...s.meta, picked: outcome[which] });
+        if (outcome[which] !== "none") await fileFindings(piece, s, { ideas: s.meta.ideas, took: s.meta.took });
     }
 };
 
@@ -1454,7 +1593,7 @@ const endWait = async (piece, step) => {
 // `refused` when the session couldn't start as asked.
 // `before` is the usage the crew paced on, so the step's points are the rise from it.
 const runStep = async (piece, step, before) => {
-    const branch = checkoutPiece(piece);
+    const branch = checkoutStep(piece, step);
     const tracked = git("ls-files", "relay/runs");
     if (tracked) {
         throw Object.assign(new Error(`#${piece.number}'s branch tracks ${tracked.split("\n").join(", ")}; \`git rm --cached\` it before a session runs`), { refused: true });
@@ -1526,6 +1665,12 @@ const runStep = async (piece, step, before) => {
     meta.context = stats.context;
     meta.compactions = (step.meta.compactions ?? 0) + stats.compactions;
     meta.cli = cliVersion();
+    if (outcome === "done" && meta.branch) {
+        // Filed after the pick, for the versions that landed.
+        meta.ideas = [...(Array.isArray(result.ideas) ? result.ideas : []), ...(Array.isArray(result.findings) ? result.findings : [])].filter((i) => i?.title);
+        meta.took = Array.isArray(result.took) ? result.took : [];
+    }
+    if (outcome === "done" && kind === "pick") meta.chose = pickOutcome(pairSteps(piece.steps, meta.id), result.chose).chose;
     step.body = withStatus(step.body, statusLine(meta, outcome, outcome === "blocked" ? `${why} (see #${piece.number})` : meta.note));
     await saveMeta(step, meta);
     await setBoard(step.nodeId, {
@@ -1685,13 +1830,18 @@ const report = async () => comment(await logIssue(), `⚠️ ${process.argv.slic
 const findStep = (piece, id) => piece.steps.find((s) => s.meta.id === id && s.state === "open");
 
 // The owner's reply on a piece with a blocked step goes to that step's next session.
+// Both runs of a twinned step were blocked together, so both get it.
 const unblock = async (piece, step, reply) => {
-    const meta = { ...step.meta, status: "pending", attempts: 0 };
-    if (reply) meta.reply = reply;
-    delete meta.note;
-    step.body = withStatus(step.body, reply ? "ready, with your reply" : "ready, retrying");
-    await saveMeta(step, meta);
-    if (!piece.steps.some((s) => s !== step && s.state === "open" && s.meta.status === "blocked")) await stopWaiting(piece.number);
+    const partner = partnerOf(piece, step);
+    const both = [step, ...(partner?.state === "open" && partner.meta.status === "blocked" ? [partner] : [])];
+    for (const s of both) {
+        const meta = { ...s.meta, status: "pending", attempts: 0 };
+        if (reply) meta.reply = reply;
+        delete meta.note;
+        s.body = withStatus(s.body, reply ? "ready, with your reply" : "ready, retrying");
+        await saveMeta(s, meta);
+    }
+    if (!piece.steps.some((s) => !both.includes(s) && s.state === "open" && s.meta.status === "blocked")) await stopWaiting(piece.number);
     await setStatus(piece, "Building");
 };
 

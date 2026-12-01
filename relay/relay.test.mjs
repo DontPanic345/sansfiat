@@ -58,6 +58,11 @@ import {
     stopOf,
     WHOLE_STOP,
     hitLimit,
+    twinSteps,
+    pairBranches,
+    pairSteps,
+    pickOutcome,
+    sideOf,
     withIdeas,
     tickIdeas,
     openIdeas,
@@ -607,4 +612,97 @@ test("a session stopped by the usage limit, or by itself past the window's last 
     assert.equal(freeStop({ limited: false, exitOk: true, result: pending, after: { session: 60 } }), null);
     assert.equal(freeStop({ limited: false, exitOk: false, result: pending, after: { session: 90 } }), null);
     assert.equal(freeStop({ limited: false, exitOk: true, result: { status: "blocked" }, after: { session: 90 } }), null);
+});
+
+const twinned = [
+    { id: "build-1", title: "Easel", part: "easel", model: "sonnet", effort: "medium", points: 6, why: "w1" },
+    { id: "build-2", title: "Canvas", part: "canvas", model: "opus", effort: "low", points: 9, why: "w2", twin: { model: "opus", effort: "medium", why: "does low hold up?" } },
+    { id: "review", title: "Review the piece", model: "opus", effort: "medium", why: "w3" },
+];
+
+test("steps.json may twin one build step on another rung", () => {
+    const s = (id, extra = {}) => ({ id, title: "t", model: "opus", effort: "low", points: 9, part: "canvas", why: "w", ...extra });
+    const json = (...steps) => JSON.stringify([...steps, { id: "review", title: "r", model: "opus", effort: "medium", why: "w" }]);
+    const twin = { model: "opus", effort: "medium", why: "w" };
+    assert.ok(checkSteps(json(s("build-1", { twin }))).steps);
+    assert.match(checkSteps(json(s("build-1", { twin: { ...twin, model: "gpt" } }))).error, /twin needs/);
+    assert.match(checkSteps(json(s("build-1", { twin: { ...twin, effort: "low" } }))).error, /own rung/);
+    assert.match(checkSteps(json(s("build-1", { twin: { ...twin, why: "" } }))).error, /why for its twin/);
+    assert.match(checkSteps(json(s("build-1", { twin }), s("build-2", { twin }))).error, /only one/);
+});
+
+test("the crew twins the step steps.json names and adds its pick, then play before the review", () => {
+    const p = piece(9, []);
+    const made = planSteps(twinSteps(p, twinned, () => 0.9), { model: "sonnet", effort: "medium", why: "sonnet" });
+    assert.deepEqual(made.map((s) => s.id), ["build-1", "build-2", "build-2-twin", "build-2-pick", "play", "review"]);
+    const [first, ladder, twin, pick] = made;
+    assert.equal(first.branch, undefined);
+    assert.deepEqual(pairBranches(p, "build-2"), ["relay/9-build-2-a", "relay/9-build-2-b"]);
+    assert.deepEqual([ladder.model, ladder.effort, ladder.branch, ladder.twin], ["opus", "low", "relay/9-build-2-b", undefined]);
+    assert.deepEqual([twin.model, twin.effort, twin.branch, twin.of, twin.part, twin.points], ["opus", "medium", "relay/9-build-2-a", "build-2", "canvas", 9]);
+    assert.match(twin.why, /does low hold up/);
+    assert.deepEqual([pick.model, pick.effort, pick.of, pick.branch], ["opus", "medium", "build-2", undefined]);
+    assert.equal(twinSteps(p, twinned, () => 0.1)[1].branch, "relay/9-build-2-a");
+    assert.deepEqual(made.map((s) => s.id).sort((a, b) => stepRank(a) - stepRank(b)), made.map((s) => s.id));
+    assert.deepEqual(["build-2-twin", "build-2-pick"].map(stepKind), ["build", "pick"]);
+});
+
+test("the pick's choice reads back as which run won and how much of each landed", () => {
+    const steps = [step("build-2", "closed", { branch: "relay/9-build-2-b" }), step("build-2-twin", "closed", { branch: "relay/9-build-2-a", of: "build-2" }), step("build-2-pick")];
+    const pair = pairSteps(steps, "build-2-pick");
+    assert.equal(pair.ladder.meta.id, "build-2");
+    assert.equal(pairSteps(steps, "build-2").twin.meta.id, "build-2-twin");
+    assert.equal(pairSteps(steps, "build-1"), null);
+    assert.equal(sideOf("relay/9-build-2-a"), "A");
+    assert.deepEqual(pickOutcome(pair, "A"), { chose: "twin", ladder: "none", twin: "all" });
+    assert.deepEqual(pickOutcome(pair, "B"), { chose: "ladder", ladder: "all", twin: "none" });
+    assert.deepEqual(pickOutcome(pair, "both"), { chose: "both", ladder: "part", twin: "part" });
+    assert.equal(checkDone("pick", { status: "done" }, null).result.status, "pending");
+    assert.equal(checkDone("pick", { status: "done", chose: "both" }, null).result.status, "done");
+});
+
+test("a twin is told it's the step it twins, on its own branch, and sees neither run's summary", () => {
+    const p = piece(9, [], [
+        step("build-1", "closed", { summary: "Built the easel." }),
+        step("build-2", "closed", { summary: "Painted on Opus low.", branch: "relay/9-build-2-b" }),
+    ]);
+    const twin = step("build-2-twin", "open", { of: "build-2", branch: "relay/9-build-2-a", reply: "Use 0.5" });
+    const text = sessionPrompt(p, twin, files({ brief: "# build-2: Canvas\n\nPaint." }));
+    assert.match(text, /on its branch, `relay\/9-build-2-a`/);
+    assert.match(text, /# build-2: Canvas/);
+    assert.match(text, /this step, `build-2`, only/);
+    assert.doesNotMatch(text, /twin/);
+    assert.match(text, /Built the easel/);
+    assert.doesNotMatch(text, /Painted on Opus low/);
+});
+
+test("a pick session gets the brief and both versions as A and B, and no design", () => {
+    const p = piece(9, [], [
+        step("build-1", "closed", { summary: "Built the easel." }),
+        step("build-2", "closed", { summary: "Painted it one way.", branch: "relay/9-build-2-b", decisions: [{ decision: "Rivers flow east", why: "" }] }),
+        step("build-2-twin", "closed", { summary: "Painted it another.", branch: "relay/9-build-2-a", of: "build-2", ideas: [{ title: "Ports" }] }),
+    ]);
+    const prompts = { ...files().prompts, pick: "# Pick step" };
+    const text = sessionPrompt(p, step("build-2-pick", "open", { of: "build-2" }), files({ prompts, brief: "# build-2: Canvas\n\nPaint.", sides: { A: " a.rs | 3 +", B: " b.rs | 9 +" } }));
+    assert.match(text, /version A on `relay\/9-build-2-a` and version B on `relay\/9-build-2-b`/);
+    assert.match(text, /land the result on `relay\/9`/);
+    assert.match(text, /# The brief both versions built\n\n## build-2: Canvas/);
+    assert.match(text, /# Version A\n\nPainted it another\.\n\nIdeas, not built:\n- \*\*Ports\*\*\n\n```\na\.rs \| 3 \+/);
+    assert.match(text, /# Version B\n\nPainted it one way\.\n- Decided: Rivers flow east\n\n```\nb\.rs \| 9 \+/);
+    assert.ok(text.indexOf("# Version A") < text.indexOf("# Version B"));
+    assert.doesNotMatch(text, /\bopus\b|\blow\b|twin|Rivers run downhill/i);
+    assert.match(text, /Built the easel/);
+    assert.match(text, /# Pick step/);
+});
+
+test("the steps table says what each run landed and what the pick chose", () => {
+    const table = stepsTable([
+        { ...step("build-2", "closed", { branch: "relay/9-build-2-b", picked: "none", cost: 2 }), stateReason: "completed" },
+        { ...step("build-2-twin", "closed", { branch: "relay/9-build-2-a", picked: "all", cost: 1 }), stateReason: "completed" },
+        { ...step("build-2-pick", "closed", { chose: "twin", cost: 1 }), stateReason: "completed" },
+    ]);
+    assert.match(table, /\| #100 build-2 \| done, none landed \|/);
+    assert.match(table, /\| #100 build-2-twin \| done, all landed \|/);
+    assert.match(table, /\| #100 build-2-pick \| done, chose twin \|/);
+    assert.match(table, /\$4\.00 at list price so far\./);
 });

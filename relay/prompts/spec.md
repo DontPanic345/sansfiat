@@ -155,6 +155,15 @@ Your prompt lists the milestone's open ideas, and `relay/specs/` holds the last 
 `notes.md`. Take into this piece each one that is obvious to do within its goal, and name the
 ideas you took under `took` in `result.json`. Leave the rest.
 
+## The twin and the pick: an M6 experiment
+
+You may give one build step a `twin`: a model, an effort and a why. The crew runs the step twice
+from the same commit, on its rung and on the twin's, each on its own branch, and a `pick`
+compares both blind and lands one, or parts of both, before the next step runs. The twin's rung
+is the question, and its `why` says what you expect each version to do. Write the brief to serve
+both as written, and name in its proof the runs, seeds and control each version reports, so the
+pick can read them side by side.
+
 ## A test's time
 
 A test a build adds runs in seconds. A proof that needs a whole game on a retro map is a sweep
