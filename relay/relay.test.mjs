@@ -5,49 +5,45 @@ import path from "node:path";
 import { test } from "node:test";
 import { crossed, due, fromFile, say } from "./usage-hook.mjs";
 import {
+    redact,
+    BOT,
+} from "./base.mjs";
+import {
+    dollars,
+    pace,
+    usagePoints,
+    waitingOn,
+    WHOLE_STOP,
+    usageReport,
+} from "./pace.mjs";
+import {
     afterOf,
-    applyModel,
     applyResult,
     atLevel,
     checkSteps,
     checksGreen,
     designPaths,
-    dollars,
     holdReason,
-    initProblem,
     nextWork,
-    pace,
-    parseCommand,
     pieceAction,
     pieceField,
     readMeta,
     readResult,
-    redact,
-    sessionPrompt,
-    sessionStats,
     specChoice,
     specReviewChoice,
     statusLine,
     stepBody,
     stepsTable,
-    usagePoints,
-    waitingOn,
     playChoice,
     stepRank,
     stepKind,
     waitOver,
     RETRO_STEPS,
     RETRO_WAIT_MS,
-    BOT,
-    sortFindings,
-    findingText,
     withTable,
-    parseProposal,
-    withNumbers,
     waitsFor,
     retroBody,
     milestoneTag,
-    promptPath,
     withStatus,
     writeMeta,
     planSteps,
@@ -56,24 +52,44 @@ import {
     freeStop,
     capOf,
     stopOf,
-    WHOLE_STOP,
-    hitLimit,
     specSteps,
     pickVerdict,
     pairBranches,
     pairSteps,
     pickOutcome,
     sideOf,
+} from "./steps.mjs";
+import {
+    sessionPrompt,
+    promptPath,
+} from "./prompt.mjs";
+import {
+    sortFindings,
+    findingText,
+    parseProposal,
+    withNumbers,
     withIdeas,
     tickIdeas,
     openIdeas,
     allIdeas,
-    mergePr,
-    barredTools,
     settledIdeas,
-    usageReport,
+} from "./ideas.mjs";
+import {
     logTitle,
-} from "./relay.mjs";
+} from "./github.mjs";
+import {
+    initProblem,
+    sessionStats,
+    hitLimit,
+    barredTools,
+} from "./session.mjs";
+import {
+    mergePr,
+} from "./transitions.mjs";
+import {
+    applyModel,
+    parseCommand,
+} from "./events.mjs";
 
 const resets = new Date("2026-10-17T09:00:00Z");
 const day = (n) => new Date(resets.getTime() - 7 * 86400_000 + (n - 1) * 86400_000 + 3600_000);

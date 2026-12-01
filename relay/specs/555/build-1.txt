@@ -1,0 +1,37 @@
+$ git show origin/main:relay/relay.mjs > /tmp/old-relay.mjs && node relay/specs/555/moved.mjs /tmp/old-relay.mjs relay/relay.mjs relay/{base,pace,steps,prompt,ideas,github,board,git,session,transitions,commands,events}.mjs
+197 statements, 13 files: moved byte for byte
+exit 0
+
+$ node --test relay/*.test.mjs
+ℹ tests 60
+ℹ pass 60
+ℹ fail 0
+
+$ diff <(git show origin/main:relay/relay.test.mjs | sed -n '/^const resets/,$p') <(sed -n '/^const resets/,$p' relay/relay.test.mjs)
+(no output above = identical); exit 0
+
+$ node relay/relay.mjs; echo $?
+Usage: node relay/relay.mjs <run|status|event|report <message>>
+2
+
+$ wc -l relay/*.mjs
+    51 relay/base.mjs
+    90 relay/board.mjs
+   148 relay/commands.mjs
+   161 relay/events.mjs
+    92 relay/git.mjs
+   115 relay/github.mjs
+   110 relay/ideas.mjs
+    71 relay/pace.mjs
+   193 relay/prompt.mjs
+    45 relay/relay.mjs
+   735 relay/relay.test.mjs
+   177 relay/session.mjs
+   459 relay/steps.mjs
+    59 relay/token.mjs
+    16 relay/token.test.mjs
+   455 relay/transitions.mjs
+    61 relay/usage-hook.mjs
+   118 relay/usage.mjs
+    46 relay/usage.test.mjs
+  3202 total
