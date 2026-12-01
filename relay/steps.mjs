@@ -404,9 +404,11 @@ const clip = (text, n) => (text.length > n ? `${text.slice(0, n - 1)}…` : text
 // `said` is the session's last message, which stands in for a note it didn't write.
 // Why a session that ended unfinished costs its step no attempt, or null: the usage limit ended it
 // ("limit"), or it stopped itself as the hook told it to when the 5-hour window passed its last
-// mark ("window"). Neither is the step's doing.
-export const freeStop = ({ limited, exitOk, result, after }) => {
+// mark, or the crew stopped a session with no hook there (`stopped: "window"`): "window".
+// Neither is the step's doing.
+export const freeStop = ({ limited, exitOk, result, after, stopped = null }) => {
     if (limited) return "limit";
+    if (stopped === "window") return "window";
     if (exitOk && result?.status === "pending" && (after?.session ?? 0) >= MARKS[1]) return "window";
     return null;
 };

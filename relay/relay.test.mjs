@@ -82,7 +82,7 @@ import {
     sessionStats,
     hitLimit,
     barredTools,
-} from "./session.mjs";
+} from "./vendors/claude.mjs";
 import {
     mergePr,
 } from "./transitions.mjs";

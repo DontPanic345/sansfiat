@@ -48,13 +48,17 @@ const dispatchWait = (until) =>
         process.env.DISPATCH_TOKEN,
     );
 
-// The crew's own code at a ref: the blob of each module it loads.
-const crewCode = (ref) =>
-    git("ls-tree", ref, "relay/")
+// The crew's own code in `git ls-tree -r` lines: the blob of each module it loads and of each
+// vendor's file (prices included), not tests, fixtures, specs or runs.
+export const crewFiles = (lines) =>
+    lines
         .split("\n")
-        .filter((l) => /\.mjs$/.test(l) && !/\.test\.mjs$/.test(l))
-        .map((l) => l.split(/\s+/)[2])
+        .map((l) => l.split("\t"))
+        .filter(([, p]) => p && (/^relay\/[^/]+\.mjs$/.test(p) || /^relay\/vendors\/[^/]+$/.test(p)) && !/\.test\.mjs$/.test(p))
+        .map(([meta]) => meta.split(/\s+/)[2])
         .join(" ");
+
+const crewCode = (ref) => crewFiles(git("ls-tree", "-r", ref, "relay/"));
 
 // Runs steps until something stops it, and says why. The usage read after one step paces the
 // next, so each step boundary costs one probe. A crew whose code main has moved past hands

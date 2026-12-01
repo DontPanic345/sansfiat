@@ -11,7 +11,9 @@ import { sortFindings, findingText, ideasTitle, IDEAS_BODY, withIdeas, tickIdeas
 import { logTitle, github, graphql, comment, addLabel, askOwner, allPages, loadPiece, saveMeta, closeStep } from "./github.mjs";
 import { setBoard, setStatus } from "./board.mjs";
 import { git, checkoutPiece, checkoutStep, tidyUp } from "./git.mjs";
-import { cliVersion, writeTokenFile, runSession } from "./session.mjs";
+import { writeTokenFile, runSession } from "./session.mjs";
+import { vendorOf } from "./vendors/index.mjs";
+import { vendorFor } from "./balance.mjs";
 
 export const findPr = async (piece) => {
     const prs = await github("GET", `/pulls?state=open&head=${OWNER}:${encodeURIComponent(branchOf(piece))}`);
@@ -362,12 +364,17 @@ export const runStep = async (piece, step, before) => {
         throw Object.assign(new Error(`#${piece.number}'s branch tracks ${tracked.split("\n").join(", ")}; \`git rm --cached\` it before a session runs`), { refused: true });
     }
     const kind = stepKind(step.meta.id);
+    // The vendor is chosen as each attempt starts, when its windows are known; the block keeps it
+    // and the model it mapped the rung to.
+    const vendor = vendorOf(vendorFor(piece, step));
+    const ran = vendor.models(step.meta);
+    step.meta = { ...step.meta, vendor: vendor.name, ran: { model: ran.model, effort: ran.effort } };
     await setStatus(piece, { review: "Review", build: "Building", play: "Building", retro: "Building", whole: "Building" }[kind] ?? "Spec");
     let prompt;
     try {
         const body = ["spec", "whole", "play"].includes(kind) ? (await ideasIssue(piece.milestone, { open: false }))?.body : null;
         const ideas = kind === "play" ? allIdeas(body) : openIdeas(body);
-        prompt = stepPrompt(piece, step, { usage: before, ideas });
+        prompt = stepPrompt(piece, step, { usage: before, ideas, vendor });
     } catch (e) {
         // The spec can't brief the session; only a spec edit fixes that.
         step.body = withStatus(step.body, `blocked: ${e.message} (see #${piece.number})`);
@@ -376,15 +383,16 @@ export const runStep = async (piece, step, before) => {
         return { line: `#${piece.number} ${step.meta.id} (#${step.number}): blocked (${e.message})`, after: before };
     }
     await writeTokenFile();
-    log(`start #${piece.number} ${step.meta.id} on ${step.meta.model}/${step.meta.effort} with Claude Code ${cliVersion()}`);
-    const { code, model, refused, timedOut, stats, limited, said } = await runSession(piece, step, prompt);
+    log(`start #${piece.number} ${step.meta.id} on ${vendor.name} ${ran.model}/${ran.effort} with ${vendor.version()}`);
+    const { code, record, timedOut, stopped, stats } = await runSession(piece, step, prompt, vendor, ran);
+    const { model, refused, limited, said } = record;
     if (refused) {
         tidyUp(branch);
         throw Object.assign(new Error(`stopped #${piece.number} ${step.meta.id} before it began: ${refused}`), { refused: true });
     }
     const exitOk = code === 0 && !timedOut && model !== null;
     let result = readResult(fs.existsSync(RESULT) ? fs.readFileSync(RESULT, "utf8") : null);
-    log(`end #${piece.number} ${step.meta.id}: exit ${code}, model ${model}, ${dollars(stats.cost)}, ${stats.minutes.toFixed(1)} minutes, ${stats.context}% context, ${stats.compactions} compactions, result ${JSON.stringify(result)}`);
+    log(`end #${piece.number} ${step.meta.id} on ${vendor.name} (${vendor.version()}): exit ${code}, model ${model}, ${dollars(stats.cost)}, ${stats.minutes.toFixed(1)} minutes, ${stats.context}% context, ${stats.compactions} compactions, result ${JSON.stringify(result)}`);
     const kept = tidyUp(branch, result?.status === "done" ? null : `#${piece.number} ${step.meta.id}: what the session left uncommitted`);
     const head = git("log", "-1", "--format=%h %s");
     // Spec-review isn't done until the crew can make the steps.
@@ -405,7 +413,7 @@ export const runStep = async (piece, step, before) => {
     const applied = applyResult(step.meta, result, exitOk, said);
     let { outcome, why } = applied;
     const { meta } = applied;
-    const free = freeStop({ limited, exitOk, result, after });
+    const free = freeStop({ limited, exitOk, result, after, stopped });
     if (free && outcome !== "done") {
         outcome = "pending";
         meta.status = "pending";
@@ -413,7 +421,7 @@ export const runStep = async (piece, step, before) => {
         meta.note =
             free === "limit"
                 ? `The usage limit ended the last session, not anything it did. The branch's last commit is \`${head}\`.`
-                : `${result.note ?? ""} The last session stopped as the 5-hour window passed ${MARKS[1]}%. The branch's last commit is \`${head}\`.`.trim();
+                : `${result?.note ?? ""} The last session stopped as the 5-hour window passed ${MARKS[1]}%. The branch's last commit is \`${head}\`.`.trim();
     }
     if (kept && outcome !== "done") meta.note = `${meta.note ?? ""} The crew committed what the session left uncommitted, as the branch's last commit: it may not build.`.trim();
     if (handed) meta.handed = true;
@@ -428,7 +436,7 @@ export const runStep = async (piece, step, before) => {
     meta.usage = [...(step.meta.usage ?? []), { before: rounded(before), after: rounded(after) }];
     meta.context = stats.context;
     meta.compactions = (step.meta.compactions ?? 0) + stats.compactions;
-    meta.cli = cliVersion();
+    meta.cli = vendor.version();
     if (outcome === "done" && meta.branch) {
         // Filed after the pick, for the versions that landed.
         meta.ideas = [...(Array.isArray(result.ideas) ? result.ideas : []), ...(Array.isArray(result.findings) ? result.findings : [])].filter((i) => i?.title);

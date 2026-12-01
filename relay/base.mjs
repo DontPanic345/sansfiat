@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { VENDORS } from "./vendors/index.mjs";
 
 export const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -21,8 +22,8 @@ export const BOT = "sansfiat-relay[bot]";
 
 export const GH_REPO = `${OWNER}/sansfiat`;
 
-// Written into transcripts, which become a workflow artifact anyone signed in can read.
-export const SECRETS = ["CLAUDE_CODE_OAUTH_TOKEN", "RELAY_APP_KEY", "DISPATCH_TOKEN", "RELAY_BOARD_TOKEN"];
+// The crew's own secrets, kept from every session. Each vendor names its own (vendors/index.mjs).
+export const SECRETS = ["RELAY_APP_KEY", "DISPATCH_TOKEN", "RELAY_BOARD_TOKEN"];
 
 // GitHub tokens (an installation token's `ghs_`, a classic PAT's `ghp_`, a fine-grained
 // `github_pat_`), whether or not they're in `secrets`: a session can read the token file.
@@ -44,7 +45,9 @@ export const log = (msg) => {
 export const sh = (cmd, args, opts = {}) =>
     execFileSync(cmd, args, { cwd: REPO, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...opts }).trim();
 
-export const secrets = () => SECRETS.map((k) => process.env[k]);
+// Every secret's value, for redacting what is written into transcripts, which become a workflow
+// artifact anyone signed in can read.
+export const secrets = () => [...SECRETS, ...Object.values(VENDORS).flatMap((v) => v.secrets.env)].map((k) => process.env[k]);
 
 export const readRepo = (f) => (fs.existsSync(path.join(REPO, f)) ? fs.readFileSync(path.join(REPO, f), "utf8") : null);
 

@@ -1,8 +1,7 @@
 // Pacing and usage: whether the subscription's windows let a step start, how the run log and
 // the board say so, and what a step spent.
 
-import { readUsage } from "./usage.mjs";
-import { log } from "./base.mjs";
+import { HOME } from "./vendors/index.mjs";
 
 export const SESSION_STOP = 75;
 
@@ -63,9 +62,5 @@ export const usagePoints = (before, after) => {
 // `usage` as the words a session's prompt gives.
 export const usageLine = (u) => `The 5-hour usage window stands at ${Math.round(u.session)}% and the week at ${Math.round(u.weekly)}%`;
 
-// Pacing from the subscription's usage windows, saying which route answered.
-export const usage = async () => {
-    const { route, usage: u } = await readUsage();
-    log(`usage from the ${route} route`);
-    return u;
-};
+// A vendor's usage windows now, for pacing.
+export const usage = async (vendor = HOME) => vendor.usage();

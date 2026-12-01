@@ -76,8 +76,8 @@ jobs:
 
       # The latest, every run. The crew records the version on each step, and a session whose
       # stream-json it can't read stops the run without costing the step an attempt.
-      - name: Install Claude Code
-        run: npm install -g @anthropic-ai/claude-code@latest
+      - name: Install the CLIs
+        run: node relay/relay.mjs install
 
       - name: Status
         if: inputs.command == 'status'

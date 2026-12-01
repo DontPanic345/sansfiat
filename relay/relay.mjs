@@ -5,6 +5,7 @@
 //   node relay/relay.mjs status    # print the next step and the pacing verdict, run nothing
 //   node relay/relay.mjs event     # act on the owner's comment (relay-events.yml)
 //   node relay/relay.mjs report <message>   # comment on the Relay log issue
+//   node relay/relay.mjs install   # install every vendor's CLI
 //
 // GitHub holds the state. A piece is an open `kind:piece` issue labelled `relay:ready`, and a
 // retro an open `kind:retro` one; its steps are `kind:step` sub-issues whose bodies carry a `<!-- relay {...} -->` block with the
@@ -23,12 +24,15 @@ import { redact, log, secrets } from "./base.mjs";
 import { comment } from "./github.mjs";
 import { logIssue, run, status, report } from "./commands.mjs";
 import { event } from "./events.mjs";
+import { VENDORS } from "./vendors/index.mjs";
+
+const install = () => Object.values(VENDORS).forEach((v) => v.install());
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const cmd = process.argv[2];
-    const main = { run, status, event, report }[cmd];
+    const main = { run, status, event, report, install }[cmd];
     if (!main) {
-        console.error("Usage: node relay/relay.mjs <run|status|event|report <message>>");
+        console.error("Usage: node relay/relay.mjs <run|status|event|report <message>|install>");
         process.exit(2);
     }
     Promise.resolve(main()).catch(async (e) => {
