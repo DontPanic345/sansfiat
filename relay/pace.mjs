@@ -1,8 +1,6 @@
 // Pacing and usage: whether the subscription's windows let a step start, how the run log and
 // the board say so, and what a step spent.
 
-import { HOME } from "./vendors/index.mjs";
-
 export const SESSION_STOP = 75;
 
 // A whole step starts on a 5-hour window that is at most half used.
@@ -61,6 +59,3 @@ export const usagePoints = (before, after) => {
 
 // `usage` as the words a session's prompt gives.
 export const usageLine = (u) => `The 5-hour usage window stands at ${Math.round(u.session)}% and the week at ${Math.round(u.weekly)}%`;
-
-// A vendor's usage windows now, for pacing.
-export const usage = async (vendor = HOME) => vendor.usage();

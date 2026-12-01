@@ -68,3 +68,23 @@ corrected. Check them against the account's own price list.
   and the rollout's `compacted` and `rate_limit_reached_type` names; the first real failure
   shows whether they match.
 - The rollout beside the transcript (`<name>.rollout.jsonl`) holds no token.
+
+## After build-3 (the balance)
+
+- `balance.mjs` holds the M6 role rule (`ROLE`, by `stepKind`), `vendorFor(piece, step, known, now)`
+  (the seven rules in order: pin, piece pin, cross, twin, role, balance), and `walk(work, known,
+  now)`, which `runSteps` drives. `known` is `{ claude?, codex? }` from `readings()`; a vendor
+  missing from it is never chosen. `balance.md` is the routing table the tests cover.
+- A run's block gets `vendor`, `ran` (`{model, effort}` in the vendor's names), `judged` and
+  `sameVendor` for a crossing step, and `crossSince` while a crossing step waits (cleared when it
+  runs). `pinned` marks a `/relay vendor` pin.
+- The board row gets Vendor and Model (`ran.board`) at each attempt's start.
+- `stepsTable` has a Vendor column; its Model and Effort show `ran` where the block has it, so
+  Codex rows read `gpt-6.2-sol`, not `sol`.
+- The step prompt's intro gets one sentence when `sameVendor` is set (for spec-review and review),
+  and the review's PR is told to say so (`prompt.mjs`, `files.sameVendor`).
+- `/relay vendor <step> <claude|codex|auto>` is `applyVendor` in `events.mjs`. A piece whose
+  `**Vendor:**` line names neither vendor is held.
+- `pace.mjs` lost its `usage()` helper: each vendor's own `usage()` reads it now.
+- Not live: no session holds a Codex sign-in, so the walk's Codex branch is proved by the tests
+  alone. The first run with `CODEX_AUTH_JSON` is the owner's §6.9 step 5.

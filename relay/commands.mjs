@@ -2,9 +2,11 @@
 // stops, and the runs it dispatches.
 
 import { GH_REPO, log } from "./base.mjs";
-import { usageReport, pace, waitingOn, usage } from "./pace.mjs";
-import { SESSION_TIMEOUT_MS, capOf, stopOf, holdReason, pieceAction, nextWork } from "./steps.mjs";
-import { LOG_TITLE, logTitle, github, comment, allPages, loadPieces } from "./github.mjs";
+import { pace, SESSION_STOP } from "./pace.mjs";
+import { SESSION_TIMEOUT_MS, capOf, stopOf, holdReason, pieceAction, readyWork } from "./steps.mjs";
+import { VENDORS } from "./vendors/index.mjs";
+import { readings, walk, windowsLine, verdictsLine, stopUntil, HOUR_MS } from "./balance.mjs";
+import { LOG_TITLE, logTitle, github, comment, allPages, loadPieces, saveMeta } from "./github.mjs";
 import { setBoard } from "./board.mjs";
 import { git } from "./git.mjs";
 import { setUpIdentity } from "./session.mjs";
@@ -60,12 +62,58 @@ export const crewFiles = (lines) =>
 
 const crewCode = (ref) => crewFiles(git("ls-tree", "-r", ref, "relay/"));
 
-// Runs steps until something stops it, and says why. The usage read after one step paces the
-// next, so each step boundary costs one probe. A crew whose code main has moved past hands
-// over to a fresh run on main.
+// Runs one piece's non-session action: a start, a plan, or a retro's wait over.
+const bookkeep = async (next, ran) => {
+    const n = next.piece.number;
+    if (next.action === "start") {
+        await startPiece(next.piece);
+        ran.push(`#${n}: started`);
+    } else if (next.action === "plan") {
+        await plan(next.piece);
+        ran.push(`#${n}: steps made`);
+    } else {
+        await endWait(next.piece, next.step);
+        ran.push(`#${n}: the wait is over`);
+    }
+};
+
+// Re-reads each vendor whose reading is an hour old, or whose last read failed an hour ago.
+const refresh = async (known, tried) => {
+    const stale = Object.keys(VENDORS).filter((n) => Date.now() - tried[n] > HOUR_MS);
+    if (!stale.length) return known;
+    const fresh = await readings(Object.fromEntries(stale.map((n) => [n, VENDORS[n]])));
+    const next = { ...known };
+    for (const n of stale) {
+        tried[n] = Date.now();
+        if (fresh[n]) next[n] = fresh[n];
+        else delete next[n];
+    }
+    return next;
+};
+
+// The run stops with no step to run: says each vendor's verdict, and dispatches the wait run for the
+// earliest lift among the steps that wait.
+const budgetStop = async (waiting, known, now) => {
+    for (const w of waiting) await setBoard(w.piece.nodeId, { "Waiting on": w.pick.board });
+    const stop = waiting[0] ? stopOf(waiting[0].step.meta.id) : SESSION_STOP;
+    const until = stopUntil(waiting);
+    if (until) {
+        try {
+            await dispatchWait(until);
+        } catch (e) {
+            log(`couldn't start a run for the reset: ${e.message}`);
+        }
+    }
+    return `budget stop: ${verdictsLine(known, now, stop)}`;
+};
+
+// Runs steps until something stops it, and says why. The walk goes through every piece's next action,
+// oldest first: a step runs on the first vendor the balance gives it, and a step that waits on a window
+// doesn't hold a younger piece. A crew whose code main has moved past hands over to a fresh run on main.
 const runSteps = async (ran) => {
     const code = crewCode("HEAD");
-    let reading = null;
+    let known = await readings();
+    const tried = Object.fromEntries(Object.keys(VENDORS).map((n) => [n, Date.now()]));
     for (;;) {
         if (Date.now() - STARTED > DEADLINE_MS) return "deadline: no time for another step in this job";
         git("fetch", "-q", "origin", "main");
@@ -74,49 +122,39 @@ const runSteps = async (ran) => {
             return "the crew changed on main: a fresh run carries on";
         }
         const pieces = await loadPieces();
-        const next = nextWork(pieces);
-        if (!next) return "nothing to do: every ready piece is waiting, paused, held or finished";
-        ran.milestone = next.piece.milestone ?? ran.milestone;
-        if (next.action === "start") {
-            await startPiece(next.piece);
-            ran.push(`#${next.piece.number}: started`);
+        known = await refresh(known, tried);
+        const now = new Date();
+        const work = readyWork(pieces, now);
+        if (!work.length) return "nothing to do: every ready piece is waiting, paused, held or finished";
+        const { go, waiting } = walk(work, known, now);
+        for (const w of waiting) {
+            if (w.pick.crossSince && w.pick.crossSince !== w.step.meta.crossSince) await saveMeta(w.step, { ...w.step.meta, crossSince: w.pick.crossSince });
+        }
+        if (!go) return budgetStop(waiting, known, now);
+        if (go.action !== "step") {
+            ran.milestone = go.piece.milestone ?? ran.milestone;
+            await bookkeep(go, ran);
             continue;
         }
-        if (next.action === "plan") {
-            await plan(next.piece);
-            ran.push(`#${next.piece.number}: steps made`);
-            continue;
-        }
-        if (next.action === "waited") {
-            await endWait(next.piece, next.step);
-            ran.push(`#${next.piece.number}: the wait is over`);
-            continue;
-        }
-        const cap = capOf(next.step.meta.id);
+        const { piece, step, pick } = go;
+        ran.milestone = piece.milestone ?? ran.milestone;
+        const cap = capOf(step.meta.id);
         if (Date.now() - STARTED + cap > DEADLINE_MS + SESSION_TIMEOUT_MS) {
             await dispatchRun().catch((e) => log(`couldn't start a run: ${e.message}`));
-            return `deadline: #${next.piece.number} ${next.step.meta.id} needs ${cap / 60_000} minutes, so it runs in a job of its own`;
+            return `deadline: #${piece.number} ${step.meta.id} needs ${cap / 60_000} minutes, so it runs in a job of its own`;
         }
-        const before = reading ?? (await usage());
-        reading = null;
-        ran.usage = before;
-        const verdict = pace(before, new Date(), stopOf(next.step.meta.id));
-        if (!verdict.ok) {
-            await setBoard(next.piece.nodeId, { "Waiting on": waitingOn(verdict) });
-            if (verdict.until) {
-                try {
-                    await dispatchWait(verdict.until);
-                } catch (e) {
-                    log(`couldn't start a run for the reset: ${e.message}`);
-                }
-            }
-            return `budget stop: ${verdict.reason}`;
-        }
-        log(verdict.reason);
-        const { line, after } = await runStep(next.piece, next.step, before);
+        log(`#${piece.number} ${step.meta.id} runs on ${pick.vendor}: ${pick.why}`);
+        const { line, after } = await runStep(piece, step, known[pick.vendor], pick);
         ran.push(line);
-        reading = after;
-        ran.usage = after ?? ran.usage;
+        if (after) {
+            known = { ...known, [pick.vendor]: after };
+            tried[pick.vendor] = Date.now();
+        } else {
+            known = { ...known };
+            delete known[pick.vendor];
+            tried[pick.vendor] = 0;
+        }
+        ran.usage = known;
     }
 };
 
@@ -135,7 +173,7 @@ export const run = async () => {
     if (ran.length > 0 || !/^(budget stop|nothing to do)/.test(reason)) {
         const steps = ran.length ? ran.map((r) => `- ${r}`).join("\n") : "- (no steps)";
         const url = process.env.GITHUB_RUN_ID ? `\n\n[The run](https://github.com/${GH_REPO}/actions/runs/${process.env.GITHUB_RUN_ID})` : "";
-        const windows = ran.usage ? `\n\n${usageReport(ran.usage, new Date())}.` : "";
+        const windows = ran.usage ? `\n\n${windowsLine(ran.usage, new Date())}.` : "";
         await comment(await logIssue(ran.milestone), `🏃 Run finished: ${reason}\n\n${steps}${windows}${url}`);
     }
 };
@@ -143,9 +181,14 @@ export const run = async () => {
 export const status = async () => {
     const pieces = await loadPieces();
     for (const p of pieces) console.log(`#${p.number} ${p.title}: ${holdReason(p) ?? JSON.stringify(pieceAction(p)?.action ?? "finished")}`);
-    const next = nextWork(pieces);
-    console.log(next ? `next: #${next.piece.number} ${next.action}${next.step ? ` ${next.step.meta.id}` : ""}` : "next: nothing");
-    console.log(`pacing: ${JSON.stringify(pace(await usage(), new Date(), next?.step ? stopOf(next.step.meta.id) : undefined))}`);
+    const known = await readings();
+    const now = new Date();
+    const { go, waiting } = walk(readyWork(pieces, now), known, now);
+    const stop = go?.step ? stopOf(go.step.meta.id) : SESSION_STOP;
+    if (go) console.log(`next: #${go.piece.number} ${go.action}${go.step ? ` ${go.step.meta.id} on ${go.pick.vendor}` : ""}`);
+    else console.log(`next: nothing${waiting.length ? `, waiting: ${waiting.map((w) => `#${w.piece.number} ${w.step.meta.id} (${w.pick.why})`).join("; ")}` : ""}`);
+    for (const n of Object.keys(VENDORS)) console.log(`pacing ${n}: ${known[n] ? JSON.stringify(pace(known[n], now, stop)) : "not read"}`);
+    console.log(`windows: ${windowsLine(known, now)}`);
 };
 
 // For the workflow to report a failure the crew couldn't, e.g. the job timing out.

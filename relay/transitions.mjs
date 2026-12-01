@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import { MARKS } from "./usage-hook.mjs";
 import { RESULT, OWNER, GH_REPO, log, readRepo, sleep } from "./base.mjs";
-import { dollars, cents, usagePoints, usage } from "./pace.mjs";
+import { dollars, cents, usagePoints } from "./pace.mjs";
 import { writeMeta, specChoice, specReviewChoice, playChoice, wholeChoice, checksGreen, RETRO_STEPS, stepKind, VERDICTS, branchOf, specDir, pairSteps, pickOutcome, pickVerdict, specSteps, planSteps, milestoneTag, isRetro, checkSteps, checkDone, retroBody, statusLine, withStatus, stepBody, withTable, readResult, freeStop, applyResult, stepsTable } from "./steps.mjs";
 import { stepPrompt } from "./prompt.mjs";
 import { sortFindings, findingText, ideasTitle, IDEAS_BODY, withIdeas, tickIdeas, openIdeas, allIdeas, settledIdeas, fixesBody, parseProposal, withNumbers } from "./ideas.mjs";
@@ -13,7 +13,6 @@ import { setBoard, setStatus } from "./board.mjs";
 import { git, checkoutPiece, checkoutStep, tidyUp } from "./git.mjs";
 import { writeTokenFile, runSession } from "./session.mjs";
 import { vendorOf } from "./vendors/index.mjs";
-import { vendorFor } from "./balance.mjs";
 
 export const findPr = async (piece) => {
     const prs = await github("GET", `/pulls?state=open&head=${OWNER}:${encodeURIComponent(branchOf(piece))}`);
@@ -354,21 +353,27 @@ export const endWait = async (piece, step) => {
     await setBoard(step.nodeId, { Status: "Done" });
 };
 
-// Runs one step and records how it went. Returns a line for the run report, or throws
-// `refused` when the session couldn't start as asked.
-// `before` is the usage the crew paced on, so the step's points are the rise from it.
-export const runStep = async (piece, step, before) => {
+// Runs one step on the vendor `pick` names (balance.mjs's vendorFor) and records how it went.
+// Returns a line for the run report and the vendor's usage after it, or throws `refused` when the
+// session couldn't start as asked.
+// `before` is the vendor's usage the crew paced on, so the step's points are the rise from it.
+export const runStep = async (piece, step, before, pick) => {
     const branch = checkoutStep(piece, step);
     const tracked = git("ls-files", "relay/runs");
     if (tracked) {
         throw Object.assign(new Error(`#${piece.number}'s branch tracks ${tracked.split("\n").join(", ")}; \`git rm --cached\` it before a session runs`), { refused: true });
     }
     const kind = stepKind(step.meta.id);
-    // The vendor is chosen as each attempt starts, when its windows are known; the block keeps it
-    // and the model it mapped the rung to.
-    const vendor = vendorOf(vendorFor(piece, step));
+    // The vendor was chosen as this attempt starts, when its windows were known; the block keeps it,
+    // the model it mapped the rung to, and for a crossing step what it judges and whether it fell back.
+    const vendor = vendorOf(pick.vendor);
     const ran = vendor.models(step.meta);
-    step.meta = { ...step.meta, vendor: vendor.name, ran: { model: ran.model, effort: ran.effort } };
+    const { crossSince, ...rest } = step.meta;
+    step.meta = { ...rest, vendor: vendor.name, ran: { model: ran.model, effort: ran.effort } };
+    if (pick.judged) step.meta.judged = pick.judged;
+    if (pick.sameVendor) step.meta.sameVendor = true;
+    else delete step.meta.sameVendor;
+    await setBoard(step.nodeId, { Vendor: vendor.name, Model: ran.board });
     await setStatus(piece, { review: "Review", build: "Building", play: "Building", retro: "Building", whole: "Building" }[kind] ?? "Spec");
     let prompt;
     try {
@@ -405,9 +410,9 @@ export const runStep = async (piece, step, before) => {
     const { handed } = checked;
     let after = null;
     try {
-        after = await usage();
+        after = await vendor.usage();
     } catch (e) {
-        log(`couldn't read usage after the step: ${e.message}`);
+        log(`couldn't read ${vendor.name}'s usage after the step: ${e.message}`);
     }
 
     const applied = applyResult(step.meta, result, exitOk, said);

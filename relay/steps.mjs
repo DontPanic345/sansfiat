@@ -5,6 +5,7 @@
 import { MARKS } from "./usage-hook.mjs";
 import { OWNER, BOT, GH_REPO } from "./base.mjs";
 import { SESSION_STOP, WHOLE_STOP, dollars } from "./pace.mjs";
+import { VENDORS } from "./vendors/index.mjs";
 
 const MAX_ATTEMPTS = 2;
 
@@ -78,6 +79,12 @@ export const playChoice = (body) => {
     const i = words.findIndex((w) => /^seeds?$/.test(w));
     const seeds = i > 0 ? Number(words[i - 1]) || COUNTS[words[i - 1]] || 1 : 1;
     return { model, effort: words.find((w) => EFFORTS.includes(w)) ?? "medium", seeds, why: line };
+};
+
+// The vendor a `**Vendor:**` or `/relay vendor` value names, or null: the word that's a vendor's name.
+export const namedVendor = (text) => {
+    const words = (text ?? "").toLowerCase().split(/[^a-z]+/);
+    return Object.keys(VENDORS).find((n) => words.includes(n)) ?? null;
 };
 
 // `**Whole:** opus medium`: one session does the whole piece, on this model and effort.
@@ -286,6 +293,8 @@ export const holdReason = (piece) => {
     if (piece.labels.includes("relay:paused")) return "paused";
     if (!piece.milestone) return "no milestone";
     if (piece.labels.includes("waiting")) return "waiting on the owner";
+    const vendorLine = pieceField(piece.body, "Vendor");
+    if (vendorLine != null && !namedVendor(vendorLine)) return `the Vendor line names neither ${Object.keys(VENDORS).join(" nor ")}`;
     const unmerged = (piece.after ?? []).filter((a) => !a.merged).map((a) => `#${a.number}`);
     if (unmerged.length) return `after ${unmerged.join(", ")}, not merged yet`;
     if (piece.before?.length) return `after the milestone's other pieces (${piece.before.map((n) => `#${n}`).join(", ")})`;
@@ -328,6 +337,16 @@ export const nextWork = (pieces, now = new Date()) => {
     }
     return null;
 };
+
+// Every piece's next action, oldest first: the work the walk goes through (balance.mjs).
+export const readyWork = (pieces, now = new Date()) =>
+    [...pieces]
+        .sort((a, b) => a.number - b.number)
+        .flatMap((piece) => {
+            if (holdReason(piece)) return [];
+            const next = pieceAction(piece, now);
+            return next ? [{ piece, ...next }] : [];
+        });
 
 // Markdown headings outside code fences move so the first sits at `level`, so quoted
 // material nests under the prompt's own top-level sections.
@@ -447,13 +466,13 @@ export const stepsTable = (steps) => {
     const total = sorted.reduce((n, s) => n + (s.meta.cost ?? 0), 0);
     const num = (n, f = String) => (n != null ? f(n) : "");
     return [
-        "| Step | State | Part | Model | Effort | Points | Sessions | List $ | Minutes | 5-hour | Weekly |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Step | State | Part | Vendor | Model | Effort | Points | Sessions | List $ | Minutes | 5-hour | Weekly |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
         ...sorted.map((s) => {
             const m = s.meta;
             const landed = m.chose ? `, chose ${m.chose}` : m.picked ? `, ${m.picked} landed` : "";
             const state = s.state === "closed" ? (s.stateReason === "not_planned" ? "skipped" : `done${landed}`) : m.status ?? "pending";
-            return `| #${s.number} ${m.id} | ${state} | ${m.part ?? ""} | ${m.model} | ${m.effort} | ${num(m.points)} | ${m.sessions ?? m.attempts ?? 0} | ${num(m.cost, dollars)} | ${num(m.minutes, Math.round)} | ${num(m.fiveHour)} | ${num(m.weekly)} |`;
+            return `| #${s.number} ${m.id} | ${state} | ${m.part ?? ""} | ${m.vendor ?? ""} | ${m.ran?.model ?? m.model} | ${m.ran?.effort ?? m.effort} | ${num(m.points)} | ${m.sessions ?? m.attempts ?? 0} | ${num(m.cost, dollars)} | ${num(m.minutes, Math.round)} | ${num(m.fiveHour)} | ${num(m.weekly)} |`;
         }),
         "",
         `${dollars(total)} at list price so far.`,
