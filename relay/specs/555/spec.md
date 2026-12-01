@@ -19,7 +19,7 @@ proof is four things, each run by build-1 and again by the review:
    where `OLD` is `git show origin/main:relay/relay.mjs`, exits 0 and prints `197 statements, 13 files: moved byte for
    byte`. It checks that each of the old file's 197 top-level statements is in exactly one new file unchanged (gaining or
    losing `export ` aside), that nothing else is in the new files but imports and comments, that each file declares or
-   imports every old top-level name it uses, and that the modules import each other with no cycle. ESM only finds a
+   imports every old top-level name it uses (the old file's imports, such as `fs` and `appToken`, included), and that the modules import each other with no cycle. ESM only finds a
    missing import when the line runs, and most of the crew's side effects run in no test, so check 3 is what stands in
    for running them. It caught a real one in the trial (below).
 2. **The tests pass, changed only in their imports.** `node --test relay/*.test.mjs` passes 60 of 60, as on main.
@@ -29,7 +29,8 @@ proof is four things, each run by build-1 and again by the review:
 3. **Every module loads, and the entry point runs.** `node relay/relay.mjs` prints its usage line and exits 2, which
    loads all twelve modules. `run`, `status`, `event` and `report` need the App's key, which no session holds, so the
    first crew run after the merge is their run; check 1 is why that is safe.
-4. **No file over 600 lines.** The largest are `steps.mjs` (459) and `transitions.mjs` (455).
+4. **No module over 600 lines.** The largest are `steps.mjs` (459) and `transitions.mjs` (455). `relay.test.mjs` grows from
+   719 to about 735 with its imports and stays one file over 600: the piece says the tests change only their imports.
 
 ## The modules
 
@@ -73,6 +74,16 @@ On a copy of `relay/` at `9a10612` (main's relay.mjs), in `/tmp/trial` (`trial.m
   parameter there and nothing else (read in the trial), so none needs the import.
 - The session seam holds: outside `session.mjs` (and `usage.mjs`, `token.mjs`), only `relay.mjs`'s head comment,
   `SECRETS` and `runStep`'s start log line name Claude. They are the vendors piece's (`notes.md`).
+
+## Spec-review
+
+- `moved.mjs`'s name check read only the names the old file declared, not the ones it imported: with `fs`'s import
+  deleted from `session.mjs` it still passed. It now checks the imported names too; on the split's output it passes, and
+  with that import deleted it fails on `session.mjs uses fs`.
+- The 600-line check is on the modules; `relay.test.mjs` is over it and stays one file (above).
+- Only two top-level `let`s (`cli`, `board`) exist, and each is assigned only in its own module (`session.mjs`,
+  `board.mjs`), so no module writes an imported binding. `HERE` reads `import.meta.url` in `base.mjs`, beside `relay.mjs`,
+  so the paths hold. Main's `relay/` is unchanged since the spec.
 
 ## Decisions
 

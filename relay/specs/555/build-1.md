@@ -43,7 +43,7 @@ Run each, and put the output of 1 to 4 in `relay/specs/555/build-1.txt`:
 2. `node --test relay/*.test.mjs` passes 60 of 60.
 3. `diff <(git show origin/main:relay/relay.test.mjs | sed -n '/^const resets/,$p') <(sed -n '/^const resets/,$p' relay/relay.test.mjs)`
    prints nothing.
-4. `node relay/relay.mjs; echo $?` prints the usage line and `2`; `wc -l relay/*.mjs` shows none over 600.
+4. `node relay/relay.mjs; echo $?` prints the usage line and `2`; `wc -l relay/*.mjs` shows no module over 600 (`relay.test.mjs`, at about 735, is the tests' one file and the exception).
 
 Then `git diff origin/main --stat` names only `relay/*.mjs`, `relay/relay.test.mjs`, `relay/README.md` and
 `relay/specs/555/`. No engine file changes, so don't run `engine/check.sh`.

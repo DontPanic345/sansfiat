@@ -10,7 +10,7 @@
 //    ignored on both sides, so a statement may gain or lose it. The old imports are exempt.
 // 2. Nothing new: what is left of the new files once those statements, their imports, comments
 //    and blank lines are taken out is empty.
-// 3. Names: each name the old file declared at top level that a new file uses is declared or
+// 3. Names: each name the old file declared or imported at top level that a new file uses is declared or
 //    imported in that file. ESM only finds a missing import when the line runs, so this is
 //    what catches one in code the tests don't reach. It reads text, not a parse tree: it skips
 //    comments, strings, template text, `.name` and `{ name:` keys, so a name a local of the
@@ -156,7 +156,7 @@ const uses = (body, n) => {
     }
     return false;
 };
-const oldNames = declared(old);
+const oldNames = new Set([...declared(old), ...imported(old)]);
 for (const f of newFiles) {
     const text = files[f];
     const body = code(text.replace(/^import [\s\S]*?from\s+"[^"]+";\s*$/gm, ""));
