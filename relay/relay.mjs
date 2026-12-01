@@ -1586,9 +1586,16 @@ const openProposal = async (retro) => {
     const milestones = await allPages("/milestones?state=all");
     const milestone = milestones.find((x) => milestoneTag(x) === next.toLowerCase()) ?? (await github("POST", "/milestones", { title: next }));
     const numbers = {};
+    const opened = {};
     for (const p of pieces) {
-        const issue = await github("POST", "/issues", { title: p.title, body: withNumbers(p.body, numbers), labels: ["kind:piece"], milestone: milestone.number });
+        opened[p.key] = withNumbers(p.body, numbers);
+        const issue = await github("POST", "/issues", { title: p.title, body: opened[p.key], labels: ["kind:piece"], milestone: milestone.number });
         numbers[p.key] = issue.number;
+    }
+    // An After line may name a piece opened later in the proposal.
+    for (const p of pieces) {
+        const body = withNumbers(p.body, numbers);
+        if (body !== opened[p.key]) await github("PATCH", `/issues/${numbers[p.key]}`, { body });
     }
     const nextRetro = await openRetro(milestone);
     await comment(retro.number, `🚀 Opened ${next}'s pieces: ${pieces.map((p) => `${p.key} #${numbers[p.key]}`).join(", ")}${nextRetro ? `, and its retro #${nextRetro.number} after them` : ""}. None runs until you \`/relay run\` it.`);
