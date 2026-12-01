@@ -58,6 +58,12 @@ import {
     stopOf,
     WHOLE_STOP,
     hitLimit,
+    specSteps,
+    pickVerdict,
+    pairBranches,
+    pairSteps,
+    pickOutcome,
+    sideOf,
     withIdeas,
     tickIdeas,
     openIdeas,
@@ -634,4 +640,80 @@ test("a Haiku session goes without Monitor; the others keep it", () => {
     assert.deepEqual(barredTools("haiku"), ["--disallowedTools", "Monitor"]);
     assert.deepEqual(barredTools("sonnet"), []);
     assert.deepEqual(barredTools(undefined), []);
+});
+
+const TWIN_BODY = "**Goal:** rivers.\n**Spec:** opus low, settled.\n**Twin:** opus medium, does low hold up?\n**Spec-review:** opus medium\n**Design:** docs/design/map.md";
+
+test("a piece's Twin line runs its spec twice, then a pick before spec-review", () => {
+    const p = piece(9, [], [], { body: TWIN_BODY });
+    const spec = { id: "spec", title: "Spec and briefs", model: "opus", effort: "low", why: "w" };
+    const made = specSteps(p, spec, () => 0.9);
+    assert.deepEqual(made.map((s) => s.id), ["spec", "spec-twin", "spec-pick"]);
+    const [ladder, twin, pick] = made;
+    assert.deepEqual(pairBranches(p), ["relay/9-spec-a", "relay/9-spec-b"]);
+    assert.deepEqual([ladder.model, ladder.effort, ladder.branch], ["opus", "low", "relay/9-spec-b"]);
+    assert.deepEqual([twin.model, twin.effort, twin.branch, twin.of], ["opus", "medium", "relay/9-spec-a", "spec"]);
+    assert.match(twin.why, /does low hold up/);
+    assert.deepEqual([pick.model, pick.effort, pick.of, pick.branch], ["opus", "medium", "spec", undefined]);
+    assert.equal(specSteps(p, spec, () => 0.1)[0].branch, "relay/9-spec-a");
+    assert.deepEqual(specSteps(piece(9, []), spec), [spec]);
+    assert.deepEqual(["spec-review", "spec-pick", "spec-twin", "spec"].sort((a, b) => stepRank(a) - stepRank(b)), ["spec", "spec-twin", "spec-pick", "spec-review"]);
+    assert.deepEqual(["spec-twin", "spec-pick"].map(stepKind), ["spec", "pick"]);
+    const picked = piece(9, [], [step("spec", "closed", { branch: "relay/9-spec-b" }), step("spec-twin", "closed"), step("spec-pick", "closed")]);
+    assert.equal(pieceAction(picked).action, "plan");
+});
+
+test("the pick's verdict reads back as runs: which won, which were good enough, and the extras", () => {
+    const steps = [step("spec", "closed", { branch: "relay/9-spec-b" }), step("spec-twin", "closed", { branch: "relay/9-spec-a", of: "spec" }), step("spec-pick")];
+    const pair = pairSteps(steps);
+    assert.equal(pair.ladder.meta.id, "spec");
+    assert.equal(pairSteps([step("spec")]), null);
+    assert.equal(sideOf("relay/9-spec-a"), "A");
+    assert.deepEqual(pickOutcome(pair, "A"), { chose: "twin", ladder: "none", twin: "all" });
+    assert.deepEqual(pickOutcome(pair, "B"), { chose: "ladder", ladder: "all", twin: "none" });
+    assert.deepEqual(pickOutcome(pair, "both"), { chose: "both", ladder: "part", twin: "part" });
+    assert.equal(pickOutcome(pair, undefined), null);
+    assert.deepEqual(pickVerdict(pair, { chose: "A", good: { A: true, B: true }, extras: "minor" }), { chose: "twin", good: { ladder: true, twin: true }, extras: "minor" });
+    assert.deepEqual(pickVerdict(pair, {}), {});
+    assert.equal(checkDone("pick", { status: "done" }, null).result.status, "done");
+});
+
+test("a twin is told it's the spec, on its own branch, and sees neither run's summary", () => {
+    const p = piece(9, [], [step("spec", "closed", { summary: "Planned it on Opus low.", branch: "relay/9-spec-b" })], { body: TWIN_BODY });
+    const text = sessionPrompt(p, step("spec-twin", "open", { of: "spec", branch: "relay/9-spec-a", reply: "Use 0.5" }), files());
+    assert.match(text, /on its branch, `relay\/9-spec-a`/);
+    assert.match(text, /# Your step: #9 spec\n/);
+    assert.match(text, /this step, `spec`, only/);
+    assert.match(text, /# Spec step/);
+    assert.doesNotMatch(text, /Planned it on Opus low/);
+});
+
+test("a pick session gets the piece, its design and both specs as A and B", () => {
+    const p = piece(9, [], [
+        step("spec", "closed", { summary: "Planned it one way.", branch: "relay/9-spec-b", decisions: [{ decision: "Rivers flow east", why: "" }] }),
+        step("spec-twin", "closed", { summary: "Planned it another.", branch: "relay/9-spec-a", of: "spec", ideas: [{ title: "Ports" }] }),
+    ]);
+    const prompts = { ...files().prompts, pick: "# Pick step" };
+    const text = sessionPrompt(p, step("spec-pick", "open", { of: "spec" }), files({ prompts, sides: { A: " spec.md | 3 +", B: " spec.md | 9 +" } }));
+    assert.match(text, /version A on `relay\/9-spec-a` and version B on `relay\/9-spec-b`/);
+    assert.match(text, /land the result on `relay\/9`/);
+    assert.match(text, /# The piece both versions planned/);
+    assert.match(text, /Rivers run downhill/);
+    assert.match(text, /# Version A\n\nPlanned it another\.\n\nIdeas, not built:\n- \*\*Ports\*\*\n\n```\nspec\.md \| 3 \+/);
+    assert.match(text, /# Version B\n\nPlanned it one way\.\n- Decided: Rivers flow east\n\n```\nspec\.md \| 9 \+/);
+    assert.ok(text.indexOf("# Version A") < text.indexOf("# Version B"));
+    assert.doesNotMatch(text, /twin/i);
+    assert.match(text, /# Pick step/);
+});
+
+test("the steps table says what each run landed and what the pick chose", () => {
+    const table = stepsTable([
+        { ...step("spec", "closed", { branch: "relay/9-spec-b", picked: "none", cost: 2 }), stateReason: "completed" },
+        { ...step("spec-twin", "closed", { branch: "relay/9-spec-a", picked: "all", cost: 1 }), stateReason: "completed" },
+        { ...step("spec-pick", "closed", { chose: "twin", cost: 1 }), stateReason: "completed" },
+    ]);
+    assert.match(table, /\| #100 spec \| done, none landed \|/);
+    assert.match(table, /\| #100 spec-twin \| done, all landed \|/);
+    assert.match(table, /\| #100 spec-pick \| done, chose twin \|/);
+    assert.match(table, /\$4\.00 at list price so far\./);
 });

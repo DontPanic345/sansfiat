@@ -21,6 +21,7 @@ Relay reads these lines from its body, in any order:
 **Goal:** what the piece delivers, and its question in the scores with its control
 **Spec:** opus medium
 **Spec-review:** opus medium
+**Twin:** opus medium: why
 **Play:** sonnet
 **Shape:** Easel and Canvas: why
 **Design:** docs/design/clans.md
@@ -34,6 +35,8 @@ Relay reads these lines from its body, in any order:
 with a `Whole` line instead runs whole: its first session, on the model and effort it names,
 plans and builds it (below); it runs Opus medium, since on Fable a whole piece took 1.6x the
 5-hour points of a stepped one for the same list dollars. A piece with neither is held.
+`Twin` names a second model and effort for the spec: the spec runs on both, and a pick lands
+the better.
 `Play` names the play step's model (medium unless it names an effort, and "three seeds" plays
 three maps), or `none`.
 `Shape` is a suggestion the designer may change. A
@@ -47,7 +50,9 @@ step was made; the brief on the branch is the one builds keep up. A hidden
 `<!-- relay {...} -->` block carries its attempts, cost, minutes, usage, summary and
 decisions. Step issues get no comments: the status line says how the step stands. The spec,
 the briefs and `steps.json` live on the piece's branch, `relay/<number>`, in
-`relay/specs/<number>/`.
+`relay/specs/<number>/`. A twinned spec's two runs each carry their `branch`, and the pick
+records what it `chose`, which runs were `good` enough, how much its `extras` mattered, and each
+run how much of it was `picked`.
 
 | Step | What it does |
 |---|---|
@@ -55,6 +60,8 @@ the briefs and `steps.json` live on the piece's branch, `relay/<number>`, in
 | `spec` | A stepped piece's first step. The designer settles what it can, picks a shape, and writes the spec, a brief per build, and `steps.json` with each build's part and each step's model, effort, points and why (`prompts/spec.md` has the shapes and the ladder). Runs on the model the piece's `Spec` line names |
 | `spec-review` | Reads the code each settled rule touches, runs the sweep or a play script where minutes settle a number, and fixes the plan where the run disagrees with the reading. Runs on the model the piece's `Spec-review` line names, never at low effort |
 | `build-N` | Builds what its brief says |
+| `spec-twin` | A piece with a `Twin` line runs its spec twice from the same commit: `spec` on the `Spec` line's model and effort and `spec-twin` on the `Twin` line's, on branches `relay/<number>-spec-a` and `-b`, a coin deciding which run takes which. Neither sees the other's summary, the twin is told it is `spec`, and neither commits with a co-author trailer. A blocker on either blocks both, and the owner's reply goes to both |
+| `spec-pick` | Judges each spec on its own, says whether it is good enough and whether the stronger one's extras are significant, writes `pick.md`, and merges A, B or parts of both into the piece's branch (`prompts/pick.md`). It sees the versions only as A and B. The crew turns its `chose` and `good` back into the runs, records which won and how much of each landed, and files the findings of each run that landed. Runs Opus medium, before spec-review |
 | `play` | Plays the branch through `sansfiat play` for 100 turns from the pick (`relay/players/player.md`), judges the game (`relay/players/judge.md`), and writes `play.md` with each finding classed `fix` or `ask`. The crew adds it before the review when the piece's `Play` line names a model |
 | `review` | Merges `main` in, judges the change against `main` with the rubric in `relay/players/judge.md`, reviews the whole piece against the piece and its design on the axes the builds couldn't check, fixes what is small, adds a decision of the ledger's weight to a design file's `## Decided` ledger, writes the PR description for the owner to read on a phone (the judge's verdict, the steps table, the answer in the scores, the ledger lines, screenshots and a merge verdict), and waits for CI on its own head commit. Its `result.json` must say `"merge": true` or `false`. The crew then rewrites the steps table with the review's row, marks the PR ready, and on a merge verdict waits up to ten minutes for CI to go green and merges it |
 
@@ -154,7 +161,8 @@ On a piece's or a retro's issue, from the owner only (`relay-events.yml`):
 The crew writes each session's whole prompt and saves it beside the transcript in `runs/`.
 Spec and spec-review sessions get the piece and its design files; build sessions get only
 their brief, which carries all the design it needs; the review gets no brief, but the piece,
-the design files, the diff, the whole spec and the steps table. The play step gets the piece,
+the design files, the diff, the whole spec and the steps table. The pick gets the piece, its design files and each spec's summary, decisions, ideas and diff
+stat, as A and B; later steps see the pick's summary in place of the two runs'. The play step gets the piece,
 `prompts/play.md` and both of `players/`. A whole session gets the piece, its design files and
 `prompts/whole.md`. A spec, whole or play session also gets the milestone's open ideas. A retro
 step gets the retro issue and `prompts/retro.md`, and the game step the owner's notes. Every
@@ -172,7 +180,8 @@ Each step records its cost at list price (the CLI's `total_cost_usd`, summed acr
 attempts), its minutes, the 5-hour and weekly usage before and after each attempt and the
 points it rose by, the context its last turn held as a share of the window, and how many
 times it compacted. On a subscription the cost isn't money spent; it makes steps, models and
-pieces comparable. The usage probe reads the whole account, so the owner's own sessions in
+pieces comparable. Both runs of a twinned spec record their own spend, so the steps table puts
+their costs side by side, with how much of each landed. The usage probe reads the whole account, so the owner's own sessions in
 the same hours land on Relay's steps. A crashed attempt has no result frame and records no
 cost. Usage is read once at each step boundary and rounded.
 
