@@ -132,6 +132,18 @@ The points add up, and the sum climbs the ladder:
 to 10, Opus medium from 11. The cheaper models assist the Opus step where a seam lets them take
 settled work; they never stand in for it.
 
+The designer picks the rung; the crew picks the vendor, and the step runs that vendor's model for
+the rung. The steps file keeps the rung in Claude's names. The M6 retro corrects the Codex column:
+
+| Rung               | Claude        | Codex        |
+| ------------------ | ------------- | ------------ |
+| haiku low / medium | haiku         | sol low      |
+| haiku high         | haiku high    | sol medium   |
+| sonnet medium      | sonnet medium | sol high     |
+| sonnet high        | sonnet high   | astra low    |
+| opus low           | opus low      | astra low    |
+| opus medium        | opus medium   | astra medium |
+
 - Haiku takes the lower half of the settled work.
 - Haiku's cost is its turns: a step that waits on long runs costs as much as its waiting, and a Haiku session has no Monitor tool.
 - How many files a step touches costs minutes, not a bigger model. Don't go off the ladder
@@ -172,7 +184,7 @@ every later session and every CI run pays for.
 
 Each build step carries its `part`. Its `why` gives its scores, what you expect of the model,
 any mismatch with the part and what you did about it, and its size (files, rough lines,
-counting tests, pins, the page scripts it retunes and `engine/CLAUDE.md`; a move counts its
+counting tests, pins, the page scripts it retunes and `engine/AGENTS.md`; a move counts its
 lines twice), so the retro can read cost against size.
 
 ```json

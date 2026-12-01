@@ -64,6 +64,12 @@ extras mattered, and what landed, and say what the larger rung bought.
 Report every step's model, effort, list $, minutes and usage, and what each whole step did
 itself and handed on. Cost says what a window buys; it is never a reason for a weaker model.
 
+Read cost and verdicts per vendor and per part: each step's List $, minutes and points on its own
+vendor, and its cross-review's verdict. Count the send-backs per vendor (`control.md`'s
+definition), and say whether the ladder's Codex column held: where a rung's Codex runs cost more,
+took longer or were sent back more often than its Claude runs, and what the M6 retro should
+change in the column.
+
 It ends with a draft of the next text for `relay/prompts/spec.md`'s estimating and model
 sections: the axes, how to find a seam, and how much work a session takes.
 
@@ -100,7 +106,7 @@ that has to reach past it means the module is the wrong shape.
 
 Start where the milestone changed: `git log --oneline` from the last milestone's tag to `main`,
 and the files that keep coming back. Code nobody touches gains nothing from deepening. Read
-`engine/CLAUDE.md`, `docs/architecture.md` and the last retro's `architecture.md` first, and the
+`engine/AGENTS.md`, `docs/architecture.md` and the last retro's `architecture.md` first, and the
 design files' Decided ledgers, which settle what not to reopen. Then read the code as a newcomer
 would, noting the friction:
 
@@ -127,6 +133,9 @@ one to take first, and each candidate is a line in the ideas table.
 Writes `relay.md`, from the crew's log, the workflows, the waits and the transcripts.
 
 - Pacing, stops, failures and merges.
+- The balance: each vendor's weekly share against its line; the steps that waited for the other
+  vendor (`crossSince`, `sameVendor`); the Codex sign-in's write-backs and failures; and the
+  throughput against `control.md`'s M5 figure.
 - Each prompt line against what it changed in the sessions, and what could come out.
 
 ## `game`

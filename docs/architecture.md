@@ -1,6 +1,6 @@
 # Architecture
 
-The shape the code is growing into. `engine/CLAUDE.md` is the map of what's there; this file
+The shape the code is growing into. `engine/AGENTS.md` is the map of what's there; this file
 is what each system of a finished game needs from the code, what exists on main, and which
 piece builds the rest.
 

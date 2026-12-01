@@ -8,8 +8,8 @@ them what helps.
 ## The window
 
 You started on a 5-hour usage window that was at most half used, and what is left of it is the
-budget: the piece is yours for this one window. The prompt gives both windows as you start and a
-hook repeats them every ten minutes, and tells you to commit at 70% and stop at 85%. Helpers
+budget: the piece is yours for this one window. The top of the prompt gives both windows as you start
+and says how you hear them again, and tells you to commit at 70% and stop at 85%. Helpers
 spend the same window.
 
 - Spend the window on what only you can do: the design, the core, the rules that have to be
