@@ -20,10 +20,11 @@ Claude, taken; M6's pieces S and X build it.
 - **A piece with no milestone is held.** The eight art pieces were opened with no milestone, so
   `m5` was tagged at the fixes piece's merge, before #445 and #446 had closed. #542 holds such a
   piece instead, and #541 has the retro wait for its milestone's pieces.
-- **Twin and pick, back.** A spec may give one build step a `twin` on another rung in
-  `steps.json`. The crew runs both from the same commit on their own branches, and a pick on Opus
-  medium compares them blind and lands one or parts of both (`prompts/pick.md`). It landed on
-  main ahead of this PR, so S's spec can use it.
+- **Twin and pick, back, for the spec.** A piece's `Twin:` line runs its spec on a second model
+  and effort from the same commit, on its own branch, and a pick on Opus medium judges both blind
+  before spec-review: whether each is good enough on its own, and whether the stronger one's
+  extras are significant (`prompts/pick.md`). It landed on main ahead of this PR, so S's spec can
+  use it. T, S, D and G twin their Opus low specs on Opus medium.
 
 Each change has a test in `relay.test.mjs`.
 
@@ -39,8 +40,7 @@ From `ladder.md` §9 and `relay.md` §6, as written there:
   no sleep loop.
 - `spec.md`'s size line counts the page scripts a build retunes, and counts a move's lines
   twice. Files ran 1.30x the estimate.
-- `README.md` and the crew: a spec runs on Opus, and a piece whose `Spec:` line names another
-  model is held. The fixes piece's spec runs Opus low and its spec-review Opus medium.
+- `README.md` and the crew: the fixes piece's spec runs Opus low and its spec-review Opus medium.
 - `README.md` and `planner.md`: a whole session runs Opus medium, and they give the reason. On
   Fable a whole piece took 1.6x the 5-hour points of a stepped one for the same list dollars.
 - `review.md`: a verdict that leaves the merge to you is `"merge": false`, with the choice in
@@ -162,7 +162,7 @@ Each vendor's week is spent at the same pace, not each vendor given the same ste
   `/relay vendor <step> <claude|codex>` changes an open step.
 - The crew stops only when both vendors are over their lines. The `wait` run sleeps until
   the first of them lifts.
-- A twinned step's two runs and its pick run on one vendor, so the pick compares efforts, not
+- A twinned spec's two runs and its pick run on one vendor, so the pick compares efforts, not
   vendors.
 - For M6, spec, play and the retro stay on Claude; builds and whole steps balance. The M6
   retro decides whether the rest balance too.

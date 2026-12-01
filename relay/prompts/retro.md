@@ -57,9 +57,9 @@ It answers three things:
    axes above, how much work fits that budget. A step far outside the band shows where the
    estimate went wrong.
 
-Each twinned step ran on two rungs, and its pick chose blind (`pick.md`): set each pair's cost,
-minutes and context beside what the pick compared, chose and landed, and say what the rungs'
-difference bought.
+Each twinned spec ran on two rungs, and its pick judged them blind (`pick.md`): set each pair's
+cost, minutes and context beside whether each was good enough, how much the stronger one's
+extras mattered, and what landed, and say what the larger rung bought.
 
 Report every step's model, effort, list $, minutes and usage, and what each whole step did
 itself and handed on. Cost says what a window buys; it is never a reason for a weaker model.

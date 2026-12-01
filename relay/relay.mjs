@@ -299,7 +299,6 @@ export const holdReason = (piece) => {
     if (piece.before?.length) return `after the milestone's other pieces (${piece.before.map((n) => `#${n}`).join(", ")})`;
     if (piece.steps.length === 0 && !isRetro(piece) && !wholeChoice(piece.body)) {
         if (!specChoice(piece.body)) return "the body has no `Spec:` model and effort";
-        if (specChoice(piece.body).model !== "opus") return "a spec runs on Opus";
         if (!specReviewChoice(piece.body)) return "the body has no `Spec-review:` model and effort";
     }
     return null;

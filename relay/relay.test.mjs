@@ -284,9 +284,7 @@ test("holdReason needs a ready piece from the owner with the spec's model", () =
     assert.equal(holdReason({ ...piece(9, []), labels: ["kind:piece"] }), "not ready");
     assert.equal(holdReason({ ...piece(9, []), author: "someone" }), "not opened by the owner");
     assert.match(holdReason(piece(9, [], [], { body: "**Goal:** rivers" })), /Spec/);
-    assert.match(holdReason(piece(9, [], [], { body: "**Spec:** opus low" })), /Spec-review/);
-    assert.equal(holdReason(piece(9, [], [], { body: "**Spec:** sonnet high\n**Spec-review:** opus medium" })), "a spec runs on Opus");
-    // Once the spec step exists, its model is on the step, not the body.
+    assert.match(holdReason(piece(9, [], [], { body: "**Spec:** opus low" })), /Spec-review/);    // Once the spec step exists, its model is on the step, not the body.
     assert.equal(holdReason(piece(9, [], [step("spec")], { body: "**Goal:** rivers" })), null);
 });
 

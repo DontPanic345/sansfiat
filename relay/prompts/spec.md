@@ -178,7 +178,7 @@ lines twice), so the retro can read cost against size.
 ```json
 [
   { "id": "build-1", "title": "…", "part": "easel", "model": "…", "effort": "…", "points": 7, "why": "Open 2, New 1, Miss 1, Reach 2; about 4 files, 300 lines: …" },
-  { "id": "build-2", "title": "…", "part": "canvas", "model": "opus", "effort": "low", "points": 9, "why": "…", "twin": { "model": "opus", "effort": "medium", "why": "…" } },
+  { "id": "build-2", "title": "…", "part": "canvas", "model": "opus", "effort": "low", "points": 9, "why": "…" },
   { "id": "review", "title": "Review the piece", "model": "opus", "effort": "medium", "why": "…" }
 ]
 ```
