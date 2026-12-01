@@ -31,14 +31,41 @@ them in `play.md`, and the crew files none.
 
 ## `ladder`
 
-Writes `ladder.md`, from the step blocks, the specs, briefs and `steps.json`, and the PRs.
+Writes `ladder.md`, from the step blocks, the specs, briefs and `steps.json`, the PRs and the
+transcripts.
 
-- Every step's model, effort, points, list $, minutes and usage.
-- What each whole step did itself, and what it handed on.
-- What a 5-hour window bought.
-- Each spec, brief and `steps.json` against what its builds did.
+Quality comes first, and Opus is the default. A spec looks for seams, settled work it can carve
+out so a cheaper model assists Opus, and a piece with no seam is one `magnum` step. A Henry Ford
+piece, settled throughout, may build wholly on cheaper models; its spec is Opus. A piece is one-off creative work, judged by play and by eye, not pass or fail. A cheaper
+model that gets through its checks hasn't shown its work is as good, only that the checks can't
+see the difference, so this angle never argues for a cheaper model because a step passed on one.
 
-It ends with a draft of the ladder's next text (the ladder is in `relay/prompts/spec.md`).
+It answers three things:
+
+1. **The axes.** What predicts how much work a piece and a step hold. Read each step's estimate
+   in its `why` against what it did: files, lines, turns, minutes and the context its last turn
+   held. Name the axes that predicted the work and the ones that didn't, and propose the axes the
+   spec scores next, each with how to read it from the piece and the code before anything is
+   built.
+2. **The seams.** Where settled work came away cleanly from the hard part, and where it didn't.
+   For each assisting step: was its work settled when it started, did the Opus step after it
+   keep the work or redo it, and did the review or the play step find it weaker than the rest. A
+   step whose work Opus redid wasn't a seam. Name what marked each good seam in the piece and the
+   code before the spec cut it, so the next spec can find one by reading.
+3. **A session's size.** A session aims to end with its last turn at 20–25% of the context
+   window. Set each step's context share and compactions beside its estimate, and say, in the
+   axes above, how much work fits that budget. A step far outside the band shows where the
+   estimate went wrong.
+
+Each twinned step ran on two rungs, and its pick chose blind (`pick.md`): set each pair's cost,
+minutes and context beside what the pick compared, chose and landed, and say what the rungs'
+difference bought.
+
+Report every step's model, effort, list $, minutes and usage, and what each whole step did
+itself and handed on. Cost says what a window buys; it is never a reason for a weaker model.
+
+It ends with a draft of the next text for `relay/prompts/spec.md`'s estimating and model
+sections: the axes, how to find a seam, and how much work a session takes.
 
 ## `architecture`
 

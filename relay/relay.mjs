@@ -299,6 +299,7 @@ export const holdReason = (piece) => {
     if (piece.before?.length) return `after the milestone's other pieces (${piece.before.map((n) => `#${n}`).join(", ")})`;
     if (piece.steps.length === 0 && !isRetro(piece) && !wholeChoice(piece.body)) {
         if (!specChoice(piece.body)) return "the body has no `Spec:` model and effort";
+        if (specChoice(piece.body).model !== "opus") return "a spec runs on Opus";
         if (!specReviewChoice(piece.body)) return "the body has no `Spec-review:` model and effort";
     }
     return null;
@@ -600,9 +601,9 @@ export const fixesBody = (milestone) =>
     [
         `**Goal:** Every \`fix\` finding of ${milestone} below works as the line it names says, and its repro is a test on the stage that fails on main and passes here.`,
         "",
-        "**Spec:** sonnet medium: each fix restores a line the design already fixes",
+        "**Spec:** opus low: each fix restores a line the design already fixes",
         "",
-        "**Spec-review:** sonnet medium",
+        "**Spec-review:** opus medium",
         "",
         "**Play:** none",
         "",

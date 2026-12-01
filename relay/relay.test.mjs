@@ -150,7 +150,7 @@ const step = (id, state = "open", meta = {}) => ({ number: 100, state, meta: { i
 const piece = (number, labels, steps = [], extra = {}) => ({
     number,
     title: `Piece ${number}`,
-    body: "**Goal:** rivers.\n**Spec:** sonnet high, because it's one module.\n**Spec-review:** sonnet medium, to read it cold.\n**Design:** docs/design/map.md\n\n**In scope**\n\n- rivers",
+    body: "**Goal:** rivers.\n**Spec:** opus low, because it's one module.\n**Spec-review:** opus medium, to read it cold.\n**Design:** docs/design/map.md\n\n**In scope**\n\n- rivers",
     labels: ["kind:piece", "relay:ready", ...labels],
     author: "DontPanic345",
     milestone: { number: 1, title: "M1" },
@@ -285,6 +285,7 @@ test("holdReason needs a ready piece from the owner with the spec's model", () =
     assert.equal(holdReason({ ...piece(9, []), author: "someone" }), "not opened by the owner");
     assert.match(holdReason(piece(9, [], [], { body: "**Goal:** rivers" })), /Spec/);
     assert.match(holdReason(piece(9, [], [], { body: "**Spec:** opus low" })), /Spec-review/);
+    assert.equal(holdReason(piece(9, [], [], { body: "**Spec:** sonnet high\n**Spec-review:** opus medium" })), "a spec runs on Opus");
     // Once the spec step exists, its model is on the step, not the body.
     assert.equal(holdReason(piece(9, [], [step("spec")], { body: "**Goal:** rivers" })), null);
 });

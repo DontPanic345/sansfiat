@@ -20,6 +20,10 @@ Claude, taken; M6's pieces S and X build it.
 - **A piece with no milestone is held.** The eight art pieces were opened with no milestone, so
   `m5` was tagged at the fixes piece's merge, before #445 and #446 had closed. #542 holds such a
   piece instead, and #541 has the retro wait for its milestone's pieces.
+- **Twin and pick, back.** A spec may give one build step a `twin` on another rung in
+  `steps.json`. The crew runs both from the same commit on their own branches, and a pick on Opus
+  medium compares them blind and lands one or parts of both (`prompts/pick.md`). It landed on
+  main ahead of this PR, so S's spec can use it.
 
 Each change has a test in `relay.test.mjs`.
 
@@ -27,16 +31,16 @@ Each change has a test in `relay.test.mjs`.
 
 From `ladder.md` §9 and `relay.md` §6, as written there:
 
-- `spec.md`'s `steps.json` example scores a canvas Sonnet high at 9, not Opus low. Nothing runs
-  Opus low.
+- `spec.md`'s `steps.json` example scores a canvas at 9 on Opus low, and its review on Opus
+  medium.
 - `whole.md`: a whole step scores its builds on the ladder, with the mismatch rule. G's build-1
   was a glaze at 6 on Sonnet high, written by a whole that didn't score it.
 - `build.md`: `check.sh` runs in the foreground with a ten-minute timeout: one call, no Monitor,
   no sleep loop.
 - `spec.md`'s size line counts the page scripts a build retunes, and counts a move's lines
   twice. Files ran 1.30x the estimate.
-- `README.md`: the fixes piece's spec and spec-review run Sonnet medium. F's Opus spec cost
-  $5.62 for $0.86 of builds.
+- `README.md` and the crew: a spec runs on Opus, and a piece whose `Spec:` line names another
+  model is held. The fixes piece's spec runs Opus low and its spec-review Opus medium.
 - `README.md` and `planner.md`: a whole session runs Opus medium, and they give the reason. On
   Fable a whole piece took 1.6x the 5-hour points of a stepped one for the same list dollars.
 - `review.md`: a verdict that leaves the merge to you is `"merge": false`, with the choice in
@@ -74,7 +78,7 @@ From `ladder.md` §9 and `relay.md` §6, as written there:
   session in M5.
 - **The whole step's start bar raised to 75%.** No M6 piece runs whole.
 - **Counting 5-hour points across a reset.** One step in M5, and the reading is a floor.
-- **A Sonnet high spec on a Henry Ford piece.** T runs a Sonnet spec, which tries it once.
+- **A Sonnet high spec on a Henry Ford piece.** Dropped: a Henry Ford spec runs Opus.
 
 ## 6. Relay on two vendors
 
@@ -158,6 +162,8 @@ Each vendor's week is spent at the same pace, not each vendor given the same ste
   `/relay vendor <step> <claude|codex>` changes an open step.
 - The crew stops only when both vendors are over their lines. The `wait` run sleeps until
   the first of them lifts.
+- A twinned step's two runs and its pick run on one vendor, so the pick compares efforts, not
+  vendors.
 - For M6, spec, play and the retro stay on Claude; builds and whole steps balance. The M6
   retro decides whether the rest balance too.
 
@@ -174,14 +180,14 @@ so. A piece's `**Review:** same` opts out.
 rung; the crew picks the vendor, and the step runs that vendor's model for the rung. The
 starting map, for the M6 retro to correct:
 
-| Rung | Claude | Codex |
-|---|---|---|
-| haiku low / medium | haiku | sol low |
-| haiku high | haiku high | sol medium |
-| sonnet medium | sonnet medium | sol high |
-| sonnet high | sonnet high | astra low |
-| opus low | opus low | astra low |
-| opus medium | opus medium | astra medium |
+| Rung               | Claude        | Codex        |
+| ------------------ | ------------- | ------------ |
+| haiku low / medium | haiku         | sol low      |
+| haiku high         | haiku high    | sol medium   |
+| sonnet medium      | sonnet medium | sol high     |
+| sonnet high        | sonnet high   | astra low    |
+| opus low           | opus low      | astra low    |
+| opus medium        | opus medium   | astra medium |
 
 ### 6.6 The board
 

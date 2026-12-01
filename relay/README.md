@@ -113,8 +113,8 @@ build with nothing new. Everything else is an `ask`.
 The crew files them:
 
 - A `fix` goes on its milestone's **fixes piece**, "Fixes for M<n>", which the crew opens the first
-  time and keeps (`relay:fixes`). It runs after the milestone's other pieces, on Sonnet medium
-  for its spec and spec-review too, since its findings are settled, each repro becoming a test. A `fix` that comes after the fixes piece has started is an `ask`.
+  time and keeps (`relay:fixes`). It runs after the milestone's other pieces, its spec on Opus low
+  and its spec-review on Opus medium, since its findings are settled, each repro becoming a test. A `fix` that comes after the fixes piece has started is an `ask`.
 - An `ask` becomes a line on the milestone's one ideas issue, "Ideas from M<n>" (`kind:idea`).
   A spec, whole or play session's prompt lists the open lines; a designer takes the obvious
   ones into its piece and names them under `took`, and the crew ticks them. A title already

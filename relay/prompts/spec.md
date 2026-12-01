@@ -50,8 +50,10 @@ What you leave unsettled is what a step's **Open** score measures.
 The shape is how you arrange what's left unsettled. The piece's `Shape:` line suggests one:
 take it, or change it and say why in `spec.md`.
 
-Cut steps by area, not by size. A build may hold several areas: a session has room for far
-more than one module, and every new session rereads the code. A brief names the module that
+Cut steps by area, and size each so its session ends with its last turn at 20–25% of the
+context window. A build may hold several areas: a session has room for far more than one
+module, and every new session rereads the code. Work past that budget is two steps, cut where
+an area ends. A brief names the module that
 should grow, not only the code to reuse, so no file swells to hold another's work.
 
 Each build step plays a **part** in its shape.
@@ -62,8 +64,8 @@ Each build step plays a **part** in its shape.
   piece splits along seams you can name. A port is settled in its rules, not its numbers: the
   prototype's ran in another economy. Prove them on real maps, or give them a canvas.
 - **Parts:** `ford` steps by area, in order, each with an exact done.
-- **Expect:** Haiku or Sonnet by the ladder, and no step that needs Opus: a piece with one is
-  another shape. A refactor proved byte for byte is the cheapest work there is.
+- **Expect:** an Opus spec, builds by the ladder, and no build that needs Opus: a piece with
+  one is another shape. A refactor proved byte for byte is the cheapest work there is.
 
 ### Easel and Canvas
 
@@ -105,6 +107,12 @@ Easel and Canvas. Underneath, a shape the others build on: Clay and Kiln.
 
 ## Choose each step's model and effort
 
+Quality comes first, and Opus is the default. A piece is one-off creative work judged by play
+and by eye, not pass or fail: a cheaper model's step can pass every check and still make a worse
+game. A cheaper model takes a step only where a seam carves settled work away from the hard part,
+as a `ford`, `easel` or `kiln` whose brief can say exactly what done is. Where you find no seam,
+the piece is Magnum.
+
 Score each build step on four things:
 
 |                                           | Low                       | Middle                    | High                                             |
@@ -124,8 +132,7 @@ The points add up, and the sum climbs the ladder:
 to 10, Opus medium from 11. The cheaper models assist the Opus step where a seam lets them take
 settled work; they never stand in for it.
 
-- Haiku takes the lower half, judgement work included: it's more capable than its training
-  data shows.
+- Haiku takes the lower half of the settled work.
 - Haiku's cost is its turns: a step that waits on long runs costs as much as its waiting, and a Haiku session has no Monitor tool.
 - How many files a step touches costs minutes, not a bigger model. Don't go off the ladder
   for it.
@@ -143,8 +150,7 @@ Re-cut or re-score, and write which in the step's `why`.
 
 A brief that adds to a file over 600 lines names the file to split it into.
 
-The review isn't scored. It runs Sonnet high, or Opus medium when `main` has moved under the
-piece or the goal is judged by play. Nothing that judges runs at low effort.
+The review isn't scored. It runs Opus medium. Nothing that judges runs at low effort.
 
 The crew adds a `play` step before the review when the piece's `Play:` line names a model; it
 isn't in `steps.json`. Name in the spec the retro map it plays: the one where the piece's
@@ -172,8 +178,8 @@ lines twice), so the retro can read cost against size.
 ```json
 [
   { "id": "build-1", "title": "…", "part": "easel", "model": "…", "effort": "…", "points": 7, "why": "Open 2, New 1, Miss 1, Reach 2; about 4 files, 300 lines: …" },
-  { "id": "build-2", "title": "…", "part": "canvas", "model": "sonnet", "effort": "high", "points": 9, "why": "…" },
-  { "id": "review", "title": "Review the piece", "model": "sonnet", "effort": "high", "why": "…" }
+  { "id": "build-2", "title": "…", "part": "canvas", "model": "opus", "effort": "low", "points": 9, "why": "…", "twin": { "model": "opus", "effort": "medium", "why": "…" } },
+  { "id": "review", "title": "Review the piece", "model": "opus", "effort": "medium", "why": "…" }
 ]
 ```
 
