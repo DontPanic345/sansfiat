@@ -37,6 +37,8 @@ Where it doesn't hold, make the smallest fix that works and record it as a decis
   the walk; a step that waits on the owner already doesn't. When no step can run, the run stops
   with a budget stop naming each vendor's verdict, and the `wait` run is dispatched to the
   earliest `until` among the waiting steps (a window lifting, or a review's six hours ending).
+  `nextWork` stays the first step of the oldest ready piece for callers that want one; the walk
+  is a new function beside it (`readyWork(pieces)`, every piece's next action, oldest first).
   The usage read after a step paces the next, for the vendor that ran it; the other vendor's
   reading is kept from the start of the run unless it is over an hour old.
 - **A review's block** records `judged` (the vendor its rule crossed from), `sameVendor` when it
@@ -73,7 +75,8 @@ lines), each pure and in under a second, with readings made up in the test:
   the review; `/relay vendor` pinning and `auto` unpinning; a twin and its pick on the spec's
   vendor; a whole step against its 50% stop; Codex not signed in sending everything to Claude.
 - The walk: an older piece's spec waiting on Claude's window doesn't stop a younger piece's build
-  running on Codex; an `After` line still holds; both vendors over their lines stop the run with
+  running on Codex; on Claude alone at 60%, an older piece's whole step (50% stop) waits while a
+  younger piece's build (75% stop) runs; an `After` line still holds; both vendors over their lines stop the run with
   the earliest `until`.
 - `parseCommand`/the vendor command; the run log's two-vendor line; `stepsTable`'s Vendor column.
 

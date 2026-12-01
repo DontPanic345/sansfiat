@@ -11,10 +11,10 @@ the words are each settled work on top of it.
 
 | Step | Part | Holds |
 |---|---|---|
-| build-1 | clay | `relay/vendors/` (the shape, `claude.mjs`, the registry), `session.mjs` as a vendor-neutral runner, `meta.vendor`, the crew's own stop at 85% for a vendor with no hook, `crewCode` reading `relay/vendors/`, `node relay/relay.mjs install` |
+| build-1 | clay | `relay/vendors/` (the shape, `claude.mjs`, the registry), `session.mjs` as a vendor-neutral runner, `meta.vendor`, the crew's own stop at 85% for a vendor with no hook and the prompt's window line for it, `crewCode` reading `relay/vendors/`, `node relay/relay.mjs install` |
 | build-2 | kiln | `relay/vendors/codex.mjs` and `prices.json`: command, stream and rollout, usage probe, sign-in, refresh and write-back, the narrowed session token, `CODEX_AUTH_JSON` in the workflow |
 | build-3 | kiln | the balance (`relay/balance.mjs`): pacing per vendor, which vendor runs a step, cross-reviews, `**Vendor:**`, `**Review:**`, `/relay vendor`; and the board and run log for two vendors |
-| build-4 | kiln | the words: `AGENTS.md`, `relay/README.md`, `prompts/session.md`, `spec.md`, `retro.md`, `whole.md`, the prompt's window line |
+| build-4 | kiln | the words: `AGENTS.md`, `relay/README.md`, `prompts/session.md`, `spec.md`, `retro.md`, `whole.md` |
 
 ## What proves it
 
@@ -75,6 +75,10 @@ only the registry, the M6 role rule in `balance.mjs`, comments, and `usage.mjs` 
   window as it already does of one waiting on the owner. `After` lines still hold. The crew stops
   only when no ready step has a vendor under its lines, which is §6.3's "both vendors over their
   lines" where every step balances. This is what turns the second window into steps.
+- **The walk changes a Claude-only crew in one case**, on purpose: an older piece's whole step
+  waiting for the 50% stop no longer holds a younger piece's build that fits under 75%. Every
+  other Claude-only stop is as today. The review counts that case as the walk working, not a
+  regression.
 - **`**Vendor:**` pins every step of the piece but its spec-review and review**, which still go
   to the other vendor unless the piece also says `**Review:** same`. So §6.9 step 5's Codex
   piece gets a Claude review of Codex's work: the cross-review is the quality check.
@@ -120,7 +124,7 @@ only the registry, the M6 role rule in `balance.mjs`, comments, and `usage.mjs` 
   `prompts/retro.md` point at `engine/AGENTS.md`.
 - **Both vendors' windows reach the session the same way at the start**; only a Claude session
   is told a hook repeats them, and a Codex session is told the crew stops it at 85%. The line is
-  built per vendor in `prompt.mjs`, and `session.md` and `whole.md` say "the top of this prompt
+  built per vendor in `prompt.mjs` (build-1, beside the runner's own stop), and `session.md` and `whole.md` say "the top of this prompt
   says how you hear them again", so no prompt names a vendor the session may not be.
 
 ## Unsettled

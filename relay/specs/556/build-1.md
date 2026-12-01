@@ -34,7 +34,9 @@ method a line). At least:
   come from a file such as Codex's rollout), that gives at the end one **record**: `model`,
   `refused` (a reason the session can't do the step, or null), `said` (the last message),
   `cost` (list $), `context` (%), `compactions`, `usage` (the windows as `parseUsage` gives them,
-  or null), `limited`,
+  or null), `limited`. The reader also gives the latest `usage` while the session runs, since
+  the runner's own 85% stop reads it between lines (and on its poll, for a vendor whose windows
+  arrive in a file and not on stdout),
 - `usage()` → the windows, `{ session, weekly, weeklyResetsAt, sessionResetsAt }`,
 - `before()` and `after()` around a session or probe (Claude: nothing; Codex: write and read back
   `auth.json`), and `signedIn` as the last attempt left it.
@@ -67,6 +69,10 @@ vendor.
 - `node relay/relay.mjs install` runs every vendor's `install()`; `.github/workflows/relay.yml`'s
   "Install Claude Code" step becomes "Install the CLIs" and runs it (Node is set up before it).
   Change nothing else in the workflow: build-2 adds Codex's secret.
+- **The prompt's window line** (`prompt.mjs`, line 69) is built from the step's vendor: for
+  `hook: true`, as now; for `hook: false`, "… as you start. No hook repeats them: the crew
+  stops the session itself as the 5-hour window passes 85%, so commit and push as you go."
+  `runStep` passes the vendor to the prompt; a test covers both lines.
 - `relay.mjs`'s head comment and the workflow's say "one session per step, on Claude Code or
   Codex" only once build-2 lands; leave them naming Claude for now.
 
@@ -112,4 +118,4 @@ Build-2 relies on the shape holding a vendor whose facts come partly from a file
 (`before`/`after`), with no hook (`hook: false` and the runner's own 85% stop) and with secrets
 inside a file. Build-3 relies on `vendorOf`, `vendor.models(rung)`, `usage(vendor)`, the block's
 `vendor` and `ran`, and the `vendorFor` stub. Build-4 relies on the shape's head comment to
-describe it in the README.
+describe it in the README, and on the window line being done.

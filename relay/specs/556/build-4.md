@@ -3,8 +3,8 @@
 Read `relay/specs/556/spec.md`, `docs/proposals/m6-relay.md` §6.2 to §6.7, the earlier steps'
 summaries and decisions, `relay/specs/556/notes.md` and `balance.md`, and `relay/vendors/`,
 `relay/balance.mjs` as they stand. You describe what builds 1 to 3 built: where their summaries
-say a rule differs from §6, the code is what you describe. Change no `.mjs` but `prompt.mjs`'s
-window line, and no test but that line's.
+say a rule differs from §6, the code is what you describe. Change no `.mjs` and no test: build-1
+built the prompt's window line for a vendor with no hook.
 
 Write as the repo writes (`CLAUDE.md`, "Write plainly"): present tense, what is, short.
 
@@ -25,20 +25,17 @@ Write as the repo writes (`CLAUDE.md`, "Write plainly"): present tense, what is,
    (`relay/prompts/*.md`, `relay/players/*.md`) for any line that names a vendor a session may
    not be; `whole.md`'s "The window" paragraph says the hook repeats them, so it gets the same
    change as `session.md`.
-3. **`prompt.mjs`'s window line.** For a vendor with a hook, as now; for one without:
-   "… as you start. No hook repeats them: the crew stops the session itself as the 5-hour window
-   passes 85%, so commit and push as you go." Built from `vendor.hook`; its test covers both.
-4. **`relay/prompts/spec.md`.** The ladder keeps its rungs and gains a sentence and a table: the
+3. **`relay/prompts/spec.md`.** The ladder keeps its rungs and gains a sentence and a table: the
    designer picks the rung, the crew picks the vendor, and the step runs that vendor's model for
    the rung, with §6.5's table (both columns, the opus low row included) and "the M6 retro
    corrects the Codex column".
-5. **`relay/prompts/retro.md`.** The `ladder` angle reads cost and verdicts per vendor and per
+4. **`relay/prompts/retro.md`.** The `ladder` angle reads cost and verdicts per vendor and per
    part: each step's List $, minutes, points on its own vendor and the cross-review's verdict, the
    send-backs (`control.md`'s definition) per vendor, and whether the ladder's Codex column held.
    The `relay` angle reads the balance: each vendor's weekly share against its line, the steps
    that waited for the other vendor (`crossSince`, `sameVendor`), the Codex sign-in's
    write-backs and failures, and the throughput against `control.md`'s M5 figure.
-6. **`relay/README.md`.** Its opening paragraph says sessions run on `claude -p` or `codex exec`.
+5. **`relay/README.md`.** Its opening paragraph says sessions run on `claude -p` or `codex exec`.
    A new **Vendors** section after "What a session gets": the adapters in `relay/vendors/` and
    their shape in a few lines; how a session runs on each (the hook on Claude, the crew's own 85%
    stop on Codex, the rollout beside the transcript); the balance (pacing per vendor, the role

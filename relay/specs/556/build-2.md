@@ -62,7 +62,8 @@ say that.
 
 **Two tokens.** `token.mjs` mints, beside the full token, a session token with `permissions`
 `{ contents: write, issues: write, pull_requests: write, actions: read, checks: read, statuses:
-read }`, cached on its own. The token file that sessions read holds that one, for every vendor;
+read }`, cached on its own. `token.mjs`'s `call` sends no body today; the session token's POST to
+`access_tokens` carries `{ permissions }`. The token file that sessions read holds that one, for every vendor;
 every crew call keeps the full token.
 
 **The workflow:** `.github/workflows/relay.yml`'s crew job env gains `CODEX_AUTH_JSON: ${{
