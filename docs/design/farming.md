@@ -76,8 +76,7 @@ year, and a prize an army would march a long way to take.
 2. A clan with a fifth of its days or more on fields is a farmer, and its home steps a tile a turn toward its busiest field; the civ's own clan stays on the capital. (#155)
 3. A tile reads as a town once three clans live on it and a festival stands there. The feed tells when one forms ("A town forms at (3, −2): 4 clans live by the festival"). (#156)
 4. A home is weighed with what the clan's load would trade for at its festival from there, beside the walk: a clan moves only when that feeds it better, with no tie toward a festival. (#426)
-5. A clan settles after some turns in a row as a farmer, and a settled clan goes back to gathering after some turns in a row under a tenth of its days on fields; between the two, and when its home moves, it stays as it was, and a daughter starts as her mother. Settling is a reading, so that the shift shows before any rule leans on it: no rule reads it. The feed tells each change. (#427)
-6. The civ panel's Living row splits its people by way of life, not by days: in clans that gather, in settled clans (farming), and in its units, since settling is how a people lives. (#427)
-7. A capital's market is a festival for the town rule, and the page marks a capital's town as any other. (#427)
+5. A clan settles after some turns in a row as a farmer, and a settled clan goes back to gathering after some turns in a row under a tenth of its days on fields; between the two, and when its home moves, it stays as it was, and a daughter starts as her mother. The feed tells each change. (#427)
+6. A capital's market is a festival for the town rule, and the page marks a capital's town as any other. (#427)
 
 ---

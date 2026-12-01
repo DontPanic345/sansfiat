@@ -1,6 +1,6 @@
 //! Fields in the judge: per civ and in total, the tiles with fields and the people farming at +100 and
-//! +200, the turns a civ's store held a pack, and how settled farmers and gatherers move and starve
-//! turn by turn. `Watch` reads these after each turn and reports them as the `fields` group; the world
+//! +200, the turns a civ's store held a pack, and how settled farmers and gatherers move turn by
+//! turn. `Watch` reads these after each turn and reports them as the `fields` group; the world
 //! is only read.
 
 use std::collections::BTreeMap;
@@ -37,19 +37,16 @@ pub struct FieldCiv {
     pub store_turns_at_pack: u32,
     pub turns: u32,
     /// Clan-turns of settled farmers (farmers `FIELD_SETTLED` turns in a row before the turn), their
-    /// home moves, their moves on (`ClanMoved`) and their starving turns.
+    /// home moves, and their moves on (`ClanMoved`).
     pub settled_turns: u32,
     pub settled_home_moves: u32,
     pub settled_moved_on: u32,
-    pub settled_starving: u32,
     /// As `settled_*`, for gatherers: clans with no fields before the turn.
     pub gatherer_turns: u32,
     pub gatherer_home_moves: u32,
     pub gatherer_moved_on: u32,
-    pub gatherer_starving: u32,
-    /// Every clan-turn, and the starving ones.
+    /// Every clan-turn.
     pub clan_turns: u32,
-    pub starving: u32,
 }
 
 impl FieldCiv {
@@ -66,13 +63,10 @@ impl FieldCiv {
         self.settled_turns += o.settled_turns;
         self.settled_home_moves += o.settled_home_moves;
         self.settled_moved_on += o.settled_moved_on;
-        self.settled_starving += o.settled_starving;
         self.gatherer_turns += o.gatherer_turns;
         self.gatherer_home_moves += o.gatherer_home_moves;
         self.gatherer_moved_on += o.gatherer_moved_on;
-        self.gatherer_starving += o.gatherer_starving;
         self.clan_turns += o.clan_turns;
-        self.starving += o.starving;
         self.share();
     }
 
@@ -166,19 +160,15 @@ impl Fields {
             let f = self.by.entry(c.civ).or_default();
             let home = (b.home != c.home) as u32;
             let on = moved.get(&id).copied().unwrap_or(0);
-            let starving = c.starving as u32;
             f.clan_turns += 1;
-            f.starving += starving;
             if b.run >= FIELD_SETTLED {
                 f.settled_turns += 1;
                 f.settled_home_moves += home;
                 f.settled_moved_on += on;
-                f.settled_starving += starving;
             } else if b.fields <= 0.0 {
                 f.gatherer_turns += 1;
                 f.gatherer_home_moves += home;
                 f.gatherer_moved_on += on;
-                f.gatherer_starving += starving;
             }
         }
         self.remember(w);

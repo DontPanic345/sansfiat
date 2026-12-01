@@ -1,8 +1,7 @@
 //! Settling in the judge: the settled clans and their people at +100 and +200, by civ and unaligned, and
 //! over every turn past the pick how often a clan settles and goes back (`ClanSettled`, `ClanGathers`),
 //! with the clan-turns they are read against and the clans that changed more than once; and the people
-//! born to settled and to gathering clans a person a turn, and the people crowding killed. The world is
-//! only read.
+//! born to settled and to gathering clans a person a turn. The world is only read.
 
 use std::collections::BTreeMap;
 
@@ -35,8 +34,6 @@ pub struct SettledCiv {
     pub settled_person_turns: f64,
     pub gathering_born: f64,
     pub gathering_person_turns: f64,
-    /// People lost to crowding (`Clan.crowded`) over the turns past the pick: not starving.
-    pub crowded: f64,
 }
 
 impl SettledCiv {
@@ -56,23 +53,12 @@ impl SettledCiv {
         self.settled_person_turns += o.settled_person_turns;
         self.gathering_born += o.gathering_born;
         self.gathering_person_turns += o.gathering_person_turns;
-        self.crowded += o.crowded;
     }
 
     /// People born a person a turn, to settled and to gathering clans.
     pub fn growth(&self) -> (f64, f64) {
         let per = |b: f64, p: f64| if p > 0.0 { b / p } else { 0.0 };
         (per(self.settled_born, self.settled_person_turns), per(self.gathering_born, self.gathering_person_turns))
-    }
-
-    /// People lost to crowding a person a turn.
-    pub fn crowded_share(&self) -> f64 {
-        let p = self.settled_person_turns + self.gathering_person_turns;
-        if p > 0.0 {
-            self.crowded / p
-        } else {
-            0.0
-        }
     }
 
     /// Changes either way per 100 clan-turns.
@@ -135,7 +121,6 @@ impl Settling {
                 f.gathering_born += c.born;
                 f.gathering_person_turns += before;
             }
-            f.crowded += c.crowded;
             let (s, p) = (c.settled as u32, if c.settled { c.people } else { 0.0 });
             if now == 100 {
                 f.settled_100 += s;

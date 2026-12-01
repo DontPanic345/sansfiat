@@ -17,9 +17,6 @@ pub(crate) struct MapGoods {
     /// The people of the world at the end of the watch, and the control's.
     pub(crate) people: f64,
     pub(crate) control_people: f64,
-    /// Starving clan-turns over clan-turns after +100, and the control's.
-    pub(crate) starving: f64,
-    pub(crate) control_starving: f64,
 }
 
 /// One good over the seven maps.
@@ -53,12 +50,6 @@ pub(crate) struct TotalGoods {
     pub(crate) armies_armed: u32,
     /// The people of the seven worlds over the control's.
     pub(crate) people_vs_control: f64,
-    pub(crate) starving: f64,
-    pub(crate) control_starving: f64,
-}
-
-fn starving(s: &Scores) -> f64 {
-    s.towns.total.all.starving_share()
 }
 
 /// One map's goods read against its control; `people` are the worlds' at the watch's end.
@@ -68,8 +59,6 @@ pub(crate) fn map_goods(run: &Scores, control: &Scores, people: f64, control_peo
         control_festivals_wares: control.goods.festivals_wares,
         people,
         control_people,
-        starving: starving(run),
-        control_starving: starving(control),
     }
 }
 
@@ -87,8 +76,6 @@ pub(crate) fn total_goods(maps: &[MapJudged]) -> TotalGoods {
         control_festivals += m.no_goods.goods.festivals;
         people += g.people;
         control += g.control_people;
-        t.starving += g.starving / maps.len() as f64;
-        t.control_starving += g.control_starving / maps.len() as f64;
         for (k, s) in g.goods.goods.iter().enumerate() {
             if t.goods.len() <= k {
                 t.goods.push(TotalGood { good: s.good.clone(), ..TotalGood::default() });
@@ -123,7 +110,7 @@ pub(crate) fn print_goods(r: &Report) {
     for m in &r.maps {
         let g = &m.goods_vs_control;
         println!(
-            "  {} {}: festivals with salt or obsidian traded {} of {} ({:.1}%; control {}), armies armed {}, people {:.0} ({:.0}), starving {:.3} ({:.3})",
+            "  {} {}: festivals with salt or obsidian traded {} of {} ({:.1}%; control {}), armies armed {}, people {:.0} ({:.0})",
             m.size,
             m.seed,
             g.goods.festivals_wares,
@@ -132,9 +119,7 @@ pub(crate) fn print_goods(r: &Report) {
             g.control_festivals_wares,
             g.goods.armies_armed,
             g.people,
-            g.control_people,
-            g.starving,
-            g.control_starving
+            g.control_people
         );
         for s in &g.goods.goods {
             println!(
@@ -146,15 +131,13 @@ pub(crate) fn print_goods(r: &Report) {
     }
     let t = &r.total.goods_vs_control;
     println!(
-        "total goods: festivals with salt or obsidian traded {} of {} ({:.1}%; control {:.1}%), armies armed {}, people over control {:.3}, starving {:.3} ({:.3})",
+        "total goods: festivals with salt or obsidian traded {} of {} ({:.1}%; control {:.1}%), armies armed {}, people over control {:.3}",
         t.festivals_wares,
         t.festivals,
         t.share * 100.0,
         t.control_share * 100.0,
         t.armies_armed,
-        t.people_vs_control,
-        t.starving,
-        t.control_starving
+        t.people_vs_control
     );
     for o in &t.goods {
         println!(

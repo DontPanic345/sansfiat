@@ -86,7 +86,6 @@ There's no need. The army eats its pack, goes hungry, and surrenders.
 10. A capital falls when a rival army stands on it and no army of its civ does. The fallen civ's units go home to the nearest clan, its store fills the packs of the armies that took the capital and the rest is lost, and its market becomes an ordinary festival. (#104, #336)
 11. A game ends by conquest only once two or more civs were founded and at most one capital stands, so a watched game of three goes on after one capital falls. (#152)
 12. The AI plays every civ the player doesn't lead with the player's orders and no others. Once a turn it sees to the first of these that wants something: its armies fed, its land held, its Standing grown, its nearest rival hurt, a capital it outweighs taken. This ends the stand-in claim of #102 and the AI's raising no army of #152. (#157)
-13. The AI's army goes home to the store its line ends at, is posted at its civ's store nearest a rival's capital, and is raised there when that store can raise it. A rival is within a march once any of the civ's stores is. (#354)
-14. A rival army that stands on a scout's tile kills it, and a scout can't enter or leave a tile a rival army holds: it stays until the zone lifts or the army leaves. Killing a scout is not a fight. (#337)
+13. A rival army that stands on a scout's tile kills it, and a scout can't enter or leave a tile a rival army holds: it stays until the zone lifts or the army leaves. Killing a scout is not a fight. (#337)
 
 ---

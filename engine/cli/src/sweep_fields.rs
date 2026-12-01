@@ -1,6 +1,6 @@
 //! `sweep --judge`'s fields against the no-fields control (`Config.fields` off): per map and over the
-//! maps, the Standing farming civs gain, the store's packs, and how settled farmers and gatherers move
-//! and starve. Every number is in the JSON, so `--floor` gives each its floor; the text prints each
+//! maps, the Standing farming civs gain, the store's packs, and how settled farmers and gatherers
+//! move. Every number is in the JSON, so `--floor` gives each its floor; the text prints each
 //! beside its control, with no verdict.
 
 use engine::judge::Scores;
@@ -38,30 +38,6 @@ pub(crate) struct MapFields {
     /// its turns (1 or 0).
     pub(crate) top_farmer: Option<u32>,
     pub(crate) top_farmer_at_pack: u32,
-    /// Starving clan-turns as a share of clan-turns, the control's, and the run's over the control's.
-    pub(crate) starving_share: f64,
-    pub(crate) control_starving_share: f64,
-    pub(crate) starving_ratio: f64,
-    pub(crate) settled_starving_share: f64,
-    pub(crate) gatherer_starving_share: f64,
-}
-
-/// A share, 0 of nothing.
-fn share(n: u32, of: u32) -> f64 {
-    if of == 0 {
-        0.0
-    } else {
-        f64::from(n) / f64::from(of)
-    }
-}
-
-/// A ratio, 0 over nothing.
-fn ratio(a: f64, b: f64) -> f64 {
-    if b > 0.0 {
-        a / b
-    } else {
-        0.0
-    }
 }
 
 fn mean(v: &[f64]) -> Option<f64> {
@@ -93,9 +69,6 @@ pub(crate) fn map_fields(run: &Scores, control: &Scores) -> MapFields {
         Some(b) if b.share >= c.share => Some(b),
         _ => Some(c),
     });
-    let (t, ct) = (&run.fields.total, &control.fields.total);
-    let starving_share = share(t.starving, t.clan_turns);
-    let control_starving_share = share(ct.starving, ct.clan_turns);
     MapFields {
         farming_civs: farming.len() as u32,
         farming_gain: mean(&farming),
@@ -103,11 +76,6 @@ pub(crate) fn map_fields(run: &Scores, control: &Scores) -> MapFields {
         others_gain: mean(&others),
         top_farmer: top.map(|c| c.id),
         top_farmer_at_pack: top.is_some_and(|c| 2 * c.store_turns_at_pack >= c.turns.max(1)) as u32,
-        starving_share,
-        control_starving_share,
-        starving_ratio: ratio(starving_share, control_starving_share),
-        settled_starving_share: share(t.settled_starving, t.settled_turns),
-        gatherer_starving_share: share(t.gatherer_starving, t.gatherer_turns),
         civs,
     }
 }
@@ -138,14 +106,6 @@ pub(crate) struct TotalFields {
     pub(crate) gatherer_home_moves_per_100: f64,
     pub(crate) settled_moved_on_per_100: f64,
     pub(crate) gatherer_moved_on_per_100: f64,
-    /// Starving clan-turns over clan-turns summed over the maps, the control's, their ratio, and the
-    /// largest map's ratio.
-    pub(crate) starving_share: f64,
-    pub(crate) control_starving_share: f64,
-    pub(crate) starving_ratio: f64,
-    pub(crate) worst_map_starving_ratio: f64,
-    pub(crate) settled_starving_share: f64,
-    pub(crate) gatherer_starving_share: f64,
     /// Motion beside the control's: clans, people and land that changed civ, and clans joined.
     pub(crate) clans_changed: u32,
     pub(crate) control_clans_changed: u32,
@@ -186,14 +146,11 @@ pub(crate) fn total_fields(maps: &[MapJudged]) -> TotalFields {
         t
     };
     let t = sum(|s| &s.fields.total, run);
-    let ct = sum(|s| &s.fields.total, ctl);
     let n = maps.len().max(1) as f64;
     let mean_of =
         |f: fn(&Scores) -> f64, which: fn(&MapJudged) -> &Scores| maps.iter().map(|m| f(which(m))).sum::<f64>() / n;
     let count = |f: fn(&Scores) -> u32, which: fn(&MapJudged) -> &Scores| maps.iter().map(|m| f(which(m))).sum();
     let aligned = |s: &Scores| s.standing.aligned_200.unwrap_or(0.0);
-    let starving_share = share(t.starving, t.clan_turns);
-    let control_starving_share = share(ct.starving, ct.clan_turns);
     let (fg, og) = (mean(&farming).unwrap_or(0.0), mean(&others).unwrap_or(0.0));
     let per_100 = engine::judge::per_100;
     TotalFields {
@@ -214,12 +171,6 @@ pub(crate) fn total_fields(maps: &[MapJudged]) -> TotalFields {
         gatherer_home_moves_per_100: per_100(t.gatherer_home_moves, t.gatherer_turns),
         settled_moved_on_per_100: per_100(t.settled_moved_on, t.settled_turns),
         gatherer_moved_on_per_100: per_100(t.gatherer_moved_on, t.gatherer_turns),
-        starving_share,
-        control_starving_share,
-        starving_ratio: ratio(starving_share, control_starving_share),
-        worst_map_starving_ratio: maps.iter().map(|m| m.fields_vs_control.starving_ratio).fold(0.0, f64::max),
-        settled_starving_share: share(t.settled_starving, t.settled_turns),
-        gatherer_starving_share: share(t.gatherer_starving, t.gatherer_turns),
         clans_changed: count(|s| s.motion.clans_changed, run),
         control_clans_changed: count(|s| s.motion.clans_changed, ctl),
         people_changed: mean_of(|s| s.motion.people_changed, run) * n,
@@ -238,14 +189,11 @@ pub(crate) fn total_fields(maps: &[MapJudged]) -> TotalFields {
 }
 
 /// The `fields` block of the text: a line per map, then the totals, each number beside its control.
-/// With floors, the starving ratios are read less their floor, and the floor is printed.
 pub(crate) fn print_fields(r: &Report) {
     let floors = r.floor.as_ref();
     let floor = |path: &str| floors.and_then(|f| f.get(path).copied());
-    let past = |v: f64, path: &str| v - floor(path).unwrap_or(0.0);
     let shown = |path: &str| floor(path).map_or(String::new(), |f| format!(" (floor {f:.3})"));
     println!("fields (against the no-fields control):");
-    let mut worst: Option<(f64, String)> = None;
     for m in &r.maps {
         let f = &m.fields_vs_control;
         let civs: Vec<String> = f
@@ -256,23 +204,7 @@ pub(crate) fn print_fields(r: &Report) {
                 format!("{name} {:.2} {:+.3} {}/{}", c.share, c.gain, c.store_turns_at_pack, c.turns)
             })
             .collect();
-        let key = format!("maps.{} {}.fields_vs_control.starving_ratio", m.size, m.seed);
-        let read = past(f.starving_ratio, &key);
-        if worst.as_ref().is_none_or(|w| read > w.0) {
-            worst = Some((read, key.clone()));
-        }
-        println!(
-            "  {:<6} seed {:>3}  civs (share, gain, store turns at a pack): {}  starving {:.4} vs {:.4} = {:.2}{}  settled {:.4} gatherers {:.4}",
-            m.size,
-            m.seed,
-            civs.join("; "),
-            f.starving_share,
-            f.control_starving_share,
-            f.starving_ratio,
-            shown(&key),
-            f.settled_starving_share,
-            f.gatherer_starving_share,
-        );
+        println!("  {:<6} seed {:>3}  civs (share, gain, store turns at a pack): {}", m.size, m.seed, civs.join("; "));
     }
     let t = &r.total.fields_vs_control;
     let p = |k: &str| format!("total.fields_vs_control.{k}");
@@ -308,20 +240,6 @@ pub(crate) fn print_fields(r: &Report) {
         t.control_land_changed,
         t.clans_joined,
         t.control_clans_joined,
-    );
-    let read = past(t.starving_ratio, &p("starving_ratio"));
-    let (wr, wk) = worst.unwrap_or((0.0, String::new()));
-    println!(
-        "  starving: {:.4} vs {:.4} = {:.3}{}, read {:.3}; worst map read {:.3}{}; settled {:.4} gatherers {:.4}",
-        t.starving_share,
-        t.control_starving_share,
-        t.starving_ratio,
-        shown(&p("starving_ratio")),
-        read,
-        wr,
-        shown(&wk),
-        t.settled_starving_share,
-        t.gatherer_starving_share,
     );
     println!(
         "  AI orders per 100 {:.2} vs {:.2}; lead changes {} vs {}, spread +200 {:.3} vs {:.3}",

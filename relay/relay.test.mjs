@@ -67,6 +67,9 @@ import {
     withIdeas,
     tickIdeas,
     openIdeas,
+    allIdeas,
+    mergePr,
+    barredTools,
     settledIdeas,
     usageReport,
     logTitle,
@@ -153,7 +156,7 @@ const step = (id, state = "open", meta = {}) => ({ number: 100, state, meta: { i
 const piece = (number, labels, steps = [], extra = {}) => ({
     number,
     title: `Piece ${number}`,
-    body: "**Goal:** rivers.\n**Spec:** sonnet high, because it's one module.\n**Spec-review:** sonnet medium, to read it cold.\n**Design:** docs/design/map.md\n\n**In scope**\n\n- rivers",
+    body: "**Goal:** rivers.\n**Spec:** opus low, because it's one module.\n**Spec-review:** opus medium, to read it cold.\n**Design:** docs/design/map.md\n\n**In scope**\n\n- rivers",
     labels: ["kind:piece", "relay:ready", ...labels],
     author: "DontPanic345",
     milestone: { number: 1, title: "M1" },
@@ -287,8 +290,7 @@ test("holdReason needs a ready piece from the owner with the spec's model", () =
     assert.equal(holdReason({ ...piece(9, []), labels: ["kind:piece"] }), "not ready");
     assert.equal(holdReason({ ...piece(9, []), author: "someone" }), "not opened by the owner");
     assert.match(holdReason(piece(9, [], [], { body: "**Goal:** rivers" })), /Spec/);
-    assert.match(holdReason(piece(9, [], [], { body: "**Spec:** opus low" })), /Spec-review/);
-    // Once the spec step exists, its model is on the step, not the body.
+    assert.match(holdReason(piece(9, [], [], { body: "**Spec:** opus low" })), /Spec-review/);    // Once the spec step exists, its model is on the step, not the body.
     assert.equal(holdReason(piece(9, [], [step("spec")], { body: "**Goal:** rivers" })), null);
 });
 
@@ -461,11 +463,13 @@ test("a play session gets the piece, its seeds, the player and the judge, and no
 
 test("a retro session works in the milestone's retro folder, and the game step gets the owner's notes", () => {
     const retro = piece(5, ["kind:retro"], [], { body: "**Goal:** M4 read back.", milestone: { number: 7, title: "M4" } });
-    const prompts = { ...files().prompts, retro: "# The retro" };
+    const prompts = { ...files().prompts, retro: "# The retro\n\nShared.\n\n## An angle file\n\nVerdict first.\n\n## `ladder`\n\nCost it.\n\n## `game`\n\nNotes first.\n" };
     const ladder = sessionPrompt(retro, step("ladder"), files({ prompts }));
     assert.match(ladder, /retro #5/);
     assert.match(ladder, /relay\/retro\/m4\//);
-    assert.match(ladder, /The ladder angle, as `retro.md` says for the `ladder` step/);
+    assert.match(ladder, /The ladder angle, as `retro.md` says below under `ladder`/);
+    assert.match(ladder, /Shared\.[\s\S]*Verdict first\.[\s\S]*Cost it\./);
+    assert.doesNotMatch(ladder, /Notes first\./);
     assert.doesNotMatch(ladder, /owner's notes/);
     const game = sessionPrompt(retro, step("game"), files({ prompts, notes: "The scout starves." }));
     assert.match(game, /relay\/retro\/m4\/owner\.md[\s\S]*The scout starves\./);
@@ -572,6 +576,23 @@ test("ideas are lines on one issue: added once, ticked when taken, and the open 
     assert.match(ticked, /- \[x\] \*\*Ports\*\*: a harbour \(#9 build-1\) Taken by #11 whole\./);
     assert.equal(openIdeas(ticked), "- [ ] **Herds** (#9 build-1)");
     assert.equal(openIdeas("Ideas.\n"), null);
+    assert.equal(allIdeas(ticked).split("\n").length, 2);
+    assert.equal(allIdeas("Ideas.\n"), null);
+});
+
+test("a merge falls back to a merge commit when the repository refuses squash, and only then", async () => {
+    const tried = [];
+    const refuse = async (body) => {
+        tried.push(body.merge_method);
+        if (body.merge_method === "squash") throw new Error("GitHub PUT /pulls/7/merge: HTTP 405 Squash merges are not allowed on this repository.");
+        return { merged: true };
+    };
+    assert.deepEqual(await mergePr({ number: 7 }, "abc", "T (#7)", refuse), { merged: true });
+    assert.deepEqual(tried, ["squash", "merge"]);
+    const conflict = async () => {
+        throw new Error("GitHub PUT /pulls/7/merge: HTTP 405 Pull Request is not mergeable");
+    };
+    await assert.rejects(mergePr({ number: 7 }, "abc", "T (#7)", conflict), /not mergeable/);
 });
 
 test("a merged proposal's Ideas section names the proposed issues it takes or drops", () => {
@@ -614,6 +635,13 @@ test("a session stopped by the usage limit, or by itself past the window's last 
     assert.equal(freeStop({ limited: false, exitOk: false, result: pending, after: { session: 90 } }), null);
     assert.equal(freeStop({ limited: false, exitOk: true, result: { status: "blocked" }, after: { session: 90 } }), null);
 });
+
+test("a Haiku session goes without Monitor; the others keep it", () => {
+    assert.deepEqual(barredTools("haiku"), ["--disallowedTools", "Monitor"]);
+    assert.deepEqual(barredTools("sonnet"), []);
+    assert.deepEqual(barredTools(undefined), []);
+});
+
 const TWIN_BODY = "**Goal:** rivers.\n**Spec:** opus low, settled.\n**Twin:** opus medium, does low hold up?\n**Spec-review:** opus medium\n**Design:** docs/design/map.md";
 
 test("a piece's Twin line runs its spec twice, then a pick before spec-review", () => {

@@ -1,6 +1,6 @@
 //! Towns in the judge: the towns that form, the farmers and town clans in them at +100 and +200, the
 //! capitals that are towns, and over the clan-turns after +100 what town clans, clans outside towns,
-//! farmers outside towns and all clans walk, trade and starve at. Settled farmers' home moves are split into town steps (a home that comes a tile nearer its
+//! farmers outside towns and all clans walk and trade. Settled farmers' home moves are split into town steps (a home that comes a tile nearer its
 //! festival) and the rest, and town clans' moves off their town are counted, every turn past the pick.
 //! `Watch` reads these after each turn and reports them as the `towns` group; the world is only read.
 
@@ -16,7 +16,7 @@ use crate::judge_fields::FIELD_SETTLED;
 use crate::towns::{towns, Town};
 use crate::world::World;
 
-/// The clan-turns of one group after +100: its walk, the food it traded and its starving turns.
+/// The clan-turns of one group after +100: its walk and the food it traded.
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
 pub struct TownGroup {
     pub clan_turns: u32,
@@ -28,7 +28,6 @@ pub struct TownGroup {
     pub traded: f64,
     /// `traded ÷ clan_turns`: food traded per person a turn.
     pub traded_per_turn: f64,
-    pub starving: u32,
 }
 
 impl TownGroup {
@@ -36,16 +35,6 @@ impl TownGroup {
         self.clan_turns += o.clan_turns;
         self.walk += o.walk;
         self.traded += o.traded;
-        self.starving += o.starving;
-    }
-
-    /// Starving clan-turns over clan-turns.
-    pub fn starving_share(&self) -> f64 {
-        if self.clan_turns == 0 {
-            0.0
-        } else {
-            f64::from(self.starving) / f64::from(self.clan_turns)
-        }
     }
 
     pub fn share(&mut self) {
@@ -229,7 +218,6 @@ impl Towns {
                     clan_turns: 1,
                     walk,
                     traded: w.traded.get(&id).copied().unwrap_or(0.0),
-                    starving: c.starving as u32,
                     ..Default::default()
                 };
                 let f = self.by.entry(c.civ).or_default();
