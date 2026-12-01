@@ -10,7 +10,7 @@ import { MARKS } from "./usage-hook.mjs";
 import { VENDORS } from "./vendors/index.mjs";
 import { REPO, RUNS, RESULT, SECRETS, redact, log, sh, secrets } from "./base.mjs";
 import { capOf } from "./steps.mjs";
-import { token, github } from "./github.mjs";
+import { sessionToken, github } from "./github.mjs";
 import { git } from "./git.mjs";
 
 // The token sessions use for git and `gh`, rewritten as the crew's token is renewed, so a
@@ -19,7 +19,7 @@ const TOKEN_FILE = path.join(process.env.RUNNER_TEMP ?? os.tmpdir(), "relay-toke
 
 const BIN = path.join(process.env.RUNNER_TEMP ?? os.tmpdir(), "relay-bin");
 
-export const writeTokenFile = async () => fs.writeFileSync(TOKEN_FILE, await token(), { mode: 0o600 });
+export const writeTokenFile = async () => fs.writeFileSync(TOKEN_FILE, await sessionToken(), { mode: 0o600 });
 
 // Points git and `gh` at the token file, and commits as the App's bot.
 export const setUpIdentity = async () => {
@@ -37,11 +37,13 @@ export const setUpIdentity = async () => {
 const POLL_MS = 5_000;
 
 // The env a vendor's session gets: the crew's, with the gh wrapper first on PATH, the vendor's
-// own additions, and none of the crew's secrets or another vendor's.
+// own additions, and none of the crew's secrets or another vendor's; a vendor's own go too unless
+// its `secrets.keep` is absent or names them.
 export const sessionEnv = (vendor, base, extra) => {
     const env = { ...base, PATH: `${BIN}:${base.PATH}`, ...extra };
     const others = Object.values(VENDORS).filter((v) => v.name !== vendor.name).flatMap((v) => v.secrets.env);
-    for (const k of [...SECRETS, ...others]) delete env[k];
+    const own = vendor.secrets.env.filter((k) => vendor.secrets.keep && !vendor.secrets.keep.includes(k));
+    for (const k of [...SECRETS, ...others, ...own]) delete env[k];
     return env;
 };
 

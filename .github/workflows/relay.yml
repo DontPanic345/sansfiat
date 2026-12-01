@@ -1,6 +1,6 @@
 name: relay
 
-# Runs the Relay crew (relay/relay.mjs): one `claude -p` session per step, until the budget,
+# Runs the Relay crew (relay/relay.mjs): one session per step, on Claude Code or Codex, until the budget,
 # the deadline or the work runs out. See relay/README.md.
 #
 # Start a run: Actions → relay → Run workflow, or comment `/relay run` on a piece.
@@ -60,6 +60,7 @@ jobs:
       RELAY_APP_ID: ${{ secrets.RELAY_APP_ID }}
       RELAY_APP_KEY: ${{ secrets.RELAY_APP_KEY }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
       RELAY_BOARD_TOKEN: ${{ secrets.RELAY_BOARD_TOKEN }}
       DISPATCH_TOKEN: ${{ github.token }}
     steps:

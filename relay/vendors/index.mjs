@@ -8,6 +8,8 @@
 //                        the runner itself stops the session as the 5-hour window passes 85%
 //   secrets.env          the env names that are its secrets: kept from every other vendor's
 //                        session, and redacted from every transcript
+//   secrets.keep         the names in secrets.env its own session keeps (absent: all of them; a
+//                        vendor that signs in from a file keeps none)
 //   secrets.extra()      further strings to redact, such as the tokens inside a sign-in file
 //   models(rung)         the ladder's rung ({model, effort}, in Claude's names) as
 //                        { model, effort, board } in its own names; the block keeps it as `ran`
@@ -32,8 +34,9 @@
 // Windows are percentages; the resets are Dates (sessionResetsAt may be null).
 
 import { claude } from "./claude.mjs";
+import { codex } from "./codex.mjs";
 
-export const VENDORS = { claude };
+export const VENDORS = { claude, codex };
 
 // The vendor a crew without a choice reads usage from.
 export const HOME = claude;

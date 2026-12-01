@@ -35,3 +35,36 @@ The shape is the head comment of `relay/vendors/index.mjs`. For build-2:
   the CLI's shape by hand; every other frame is from spec-review's transcript.
 - `relay/README.md`'s Files table still describes `session.mjs` as the `claude -p` runner and
   lacks `vendors/` and `balance.mjs`: build-4's words.
+
+## After build-2 (Codex's adapter)
+
+Built on fixtures only (`relay/vendors/fixtures/codex-*.jsonl`, written from §6.1 and
+`codex-probe.md`); nothing has run against Codex. Where the clay bent:
+
+- `secrets.keep` (index.mjs): a vendor's own `secrets.env` stays in its session unless `keep`
+  names which stay. Codex keeps none, since it signs in from `auth.json`, so `CODEX_AUTH_JSON`
+  never reaches a session of either vendor. Claude has no `keep`: all of its env stays.
+- The session token: `token.mjs` `sessionToken`, `github.mjs` `sessionToken()`; `session.mjs`'s
+  token file holds it for every vendor. The crew's own calls keep `token()`.
+- `makeCodex({ write, home, log })` builds the vendor so tests inject the write-back; `codex` is
+  the registered one. `signedIn` is a getter: false after a failed sign-in or with no
+  `CODEX_AUTH_JSON` (logged once, "Codex isn't set up").
+- Both sign-in failure and a missing thread id set the reader's `refused`, so they cost no attempt.
+- A rung off §6.5's map falls to its model's nearest (haiku sol low, sonnet sol high, opus astra medium).
+
+**Prices.** `prices.json` holds §6.1's figures. OpenAI's pricing page (openai.com/api/pricing)
+was reachable but lists neither `gpt-6.2-sol` nor `gpt-6.2-astra`, so nothing was checked or
+corrected. Check them against the account's own price list.
+
+**Watch on the owner's first Codex run (§6.9 step 5):**
+
+- The run log's start line (vendor `codex`, version "Codex 0.17x") and end line (cost, context,
+  points): a cost of $0 or a context of 0 means the stream or rollout shapes differ from §6.1.
+- The board row: Vendor codex, Model sol or astra, List $ near the tokens' list price.
+- A "Codex sign-in: wrote the refreshed auth.json back" line after the session. If it never
+  appears, Codex didn't refresh; if it says "couldn't write ... back", the App lacks
+  Environments: write or `gh` sealed nothing.
+- The fixtures guess the error words for a failed sign-in (`401`, "refresh token", "log in")
+  and the rollout's `compacted` and `rate_limit_reached_type` names; the first real failure
+  shows whether they match.
+- The rollout beside the transcript (`<name>.rollout.jsonl`) holds no token.
