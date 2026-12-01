@@ -1,0 +1,14 @@
+{
+  "base": "// What every part of the crew stands on: where the repo and the run's files are, who the\n// owner and the bot are, the log, the shell, and the secrets kept out of transcripts.",
+  "pace": "// Pacing and usage: whether the subscription's windows let a step start, how the run log and\n// the board say so, and what a step spent.",
+  "steps": "// A piece and its steps, as the crew reads them: the fields of a piece's body, each step's\n// `<!-- relay {...} -->` block, the order steps run in, what the crew does next, and what a\n// finished session's result.json does to its step. Pure logic, covered by relay.test.mjs.",
+  "prompt": "// A session's prompt: its step's prompt files first, then the piece, the spec, the brief and\n// what the steps before it said, read from the piece's branch.",
+  "ideas": "// Ideas and findings: the milestone's ideas issue and fixes piece, the lines a session's\n// findings add to them, and the pieces a retro's proposal opens. Pure logic, covered by\n// relay.test.mjs.",
+  "github": "// GitHub, which holds the crew's state: the REST and GraphQL calls, and the pieces and steps\n// read from and written to their issues.",
+  "board": "// The board, \"Sans Fiat Work\" (best effort: the crew works without it).",
+  "git": "// Git: the branches the crew checks out for each step, and the pushes after them.",
+  "session": "// The session: one `claude -p` per step, its identity and token, its settings, and what its\n// stream says about how it ran. Everything that knows which CLI runs a step is here.",
+  "transitions": "// Piece transitions: what the crew does to a piece between sessions (its steps made, its PR\n// opened, readied and merged, its findings filed, its retro opened), and running one step.",
+  "commands": "// The crew's commands, `run`, `status` and `report`: the run loop, its deadline and budget\n// stops, and the runs it dispatches.",
+  "events": "// Events: the owner's comments on a piece (`/relay` commands, a reply to a blocked step, a\n// retro's notes) and a closed piece."
+}

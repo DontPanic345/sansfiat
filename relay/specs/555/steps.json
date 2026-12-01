@@ -1,0 +1,18 @@
+[
+  {
+    "id": "build-1",
+    "title": "Split relay.mjs into its modules",
+    "part": "ford",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 2,
+    "why": "Open 0 (done is exact: moved.mjs exits 0 against main's relay.mjs, 60 of 60 tests with bodies identical to main's, the entry point prints its usage, no file over 600 lines), New 0 (the spec step ran split.mjs on a copy of the tree and every check passed, trial.md), Miss 0 (moved.mjs and the tests catch a changed line, a missing import or a cycle), Reach 2 (every crew run loads these modules). A ford at 2: Haiku medium, short commands and no long waits. About 17 files, 4,200 lines counted as a move twice: relay.mjs (2,027 out, 44 in) into twelve new modules (about 2,000), relay.test.mjs's imports (60), usage-hook.mjs (one comment), README Files (about 20), build-1.txt."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "A refactor of the crew every run loads, where most side effects run in no test: Opus medium reads the modules cold for cohesion and the session seam, runs moved.mjs against main's relay.mjs, the tests, the test-body diff and the entry point itself, and checks nothing outside the piece's scope moved."
+  }
+]
