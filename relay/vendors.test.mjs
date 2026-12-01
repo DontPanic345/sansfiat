@@ -83,7 +83,7 @@ const fake = (script, { hook = true, secret = "fake-secret-value-123" } = {}) =>
 
 const piece = { number: 9999 };
 const stepOf = () => ({ meta: { id: "build-1", model: "haiku", effort: "low" } });
-const transcripts = () => fs.readdirSync(RUNS).filter((f) => f.includes("-9999-") && f.endsWith(".jsonl"));
+const transcripts = () => (fs.existsSync(RUNS) ? fs.readdirSync(RUNS) : []).filter((f) => f.includes("-9999-") && f.endsWith(".jsonl"));
 const cleanUp = () => transcripts().forEach((f) => fs.rmSync(path.join(RUNS, f.replace(/\.jsonl$/, ".prompt.md")), { force: true }) || fs.rmSync(path.join(RUNS, f)));
 
 test("the runner runs a fake vendor: the record arrives and the transcript is redacted", async () => {
