@@ -88,3 +88,20 @@ corrected. Check them against the account's own price list.
 - `pace.mjs` lost its `usage()` helper: each vendor's own `usage()` reads it now.
 - Not live: no session holds a Codex sign-in, so the walk's Codex branch is proved by the tests
   alone. The first run with `CODEX_AUTH_JSON` is the owner's §6.9 step 5.
+
+## After the review
+
+- The narrowed session token asks for no more than the installation grants (`narrowTo` in
+  `token.mjs`, from the `permissions` of `GET /repos/{repo}/installation`): asking for a
+  permission the App lacks (`checks`, `statuses`) fails the mint, which would stop every session.
+- A session that loses Codex's sign-in mid-run no longer ends the run: `runSteps` drops Codex
+  for the rest of the run and carries on (§6.2's "routes everything to Claude, and carries on").
+- For the next designer:
+  - The session token has no `workflows: write`, as §6.2 says. A relay piece whose session edits
+    `.github/workflows/` can't push that change; the crew (full token) or the owner has to.
+  - Until `CODEX_AUTH_JSON` is set, every spec-review and review runs with `sameVendor: true`,
+    and its prompt says it fell back "because the other was over its line for six hours or
+    couldn't sign in". True, but noise on every PR until §6.9 step 1; the line could name the
+    actual cause (`pick.why`).
+  - `whole.md` still says the session is told to commit at 70%; a Codex whole session hears
+    only the 85% stop (build-4's decision).

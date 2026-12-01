@@ -45,14 +45,30 @@ export const SESSION_PERMISSIONS = {
 
 const cached = {};
 
+// `wanted` as far as the installation grants it (`granted`, the installation's permissions): a
+// permission it lacks is left out and a write it holds as read is asked as read, since asking
+// for more than it has fails the mint. No `granted` asks for `wanted` as it is.
+export const narrowTo = (wanted, granted) => {
+    if (!granted) return wanted;
+    const rank = { read: 1, write: 2, admin: 3 };
+    const out = {};
+    for (const [k, level] of Object.entries(wanted)) {
+        const has = granted[k];
+        if (!has) continue;
+        out[k] = rank[has] >= rank[level] ? level : has;
+    }
+    return out;
+};
+
 // A token of `kind`, minted again when under 15 minutes remain; `permissions` narrows it.
 const mint = async (kind, repo, permissions, appId, key, send) => {
     const hit = cached[`${kind}:${repo}`];
     if (hit && hit.expires - Date.now() > REFRESH_MS) return hit.token;
     if (!appId || !key) throw new Error("RELAY_APP_ID and RELAY_APP_KEY must be set");
     const jwt = appJwt(appId, key);
-    const { id } = await send("GET", `/repos/${repo}/installation`, jwt);
-    const { token, expires_at } = await send("POST", `/app/installations/${id}/access_tokens`, jwt, permissions ? { permissions } : undefined);
+    const { id, permissions: granted } = await send("GET", `/repos/${repo}/installation`, jwt);
+    const asked = permissions ? { permissions: narrowTo(permissions, granted) } : undefined;
+    const { token, expires_at } = await send("POST", `/app/installations/${id}/access_tokens`, jwt, asked);
     cached[`${kind}:${repo}`] = { token, expires: new Date(expires_at).getTime() };
     return token;
 };

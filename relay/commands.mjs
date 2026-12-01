@@ -144,7 +144,18 @@ const runSteps = async (ran) => {
             return `deadline: #${piece.number} ${step.meta.id} needs ${cap / 60_000} minutes, so it runs in a job of its own`;
         }
         log(`#${piece.number} ${step.meta.id} runs on ${pick.vendor}: ${pick.why}`);
-        const { line, after } = await runStep(piece, step, known[pick.vendor], pick);
+        let done;
+        try {
+            done = await runStep(piece, step, known[pick.vendor], pick);
+        } catch (e) {
+            // A vendor that lost its sign-in in the session leaves the run to the others.
+            if (!e.refused || VENDORS[pick.vendor].signedIn) throw e;
+            log(`${e.message}; ${pick.vendor} sits out the rest of this run`);
+            known = { ...known };
+            delete known[pick.vendor];
+            continue;
+        }
+        const { line, after } = done;
         ran.push(line);
         if (after) {
             known = { ...known, [pick.vendor]: after };

@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { claude } from "./vendors/claude.mjs";
 import { codex, makeCodex, turnCost } from "./vendors/codex.mjs";
 import { vendorOf } from "./vendors/index.mjs";
-import { appToken, sessionToken } from "./token.mjs";
+import { appToken, sessionToken, narrowTo } from "./token.mjs";
 import { runSession, sessionEnv } from "./session.mjs";
 import { freeStop } from "./steps.mjs";
 import { crewFiles } from "./commands.mjs";
@@ -315,6 +315,12 @@ test("the session token is asked for with exactly the sessions' permissions", as
     assert.equal(calls[3].body, undefined);
     assert.equal(await sessionToken("o/r", 1, key, send), "ghs_session");
     assert.equal(calls.length, 4);
+});
+
+test("the session token asks for no more than the installation grants", () => {
+    const wanted = { contents: "write", issues: "write", checks: "read", statuses: "read" };
+    assert.deepEqual(narrowTo(wanted, undefined), wanted);
+    assert.deepEqual(narrowTo(wanted, { contents: "write", issues: "read", statuses: "read", environments: "write" }), { contents: "write", issues: "read", statuses: "read" });
 });
 
 // A fake `codex` on PATH: prints the fixture stream after writing the fixture rollout under CODEX_HOME.
