@@ -226,12 +226,30 @@ table grouped by parent issue, summing List $ and the points.
 
 | File | Written by |
 |---|---|
-| `relay.mjs`, `token.mjs`, `usage.mjs`, `usage-hook.mjs`, tests | Claude Code sessions, by hand |
+| `*.mjs`, tests | Claude Code sessions, by hand |
 | `prompts/*.md` | The owner. How the flow works, for the sessions in it |
 | `players/*.md` | The owner. The player and the judge, for the play step and the review |
 | `retro/<m>/` | The retro's sessions, on the retro's branch |
 | `specs/<n>/` | The piece's sessions, on its branch: the spec, the briefs, `steps.json`, evidence and `notes.md` |
 | `runs/` | The crew and sessions: prompts, transcripts, `result.json`. Not committed |
+
+The crew's modules:
+
+| Module | Holds |
+|---|---|
+| `relay.mjs` | The entry point: the four commands, dispatched to `commands.mjs` and `events.mjs` |
+| `base.mjs` | Paths, the owner and the bot, secrets and `redact`, `log`, `sh`, `readRepo`, `sleep` |
+| `pace.mjs` | Pacing and usage: `pace`, the stops, the usage report, `usage()` |
+| `steps.mjs` | Piece fields and steps: order, kinds, caps, twins and picks, a step's body and status, `applyResult` |
+| `prompt.mjs` | The session's prompt, and the spec and brief it names |
+| `ideas.mjs` | Ideas and findings: their sorting, the ideas issue, `parseProposal` |
+| `github.mjs` | GitHub requests, labels, loading pieces and steps, `saveMeta`, `closeStep` |
+| `board.mjs` | The project board: `loadBoard`, `setBoard`, `setStatus` |
+| `git.mjs` | Git: checkouts of a piece and a step, `push`, `tidyUp` |
+| `session.mjs` | The session runner: the `claude -p` run, its settings, token and identity, stats, `hitLimit`, `barredTools` |
+| `transitions.mjs` | Piece transitions: start, plan, after a step or pick, the PR, findings and the retro, `runStep` |
+| `commands.mjs` | The crew's commands: `run`, `status`, `report`, the deadline, dispatch, `crewCode` |
+| `events.mjs` | The owner's comments: `event`, the commands they can give, `unblock`, `closePiece` |
 
 `node relay/usage.mjs` prints the subscription's usage windows.
 
