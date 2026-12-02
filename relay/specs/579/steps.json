@@ -1,0 +1,18 @@
+[
+  {
+    "id": "build-1",
+    "title": "usage.mjs prints every vendor, with its test and the README line",
+    "part": "ford",
+    "model": "haiku",
+    "effort": "low",
+    "points": 1,
+    "why": "Open 0 (done is exact: the line format and the exit rule are in the brief), New 0 (the vendors' usage() exists and returns one shape; the Claude line is the pattern), Miss 1 (a test with fake vendors it writes), Reach 0 (usage.mjs's entry block only; its exports stay). A ford at 1: Haiku low; tests run in milliseconds. About 3 files, 60 lines: usage.mjs (~25), usage.test.mjs (~30), README (~1)."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "Reads the change against the spec, runs usage.test.mjs and `node relay/usage.mjs`, and writes the PR's answer: the steps table with every step's vendor, model, List $ and points filled, and which steps ran on Codex."
+  }
+]
