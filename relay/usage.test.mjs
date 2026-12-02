@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { oauthToken, parseUsage, probeInfo, readUsage } from "./usage.mjs";
+import { oauthToken, parseUsage, probeInfo, readUsage, usageLines } from "./usage.mjs";
 
 test("parseUsage reads the direct route's rows and the probe's fractions", () => {
     const direct = parseUsage({
@@ -43,4 +43,34 @@ test("readUsage falls back to the probe and says which route answered", async ()
         readUsage({ direct: async () => { throw new Error("HTTP 401"); }, probe: async () => { throw new Error("no frame"); } }),
         /direct: HTTP 401; probe: no frame/,
     );
+});
+
+test("usageLines prints each vendor's windows in the registry's order", async () => {
+    const fake = (session, weekly) => ({ usage: async () => ({ session, weekly, weeklyResetsAt: new Date("2026-10-17T08:59:59Z"), sessionResetsAt: null }) });
+    const { lines, ok } = await usageLines({ claude: fake(2, 9), codex: fake(30, 50) });
+    assert.equal(ok, 2);
+    assert.deepEqual(lines, [
+        "claude: 2% of the 5-hour window, 9% of the week (resets 2026-10-17T08:59:59.000Z)",
+        "codex: 30% of the 5-hour window, 50% of the week (resets 2026-10-17T08:59:59.000Z)",
+    ]);
+});
+
+test("usageLines gives a vendor that throws its reason and still prints the others", async () => {
+    const vendors = {
+        claude: { usage: async () => { throw new Error("no OAuth access token\r\nprobe failed\n"); } },
+        codex: { usage: async () => ({ session: 1, weekly: 2, weeklyResetsAt: new Date("2026-10-17T08:59:59Z"), sessionResetsAt: null }) },
+    };
+    const { lines, ok } = await usageLines(vendors);
+    assert.equal(ok, 1);
+    assert.deepEqual(lines, [
+        "claude: can't be read: no OAuth access token probe failed",
+        "codex: 1% of the 5-hour window, 2% of the week (resets 2026-10-17T08:59:59.000Z)",
+    ]);
+});
+
+test("usageLines reads ok 0 when every vendor throws", async () => {
+    const boom = (msg) => ({ usage: async () => { throw new Error(msg); } });
+    const { lines, ok } = await usageLines({ claude: boom("a"), codex: boom("b") });
+    assert.equal(ok, 0);
+    assert.deepEqual(lines, ["claude: can't be read: a", "codex: can't be read: b"]);
 });
