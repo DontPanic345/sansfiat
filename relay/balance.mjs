@@ -44,6 +44,19 @@ export const windowsLine = (known, now = new Date(), vendors = VENDORS) =>
 // Whether the piece's `**Review:** same` keeps its reviews on the vendor that did the work.
 export const sameLine = (piece) => /^\s*same\b/i.test(pieceField(piece.body, "Review") ?? "");
 
+const titled = (vendor) => vendor[0].toUpperCase() + vendor.slice(1);
+
+// Where a step's model and hold send it, as its issue says before it runs.
+export const routeLine = (piece, meta) => {
+    const home = titled(homeOf(meta.model));
+    if (meta.hold === "only") return `only runs on ${home}`;
+    if (meta.hold === "prefer" || (!meta.hold && modelVendor(meta.model))) return `prefers ${home}`;
+    const role = meta.hold === "any" ? "balance" : roleOf(meta.id);
+    if (role === "cross") return sameLine(piece) ? "stays on the vendor that did the work it judges" : "crosses to the vendor that didn't do the work it judges";
+    if (role === "claude") return "prefers Claude";
+    return "runs on the vendor with the most room";
+};
+
 // The vendor a crossing step judges: the one that ran most List $ of the steps it judges (spec-review:
 // the spec, its twin and its pick; review: every step before it). Ties go to the vendor that ran more
 // steps, then to Claude. A step that ran with no vendor recorded ran on Claude, as main did before.

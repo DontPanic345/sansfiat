@@ -13,6 +13,7 @@ import { setBoard, setStatus } from "./board.mjs";
 import { git, checkoutPiece, checkoutStep, tidyUp } from "./git.mjs";
 import { writeTokenFile, runSession } from "./session.mjs";
 import { vendorOf, ranOn } from "./vendors/index.mjs";
+import { routeLine } from "./balance.mjs";
 
 export const findPr = async (piece) => {
     const prs = await github("GET", `/pulls?state=open&head=${OWNER}:${encodeURIComponent(branchOf(piece))}`);
@@ -27,7 +28,7 @@ const createStep = async (piece, s) => {
     const pr = (await findPr(piece))?.number;
     const issue = await github("POST", "/issues", {
         title: `#${piece.number} ${s.id}: ${s.title}`,
-        body: writeMeta(stepBody(piece, s, { brief, pr }), meta),
+        body: writeMeta(stepBody(piece, s, { brief, pr, route: routeLine(piece, meta) }), meta),
         labels: ["kind:step"],
     });
     await github("POST", `/issues/${piece.number}/sub_issues`, { sub_issue_id: issue.id });

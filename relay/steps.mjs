@@ -373,7 +373,8 @@ export const atLevel = (md, level = 2) => {
 
 // A finished or stopped step's one-line status, at the top of its issue's body.
 export const statusLine = (meta, outcome, note) => {
-    const spent = `${dollars(meta.cost)}, ${Math.round(meta.minutes ?? 0)} minutes`;
+    const on = meta.ran ? ` on ${meta.vendor ?? "claude"} ${meta.ran.model} ${meta.ran.effort}` : "";
+    const spent = `${dollars(meta.cost)}, ${Math.round(meta.minutes ?? 0)} minutes${on}`;
     if (outcome === "done") return `done, ${spent}`;
     if (outcome === "blocked") return `blocked: ${note}`;
     return `not finished (attempt ${meta.attempts} of ${MAX_ATTEMPTS}), ${spent}: ${note}`;
@@ -383,13 +384,14 @@ const STATUS = /^\*\*Status:\*\*.*$/m;
 
 export const withStatus = (body, line) => (STATUS.test(body ?? "") ? body.replace(STATUS, () => `**Status:** ${line}`) : `**Status:** ${line}\n\n${body ?? ""}`);
 
-// A step issue's body: its status, what it runs on and why, its links, and its brief as it
-// was when the step was made.
-export const stepBody = (piece, s, { brief, pr } = {}) => {
+// A step issue's body: its status, its capability and where that sends it (`route`, from
+// balance.mjs's routeLine), why, its links, and its brief as it was when the step was made.
+// The vendor and model it ran on go in its status once it runs.
+export const stepBody = (piece, s, { brief, pr, route } = {}) => {
     const blob = `https://github.com/${GH_REPO}/blob/${branchOf(piece)}/${specDir(piece)}`;
-    const on = `**${s.model} ${s.effort}**${s.points != null ? `, ${s.points} points` : ""}${s.part ? `, ${s.part}` : ""}`;
+    const at = `capability **${s.model} ${s.effort}**${route ? `, which ${route}` : ""}${s.points != null ? `, ${s.points} points` : ""}${s.part ? `, ${s.part}` : ""}`;
     const links = [`Piece #${piece.number}`, ...(pr ? [`PR #${pr}`] : []), `[spec.md](${blob}/spec.md)`, ...(brief ? [`[the brief](${blob}/${s.id}.md)`] : [])];
-    const parts = [`**Status:** ready`, `Step \`${s.id}\` on ${on}. ${s.why ?? ""}`.trim(), links.join(" · ")];
+    const parts = [`**Status:** ready`, `Step \`${s.id}\` at ${at}. ${s.why ?? ""}`.trim(), links.join(" · ")];
     if (brief) {
         const text = brief.trim();
         const cut = text.length > 55_000 ? `${text.slice(0, 55_000)}\n\n…cut here; the rest is in the brief on the branch.` : text;

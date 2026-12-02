@@ -400,13 +400,14 @@ test("usagePoints is each window's rise, and what was used since a reset", () =>
 
 test("a step's body is its status, its choice, its links and its brief as made", () => {
     const s = { id: "build-1", model: "opus", effort: "low", points: 10, part: "canvas", why: "Rivers are open." };
-    const body = stepBody(piece(4, []), s, { brief: "# build-1: Rivers\n\nBuild rivers.", pr: 7 });
-    assert.match(body, /^\*\*Status:\*\* ready\n\nStep `build-1` on \*\*opus low\*\*, 10 points, canvas\. Rivers are open\./);
+    const body = stepBody(piece(4, []), s, { brief: "# build-1: Rivers\n\nBuild rivers.", pr: 7, route: "runs on the vendor with the most room" });
+    assert.match(body, /^\*\*Status:\*\* ready\n\nStep `build-1` at capability \*\*opus low\*\*, which runs on the vendor with the most room, 10 points, canvas\. Rivers are open\./);
     assert.match(body, /Piece #4 · PR #7 · \[spec\.md\]\(https:\/\/github\.com\/DontPanic345\/sansfiat\/blob\/relay\/4\/relay\/specs\/4\/spec\.md\)/);
     assert.match(body, /^## build-1: Rivers/m);
     assert.doesNotMatch(stepBody(piece(4, []), { id: "review", model: "sonnet", effort: "high", why: "w" }), /brief/);
     const done = withStatus(body, statusLine({ cost: 1.3, minutes: 12.6, attempts: 0 }, "done"));
     assert.match(done, /^\*\*Status:\*\* done, \$1\.30, 13 minutes\n/);
+    assert.equal(statusLine({ cost: 2.51, minutes: 24.4, attempts: 0, vendor: "codex", ran: { model: "gpt-6.2-astra", effort: "medium" } }, "done"), "done, $2.51, 24 minutes on codex gpt-6.2-astra medium");
     assert.equal(done.match(/\*\*Status:\*\*/g).length, 1);
     assert.equal(statusLine({ cost: 0.5, minutes: 3, attempts: 1 }, "pending", "half way"), "not finished (attempt 1 of 2), $0.50, 3 minutes: half way");
     assert.equal(withStatus("old body", "skipped"), "**Status:** skipped\n\nold body");

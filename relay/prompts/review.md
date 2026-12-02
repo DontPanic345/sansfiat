@@ -41,7 +41,7 @@ above the `---`.
 ## The PR description
 
 The owner reads it once, on a phone. Rewrite it (`gh pr edit --body`) so it's enough on its
-own: the judge's block (the verdict and a line per score), then the steps table, then the answer to
+own: the judge's block (the verdict and a line per score), then the answer to
 the piece's question in the scores with its control, the ledger lines you added, the play
 note's findings if there is one, the screenshots a page piece took, linked at the commit and not
 the branch, the play link
@@ -55,4 +55,7 @@ CI runs on every push to the PR. After your last push, wait for the CI run of th
 of an earlier one. Finish `done` when it's green, with `"merge": true` in `result.json` if
 your verdict is merge: the crew then merges the PR, and pieces waiting on this one start from
 it. With `"merge": false`, the owner decides: a verdict that leaves the merge to the owner is
-`"merge": false`, with the choice in the PR description. Prose in the summary is not a verdict. The crew rewrites the steps table with your row.
+`"merge": false`, with the choice in the PR description. Prose in the summary is not a verdict.
+
+The crew writes the steps table under the `Closes` line, your row included, after you finish:
+leave it to the crew, in the description and in the evidence.
