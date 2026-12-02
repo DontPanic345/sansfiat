@@ -30,8 +30,8 @@ pub struct End {
     pub topped_up: Vec<u32>,
 }
 
-/// A clan settled at home `centre_age` turns, going to a festival that had `centre_clans` traders
-/// last turn, with a hearth on its territory.
+/// A clan whose home has not moved in `centre_age` turns (clans §8.1's "settled at home a while"),
+/// going to a festival that had `centre_clans` traders last turn, with a hearth on its territory.
 pub fn is_centre(w: &World, c: &Clan) -> bool {
     c.since >= PREGAME.centre_age
         && c.market.and_then(|m| w.markets.get(&m)).is_some_and(|m| m.traders >= PREGAME.centre_clans)
@@ -265,20 +265,20 @@ fn site(w: &mut World, tile: usize) -> u32 {
     }
 }
 
-/// Whether people have levelled off: counted every turn, they changed by under `settled` over
-/// the last `settle_turns` turns. Records this turn's count.
-fn settled(w: &mut World) -> bool {
+/// Whether people have levelled off: counted every turn, they changed by under `level` over
+/// the last `level_turns` turns. Records this turn's count.
+fn levelled(w: &mut World) -> bool {
     let people: f64 = w.clans.values().map(|c| c.people).sum();
     w.people_seen.push(people);
-    if w.people_seen.len() > PREGAME.settle_turns + 1 {
+    if w.people_seen.len() > PREGAME.level_turns + 1 {
         w.people_seen.remove(0);
     }
     let first = w.people_seen[0];
-    w.people_seen.len() > PREGAME.settle_turns && first > 0.0 && ((people - first) / first).abs() < PREGAME.settled
+    w.people_seen.len() > PREGAME.level_turns && first > 0.0 && ((people - first) / first).abs() < PREGAME.level
 }
 
 /// The `end` step: the pre-game ends with `players` centres, the land covered and people
-/// levelled off (`settled`), or at
+/// levelled off (`levelled`), or at
 /// `max_turns`, topping up to `players` centres if it got there with fewer. Only the first end
 /// is kept; turns may run on after it.
 pub fn check_end(w: &mut World) {
@@ -299,8 +299,8 @@ pub fn check_end(w: &mut World) {
             w.centres_seen.push(id);
         }
     }
-    let settled = settled(w);
-    let by_centres = settled && centres.len() == PREGAME.players && land_cover(w, &homes(w, &centres)) >= PREGAME.cover;
+    let level = levelled(w);
+    let by_centres = level && centres.len() == PREGAME.players && land_cover(w, &homes(w, &centres)) >= PREGAME.cover;
     if !by_centres && w.turn + 1 < PREGAME.max_turns {
         return;
     }

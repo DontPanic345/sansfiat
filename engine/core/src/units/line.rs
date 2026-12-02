@@ -192,7 +192,7 @@ fn ring_from(w: &World, civ: u32, stores: &[usize]) -> BTreeMap<usize, f64> {
         })
         .collect();
     // Dijkstra from every store over the reversed steps: a tile's cost is the path cost of its line
-    // to the nearest, so the step from `i` into `j` (`j` nearer a store) is priced when `j` is settled.
+    // to the nearest, so the step from `i` into `j` (`j` nearer a store) is priced when `j` is final.
     let mut best: Vec<Option<(i64, f64)>> = vec![None; w.tiles.len()];
     let mut heap = BinaryHeap::new();
     for &s in stores {

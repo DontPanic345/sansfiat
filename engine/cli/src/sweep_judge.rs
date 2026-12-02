@@ -32,8 +32,8 @@ const BACKSTOP: u32 = 100;
 /// difference at the pick.
 pub(crate) const NULLS: u32 = 1;
 
-/// One map's health: its pre-game and the digests of its two army runs. These are bugs whatever
-/// the design says.
+/// One map's health that is a bug whatever the design says: its pre-game and the digests of its two
+/// army runs. The clans' part of health, starving and crowding, is the judge's (`HealthScores`).
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct Health {
     pub(crate) pregame_by_centres: u32,

@@ -85,7 +85,7 @@ fn the_pregame_ends_with_three_centres_the_land_covered_and_people_levelled_off(
     // The centres alone leave the land short of covered.
     let levelled = |w: &mut World, share: f64| {
         let people: f64 = w.clans.values().map(|c| c.people).sum();
-        w.people_seen = vec![people * share; PREGAME.settle_turns];
+        w.people_seen = vec![people * share; PREGAME.level_turns];
     };
     levelled(&mut w, 1.0);
     check_end(&mut w);

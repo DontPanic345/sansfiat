@@ -1,5 +1,5 @@
 //! `sweep --judge`'s fields against the no-fields control (`Config.fields` off): per map and over the
-//! maps, the Standing farming civs gain, the store's packs, and how settled farmers and gatherers
+//! maps, the Standing farming civs gain, the store's packs, and how settled and gathering clans
 //! move. Every number is in the JSON, so `--floor` gives each its floor; the text prints each
 //! beside its control, with no verdict.
 
@@ -100,8 +100,8 @@ pub(crate) struct TotalFields {
     pub(crate) maps_with_top_farmer: u32,
     pub(crate) civs_never_at_pack: u32,
     pub(crate) control_civs_never_at_pack: u32,
-    /// Home moves and moves on per 100 clan-turns, summed over the maps, for settled farmers and
-    /// gatherers.
+    /// Home moves and moves on per 100 clan-turns, summed over the maps, for settled and gathering
+    /// clans.
     pub(crate) settled_home_moves_per_100: f64,
     pub(crate) gatherer_home_moves_per_100: f64,
     pub(crate) settled_moved_on_per_100: f64,
