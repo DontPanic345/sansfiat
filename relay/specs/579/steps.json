@@ -6,13 +6,13 @@
     "model": "haiku",
     "effort": "low",
     "points": 1,
-    "why": "Open 0 (done is exact: the line format and the exit rule are in the brief), New 0 (the vendors' usage() exists and returns one shape; the Claude line is the pattern), Miss 1 (a test with fake vendors it writes), Reach 0 (usage.mjs's entry block only; its exports stay). A ford at 1: Haiku low; tests run in milliseconds. About 3 files, 60 lines: usage.mjs (~25), usage.test.mjs (~30), README (~1)."
+    "why": "Open 0 (done is exact: the line format and the exit rule are in the brief), New 0 (the vendors' usage() exists and returns one shape; the Claude line is the pattern), Miss 1 (a test with fake vendors it writes), Reach 0 (usage.mjs's entry block only; its exports stay). A ford at 1: Haiku low; tests run in milliseconds. About 3 files, 60 lines: usage.mjs (~25), usage.test.mjs (~30), README (~1). Spec-review corrected the entry: a `.then` chain, since `await import` deadlocks against the vendor modules' import of usage.mjs (checked on a scratch pair of files), and the done check is CI's `node --test relay/*.test.mjs`. Points and rung stand."
   },
   {
     "id": "review",
     "title": "Review the piece",
     "model": "opus",
     "effort": "medium",
-    "why": "Reads the change against the spec, runs usage.test.mjs and `node relay/usage.mjs`, and writes the PR's answer: the steps table with every step's vendor, model, List $ and points filled, and which steps ran on Codex."
+    "why": "Reads the change against the spec, runs `node --test relay/*.test.mjs` and `node relay/usage.mjs`, writes their output to relay/specs/579/evidence.md, and writes the PR's answer: the steps table with every step's vendor, model, List $ and points filled, which steps ran on Codex, and whether a Codex session ran (the spec's reading of the pass). Opus medium, as the ladder's review rung; the review crosses to the vendor that didn't build."
   }
 ]
