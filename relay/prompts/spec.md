@@ -195,7 +195,9 @@ lines twice), so the retro can read cost against size.
 ]
 ```
 
-Models are `haiku`, `sonnet` and `opus`; efforts are `low`, `medium` and `high`.
+Models are `haiku`, `sonnet` and `opus`; efforts are `low`, `medium` and `high`. A build that
+needs Codex, such as one that generates images, names a Codex model (`sol`, `astra`, `terra`,
+`luna`) with `"hold": "only"`; a step may also carry `"hold": "prefer"` or `"any"`.
 
 A piece that asks a question answers it and no more, and its review writes the answer and
 the evidence into the PR description.

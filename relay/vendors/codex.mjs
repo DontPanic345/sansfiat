@@ -17,6 +17,9 @@ const PRICES = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(i
 // The directory Codex keeps its sign-in and rollouts in: the crew's, not a desktop's.
 export const codexHome = () => path.join(process.env.RUNNER_TEMP ?? os.tmpdir(), "relay-codex-home");
 
+// Codex's models by their short names, which a piece's line and the board use.
+const OWN = { sol: "gpt-6.2-sol", astra: "gpt-6.2-astra", terra: "gpt-6.1-terra", luna: "gpt-6-luna" };
+
 // §6.5's Codex column. A rung off the map falls to its model's nearest.
 const RUNGS = {
     "haiku low": ["sol", "low"],
@@ -29,9 +32,28 @@ const RUNGS = {
 };
 const NEAREST = { haiku: ["sol", "low"], sonnet: ["sol", "high"], opus: ["astra", "medium"] };
 
+// A rung in Claude's names goes through the ladder; one of Codex's own names runs as it is.
 export const models = (rung) => {
+    if (OWN[rung.model]) return { model: OWN[rung.model], effort: rung.effort, board: rung.model };
     const [board, effort] = RUNGS[`${rung.model} ${rung.effort}`] ?? NEAREST[rung.model] ?? ["sol", "high"];
-    return { model: `gpt-6.2-${board}`, effort, board };
+    return { model: OWN[board], effort, board };
+};
+
+// The ladder read back: one of Codex's own models as the rung in Claude's names, for a step on it that
+// runs elsewhere.
+const BACK = {
+    "sol low": ["haiku", "medium"],
+    "sol medium": ["haiku", "high"],
+    "sol high": ["sonnet", "medium"],
+    "astra low": ["sonnet", "high"],
+    "astra medium": ["opus", "medium"],
+    "astra high": ["opus", "high"],
+};
+const BACK_NEAREST = { sol: ["sonnet", "medium"], astra: ["opus", "medium"], terra: ["haiku", "medium"], luna: ["haiku", "low"] };
+
+export const rung = ({ model, effort }) => {
+    const [m, e] = BACK[`${model} ${effort}`] ?? BACK_NEAREST[model] ?? [model, effort];
+    return { model: m, effort: e };
 };
 
 // A turn's cost at list price: uncached input, cached input and output, at the higher rates when
@@ -224,6 +246,8 @@ export const makeCodex = ({ write = writeBack, home = codexHome, log = defaultLo
         hook: false,
         secrets: { env: ["CODEX_AUTH_JSON"], keep: [], extra: () => [...authTokens(process.env.CODEX_AUTH_JSON), ...authTokens(current), ...authTokens(written)] },
         models,
+        own: Object.keys(OWN),
+        rung,
         install: () => execFileSync("npm", ["install", "-g", "@openai/codex@latest"], { stdio: "inherit" }),
         version,
         command: (step, ran) => ({

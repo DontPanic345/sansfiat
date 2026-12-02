@@ -147,12 +147,27 @@ test("a hard-wrapped field reads to the next field, and spec-review has its own"
     assert.equal(specReviewChoice("**Spec:** opus low"), null);
 });
 
+test("a Spec or Spec-review line may name one of Codex's models", () => {
+    assert.deepEqual(specReviewChoice("**Spec-review:** Sol Medium"), { model: "sol", effort: "medium", why: "Sol Medium" });
+    assert.equal(specChoice("**Spec:** luna high").model, "luna");
+    assert.equal(specChoice("**Spec:** gpt high"), null);
+});
+
+test("a hold word follows the effort, and a why that says only or any is no hold", () => {
+    assert.equal(specReviewChoice("**Spec-review:** sol medium only: to see Codex read it").hold, "only");
+    assert.equal(specChoice("**Spec:** sonnet high, any").hold, "any");
+    assert.equal(specChoice("**Spec:** sonnet high: the only module").hold, undefined);
+    assert.deepEqual(specChoice("**Spec:** Opus medium."), { model: "opus", effort: "medium", why: "Opus medium." });
+});
+
 test("checkSteps wants builds in order, then the review, each with points and a why", () => {
     const s = (id, extra = {}) => ({ id, title: "t", model: "sonnet", effort: "medium", points: 7, why: "w", ...(id === "review" ? {} : { part: "ford" }), ...extra });
     const ok = (...ids) => JSON.stringify(ids.map((id) => (typeof id === "string" ? s(id) : id)));
     assert.ok(checkSteps(ok("build-1", "review")).steps);
     assert.ok(checkSteps(ok(s("build-1", { model: "opus", effort: "low", part: "clay" }), "review")).steps);
     assert.match(checkSteps(ok(s("build-1", { part: "freestyle" }), "review")).error, /part must be/);
+    assert.ok(checkSteps(ok(s("build-1", { model: "sol", effort: "high", hold: "only" }), "review")).steps);
+    assert.match(checkSteps(ok(s("build-1", { hold: "always" }), "review")).error, /hold must be/);
     assert.match(checkSteps("nope").error, /JSON/);
     assert.match(checkSteps(ok("review")).error, /build steps/);
     assert.match(checkSteps(ok("spec-review", "build-1", "review")).error, /build-1/);

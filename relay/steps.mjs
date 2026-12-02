@@ -16,7 +16,14 @@ const WHOLE_TIMEOUT_MS = Number(process.env.RELAY_WHOLE_MIN ?? 300) * 60_000;
 
 export const MODELS = ["haiku", "sonnet", "opus"];
 
+// The models a piece's line, steps.json or `/relay model` may name: the ladder's, or a vendor's own.
+export const LINE_MODELS = [...MODELS, ...Object.values(VENDORS).flatMap((v) => v.own ?? [])];
+
 export const EFFORTS = ["low", "medium", "high"];
+
+// How firmly a step keeps to its model's vendor: `only` waits for it, `prefer` waits up to six hours
+// before it runs elsewhere, `any` runs on the vendor with the most room.
+export const HOLDS = ["only", "prefer", "any"];
 
 // A build step's part in its piece's shape (prompts/spec.md).
 export const PARTS = ["ford", "easel", "canvas", "clay", "kiln", "glaze", "magnum"];// The steps that judge, which never run at low effort.
@@ -55,12 +62,19 @@ export const pieceField = (body, name) => {
     return value.join(" ").trim();
 };
 
-// `sonnet high, 9 points …: why`: a model, effort and why, or null.
+// `sonnet high, 9 points …: why` or `sol high only: why`: a model, effort, the hold when the word
+// after the effort names one, and why; or null.
 export const readChoice = (line) => {
-    const words = (line ?? "").toLowerCase().split(/[^a-z]+/);
-    const model = words.find((w) => MODELS.includes(w));
-    const effort = words.find((w) => EFFORTS.includes(w));
-    return model && effort ? { model, effort, why: line } : null;
+    const words = (line ?? "")
+        .toLowerCase()
+        .split(/[\s,;:()]+/)
+        .map((w) => w.replace(/^[*_`'"]+|[.*_`'"!?]+$/g, ""))
+        .filter(Boolean);
+    const model = words.find((w) => LINE_MODELS.includes(w));
+    const at = words.findIndex((w) => EFFORTS.includes(w));
+    if (!model || at < 0) return null;
+    const hold = HOLDS.includes(words[at + 1]) ? words[at + 1] : null;
+    return { model, effort: words[at], ...(hold && { hold }), why: line };
 };
 
 export const specChoice = (body) => readChoice(pieceField(body, "Spec"));
@@ -79,12 +93,6 @@ export const playChoice = (body) => {
     const i = words.findIndex((w) => /^seeds?$/.test(w));
     const seeds = i > 0 ? Number(words[i - 1]) || COUNTS[words[i - 1]] || 1 : 1;
     return { model, effort: words.find((w) => EFFORTS.includes(w)) ?? "medium", seeds, why: line };
-};
-
-// The vendor a `**Vendor:**` or `/relay vendor` value names, or null: the word that's a vendor's name.
-export const namedVendor = (text) => {
-    const words = (text ?? "").toLowerCase().split(/[^a-z]+/);
-    return Object.keys(VENDORS).find((n) => words.includes(n)) ?? null;
 };
 
 // `**Whole:** opus medium`: one session does the whole piece, on this model and effort.
@@ -199,7 +207,7 @@ export const specSteps = (piece, spec, coin = Math.random) => {
     const [mine, its] = coin() < 0.5 ? [a, b] : [b, a];
     return [
         { ...spec, branch: mine },
-        { ...spec, id: "spec-twin", title: `${spec.title} (twin)`, model: twin.model, effort: twin.effort, of: "spec", branch: its, why: `The twin of spec: ${twin.why}` },
+        { ...spec, id: "spec-twin", title: `${spec.title} (twin)`, model: twin.model, effort: twin.effort, hold: twin.hold, of: "spec", branch: its, why: `The twin of spec: ${twin.why}` },
         { id: "spec-pick", title: "Pick between the spec's two versions", model: "opus", effort: "medium", of: "spec", why: "Compares the two versions blind and lands one, or parts of both." },
     ];
 };
@@ -240,8 +248,9 @@ export const checkSteps = (text, builds = 1) => {
         if (s.id !== `build-${i + 1}`) return { error: `build step ${i + 1} in steps.json must be \`build-${i + 1}\`, not \`${s.id}\`` };
     }
     for (const s of steps) {
-        if (!MODELS.includes(s.model)) return { error: `${s.id}: model must be one of ${MODELS.join(", ")}` };
+        if (!LINE_MODELS.includes(s.model)) return { error: `${s.id}: model must be one of ${LINE_MODELS.join(", ")}` };
         if (!EFFORTS.includes(s.effort)) return { error: `${s.id}: effort must be one of ${EFFORTS.join(", ")}` };
+        if (s.hold != null && !HOLDS.includes(s.hold)) return { error: `${s.id}: hold must be one of ${HOLDS.join(", ")}` };
         if (s.id !== "review" && (!Number.isInteger(s.points) || s.points < 0 || s.points > 12)) return { error: `${s.id}: points must be a whole number from 0 to 12` };
         if (JUDGES.includes(s.id) && s.effort === "low") return { error: `${s.id}: a step that judges never runs at low effort` };
         if (s.id !== "review" && !PARTS.includes(s.part)) return { error: `${s.id}: part must be one of ${PARTS.join(", ")}` };
@@ -293,8 +302,6 @@ export const holdReason = (piece) => {
     if (piece.labels.includes("relay:paused")) return "paused";
     if (!piece.milestone) return "no milestone";
     if (piece.labels.includes("waiting")) return "waiting on the owner";
-    const vendorLine = pieceField(piece.body, "Vendor");
-    if (vendorLine != null && !namedVendor(vendorLine)) return `the Vendor line names neither ${Object.keys(VENDORS).join(" nor ")}`;
     const unmerged = (piece.after ?? []).filter((a) => !a.merged).map((a) => `#${a.number}`);
     if (unmerged.length) return `after ${unmerged.join(", ")}, not merged yet`;
     if (piece.before?.length) return `after the milestone's other pieces (${piece.before.map((n) => `#${n}`).join(", ")})`;

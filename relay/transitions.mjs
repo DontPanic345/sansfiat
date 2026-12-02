@@ -12,7 +12,7 @@ import { logTitle, github, graphql, comment, addLabel, askOwner, allPages, loadP
 import { setBoard, setStatus } from "./board.mjs";
 import { git, checkoutPiece, checkoutStep, tidyUp } from "./git.mjs";
 import { writeTokenFile, runSession } from "./session.mjs";
-import { vendorOf } from "./vendors/index.mjs";
+import { vendorOf, ranOn } from "./vendors/index.mjs";
 
 export const findPr = async (piece) => {
     const prs = await github("GET", `/pulls?state=open&head=${OWNER}:${encodeURIComponent(branchOf(piece))}`);
@@ -22,7 +22,7 @@ export const findPr = async (piece) => {
 // A step's issue, with its brief as it is on the branch now.
 const createStep = async (piece, s) => {
     const meta = { id: s.id, model: s.model, effort: s.effort, why: s.why ?? "", attempts: 0, status: "pending" };
-    for (const k of ["points", "part", "of", "branch"]) if (s[k] != null) meta[k] = s[k];
+    for (const k of ["hold", "points", "part", "of", "branch"]) if (s[k] != null) meta[k] = s[k];
     const brief = stepKind(s.id) === "build" ? readRepo(`${specDir(piece)}/${s.id}.md`) : null;
     const pr = (await findPr(piece))?.number;
     const issue = await github("POST", "/issues", {
@@ -61,8 +61,8 @@ export const startPiece = async (piece) => {
         await setStatus(piece, "Building");
         return;
     }
-    const { model, effort, why } = specChoice(piece.body);
-    for (const s of specSteps(piece, { id: "spec", title: "Spec and briefs", model, effort, why })) await createStep(piece, s);
+    const { model, effort, hold, why } = specChoice(piece.body);
+    for (const s of specSteps(piece, { id: "spec", title: "Spec and briefs", model, effort, hold, why })) await createStep(piece, s);
     await setStatus(piece, "Spec");
 };
 
@@ -367,8 +367,8 @@ export const runStep = async (piece, step, before, pick) => {
     // The vendor was chosen as this attempt starts, when its windows were known; the block keeps it,
     // the model it mapped the rung to, and for a crossing step what it judges and whether it fell back.
     const vendor = vendorOf(pick.vendor);
-    const ran = vendor.models(step.meta);
-    const { crossSince, ...rest } = step.meta;
+    const ran = ranOn(vendor, step.meta);
+    const { preferSince, ...rest } = step.meta;
     step.meta = { ...rest, vendor: vendor.name, ran: { model: ran.model, effort: ran.effort } };
     if (pick.judged) step.meta.judged = pick.judged;
     if (pick.sameVendor) step.meta.sameVendor = true;

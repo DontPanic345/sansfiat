@@ -1,4 +1,6 @@
 {
   "gpt-6.2-sol": { "input": 2, "cached": 0.1, "output": 10, "threshold": 272000, "inputOver": 4, "outputOver": 15 },
-  "gpt-6.2-astra": { "input": 8, "cached": 0.4, "output": 40, "threshold": 272000, "inputOver": 16, "outputOver": 60 }
+  "gpt-6.2-astra": { "input": 8, "cached": 0.4, "output": 40, "threshold": 272000, "inputOver": 16, "outputOver": 60 },
+  "gpt-6.1-terra": { "input": 1, "cached": 0.05, "output": 5, "threshold": 272000, "inputOver": 2, "outputOver": 7.5 },
+  "gpt-6-luna": { "input": 0.1, "cached": 0.01, "output": 0.5, "threshold": 272000, "inputOver": 0.2, "outputOver": 0.75 }
 }

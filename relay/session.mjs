@@ -7,7 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { MARKS } from "./usage-hook.mjs";
-import { VENDORS } from "./vendors/index.mjs";
+import { VENDORS, ranOn } from "./vendors/index.mjs";
 import { REPO, RUNS, RESULT, SECRETS, redact, log, sh, secrets } from "./base.mjs";
 import { capOf } from "./steps.mjs";
 import { sessionToken, github } from "./github.mjs";
@@ -51,7 +51,7 @@ export const sessionEnv = (vendor, base, extra) => {
 // and is saved beside the transcript. Resolves with { code, record, timedOut, stopped, stats }:
 // `stopped` is "refused" when the session can't do the step, "window" when the crew stopped a
 // session with no hook at the 5-hour window's last mark, or null. `cap` overrides the step's.
-export const runSession = (piece, step, prompt, vendor, ran = vendor.models(step.meta), { cap = capOf(step.meta.id) } = {}) =>
+export const runSession = (piece, step, prompt, vendor, ran = ranOn(vendor, step.meta), { cap = capOf(step.meta.id) } = {}) =>
     new Promise((resolve) => {
         fs.mkdirSync(RUNS, { recursive: true });
         fs.rmSync(RESULT, { force: true });

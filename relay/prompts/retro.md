@@ -134,7 +134,7 @@ Writes `relay.md`, from the crew's log, the workflows, the waits and the transcr
 
 - Pacing, stops, failures and merges.
 - The balance: each vendor's weekly share against its line; the steps that waited for the other
-  vendor (`crossSince`, `sameVendor`); the Codex sign-in's write-backs and failures; and the
+  vendor (`preferSince`, `sameVendor`); the Codex sign-in's write-backs and failures; and the
   throughput against `control.md`'s M5 figure.
 - Each prompt line against what it changed in the sessions, and what could come out.
 

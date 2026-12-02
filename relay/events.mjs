@@ -3,8 +3,7 @@
 
 import fs from "node:fs";
 import { OWNER, log } from "./base.mjs";
-import { VENDORS } from "./vendors/index.mjs";
-import { MODELS, EFFORTS, isRetro, holdReason, withStatus, stepsTable } from "./steps.mjs";
+import { LINE_MODELS, EFFORTS, HOLDS, isRetro, holdReason, withStatus, stepsTable } from "./steps.mjs";
 import { github, comment, addLabel, removeLabel, stopWaiting, isMerged, loadPiece, saveMeta, closeStep, setStepStatus } from "./github.mjs";
 import { setBoard, setStatus } from "./board.mjs";
 import { findPr, partnerOf, openProposal } from "./transitions.mjs";
@@ -17,25 +16,17 @@ export const parseCommand = (body) => {
     return { name: m[1].toLowerCase(), args: m[2].trim().split(/\s+/).filter(Boolean) };
 };
 
-// `/relay model build-2 opus high`: applies the model and effort named after the step.
+// `/relay model build-2 sol high only`: applies the model, effort and hold named after the step.
+// A new model without a hold drops the old one.
 export const applyModel = (meta, args) => {
     const words = args.map((a) => a.toLowerCase());
-    const model = words.findLast((w) => MODELS.includes(w));
+    const model = words.findLast((w) => LINE_MODELS.includes(w));
     const effort = words.findLast((w) => EFFORTS.includes(w));
-    if (!model && !effort) return null;
-    return { ...meta, model: model ?? meta.model, effort: effort ?? meta.effort };
-};
-
-// `/relay vendor build-2 codex` pins an open step to a vendor, and `auto` unpins it: the block's
-// vendor and pinned, and the board's Vendor (`board`, "" to clear it). Null for a name that's no vendor.
-export const applyVendor = (meta, word) => {
-    const name = (word ?? "").toLowerCase();
-    if (name === "auto") {
-        const { pinned, vendor, ...rest } = meta;
-        return { meta: rest, board: "" };
-    }
-    if (!Object.keys(VENDORS).includes(name)) return null;
-    return { meta: { ...meta, vendor: name, pinned: true }, board: name };
+    const hold = words.findLast((w) => HOLDS.includes(w));
+    if (!model && !effort && !hold) return null;
+    const { hold: was, ...rest } = meta;
+    const keep = hold ?? (model ? null : was);
+    return { ...rest, model: model ?? meta.model, effort: effort ?? meta.effort, ...(keep && { hold: keep }) };
 };
 
 const findStep = (piece, id) => piece.steps.find((s) => s.meta.id === id && s.state === "open");
@@ -61,11 +52,11 @@ const COMMANDS = {
         const step = findStep(piece, id);
         if (!step) return `No open step \`${id}\`.`;
         const meta = applyModel(step.meta, rest);
-        if (!meta) return `Name a model (${MODELS.join(", ")}) or an effort (${EFFORTS.join(", ")}).`;
+        if (!meta) return `Name a model (${LINE_MODELS.join(", ")}), an effort (${EFFORTS.join(", ")}) or a hold (${HOLDS.join(", ")}).`;
         const was = `${step.meta.model}/${step.meta.effort}`;
         await saveMeta(step, { ...meta, why: `The owner's choice (the spec had ${was}).${step.meta.why ? ` ${step.meta.why}` : ""}` });
         await setBoard(step.nodeId, { Model: meta.model, Effort: meta.effort });
-        return `${id}: ${was} → ${meta.model}/${meta.effort}.`;
+        return `${id}: ${was} → ${meta.model}/${meta.effort}${meta.hold ? `, ${meta.hold}` : ""}.`;
     },
     retry: async (piece, [id]) => {
         const step = id ? findStep(piece, id) : piece.steps.find((s) => s.state === "open" && s.meta.status === "blocked");
@@ -95,15 +86,6 @@ const COMMANDS = {
         await dispatchRun();
         return "Going on without notes, starting now.";
     },
-    vendor: async (piece, [id, word]) => {
-        const step = id ? findStep(piece, id) : null;
-        if (!step) return id ? `No open step \`${id}\`.` : "Name a step and a vendor: `vendor <step> <claude|codex|auto>`.";
-        const next = applyVendor(step.meta, word);
-        if (!next) return `Name a vendor (${Object.keys(VENDORS).join(", ")}) or \`auto\`.`;
-        await saveMeta(step, next.meta);
-        await setBoard(step.nodeId, { Vendor: next.board });
-        return next.board ? `${id} runs on ${next.board}.` : `${id} is unpinned: the balance picks its vendor.`;
-    },
     resume: async (piece) => {
         await removeLabel(piece.number, "relay:paused");
         return "Resumed from the next run.";
@@ -121,7 +103,7 @@ const COMMANDS = {
 };
 
 export const HELP =
-    "Commands: `run`, `retry [step]`, `skip <step>`, `model <step> <model> [effort]`, `vendor <step> <claude|codex|auto>`, `pause`, `resume`, `status`, `retro go` (on a retro: ends the wait for your notes).";
+    "Commands: `run`, `retry [step]`, `skip <step>`, `model <step> <model> [effort] [only|prefer|any]`, `pause`, `resume`, `status`, `retro go` (on a retro: ends the wait for your notes).";
 
 // A closed piece closes its open steps. Closed without merging, its branch head is tagged
 // `proof/<n>` and its PR closed.

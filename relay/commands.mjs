@@ -128,7 +128,7 @@ const runSteps = async (ran) => {
         if (!work.length) return "nothing to do: every ready piece is waiting, paused, held or finished";
         const { go, waiting } = walk(work, known, now);
         for (const w of waiting) {
-            if (w.pick.crossSince && w.pick.crossSince !== w.step.meta.crossSince) await saveMeta(w.step, { ...w.step.meta, crossSince: w.pick.crossSince });
+            if (w.pick.preferSince && w.pick.preferSince !== w.step.meta.preferSince) await saveMeta(w.step, { ...w.step.meta, preferSince: w.pick.preferSince });
         }
         if (!go) return budgetStop(waiting, known, now);
         if (go.action !== "step") {

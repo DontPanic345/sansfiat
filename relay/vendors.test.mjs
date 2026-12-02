@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { claude } from "./vendors/claude.mjs";
 import { codex, makeCodex, turnCost } from "./vendors/codex.mjs";
-import { vendorOf } from "./vendors/index.mjs";
+import { vendorOf, modelVendor, ranOn } from "./vendors/index.mjs";
 import { appToken, sessionToken, narrowTo } from "./token.mjs";
 import { runSession, sessionEnv } from "./session.mjs";
 import { freeStop } from "./steps.mjs";
@@ -250,6 +250,13 @@ test("Codex's six rungs map to §6.5, and its command puts the model and effort 
         [["opus", "medium"], "astra", "medium"],
     ];
     for (const [[model, effort], board, e] of ladder) assert.deepEqual(codex.models({ model, effort }), { model: `gpt-6.2-${board}`, effort: e, board });
+    assert.deepEqual(codex.models({ model: "terra", effort: "high" }), { model: "gpt-6.1-terra", effort: "high", board: "terra" });
+    assert.deepEqual(codex.models({ model: "luna", effort: "low" }), { model: "gpt-6-luna", effort: "low", board: "luna" });
+    assert.equal(modelVendor("sol"), "codex");
+    assert.equal(modelVendor("opus"), null);
+    assert.deepEqual(ranOn(claude, { model: "sol", effort: "high" }), { model: "sonnet", effort: "medium", board: "sonnet" });
+    assert.deepEqual(ranOn(claude, { model: "luna", effort: "medium" }), { model: "haiku", effort: "low", board: "haiku" });
+    assert.deepEqual(ranOn(codex, { model: "sol", effort: "low" }), { model: "gpt-6.2-sol", effort: "low", board: "sol" });
     const { cmd, args, env } = codex.command({}, codex.models({ model: "sonnet", effort: "high" }));
     assert.equal(cmd, "codex");
     assert.deepEqual(args, ["exec", "--json", "-m", "gpt-6.2-astra", "-c", "model_reasoning_effort=low", "--dangerously-bypass-approvals-and-sandbox", "-"]);

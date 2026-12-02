@@ -24,7 +24,6 @@ Relay reads these lines from its body, in any order:
 **Twin:** opus medium: why
 **Play:** sonnet
 **Shape:** Easel and Canvas: why
-**Vendor:** codex
 **Review:** same
 **Design:** docs/design/clans.md
 **Decided:** …
@@ -39,12 +38,13 @@ plans and builds it (below); it runs Opus medium, since on Fable a whole piece t
 5-hour points of a stepped one for the same list dollars. A piece with neither is held.
 `Twin` names a second model and effort for the spec: the spec runs on both, and a pick lands
 the better.
+`Spec`, `Twin`, `Spec-review` and `Whole` may name one of Codex's own models (`sol`, `astra`,
+`terra`, `luna`) in place of one of Claude's, and may follow the effort with a hold: `only`,
+`prefer` or `any`, as `**Spec-review:** sol medium only` (see Vendors).
 `Play` names the play step's model (medium unless it names an effort, and "three seeds" plays
 three maps), or `none`.
 `Shape` is a suggestion the designer may change.
-`Vendor` pins every step but its spec-review and review to `claude` or `codex`; a line naming
-neither holds the piece, and leaving the line out is no pin. `Review: same` keeps the reviews on
-the vendor that did the work (see Vendors). A
+`Review: same` keeps the reviews on the vendor that did the work (see Vendors). A
 field's value carries on over hard-wrapped lines to a blank line or the next field. A piece is
 also held until every piece its `After` line names is merged. Every `docs/design/*.md` path in
 the body goes to the spec, spec-review and review sessions in full.
@@ -157,8 +157,7 @@ On a piece's or a retro's issue, from the owner only (`relay-events.yml`):
 | `/relay run` | Approve the piece: label it `relay:ready` if it isn't (a proposed issue becomes a piece), and start a crew run now |
 | `/relay retry [step]` | Give a blocked step two fresh attempts, and start a run |
 | `/relay skip <step>` | Close a step without running it |
-| `/relay model <step> <model> [effort]` | Change an open step's model or effort |
-| `/relay vendor <step> <claude\|codex\|auto>` | Pin an open step to a vendor, or `auto` to unpin it |
+| `/relay model <step> <model> [effort] [hold]` | Change an open step's model, effort or hold (`only`, `prefer`, `any`); a new model without a hold drops the old one |
 | `/relay pause` / `resume` | Hold the piece, or let it go again |
 | `/relay status` | The piece's steps, with their state and spend |
 | `/relay retro go` | On a retro: end the wait for notes |
@@ -198,17 +197,28 @@ session itself as the 5-hour window passes 85%. Codex's rollout is kept beside t
 
 **Balance.** Each vendor is paced on its own windows: the 5-hour window under 75% (50% for a whole
 step), and the week under its share of the week, each on that vendor's own cycle. A vendor whose
-usage can't be read isn't chosen. A step's vendor is the first of these that applies:
+usage can't be read isn't chosen.
 
-1. A `/relay vendor` pin on the step.
-2. The piece's `**Vendor:**` line, which pins every step but its spec-review and review.
-3. A spec-review or review crosses to the other vendor (below).
-4. A twinned spec's twin and its pick run on the spec's vendor, so the pick compares efforts,
-   not vendors.
-5. The M6 role rule (`ROLE` in `balance.mjs`): spec, twin, pick, play and the retro stay on
-   Claude; builds and whole steps balance; spec-review and review cross.
-6. A balanced step goes to the vendor with the most room under its weekly line; a tie goes to the
-   one with the lower week.
+A step's model names its capability, in Claude's names (a rung) or a vendor's own, and the vendor
+it belongs to: Codex for its own names, Claude for a rung. Its **hold** says how firmly it keeps to
+that vendor:
+
+| Hold | The step |
+|---|---|
+| `only` | Runs on its model's vendor, and waits for that vendor's windows or sign-in |
+| `prefer` | Runs on its vendor when it has room. Over its line, it waits for it up to six hours from `preferSince` (stamped the first time it waits, cleared when it runs), then runs on the vendor with the most room. A vendor that can't be read isn't waited for |
+| `any` | Runs on the vendor with the most room under its weekly line; a tie goes to the one with the lower week |
+
+Off its vendor, a step runs as the matching rung: a Codex model goes back through the ladder to
+Claude's names (`codex.mjs`'s `BACK`), a rung forward to Codex's. The hold comes from the piece's
+line, steps.json's `hold`, or `/relay model`. Without one, a vendor's own model prefers its
+vendor, and a rung takes its role's (`ROLE` in `balance.mjs`):
+
+- spec-review and review prefer the vendor that didn't do the work they judge (below);
+- a twinned spec's twin and its pick prefer the spec's vendor, so the pick compares efforts, not
+  vendors;
+- spec, play and the retro prefer Claude;
+- builds and whole steps run on any.
 
 The crew walks the pieces oldest first and runs the first step a vendor with room can take. A step
 waiting on its vendor's window doesn't hold a later piece's step that the other vendor can run, and
@@ -218,11 +228,9 @@ and a `wait` run sleeps until the first of the windows lifts.
 **Cross-review.** A spec-review or review runs on the other vendor from the one that ran most List
 $ of the steps it judges (spec-review judges the spec, twin and pick; review judges every step
 before it, a whole piece's whole step counting as one). A tie goes to the vendor that ran more of
-those steps, then to Claude. `**Review:** same` keeps the review on the judged vendor. When the
-other vendor is over its line, the review waits for it, up to six hours from `crossSince`, which
-is stamped the first time the review has to wait and cleared when it runs. After six hours it runs
-on the judged vendor if that has room, with `sameVendor: true`, and its PR says so. When the other
-vendor can't be read (not signed in), it runs on the judged vendor at once with `sameVendor`.
+those steps, then to Claude. `**Review:** same` makes it prefer the judged vendor. A review that
+prefers the other vendor and runs on the judged one, after six hours or because the other can't be
+read, says `sameVendor: true`, and its PR says so.
 
 **Sign-in.** Codex signs in with `auth.json`, which the `relay` environment holds as
 `CODEX_AUTH_JSON`: a sign-in Relay made once on a desktop and uses only here. Before a Codex
@@ -282,7 +290,7 @@ with Status first, so one that fails doesn't stop the rest:
 | Status | Single select | Ready, Spec, Building, Waiting, Review, Done |
 | Step | Single select | spec, spec-review, build, play, review, whole, retro |
 | Vendor | Single select | claude, codex |
-| Model | Single select | haiku, sonnet, opus, sol, astra |
+| Model | Single select | haiku, sonnet, opus, sol, astra, terra, luna |
 | Effort | Single select | low, medium, high |
 | Attempts (sessions run), List $, Minutes, Points, 5-hour points, Weekly points | Number | |
 | Waiting on | Text | Set on a piece: "5-hour usage, until 14:20", "weekly usage, until Thu 09:00", "your answer", "your merge" |
@@ -311,7 +319,7 @@ The crew's modules:
 | `relay.mjs` | The entry point: the crew's commands and `install`, dispatched to `commands.mjs` and `events.mjs` |
 | `base.mjs` | Paths, the owner and the bot, secrets and `redact`, `log`, `sh`, `readRepo`, `sleep` |
 | `pace.mjs` | Pacing: `pace`, the stops, the usage report and the usage points |
-| `balance.mjs` | Which vendor runs a step: the M6 role (`ROLE`), `vendorFor`, the cross-review's wait, `walk`, and the readings and the windows line |
+| `balance.mjs` | Which vendor runs a step: the M6 role (`ROLE`), a step's hold (`holdOf`), `vendorFor`, `walk`, and the readings and the windows line |
 | `vendors/index.mjs` | The vendor shape, the `VENDORS` registry and `vendorOf` |
 | `vendors/claude.mjs`, `vendors/codex.mjs` | Each vendor: its command, reader, usage, sign-in, install and models |
 | `vendors/prices.json` | Codex's list prices per million tokens |

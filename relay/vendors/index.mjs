@@ -3,7 +3,7 @@
 // or what env it needs.
 //
 // A Vendor:
-//   name                 its name in a step's block (`vendor`) and in `/relay vendor`
+//   name                 its name in a step's block (`vendor`)
 //   hook                 true when a hook tells the session its windows as it works; false, and
 //                        the runner itself stops the session as the 5-hour window passes 85%
 //   secrets.env          the env names that are its secrets: kept from every other vendor's
@@ -12,7 +12,11 @@
 //                        vendor that signs in from a file keeps none)
 //   secrets.extra()      further strings to redact, such as the tokens inside a sign-in file
 //   models(rung)         the ladder's rung ({model, effort}, in Claude's names) as
-//                        { model, effort, board } in its own names; the block keeps it as `ran`
+//                        { model, effort, board } in its own names; the block keeps it as `ran`.
+//                        A rung named in one of its own models runs as that model
+//   own                  its models' short names that aren't Claude's (absent: none). A step on
+//                        one of them prefers this vendor
+//   rung(rung)           one of its own models as the rung in Claude's names (with `own`)
 //   install()            installs its CLI (`node relay/relay.mjs install`)
 //   version()            its CLI's name and version, for the log and the block's `cli`
 //   command(step, ran)   { cmd, args, env }: the prompt goes on stdin; env is added to the
@@ -40,6 +44,18 @@ export const VENDORS = { claude, codex };
 
 // The vendor a crew without a choice reads usage from.
 export const HOME = claude;
+
+// The vendor whose own model `model` is, or null for a model in Claude's names.
+export const modelVendor = (model, vendors = VENDORS) => Object.keys(vendors).find((n) => vendors[n].own?.includes(model)) ?? null;
+
+// The vendor a model belongs to: its owner, or Claude for a rung.
+export const homeOf = (model, vendors = VENDORS) => modelVendor(model, vendors) ?? "claude";
+
+// What `vendor` runs a step's model and effort as: another vendor's own model goes back to its rung first.
+export const ranOn = (vendor, meta, vendors = VENDORS) => {
+    const owner = modelVendor(meta.model, vendors);
+    return vendor.models(owner && owner !== vendor.name ? vendors[owner].rung(meta) : meta);
+};
 
 export const vendorOf = (name) => {
     const v = VENDORS[name];
