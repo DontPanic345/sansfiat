@@ -334,7 +334,7 @@ The crew's modules:
 | `commands.mjs` | The crew's commands: `run`, `status`, `report`, the deadline, dispatch, `crewCode` |
 | `events.mjs` | The owner's comments: `event`, the commands they can give, `unblock`, `closePiece` |
 
-`node relay/usage.mjs` prints the subscription's usage windows, and `node relay/relay.mjs install`
+`node relay/usage.mjs` prints each vendor's usage windows, a line each, and `node relay/relay.mjs install`
 installs each vendor's CLI.
 
 ## Running it

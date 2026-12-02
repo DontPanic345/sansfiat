@@ -1,6 +1,6 @@
-// The Claude subscription's usage windows, for pacing.
+// Each vendor's usage windows, for pacing: one line per vendor in the registry.
 //
-//   node relay/usage.mjs    # print the 5-hour and weekly percentages
+//   node relay/usage.mjs    # print each vendor's 5-hour and weekly percentages, a line each
 //
 // Two routes, tried in order: the OAuth usage endpoint (no model call), then a one-word
 // Haiku session whose stream-json carries a `rate_limit_event`.
@@ -106,11 +106,28 @@ export const readUsage = async (routes = { direct, probe }) => {
     throw new Error(`couldn't read usage (${failed.join("; ")})`);
 };
 
+// One line per vendor, in the registry's order. Every vendor is read at once; a rejection or a
+// line that can't be formatted is that vendor's reason, and `ok` counts the vendors read.
+export const usageLines = async (vendors) => {
+    const names = Object.keys(vendors);
+    const settled = await Promise.allSettled(
+        names.map(async (name) => {
+            const u = await vendors[name].usage();
+            return `${name}: ${u.session}% of the 5-hour window, ${u.weekly}% of the week (resets ${u.weeklyResetsAt.toISOString()})`;
+        }),
+    );
+    const lines = settled.map((s, i) => (s.status === "fulfilled" ? s.value : `${names[i]}: can't be read: ${s.reason?.message ?? s.reason}`));
+    return { lines, ok: settled.filter((s) => s.status === "fulfilled").length };
+};
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-    readUsage()
-        .then(({ route, usage }) =>
-            console.log(`${usage.session}% of the 5-hour window, ${usage.weekly}% of the week (resets ${usage.weeklyResetsAt.toISOString()}), from the ${route} route`),
-        )
+    // A dynamic import, not a top-level await nor a static import: the vendor modules import this file.
+    import("./vendors/index.mjs")
+        .then(({ VENDORS }) => usageLines(VENDORS))
+        .then(({ lines, ok }) => {
+            for (const line of lines) console.log(line);
+            if (ok === 0) process.exit(1);
+        })
         .catch((e) => {
             console.error(e.message);
             process.exit(1);
