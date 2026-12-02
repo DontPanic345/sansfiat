@@ -116,7 +116,11 @@ export const usageLines = async (vendors) => {
             return `${name}: ${u.session}% of the 5-hour window, ${u.weekly}% of the week (resets ${u.weeklyResetsAt.toISOString()})`;
         }),
     );
-    const lines = settled.map((s, i) => (s.status === "fulfilled" ? s.value : `${names[i]}: can't be read: ${s.reason?.message ?? s.reason}`));
+    const lines = settled.map((s, i) => {
+        if (s.status === "fulfilled") return s.value;
+        const reason = String(s.reason?.message ?? s.reason).split(/[\r\n\u2028\u2029]+/u).map((line) => line.trim()).filter(Boolean).join(" ");
+        return `${names[i]}: can't be read: ${reason}`;
+    });
     return { lines, ok: settled.filter((s) => s.status === "fulfilled").length };
 };
 
@@ -126,7 +130,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         .then(({ VENDORS }) => usageLines(VENDORS))
         .then(({ lines, ok }) => {
             for (const line of lines) console.log(line);
-            if (ok === 0) process.exit(1);
+            if (ok === 0) process.exitCode = 1;
         })
         .catch((e) => {
             console.error(e.message);
