@@ -151,9 +151,9 @@ pub struct PregameRules {
     /// …within this many hex steps.
     pub cover_steps: i32,
     /// People must have changed by under this share…
-    pub settled: f64,
+    pub level: f64,
     /// …over this many turns.
-    pub settle_turns: usize,
+    pub level_turns: usize,
     /// The backstop.
     pub max_turns: u32,
 }
@@ -165,8 +165,8 @@ pub const PREGAME: PregameRules = PregameRules {
     centre_spacing: 10,
     cover: 0.8,
     cover_steps: 3,
-    settled: 0.05,
-    settle_turns: 100,
+    level: 0.05,
+    level_turns: 100,
     max_turns: 500,
 };
 

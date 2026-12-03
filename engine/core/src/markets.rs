@@ -191,7 +191,7 @@ fn worths_from(w: &World, clan: &Clan, festivals: &[Festival]) -> Vec<(u32, f64,
     let surplus = total(&clan.store) >= MARKET.surplus_at * clan.people;
     // A civ clan is drawn to its capital's market, and to its civ's settlements'.
     let capital = clan.civ.and_then(|c| w.civs.get(&c)).map(|c| c.market);
-    let settled =
+    let of_settlement =
         |m: u32| clan.civ.is_some() && crate::settle::of_market(w, m).is_some_and(|s| Some(s.civ) == clan.civ);
     festivals
         .iter()
@@ -199,7 +199,7 @@ fn worths_from(w: &World, clan: &Clan, festivals: &[Festival]) -> Vec<(u32, f64,
             let m = &w.markets[&f.market];
             let load = load_to(w, clan, m.id, f.cost);
             let cost = walk_cost(f.cost, 1.0) * load.walkers;
-            let pull = if Some(m.id) == capital || settled(m.id) { CIV.pull } else { 0.0 };
+            let pull = if Some(m.id) == capital || of_settlement(m.id) { CIV.pull } else { 0.0 };
             (m.id, load.gain * CLAN.harvest_labour + desire(m, surplus) + pull - cost, cost)
         })
         .collect()
@@ -591,7 +591,7 @@ pub fn in_reach(w: &World, tile: usize) -> (Vec<u32>, f64) {
     (ids, people)
 }
 
-/// Each clan with no festival that has been settled `form_after` turns raises one on its home,
+/// Each clan with no festival whose home has not moved in `form_after` turns raises one on its home,
 /// if none is within `spacing` hex steps. Clans go biggest first (then lower id), each checked
 /// against the festivals raised before it this turn.
 pub fn form(w: &mut World) {

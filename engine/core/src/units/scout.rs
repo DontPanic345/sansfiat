@@ -157,7 +157,7 @@ pub(super) fn blocked(w: &mut World, id: u32, civ: u32) {
     scout_event(w, EventKind::ScoutBlocked, tile, civ, id, None);
 }
 
-/// While a scout's route is settled (its trails built, or none needed), the tiles of the path it
+/// While a scout's route is set (its trails built, or none needed), the tiles of the path it
 /// knows count as walked, so its trail holds.
 fn keep_route(w: &mut World, id: u32) {
     let civ = w.units[&id].civ;

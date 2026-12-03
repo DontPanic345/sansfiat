@@ -23,7 +23,7 @@ pub(crate) fn print_text(r: &Report) {
         let (a, h, l) = (&m.armies, &m.health, &s.land);
         let f = |v: Option<f64>| v.map_or("-".to_string(), |v| format!("{v:.2}"));
         println!(
-            "{:<6} seed {:>3} pick {:>3}  standing +200 top {:.3} aligned {:.3}  lead changes {}  spread +100 {:.3} +200 {:.3} swings {}  orders/100 {:.2} levers {:.1}  motion: clans changed {} people {:.1} land {}  armies: camps kept {}/{} starved {} lost {} people vs control {:.2}  land: markets {}/{} trading {:.2}/{:.2} homes {}/{} worked {}/{} route {}/{} changes {:.2} flips {:.2}  fight (control): fallen {:.2} ({:.2}) taken {} ({}) surrendered {} ({})  health: centres {} digests differ {}",
+            "{:<6} seed {:>3} pick {:>3}  standing +200 top {:.3} aligned {:.3}  lead changes {}  spread +100 {:.3} +200 {:.3} swings {}  orders/100 {:.2} levers {:.1}  motion: clans changed {} people {:.1} land {}  armies: camps kept {}/{} starved {} lost {} people vs control {:.2}  land: markets {}/{} trading {:.2}/{:.2} homes {}/{} worked {}/{} route {}/{} changes {:.2} flips {:.2}  fight (control): fallen {:.2} ({:.2}) taken {} ({}) surrendered {} ({})  health: centres {} digests differ {} starving clan-turns {} crowding deaths {:.1}",
             m.size,
             m.seed,
             m.pick,
@@ -63,6 +63,8 @@ pub(crate) fn print_text(r: &Report) {
             m.no_fight.fight.surrendered,
             h.pregame_by_centres,
             h.digest_mismatches,
+            s.health.starving_turns,
+            s.health.crowding_deaths,
         );
         let winner = s.end.over.as_ref().map_or(String::new(), |o| {
             format!(", winner {}", m.names.get(&o.winner).cloned().unwrap_or_else(|| format!("civ {}", o.winner)))
@@ -189,11 +191,13 @@ pub(crate) fn print_text(r: &Report) {
     );
     let h = &t.health;
     println!(
-        "total health: pre-games by centres {} of {}, panics {}, digest mismatches {}",
+        "total health: pre-games by centres {} of {}, panics {}, digest mismatches {}, starving clan-turns {}, crowding deaths {:.1}",
         h.pregame_by_centres,
         r.maps.len() + r.panics.len(),
         h.panics,
-        h.digest_mismatches
+        h.digest_mismatches,
+        r.maps.iter().map(|m| m.scores.health.starving_turns).sum::<u32>(),
+        r.maps.iter().map(|m| m.scores.health.crowding_deaths).sum::<f64>(),
     );
     print_fields(r);
     print_towns(r);

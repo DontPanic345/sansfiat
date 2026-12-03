@@ -104,7 +104,7 @@ pub struct SettleRules {
     pub plan_range: i32,
     /// Turns between the planner's looks for a site.
     pub plan_every: u32,
-    /// Turns a signpost nobody has settled stands before the planner removes it.
+    /// Turns a signpost none of the civ's clans has come to live on stands before the planner removes it.
     pub plan_stale: u32,
     /// Why these numbers: where they came from.
     pub note: &'static str,
