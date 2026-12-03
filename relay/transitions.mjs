@@ -458,6 +458,8 @@ export const runStep = async (piece, step, before, pick) => {
         Minutes: Math.round(meta.minutes),
         "5-hour points": meta.fiveHour,
         "Weekly points": meta.weekly,
+        Context: meta.context,
+        Compactions: meta.compactions,
     });
     if (outcome === "done") {
         await closeStep(step);
