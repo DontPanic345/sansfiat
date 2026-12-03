@@ -345,7 +345,7 @@ fn unhold(w: &mut World, id: u32, t: usize) {
 
 /// Moves army `id` off tile `from` one step back: to the neighbour that isn't contested and is
 /// nearest its capital by path cost, a tile its civ holds (`civs::holder`) before one it doesn't, a
-/// tie to the lower tile. It ends its march and keeps its zone only if the zone is still connected.
+/// tie to the lower tile. It ends its march and keeps its zone, less the tile it fled, only if the zone is still connected.
 /// Returns where it went; none when there is nowhere.
 fn retreat(w: &mut World, id: u32, contested: &BTreeSet<usize>, from: usize) -> Option<usize> {
     let civ = w.units[&id].civ;
@@ -360,7 +360,8 @@ fn retreat(w: &mut World, id: u32, contested: &BTreeSet<usize>, from: usize) -> 
         })
         .min_by(|a, b| a.1.cmp(&b.1).then(a.2.total_cmp(&b.2)).then(a.0.cmp(&b.0)))?
         .0;
-    let zone = zone_of(to, &w.units[&id].actor.territory);
+    let left: Vec<usize> = w.units[&id].actor.territory.iter().copied().filter(|&t| t != from).collect();
+    let zone = zone_of(to, &left);
     let keep = zone.len() > 1 && connected(w, to, &zone);
     let u = w.units.get_mut(&id).unwrap();
     u.actor.home = to;

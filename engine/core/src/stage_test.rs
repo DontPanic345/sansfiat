@@ -21,6 +21,11 @@ pub const LIST: &[(&str, &str)] = &[
     ("scout-slips-a-fresh-zone", include_str!("../stage/scout-slips-a-fresh-zone.json")),
     ("scout-walks-round", include_str!("../stage/scout-walks-round.json")),
     ("ring-starves-an-army", include_str!("../stage/ring-starves-an-army.json")),
+    ("zones-meet-and-skirmish", include_str!("../stage/zones-meet-and-skirmish.json")),
+    ("zone-blocks-a-march", include_str!("../stage/zone-blocks-a-march.json")),
+    ("entrenched-camp-holds", include_str!("../stage/entrenched-camp-holds.json")),
+    ("ringed-army-breaks-out", include_str!("../stage/ringed-army-breaks-out.json")),
+    ("siege-and-fall", include_str!("../stage/siege-and-fall.json")),
 ];
 
 /// A stage test. Its stage is `StageSpec`'s fields beside its own; `orders` are given before the

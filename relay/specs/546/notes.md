@@ -42,3 +42,13 @@ For the builds:
 - The order of `LIST` is the Tests screen's order; `www/check.mjs` and `www/play/tests.mjs` both pin it.
 - To control a rule in a stage test, short-circuit before the rule's call (`false && slip(…)`),
   not after: a rule that acts as it tests still acts.
+
+## From build-2 (the kiln)
+
+- `gen-combat.py` writes the five combat tests (a pattern for build-3's maps). A Rust-level trace of a
+  stage test (turn by turn: army tiles, people, held, contested) was a scratch test, not kept.
+- `www/play/tests.mjs` pins `NAMES` to the list's ten tests; build-2 didn't touch it (build-3 holds it),
+  so its two list checks ("the list holds the tests in order", "the list shows a row a test") fail
+  until `NAMES` there is the ten in `LIST`'s order. `www/check.mjs`'s pin was updated (and its save version 33).
+- The siege's outlying clan still harvests while its capital is besieged (decision 8, the capital's own
+  clans); `siege-and-fall` holds only the capital's clan.

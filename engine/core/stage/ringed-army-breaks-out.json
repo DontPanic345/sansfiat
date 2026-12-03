@@ -1,0 +1,393 @@
+{
+  "name": "ringed-army-breaks-out",
+  "claim": "An army ringed by a rival's zone on every side, ordered onto the ring tile on its way home, fights the guard there, wins the tile, gets its line open again and doesn't surrender.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ . . . . . . . ~",
+    "     ~ . . . . . . . . ~",
+    "    ~ . . . . . . . . . ~",
+    "   ~ . . . . . . . . . . ~",
+    "  ~ . . . . . . . . . . . ~",
+    " ~ . . . . . . . . . . . . ~",
+    "~ . . . . . . . . . . . . . ~",
+    " ~ . . . . . . . . . . . . ~",
+    "  ~ . . . . . . . . . . . ~",
+    "   ~ . . . . . . . . . . ~",
+    "    ~ . . . . . . . . . ~",
+    "     ~ . . . . . . . . ~",
+    "      ~ . . . . . . . ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . 3 2 . . . . . .",
+    ". . . . A . 4 R 1 . . B . . .",
+    " . . . . . . 5 6 . . . . . .",
+    "  . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    },
+    {
+      "mark": "B"
+    }
+  ],
+  "people": 12,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "R"
+      },
+      "good": 0,
+      "amount": 0
+    },
+    {
+      "at": {
+        "mark": "R"
+      },
+      "good": 1,
+      "amount": 0
+    },
+    {
+      "at": {
+        "mark": "R"
+      },
+      "good": 2,
+      "amount": 0
+    },
+    {
+      "at": {
+        "mark": "R"
+      },
+      "good": 3,
+      "amount": 0
+    },
+    {
+      "at": {
+        "mark": "R"
+      },
+      "good": 4,
+      "amount": 0
+    }
+  ],
+  "armies": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "R"
+      },
+      "people": 8
+    },
+    {
+      "civ": 1,
+      "at": {
+        "mark": "1"
+      },
+      "people": 8
+    }
+  ],
+  "stores": [
+    {
+      "civ": 0,
+      "food": 60
+    },
+    {
+      "civ": 1,
+      "food": 60
+    }
+  ],
+  "orders": [
+    {
+      "turn": 1,
+      "civ": 1,
+      "order": {
+        "type": "zone",
+        "unit": {
+          "camp": 1
+        },
+        "tiles": [
+          {
+            "mark": "1"
+          },
+          {
+            "mark": "2"
+          },
+          {
+            "mark": "3"
+          },
+          {
+            "mark": "4"
+          },
+          {
+            "mark": "5"
+          },
+          {
+            "mark": "6"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "civ": 0,
+      "order": {
+        "type": "move",
+        "unit": {
+          "camp": 0
+        },
+        "to": {
+          "mark": "4"
+        }
+      }
+    }
+  ],
+  "turns": 6,
+  "holds": [
+    {
+      "at": 4,
+      "fact": {
+        "all": [
+          {
+            "heldBy": {
+              "at": {
+                "mark": "1"
+              },
+              "civ": 1
+            }
+          },
+          {
+            "heldBy": {
+              "at": {
+                "mark": "2"
+              },
+              "civ": 1
+            }
+          },
+          {
+            "heldBy": {
+              "at": {
+                "mark": "3"
+              },
+              "civ": 1
+            }
+          },
+          {
+            "heldBy": {
+              "at": {
+                "mark": "4"
+              },
+              "civ": 1
+            }
+          },
+          {
+            "heldBy": {
+              "at": {
+                "mark": "5"
+              },
+              "civ": 1
+            }
+          },
+          {
+            "heldBy": {
+              "at": {
+                "mark": "6"
+              },
+              "civ": 1
+            }
+          },
+          {
+            "lineCut": {
+              "civ": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 5,
+      "fact": {
+        "all": [
+          {
+            "fought": {
+              "at": {
+                "mark": "4"
+              }
+            }
+          },
+          {
+            "armyAt": {
+              "civ": 0,
+              "at": {
+                "mark": "4"
+              }
+            }
+          },
+          {
+            "heldBy": {
+              "at": {
+                "mark": "4"
+              },
+              "civ": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "every": {
+        "not": {
+          "events": {
+            "kind": "armySurrendered",
+            "gt": 0
+          }
+        }
+      }
+    },
+    {
+      "end": {
+        "all": [
+          {
+            "armyAlive": {
+              "civ": 0
+            }
+          },
+          {
+            "not": {
+              "lineCut": {
+                "civ": 0
+              }
+            }
+          },
+          {
+            "armyAt": {
+              "civ": 0,
+              "at": {
+                "mark": "4"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "trails": [
+    {
+      "at": {
+        "mark": "1"
+      },
+      "walks": 250
+    },
+    {
+      "at": {
+        "mark": "2"
+      },
+      "walks": 250
+    },
+    {
+      "at": {
+        "mark": "3"
+      },
+      "walks": 250
+    },
+    {
+      "at": {
+        "mark": "4"
+      },
+      "walks": 250
+    },
+    {
+      "at": {
+        "mark": "5"
+      },
+      "walks": 250
+    },
+    {
+      "at": {
+        "mark": "6"
+      },
+      "walks": 250
+    }
+  ]
+}

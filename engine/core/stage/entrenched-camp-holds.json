@@ -1,0 +1,267 @@
+{
+  "name": "entrenched-camp-holds",
+  "claim": "An army that stays on its tile gets dug in: an equal army sent onto it loses more, retreats, and the defender still holds the tile.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    " ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "~ . . . . . . . . . . . . . ~",
+    " ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . . . . . . . . .",
+    ". . A . . r w b . . . . B . .",
+    " . . . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    },
+    {
+      "mark": "B"
+    }
+  ],
+  "people": 12,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 4,
+      "amount": 40
+    }
+  ],
+  "armies": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "r"
+      },
+      "people": 12
+    },
+    {
+      "civ": 1,
+      "at": {
+        "mark": "b"
+      },
+      "people": 12
+    }
+  ],
+  "stores": [
+    {
+      "civ": 0,
+      "food": 60
+    },
+    {
+      "civ": 1,
+      "food": 60
+    }
+  ],
+  "orders": [
+    {
+      "turn": 4,
+      "civ": 0,
+      "order": {
+        "type": "move",
+        "unit": {
+          "camp": 0
+        },
+        "to": {
+          "mark": "b"
+        }
+      }
+    }
+  ],
+  "turns": 7,
+  "holds": [
+    {
+      "at": 5,
+      "fact": {
+        "all": [
+          {
+            "fought": {
+              "at": {
+                "mark": "b"
+              }
+            }
+          },
+          {
+            "armyPeople": {
+              "civ": 0,
+              "lt": 12
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 6,
+      "fact": {
+        "all": [
+          {
+            "armyAt": {
+              "civ": 0,
+              "at": {
+                "mark": "w"
+              }
+            }
+          },
+          {
+            "armyAt": {
+              "civ": 1,
+              "at": {
+                "mark": "b"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "every": {
+        "any": [
+          {
+            "not": {
+              "armyAt": {
+                "civ": 0,
+                "at": {
+                  "mark": "w"
+                }
+              }
+            }
+          },
+          {
+            "morePeople": {
+              "civ": 1,
+              "than": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "end": {
+        "all": [
+          {
+            "armyAt": {
+              "civ": 1,
+              "at": {
+                "mark": "b"
+              }
+            }
+          },
+          {
+            "heldBy": {
+              "at": {
+                "mark": "b"
+              },
+              "civ": 1
+            }
+          },
+          {
+            "morePeople": {
+              "civ": 1,
+              "than": 0
+            }
+          },
+          {
+            "armyAlive": {
+              "civ": 0
+            }
+          },
+          {
+            "not": {
+              "fought": {}
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
