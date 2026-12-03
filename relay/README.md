@@ -20,7 +20,7 @@ Relay reads these lines from its body, in any order:
 ```
 **Goal:** what the piece delivers, and its question in the scores with its control
 **Spec:** opus medium
-**Spec-review:** opus medium
+**Spec-review:** astra medium
 **Twin:** opus medium: why
 **Play:** sonnet
 **Shape:** Easel and Canvas: why

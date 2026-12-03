@@ -78,7 +78,7 @@ export const plan = async (piece) => {
     const whole = piece.steps.find((s) => s.meta.id === "whole");
     const review = whole ?? piece.steps.find((s) => s.meta.id === "spec-review");
     if (!review) {
-        const choice = specReviewChoice(piece.body) ?? { model: "opus", effort: "medium", why: "The piece names no spec-review, so the default." };
+        const choice = specReviewChoice(piece.body) ?? { model: "astra", effort: "medium", why: "The piece names no spec-review, so the default." };
         await createStep(piece, { id: "spec-review", title: "Review the spec", ...choice });
         await setStatus(piece, "Spec");
         return;

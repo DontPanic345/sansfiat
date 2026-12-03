@@ -59,13 +59,13 @@ don't run a leg. You're the user's partner before the race and in the retro afte
 - Suggest a shape on the piece's `Shape:` line, with why. The designer may change it and say
   why.
 - Opus is the default. The designer runs Opus, a Henry Ford designer at low or medium effort,
-  and spec-review runs Opus medium. The designer carves settled work out for cheaper models
+  and spec-review runs Codex's astra medium. The designer carves settled work out for cheaper models
   where it finds a seam.
   The `Play:` line names the play step's model, or `none` for a piece the player doesn't meet:
 
   ```
   **Spec:** opus medium
-  **Spec-review:** opus medium
+  **Spec-review:** astra medium
   **Play:** sonnet
   ```
 

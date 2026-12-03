@@ -107,6 +107,10 @@ Easel and Canvas. Underneath, a shape the others build on: Clay and Kiln.
 
 ## Choose each step's model and effort
 
+The ladder names its rungs after Claude's models, but a rung is a capability, not a vendor: a
+build runs on whichever vendor has room, as that vendor's model for the rung (the table below).
+Read "Opus", "Sonnet" and "Haiku" here as the top, middle and lower rungs.
+
 Quality comes first, and Opus is the default. A piece is one-off creative work judged by play
 and by eye, not pass or fail: a cheaper model's step can pass every check and still make a worse
 game. A cheaper model takes a step only where a seam carves settled work away from the hard part,
