@@ -31,20 +31,20 @@ const DRAWN = `(() => { const c = document.getElementById('tests-map'); const d 
   for (let i = 0; i < d.length; i += 4 * 9) { n++; if (d[i] !== bg[0] || d[i + 1] !== bg[1] || d[i + 2] !== bg[2]) diff++; }
   return diff / n; })()`;
 const HOLDS = `[...document.querySelectorAll('#tests-holds li')].map((li) => li.dataset.state)`;
-const NAMES = ['scout-errand', 'scout-killed', 'scout-trapped', 'scout-walks-round'];
+const NAMES = ['scout-errand', 'scout-killed', 'scout-slips-a-fresh-zone', 'scout-walks-round', 'ring-starves-an-army'];
 
 const page = await open('');
 try {
   // Start's Tests button opens the list.
   await page.button('Tests');
   await page.until("document.body.dataset.screen === 'tests'");
-  need((await page.eval('game.tests().map((t) => t.name)')).join() === NAMES.join(), 'the list holds the four tests in order');
+  need((await page.eval('game.tests().map((t) => t.name)')).join() === NAMES.join(), 'the list holds the tests in order');
 
   // ?tests&pace: the list, and the pace a played turn takes (20 ms, so a whole test plays in seconds).
   await page.goto('?tests&pace=20');
   await page.until("document.body.dataset.screen === 'tests'");
   const rows = await page.eval("[...document.querySelectorAll('#tests-rows .test-row')].map((b) => b.dataset.test)");
-  need(rows.join() === NAMES.join(), `the list shows four rows, the first scout-errand (${rows.join(', ')})`);
+  need(rows.join() === NAMES.join(), `the list shows a row a test, the first scout-errand (${rows.join(', ')})`);
   const claim = await page.eval("document.querySelector('#tests-rows .test-row[data-test=\"scout-errand\"] span').textContent");
   need(claim === (await page.eval("game.tests()[0].claim")) && claim.length > 0, `the first row has its claim: "${claim}"`);
   await page.shot(join(out, 'tests-list.png'), 1);

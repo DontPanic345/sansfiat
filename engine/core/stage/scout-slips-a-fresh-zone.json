@@ -1,0 +1,283 @@
+{
+  "name": "scout-slips-a-fresh-zone",
+  "claim": "A scout on a tile a rival's zone took this turn walks out if a turn's walk over that turn's tiles clears it; one whose way out crosses older tiles is held until the zone lifts.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ . . . . ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ . . . . ~ ~ ~ ~ ~ ~ ~",
+    " ~ ~ ~ . . . . ~ ~ ~ ~ ~ ~ ~",
+    "~ ~ ~ ~ . . . . . . ~ ~ ~ ~ ~",
+    " ~ ~ ~ ~ . . . . ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ . . . . ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ . . . . ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . C . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . . . . . . . . .",
+    ". . . . A . . K m g . . . . .",
+    " . . . . . . d b . . . . . .",
+    "  . . . . . B . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    },
+    {
+      "mark": "B"
+    },
+    {
+      "mark": "C"
+    }
+  ],
+  "people": 12,
+  "lead": 0,
+  "armies": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "K"
+      },
+      "people": 15
+    }
+  ],
+  "scouts": [
+    {
+      "civ": 1,
+      "at": {
+        "mark": "b"
+      },
+      "pack": 25
+    },
+    {
+      "civ": 2,
+      "at": {
+        "mark": "g"
+      },
+      "pack": 25
+    }
+  ],
+  "stores": [
+    {
+      "civ": 0,
+      "food": 60
+    },
+    {
+      "civ": 1,
+      "food": 60
+    },
+    {
+      "civ": 2,
+      "food": 60
+    }
+  ],
+  "orders": [
+    {
+      "turn": 0,
+      "civ": 0,
+      "order": {
+        "type": "zone",
+        "unit": {
+          "camp": 0
+        },
+        "tiles": [
+          {
+            "mark": "m"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "civ": 0,
+      "order": {
+        "type": "zone",
+        "unit": {
+          "camp": 0
+        },
+        "tiles": [
+          {
+            "mark": "m"
+          },
+          {
+            "mark": "g"
+          },
+          {
+            "mark": "b"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "civ": 2,
+      "order": {
+        "type": "move",
+        "unit": {
+          "scout": 2
+        },
+        "to": {
+          "mark": "d"
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "civ": 0,
+      "order": {
+        "type": "zone",
+        "unit": {
+          "camp": 0
+        },
+        "tiles": []
+      }
+    }
+  ],
+  "turns": 5,
+  "holds": [
+    {
+      "at": 2,
+      "fact": {
+        "all": [
+          {
+            "shut": {
+              "civ": 1,
+              "at": {
+                "mark": "b"
+              }
+            }
+          },
+          {
+            "shut": {
+              "civ": 2,
+              "at": {
+                "mark": "g"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 2,
+      "fact": {
+        "all": [
+          {
+            "scoutAlive": {
+              "civ": 1
+            }
+          },
+          {
+            "not": {
+              "scoutShut": {
+                "civ": 1
+              }
+            }
+          },
+          {
+            "not": {
+              "scoutAt": {
+                "civ": 1,
+                "at": {
+                  "mark": "b"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 2,
+      "fact": {
+        "all": [
+          {
+            "scoutAt": {
+              "civ": 2,
+              "at": {
+                "mark": "g"
+              }
+            }
+          },
+          {
+            "scoutDoing": {
+              "civ": 2,
+              "doing": "trapped"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 3,
+      "fact": {
+        "all": [
+          {
+            "scoutAt": {
+              "civ": 2,
+              "at": {
+                "mark": "g"
+              }
+            }
+          },
+          {
+            "scoutDoingText": {
+              "civ": 2,
+              "starts": "trapped"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "every": {
+        "all": [
+          {
+            "scoutAlive": {
+              "civ": 1
+            }
+          },
+          {
+            "scoutAlive": {
+              "civ": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "every": {
+        "not": {
+          "fought": {}
+        }
+      }
+    },
+    {
+      "by": 5,
+      "fact": {
+        "scoutAt": {
+          "civ": 2,
+          "at": {
+            "mark": "d"
+          }
+        }
+      }
+    }
+  ]
+}

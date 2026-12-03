@@ -265,7 +265,11 @@ fn fill(w: &mut World, id: u32, tile: usize, want: f64) {
 /// to the tile it left. It sets out from a store with at least `SCOUT.out` of a pack, and not at all
 /// for a tile a full pack can't reach and come back from. On a rival army's zone it stays where it
 /// is. Its people go hungry as a camp's do; a scout that starves to nothing is gone.
-pub(super) fn scout_turn(w: &mut World, id: u32) {
+///
+/// `before` is every tile a camp held or stood on at the `units` step's start, with the civs whose
+/// camps did (`held_before`). A shut tile no rival held then is fresh: a scout on one walks out over
+/// fresh tiles to the nearest clear tile, if the turn's labour reaches it (`slip`).
+pub(super) fn scout_turn(w: &mut World, id: u32, before: &BTreeMap<usize, Vec<u32>>) {
     let civ = w.units[&id].civ;
     let people = w.units[&id].people;
     let need = people * UNIT.food;
@@ -283,7 +287,10 @@ pub(super) fn scout_turn(w: &mut World, id: u32) {
     let was = sc(w, id).doing;
     let mut doing = if errand { Doing::Searching } else { Doing::Idle };
 
-    if let Some(&by) = shut.get(&home) {
+    let slipped = fresh(&shut, before, civ, home) && slip(w, id, &shut, before, &mut ladder);
+    if slipped {
+        // Out of the zone, its turn ends; it takes up its errand next turn.
+    } else if let Some(&by) = shut.get(&home) {
         doing = Doing::Trapped(by);
         if was != doing {
             let (at, name) = (w.at(home), super::name_of(w, by));
@@ -432,6 +439,77 @@ pub(super) fn scout_turn(w: &mut World, id: u32) {
             w.units.remove(&id);
         }
     }
+}
+
+/// Every tile a camp holds or stands on, with the civs whose camps do: read at the `units` step's
+/// start, so a scout's turn can tell the tiles a zone took this turn.
+pub(super) fn held_before(w: &World) -> BTreeMap<usize, Vec<u32>> {
+    let mut out: BTreeMap<usize, Vec<u32>> = BTreeMap::new();
+    for u in w.units.values().filter(|u| u.camp().is_some() && u.people > EPS) {
+        for &t in u.held().iter().chain(std::iter::once(&u.home)) {
+            let civs = out.entry(t).or_default();
+            if !civs.contains(&u.civ) {
+                civs.push(u.civ);
+            }
+        }
+    }
+    out
+}
+
+/// Whether tile `t`, shut to `civ`'s scouts, is fresh: no rival camp held or stood on it at the
+/// `units` step's start.
+fn fresh(shut: &BTreeMap<usize, u32>, before: &BTreeMap<usize, Vec<u32>>, civ: u32, t: usize) -> bool {
+    shut.contains_key(&t) && before.get(&t).is_none_or(|cs| cs.iter().all(|&c| c == civ))
+}
+
+/// A scout on a fresh tile walks out over fresh tiles to the clear tile nearest by walk (ties to the
+/// lower tile), if its turn's labour reaches it, and notes it. Returns whether it walked out.
+fn slip(
+    w: &mut World,
+    id: u32,
+    shut: &BTreeMap<usize, u32>,
+    before: &BTreeMap<usize, Vec<u32>>,
+    ladder: &mut Ladder,
+) -> bool {
+    let (civ, home, people) = (w.units[&id].civ, w.units[&id].home, w.units[&id].people);
+    let by = shut[&home];
+    let is_fresh = |t: usize| fresh(shut, before, civ, t);
+    // The fresh tiles joined to its own, and the clear tiles beside them.
+    let mut zone = vec![home];
+    let mut i = 0;
+    while i < zone.len() {
+        let t = zone[i];
+        i += 1;
+        for n in land::neighbours(w, t) {
+            if walkable(w, n) && is_fresh(n) && !zone.contains(&n) {
+                zone.push(n);
+            }
+        }
+    }
+    let mut clear: Vec<usize> = zone
+        .iter()
+        .flat_map(|&t| land::neighbours(w, t))
+        .filter(|&n| walkable(w, n) && !shut.contains_key(&n))
+        .collect();
+    clear.sort_unstable();
+    clear.dedup();
+    let best = clear
+        .into_iter()
+        .filter_map(|to| {
+            land::path(w, home, to, |i| walkable(w, i) && (i == to || is_fresh(i))).map(|(p, c)| (c, to, p))
+        })
+        .min_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+    let Some((_, to, path)) = best else { return false };
+    let (taken, _) = stride(w, home, &path, ladder.left / people, EPS / people);
+    if taken < path.len() {
+        return false;
+    }
+    let mut banked = 0.0;
+    march(w, id, &path, ladder, &mut banked);
+    ladder.left = 0.0;
+    let (at, to, name) = (w.at(home), w.at(to), super::name_of(w, by));
+    w.note(id, format!("slipped out of {name}'s zone at {at} to {to}: painted over it this turn"));
+    true
 }
 
 /// Every scout an army of another civ stands on dies: the `units` step runs this after the marches

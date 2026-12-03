@@ -9,15 +9,18 @@ use serde_json::{json, Map, Value};
 
 use crate::data::N;
 use crate::stage::{Stage, StageSpec, TileRef};
-use crate::units::{self, Doing};
-use crate::{Action, EventKind, Order, World};
+use crate::stage_fact::{store_food, Reader};
+pub use crate::stage_fact::{Cmp, Fact};
+use crate::units;
+use crate::{Action, Order, World};
 
 /// Every test in `core/stage/`: its name and its file's text. A file there is listed here.
 pub const LIST: &[(&str, &str)] = &[
     ("scout-errand", include_str!("../stage/scout-errand.json")),
     ("scout-killed", include_str!("../stage/scout-killed.json")),
-    ("scout-trapped", include_str!("../stage/scout-trapped.json")),
+    ("scout-slips-a-fresh-zone", include_str!("../stage/scout-slips-a-fresh-zone.json")),
     ("scout-walks-round", include_str!("../stage/scout-walks-round.json")),
+    ("ring-starves-an-army", include_str!("../stage/ring-starves-an-army.json")),
 ];
 
 /// A stage test. Its stage is `StageSpec`'s fields beside its own; `orders` are given before the
@@ -73,78 +76,12 @@ pub enum Hold {
     },
 }
 
-/// A fact the world holds or not. `civ` is an index into `civs`; a fact on a unit that is gone is
-/// false.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub enum Fact {
-    Not(Box<Fact>),
-    /// The civ's scout stands on the tile.
-    ScoutAt {
-        civ: usize,
-        at: TileRef,
-    },
-    ScoutAlive {
-        civ: usize,
-    },
-    /// Its hungry turns in a row are above none.
-    ScoutHungry {
-        civ: usize,
-    },
-    ScoutHoming {
-        civ: usize,
-    },
-    /// Its scout's `Doing` is this variant, in lower camel case (`back`, `trapped`, `toStore`, …).
-    ScoutDoing {
-        civ: usize,
-        doing: String,
-    },
-    /// Its scout's line in the view (`units::doing_text`) starts with this text.
-    ScoutDoingText {
-        civ: usize,
-        starts: String,
-    },
-    ScoutBuilt {
-        civ: usize,
-    },
-    /// The tile the scout stands on is shut to the civ's units by a rival (`units::shut`).
-    ScoutShut {
-        civ: usize,
-    },
-    /// The tile is shut to the civ's units by a rival.
-    Shut {
-        civ: usize,
-        at: TileRef,
-    },
-    Trail(TileRef),
-    /// The world holds exactly `eq` events of `kind`.
-    Events {
-        kind: EventKind,
-        eq: usize,
-    },
-}
-
 /// Where a hold stands: pending, held at a turn, or failed at a turn with why.
 #[derive(Clone, Debug, PartialEq)]
 pub enum State {
     Pending,
     Held(u32),
     Failed(u32, String),
-}
-
-/// The `Doing` variants by their lower camel names, as a fact writes them.
-const DOINGS: &[&str] = &["idle", "searching", "toStore", "filling", "tooFar", "back", "trapped"];
-
-fn doing_name(d: Doing) -> &'static str {
-    match d {
-        Doing::Idle => "idle",
-        Doing::Searching => "searching",
-        Doing::ToStore(..) => "toStore",
-        Doing::Filling(_) => "filling",
-        Doing::TooFar(_) => "tooFar",
-        Doing::Back(_) => "back",
-        Doing::Trapped(_) => "trapped",
-    }
 }
 
 /// Every test in the list, parsed. A file that does not parse, or whose `name` is not its entry's,
@@ -189,6 +126,8 @@ pub struct Run {
     /// For a `count` hold: whether its fact held the turn before, and how many turns it began.
     prev: Vec<bool>,
     counts: Vec<u32>,
+    /// Each store's food before the turn, for `storeRose`.
+    before: BTreeMap<(u32, usize), f64>,
 }
 
 impl Run {
@@ -197,7 +136,8 @@ impl Run {
     pub fn new(test: &StageTest) -> Result<(World, Run), String> {
         let stage = Stage::from_spec(&test.stage)?;
         let marks = stage.marks.clone();
-        let w = stage.into_world();
+        let mut w = stage.into_world();
+        w.config.ai = false;
         let mut civs = Vec::new();
         for r in &test.stage.civs {
             let tile = match *r {
@@ -216,6 +156,7 @@ impl Run {
             states: vec![State::Pending; n],
             prev: vec![false; n],
             counts: vec![0; n],
+            before: BTreeMap::new(),
         };
         for (i, h) in test.holds.iter().enumerate() {
             for f in h.facts() {
@@ -273,6 +214,7 @@ impl Run {
                 w.order(id, order)?;
             }
         }
+        self.before = store_food(w);
         w.act(Action::EndTurn)?;
         self.turn += 1;
         self.update(w)
@@ -436,30 +378,20 @@ impl Run {
         "it does not hold".to_string()
     }
 
+    fn reader(&self) -> Reader<'_> {
+        Reader { civs: &self.civs, marks: &self.marks, turn: self.turn, before: &self.before }
+    }
+
     fn civ(&self, k: usize) -> Result<u32, String> {
-        self.civs.get(k).copied().ok_or(format!("there is no civ {k}"))
+        self.reader().civ(k)
     }
 
     fn civ_name(&self, k: usize, w: &World) -> String {
-        match self.civs.get(k).and_then(|id| w.civs.get(id)) {
-            Some(c) => c.name.clone(),
-            None => format!("civ {k}"),
-        }
+        self.reader().civ_name(k, w)
     }
 
     fn tile(&self, r: &TileRef) -> Result<usize, String> {
-        match *r {
-            TileRef::Mark { mark } => self.marks.get(&mark).copied().ok_or(format!("no tile is marked {mark:?}")),
-            TileRef::Tile { tile } => Ok(tile),
-        }
-    }
-
-    /// A tile as words: its `(q, r)`.
-    fn tile_words(&self, r: &TileRef, w: &World) -> String {
-        match self.tile(r).ok().and_then(|i| w.tiles.get(i)) {
-            Some(t) => format!("({}, {})", t.q, t.r),
-            None => "a tile that is not on the map".into(),
-        }
+        self.reader().tile(r)
     }
 
     fn scout_of<'a>(&self, k: usize, w: &'a World) -> Result<Option<&'a units::Unit>, String> {
@@ -468,69 +400,12 @@ impl Run {
 
     /// Reads `f` in `w`.
     fn eval(&self, f: &Fact, w: &World) -> Result<bool, String> {
-        Ok(match f {
-            Fact::Not(inner) => !self.eval(inner, w)?,
-            Fact::ScoutAt { civ, at } => {
-                let t = self.tile(at)?;
-                self.scout_of(*civ, w)?.is_some_and(|u| u.tile() == t)
-            }
-            Fact::ScoutAlive { civ } => self.scout_of(*civ, w)?.is_some(),
-            Fact::ScoutHungry { civ } => self.scout_of(*civ, w)?.is_some_and(|u| u.hungry > 0),
-            Fact::ScoutHoming { civ } => self.scout_of(*civ, w)?.and_then(|u| u.scout()).is_some_and(|s| s.homing),
-            Fact::ScoutDoing { civ, doing } => {
-                if !DOINGS.contains(&doing.as_str()) {
-                    return Err(format!("no doing {doing:?}"));
-                }
-                self.scout_of(*civ, w)?.and_then(|u| u.scout()).is_some_and(|s| doing_name(s.doing) == doing.as_str())
-            }
-            Fact::ScoutDoingText { civ, starts } => {
-                self.scout_of(*civ, w)?.is_some_and(|u| units::doing_text(w, u).starts_with(starts.as_str()))
-            }
-            Fact::ScoutBuilt { civ } => self.scout_of(*civ, w)?.and_then(|u| u.scout()).is_some_and(|s| s.built),
-            Fact::ScoutShut { civ } => {
-                let id = self.civ(*civ)?;
-                self.scout_of(*civ, w)?.is_some_and(|u| units::shut(w, id).contains_key(&u.tile()))
-            }
-            Fact::Shut { civ, at } => {
-                let t = self.tile(at)?;
-                units::shut(w, self.civ(*civ)?).contains_key(&t)
-            }
-            Fact::Trail(at) => {
-                let t = self.tile(at)?;
-                w.tiles.get(t).ok_or(format!("{t} is not a tile"))?.trail
-            }
-            Fact::Events { kind, eq } => w.events.iter().filter(|e| e.kind == *kind).count() == *eq,
-        })
+        self.reader().eval(f, w)
     }
 
-    /// A fact as words: "Red's scout is hungry", "(3, 0) has a trail".
+    /// A fact as words.
     fn fact_words(&self, f: &Fact, w: &World) -> String {
-        let scout = |civ: &usize| format!("{}'s scout", self.civ_name(*civ, w));
-        match f {
-            Fact::Not(inner) => match &**inner {
-                Fact::ScoutHungry { civ } => format!("{} is not hungry", scout(civ)),
-                Fact::ScoutShut { civ } => format!("{} is not on a shut tile", scout(civ)),
-                Fact::ScoutAt { civ, at } => format!("{} is not at {}", scout(civ), self.tile_words(at, w)),
-                Fact::ScoutAlive { civ } => format!("{} is gone", scout(civ)),
-                other => format!("not ({})", self.fact_words(other, w)),
-            },
-            Fact::ScoutAt { civ, at } => format!("{} is at {}", scout(civ), self.tile_words(at, w)),
-            Fact::ScoutAlive { civ } => format!("{} is alive", scout(civ)),
-            Fact::ScoutHungry { civ } => format!("{} is hungry", scout(civ)),
-            Fact::ScoutHoming { civ } => format!("{} is walking home to its store", scout(civ)),
-            Fact::ScoutDoing { civ, doing } => format!("{} is {doing}", scout(civ)),
-            Fact::ScoutDoingText { civ, starts } => format!("{} says it is {starts}", scout(civ)),
-            Fact::ScoutBuilt { civ } => format!("{} has built its trails", scout(civ)),
-            Fact::ScoutShut { civ } => format!("{} is on a tile a rival holds", scout(civ)),
-            Fact::Shut { civ, at } => {
-                format!("{} is held against {}", self.tile_words(at, w), self.civ_name(*civ, w))
-            }
-            Fact::Trail(at) => format!("{} has a trail", self.tile_words(at, w)),
-            Fact::Events { kind, eq } => {
-                let name = serde_json::to_value(kind).ok().and_then(|v| v.as_str().map(String::from));
-                format!("there are {eq} {} events", name.unwrap_or_default())
-            }
-        }
+        self.reader().words(f, w)
     }
 
     /// Resolves the refs in an order's JSON: a one-key object `{"mark": c}` or `{"tile": i}` is a

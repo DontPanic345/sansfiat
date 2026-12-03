@@ -65,6 +65,11 @@ pub struct Config {
     /// only when off (`stats::digest` leaves it out, so the control's digest is the world before exchange's).
     #[serde(default = "yes", skip_serializing_if = "is_true")]
     pub exchange: bool,
+    /// Whether the planner gives orders for the civs the player doesn't lead (`units::ai`): off in a
+    /// stage test, so only the test's orders move its units. Written only when off, after `exchange`,
+    /// and left out of `stats::digest` as `exchange` is.
+    #[serde(default = "yes", skip_serializing_if = "is_true")]
+    pub ai: bool,
 }
 
 fn is_true(b: &bool) -> bool {
@@ -92,6 +97,7 @@ impl Default for Config {
             signposts: true,
             goods: true,
             exchange: true,
+            ai: true,
         }
     }
 }

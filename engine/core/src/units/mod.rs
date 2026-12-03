@@ -424,6 +424,7 @@ pub fn step(w: &mut World) {
     let ids: Vec<u32> = w.units.keys().copied().collect();
     let camps: Vec<u32> = ids.iter().copied().filter(|id| w.units[id].kind() == UnitKind::Camp).collect();
     let holders = fight::army_holders(w);
+    let before = scout::held_before(w);
     let rivals: BTreeMap<usize, Vec<u32>> = fight::presence(w)
         .into_iter()
         .map(|(t, parts)| (t, parts.iter().filter(|p| p.people > FIGHT.floor).map(|p| p.civ).collect()))
@@ -438,7 +439,7 @@ pub fn step(w: &mut World) {
                 let left = left.get(&id).copied().unwrap_or(0.0) - spent.get(&id).copied().unwrap_or(0.0);
                 camp_turn(w, id, left.max(0.0));
             }
-            Some(UnitKind::Scout) => scout_turn(w, id),
+            Some(UnitKind::Scout) => scout_turn(w, id, &before),
             None => {}
         }
     }

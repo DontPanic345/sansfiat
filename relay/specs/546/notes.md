@@ -16,3 +16,29 @@ For the builds:
 - The scout's `keep_route` keeps a trail worn by itself: clear the route when the picture is the
   army's traffic.
 - A store spoils a tenth at upkeep, after the levy: read `levyPaid`, not `storeRose`, for a levy.
+
+## From build-1 (the clay)
+
+- **A fact** goes in `core/src/stage_fact.rs`: a variant of `Fact` (camelCase in JSON, its fields
+  a struct: `{"armyAt": {"civ": 0, "at": {"mark": "R"}}}`), its reading in `Reader::eval` through the
+  engine's own query, and its words in `Reader::words` (and a `not` phrasing if "not (…)" reads badly).
+  A fact on a gone unit, clan or store is false.
+- **A comparison** is flattened into the fact: `{"armyPeople": {"civ": 0, "gt": 2, "lt": 8}}`; every
+  bound given holds, `eq` within 1e-6. `events` takes `{"kind", "civ"?, "other"?, "at"?, "clan"?,
+  "amount"?: {cmp}, "thisTurn"?, eq|lt|gt}`; `clan` is a tile, the clan whose home it is now
+  (the surrender's recipient); `amount` compares the event's amount.
+- **Logic**: `{"all": [..]}`, `{"any": [..]}`, `{"not": f}`. "Whenever A, B" is
+  `{"every": {"any": [{"not": A}, B]}}`; add `{"not": {"armyAlive": …}}` to the `any` when the army
+  may be gone by then (a gone army's facts are false). See `ring-starves-an-army.json`.
+- **Stage**: `armies[].pack` (grain; none is a full pack), `trails: [{at, walks}]` (traffic and a
+  trail at build). `relay/specs/546/stagegen.py` writes a radius-7 map and marks rows;
+  `gen-ring.py` and `gen-fresh.py` write the two tests and are a pattern to copy.
+- **Feeding**: a capital clan on bare plains starves; put each home on a rich tile
+  (`food`, goods 0–4 at 40) and set each capital's `stores` (60 was enough). A second clan needs
+  `civ` and `market` to be the civ's. Red's ring tile has `food` 0 for goods 0–4 so it forages nothing.
+- **Bent**: `heldBy` with `civ: null` is "no army holds or stands on it". `storeWithinCap` on a
+  capital is true (a capital's store has no cap). `morePeople` is true when only the first army is
+  alive. `fought` with no `at` is any contested tile.
+- The order of `LIST` is the Tests screen's order; `www/check.mjs` and `www/play/tests.mjs` both pin it.
+- To control a rule in a stage test, short-circuit before the rule's call (`false && slip(…)`),
+  not after: a rule that acts as it tests still acts.

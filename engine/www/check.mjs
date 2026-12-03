@@ -528,7 +528,7 @@ await import('./check-stage.mjs');
 // The stage door: a test built from its file and stepped to the end passes; a copy whose trails hold
 // is "by": 2 fails there, at turn 2, with the hold's words (the verdict is core's).
 const TESTS = JSON.parse(Sim.tests());
-assert.deepEqual(TESTS.map((t) => t.name), ['scout-errand', 'scout-killed', 'scout-trapped', 'scout-walks-round'], 'the list in order');
+assert.deepEqual(TESTS.map((t) => t.name), ['scout-errand', 'scout-killed', 'scout-slips-a-fresh-zone', 'scout-walks-round', 'ring-starves-an-army'], 'the list in order');
 const playTest = (json) => {
   const t = Sim.stage_test(json);
   assert.equal(t.staged(), true, 'a test is a staged game');
