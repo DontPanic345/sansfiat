@@ -13,8 +13,10 @@ claim and holds; they stand as written, with the readings below). Under them:
 - **Stage tests run no AI**: only the orders a test gives.
 - **One new rule, the fresh zone**: a scout caught on a tile a rival's zone painted this turn walks
   out if a turn's walk clears the zone, and is held otherwise (`war.md` Decided 13 changes).
-- **The engine fixes the tests force**, each restoring a line the design already decides. The
-  spec's probes found one already (decision 9); the builds find the rest.
+- **The engine fixes the tests force**, each restoring a line the design already decides.
+  Spec-review measured every picture on the engine (`review-maps.md`) and found three: a retreat
+  keeps the tile it fled (decision 9), a march that lost its tile walks on past it (decision 14),
+  and an army's march wears no trail (decision 15). The builds fix these and any others they meet.
 - **Rust tests the stage covers are retired**; `scout-killed` and `scout-walks-round` go back to
   Rust; `engine/AGENTS.md`'s line "a rule's proof is a test in `core/stage/`" now holds.
 
@@ -46,7 +48,16 @@ beside it, and **where the digests part**: for each retro map, the first turn at
 `sansfiat digest` on the branch differs from the same map on `main`, and what changed there (the
 inspect diff of the thing that first differs). The control is `main` before the change: the spec
 ran `sweep --judge --json` on `main` at 46b4a51 into `relay/specs/546/judge-main.json`. Its health: all seven pre-games end by centres, no panic, no digest mismatch; the run took 4
-minutes.
+minutes. Spec-review saved main's digest series on the seven maps (`trace-main.json.gz`) and ran
+each fix on top of the last (`review-health.md`): the fresh rule moves no watched digest; the
+retreat fix parts four maps (186–314), the march stop two (296, 319), the march's wear all seven
+(180–310). `review-health.md` says how to record a checkpoint with `health-trace.py`.
+
+The fresh rule never fires in the AI's games, so its real-map proof is an ordered one: small 2 at
+its pick with the planner off, Blue's scout caught by Red's fresh zone at turn 284; on `main` it is
+trapped at (−6,5), with the rule it stands clear at (−7,6) on turn 285 (`review-maps.md`, "A scout
+on a retro map"). build-1 writes it as a script or a stage file under `relay/specs/546/` (not
+listed: it plays a pre-game), runs it on both, and puts both tiles in `health.md`.
 
 Each change that moves the digest bumps `SAVE_VERSION` and the pins in `cli/tests/save.rs`, and
 writes a row to **`relay/specs/546/health.md`**: the change, the health totals old and new, the
@@ -69,7 +80,8 @@ within 1e-6. Each fact has words for the page, as today's do ("Red's army is hun
 | Lines | `lineCut {civ}` (`units::cut_off`), `lineEndsAt {civ, at}` (`units::store_of` is the tile) |
 | Tiles | `heldBy {at, civ}`: an army of the civ holds or stands on the tile; `civ: null` is no army at all. `landOf {at, civ}`: the tile is the civ's land (`claim::tile_civ`); `civ: null` is nobody's |
 | Fights | `fought {at?}`: the tile is contested this turn (`w.contested`); with no `at`, any tile is |
-| Settlements and stores | `settlementAt {civ, at}`, `signpostAt {civ, at}`, `storeFood {civ, at, cmp}` (the civ's store on that tile, capital or settlement), `storeRose {civ, at}` (it holds more food than after the turn before; false on turn 0), `storeWithinCap {civ, at}` (its food is at most its cap) |
+| Reach | `armyCanReach {civ, at}`: the civ's army has a path to the tile (what `check_move` asks) |
+| Settlements and stores | `settlementAt {civ, at}`, `signpostAt {civ, at}`, `storeFood {civ, at, cmp}` (the civ's store on that tile, capital or settlement), `storeRose {civ, at}` (it holds more food than after the turn before; false on turn 0), `storeWithinCap {civ, at}` (its food is at most its cap), `levyPaid {civ, at, cmp}` (the levy its store took this turn: `Civ.levied`, `w.settle_levied`) |
 | Capitals | `capitalStands {civ}`, `besieged {civ}` (`Civ.besieged`) |
 | Clans | `clanCiv {at, civ}` (the clan whose home is the tile is the civ's; `civ: null` is unaligned), `clanPeople {at, cmp}`, `clanHarvested {at}` (it harvested anything this turn) |
 | Events | `events {kind, civ?, other?, at?, thisTurn?, cmp}`: the count of events of the kind, so far or this turn, matching the civ, the other civ and the tile when given. Today's `{"kind", "eq"}` still parses |
@@ -82,7 +94,8 @@ the `Run`, read after each turn. `Fact`, its reading and its words move out of `
 run.
 
 The stage gains what the tests need to set: `ArmySpec.pack` (food in its pack; none is a full
-pack), and in build-3 `settlements` (decision 12). The clay may add a fact or a stage field a test
+pack), `trails: [{at, walks}]` (a tile's worn trail and its traffic, set at build; the ring needs it,
+decision 3), and in build-3 `settlements` (decision 12). The clay may add a fact or a stage field a test
 needs; a kiln may too, keeping the clay's shape, and records it.
 
 ## The fresh zone (build-1)
@@ -103,17 +116,21 @@ reads `holders`). In a scout's turn, a tile in `shut` that wasn't in that readin
 
 ## The tests, as read here
 
-Every test stages a small map with no AI. Its clans and stores are fed as the picture needs (probes
+`review-maps.md` gives every picture's map, sizes, orders and the turns it plays out on, measured
+on the engine (with the earlier fixes applied where a picture needs them): a build starts from it,
+not from a search. Every test stages a small map with no AI. Its clans and stores are fed as the picture needs (probes
 §1: the stage's bare clans starve), and it holds what must be true every turn and at the end; the
 rest is watched. Where two armies meet they are the same size. Each test's file is listed in
 `LIST`; each runs in well under a second.
 
 - `scout-crosses-a-pass` (build-3): a range from sea to sea; one gap a scout can bridge, the others
-  closed (no span). The army is ordered past the range on turn 0: it can't cross (no path) and waits;
-  once the pass is bridged it marches through. Holds: every turn, the army isn't on an unbridged
-  mountain; by turn N the pass has a trail; at the end the army is on the far side and the pass keeps
-  its trail. The army's ordered march is given again after the bridging if a march with no path is
-  refused; the test says which in its orders.
+  closed (no span). A move with no path is refused and a refused order stops the run, so the army is
+  ordered past the range the turn the pass is bridged; before, `not armyCanReach` the far side. The
+  scout's route is cleared then (`clearRoute`): `keep_route` alone keeps a trail worn. The army's
+  switches are off, so its line's traffic doesn't wear the pass. Holds: every turn, the army isn't
+  on an unbridged mountain; at turn 0 it can't reach the far side; by turn 5 the pass has a trail;
+  at the end the army is on the far side and the pass keeps its trail, two turns after the army
+  crossed, which only the march's own wear gives (decision 15).
 - `scout-slips-a-fresh-zone` (build-1): three civs: Red's army, and Blue's and Gold's scouts
   (a test names one scout per civ), caught the turn Red's zone spreads over them. The first is on the zone's
   new edge, so a step clears it. The second is in a pocket (a valley, or a spit closed by sea) whose
@@ -129,21 +146,27 @@ rest is watched. Where two armies meet they are the same size. Each test's file 
   since on open ground the march walks round it (probes §2).
 - `entrenched-camp-holds` (build-2): the defender still for some turns; the attacker ordered onto it.
   Holds at the end: the defender on its tile and holding it, `morePeople` defender than attacker.
-- `ring-starves-an-army` (build-1): Red off its land on ground that yields nothing, a few turns in
-  its pack; Blue's zone covers every land way out of Red's tile and the map closes the rest with sea
-  or unbridged mountain (probes §1); Blue's capital clan fed. Holds: `lineCut` Red from the turn the
-  ring closes, every turn after; Red hungry by turn N; never `fought`; exactly one `armySurrendered`
-  of Red to Blue by turn M; Blue's capital clan more people at the end than at the start. Its strict
-  end is the surrender by turn M.
-- `ringed-army-breaks-out` (build-2): as the ring, with Red ordered onto a ring tile.
-- `siege-and-fall` (build-2): Blue has no army; Blue's capital on a coast, so one army's zone holds
-  every way in (probes §5); the capital's tile yields, so its clan harvests before the siege. Holds:
-  every turn, `any [not besieged, all [not storeRose, not clanHarvested]]`; by turn N the capital has
-  fallen; then the clan unaligned and Red's pack fuller than before.
-- `army-takes-and-cuts-a-claim` (build-3), `settlement-founded-and-fed` (build-3),
-  `line-finds-another-store` (build-3): as the issue says. The settlement test's clan reaches the
-  signpost by the rules (a daughter goes there by chance, `settle.rs`): the build finds a stage where
-  one does within the test's turns, or stages the clan beside the signpost.
+- `ring-starves-an-army` (build-1): Red off its land on ground that yields nothing; Blue paints all
+  six tiles round Red's, on worn trails (decision 3), and holds all six on turn 4. Holds: `lineCut`
+  Red every turn from the ring's close; Red hungry by turn 7; never `fought`; exactly one surrender
+  of Red to Blue by turn 9, its civ, other civ, recipient and people matched; the eight join Blue's
+  nearest clan (a second Blue clan nearer than the capital: its people past 42 at the surrender,
+  which its growth alone doesn't reach). Its strict end is the surrender by turn 9.
+- `ringed-army-breaks-out` (build-2): as the ring, with Red ordered after the close onto the ring
+  tile on its way home; a fight there, Red holds it, its line open by the end, no surrender.
+- `siege-and-fall` (build-2): Blue has no army; Blue's capital on a coast with two ways in, held by
+  one army's zone. The siege closes after turn 2's harvest and levy, so the turns that *began*
+  besieged are 3 and 4: at those, `levyPaid` Blue's capital is 0 and its capital clan has
+  `not clanHarvested`; before the close it harvested and paid. Read the levy, not `storeRose`: the
+  store spoils, so it falls on a turn the levy pays. The capital falls on turn 4; then its clans are
+  unaligned and Red's pack (switches off) is fuller than before, from the store.
+- `army-takes-and-cuts-a-claim` (build-3), `line-finds-another-store` (build-3): as the issue says,
+  on `review-maps.md`'s maps.
+- `settlement-founded-and-fed` (build-3): on `review-maps.md`'s map a daughter settles the signpost on
+  turn 1 and the store fills to its cap by turn 6. Holds: the settlement stands and the signpost is
+  gone by turn 1; the store's food rises each turn to turn 6; on turn 6 the levy fills it (`levyPaid`
+  the room left, or the store at the cap less a turn's spoil after upkeep); `storeWithinCap` every
+  turn. A store merely below cap with a token rise doesn't show "fills to its cap".
 
 ## Retiring Rust tests
 
@@ -180,11 +203,12 @@ to its store once and builds its route's trails) becomes a Rust test unless one 
 2. The hold vocabulary is the table above. `fought` reads the turn's contested tiles, not events:
    `Skirmish` is emitted only the first turn a tile is contested (probes §3), so a "fight every turn"
    can't be counted in events.
-3. Design says "Blue paints a ring round it that doesn't touch Red's tile". One army holds at most
-   five of the six tiles round a tile it doesn't stand on, at any size (probes §1: the far tile's
-   guard share after its walk falls under `UNIT.guard`). The ring is Blue's zone across every land
-   way out of Red's tile, and the map closes the rest with sea or unbridged mountain. The same holds
-   for a siege's ways into a capital. Changing the guard numbers is out of scope.
+3. The ring is the issue's: all six tiles round Red's, held by Blue's one army. On bare plains the
+   far tile's guard share after its walk falls under `UNIT.guard` (probes §1), but on worn plains
+   trails (three quarters of the step) it holds: measured, Blue holds 6/6 on turn 4. The stage gains
+   `trails` to set them. A siege's ways in are closed with coast, since a capital's clan and store sit
+   on open ground. No number changes. (Spec-review measured the literal ring and replaces the sea
+   closure version A planned.)
 4. Design says a scout "deep inside a large zone painted the same turn" is held. A zone spreads one
    ring a turn, so no scout is ever deep inside fresh tiles; the held case is a scout on fresh tiles
    whose every way out crosses tiles held before this turn.
@@ -198,7 +222,10 @@ to its store once and builds its route's trails) becomes a Rust test unless one 
    walk over that turn's tiles clears the zone; otherwise it stays until the zone lifts or the army
    leaves. Killing a scout is not a fight." The review adds it.
 8. "Its clans harvest nothing" in a siege is the capital's own clans, those whose home is the
-   capital, as the engine has it (`clans.rs`): a civ's clans elsewhere work on.
+   capital, as the engine has it (`clans.rs`): a civ's clans elsewhere work on. Spec-review kept this
+   reading: Decided 8 says "its own clans" of the capital, and §4.3's "an army round a capital" stops
+   the clans it rings. Making every clan of the civ stop is a new reading, not a fix; it moves no
+   watched digest (`review-health.md`), so the owner can choose it later.
 9. **Fix (build-2):** a retreat drops the tile it fled from its army's zone. `fight::retreat` keeps the
    zone with the fled tile in it, so the next spread sends a guard back onto it and the army bleeds
    out there with no march (probes §4). Restores `war.md` §3.3 "falls back to its nearest held tile
@@ -212,16 +239,30 @@ to its store once and builds its route's trails) becomes a Rust test unless one 
     holding `food`.
 13. A fix that needs a new rule or a number is an `ask` (the issue's Fixes line): the test holds what
     is settled, and its evidence names what isn't.
+14. **Fix (build-2):** a march that begins its turn on a tile a rival holds, after the fight has
+    settled the holding, doesn't walk on. Today `camp_march` stops only on rivals' tiles ahead, so an
+    army that lost the fight on its tile marches through the winner (`review-maps.md`, "The losing
+    march": Red at (2,0) on turn 3 with Blue still holding (0,0)). Read the holding at the march's
+    start, so a winner, holding its tile, walks on (`zone-blocks-a-march`). Restores `war.md`
+    Decided 7. A Rust test on the one-tile corridor.
+15. **Fix (build-3):** an army's march wears the trails it walks, its people on each step, as a
+    scout's march and a line do. Today `camp_march` adds no traffic, so a bridged pass the army
+    crosses wears away behind it. Restores `scouting.md` §3.1 ("the traffic over it keeps it worn as
+    on any tile") and Decided 2–3. Measured: the pass keeps its trail two turns after the army
+    crosses; without it, closed. It parts all seven retro maps (180–310), so its health row matters
+    most.
+16. A test holds the measured turns of `review-maps.md` with a turn or two of slack where the
+    picture allows, so a later fix that shifts a turn doesn't break a test whose claim still holds.
 
 ## Left unsettled
 
-- **Each test's map, sizes and turns** (all builds): what plays the picture out on the engine's
-  numbers. The probes give the starts for the ring, the march, the skirmish, the entrenchment and
-  the siege. Proof: the test holds, and watched on the Tests screen it shows its claim.
-- **The fixes the tests force** beyond decision 9 (builds 2 and 3). Proof: each fix's line in
+- **Each test's map, sizes and turns** are settled in `review-maps.md`; a build that meets a
+  difference on its own branch (an earlier step's fix) adjusts the turns and says so.
+- **The fixes the tests force** beyond decisions 9, 14 and 15 (builds 2 and 3). Proof: each fix's line in
   `health.md`, its Rust test at the fault where one helps, and a decision naming the line it
   restores.
-- **The fresh rule's effect on the retro maps** (build-1). Proof: `health.md`.
+- **The fresh rule's effect on the retro maps** (build-1): measured as none on the watched digests;
+  its proof is the ordered small 2 witness in `health.md`.
 
 ## For the review
 
@@ -229,7 +270,7 @@ to its store once and builds its route's trails) becomes a Rust test unless one 
 - Watch three on the Tests screen: `node engine/www/play/tests.mjs --out DIR` (build-3 retunes it to
   play `ring-starves-an-army` to its end and fail an edited copy), and look at its shots.
 - Read `health.md`: every change's health unchanged, its first parting turns, and the change named
-  at each; read `retired.md` against the rule "a covered test goes, a detail stays".
+  at each; the fresh rule's ordered small 2 witness, run again on the branch; read `retired.md` against the rule "a covered test goes, a detail stays".
 - Read each test's claim against its holds: a hold the picture can pass without showing its claim
   is a finding.
 - Add `war.md` Decided 13's new line (decision 7) and the decisions above the owner should see.
