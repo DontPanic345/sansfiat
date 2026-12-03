@@ -52,3 +52,16 @@ For the builds:
   until `NAMES` there is the ten in `LIST`'s order. `www/check.mjs`'s pin was updated (and its save version 33).
 - The siege's outlying clan still harvests while its capital is besieged (decision 8, the capital's own
   clans); `siege-and-fall` holds only the capital's clan.
+
+## From build-3 (the kiln)
+
+- `gen-land.py` writes the pass, claim, settlement and line tests (a pattern with `gen-combat.py`). A hidden
+  `trailCost` on a mountain is `4.0` (`MAP.mountain_cost`); without it the scout never bridges a pass.
+- A hold `at 0` is never read (holds update after a turn): a "before" fact is `at 1` or later.
+- A claim cut-off needs a spur that is hex-adjacent to nothing else of the rival's claim: a spur adjacent to
+  two claimed tiles stays connected.
+- `StageSpec.settlements` founds the settlement with `settle::found` (the clan lives on the tile, at its
+  market); the store's `food` is grain.
+- `Fact::Events`'s words print the event kind as it is spelt (`armySurrendered`), which the Tests screen shows
+  raw; a plainer phrase per kind is an easy tidy for a later piece.
+- `engine/AGENTS.md` is 8185 bytes of its 8192: the next edit trims something first.

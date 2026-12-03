@@ -1014,3 +1014,17 @@ fn a_march_that_won_its_tile_walks_on() {
     units::step(&mut w);
     assert!(w.tiles[w.units[&r].home].q > 0, "the winner marches on");
 }
+
+#[test]
+fn an_armys_march_wears_each_tile_it_steps_on_by_its_people() {
+    let from = at_big(-4, 3);
+    let (mut w, red) = marcher(4.0, from, at_big(4, 3));
+    assert!(w.tiles.iter().all(|t| t.traffic == 0.0));
+    units::step(&mut w);
+    let at = units::camp(&w, red).unwrap().home;
+    let steps = w.tiles[from].hex().distance(w.tiles[at].hex());
+    assert!(steps > 0, "it marched");
+    let worn: Vec<usize> = (0..w.tiles.len()).filter(|&i| w.tiles[i].traffic > 0.0).collect();
+    assert_eq!(worn.len() as i32, steps, "a tile a step: not the one it left");
+    assert!(worn.iter().all(|&i| w.tiles[i].traffic == 4.0 && w.tiles[i].used) && worn.contains(&at));
+}

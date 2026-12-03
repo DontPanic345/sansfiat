@@ -169,27 +169,6 @@ fn archers_defend_better_and_attack_worse() {
 }
 
 #[test]
-fn an_army_that_ends_its_turn_on_a_rivals_land_takes_the_tile_without_a_fight() {
-    let (mut w, ids, _) = led();
-    let (red, blue) = (ids[0], ids[1]);
-    let cap = w.civs[&blue].capital;
-    let ring: Vec<usize> =
-        w.tiles[cap].hex().within(2).into_iter().filter_map(|h| engine::map::index(BIG, h)).collect();
-    hold_land(&mut w, blue, &ring);
-    let t = at_big(3, 0);
-    assert_eq!(claim::tile_civ(&w, t), Some(blue));
-    let r = army(&mut w, red, t, [10.0, 0.0]);
-    assert!(parts_of(&w, t, blue).is_empty(), "nobody of Blue's stands on its land");
-    fight_with(&mut w, &[]);
-    claim::step(&mut w);
-    assert!(!w.civs[&blue].claim.contains(&t), "the tile left the claim");
-    assert_eq!(kinds(&w, EventKind::ClaimTaken), 1);
-    assert_eq!(kinds(&w, EventKind::Skirmish), 0);
-    assert_eq!(w.units[&r].people, 10.0, "nobody fell");
-    assert_eq!(fallen(&w), 0.0);
-}
-
-#[test]
 fn a_march_crosses_a_rivals_land_nobody_stands_on() {
     let (mut w, ids, _) = led();
     let (red, blue) = (ids[0], ids[1]);

@@ -130,6 +130,11 @@ pub(super) fn camp_march(w: &mut World, id: u32, rivals: &BTreeMap<usize, Vec<u3
         let (taken, rest) = stride(w, u.home, &tiles, u.banked + UNIT.labour, 0.0);
         moved = taken > 0;
         if taken > 0 {
+            // The march wears each tile it steps on, as a scout's march does.
+            for &t in &tiles[..taken] {
+                w.tiles[t].traffic += people;
+                w.tiles[t].used = true;
+            }
             let u = w.units.get_mut(&id).unwrap();
             u.actor.home = tiles[taken - 1];
             u.actor.territory = vec![u.actor.home];

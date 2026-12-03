@@ -54,14 +54,13 @@ fn settlement_store(w: &World, t: usize) -> f64 {
 }
 
 #[test]
-fn a_line_ends_at_the_nearest_store_that_holds_a_turn_of_food() {
+fn an_empty_store_feeds_nobody_and_with_none_stocked_the_nearest_is_the_line() {
     let (mut stage, red, _, t) = stage();
     let army = stage.army(red, tile(1, 0), 3.0);
     let mut w = stage.into_world();
     let capital = w.civs[&red].capital;
     let (path, cost, _) = units::line(&w, army).unwrap();
     assert_eq!(path.last(), Some(&t), "the settlement is two steps off, the capital seven");
-    assert_eq!(units::store_of(&w, army), Some(t));
     // An empty settlement feeds nobody: the line runs on to the capital, and costs more.
     let sid = settle::at(&w, t).unwrap().id;
     w.settlements.get_mut(&sid).unwrap().store = [0.0; 7];

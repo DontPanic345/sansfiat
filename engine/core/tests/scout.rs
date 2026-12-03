@@ -207,16 +207,104 @@ fn a_built_trail_cuts_the_camps_and_the_clans_walks() {
     assert!((after - 4.0 * DAY).abs() < 1e-9, "a trail brings each forest to its hidden cost");
 }
 
+/// Two civs, Red led, on the bare plains of `BIG`, no AI: Red's capital at (−10, 0), Blue's at (10, 0).
+/// Blue's scout is moved to `at` with 30 grain in its pack and `dest` as its destination, as a rival's scout is set.
+fn rivals(at: (i32, i32), dest: (i32, i32)) -> Stage {
+    let mut s = Stage::flat(BIG);
+    let ids = s.civs(&[at_big(-10, 0), at_big(10, 0)], 14.0);
+    s.lead(ids[0]).unwrap();
+    s.world_mut().config.ai = false;
+    let w = s.world_mut();
+    let id = units::scout(w, ids[1]).expect("Blue's scout").id;
+    let u = w.units.get_mut(&id).unwrap();
+    u.actor.home = at_big(at.0, at.1);
+    u.actor.territory = vec![u.actor.home];
+    u.actor.store = [0.0; N];
+    u.actor.store[1] = 30.0;
+    u.scout_mut().unwrap().dest = Some(at_big(dest.0, dest.1));
+    s
+}
+
 #[test]
-fn a_mountain_pass_is_crossed_by_the_camp_only_once_built() {
-    let mut s = lead();
-    let (cap, _) = capital(s.world());
-    let line = open_ray(s.world(), cap, 6);
-    let (pass, target) = (line[2], line[5]);
-    let ring = sealed_valley(&mut s, Some(pass));
-    let mut w = s.into_world();
-    assert!(units::path_between(&w, cap, target).is_none(), "sealed");
-    w.tiles[pass].trail = true;
-    assert!(units::path_between(&w, cap, target).is_some(), "a built pass is walked");
-    assert!(ring.iter().filter(|&&i| i != pass).all(|&i| !w.tiles[i].trail));
+fn a_rival_army_on_a_scouts_tile_kills_it_on_the_turn_it_stands_there() {
+    let mut s = rivals((0, 0), (0, 0));
+    let red = s.world().player.unwrap();
+    s.army(red, at_big(0, 0), 3.0);
+    let blue = *s.world().civs.keys().find(|&&c| c != red).unwrap();
+    assert!(units::scout(s.world(), blue).is_some());
+    s.turn(1).unwrap();
+    let w = s.into_world();
+    assert!(units::scout(&w, blue).is_none(), "Blue's scout is dead");
+    assert_eq!(w.events.iter().filter(|e| e.kind == EventKind::ScoutKilled).count(), 1);
+}
+
+#[test]
+fn a_scout_outside_a_rivals_zone_walks_round_it_and_never_onto_a_held_tile() {
+    // Red's army at (0, 0) holds (0, −1), (0, 1) and its own tile: a wall across the way from (3, 0) to (−3, 0).
+    let mut s = rivals((3, 0), (-3, 0));
+    let red = s.world().player.unwrap();
+    let blue = *s.world().civs.keys().find(|&&c| c != red).unwrap();
+    let camp = s.army(red, at_big(0, 0), 6.0);
+    s.order(red, Order::Zone { unit: camp, tiles: vec![at_big(0, -1), at_big(0, 1)] }).unwrap();
+    for _ in 0..6 {
+        s.turn(1).unwrap();
+        let w = s.world();
+        let scout = units::scout(w, blue).expect("Blue's scout lives");
+        assert!(!units::shut(w, blue).contains_key(&scout.home), "the scout is on a held tile");
+    }
+    let scout = units::scout(s.world(), blue).unwrap();
+    assert_eq!(scout.home, at_big(-3, 0), "it walked round the zone to its destination");
+}
+
+#[test]
+fn a_scout_with_five_turns_in_its_pack_walks_to_its_store_once_and_builds_its_routes_trails() {
+    // Red's capital at (−10, 0), the scout at (−5, 0) with 10 grain, the route to (2, 0) through four forest
+    // tiles (−4..−1, 0) whose hidden trail costs one day each, between walls of mountain. The store is kept
+    // at 50 grain every turn.
+    let mut s = Stage::flat(BIG);
+    let ids = s.civs(&[at_big(-10, 0), at_big(10, 0)], 14.0);
+    let red = ids[0];
+    s.lead(red).unwrap();
+    s.world_mut().config.ai = false;
+    let (from, to) = (at_big(-10, 0), at_big(2, 0));
+    let trail: Vec<usize> = (-4..=-1).map(|q| at_big(q, 0)).collect();
+    for &t in &trail {
+        s.paint(t, FOREST, Some(DAY), None);
+    }
+    for q in -4..=0 {
+        s.paint(at_big(q, -1), MOUNTAIN, Some(MAP.mountain_cost), None);
+    }
+    for q in -4..=-1 {
+        s.paint(at_big(q, 1), MOUNTAIN, Some(MAP.mountain_cost), None);
+    }
+    let id = units::scout(s.world(), red).unwrap().id;
+    let w = s.world_mut();
+    let u = w.units.get_mut(&id).unwrap();
+    u.actor.home = at_big(-5, 0);
+    u.actor.territory = vec![u.actor.home];
+    u.actor.store = [0.0; N];
+    u.actor.store[1] = 10.0;
+    w.act(Action::Order { civ: red, order: Order::Route { unit: id, from, to } }).unwrap();
+    let (mut homings, mut was, mut built_on, mut walked_back) = (0, false, None, false);
+    for turn in 1..=40 {
+        let w = s.world_mut();
+        w.civs.get_mut(&red).unwrap().store = [0.0; N];
+        w.civs.get_mut(&red).unwrap().store[1] = 50.0;
+        w.act(Action::EndTurn).unwrap();
+        let sc = units::scout(w, red).expect("the scout lives");
+        assert_eq!(sc.hungry, 0, "hungry on turn {turn}");
+        let homing = sc.scout().unwrap().homing;
+        if homing && !was && built_on.is_none() {
+            homings += 1;
+        }
+        was = homing;
+        walked_back |= matches!(sc.scout().unwrap().doing, units::Doing::Back(_));
+        if sc.scout().unwrap().built && built_on.is_none() {
+            built_on = Some(turn);
+        }
+    }
+    assert_eq!(homings, 1, "it walked to its store once before its trails were built");
+    assert!(built_on.is_some_and(|t| t <= 10), "its trails are built by turn 10: {built_on:?}");
+    assert!(trail.iter().all(|&t| s.world().tiles[t].trail), "every tile of the route has its trail");
+    assert!(walked_back, "it went back to its search after the store");
 }

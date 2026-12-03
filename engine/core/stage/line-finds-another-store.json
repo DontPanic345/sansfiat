@@ -1,0 +1,317 @@
+{
+  "name": "line-finds-another-store",
+  "claim": "A line ends at the nearest store that holds a turn of food; when a rival's zone cuts the way to it, the line ends at another store, is never cut, and nobody fights.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    " ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "~ ~ ~ . . . . . . . . . ~ ~ ~",
+    " ~ ~ ~ ~ ~ ~ ~ ~ . ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ . . . ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . . . . . . . . .",
+    ". . . . A . . r z s . . . . .",
+    " . . . . . . . . b . . . . .",
+    "  . . . . . . . . . . B . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    },
+    {
+      "mark": "B"
+    }
+  ],
+  "people": 12,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 4,
+      "amount": 40
+    }
+  ],
+  "armies": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "r"
+      },
+      "people": 5
+    },
+    {
+      "civ": 1,
+      "at": {
+        "mark": "b"
+      },
+      "people": 5
+    }
+  ],
+  "settlements": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "s"
+      },
+      "people": 4,
+      "food": 30
+    }
+  ],
+  "stores": [
+    {
+      "civ": 0,
+      "food": 60
+    },
+    {
+      "civ": 1,
+      "food": 60
+    }
+  ],
+  "orders": [
+    {
+      "turn": 1,
+      "civ": 1,
+      "order": {
+        "type": "zone",
+        "unit": {
+          "camp": 1
+        },
+        "tiles": [
+          {
+            "mark": "z"
+          }
+        ]
+      }
+    }
+  ],
+  "turns": 3,
+  "holds": [
+    {
+      "at": 1,
+      "fact": {
+        "all": [
+          {
+            "lineEndsAt": {
+              "civ": 0,
+              "at": {
+                "mark": "s"
+              }
+            }
+          },
+          {
+            "not": {
+              "lineCut": {
+                "civ": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 2,
+      "fact": {
+        "lineEndsAt": {
+          "civ": 0,
+          "at": {
+            "mark": "A"
+          }
+        }
+      }
+    },
+    {
+      "at": 3,
+      "fact": {
+        "lineEndsAt": {
+          "civ": 0,
+          "at": {
+            "mark": "A"
+          }
+        }
+      }
+    },
+    {
+      "every": {
+        "all": [
+          {
+            "not": {
+              "lineCut": {
+                "civ": 0
+              }
+            }
+          },
+          {
+            "not": {
+              "fought": {}
+            }
+          },
+          {
+            "armyAlive": {
+              "civ": 0
+            }
+          },
+          {
+            "armyAlive": {
+              "civ": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "end": {
+        "all": [
+          {
+            "heldBy": {
+              "at": {
+                "mark": "z"
+              },
+              "civ": 1
+            }
+          },
+          {
+            "not": {
+              "heldBy": {
+                "at": {
+                  "mark": "s"
+                },
+                "civ": 1
+              }
+            }
+          },
+          {
+            "not": {
+              "heldBy": {
+                "at": {
+                  "mark": "A"
+                },
+                "civ": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

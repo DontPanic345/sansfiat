@@ -40,6 +40,17 @@ pub struct SignpostSpec {
     pub at: TileRef,
 }
 
+/// A settlement of civ `civ` (by its place in `civs`) on `at`, founded when the stage is built by a clan of
+/// `people` of the civ that lives there and trades at its market, as a clan at a signpost founds one. Its
+/// store holds `food` grain.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct SettlementSpec {
+    pub civ: usize,
+    pub at: TileRef,
+    pub people: f64,
+    pub food: f64,
+}
+
 /// A tile's tame count set to `tame` (`Tile.tame`, the tending that makes its grain domestic): a field tile
 /// yields once its grain is tame.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -187,6 +198,9 @@ pub struct StageSpec {
     /// Signposts, posted after the clans.
     #[serde(default)]
     pub signposts: Vec<SignpostSpec>,
+    /// Settlements founded after the signposts, each with its clan and its store.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub settlements: Vec<SettlementSpec>,
     /// The turn limit after the pick, which replaces the size's (`Config.limit`); `None` is the size's.
     #[serde(default)]
     pub limit: Option<u32>,
@@ -294,6 +308,14 @@ impl Stage {
             let civ = *ids.get(p.civ).ok_or(format!("signposts: there is no civ {}", p.civ))?;
             let tile = stage.tile(&p.at)?;
             crate::settle::post(&mut stage.world, civ, tile);
+        }
+        for p in &spec.settlements {
+            let civ = *ids.get(p.civ).ok_or(format!("settlements: there is no civ {}", p.civ))?;
+            let tile = stage.tile(&p.at)?;
+            let clan = stage.living_clan(tile, &[tile], p.people);
+            stage.world.clans.get_mut(&clan).unwrap().civ = Some(civ);
+            let id = crate::settle::found(&mut stage.world, civ, tile, clan);
+            stage.world.settlements.get_mut(&id).unwrap().store[1] = p.food;
         }
         for a in &spec.armies {
             let civ = *ids.get(a.civ).ok_or(format!("armies: there is no civ {}", a.civ))?;
