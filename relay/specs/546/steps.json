@@ -1,0 +1,36 @@
+[
+  {
+    "id": "build-1",
+    "title": "The hold vocabulary, no AI on the stage, the fresh zone, and ring-starves-an-army",
+    "part": "clay",
+    "model": "opus",
+    "effort": "low",
+    "points": 8,
+    "why": "Open 2 (the vocabulary and the fresh rule are written out in the spec; the ring's map and turns are found by running, from probes §1), New 1 (facts and holds adapted from stage_test.rs; the fresh rule from scout.rs's trapped branch), Miss 3 (the fresh rule changes every retro map's scouts: health and the parting turns are read only on the sweep), Reach 2 (the scout's turn and units::step run every turn). A clay at 8 holds the hard part: the interface the kilns write ten tests against, and the one new rule. Opus low by the ladder. About 9 files, 1500 lines counting the move of Fact into stage_fact.rs twice: stage_fact.rs (~450), stage_test.rs (~-250/+60), stage_spec.rs (~10), data/game.rs and ai.rs (~15), scout.rs and units/mod.rs (~100), two stage JSONs (~350), Rust tests (~120), save pins, tests.mjs NAMES, health.md. One sweep --judge run (minutes) and digests on seven maps."
+  },
+  {
+    "id": "build-2",
+    "title": "Armies and combat on the stage: five tests, the retreat fix, the fight tests retired",
+    "part": "kiln",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 7,
+    "why": "Open 4 (each map is searched for what plays the picture out on the engine's numbers, and a fault is told from a map by reading the design; probes §2-5 give the starts and the known fix), New 0 (build-1's ring test is the pattern), Miss 1 (the stage tests it writes, and a Rust test at each fault), Reach 2 (the retreat fix is in the fight every turn runs). Settled in its rules, so a kiln; Open 4 with Miss 1 isn't the unsettled-work mismatch. Sonnet medium. About 9 files, 1300 lines: five stage JSONs (~900), fight.rs (~10) and its Rust test (~40), retired tests (~-250 in fight.rs and units.rs), save pins, health.md and retired.md rows. One sweep --judge run if a fix moves the digest."
+  },
+  {
+    "id": "build-3",
+    "title": "Scouts, land, settlements and lines on the stage; scout tests back to Rust; the Tests screen",
+    "part": "kiln",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 7,
+    "why": "Open 4 (each map is searched; the settlement test needs a stage where a clan reaches the signpost by the rules within its turns), New 1 (the stage's settlements adapted from stores.rs's stage(); tests.mjs adapted to the new list), Miss 1 (the stage tests, the moved Rust tests and tests.mjs, all in check.sh), Reach 1 (stage_spec.rs and any fix's callers). Sonnet medium. About 14 files, 1600 lines: stage_spec.rs (~50), four stage JSONs (~700), three JSONs deleted (~-440), scout.rs tests (~150), retired tests (~-300 across scout.rs, claim.rs, fight.rs, settle.rs, stores.rs), tests.mjs (~100), engine/AGENTS.md (~5), retired.md, shots."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "Runs the stage list and tests.mjs, looks at the shots, reads each test's claim against its holds, reads health.md and retired.md, adds war.md Decided 13's new line and the decisions the owner should see, and writes the PR's answer: the eleven tests, the fixes and the lines they restore, and the health table."
+  }
+]
