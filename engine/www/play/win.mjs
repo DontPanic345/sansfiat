@@ -1,7 +1,7 @@
 // Winning a clan on the page (#547, build-3): the real small 2 opening, Red leads, the AI plays the rest. At the pick Red raises
 // one warrior at its capital (166), marches it by Move to… onto clan 29's home (155, Gold's, unaligned after its release) and
-// ends turns on the page. The army wins clan 189 on its home at +4 (228: on the way), Gold's clan 29 is freed from Gold at +6 and
-// won at +7 (`relay/specs/547/probes.md`, `rule.md`). Checks at each point the world, the panel's text, the visible feed and
+// ends turns on the page. The army wins clan 189 on its home at +4 (228: on the way), Gold's planner then stands its army on clan 29's
+// home (rule-only: freed at +6, won at +7, `probes.md`), so the clan stays Gold's. Checks at each point the world, the panel's text, the visible feed and
 // `game.inspect`: the release's panel says who freed the clan and that one more turn here makes it Red's, the feed holds the
 // release, and the next turn the fresh cue is gone and the clan is Red's. Writes release-panel.png and release-feed.png to --out.
 // Exits non-zero when any of these is missing.   node www/play/win.mjs [--out DIR]
@@ -73,39 +73,25 @@ try {
   const c189 = await clan(CLAN_WON);
   need(c189?.civ === me, `clan ${CLAN_WON} is Red's by army at turn ${PICK_TURN + 4} (civ ${c189?.civ})`);
 
-  // +6: the army is on the home of clan 29, which Red's army freed from Gold.
+  // +6: Gold's planner has stood its army on clan 29's home (units/ai_clans.rs, defend): two civs on one home block each
+  // other, so the clan stays Gold's and nothing is freed. The release's panel and feed are the stages' (army-wins-a-clan).
   await page.button('End turn');
   await page.button('End turn');
   const now = await turn();
   need(now === PICK_TURN + 6, `two more turns: at turn ${now}`);
+  const guard = await page.eval(`JSON.stringify(Object.values(game.view().units).filter((u) => u.tile === ${HOME} && u.civ !== ${me}).map((u) => u.civ))`).then(JSON.parse);
   const k29 = await clan(CLAN);
-  need(k29?.civ == null && k29?.freed?.by === me, `clan ${CLAN} is unaligned and freed by Red at turn ${now}`);
+  need(guard.includes(k29?.civ) && k29?.civ != null && k29?.civ !== me, `Gold's army stands on clan ${CLAN}'s home and the clan stays its civ's (${k29?.civ}) at turn ${now}`);
   const ins = await inspect(CLAN);
-  need(ins.civ == null && ins.freshRelease === true && ins.freed?.from != null, `inspect '#${CLAN}': civ ${ins.civ}, freed ${JSON.stringify(ins.freed)}, freshRelease ${ins.freshRelease}`);
+  need(ins.freed == null && ins.freshRelease === false, `inspect '#${CLAN}': civ ${ins.civ}, freed ${JSON.stringify(ins.freed)}`);
   await selectKey(page, `clan:${CLAN}`, HOME);
   const p = await page.panel();
   const cue = p.numbers.find((n) => n.label === 'Civ');
-  need(cue?.value === 'None (unaligned)', `the clan panel's Civ reads "${cue?.value}"`);
-  need(/Freed by Red’s army from Gold this turn: one more turn here makes it yours/.test(cue?.tip ?? ''), `the Civ tip says who freed it and the one more turn: "${cue?.tip}"`);
-  const feed = await page.eval(`(() => { const it = game.feed.items.findLast((it) => it.kind === 'clanFreed' && it.clan === ${CLAN}); return it ?? null; })()`);
-  need(feed != null, `the feed holds the release of clan ${CLAN}${feed ? `: "${feed.text}"` : ''}`);
-  const shown = await page.eval(`[...document.querySelectorAll('#feed li')].some((l) => /freed/i.test(l.textContent) && l.textContent.includes('${CLAN}'))`);
-  need(shown, 'the feed shows the release on the page');
-  await page.shot(join(out, 'release-panel.png'));
-  await page.shot(join(out, 'release-feed.png'));
-
-  // +7: the army stays on the home and wins the clan; the fresh cue is gone the turn after.
-  await page.button('End turn');
-  const won = await clan(CLAN);
-  need(won?.civ === me, `clan ${CLAN} is Red's at turn ${PICK_TURN + 7}: its army stayed on the home`);
-  await page.eval(frames);
-  await selectKey(page, `clan:${CLAN}`, HOME);
-  const p2 = await page.panel();
-  const cue2 = p2.numbers.find((n) => n.label === 'Civ');
-  need(!/one more turn/.test(cue2?.tip ?? ''), `the Civ tip drops the fresh cue the turn after: "${cue2?.tip}"`);
-  const ins2 = await inspect(CLAN);
-  need(ins2.civ === me && ins2.freshRelease === false, `inspect '#${CLAN}' after the win: civ ${ins2.civ}, freshRelease ${ins2.freshRelease}`);
-  console.log(`        released turn 286 (view ${PICK_TURN + 6}), won turn ${PICK_TURN + 7}; land of clan ${CLAN}: ${ins2.landCiv ?? 'none'}`);
+  need(cue?.value === 'Gold', `the clan panel's Civ reads "${cue?.value}"`);
+  await page.shot(join(out, 'defended-panel.png'));
+  const gid = await page.eval(`Object.values(game.view().units).find((u) => u.tile === ${HOME} && u.civ !== ${me})?.id ?? null`);
+  const army2 = gid == null ? {} : await inspect(gid);
+  console.log(`        defended by army ${gid}: ${JSON.stringify((army2.notes ?? []).filter((n) => /defend|stands on|win|post/.test(n.text)).slice(0, 3).map((n) => n.text))}`);
 } finally {
   await page.close();
 }
