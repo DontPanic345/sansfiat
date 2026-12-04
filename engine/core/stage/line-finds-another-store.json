@@ -1,6 +1,6 @@
 {
   "name": "line-finds-another-store",
-  "claim": "A line ends at the nearest store that holds a turn of food; when a rival's zone cuts the way to it, the line ends at another store, is never cut, and nobody fights.",
+  "claim": "An army's line runs to the nearest stocked store, and when a rival cuts it, finds the other one.",
   "map": [
     "       ~ ~ ~ ~ ~ ~ ~ ~",
     "      ~ ~ ~ ~ ~ ~ ~ ~ ~",

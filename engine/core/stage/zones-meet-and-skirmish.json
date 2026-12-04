@@ -1,6 +1,6 @@
 {
   "name": "zones-meet-and-skirmish",
-  "claim": "Two equal armies whose zones overlap fight on the tiles they both hold, every turn, and on no other tile; neither breaks.",
+  "claim": "Two armies paint zones that overlap; where they meet both lose people every turn, and neither breaks the other.",
   "map": [
     "       ~ ~ ~ ~ ~ ~ ~ ~",
     "      ~ . . . . . . . ~",

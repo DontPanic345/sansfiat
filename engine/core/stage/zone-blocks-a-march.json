@@ -1,6 +1,6 @@
 {
   "name": "zone-blocks-a-march",
-  "claim": "A march that meets a rival's zone across the only way stops on the first tile the rival holds, fights there, and marches on only once it has won it.",
+  "claim": "A rival's zone blocks the way: an army marching into it stops on the first held tile and fights there, and only by winning that tile does it march on.",
   "map": [
     "       ~ ~ ~ ~ ~ ~ ~ ~",
     "      ~ ~ ~ ~ ~ ~ ~ ~ ~",

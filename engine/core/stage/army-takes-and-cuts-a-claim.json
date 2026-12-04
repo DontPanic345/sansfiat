@@ -1,6 +1,6 @@
 {
   "name": "army-takes-and-cuts-a-claim",
-  "claim": "An army that ends its turn on a rival's land takes the tile with no fight; where that cuts the rival's claim the cut-off part is nobody's, and the tile joins the taker's claim only where it touches it.",
+  "claim": "A rival army ending its turn on unguarded land takes the tile, and the part of the claim it cuts off is nobody's.",
   "map": [
     "       ~ ~ ~ ~ ~ ~ ~ ~",
     "      ~ ~ ~ ~ ~ ~ ~ ~ ~",

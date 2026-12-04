@@ -1,6 +1,6 @@
 {
   "name": "ringed-army-breaks-out",
-  "claim": "An army ringed by a rival's zone on every side, ordered onto the ring tile on its way home, fights the guard there, wins the tile, gets its line open again and doesn't surrender.",
+  "claim": "An army surrounded by a zone that attacks one tile of the ring breaks it, and its line reopens.",
   "map": [
     "       ~ ~ ~ ~ ~ ~ ~ ~",
     "      ~ . . . . . . . ~",

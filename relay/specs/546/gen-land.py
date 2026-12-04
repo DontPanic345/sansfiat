@@ -32,7 +32,7 @@ def write(name, claim, land, marks, food, turns, holds, civs, orders=(), terrain
 pass_land = lambda q, r: -4 <= q <= 4 and -1 <= r <= 1
 pm = {(-3, 0): 'A', (4, -1): 'B', (-1, 0): 'r', (2, 0): 'F', (0, -1): 'n', (0, 0): 'm', (0, 1): 'p'}
 write("scout-crosses-a-pass",
-      "A scout bridges a mountain pass a range's gap leaves, and the army, which could not reach the far side before, crosses by it and the pass keeps its trail after.",
+      "A scout finds the pass through a mountain range and bridges it, and an army that couldn't cross before marches through behind it.",
       pass_land, pm, rich('A', 40), 8,
       [{"at": 4, "fact": NOT({"armyCanReach": {"civ": 0, "at": M('F')}})},
        {"every": NOT(ANY(armyAt(0, 'n'), armyAt(0, 'm')))},
@@ -51,7 +51,7 @@ write("scout-crosses-a-pass",
 claim_land = lambda q, r: -4 <= q <= 4 and -2 <= r <= 2
 cm = {(-3, 0): 'A', (3, 0): 'B', (-1, -1): 'r', (2, 0): 'a', (1, 0): 'b', (0, 0): 'N', (-1, 1): 's', (-1, 2): 'S', (-2, 0): 'x', (-1, 0): 'y'}
 write("army-takes-and-cuts-a-claim",
-      "An army that ends its turn on a rival's land takes the tile with no fight; where that cuts the rival's claim the cut-off part is nobody's, and the tile joins the taker's claim only where it touches it.",
+      "A rival army ending its turn on unguarded land takes the tile, and the part of the claim it cuts off is nobody's.",
       claim_land, cm, rich('A', 40) + rich('B', 40), 3,
       [{"at": 1, "fact": ALL(*[{"landOf": {"at": M(c), "civ": 1}} for c in 'NsS'])},
        {"at": 2, "fact": ALL({"landOf": {"at": M('N'), "civ": 0}},
@@ -68,7 +68,7 @@ write("army-takes-and-cuts-a-claim",
 set_land = lambda q, r: r == 0 and -5 <= q <= 2
 sm = {(-5, 0): 'A', (0, 0): 'c', (1, 0): 's'}
 write("settlement-founded-and-fed",
-      "A daughter clan settles a signpost and founds a settlement, and the levy at its market fills its store, which spoils and holds at its cap.",
+      "A clan settles at a signpost and founds a settlement; clans that walk there pay its levy into its store, which fills to its cap.",
       set_land, sm, rich('A', 40) + rich('s', 150), 6,
       [{"at": 1, "fact": ALL({"settlementAt": {"civ": 0, "at": M('s')}}, NOT({"signpostAt": {"civ": 0, "at": M('s')}}))},
        *[{"at": t, "fact": {"storeRose": {"civ": 0, "at": M('s')}}} for t in range(2, 7)],
@@ -84,7 +84,7 @@ write("settlement-founded-and-fed",
 line_land = lambda q, r: (r == 0 and -4 <= q <= 4) or (q, r) in ((1, 1), (1, 2), (2, 2), (3, 2))
 lm = {(-3, 0): 'A', (3, 2): 'B', (0, 0): 'r', (1, 1): 'b', (2, 0): 's', (1, 0): 'z'}
 write("line-finds-another-store",
-      "A line ends at the nearest store that holds a turn of food; when a rival's zone cuts the way to it, the line ends at another store, is never cut, and nobody fights.",
+      "An army's line runs to the nearest stocked store, and when a rival cuts it, finds the other one.",
       line_land, lm, rich('A', 40) + rich('B', 40) + rich('s', 40), 3,
       [{"at": 1, "fact": ALL({"lineEndsAt": {"civ": 0, "at": M('s')}}, NOT({"lineCut": {"civ": 0}}))},
        {"at": 2, "fact": {"lineEndsAt": {"civ": 0, "at": M('A')}}},

@@ -43,7 +43,7 @@ army = lambda civ, at, n, **kw: dict({"civ": civ, "at": M(at), "people": n}, **k
 marks = {(-3, 0): 'A', (5, 0): 'B', (0, 0): 'r', (3, 0): 'b', (1, 0): '1', (2, 0): '2', (0, 1): '3', (3, -1): '4'}
 sk = ["1", "2"]
 write("zones-meet-and-skirmish",
-      "Two equal armies whose zones overlap fight on the tiles they both hold, every turn, and on no other tile; neither breaks.",
+      "Two armies paint zones that overlap; where they meet both lose people every turn, and neither breaks the other.",
       7, flat7, marks, rich('A', 40) + rich('B', 40),
       [army(0, 'r', 12), army(1, 'b', 12)], 5,
       [{"at": 1, "fact": NOT(fought())}]
@@ -60,7 +60,7 @@ cm = {(-5, 0): 'A', (5, 0): 'B', (-2, 0): 'r', (0, 0): 'b', (-1, 0): 'w'}
 
 # 3. entrenched-camp-holds
 write("entrenched-camp-holds",
-      "An army that stays on its tile gets dug in: an equal army sent onto it loses more, retreats, and the defender still holds the tile.",
+      "An army that has stood still for turns beats an equal army that attacks it.",
       7, corr, cm, rich('A', 40) + rich('B', 40), [army(0, 'r', 12), army(1, 'b', 12)], 7,
       [{"at": 5, "fact": ALL(fought('b'), {"armyPeople": {"civ": 0, "lt": 12}})},
        {"at": 6, "fact": ALL(armyAt(0, 'w'), armyAt(1, 'b'))},
@@ -76,7 +76,7 @@ zm = {(-5, -1): 'A', (4, 1): 'B', (-3, -1): 'r', (0, 0): 'b', (3, -1): 'd', (1, 
       (0, -2): 'n', (0, -1): 'f', (0, 1): 's', (0, 2): 'S'}
 east = ['e', 'g', 'd']
 write("zone-blocks-a-march",
-      "A march that meets a rival's zone across the only way stops on the first tile the rival holds, fights there, and marches on only once it has won it.",
+      "A rival's zone blocks the way: an army marching into it stops on the first held tile and fights there, and only by winning that tile does it march on.",
       7, corridor, zm, rich('A', 40) + rich('B', 40), [army(0, 'r', 12), army(1, 'b', 12)], 4,
       [{"every": ANY(NOT(armyAt(0, 'f')), fought('f'))},
        {"at": 2, "fact": ALL(*[NOT(heldBy(c, 0)) for c in ['f'] + east])},
@@ -92,7 +92,7 @@ for i, t in enumerate(ring):
     rm[t] = names[i]
 held6 = [heldBy(c, 1) for c in names]
 write("ringed-army-breaks-out",
-      "An army ringed by a rival's zone on every side, ordered onto the ring tile on its way home, fights the guard there, wins the tile, gets its line open again and doesn't surrender.",
+      "An army surrounded by a zone that attacks one tile of the ring breaks it, and its line reopens.",
       7, flat7, rm, rich('A', 40) + rich('B', 40) + rich('R', 0), [army(0, 'R', 8), army(1, '1', 8)], 6,
       [{"at": 4, "fact": ALL(*held6, {"lineCut": {"civ": 0}})},
        {"at": 5, "fact": ALL(fought('4'), armyAt(0, '4'), heldBy('4', 0))},
@@ -111,7 +111,7 @@ def coast(q, r):
 sm = {(-5, 0): 'A', (1, 0): 'B', (0, 1): 'r', (0, 0): 'z', (3, -2): 'c'}
 B = {"civ": 1, "at": M('B')}
 write("siege-and-fall",
-      "An army round a capital's every way in besieges it: the capital's own clans stop harvesting and its store stops being levied, and when the army walks in the capital falls, its clans are unaligned and the army eats from its store.",
+      "An army holding every way into a capital stops its levy and harvest, and standing on it with none of its own there, takes it.",
       7, coast, sm, rich('A', 40) + rich('B', 100) + rich('c', 100), [army(0, 'r', 8, pack=30)], 4,
       [{"at": 1, "fact": ALL(NOT({"besieged": {"civ": 1}}), {"levyPaid": dict(B, gt=0)}, {"clanHarvested": {"at": M('B')}})},
        {"at": 2, "fact": {"besieged": {"civ": 1}}},

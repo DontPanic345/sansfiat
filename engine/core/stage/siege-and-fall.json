@@ -1,6 +1,6 @@
 {
   "name": "siege-and-fall",
-  "claim": "An army round a capital's every way in besieges it: the capital's own clans stop harvesting and its store stops being levied, and when the army walks in the capital falls, its clans are unaligned and the army eats from its store.",
+  "claim": "An army holding every way into a capital stops its levy and harvest, and standing on it with none of its own there, takes it.",
   "map": [
     "       ~ ~ ~ ~ ~ ~ ~ ~",
     "      ~ ~ ~ ~ ~ ~ ~ ~ ~",

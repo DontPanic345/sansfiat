@@ -1,6 +1,6 @@
 {
   "name": "entrenched-camp-holds",
-  "claim": "An army that stays on its tile gets dug in: an equal army sent onto it loses more, retreats, and the defender still holds the tile.",
+  "claim": "An army that has stood still for turns beats an equal army that attacks it.",
   "map": [
     "       ~ ~ ~ ~ ~ ~ ~ ~",
     "      ~ ~ ~ ~ ~ ~ ~ ~ ~",

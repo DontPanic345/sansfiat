@@ -65,3 +65,16 @@ For the builds:
 - `Fact::Events`'s words print the event kind as it is spelt (`armySurrendered`), which the Tests screen shows
   raw; a plainer phrase per kind is an easy tidy for a later piece.
 - `engine/AGENTS.md` is 8185 bytes of its 8192: the next edit trims something first.
+
+## From the review
+
+- `camp_march`'s lost-tile stop (decision 14) adds one to `still`, so an army stuck on a tile a
+  rival holds digs in there while it loses. It also keeps an army ordered away from that tile on
+  it until the fight ends it or a retreat moves it. Both follow Decided 7 as read; a designer may
+  want a march away from the rival allowed, and entrenchment only on a held tile.
+- The Tests screen's claims are the issue's words again; `scout-slips-a-fresh-zone` keeps the
+  build's claim, since its held scout is in a pocket, not deep inside fresh tiles (spec decision 4).
+- An events fact's words show the kind raw ("armySurrendered events"): `Reader::words` could name it.
+- Motion fell on the seven maps from main to the branch (people changed 2382 → 1976, claims taken
+  89 → 56, lead changes 14 → 9), most of it from the march's wear (row 3). No floor was swept, so
+  whether it is past the drift is unmeasured: the next piece that reads motion should sweep `--floor`.

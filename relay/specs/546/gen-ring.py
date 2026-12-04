@@ -19,9 +19,7 @@ surrender = {"events": {"kind": "armySurrendered", "civ": 0, "other": 1, "clan":
                         "amount": {"eq": 8}, "eq": 1}}
 t = {
     "name": "ring-starves-an-army",
-    "claim": "An army ringed by a rival's zone on every side, off its land on ground that feeds nothing, "
-             "has its line cut, goes hungry and surrenders to the ringing civ, its people joining that "
-             "civ's nearest clan, with no fight.",
+    "claim": "An army surrounded by a rival's zone has its line cut, eats its pack, goes hungry and surrenders whole without a fight.",
     "map": m, "marks": k, "civs": [M('A'), M('B')], "people": 12, "lead": 0,
     "food": rich('A', 40) + rich('B', 40) + rich('c', 40) + rich('R', 0),
     "trails": [{"at": M(c), "walks": 250} for c in names],
