@@ -37,7 +37,9 @@ stop recommending claims.
 Extend `cli/src/sweep_led.rs` and the report assembly in `sweep_judge.rs`. Keep planner
 and idle runs and existing comparable JSON keys. Add Reach for each civ and the watched
 result to each row, both text and JSON. For the watched result use the existing base world's
-`standing[over.turn]` and `judge::rank_of`. Do not start a fourth *led* game for it.
+`standing[over.turn]` and `judge::rank_of`. Do not start a fourth *led* game for it. `over` is the
+watched world's own end (its `Phase::Over`, the same turn for every civ on a map), not the Reach
+run's end: the Reach run on small 6 ends at the +200 limit, the watched world at conquest +35.
 Give Standing, place, and end turn for all four. The watched small 6 Red row reads 23.74%,
 first at conquest +35. The version that reports 24.83% used +200 by mistake.
 

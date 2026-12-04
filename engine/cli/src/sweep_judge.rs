@@ -157,6 +157,14 @@ fn at_200(s: &Scores, civ: u32) -> (f64, f64, f64) {
         .map_or((0.0, 0.0, 0.0), |c| (c.at_200.unwrap_or(0.0), c.clans_200.unwrap_or(0.0), c.land_200.unwrap_or(0.0)))
 }
 
+/// The turn the watched world ended at: the horizon its watched Standing is read at.
+fn watch_end(w: &World) -> u32 {
+    match w.phase {
+        Phase::Over(o) => o.turn,
+        _ => unreachable!("a watched world runs to its end"),
+    }
+}
+
 /// Judges one map: the army run twice (their digests must agree), the `--no-army` control, the
 /// no-claims control, the no-fight control, the no-fields control and, with `solo`, each civ claiming alone (civ `k` in id
 /// order, `Only(k)`). Every run takes `draws` extra rolls after the pick.
@@ -226,7 +234,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         goods_vs_control,
         no_exchange,
         trade_vs_control,
-        led: map_led(base, &civs, draws),
+        led: map_led(base, &civs, draws, &w.standing, watch_end(&w)),
         size: name.to_string(),
         seed,
         pick: watch.pick(),

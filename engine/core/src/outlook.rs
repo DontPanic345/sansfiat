@@ -231,17 +231,18 @@ pub fn reach_line(w: &World, civ: u32) -> String {
     format!("in reach: {}", parts.join("; "))
 }
 
+/// The people of `civ`'s camps on its capital: the warriors the capital line counts as held.
+pub fn capital_guard(w: &World, civ: u32) -> f64 {
+    let Some(cap) = w.civs.get(&civ).map(|c| c.capital) else { return 0.0 };
+    w.units.values().filter(|u| u.civ == civ && u.kind() == UnitKind::Camp && u.home == cap).map(|u| u.people).sum()
+}
+
 /// The capital line in words: the civ's army on its capital, if any, what happens without one, and
 /// the rival army nearest it by steps.
 pub fn capital_line(w: &World, civ: u32) -> String {
     let Some(c) = w.civs.get(&civ).filter(|c| !c.is_out()) else { return String::new() };
     let cap = c.capital;
-    let guard: f64 = w
-        .units
-        .values()
-        .filter(|u| u.civ == civ && u.kind() == UnitKind::Camp && u.home == cap)
-        .map(|u| u.people)
-        .sum();
+    let guard = capital_guard(w, civ);
     let held = if guard > 0.0 {
         format!("held by your army, {guard:.1} warriors")
     } else {

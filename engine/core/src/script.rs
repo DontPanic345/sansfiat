@@ -1,9 +1,9 @@
 //! The scripted game: the engine's second player, run by `sansfiat digest --lead` and by the wasm
 //! build's `Sim::lead_orders` (`cross-build.mjs` checks the two agree).
 
-use crate::data::{Fighter, FOREST, HILLS, LEANING, UNIT};
+use crate::data::{Fighter, FOREST, HILLS, LEANING, REACH, UNIT};
 use crate::world::{Action, Phase};
-use crate::{land, units, Order, World};
+use crate::{land, outlook, units, Order, World};
 
 /// The scripted game, between turns and before each `EndTurn`. `pick` is the turn `ChooseCiv` was
 /// acted, and `n` the turns since. Each order is the led civ's `Action::Order`; its camp or scout is
@@ -138,5 +138,152 @@ impl Auto {
             units::Decision::Order(order) => w.act(Action::Order { civ, order }),
             units::Decision::Gift(food) => w.act(Action::SetGift { food }),
         });
+    }
+}
+
+/// The offers one batch of views makes a civ, each kind's first match: what the M5 script reads off
+/// the text view, read from the world instead (`Offers::read`).
+#[derive(Clone, Debug, Default, PartialEq)]
+struct Offers {
+    /// The first positive capital guard, as the capital line displays it (one decimal).
+    guard: Option<f64>,
+    /// The first army warriors can be raised into.
+    into: Option<u32>,
+    /// Whether a new army of warriors at the capital is offered.
+    new_army: bool,
+    /// The first claim in reach: the claim's tiles with the claim-in-reach's tiles, sorted, in full.
+    claim: Option<Vec<usize>>,
+}
+
+impl Offers {
+    /// Reads what `w` offers `me` now into each kind not yet read. Gated as the text view gates its
+    /// legal list (`cli/src/view.rs`, `view_land.rs`): the claim only when the current claim holds.
+    fn read(&mut self, w: &World, me: u32) {
+        if w.phase != Phase::Main || !w.civs.get(&me).is_some_and(|c| !c.is_out()) {
+            return;
+        }
+        if self.guard.is_none() {
+            let g = outlook::capital_guard(w, me);
+            if g > 0.0 {
+                self.guard = Some(format!("{g:.1}").parse().expect("a formatted number reads back"));
+            }
+        }
+        let raise = |into: Option<u32>| Order::Raise {
+            n: 1,
+            kind: units::UnitKind::Camp,
+            fighter: Fighter::Warriors,
+            into,
+            at: None,
+        };
+        let offered = |o: Order| w.validate(&Action::Order { civ: me, order: o }).is_ok();
+        if self.into.is_none() {
+            self.into = w
+                .units
+                .values()
+                .filter(|u| u.civ == me && u.kind() == units::UnitKind::Camp)
+                .map(|u| u.id)
+                .find(|&id| offered(raise(Some(id))));
+        }
+        self.new_army |= offered(raise(None));
+        if self.claim.is_none() {
+            let claimed = w.civs[&me].claim.clone();
+            if offered(Order::Claim { tiles: claimed.clone() }) {
+                if let Some(to) = outlook::claim_to(w, me) {
+                    let mut all = claimed;
+                    all.extend(&to.tiles);
+                    all.sort_unstable();
+                    all.dedup();
+                    self.claim = Some(all);
+                }
+            }
+        }
+    }
+}
+
+/// The M5 Reach script as a player of its own (`relay/retro/m5/game/reach.py`): the retro's
+/// two-rule player, kept as measured. Each turn it reads the batch the last turn's views made (the
+/// world before its orders, after each accepted order, and after End turn), then gives: one warrior
+/// raised into the first army offered in that batch when the capital holds under `REACH.guard`
+/// (else a new army at the capital, if offered), then the first claim in reach offered, as it was
+/// offered, even if the world has moved on since. A refused order changes nothing.
+#[derive(Default)]
+pub struct Reach {
+    /// The offers the last turn's views made, which the next turn's orders read first.
+    last: Offers,
+}
+
+impl Reach {
+    /// Gives the Reach player's orders for the current turn, then leaves the turn to the caller.
+    /// Nothing before the pick, or after the end.
+    pub fn orders(&mut self, w: &mut World) {
+        let (Phase::Main, Some(me)) = (w.phase, w.player) else { return };
+        let mut batch = self.last.clone();
+        batch.read(w, me);
+        let mut this = Offers::default();
+        this.read(w, me);
+        if batch.guard.unwrap_or(0.0) < REACH.guard {
+            let order = match (batch.into, batch.new_army) {
+                (Some(id), _) => Some(Order::Raise {
+                    n: 1,
+                    kind: units::UnitKind::Camp,
+                    fighter: Fighter::Warriors,
+                    into: Some(id),
+                    at: None,
+                }),
+                (None, true) => Some(Order::Raise {
+                    n: 1,
+                    kind: units::UnitKind::Camp,
+                    fighter: Fighter::Warriors,
+                    into: None,
+                    at: None,
+                }),
+                (None, false) => None,
+            };
+            if let Some(order) = order {
+                let _ = w.act(Action::Order { civ: me, order });
+                this.read(w, me);
+            }
+        }
+        if let Some(tiles) = batch.claim {
+            let _ = w.act(Action::Order { civ: me, order: Order::Claim { tiles } });
+            this.read(w, me);
+        }
+        self.last = this;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Config, Phase};
+
+    /// The small map at the pick, its first civ chosen and its first turn's world ready for orders.
+    fn small() -> World {
+        let mut w = World::new(Config { seed: 2, radius: 16, ..Config::default() });
+        while w.phase != Phase::Choose {
+            w.act(Action::EndTurn).unwrap();
+        }
+        let first = *w.civs.keys().next().expect("a civ");
+        w.act(Action::ChooseCiv { civ: Some(first) }).expect("a civ can be led at the pick");
+        w
+    }
+
+    /// The lagged claim: a claim the batch read before the world moved on is still the one sent.
+    /// The world takes the claim, so a fresh read no longer offers it, but the batch keeps it.
+    #[test]
+    fn a_batch_keeps_the_claim_it_read_after_the_world_moves_on() {
+        let mut w = small();
+        let me = w.player.expect("a led civ");
+        let mut read = Offers::default();
+        read.read(&w, me);
+        let claim = read.claim.clone().expect("the pick offers a claim in reach on small 2");
+        w.act(Action::Order { civ: me, order: Order::Claim { tiles: claim.clone() } })
+            .expect("the offered claim is accepted");
+        let mut batch = read.clone();
+        batch.read(&w, me);
+        assert_eq!(batch.claim, Some(claim.clone()), "the batch keeps the claim it read first");
+        let mut now = Offers::default();
+        now.read(&w, me);
+        assert_ne!(now.claim, Some(claim), "the world no longer offers the same claim");
     }
 }
