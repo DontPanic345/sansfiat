@@ -10,10 +10,10 @@ use engine::outlook;
 use engine::Order;
 
 #[test]
-fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_brings_the_clan() {
+fn a_clan_home_in_reach_is_the_army_that_wins_it_and_a_claim_alone_brings_nothing() {
     let (mut w, ids, _) = led();
     let red = ids[0];
-    // An unaligned clan three steps south of Red's capital: its first claim is the ring one step out.
+    // An unaligned clan three steps south of Red's capital.
     let home = at_big(-5, 3);
     let id = 9_000;
     let mut k = w.clans.values().next().unwrap().clone();
@@ -25,20 +25,61 @@ fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_bring
     k.actor.people = 7.0;
     k.leaning.clear();
     w.clans.insert(id, k);
-    let to = outlook::claim_to(&w, red).expect("a claim reaches the clan");
-    assert_eq!((to.clan, to.home), (id, home));
-    assert_eq!(to.tiles.len(), 2, "two new tiles: {:?}", to.tiles);
-    assert_eq!(to.tiles.last(), Some(&home), "the path ends on the home");
-    let line = outlook::reach_line(&w, red);
-    assert!(line.starts_with("in reach: claim 2 tiles to (-5, 3) ((-5, 2), (-5, 3)): brings clan 9000"), "{line}");
-    // Pressing it: the claim the line names brings the clan.
+    // Red's army is at its capital: the home is in reach, one turn end, and the line says to march.
+    let mut none = w.clone();
+    none.units.retain(|_, u| u.civ != red || u.kind() != engine::units::UnitKind::Camp);
+    let h = outlook::reach(&none, red).home.expect("no army: a raise and a march reach the home");
+    assert_eq!((h.clan, h.home, h.army, h.ends), (id, home, None, 1));
+    assert!(h.walk > 0);
+    let line = outlook::reach_line(&none, red);
+    assert!(line.contains("raise an army at your capital and march it to clan 9000"), "{line}");
+    assert!(!line.contains("claim"), "a claim brings no clan: {line}");
+    // A claim alone brings nothing.
     let mut tiles = w.civs[&red].claim.clone();
-    tiles.extend(&to.tiles);
-    w.order(red, Order::Claim { tiles }).expect("the named claim is accepted");
-    assert_eq!(w.clans[&id].civ, None, "a claim alone no longer brings the clan: an army on its home does");
+    tiles.extend(&[at_big(-4, 0), at_big(-4, 1)]);
+    w.order(red, Order::Claim { tiles }).expect("the claim is accepted");
+    assert_eq!(w.clans[&id].civ, None, "a claim alone no longer brings the clan");
+    // Red's army on the home: stay and end the turn there, and the win follows.
     common::put_camp(&mut w, red, home);
+    let h = outlook::reach(&w, red).home.expect("on the home");
+    assert_eq!((h.walk, h.army.is_some()), (0, true));
+    assert!(outlook::reach_line(&w, red).contains("end turn there to win it"));
     engine::leaning::army::win(&mut w);
     assert_eq!(w.clans[&id].civ, Some(red), "Red's army on the home wins the clan");
+}
+
+#[test]
+fn a_home_another_civs_army_stands_on_is_blocked_and_comes_last() {
+    let (mut w, ids, _) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    let home = at_big(-5, 3);
+    let mut k = w.clans.values().next().unwrap().clone();
+    k.id = 9_001;
+    k.civ = None;
+    k.actor.home = home;
+    k.actor.territory = vec![home];
+    k.actor.market = None;
+    k.leaning.clear();
+    w.clans.insert(9_001, k);
+    common::put_camp(&mut w, red, at_big(-5, 2));
+    common::put_camp(&mut w, blue, home);
+    let h = outlook::home_to(&w, red).expect("a home is in reach");
+    assert_ne!(h.clan, 9_001, "a home another civ's army holds comes last: {h:?}");
+    let blocked = w.clans[&9_001].home;
+    let mut only = w.clone();
+    only.clans.retain(|&id, _| id == 9_001);
+    let h = outlook::home_to(&only, red).expect("the blocked home is still named");
+    assert_eq!((h.clan, h.blocked_by), (9_001, Some(blue)), "{h:?}");
+    assert_eq!(h.home, blocked);
+    assert!(outlook::reach_line(&only, red).contains("must leave before it can be won"));
+}
+
+#[test]
+fn no_fight_game_advertises_no_military_capture() {
+    let (mut w, ids, _) = led();
+    let red = ids[0];
+    w.config.fight = false;
+    assert_eq!(outlook::home_to(&w, red), None);
 }
 
 #[test]

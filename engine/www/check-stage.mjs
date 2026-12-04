@@ -154,7 +154,7 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   loose.clans[clan.id].civ = null;
   loose.clans[clan.id].leaning = {};
   const none = describe(ctxOf(sim)(loose), sel);
-  assert.equal(none.numbers.find((n) => n.label === 'Civ')?.value, 'None', 'a clan of no civ says so');
+  assert.equal(none.numbers.find((n) => n.label === 'Civ')?.value, 'None (unaligned)', 'a clan of no civ says so');
   assert.ok(!none.numbers.some((n) => n.label === 'Levy'), 'and has no Levy row');
   const farmed = JSON.parse(JSON.stringify(view));
   farmed.clans[clan.id].fields = 0.2;
