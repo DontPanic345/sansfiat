@@ -292,7 +292,7 @@ with Status first, so one that fails doesn't stop the rest:
 | Vendor | Single select | claude, codex |
 | Model | Single select | haiku, sonnet, opus, sol, astra, terra, luna |
 | Effort | Single select | low, medium, high |
-| Attempts (sessions run), List $, Minutes, Points, 5-hour points, Weekly points | Number | |
+| Attempts (sessions run), List $, Minutes, Points, 5-hour points, Weekly points, Context (% of the window, last session), Compactions | Number | |
 | Waiting on | Text | Set on a piece: "5-hour usage, until 14:20", "weekly usage, until Thu 09:00", "your answer", "your merge" |
 
 The board is for watching. The retro reads the step blocks, which carry the same figures.
