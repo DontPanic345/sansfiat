@@ -1,0 +1,87 @@
+{"turn":280,"line":"note meant: win nearby clans by army did: raise 1 warrior army at capital, then march to clan 260 surprised: standing only 3.8%, rank 3","result":"noted"}
+{"turn":280,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":280,"line":"note meant: win clan 260 did: march army 750 to its home, 3 turns surprised: raising emptied the store to 0","result":"noted"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":750,\"to\":362}","result":"ok"}
+{"turn":283,"line":"end 3","result":"ok"}
+{"turn":283,"line":"note meant: win clan 153 next, 1 step away did: move army 750 to 400 surprised: capital is empty and Gold army 14 steps away; will watch","result":"noted"}
+{"turn":283,"line":"{\"type\":\"move\",\"unit\":750,\"to\":400}","result":"ok"}
+{"turn":285,"line":"end 2","result":"ok"}
+{"turn":285,"line":"note meant: win clan 450 did: march 750 to 399 surprised: pack fell to 2.0, army is cut off but not hungry","result":"noted"}
+{"turn":285,"line":"{\"type\":\"move\",\"unit\":750,\"to\":399}","result":"ok"}
+{"turn":287,"line":"end 2","result":"ok"}
+{"turn":287,"line":"note meant: win 585 then pull army back did: march to 327 surprised: new clans starving and people leaving","result":"noted"}
+{"turn":287,"line":"{\"type\":\"move\",\"unit\":750,\"to\":327}","result":"ok"}
+{"turn":289,"line":"end 2","result":"ok"}
+{"turn":289,"line":"note meant: feed hungry army did: switches forage and supply on, then gift 4 to start leaning surprised: hungry despite earlier forage","result":"noted"}
+{"turn":289,"line":"{\"type\":\"switches\",\"unit\":750,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":289,"line":"{\"type\":\"setGift\",\"food\":4}","result":"ok"}
+{"turn":291,"line":"end 2","result":"ok"}
+{"turn":291,"line":"why 750","result":"ok"}
+{"turn":291,"line":"note meant: win 303 near capital where supply is shorter did: march 750 to 52 surprised: why 750 gave only obsidian, nothing on hunger","result":"noted"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":750,\"to\":52}","result":"ok"}
+{"turn":295,"line":"end 4","result":"ok"}
+{"turn":295,"line":"note meant: see where store stands did: gift 0 so food stays for armies; view surprised: army disbanded from hunger before winning 303","result":"noted"}
+{"turn":295,"line":"{\"type\":\"setGift\",\"food\":0}","result":"ok"}
+{"turn":295,"line":"note meant: win 321 next to capital, short supply did: raise 2 warriors then march surprised: store empty yet raise is still offered","result":"noted"}
+{"turn":295,"line":"{\"type\":\"raise\",\"n\":2}","result":"refused: the store can't fill their packs"}
+{"turn":295,"line":"view","result":"ok"}
+{"turn":295,"line":"note meant: raise cheaper army did: setKeep 2 so packs are small, raise 1 surprised: raise refused, the store cannot fill packs","result":"noted"}
+{"turn":295,"line":"{\"type\":\"setKeep\",\"food\":2}","result":"ok"}
+{"turn":295,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":295,"line":"note meant: let the store fill for a raise did: end 4 surprised: store at 0 with 15 clans, levy only 2.1","result":"noted"}
+{"turn":299,"line":"end 4","result":"ok"}
+{"turn":299,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":299,"line":"note meant: find why the store stays 0 did: why 745 surprised: no income visible","result":"noted"}
+{"turn":299,"line":"why 745","result":"ok"}
+{"turn":299,"line":"note meant: try the scout lever, route to a tile east did: route 748 from 198 to 230 surprised: scout pack may be eating the levy","result":"noted"}
+{"turn":299,"line":"{\"type\":\"route\",\"unit\":748,\"from\":198,\"to\":230}","result":"ok"}
+{"turn":305,"line":"end 6","result":"ok"}
+{"turn":305,"line":"note meant: wait for store, retry raise did: end 10 surprised: scout is hungry, store stuck at 0","result":"noted"}
+{"turn":315,"line":"end 10","result":"ok"}
+{"turn":315,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":315,"line":"note meant: raise with smaller pack did: setKeep 1 then raise 1 surprised: store 4.8 still not enough for a pack of 2","result":"noted"}
+{"turn":315,"line":"{\"type\":\"setKeep\",\"food\":1}","result":"ok"}
+{"turn":315,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":315,"line":"note meant: accumulate a full pack did: setKeep null, end 8 surprised: keep does not shrink the raise pack","result":"noted"}
+{"turn":315,"line":"{\"type\":\"setKeep\",\"food\":null}","result":"ok"}
+{"turn":323,"line":"end 8","result":"ok"}
+{"turn":323,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":323,"line":"note meant: win 321 did: march new army to 53 surprised: raise worked only with a full pack, which the store reached at ~10","result":"noted"}
+{"turn":323,"line":"view","result":"ok"}
+{"turn":323,"line":"note meant: win 321 did: move 876 to 53 and wait 3 turns surprised: nothing","result":"noted"}
+{"turn":323,"line":"{\"type\":\"move\",\"unit\":876,\"to\":53}","result":"ok"}
+{"turn":326,"line":"end 3","result":"ok"}
+{"turn":326,"line":"note meant: win 303 did: move 876 to 52 surprised: nothing","result":"noted"}
+{"turn":326,"line":"{\"type\":\"move\",\"unit\":876,\"to\":52}","result":"ok"}
+{"turn":329,"line":"end 3","result":"ok"}
+{"turn":329,"line":"note meant: win 323, near home did: move 876 to 163 surprised: pack 0.5, risk of starving","result":"noted"}
+{"turn":329,"line":"{\"type\":\"move\",\"unit\":876,\"to\":163}","result":"ok"}
+{"turn":332,"line":"end 3","result":"ok"}
+{"turn":332,"line":"note meant: win 339 before army starves did: move 876 to 105 surprised: hungry again","result":"noted"}
+{"turn":332,"line":"{\"type\":\"move\",\"unit\":876,\"to\":105}","result":"ok"}
+{"turn":335,"line":"end 3","result":"ok"}
+{"turn":335,"line":"note meant: win 591 did: move 876 to 162 surprised: nothing new","result":"noted"}
+{"turn":335,"line":"{\"type\":\"move\",\"unit\":876,\"to\":162}","result":"ok"}
+{"turn":338,"line":"end 3","result":"ok"}
+{"turn":338,"line":"note meant: win 625 did: move 876 to 224 surprised: nothing","result":"noted"}
+{"turn":338,"line":"{\"type\":\"move\",\"unit\":876,\"to\":224}","result":"ok"}
+{"turn":341,"line":"end 3","result":"ok"}
+{"turn":341,"line":"note meant: win 627 did: move 876 to 191 surprised: nothing","result":"noted"}
+{"turn":341,"line":"{\"type\":\"move\",\"unit\":876,\"to\":191}","result":"ok"}
+{"turn":344,"line":"end 3","result":"ok"}
+{"turn":344,"line":"note meant: look at army state and gold gift lever did: view surprised: nothing","result":"noted"}
+{"turn":344,"line":"view","result":"ok"}
+{"turn":344,"line":"note meant: next clans are 6 turns away so army would starve; hold at home, gift to see leaning did: setGift 3, end 10 surprised: nothing","result":"noted"}
+{"turn":344,"line":"{\"type\":\"setGift\",\"food\":3}","result":"ok"}
+{"turn":354,"line":"end 10","result":"ok"}
+{"turn":354,"line":"note meant: try zone and resupply levers on 876 did: resupply 876 surprised: gift reached no clan, store 4.6","result":"noted"}
+{"turn":354,"line":"{\"type\":\"resupply\",\"unit\":876}","result":"refused: 876 is not a unit"}
+{"turn":359,"line":"end 5","result":"ok"}
+{"turn":359,"line":"{\"type\":\"disband\",\"unit\":876}","result":"refused: 876 is not a unit"}
+{"turn":369,"line":"end 10","result":"ok"}
+{"turn":369,"line":"note meant: raise another army for a nearby clan did: raise 1 surprised: army 876 had starved away unnoticed, no feed alarm I saw","result":"noted"}
+{"turn":369,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":369,"line":"view","result":"ok"}
+{"turn":369,"line":"note meant: guard the capital, finish the 100 turns did: keep 923 home, end 11 surprised: nothing","result":"noted"}
+{"turn":380,"line":"end 11","result":"ok"}
+{"turn":380,"line":"note could not tell: gift: reaches no clan; I never saw what it would buy | scout: why it sits hungry and eats levy | army: why it vanishes silently from hunger and how far a pack lasts | land: never changed claim, unclear what it adds | raise: why refused until store holds a full pack","result":"noted"}
