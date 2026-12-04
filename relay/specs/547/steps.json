@@ -1,45 +1,45 @@
 [
   {
     "id": "build-1",
-    "title": "The Reach control in the sweep, each civ's row, and main's control run",
-    "part": "easel",
-    "model": "sonnet",
-    "effort": "medium",
-    "points": 6,
-    "why": "Open 2 (the two rules and the row are exact; matching the retro's reach.py numbers within a few points may need a search for why a port differs), New 1 (led_run's idle/planner split is the pattern; Auto is the player's), Miss 3 (only the real-map run against the retro's 89.5/51.7/51.9 catches a port mistake), Reach 0 (the CLI's sweep and one script type; no rule). An easel at Open 2 and Miss 3 is flagged as holding unsettled work: it stays here because the control has to be run on main's rules before build-2 changes them, and the target numbers are fixed, so done is checkable. Sonnet medium. About 5 files, 300 lines: script.rs (~60), sweep_led.rs (~120), sweep_text or print (~40), a test (~50), data/game.rs (~5); two sweep runs (~5 min each) and control.md."
-  },
-  {
-    "id": "build-2",
-    "title": "The rule: armies win and free clans, land wins none, Standing without land, two stage tests",
+    "title": "Port the measured Reach player and report four end results per civ",
     "part": "easel",
     "model": "haiku",
     "effort": "high",
     "points": 4,
-    "why": "Open 0 (the rule, its cases and what goes are written out in the spec), New 1 (adapted from leaning::land and claim::step's holder test; the stage tests copy 546's generators), Miss 1 (the two stage tests and the Rust tests it writes), Reach 2 (a new step every turn, and Standing everywhere it is read). Haiku high by the ladder; the many files cost minutes, not a rung. About 20 files, 900 lines: leaning.rs (~120), clans.rs, events.rs, world.rs (~40), claim.rs, settle.rs, orders.rs, civs.rs (~-30), stats.rs, judge.rs, judge_scores.rs, sweep_judge/total/text.rs, web lib.rs (~80), two stage JSONs and a generator (~400), core tests rewritten (~200), page scripts retuned, save pins; one sweep run and rule.md."
+    "why": "Open 0, New 1, Miss 3, Reach 0. Spec-review measured the exact order stream on all three named maps. The multi-view reader and result-turn lookup have exact oracles. The real-map replay catches a stale offer missed by a short test. Rescored the settled CLI and player work to Haiku high. About 7 files and 330 lines including the player and data, sweep assembly, led rows, small regression and control table, plus the main sweep with a floor."
   },
   {
-    "id": "build-3",
-    "title": "What the player sees: the Reach line's army part, the text view, the clan panel and feed, a page script",
+    "id": "build-2",
+    "title": "Resolve every clan at its home, count its people, and stage both outcomes",
     "part": "easel",
     "model": "haiku",
     "effort": "high",
-    "points": 5,
-    "why": "Open 2 (the words and where they show are given; how the panel reads is partly by eye), New 1 (the Reach line's army part adapted from army_to and the planner's paths; panels.js's whose rewritten), Miss 1 (the page script it writes and the view tests), Reach 1 (outlook, the views and the page, which read the world and change nothing). Haiku high. About 9 files, 500 lines: outlook.rs (~80), view.rs and view_land.rs (~60), cli view tests (~40), web lib.rs (~10), panels.js (~40), the feed (~10), a page script (~150), views.md and shots."
+    "points": 4,
+    "why": "Open 0, New 1, Miss 1, Reach 2. The transition table, competing market joins, stage layouts, score range and real opening are settled. Existing join, stage, judge and repair code supply the patterns. Core and stage regressions catch rule mistakes. Haiku high handles the cross-cutting but specified work. About 28 files and 1050 lines including two JSON stages and their generator, facts, rule and judge, replay and page pins, replaced tests, engine map and rule.md. The canvas owns the long rule-only sweep."
+  },
+  {
+    "id": "build-3",
+    "title": "Show the clan's civ and the warrior's next turn in Reach, inspect and play",
+    "part": "easel",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 3,
+    "why": "Open 0, New 1, Miss 1, Reach 1. The same measured encounter supplies the state, words, actionable order and expiry. A staged page press and CLI/inspect tests check the player-facing data. The canvas holds editorial judgement in real play. Rescored the settled views to Haiku medium. About 13 files and 510 lines including outlook, text and panel modules, the inspect correction, a possible clan panel move counted twice, page script, existing view pins, views.md and shots."
   },
   {
     "id": "build-4",
-    "title": "The planner wins and defends clans; the sweep against main's control; the rule confirmed in play",
+    "title": "Play the planner's attack and defence on real maps and measure the piece",
     "part": "canvas",
     "model": "opus",
     "effort": "low",
     "points": 10,
-    "why": "Open 4 (a planner that plays the rule well is judged on the sweep and by playing, searching for what works), New 1 (adapted from raid, the threat check and muster), Miss 3 (only the retro-map sweeps and a played game show it), Reach 2 (the ai step every AI turn runs). A canvas at 10 holds the hard part: Opus low by the ladder. About 6 files, 600 lines: units/ai_clans.rs new (~300; ai.rs is 631 lines), ai.rs calls (~40), data/units.rs PLAN (~30), core tests (~150), evidence.md, shots; several sweep runs (~6 min each) while tuning and one at the end, a played game on small 2."
+    "why": "Open 4, New 1, Miss 3, Reach 2. Priorities and numbers compete with feeding an army and defending a capital. Only actual orders, outcomes and the matched retro games show whether the decisions work. Opus low holds the open planner and page work together and may revise the easels. About 8 files and 650 lines including extracted or new clan planning (moves counted twice), data, choice tests, pins, engine map, evidence and shots, plus the rule-only sweep and final sweep with a floor."
   },
   {
     "id": "review",
     "title": "Review the piece",
     "model": "opus",
     "effort": "medium",
-    "why": "Reads evidence.md and the three sweeps (main, rule, piece), runs the two stage tests and the page script, plays small 2 as Red for 20 turns ordering an army onto a clan, reads an AI army's notes with inspect, adds the decisions to clans.md, war.md and page.md's Decided ledgers (the rule replaces clans.md Decided 2 and war.md Decided 4), and writes the PR's Standing and doubt beside main's."
+    "why": "Read the three sweeps, evidence and play result. Run both stage proofs and the page script, play the real Red opening, inspect a clan on successive turns and an AI defence, and give the merge verdict in Standing and doubt against current main. Append superseding design decisions and report the page result."
   }
 ]

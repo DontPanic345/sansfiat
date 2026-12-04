@@ -1,54 +1,79 @@
-# build-2 (easel): the rule, Standing, and the stage tests
+# build-2 · Easel · The rule, Standing and two stage proofs
 
-Read `relay/specs/547/spec.md`: "The rule", "The stage tests" and decisions 1 to 7. They are exact;
-build them as written. build-1 left the Reach control and main's sweep (`judge-main.json`).
+Build-1 leaves the fixed Reach player and `judge-main.json`. The two layouts and real
+play orders in `relay/specs/547/probes.md` were measured with these rules in place.
 
-## What to build
+## Turn and allegiance
 
-1. **`leaning::win`**, a `TURN` step named `win` right after `claim` in `world.rs`, as "The rule"
-   says: the tile test (decision 1), the three cases, the civ's own clan left alone, a freed clan's
-   leanings, gifts and `drawn` cleared, `Clan.freed` (`Option<Freed { by, from, turn }>`,
-   `#[serde(default)]`, in `clans.rs`), cleared in `come` whenever a clan joins a civ. `By::Land`
-   becomes `By::Army` (`events.rs`: "won by {civ}'s army"). `EventKind::ClanFreed` with its text
-   ("Red's army freed clan 12 from Blue at (q, r)") and the notes. Update `leaning.rs`'s header.
-2. **What goes:** `leaning::land` as a turn rule. Remove its calls from `lean`, `claim::step`,
-   `settle.rs` and `orders.rs`; keep a founding-only form for `civs::found` (decision 2). The
-   `leave` part of `lean` keeps its "off its civ's land" condition. Fix the comments that say a
-   clan changes civ with its tile (`claim.rs`, `outlook.rs`'s header, `civs.rs`).
-3. **Standing:** `stats::Parts.land` goes, so `standing` is clans' and units' people over everyone's.
-   Follow it through: `judge.rs` (`land_200`, `on_land_200`), `cli/src/sweep_judge.rs` (`SoloGain`),
-   `sweep_total.rs`, `sweep_text.rs`, `web/src/lib.rs` (the civ panel's parts; `www/panels.js` reads
-   them for the Standing tooltip, so keep what it reads coherent). The motion line's "N on a civ's
-   land after M turns there" becomes clans won by an army and clans freed (from `ClanJoined` with
-   `By::Army` and `ClanFreed`); find where it is counted (`judge_scores.rs`).
-4. **Alerts:** `ClanFreed` is an alert for the civ that lost the clan (`world.rs`, where
-   `ClanJoined` and `ClanLeft` are).
-5. **The two stage tests** as the spec says, in `core/stage/`, in `LIST`. `www/check.mjs` and
-   `www/play/tests.mjs` pin `LIST`'s names: add the two. Write them with a generator under
-   `relay/specs/547/` as `relay/specs/546/gen-land.py` does; read `relay/specs/546/notes.md` (feed
-   the clans, a hold `at 0` is never read, a refused order stops the run).
-6. **Tests the rule breaks.** `core/tests/leaning.rs` (`a_home_on_a_civs_land_makes_the_clan_that_civs_the_same_turn`
-   and its neighbours), `core/tests/claim.rs` (`a_clan_on_the_civs_land_is_its_own...`,
-   `raising_an_army_leaves_standing_as_it_was_and_an_unaligned_clan_on_the_land_counts_toward_it`),
-   `core/tests/stats.rs`, and any other. A test of the replaced rule is rewritten to the new rule
-   (a claim leaves the clan unaligned; Standing ignores land) or deleted where a stage test now
-   holds it; a test of a detail stays. Add Rust tests for the details the stage doesn't show: a freed
-   clan's leanings are cleared and it doesn't rejoin its old civ in `lean`; a civ's own clan isn't
-   freed; a rival's zone on the tile stops the army acting; `freed` is cleared on joining; with
-   `Config.fight` off nothing is won. Page scripts the rule breaks (`www/play/*.mjs`: a camp that
-   now wins a clan it walks over, a claim expected to bring a clan) are retuned to the new rule,
-   keeping what they check. Leave the view's wording to build-3.
-7. `SAVE_VERSION` and the pins in `cli/tests/save.rs`. `engine/AGENTS.md`: the stage line if needed
-   (it is near its cap; trim first).
+- Add a `win` step after `claim` and before `over` in `world.rs`. Run in the playing
+  phases with fighting enabled. Use surviving camps (`u.camp()`, positive people with the
+  engine's existing epsilon) and only `u.home`. Build the set of distinct civs at each camp
+  home once and visit clans in id order. A sole civ acts once on every resident clan.
+  Rivals on the same home block one another, even if the combat rule awarded one of them
+  the tile. A zone alone neither wins nor blocks. Scouts do neither.
+- Unaligned joins (`come`, `By::Army`, joined count and event). Same civ stays. Rival
+  becomes unaligned. Reset `drawn`; retain earned leanings and gifts. Record
+  `Freed {by, from, turn}` on the clan, stamped with the event's engine turn. Emit
+  `ClanFreed` with clan, tile, old civ and freeing civ (`other`), note the participants
+  and alert the old civ. Clear the record on every join. A daughter starts without one.
+  Keep event and save serialization coherent. Put the release type and military resolver
+  in `core/src/leaning/army.rs` if splitting from `leaning.rs`; the 735-line `clans.rs`
+  needs just the field and its initialization.
+- Fade and earn leaning as before. A release is visible at that turn end. On subsequent
+  turns, a still-unaligned released clan joins the sole occupying army, else it joins the
+  strongest qualifying civ by the usual market rule, including on claimed or contested
+  land. Reuse the existing unaligned join decision. Resolve it for released clans after
+  occupation so a market join cannot erase the first frame or repeatedly prevent the second
+  turn from winning. All other market decisions keep their timing. In particular, a clan
+  freed on T1 can join by trade on T2 if the army marches off. The marker gives provenance,
+  never exclusive rights or a countdown.
+- Remove `leaning::land` from ordinary leaning, claim orders, the claim step and
+  settlement founding. Keep the quiet first-claim assignment at civ founding and its
+  truthful reason. A quiet founding join is never reported as a military win. Preserve
+  existing off-own-land defection by leaning, its daughters, threshold and ties.
+- Every clan on the tile is eligible, including the designated clan of a standing civ.
+  `civs::found` can designate one away from the capital. `civs::repair` and
+  `units::muster::home_clan` currently check only that the old id exists. Validate its
+  allegiance and use the existing biggest-aligned fallback; check between turns too.
+  Keep the capital in place. Put replacement selection in `civs/own.rs` if growing the
+  662-line civs module. Capital loss stays in combat. The former capital's resident clans
+  can now join there on the fall turn, while an unattended remote clan stays unaligned.
+  Update those two distinct holds in `siege-and-fall` and keep its other fall checks.
+- Remove land from Standing in `stats.rs` and its callers. Keep every civ's zero entry,
+  both kinds of units and every unaligned person in the denominator. Remove obsolete
+  Standing land parts from `judge{,_scores}.rs`, `sweep_{judge,total,text}.rs`, solo,
+  wasm, `model.js`, the civ tooltip and its consumers/tests. Preserve the separate land
+  scores and the four end-turn comparisons. In `judge::Watch` use the existing event
+  cursor for military wins, releases and leaning joins. Drop the inferred land/wait
+  counter. Add the feed kind to the page's registry and data pins when extending events.
 
-## The rule's run
+## What proves the rule
 
-After `engine/check.sh` passes, run `sweep --judge --json` and the text form into
-`relay/specs/547/judge-rule.json` and `judge-rule.txt` (today's planner under the new rule: the
-canvas's starting point). Write `relay/specs/547/rule.md`: the totals beside `judge-main.txt`'s
-(Standing top and aligned at +200, doubt, motion with the new counts, the led and Reach rows' means,
-the three named Reach games, health). Health must hold: 7 of 7 pre-games by centres, no panic, no
-digest mismatch; a change there is a bug to fix before you finish.
+Add exactly two stage tests at the end of `stage_test::LIST`. Use the measured coordinates,
+orders, packs and timings in `probes.md`. Save any generator in this directory. Both list
+pins (`www/check.mjs`, `www/play/tests.mjs`) follow the list.
 
-**Done:** the two stage tests hold; `engine/check.sh` passes; `judge-rule.*` and `rule.md` are
-committed. Don't change the planner, the Reach line or the views' words.
+- `army-wins-a-clan`. T1 Red stands at N, wins N and holds P with P's clan still
+  unaligned. Show Red's share with a `standing` comparison fact using `stats::standing`.
+  T2 Red stands at R, N is still Red's, R is freed from Blue by Red. T3 R is Red's.
+  Check the events and the clan on the actual tile. If using `events.thisTurn`, fix its
+  reader to compare the event stamp with the turn just completed (`Run::step` has already
+  advanced `w.turn`). Put new score facts/readings in `stage_fact/standing.rs` if adding
+  to the 601-line reader.
+- `nobody-wins-a-shared-home`. For both turns assert *both* camps stand at X, Gold's
+  scout stands at S and the two live clans remain unaligned. End at T2.
+- Fast regressions cover shared homes with multiple clans and same-civ armies, a
+  neighbouring rival zone, capture after a gap by a third civ, a freed clan joining
+  through qualifying leaning, the two-turn win even with a qualifying lean, and removal
+  of stale provenance on joining. Check the designated-clan case, play-on, no-fight,
+  and the exact Standing numerator before/after a raise. Reuse or replace existing
+  land-alignment tests. Preserve the levy, land capture and fall assertions those tests
+  also make. Update incompatible outlook and page test expectations in this step so it
+  passes independently. Build-3 owns the final Reach line and panel wording.
+- Run a real small 2 Red game with the ordinary planner and record the order, turn,
+  clan ids, civs and Standing in `relay/specs/547/rule.md`, beside the stage results.
+  The march to tile 155 in `probes.md` is the measured route. Inspect the actual save
+  (`state.civ` is the clan's allegiance until build-3 fixes top-level inspect).
+  Build-4 takes the rule-only sweep before editing the planner.
+- Update `SAVE_VERSION`, replay/cross-build pins, and the engine map if needed within
+  its 8192-byte budget. Run `engine/check.sh` whole once.

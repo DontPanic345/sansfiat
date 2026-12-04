@@ -1,51 +1,56 @@
-# build-1 (easel): the Reach control in the sweep, and main's control run
+# build-1 · Easel · The Reach control
 
-Read `relay/specs/547/spec.md` first: "The question, the scores and the control" and decisions 8
-and 9. You change no rule. Your sweep is the control every later step reads.
+Build the fourth comparison on the branch's unchanged main rules (fe5fe53). `probes.md`
+in this directory contains the three measured control games and exact action-log hashes.
 
-## What to build
+## The player
 
-1. **`script::Reach`** in `engine/core/src/script.rs`, beside `Auto`: the M5 retro's two-rule
-   player (`relay/retro/m5/game/reach.py` is the original, played through the text view). Each turn
-   of `Phase::Main` with a led civ, through `World::act` so it is logged:
-   - while the civ's armies standing on its capital (`kind() == Camp`, `home == capital`) have
-     fewer than 4 people together (what `outlook::capital_line` sums), raise one warrior: into its
-     lowest-id army that `validate` accepts `Order::Raise { n: 1, kind: Camp, fighter: Warriors,
-     into: Some(id), at: None }` for, else a new army at the capital (`into: None, at: None`), else
-     nothing;
-   - when `outlook::claim_to(w, civ)` gives tiles, send `Order::Claim` with the civ's claim plus
-     those tiles (sorted, deduped), as `cli/src/view_land.rs` builds "the claim in reach".
-   The 4 goes in `data/game.rs` (or wherever the judge's numbers live) with a `note`: it is the
-   retro script's number, not a rule.
-2. **A fourth led run** in `engine/cli/src/sweep_led.rs`: `led_run` takes a player (planner, idle,
-   Reach: an enum) instead of `auto: bool`. `LedGame` gains `reach: LedRun`; `map_led` runs the
-   three in parallel per civ as it runs two now. `TotalLed` gains the Reach totals beside idle's
-   (place changed, changes, lead changes, early, fell, won, mean Standing).
-3. **Each civ's row**: the text report (`print_led`) prints, for each civ of each map, its Standing
-   and place at the end led by Reach, by the planner and idle, and in the watched game (every civ on
-   the AI: the map's own run; take its Standing at the end and the civ's place in it). The JSON
-   carries the same. Keep the line short: `Red reach 89.5% #1 · AI 33.8% #1 · idle 28.2% #2 ·
-   watched 30.1% #1`.
-4. The sweep's `--json` keeps its keys; `judge --compare` reads two reports, so check it still
-   reads them (`cli/src/compare.rs`).
-5. A test in `engine/cli/tests/` (or `core/tests/`) that `script::Reach` on a staged world raises
-   into the capital's army while it has fewer than 4 and sends a claim reaching a clan: a few turns,
-   seconds.
+Port `relay/retro/m5/game/reach.py` as a player with per-game state alongside
+`script::Auto`. The Python reader searches a batch of offers. A fresh recommendation
+every turn gives a different player (57.55% on small 6 instead of 49.97%).
+Use structured offers from the world. The policy must still work after the page and text
+stop recommending claims.
 
-## The control run
+- The first batch is the pick's view after choosing a civ. Each following batch comprises
+  the world before sending that turn's orders, the world after each **accepted** order
+  in sequence, and the world after End turn. This batch supplies the *next* decision.
+  A refused order has no offer. Accumulate the first match of each kind across these
+  observations. The player needs only the offers, never a copied world or a rendered view.
+- Use the first positive guard line's displayed warrior count (one decimal), else zero.
+  Below four, send one warrior into the first accepted reinforcement offered anywhere in
+  the batch (units in id order within a view). If the batch offered no reinforcement, send
+  its first new-army-at-capital offer, if any. Keep the threshold with the judge's numbers
+  in `core/src/data/` and a note identifying the M5 script.
+- Send the first entire “claim in reach” order offered, after the raise. Preserve the
+  snapshot's full sorted tile list even if a newer claim would differ. Mirror the legal
+  list's gates in `cli/src/view.rs` and construction in `view_land.rs`, using
+  `outlook::claim_to`. Validate/apply through `act` like the CLI. A stale order may
+  repeat or be refused. Neither failure nor success changes what the batch already selected.
+  Stop at the led game's declared end.
+- Write a seconds-long regression for the lagged claim and reinforcement preference. For
+  port parity, compare the three current-main accepted-action logs with `probes.md` in
+  a one-off run. Writing a save from the runner for this comparison does not require a
+  new CLI flag. Check the log first if an ending differs.
 
-Build release and run `cargo run --release -p sansfiat -- sweep --judge --json >
-../relay/specs/547/judge-main.json` and the text form into `relay/specs/547/judge-main.txt` (one run
-each, or one run and derive the text if the CLI can; about 5 minutes each on the runner, wait on it
-with one call). Then write `relay/specs/547/control.md`: the Reach row for Red on small 2, small 6
-and medium 8 beside the retro's (89.5 / 51.7 / 51.9; AI-led 33.8 / 26.7 / 16.3), the Reach games'
-lead changes, and the mean of each column over the 21 civs.
+## The report
 
-**Done:** the Reach rows land within a few points of the retro's on those three games (it is the
-same player through the engine, not the text view, so small gaps are fine). A gap of tens of points
-is a fault in the port: find it (compare a game turn by turn against `reach.py` on the same map,
-`relay/retro/m5/game/play/p-small2-1.lines.jsonl` holds the retro's orders). `engine/check.sh`
-passes. Commit `judge-main.json`, `judge-main.txt` and `control.md`.
+Extend `cli/src/sweep_led.rs` and the report assembly in `sweep_judge.rs`. Keep planner
+and idle runs and existing comparable JSON keys. Add Reach for each civ and the watched
+result to each row, both text and JSON. For the watched result use the existing base world's
+`standing[over.turn]` and `judge::rank_of`. Do not start a fourth *led* game for it.
+Give Standing, place, and end turn for all four. The watched small 6 Red row reads 23.74%,
+first at conquest +35. The version that reports 24.83% used +200 by mistake.
 
-Don't change any rule, the planner or the views. `engine/AGENTS.md` is near its 8 KB cap: if you add
-to its sweep line, trim something first.
+Include Reach's rank changes, lead changes, early/fell/won and mean Standing alongside the
+existing led totals. Make the Reach run's rival tiles won by fighting available at its end
+(sum the other civs' `army.taken`). Also count claimed tiles lost to rivals taking land
+during that run from `ClaimTaken` amounts and identify the taker (`other`). They measure
+different things. Preserve `--floor`'s draw handling, the no-claims and other controls,
+and generic `judge --compare` compatibility. Exercise text formatting on the measured
+rows or a small report fixture.
+
+Run the release `sweep --judge --json --floor` once into `relay/specs/547/judge-main.json`.
+Write `relay/specs/547/control.md` with the revision, three parity results, four-column
+table, means over 21 civs, doubt, medium 8 tile counts and health. Include the old M5
+figures as historical context. The source JSON and a table suffice. Run `engine/check.sh`
+once. Keep the engine's turn rules, planner and player-facing advice for the later easels.
