@@ -109,7 +109,19 @@ pub(super) fn camp_march(w: &mut World, id: u32, rivals: &BTreeMap<usize, Vec<u3
     let mut left = people * UNIT.labour;
     let mut arrived = false;
     let mut moved = false;
-    if let Some((full, _)) = route(w, id) {
+    let lost = {
+        let home = w.units[&id].home;
+        let holds = |u: &Unit| u.held().contains(&home);
+        !holds(&w.units[&id]) && w.units.values().any(|o| o.civ != w.units[&id].civ && holds(o))
+    };
+    if lost {
+        // The tile a rival holds once the fight has settled: the march doesn't walk on through the winner.
+        w.units.get_mut(&id).unwrap().banked = 0.0;
+        left = 0.0;
+        let c = cs_mut(w, id);
+        c.still += 1;
+        return left;
+    } else if let Some((full, _)) = route(w, id) {
         // Arriving on a tile where a rival has people contests it: the march ends there this turn.
         let civ = w.units[&id].civ;
         let stop = full.iter().position(|t| rivals.get(t).is_some_and(|cs| cs.iter().any(|&c| c != civ)));
@@ -118,6 +130,11 @@ pub(super) fn camp_march(w: &mut World, id: u32, rivals: &BTreeMap<usize, Vec<u3
         let (taken, rest) = stride(w, u.home, &tiles, u.banked + UNIT.labour, 0.0);
         moved = taken > 0;
         if taken > 0 {
+            // The march wears each tile it steps on, as a scout's march does.
+            for &t in &tiles[..taken] {
+                w.tiles[t].traffic += people;
+                w.tiles[t].used = true;
+            }
             let u = w.units.get_mut(&id).unwrap();
             u.actor.home = tiles[taken - 1];
             u.actor.territory = vec![u.actor.home];

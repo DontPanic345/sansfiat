@@ -41,6 +41,7 @@ pub mod settle;
 pub mod settling;
 pub mod sources;
 pub mod stage;
+pub mod stage_fact;
 pub mod stage_spec;
 pub mod stage_test;
 pub mod stats;

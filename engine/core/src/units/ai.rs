@@ -83,7 +83,7 @@ fn post_by(w: &World, civ: u32, paths: &mut Paths) -> usize {
 /// The `ai` step, before `units`: the planner's turn for each civ the player doesn't lead. Draws no
 /// random numbers.
 pub fn ai(w: &mut World) {
-    if !w.phase.playing() {
+    if !w.phase.playing() || !w.config.ai {
         return;
     }
     let ids: Vec<u32> = civs::alive(w).map(|c| c.id).filter(|&c| Some(c) != w.player).collect();

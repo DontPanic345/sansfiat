@@ -168,12 +168,14 @@ fn a_spec_round_trips_and_builds_the_builders_world() {
         civs: vec![TileRef::Mark { mark: 'A' }, TileRef::Mark { mark: 'B' }],
         people: Some(14.0),
         lead: Some(0),
-        armies: vec![ArmySpec { civ: 0, at: TileRef::Tile { tile: at(12, -4, 0) }, people: 4.0 }],
+        armies: vec![ArmySpec { civ: 0, at: TileRef::Tile { tile: at(12, -4, 0) }, people: 4.0, pack: None }],
         clans: Vec::new(),
         signposts: Vec::new(),
+        settlements: Vec::new(),
         limit: None,
         scouts: Vec::new(),
         stores: Vec::new(),
+        trails: Vec::new(),
     };
     let json = serde_json::to_string(&spec).unwrap();
     let back: StageSpec = serde_json::from_str(&json).unwrap();

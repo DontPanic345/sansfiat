@@ -11,7 +11,7 @@ use engine::claim;
 use engine::data::*;
 use engine::units::fight::{self, Part};
 use engine::units::{self, UnitKind};
-use engine::{civs, clans, EventKind, Order, World};
+use engine::{civs, EventKind, Order, World};
 
 /// Puts `civ`'s first army on `tile` with a stack of `stack` (warriors, archers), undeployed, its pack
 /// full. Returns its id.
@@ -134,16 +134,21 @@ fn two_armies_lose_by_the_others_strength_and_the_weaker_retreats() {
 }
 
 #[test]
-fn an_entrenched_defender_costs_the_attacker_more_and_holds() {
-    let (open, r0, b0, t) = duel(8.0, 4.0, 0, false);
-    let (dug, r1, b1, _) = duel(8.0, 4.0, 5, false);
-    let lost = |w: &World, id: u32, n: f64| n - w.units[&id].people;
-    assert!(
-        lost(&dug, r1, 8.0) > lost(&open, r0, 8.0) + 1e-9,
-        "the attacker loses more against an entrenched defender"
-    );
-    assert_ne!(open.units[&b0].home, t, "in the open Blue retreats");
-    assert_eq!(dug.units[&b1].home, t, "entrenched it stays");
+fn a_retreat_drops_the_tile_it_fled_from_the_zone() {
+    let (mut w, ids, _) = led();
+    let t = at_big(0, 5);
+    let r = army(&mut w, ids[0], t, [4.0, 0.0]);
+    let b = army(&mut w, ids[1], t, [10.0, 0.0]);
+    let ring: Vec<usize> = engine::land::neighbours(&w, t).collect();
+    let zone: Vec<usize> = ring.iter().copied().chain([t]).collect();
+    camp_mut(&mut w, r).actor.territory = zone;
+    fight_with(&mut w, &[(t, ids[1])]);
+    let u = &w.units[&r];
+    assert_ne!(u.home, t, "Red retreated");
+    assert!(u.actor.territory.len() > 1, "the rest of its zone is kept");
+    assert!(!u.actor.territory.contains(&t), "the tile it fled is not in its zone");
+    assert!(!u.held().contains(&t));
+    assert!(w.units[&b].held().contains(&t));
 }
 
 #[test]
@@ -161,27 +166,6 @@ fn archers_defend_better_and_attack_worse() {
         4.0 - w.units[&b].people
     };
     assert!(attack(true) < attack(false));
-}
-
-#[test]
-fn an_army_that_ends_its_turn_on_a_rivals_land_takes_the_tile_without_a_fight() {
-    let (mut w, ids, _) = led();
-    let (red, blue) = (ids[0], ids[1]);
-    let cap = w.civs[&blue].capital;
-    let ring: Vec<usize> =
-        w.tiles[cap].hex().within(2).into_iter().filter_map(|h| engine::map::index(BIG, h)).collect();
-    hold_land(&mut w, blue, &ring);
-    let t = at_big(3, 0);
-    assert_eq!(claim::tile_civ(&w, t), Some(blue));
-    let r = army(&mut w, red, t, [10.0, 0.0]);
-    assert!(parts_of(&w, t, blue).is_empty(), "nobody of Blue's stands on its land");
-    fight_with(&mut w, &[]);
-    claim::step(&mut w);
-    assert!(!w.civs[&blue].claim.contains(&t), "the tile left the claim");
-    assert_eq!(kinds(&w, EventKind::ClaimTaken), 1);
-    assert_eq!(kinds(&w, EventKind::Skirmish), 0);
-    assert_eq!(w.units[&r].people, 10.0, "nobody fell");
-    assert_eq!(fallen(&w), 0.0);
 }
 
 #[test]
@@ -365,28 +349,21 @@ fn a_rival_army_on_the_capital_presses_it_and_the_claim_stays_its_land() {
 }
 
 #[test]
-fn a_capital_ringed_by_rival_armies_is_besieged_and_its_clans_harvest_nothing() {
+fn a_siege_lifted_lets_the_levy_come_in_again() {
     let (mut w, ids, _) = led();
     let (red, blue) = (ids[0], ids[1]);
     let cap = w.civs[&blue].capital;
     let mid = w.civs[&blue].market;
     let bc = w.civs[&blue].clan;
     w.clans.get_mut(&bc).unwrap().market = Some(mid);
-    w.tiles[cap].stock = [5.0; N];
-    clans::harvest(&mut w);
-    assert!(w.clans[&bc].harvest.iter().sum::<f64>() > 0.0, "the capital's clan harvests");
     let ring: Vec<usize> = engine::land::neighbours(&w, cap).collect();
     let rings: Vec<u32> = ring.iter().map(|&n| new_army(&mut w, red, n, [2.0, 0.0])).collect();
     fight::posture(&mut w);
-    assert!(w.civs[&blue].besieged, "every neighbour is held or stood on by a rival army");
-    w.tiles[cap].stock = [5.0; N];
-    clans::harvest(&mut w);
-    assert_eq!(w.clans[&bc].harvest.iter().sum::<f64>(), 0.0, "the siege stops its clans working");
-    // The levy puts nothing in the store while besieged, and does once the siege is lifted.
+    assert!(w.civs[&blue].besieged);
     w.clans.get_mut(&bc).unwrap().basket = [1.0; N];
     let store = w.civs[&blue].store;
     civs::levy(&mut w, mid);
-    assert_eq!(w.civs[&blue].store, store, "no levy");
+    assert_eq!(w.civs[&blue].store, store, "no levy while besieged");
     for id in rings {
         w.units.remove(&id);
     }
@@ -421,22 +398,18 @@ fn starving(w: &mut World, id: u32) {
 }
 
 #[test]
-fn an_army_whose_line_a_rivals_land_cuts_surrenders_to_it_before_hunger_takes_a_warrior() {
+fn a_surrender_conserves_people_and_is_told_to_both_civs() {
     let (mut w, ids, _) = led();
     let (red, blue) = (ids[0], ids[1]);
     let t = at_big(-3, 1);
     let r = ringed(&mut w, red, blue, t);
     starving(&mut w, r);
     let bc = w.civs[&blue].clan;
-    assert!(units::cut_off(&w, r) && units::line(&w, r).is_none(), "the ring cuts every way home");
-    assert_eq!(units::cut_by_rival(&w, r), Some(blue));
     let before = people(&w);
-    for _ in 0..(FIGHT.surrender - 1) {
+    for _ in 0..FIGHT.surrender {
         units::step(&mut w);
     }
-    assert!(w.units.contains_key(&r), "two hungry turns: still an army");
-    units::step(&mut w);
-    assert!(!w.units.contains_key(&r), "the third hungry turn: it surrenders");
+    assert!(!w.units.contains_key(&r), "it surrenders");
     assert_eq!(starved(&w, r), 0, "hunger took no warrior");
     assert_eq!(kinds(&w, EventKind::ArmySurrendered), 1);
     let e = w.events.iter().find(|e| e.kind == EventKind::ArmySurrendered).unwrap().clone();

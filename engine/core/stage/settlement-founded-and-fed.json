@@ -1,0 +1,267 @@
+{
+  "name": "settlement-founded-and-fed",
+  "claim": "A clan settles at a signpost and founds a settlement; clans that walk there pay its levy into its store, which fills to its cap.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    " ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "~ ~ . . . . . . . . ~ ~ ~ ~ ~",
+    " ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . . . . . . . . .",
+    ". . A . . . . c s . . . . . .",
+    " . . . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    }
+  ],
+  "people": 8,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 0,
+      "amount": 150
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 1,
+      "amount": 150
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 2,
+      "amount": 150
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 3,
+      "amount": 150
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 4,
+      "amount": 150
+    }
+  ],
+  "clans": [
+    {
+      "home": {
+        "mark": "c"
+      },
+      "tiles": [
+        {
+          "mark": "c"
+        }
+      ],
+      "people": 24,
+      "civ": 0,
+      "market": 0
+    }
+  ],
+  "signposts": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "s"
+      }
+    }
+  ],
+  "stores": [
+    {
+      "civ": 0,
+      "food": 60
+    }
+  ],
+  "orders": [],
+  "turns": 6,
+  "holds": [
+    {
+      "at": 1,
+      "fact": {
+        "all": [
+          {
+            "settlementAt": {
+              "civ": 0,
+              "at": {
+                "mark": "s"
+              }
+            }
+          },
+          {
+            "not": {
+              "signpostAt": {
+                "civ": 0,
+                "at": {
+                  "mark": "s"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 2,
+      "fact": {
+        "storeRose": {
+          "civ": 0,
+          "at": {
+            "mark": "s"
+          }
+        }
+      }
+    },
+    {
+      "at": 3,
+      "fact": {
+        "storeRose": {
+          "civ": 0,
+          "at": {
+            "mark": "s"
+          }
+        }
+      }
+    },
+    {
+      "at": 4,
+      "fact": {
+        "storeRose": {
+          "civ": 0,
+          "at": {
+            "mark": "s"
+          }
+        }
+      }
+    },
+    {
+      "at": 5,
+      "fact": {
+        "storeRose": {
+          "civ": 0,
+          "at": {
+            "mark": "s"
+          }
+        }
+      }
+    },
+    {
+      "at": 6,
+      "fact": {
+        "storeRose": {
+          "civ": 0,
+          "at": {
+            "mark": "s"
+          }
+        }
+      }
+    },
+    {
+      "at": 6,
+      "fact": {
+        "all": [
+          {
+            "levyPaid": {
+              "civ": 0,
+              "at": {
+                "mark": "s"
+              },
+              "gt": 8,
+              "lt": 9
+            }
+          },
+          {
+            "storeFood": {
+              "civ": 0,
+              "at": {
+                "mark": "s"
+              },
+              "gt": 26.9,
+              "lt": 27.1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "every": {
+        "storeWithinCap": {
+          "civ": 0,
+          "at": {
+            "mark": "s"
+          }
+        }
+      }
+    }
+  ]
+}

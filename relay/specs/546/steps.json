@@ -1,0 +1,36 @@
+[
+  {
+    "id": "build-1",
+    "title": "The hold vocabulary, no AI on the stage, the fresh zone, and ring-starves-an-army",
+    "part": "clay",
+    "model": "opus",
+    "effort": "low",
+    "points": 8,
+    "why": "Open 2 (the vocabulary and the fresh rule are written out in the spec; its two maps are measured in review-maps.md, but the fact shapes are the build's to make general), New 1 (facts and holds adapted from stage_test.rs; the fresh rule from scout.rs's trapped branch), Miss 3 (the fresh rule fires in no AI game: its real-map proof is the ordered small 2 witness, and the seven digests confirm it moves nothing else), Reach 2 (the scout's turn and units::step run every turn). A clay at 8 holds the hard part: the interface the kilns write ten tests against, and the one new rule. Opus low by the ladder. About 10 files, 1550 lines counting the move of Fact into stage_fact.rs twice: stage_fact.rs (~480 with armyCanReach and levyPaid), stage_test.rs (~-250/+60), stage_spec.rs and stage.rs (~40, pack and trails), data/game.rs and ai.rs (~15), scout.rs and units/mod.rs (~100), two stage JSONs (~350), Rust tests (~120), tests.mjs NAMES, the small 2 witness, health.md. Spec-review measured the fresh rule as moving no watched digest, so no sweep and no save bump unless the trace parts."
+  },
+  {
+    "id": "build-2",
+    "title": "Armies and combat on the stage: five tests, the retreat fix, the fight tests retired",
+    "part": "kiln",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 2 (spec-review measured all five maps and their turns, and both fixes, in review-maps.md; the build writes the holds and finds any further fault), New 1 (build-1's ring test is the pattern; the march-stop fix is new logic in camp_march), Miss 1 (the stage tests, and a Rust test at each fault), Reach 2 (both fixes are in the fight and march every turn runs). Re-scored from 7 (Open 4) now the maps are measured. Sonnet medium. About 10 files, 1350 lines: five stage JSONs (~900), fight.rs and camp.rs (~30) and two Rust tests (~80), retired tests (~-250 in fight.rs and units.rs), save pins, health.md and retired.md rows. One sweep --judge run (4 minutes) for both fixes."
+  },
+  {
+    "id": "build-3",
+    "title": "Scouts, land, settlements and lines on the stage; scout tests back to Rust; the Tests screen",
+    "part": "kiln",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 2 (spec-review measured all four maps, the settlement's fill turn and the march-wear fix in review-maps.md), New 1 (the stage's settlements adapted from stores.rs's stage(); tests.mjs adapted to the new list), Miss 1 (the stage tests, the moved Rust tests and tests.mjs, all in check.sh), Reach 2 (the march-wear fix runs every turn and parts all seven retro maps). Re-scored from 7 (Open 4, Reach 1) now the maps are measured and the fix is known. Sonnet medium. About 15 files, 1650 lines: stage_spec.rs (~50), camp.rs (~10) and its Rust test (~40), four stage JSONs (~700), three JSONs deleted (~-440), scout.rs tests (~150), retired tests (~-300 across scout.rs, claim.rs, fight.rs, settle.rs, stores.rs), tests.mjs (~100), engine/AGENTS.md (~5), retired.md, shots. One sweep --judge run."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "Runs the stage list and tests.mjs, looks at the shots, reads each test's claim against its holds, reads health.md (and runs the small 2 fresh-zone witness again) and retired.md, adds war.md Decided 13's new line and the decisions the owner should see (the three fixes and the lines they restore, the literal ring on worn trails, the siege's capital clans), and writes the PR's answer: the eleven tests, the fixes and the lines they restore, and the health table."
+  }
+]

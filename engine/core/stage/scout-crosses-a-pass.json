@@ -1,0 +1,255 @@
+{
+  "name": "scout-crosses-a-pass",
+  "claim": "A scout finds the pass through a mountain range and bridges it, and an army that couldn't cross before marches through behind it.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    " ~ ~ . . . . ^ . . . . ~ ~ ~",
+    "~ ~ ~ . . . . ^ . . . . ~ ~ ~",
+    " ~ ~ ~ . . . . ^ . . . . ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . n . . . B . . .",
+    ". . . . A . r m . F . . . . .",
+    " . . . . . . . p . . . . . .",
+    "  . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    },
+    {
+      "mark": "B"
+    }
+  ],
+  "people": 12,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 4,
+      "amount": 40
+    }
+  ],
+  "hidden": [
+    {
+      "at": {
+        "mark": "n"
+      },
+      "trailCost": 4.0,
+      "span": 2
+    },
+    {
+      "at": {
+        "mark": "m"
+      },
+      "trailCost": 4.0,
+      "span": 2
+    },
+    {
+      "at": {
+        "mark": "p"
+      },
+      "trailCost": 4.0,
+      "span": 1
+    }
+  ],
+  "armies": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "r"
+      },
+      "people": 20
+    }
+  ],
+  "stores": [
+    {
+      "civ": 0,
+      "food": 60,
+      "everyTurn": true
+    },
+    {
+      "civ": 1,
+      "food": 60
+    }
+  ],
+  "orders": [
+    {
+      "turn": 0,
+      "civ": 0,
+      "order": {
+        "type": "route",
+        "unit": {
+          "scout": 0
+        },
+        "from": {
+          "mark": "A"
+        },
+        "to": {
+          "mark": "F"
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "civ": 0,
+      "order": {
+        "type": "clearRoute",
+        "unit": {
+          "scout": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "civ": 0,
+      "order": {
+        "type": "switches",
+        "unit": {
+          "camp": 0
+        },
+        "forage": false,
+        "supply": false
+      }
+    },
+    {
+      "turn": 5,
+      "civ": 0,
+      "order": {
+        "type": "move",
+        "unit": {
+          "camp": 0
+        },
+        "to": {
+          "mark": "F"
+        }
+      }
+    }
+  ],
+  "turns": 8,
+  "holds": [
+    {
+      "at": 4,
+      "fact": {
+        "not": {
+          "armyCanReach": {
+            "civ": 0,
+            "at": {
+              "mark": "F"
+            }
+          }
+        }
+      }
+    },
+    {
+      "every": {
+        "not": {
+          "any": [
+            {
+              "armyAt": {
+                "civ": 0,
+                "at": {
+                  "mark": "n"
+                }
+              }
+            },
+            {
+              "armyAt": {
+                "civ": 0,
+                "at": {
+                  "mark": "m"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "by": 6,
+      "fact": {
+        "trail": {
+          "mark": "p"
+        }
+      }
+    },
+    {
+      "end": {
+        "all": [
+          {
+            "armyAt": {
+              "civ": 0,
+              "at": {
+                "mark": "F"
+              }
+            }
+          },
+          {
+            "trail": {
+              "mark": "p"
+            }
+          },
+          {
+            "not": {
+              "armyHungry": {
+                "civ": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

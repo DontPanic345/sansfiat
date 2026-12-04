@@ -1,0 +1,294 @@
+{
+  "name": "army-takes-and-cuts-a-claim",
+  "claim": "A rival army ending its turn on unguarded land takes the tile, and the part of the claim it cuts off is nobody's.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ . . . . . . . . . ~ ~ ~",
+    " ~ ~ . . . . . . . . . ~ ~ ~",
+    "~ ~ ~ . . . . . . . . . ~ ~ ~",
+    " ~ ~ ~ . . . . . . . . . ~ ~",
+    "  ~ ~ ~ . . . . . . . . . ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . r . . . . . . . .",
+    ". . . . A x y N b a B . . . .",
+    " . . . . . . s . . . . . . .",
+    "  . . . . . . S . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    },
+    {
+      "mark": "B"
+    }
+  ],
+  "people": 12,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 4,
+      "amount": 40
+    }
+  ],
+  "armies": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "r"
+      },
+      "people": 6
+    }
+  ],
+  "stores": [
+    {
+      "civ": 0,
+      "food": 60
+    },
+    {
+      "civ": 1,
+      "food": 60
+    }
+  ],
+  "orders": [
+    {
+      "turn": 0,
+      "civ": 1,
+      "order": {
+        "type": "claim",
+        "tiles": [
+          {
+            "mark": "a"
+          },
+          {
+            "mark": "b"
+          },
+          {
+            "mark": "N"
+          },
+          {
+            "mark": "s"
+          },
+          {
+            "mark": "S"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 0,
+      "civ": 0,
+      "order": {
+        "type": "claim",
+        "tiles": [
+          {
+            "mark": "x"
+          },
+          {
+            "mark": "y"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 1,
+      "civ": 0,
+      "order": {
+        "type": "move",
+        "unit": {
+          "camp": 0
+        },
+        "to": {
+          "mark": "N"
+        }
+      }
+    }
+  ],
+  "turns": 3,
+  "holds": [
+    {
+      "at": 1,
+      "fact": {
+        "all": [
+          {
+            "landOf": {
+              "at": {
+                "mark": "N"
+              },
+              "civ": 1
+            }
+          },
+          {
+            "landOf": {
+              "at": {
+                "mark": "s"
+              },
+              "civ": 1
+            }
+          },
+          {
+            "landOf": {
+              "at": {
+                "mark": "S"
+              },
+              "civ": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 2,
+      "fact": {
+        "all": [
+          {
+            "landOf": {
+              "at": {
+                "mark": "N"
+              },
+              "civ": 0
+            }
+          },
+          {
+            "landOf": {
+              "at": {
+                "mark": "s"
+              },
+              "civ": null
+            }
+          },
+          {
+            "landOf": {
+              "at": {
+                "mark": "S"
+              },
+              "civ": null
+            }
+          },
+          {
+            "landOf": {
+              "at": {
+                "mark": "a"
+              },
+              "civ": 1
+            }
+          },
+          {
+            "landOf": {
+              "at": {
+                "mark": "b"
+              },
+              "civ": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "end": {
+        "all": [
+          {
+            "events": {
+              "kind": "claimTaken",
+              "eq": 1,
+              "amount": {
+                "eq": 3
+              }
+            }
+          },
+          {
+            "not": {
+              "fought": {}
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

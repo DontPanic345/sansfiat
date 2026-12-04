@@ -981,3 +981,50 @@ fn a_unit_serialises_its_34_flat_fields_in_the_old_order_whatever_its_kind() {
         )
     );
 }
+
+/// Red's army of 6 on (0, 0) bound for (2, 0), Blue's of 12 on the same tile, on the one-tile
+/// corridor: `red_holds` says which of them the fight left holding it.
+fn two_on_a_tile(red_holds: bool) -> (World, u32) {
+    let (mut w, red, blue) = corridor();
+    let t = at_big(0, 0);
+    let r = put_camp(&mut w, red, t);
+    let b = put_camp(&mut w, blue, t);
+    for (id, n, holds) in [(r, 6.0, red_holds), (b, 12.0, !red_holds)] {
+        let u = camp_mut(&mut w, id);
+        u.actor.people = n;
+        let c = u.camp_mut().unwrap();
+        c.stack = [n, 0.0];
+        c.held = if holds { vec![t] } else { vec![] };
+        c.guard = if holds { vec![0.0] } else { vec![] };
+    }
+    camp_mut(&mut w, r).camp_mut().unwrap().dest = Some(at_big(2, 0));
+    (w, r)
+}
+
+#[test]
+fn a_march_that_lost_its_tile_does_not_walk_on_through_the_winner() {
+    let (mut w, r) = two_on_a_tile(false);
+    units::step(&mut w);
+    assert!(w.tiles[w.units[&r].home].q <= 0, "Red does not march on past Blue");
+}
+
+#[test]
+fn a_march_that_won_its_tile_walks_on() {
+    let (mut w, r) = two_on_a_tile(true);
+    units::step(&mut w);
+    assert!(w.tiles[w.units[&r].home].q > 0, "the winner marches on");
+}
+
+#[test]
+fn an_armys_march_wears_each_tile_it_steps_on_by_its_people() {
+    let from = at_big(-4, 3);
+    let (mut w, red) = marcher(4.0, from, at_big(4, 3));
+    assert!(w.tiles.iter().all(|t| t.traffic == 0.0));
+    units::step(&mut w);
+    let at = units::camp(&w, red).unwrap().home;
+    let steps = w.tiles[from].hex().distance(w.tiles[at].hex());
+    assert!(steps > 0, "it marched");
+    let worn: Vec<usize> = (0..w.tiles.len()).filter(|&i| w.tiles[i].traffic > 0.0).collect();
+    assert_eq!(worn.len() as i32, steps, "a tile a step: not the one it left");
+    assert!(worn.iter().all(|&i| w.tiles[i].traffic == 4.0 && w.tiles[i].used) && worn.contains(&at));
+}

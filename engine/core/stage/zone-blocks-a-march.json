@@ -1,0 +1,345 @@
+{
+  "name": "zone-blocks-a-march",
+  "claim": "A rival's zone blocks the way: an army marching into it stops on the first held tile and fights there, and only by winning that tile does it march on.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ . ~ ~ ~ ~ ~ ~ ~",
+    " ~ . . . . . . . . . . ~ ~ ~",
+    "~ ~ ~ ~ ~ ~ ~ . ~ ~ ~ . ~ ~ ~",
+    " ~ ~ ~ ~ ~ ~ ~ . ~ ~ ~ . ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ . ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . n . . . . . . .",
+    " . A . r . . f e g d . . . .",
+    ". . . . . . . b . . . . . . .",
+    " . . . . . . . s . . . B . .",
+    "  . . . . . . . S . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    },
+    {
+      "mark": "B"
+    }
+  ],
+  "people": 12,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 4,
+      "amount": 40
+    }
+  ],
+  "armies": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "r"
+      },
+      "people": 12
+    },
+    {
+      "civ": 1,
+      "at": {
+        "mark": "b"
+      },
+      "people": 12
+    }
+  ],
+  "stores": [
+    {
+      "civ": 0,
+      "food": 60
+    },
+    {
+      "civ": 1,
+      "food": 60
+    }
+  ],
+  "orders": [
+    {
+      "turn": 0,
+      "civ": 1,
+      "order": {
+        "type": "zone",
+        "unit": {
+          "camp": 1
+        },
+        "tiles": [
+          {
+            "mark": "n"
+          },
+          {
+            "mark": "f"
+          },
+          {
+            "mark": "b"
+          },
+          {
+            "mark": "s"
+          },
+          {
+            "mark": "S"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "civ": 0,
+      "order": {
+        "type": "move",
+        "unit": {
+          "camp": 0
+        },
+        "to": {
+          "mark": "d"
+        }
+      }
+    }
+  ],
+  "turns": 4,
+  "holds": [
+    {
+      "every": {
+        "any": [
+          {
+            "not": {
+              "armyAt": {
+                "civ": 0,
+                "at": {
+                  "mark": "f"
+                }
+              }
+            }
+          },
+          {
+            "fought": {
+              "at": {
+                "mark": "f"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 2,
+      "fact": {
+        "all": [
+          {
+            "not": {
+              "heldBy": {
+                "at": {
+                  "mark": "f"
+                },
+                "civ": 0
+              }
+            }
+          },
+          {
+            "not": {
+              "heldBy": {
+                "at": {
+                  "mark": "e"
+                },
+                "civ": 0
+              }
+            }
+          },
+          {
+            "not": {
+              "heldBy": {
+                "at": {
+                  "mark": "g"
+                },
+                "civ": 0
+              }
+            }
+          },
+          {
+            "not": {
+              "heldBy": {
+                "at": {
+                  "mark": "d"
+                },
+                "civ": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 3,
+      "fact": {
+        "all": [
+          {
+            "armyAt": {
+              "civ": 0,
+              "at": {
+                "mark": "f"
+              }
+            }
+          },
+          {
+            "fought": {
+              "at": {
+                "mark": "f"
+              }
+            }
+          },
+          {
+            "heldBy": {
+              "at": {
+                "mark": "f"
+              },
+              "civ": 0
+            }
+          },
+          {
+            "not": {
+              "armyAt": {
+                "civ": 0,
+                "at": {
+                  "mark": "e"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "armyAt": {
+                "civ": 0,
+                "at": {
+                  "mark": "g"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "armyAt": {
+                "civ": 0,
+                "at": {
+                  "mark": "d"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "end": {
+        "all": [
+          {
+            "armyAt": {
+              "civ": 0,
+              "at": {
+                "mark": "d"
+              }
+            }
+          },
+          {
+            "armyAlive": {
+              "civ": 0
+            }
+          },
+          {
+            "armyAlive": {
+              "civ": 1
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

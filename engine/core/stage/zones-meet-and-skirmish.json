@@ -1,0 +1,365 @@
+{
+  "name": "zones-meet-and-skirmish",
+  "claim": "Two armies paint zones that overlap; where they meet both lose people every turn, and neither breaks the other.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ . . . . . . . ~",
+    "     ~ . . . . . . . . ~",
+    "    ~ . . . . . . . . . ~",
+    "   ~ . . . . . . . . . . ~",
+    "  ~ . . . . . . . . . . . ~",
+    " ~ . . . . . . . . . . . . ~",
+    "~ . . . . . . . . . . . . . ~",
+    " ~ . . . . . . . . . . . . ~",
+    "  ~ . . . . . . . . . . . ~",
+    "   ~ . . . . . . . . . . ~",
+    "    ~ . . . . . . . . . ~",
+    "     ~ . . . . . . . . ~",
+    "      ~ . . . . . . . ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . . . . 4 . . . .",
+    ". . . . A . . r 1 2 b . B . .",
+    " . . . . . . . 3 . . . . . .",
+    "  . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    },
+    {
+      "mark": "B"
+    }
+  ],
+  "people": 12,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 4,
+      "amount": 40
+    }
+  ],
+  "armies": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "r"
+      },
+      "people": 12
+    },
+    {
+      "civ": 1,
+      "at": {
+        "mark": "b"
+      },
+      "people": 12
+    }
+  ],
+  "stores": [
+    {
+      "civ": 0,
+      "food": 60
+    },
+    {
+      "civ": 1,
+      "food": 60
+    }
+  ],
+  "orders": [
+    {
+      "turn": 0,
+      "civ": 0,
+      "order": {
+        "type": "zone",
+        "unit": {
+          "camp": 0
+        },
+        "tiles": [
+          {
+            "mark": "1"
+          },
+          {
+            "mark": "2"
+          },
+          {
+            "mark": "3"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 0,
+      "civ": 1,
+      "order": {
+        "type": "zone",
+        "unit": {
+          "camp": 1
+        },
+        "tiles": [
+          {
+            "mark": "2"
+          },
+          {
+            "mark": "1"
+          },
+          {
+            "mark": "4"
+          }
+        ]
+      }
+    }
+  ],
+  "turns": 5,
+  "holds": [
+    {
+      "at": 1,
+      "fact": {
+        "not": {
+          "fought": {}
+        }
+      }
+    },
+    {
+      "at": 2,
+      "fact": {
+        "all": [
+          {
+            "fought": {
+              "at": {
+                "mark": "1"
+              }
+            }
+          },
+          {
+            "fought": {
+              "at": {
+                "mark": "2"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 3,
+      "fact": {
+        "all": [
+          {
+            "fought": {
+              "at": {
+                "mark": "1"
+              }
+            }
+          },
+          {
+            "fought": {
+              "at": {
+                "mark": "2"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 4,
+      "fact": {
+        "all": [
+          {
+            "fought": {
+              "at": {
+                "mark": "1"
+              }
+            }
+          },
+          {
+            "fought": {
+              "at": {
+                "mark": "2"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 5,
+      "fact": {
+        "all": [
+          {
+            "fought": {
+              "at": {
+                "mark": "1"
+              }
+            }
+          },
+          {
+            "fought": {
+              "at": {
+                "mark": "2"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "every": {
+        "not": {
+          "any": [
+            {
+              "fought": {
+                "at": {
+                  "mark": "r"
+                }
+              }
+            },
+            {
+              "fought": {
+                "at": {
+                  "mark": "b"
+                }
+              }
+            },
+            {
+              "fought": {
+                "at": {
+                  "mark": "3"
+                }
+              }
+            },
+            {
+              "fought": {
+                "at": {
+                  "mark": "4"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "end": {
+        "all": [
+          {
+            "armyAlive": {
+              "civ": 0
+            }
+          },
+          {
+            "armyAlive": {
+              "civ": 1
+            }
+          },
+          {
+            "armyPeople": {
+              "civ": 0,
+              "lt": 12
+            }
+          },
+          {
+            "armyPeople": {
+              "civ": 1,
+              "lt": 12
+            }
+          },
+          {
+            "heldBy": {
+              "at": {
+                "mark": "1"
+              },
+              "civ": 0
+            }
+          },
+          {
+            "heldBy": {
+              "at": {
+                "mark": "2"
+              },
+              "civ": 1
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

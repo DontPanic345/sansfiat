@@ -40,6 +40,17 @@ pub struct SignpostSpec {
     pub at: TileRef,
 }
 
+/// A settlement of civ `civ` (by its place in `civs`) on `at`, founded when the stage is built by a clan of
+/// `people` of the civ that lives there and trades at its market, as a clan at a signpost founds one. Its
+/// store holds `food` grain.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct SettlementSpec {
+    pub civ: usize,
+    pub at: TileRef,
+    pub people: f64,
+    pub food: f64,
+}
+
 /// A tile's tame count set to `tame` (`Tile.tame`, the tending that makes its grain domestic): a field tile
 /// yields once its grain is tame.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -98,13 +109,24 @@ pub struct FoodSpec {
     pub amount: f64,
 }
 
-/// An army put on a civ's camp's tile, with `people` warriors.
+/// An army put on a civ's camp's tile, with `people` warriors and `pack` grain in its pack (none is a
+/// full pack).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ArmySpec {
     pub civ: usize,
     pub at: TileRef,
     pub people: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pack: Option<f64>,
+}
+
+/// A worn trail on `at` when the stage is built: its traffic set to `walks` people-walks, and a trail
+/// on it. It ages as any trail does.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct TrailSpec {
+    pub at: TileRef,
+    pub walks: f64,
 }
 
 /// A scout moved onto `at`, the civ's own (`civ` is an index into `civs`): its pack holds `pack`
@@ -176,6 +198,9 @@ pub struct StageSpec {
     /// Signposts, posted after the clans.
     #[serde(default)]
     pub signposts: Vec<SignpostSpec>,
+    /// Settlements founded after the signposts, each with its clan and its store.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub settlements: Vec<SettlementSpec>,
     /// The turn limit after the pick, which replaces the size's (`Config.limit`); `None` is the size's.
     #[serde(default)]
     pub limit: Option<u32>,
@@ -185,6 +210,9 @@ pub struct StageSpec {
     /// Stores set to their food, after the scouts.
     #[serde(default)]
     pub stores: Vec<StoreSpec>,
+    /// Worn trails, set after the rivers.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub trails: Vec<TrailSpec>,
 }
 
 /// Reads a map's or a grid's text: a string as it is, or an array of rows joined with newlines.
@@ -246,6 +274,11 @@ impl Stage {
             stage.world.tiles[i].river = 1;
             stage.world.tiles[i].flow = Some(j);
         }
+        for tr in &spec.trails {
+            let i = stage.tile(&tr.at)?;
+            stage.world.tiles[i].traffic = tr.walks;
+            stage.world.tiles[i].trail = true;
+        }
         let mut ids = Vec::new();
         if !spec.civs.is_empty() {
             let people = spec.people.ok_or("civs need people")?;
@@ -276,10 +309,23 @@ impl Stage {
             let tile = stage.tile(&p.at)?;
             crate::settle::post(&mut stage.world, civ, tile);
         }
+        for p in &spec.settlements {
+            let civ = *ids.get(p.civ).ok_or(format!("settlements: there is no civ {}", p.civ))?;
+            let tile = stage.tile(&p.at)?;
+            let clan = stage.living_clan(tile, &[tile], p.people);
+            stage.world.clans.get_mut(&clan).unwrap().civ = Some(civ);
+            let id = crate::settle::found(&mut stage.world, civ, tile, clan);
+            stage.world.settlements.get_mut(&id).unwrap().store[1] = p.food;
+        }
         for a in &spec.armies {
             let civ = *ids.get(a.civ).ok_or(format!("armies: there is no civ {}", a.civ))?;
             let tile = stage.tile(&a.at)?;
-            stage.army(civ, tile, a.people);
+            let id = stage.army(civ, tile, a.people);
+            if let Some(pack) = a.pack {
+                let u = stage.world.units.get_mut(&id).expect("the army");
+                u.actor.store = [0.0; N];
+                u.actor.store[1] = pack;
+            }
         }
         for sc in &spec.scouts {
             let civ = *ids.get(sc.civ).ok_or(format!("scouts: there is no civ {}", sc.civ))?;

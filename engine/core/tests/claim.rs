@@ -209,30 +209,7 @@ fn a_claimed_tile_is_the_civs_land_with_no_unit_anywhere_near_it() {
 }
 
 #[test]
-fn a_rival_army_ending_its_turn_on_land_takes_it_and_nobody_loses_people() {
-    let (mut w, ids, _) = led();
-    let (red, blue) = (ids[0], ids[1]);
-    let cap = w.civs[&red].capital;
-    w.order(red, Order::Claim { tiles: vec![at_big(-4, 0), at_big(-3, 0)] }).unwrap();
-    let people: Vec<f64> = w.units.values().map(|u| u.people).collect();
-    put_camp(&mut w, blue, at_big(-3, 0));
-    w.events.clear();
-    claim::step(&mut w);
-    assert_eq!(w.civs[&red].claim, vec![cap.min(at_big(-4, 0)), cap.max(at_big(-4, 0))], "the tile left the claim");
-    assert_eq!(claim::tile_civ(&w, at_big(-3, 0)), None, "it does not touch Blue's land: nobody's");
-    let taken: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClaimTaken).collect();
-    assert_eq!(taken.len(), 1);
-    assert_eq!((taken[0].civ, taken[0].other, taken[0].tile), (Some(red), Some(blue), at_big(-3, 0)));
-    assert_eq!(taken[0].amount, Some(1.0));
-    assert_eq!(w.units.values().map(|u| u.people).collect::<Vec<_>>(), people, "no losses to anyone");
-    // The next turn it takes nothing more.
-    w.events.clear();
-    claim::step(&mut w);
-    assert_eq!(kinds(&w, EventKind::ClaimTaken), 0);
-}
-
-#[test]
-fn taking_a_tile_that_cuts_the_claim_takes_the_cut_off_part_and_the_tile_joins_only_where_it_touches() {
+fn a_taken_tile_touching_none_of_the_takers_land_is_nobodys_with_the_part_it_cut_off() {
     let (mut w, ids, _) = led();
     let (red, blue) = (ids[0], ids[1]);
     let cap = w.civs[&red].capital;
@@ -251,18 +228,6 @@ fn taking_a_tile_that_cuts_the_claim_takes_the_cut_off_part_and_the_tile_joins_o
     for q in [-3, -2, -1] {
         assert_eq!(claim::tile_civ(&w, at_big(q, 0)), None, "({q}, 0) is nobody's: it does not touch Blue's land");
     }
-    // Where it touches Blue's claim the tile joins it.
-    let (mut w, ids, _) = led();
-    let (red, blue) = (ids[0], ids[1]);
-    hold_land(&mut w, blue, &(-2..=4).map(|q| at_big(q, 0)).collect::<Vec<_>>());
-    w.order(red, Order::Claim { tiles: vec![at_big(-4, 0), at_big(-3, 0)] }).unwrap();
-    put_camp(&mut w, blue, at_big(-3, 0));
-    w.events.clear();
-    claim::step(&mut w);
-    assert_eq!(claim::tile_civ(&w, at_big(-3, 0)), Some(blue), "it joins the taker's claim");
-    assert_eq!(claim::tile_civ(&w, at_big(-4, 0)), Some(red));
-    let taken: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClaimTaken).collect();
-    assert_eq!(taken[0].amount, Some(1.0));
 }
 
 #[test]

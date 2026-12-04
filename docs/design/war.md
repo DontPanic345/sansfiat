@@ -89,3 +89,5 @@ There's no need. The army eats its pack, goes hungry, and surrenders.
 13. A rival army that stands on a scout's tile kills it, and a scout can't enter or leave a tile a rival army holds: it stays until the zone lifts or the army leaves. Killing a scout is not a fight. (#337)
 
 ---
+
+14. A scout on a tile a rival's zone took this turn walks out if a turn's walk over that turn's tiles clears the zone; otherwise it stays until the zone lifts or the army leaves, and a scout off the zone can't walk into it. This replaces 13's "can't leave" for a scout the zone caught, so a zone painted over a passing scout doesn't trap it. (#546)
