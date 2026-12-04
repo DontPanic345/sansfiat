@@ -50,6 +50,9 @@ and generic `judge --compare` compatibility. Exercise text formatting on the mea
 rows or a small report fixture.
 
 Run the release `sweep --judge --json --floor` once into `relay/specs/547/judge-main.json`.
+With the fourth run and the floor's second pass it takes over ten minutes (the plain sweep
+took about four in #546): start it with `run_in_background` and wait for its notification
+rather than a foreground call, which stops at ten.
 Write `relay/specs/547/control.md` with the revision, three parity results, four-column
 table, means over 21 civs, doubt, medium 8 tile counts and health. Include the old M5
 figures as historical context. The source JSON and a table suffice. Run `engine/check.sh`
