@@ -193,7 +193,6 @@ fn apply(w: &mut World, civ: u32, order: Order) {
             let text = claim::change(w, &was, &claim);
             claim::set(w, civ, claim);
             w.note(civ, text);
-            crate::leaning::land(w, false);
         }
         Order::Signpost { tile } => crate::settle::post(w, civ, tile),
         Order::Unpost { tile } => crate::settle::unpost(w, civ, tile),

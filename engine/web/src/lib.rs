@@ -168,12 +168,11 @@ impl Sim {
             .filter(|(_, t)| t.wear.iter().any(|&x| x > 0.0))
             .map(|(i, t)| (i, t.wear, t.unworn))
             .collect();
-        let parts = stats::standing_parts(w);
+        let standing = stats::standing(w);
         let civ_rows: BTreeMap<u32, serde_json::Value> = w
             .civs
             .values()
             .map(|c| {
-                let part = parts.get(&c.id).copied().unwrap_or_default();
                 let mine = w.clans.values().filter(|k| k.civ == Some(c.id));
                 let l = engine::settling::living(w, c.id);
                 let row = serde_json::json!({
@@ -200,9 +199,7 @@ impl Sim {
                     "given": c.given,
                     "joined": c.joined,
                     "gifted": c.gifted,
-                    "standing": part.clans + part.land,
-                    "standing_clans": part.clans,
-                    "standing_land": part.land,
+                    "standing": standing.get(&c.id).copied().unwrap_or(0.0),
                     "pressed": c.pressed,
                     "besieged": c.besieged,
                     "fallen": c.fallen,

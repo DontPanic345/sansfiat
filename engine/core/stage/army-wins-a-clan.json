@@ -1,0 +1,473 @@
+{
+  "name": "army-wins-a-clan",
+  "claim": "An army alone on an unaligned clan's home wins it at the turn's end; a rival's clan on its home is freed when it stands there alone, and the freed clan is won by the next army alone on it.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ . . . . . . . ~",
+    "     ~ . . . . . . . . ~",
+    "    ~ . . . . . . . . . ~",
+    "   ~ . . . . . . . . . . ~",
+    "  ~ . . . . . . . . . . . ~",
+    " ~ . . . . . . . . . . . . ~",
+    "~ . . . . . . . . . . . . . ~",
+    " ~ . . . . . . . . . . . . ~",
+    "  ~ . . . . . . . . . . . ~",
+    "   ~ . . . . . . . . . . ~",
+    "    ~ . . . . . . . . . ~",
+    "     ~ . . . . . . . . ~",
+    "      ~ . . . . . . . ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . . . . . . . . .",
+    ". . . A a x N R . . . B . . .",
+    " . . . . . P . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    },
+    {
+      "mark": "B"
+    }
+  ],
+  "people": 12,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "N"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "N"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "N"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "N"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "N"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "P"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "P"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "P"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "P"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "P"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "R"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "R"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "R"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "R"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "R"
+      },
+      "good": 4,
+      "amount": 40
+    }
+  ],
+  "armies": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "x"
+      },
+      "people": 8
+    }
+  ],
+  "clans": [
+    {
+      "home": {
+        "mark": "N"
+      },
+      "tiles": [
+        {
+          "mark": "N"
+        }
+      ],
+      "people": 6
+    },
+    {
+      "home": {
+        "mark": "P"
+      },
+      "tiles": [
+        {
+          "mark": "P"
+        }
+      ],
+      "people": 6
+    },
+    {
+      "home": {
+        "mark": "R"
+      },
+      "tiles": [
+        {
+          "mark": "R"
+        }
+      ],
+      "people": 6,
+      "civ": 1
+    }
+  ],
+  "stores": [
+    {
+      "civ": 0,
+      "food": 60
+    },
+    {
+      "civ": 1,
+      "food": 60
+    }
+  ],
+  "orders": [
+    {
+      "turn": 0,
+      "civ": 0,
+      "order": {
+        "type": "claim",
+        "tiles": [
+          {
+            "mark": "a"
+          },
+          {
+            "mark": "x"
+          },
+          {
+            "mark": "P"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 0,
+      "civ": 0,
+      "order": {
+        "type": "move",
+        "unit": {
+          "camp": 0
+        },
+        "to": {
+          "mark": "N"
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "civ": 0,
+      "order": {
+        "type": "move",
+        "unit": {
+          "camp": 0
+        },
+        "to": {
+          "mark": "R"
+        }
+      }
+    }
+  ],
+  "turns": 3,
+  "holds": [
+    {
+      "at": 1,
+      "fact": {
+        "all": [
+          {
+            "armyAt": {
+              "civ": 0,
+              "at": {
+                "mark": "N"
+              }
+            }
+          },
+          {
+            "clanCiv": {
+              "at": {
+                "mark": "N"
+              },
+              "civ": 0
+            }
+          },
+          {
+            "clanCiv": {
+              "at": {
+                "mark": "P"
+              },
+              "civ": null
+            }
+          },
+          {
+            "landOf": {
+              "at": {
+                "mark": "P"
+              },
+              "civ": 0
+            }
+          },
+          {
+            "events": {
+              "kind": "clanJoined",
+              "civ": 0,
+              "clan": {
+                "mark": "N"
+              },
+              "eq": 1,
+              "thisTurn": true
+            }
+          },
+          {
+            "standing": {
+              "civ": 0,
+              "gt": 0.505,
+              "lt": 0.515
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 2,
+      "fact": {
+        "all": [
+          {
+            "armyAt": {
+              "civ": 0,
+              "at": {
+                "mark": "R"
+              }
+            }
+          },
+          {
+            "clanCiv": {
+              "at": {
+                "mark": "N"
+              },
+              "civ": 0
+            }
+          },
+          {
+            "clanCiv": {
+              "at": {
+                "mark": "R"
+              },
+              "civ": null
+            }
+          },
+          {
+            "events": {
+              "kind": "clanFreed",
+              "civ": 1,
+              "other": 0,
+              "clan": {
+                "mark": "R"
+              },
+              "eq": 1,
+              "thisTurn": true
+            }
+          },
+          {
+            "standing": {
+              "civ": 0,
+              "gt": 0.495,
+              "lt": 0.505
+            }
+          }
+        ]
+      }
+    },
+    {
+      "end": {
+        "all": [
+          {
+            "armyAt": {
+              "civ": 0,
+              "at": {
+                "mark": "R"
+              }
+            }
+          },
+          {
+            "clanCiv": {
+              "at": {
+                "mark": "R"
+              },
+              "civ": 0
+            }
+          },
+          {
+            "clanCiv": {
+              "at": {
+                "mark": "N"
+              },
+              "civ": 0
+            }
+          },
+          {
+            "standing": {
+              "civ": 0,
+              "gt": 0.615,
+              "lt": 0.635
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

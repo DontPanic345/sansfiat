@@ -47,6 +47,7 @@ pub enum EventKind {
     LineCut,
     PeopleLeft,
     ClanLeft,
+    ClanFreed,
     ClaimTaken,
     Skirmish,
     Retreated,
@@ -68,6 +69,8 @@ pub enum By {
     Gift,
     /// Most of its leaning came from trade at the civ's market.
     Trade,
+    /// An army of the civ stood alone on its home (`leaning::army`).
+    Army,
 }
 
 impl By {
@@ -77,6 +80,7 @@ impl By {
             By::Land => format!("its home is on {civ}'s land"),
             By::Gift => format!("won by {civ}'s gifts"),
             By::Trade => format!("won by trade at {civ}'s market"),
+            By::Army => format!("won by {civ}'s army on its home"),
         }
     }
 }
@@ -203,6 +207,11 @@ impl Event {
                 let by = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());
                 format!("{}'s army's line is cut by {by}'s army", self.civ_name(w))
             }
+            EventKind::ClanFreed => format!(
+                "Clan {clan} is freed from {} by {}'s army at {at}",
+                self.civ_name(w),
+                self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str())
+            ),
             EventKind::ClanLeft => {
                 let to = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());
                 let why = self.by.map_or(String::new(), |b| format!(": {}", b.words(to)));

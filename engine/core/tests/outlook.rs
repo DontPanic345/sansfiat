@@ -35,7 +35,10 @@ fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_bring
     let mut tiles = w.civs[&red].claim.clone();
     tiles.extend(&to.tiles);
     w.order(red, Order::Claim { tiles }).expect("the named claim is accepted");
-    assert_eq!(w.clans[&id].civ, Some(red), "the clan joins at once");
+    assert_eq!(w.clans[&id].civ, None, "a claim alone no longer brings the clan: an army on its home does");
+    common::put_camp(&mut w, red, home);
+    engine::leaning::army::win(&mut w);
+    assert_eq!(w.clans[&id].civ, Some(red), "Red's army on the home wins the clan");
 }
 
 #[test]

@@ -418,7 +418,7 @@ function civShape(ctx, c) {
   const doing = `${mine ? `You lead ${c.name}: ` : ''}Standing ${pct(s.total)}, ${ORD(s.rank)} of ${civs}${posture}`;
   const stored = heldGoods(ctx, c.store);
   const numbers = [
-    { label: 'Standing', value: pct(s.total), tip: 'The people of its clans and units, as a share of everyone. A clan whose home is on its land is its clan' },
+    { label: 'Standing', value: pct(s.total), tip: 'The people of its clans and units, as a share of everyone. Unaligned clans count toward everyone and to no civ' },
     { label: 'People', value: f2(c.people), tip: 'The people in its clans' },
     {
       label: 'Living',
