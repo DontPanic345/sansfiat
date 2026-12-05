@@ -161,3 +161,13 @@ pub struct JudgeRules {
 }
 
 pub const JUDGE: JudgeRules = JudgeRules { lead_margin: 0.005, sample: 10, flip_window: 10, solo_above: 0.005 };
+
+/// The Reach player's numbers (`script::Reach`): the two rules of the M5 retro script
+/// (`relay/retro/m5/game/reach.py`), which the judge's control keeps as it was measured.
+pub struct ReachRules {
+    /// Below this many warriors held on its capital, a civ raises one into an army. The M5 script's
+    /// `if w<4`, read off the capital line's warrior count.
+    pub guard: f64,
+}
+
+pub const REACH: ReachRules = ReachRules { guard: 4.0 };

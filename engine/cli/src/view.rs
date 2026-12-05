@@ -3,12 +3,14 @@
 
 use engine::data::{Fighter, CIV, FIGHT, LEANING, SETTLE, SETTLING, UNIT};
 use engine::data::{ARMS, GOOD, KEEPING, N};
+use std::collections::BTreeMap;
+
 use engine::market::total;
 use engine::over::{self, Why};
 use engine::units::{self, Unit, UnitKind};
 use engine::{civs, claim, fields, markets, settle, stats, towns, Action, Clan, Event, Order, Phase, World, GOODS};
 
-use crate::view_land::{claim_lines, claim_orders, settle_lines};
+use crate::view_land::{claim_lines, claim_orders, home_orders, settle_lines};
 
 /// The largest clans the view names.
 const CLANS_NAMED: usize = 5;
@@ -47,6 +49,44 @@ fn ranked(w: &World) -> Vec<(u32, f64)> {
     let mut rows: Vec<(u32, f64)> = stats::standing(w).into_iter().collect();
     rows.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(&b.0)));
     rows
+}
+
+/// Every clan by its civ, unaligned last, with its home and people, and each clan a release made this
+/// turn end (`freed.turn + 1 == turn`) with who freed it and from whom.
+fn roster_lines(w: &World, me: u32) -> String {
+    let mut by: BTreeMap<Option<u32>, Vec<&Clan>> = BTreeMap::new();
+    for k in w.clans.values() {
+        by.entry(k.civ).or_default().push(k);
+    }
+    let mut out = String::new();
+    for (civ, ks) in by.iter().rev() {
+        let label = match civ {
+            Some(c) => w.civs.get(c).map_or_else(|| format!("civ {c}"), |c| c.name.clone()),
+            None => "unaligned".to_string(),
+        };
+        let rows: Vec<String> =
+            ks.iter().map(|k| format!("clan {} at {} {:.1}", k.id, tile(w, k.home), k.people)).collect();
+        out += &format!("  {label} ({}): {}\n", ks.len(), rows.join("; "));
+    }
+    for k in w.clans.values() {
+        let Some(f) = k.freed.filter(|f| f.turn + 1 == w.turn) else { continue };
+        let name = |o: u32| w.civs.get(&o).map_or_else(|| format!("civ {o}"), |c| c.name.clone());
+        let cue = if f.by == me {
+            "one more turn here makes it yours".to_string()
+        } else if f.from == me {
+            format!("lost to {}", name(f.by))
+        } else {
+            format!("watched: {} freed it", name(f.by))
+        };
+        out += &format!(
+            "  freed this turn: clan {} at {} by {} from {}: {cue}\n",
+            k.id,
+            tile(w, k.home),
+            name(f.by),
+            name(f.from)
+        );
+    }
+    out
 }
 
 /// What a civ's clan paid in levy last turn, or why it paid nothing.
@@ -148,7 +188,7 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     let levy = clans.iter().filter_map(|k| w.levied.get(&k.id)).fold(0.0, |a, p| a + p);
     let l = engine::settling::living(w, me);
     out += &format!(
-        "clans: {} with {people:.1} people, {on_land} with their home on your land (a home on your land makes a clan yours); they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
+        "clans: {} with {people:.1} people, {on_land} with their home on your land; they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
         clans.len(),
         l.gathering,
         l.farming,
@@ -174,7 +214,8 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     }
 
     out += &town_lines(w, me);
-    out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}, or at once when your claim covers their home; a gift reaches only those that trade there):\n", LEANING.join);
+    out += &roster_lines(w, me);
+    out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}; an army on a clan's home wins it; a gift reaches only those that trade there):\n", LEANING.join);
     let reach = w.markets.get(&c.market).map(|m| markets::in_reach(w, m.tile).0).unwrap_or_default();
     let mut loose: Vec<(f64, u32)> = reach
         .iter()
@@ -211,8 +252,6 @@ pub(crate) fn text(w: &World, since: usize) -> String {
 
     let capitals: Vec<String> = w.civs.values().map(|c| format!("civ {} {}", c.id, tile(w, c.capital))).collect();
     out += &format!("places: capitals {}\n", capitals.join(", "));
-    let homes: Vec<usize> = clans.iter().map(|k| k.home).collect();
-    out += &format!("  your clans' homes: {}\n", tiles(w, &homes));
     if units::camp(w, me).is_some() {
         out += &format!("  the AI would post your camp at {}\n", tile(w, units::post(w, me)));
     }
@@ -432,6 +471,7 @@ fn legal(w: &World, me: u32) -> String {
     if ok(Order::Claim { tiles: claimed }) {
         out += &claim_orders(w, me);
     }
+    out += &home_orders(w, me);
     if settle::open(w) {
         let posts = &w.civs[&me].signposts;
         if posts.len() < SETTLE.signposts {

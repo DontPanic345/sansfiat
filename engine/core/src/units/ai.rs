@@ -379,7 +379,8 @@ fn defence_at(w: &World, civ: u32, tile: usize) -> f64 {
 /// What the army is for this turn, the first that applies:
 /// 1. **Feed it.** Hungry, or its line cut by a rival: it marches home, to the store its line ends
 ///    at (the capital with no line), through whoever stands in
-///    the way. It leaves its own land only with `PLAN.packed` of its pack; off it with under
+///    the way. It leaves its own land only with `PLAN.packed` of its pack, or with what it has over
+///    `PLAN.low` turns when its store can't fill it; off it with under
 ///    `PLAN.low` turns in its pack it halts and lives off the tile (foraging, or pillaging a
 ///    rival's), and marches home once the tile is bare.
 /// 2. **Hold the land.** A rival army on its civ's land or beside it: it marches onto it
@@ -433,8 +434,12 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         };
         return go(w, give, home, why.to_string());
     }
-    // An army sets out with its pack full: on its own land it waits for it.
-    let packed = total(&u.store) + EPS >= PLAN.packed * pack_cap(people);
+    // An army sets out with its pack full: on its own land it waits for it. At its store it waits only
+    // for food the store holds: one that can't fill the pack sets out with what it has, if that's
+    // more than `PLAN.low` turns.
+    let (pack, full) = (total(&u.store), PLAN.packed * pack_cap(people));
+    let stocked = settle::store(w, civ, home).map_or(0.0, total) + pack + EPS >= full;
+    let packed = pack + EPS >= full || (here == home && !stocked && !low);
     let party = people <= PLAN.party + EPS;
     if !w.config.fight {
         return stand(w, civ, id, paths, give);
@@ -451,6 +456,21 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         .filter(|o| on_land(o.home) || steps(w, o.home, capital) <= 1)
         .min_by_key(|o| (steps(w, o.home, capital), o.id))
         .map(|o| (o.id, o.home, o.people * super::fight::might(o).1));
+    let at_capital = threat.is_some_and(|t| steps(w, t.1, capital) <= 1);
+    if !at_capital {
+        if let Some(g) = super::ai_clans::defend(w, civ, id, strength) {
+            if here == g.home {
+                return hold(
+                    w,
+                    civ,
+                    id,
+                    give,
+                    format!("stands on its clans' home at {} against a rival army", w.at(g.home)),
+                );
+            }
+            return go(w, give, g.home, format!("marches to defend its clans' home at {}", w.at(g.home)));
+        }
+    }
     if let Some((foe, at, theirs)) = threat {
         if strength > PLAN.edge * theirs {
             return go(w, give, at, format!("marches on the rival army at {}: it outweighs it", w.at(at)));
@@ -488,6 +508,19 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     let on_capital = civs::alive(w).any(|o| o.id != civ && (o.capital == here || Some(o.capital) == dest));
     if on_capital {
         return go(w, give, home, "it no longer outweighs the capital: it pulls back".to_string());
+    }
+
+    // 3b. Win a clan: march to the best home and stand there through the turn ends that win it.
+    if let Some(g) = super::ai_clans::take(w, civ, id, strength, party) {
+        if here == g.home {
+            let text =
+                format!("holds the clan home at {} until its people are won ({:.0} there)", w.at(g.home), g.people);
+            return hold(w, civ, id, give, text);
+        }
+        if !packed && home_ground && dest != Some(g.home) {
+            return fill(w, give);
+        }
+        return go(w, give, g.home, format!("marches to win the clans at {} ({:.0} people)", w.at(g.home), g.people));
     }
 
     // 4. Hurt the nearest rival.
@@ -593,6 +626,16 @@ fn cut(w: &mut World, civ: u32, id: u32, foe: u32, give: Give) {
     if zone_of(u.home, &tiles) != u.actor.territory && zone_ok(w, u, &tiles).is_ok() {
         w.note(id, "stands across a rival army's line".to_string());
         let _ = give(w, civ, Decision::Order(Order::Zone { unit: id, tiles }));
+    }
+}
+
+/// Army `id` stays on its tile: a march under way is called off to here.
+fn hold(w: &mut World, civ: u32, id: u32, give: Give, why: String) {
+    let Some(u) = w.units.get(&id) else { return };
+    let (here, dest) = (u.home, u.dest());
+    w.note(id, why);
+    if dest.is_some() {
+        let _ = give(w, civ, Decision::Order(Order::Move { unit: id, to: here }));
     }
 }
 

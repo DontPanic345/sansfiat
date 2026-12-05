@@ -67,3 +67,4 @@ player has, shows what changed and why, and stays out of the map's way.
 6. Close in, a clan is drawn as it lives: a tent while it gathers, a hearth once settled, walkers the turn it comes to its home, its cloth in its civ's colour (pale for a clan of no civ) and an unaligned clan's leaning a disc on the ground under it; zoomed out to where the tents would crowd, it keeps its circle. The model's states are what the map tells apart, and no more. (#444)
 
 ---
+7. The Reach line names the soonest clan home an army of the civ's can win, with the turn ends it takes there, in place of a claim (4); a clan's panel names its civ, and a clan freed this turn names who freed it, telling the freer one more turn makes it theirs. The feed says a clan came by army, gifts or trade (2). (#547)

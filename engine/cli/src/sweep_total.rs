@@ -93,7 +93,6 @@ pub(crate) struct TotalLand {
 pub(crate) struct TotalStanding {
     pub(crate) top_200: f64,
     pub(crate) aligned_200: f64,
-    pub(crate) on_land_200: f64,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -121,8 +120,8 @@ pub(crate) struct TotalMotion {
     pub(crate) land_changed: u32,
     pub(crate) clans_left: u32,
     pub(crate) clans_joined: u32,
-    pub(crate) land_joins: u32,
-    pub(crate) land_wait: u32,
+    pub(crate) army_wins: u32,
+    pub(crate) releases: u32,
     pub(crate) claim_taken: u32,
 }
 
@@ -168,8 +167,6 @@ pub(crate) fn total_economy(maps: &[MapJudged]) -> TotalEconomy {
 pub(crate) struct TotalSolo {
     pub(crate) civs: usize,
     pub(crate) gain: f64,
-    pub(crate) clans: f64,
-    pub(crate) land: f64,
     pub(crate) above: u32,
 }
 
@@ -244,8 +241,6 @@ pub(crate) fn total_solo(maps: &[MapJudged]) -> Option<TotalSolo> {
     Some(TotalSolo {
         civs: gains.len(),
         gain: mean(&gains.iter().map(|g| g.gain).collect::<Vec<_>>()),
-        clans: mean(&gains.iter().map(|g| g.clans).collect::<Vec<_>>()),
-        land: mean(&gains.iter().map(|g| g.land).collect::<Vec<_>>()),
         above: gains.iter().filter(|g| g.gain > JUDGE.solo_above).count() as u32,
     })
 }

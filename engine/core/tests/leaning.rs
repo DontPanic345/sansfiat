@@ -1,12 +1,14 @@
 mod common;
 
 use common::*;
+use std::collections::BTreeMap;
+
 use engine::clans::eat;
 use engine::data::*;
 use engine::events::By;
 use engine::leaning::{gift_leaning, lean};
 use engine::markets::trade;
-use engine::{civs, claim, stats, units, Action, Basket, Config, End, EventKind, Order, Phase, World};
+use engine::{civs, claim, units, Action, Basket, Config, End, EventKind, Order, Phase, World};
 
 /// Three civs founded by hand on the big world, in `Phase::Main`; the first civ's id and market.
 /// No clans, so no camp; the first civ's store holds the endowment (20 of good 1).
@@ -385,68 +387,66 @@ fn a_small_seed_runs_a_hundred_turns_past_the_pick_with_leanings_rising_and_a_fo
 }
 
 #[test]
-fn a_home_on_a_civs_land_makes_the_clan_that_civs_the_same_turn() {
+fn a_home_on_a_civs_land_is_not_enough_to_make_the_clan_that_civs() {
     let (mut w, civ, _) = scene();
     let (on, off) = (at_big(-5, 1), at_big(-4, 2));
     hold_land(&mut w, civ, &[on]);
     let a = put(&mut w, &[on], 6.0);
     let b = put(&mut w, &[off], 6.0);
     lean(&mut w);
-    assert_eq!(w.clans[&a].civ, Some(civ), "on its land: the civ's, with no leaning to wait for");
-    assert_eq!(w.clans[&a].leaning.get(&civ), Some(&LEANING.join));
+    assert_eq!(w.clans[&a].civ, None, "on its civ's land it stays unaligned: an army or a lean joins it");
+    assert!(w.clans[&a].leaning.is_empty());
     assert_eq!(w.clans[&b].civ, None, "off its land: unaligned, and leaning to nobody");
     assert!(w.clans[&b].leaning.is_empty());
-    let joined: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClanJoined).collect();
-    assert_eq!(joined.len(), 1);
-    assert_eq!((joined[0].clan, joined[0].civ, joined[0].by), (Some(a), Some(civ), Some(By::Land)));
-    let name = w.civs[&civ].name.clone();
-    assert_eq!(joined[0].text(&w), format!("Clan {a} joins {name}: its home is on {name}'s land"));
-    assert_eq!(w.civs[&civ].joined, 1);
+    assert!(w.events.iter().all(|e| e.kind != EventKind::ClanJoined), "no join without a lean or an army");
 }
 
 #[test]
-fn a_claim_order_over_a_clans_home_makes_it_the_civs_at_once_and_it_pays_the_levy() {
+fn a_claim_order_over_a_clans_home_is_not_a_win_and_an_army_on_the_home_is() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     let (cap, mid) = (w.civs[&red].capital, w.civs[&red].market);
     let home = at_big(-3, 0);
     let k = visitor(&mut w, mid, home, 6.0, [4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]);
-    let before = stats::standing(&w)[&red];
     w.civs.get_mut(&red).unwrap().store = [0.0; N];
     civs::levy(&mut w, mid);
     assert_eq!(w.clans[&k].basket[0], 4.0, "an unaligned clan off the land pays nothing");
     w.act(led_order(&w, Order::Claim { tiles: vec![cap, at_big(-4, 0), home] })).unwrap();
-    assert_eq!(w.clans[&k].civ, Some(red), "the order alone makes it Red's");
-    assert!(
-        stats::standing(&w)[&red] > before,
-        "and it counts to Red's Standing: {} from {before}, claim {:?}",
-        stats::standing(&w)[&red],
-        w.civs[&red].claim
-    );
+    assert_eq!(w.clans[&k].civ, None, "the claim alone does not make it Red's");
+    put_camp(&mut w, red, home);
+    w.events.clear();
+    engine::leaning::army::win(&mut w);
+    assert_eq!(w.clans[&k].civ, Some(red), "Red's army alone on its home wins it");
+    assert!(w.events.iter().any(|e| e.kind == EventKind::ClanJoined && e.by == Some(By::Army)));
     civs::levy(&mut w, mid);
     assert!((w.clans[&k].basket[0] - 4.0 * (1.0 - CIV.levy)).abs() < 1e-9, "it pays the levy");
     assert!(units::givers(&w, red).contains(&k), "and Red can raise from it");
 }
 
 #[test]
-fn a_clan_whose_home_tile_is_taken_changes_civ_with_the_tile() {
+fn a_rival_clan_whose_home_tile_is_taken_is_freed_by_the_army_that_takes_it() {
     let (mut w, ids, _) = led();
     let (red, blue) = (ids[0], ids[1]);
     hold_land(&mut w, blue, &(-2..=4).map(|q| at_big(q, 0)).collect::<Vec<_>>());
     w.order(red, Order::Claim { tiles: vec![at_big(-4, 0), at_big(-3, 0)] }).unwrap();
     let k = put(&mut w, &[at_big(-3, 0)], 6.0);
-    lean(&mut w);
-    assert_eq!(w.clans[&k].civ, Some(red));
+    w.clans.get_mut(&k).unwrap().civ = Some(red);
+    w.clans.get_mut(&k).unwrap().leaning = BTreeMap::from([(red, LEANING.join)]);
     put_camp(&mut w, blue, at_big(-3, 0));
     w.events.clear();
     claim::step(&mut w);
+    engine::leaning::army::win(&mut w);
     assert_eq!(claim::tile_civ(&w, at_big(-3, 0)), Some(blue), "the tile joins Blue's land");
-    assert_eq!(w.clans[&k].civ, Some(blue), "and the clan is Blue's with it");
-    let left: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClanLeft).collect();
-    assert_eq!(left.len(), 1);
-    assert_eq!((left[0].civ, left[0].other, left[0].by), (Some(red), Some(blue), Some(By::Land)));
+    assert_eq!(
+        w.clans[&k].civ, None,
+        "the clan is freed: no civ holds it, and the tile's land alone does not make it Blue's"
+    );
+    let freed: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClanFreed).collect();
+    assert_eq!(freed.len(), 1);
+    assert_eq!((freed[0].clan, freed[0].civ, freed[0].other), (Some(k), Some(red), Some(blue)));
+    assert_eq!(w.clans[&k].freed, Some(engine::leaning::army::Freed { by: blue, from: red, turn: w.turn }));
     let (old, new) = (w.civs[&red].name.clone(), w.civs[&blue].name.clone());
-    assert_eq!(left[0].text(&w), format!("Clan {k} leaves {old} for {new}: its home is on {new}'s land"));
+    assert_eq!(freed[0].text(&w), format!("Clan {k} is freed from {old} by {new}'s army at {}", w.at(at_big(-3, 0))));
 }
 
 #[test]
@@ -457,6 +457,8 @@ fn a_clan_on_its_civs_land_never_leaves_and_one_whose_tile_is_nobodys_stays_unti
     let home = at_big(-4, 0);
     w.order(red, Order::Claim { tiles: vec![home] }).unwrap();
     let k = put(&mut w, &[home], 6.0);
+    w.clans.get_mut(&k).unwrap().civ = Some(red);
+    w.clans.get_mut(&k).unwrap().leaning = BTreeMap::from([(red, LEANING.join)]);
     lean(&mut w);
     assert_eq!(w.clans[&k].civ, Some(red));
     // Drawn hard to Blue, on Red's land: it stays.

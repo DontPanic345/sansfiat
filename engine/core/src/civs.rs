@@ -444,21 +444,25 @@ pub fn is_civ_clan(w: &World, id: u32) -> bool {
     w.clans.get(&id).and_then(|c| c.civ).and_then(|civ| w.civs.get(&civ)).is_some_and(|c| c.clan == id)
 }
 
-/// A civ whose own clan is gone (merged, died) passes it to its biggest clan (ties to the lower
-/// id); the capital stays.
-fn repair(w: &mut World) {
+/// `civ`'s own clan: its designated clan while that clan is still `civ`'s, else its biggest aligned
+/// clan (ties to the lower id). `None` with no aligned clan. The capital stays where it is.
+pub fn own_clan(w: &World, civ: u32) -> Option<u32> {
+    let own = w.civs.get(&civ)?.clan;
+    if w.clans.get(&own).is_some_and(|c| c.civ == Some(civ)) {
+        return Some(own);
+    }
+    w.clans
+        .values()
+        .filter(|c| c.civ == Some(civ))
+        .min_by(|a, b| b.people.total_cmp(&a.people).then(a.id.cmp(&b.id)))
+        .map(|c| c.id)
+}
+
+/// Each civ's own clan is `own_clan`: a designated clan a rival or nobody holds passes on.
+pub(crate) fn repair(w: &mut World) {
     let ids: Vec<u32> = alive(w).map(|c| c.id).collect();
     for id in ids {
-        if w.clans.contains_key(&w.civs[&id].clan) {
-            continue;
-        }
-        let best = w
-            .clans
-            .values()
-            .filter(|c| c.civ == Some(id))
-            .min_by(|a, b| b.people.total_cmp(&a.people).then(a.id.cmp(&b.id)))
-            .map(|c| c.id);
-        if let Some(clan) = best {
+        if let Some(clan) = own_clan(w, id) {
             w.civs.get_mut(&id).unwrap().clan = clan;
         }
     }

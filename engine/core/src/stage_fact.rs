@@ -11,6 +11,8 @@ use crate::stage::TileRef;
 use crate::units::{self, Doing, Unit};
 use crate::{claim, settle, EventKind, World};
 
+mod standing;
+
 /// A comparison with a number: every bound given must hold (`{"gt": 2, "lt": 8}` is a band). `eq`
 /// holds within 1e-6. A comparison needs at least one bound.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -212,6 +214,12 @@ pub enum Fact {
     ClanCiv {
         at: TileRef,
         civ: Option<usize>,
+    },
+    /// The civ's Standing (`stats::standing`) meets the comparison.
+    Standing {
+        civ: usize,
+        #[serde(flatten)]
+        cmp: Cmp,
     },
     ClanPeople {
         at: TileRef,
@@ -468,6 +476,7 @@ impl Reader<'_> {
                 Some(k) => cmp.holds(k.people)?,
                 None => false,
             },
+            Fact::Standing { civ, cmp } => cmp.holds(standing::share(w, self.civ(*civ)?))?,
             Fact::ClanHarvested { at } => self.clan(at, w)?.is_some_and(|k| total(&k.harvest) > 1e-9),
             Fact::Events { kind, civ, other, at, clan, amount, this_turn, cmp } => {
                 let civ = self.opt_civ(*civ)?;
@@ -479,7 +488,8 @@ impl Reader<'_> {
                 };
                 let mut n = 0;
                 for e in w.events.iter().filter(|e| e.kind == *kind) {
-                    let ok = (!this_turn || e.turn == w.turn)
+                    // The turn just completed: `Run::step` has ended it and advanced `w.turn`.
+                    let ok = (!this_turn || e.turn + 1 == w.turn)
                         && civ.is_none_or(|c| e.civ == Some(c))
                         && other.is_none_or(|c| e.other == Some(c))
                         && at.is_none_or(|t| e.tile == t)
@@ -572,6 +582,7 @@ impl Reader<'_> {
             Fact::ClanCiv { at: t, civ: Some(k) } => format!("the clan at {} is {}'s", at(t), self.civ_name(*k, w)),
             Fact::ClanCiv { at: t, civ: None } => format!("the clan at {} is unaligned", at(t)),
             Fact::ClanPeople { at: t, cmp } => format!("the clan at {} has {} people", at(t), cmp.words()),
+            Fact::Standing { civ, cmp } => standing::words(&self.civ_name(*civ, w), cmp),
             Fact::ClanHarvested { at: t } => format!("the clan at {} harvested", at(t)),
             Fact::Events { kind, civ, other, at: t, clan, amount, this_turn, cmp } => {
                 let name = serde_json::to_value(kind).ok().and_then(|v| v.as_str().map(String::from));

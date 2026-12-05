@@ -1,7 +1,7 @@
 //! The scripted game: two equal worlds led by two `Lead`s end equal, and the log holds the orders
 //! the script gives.
 
-use engine::script::Lead;
+use engine::script::{Lead, Reach};
 use engine::{Action, Config, Order, Phase, World};
 
 /// The small map at its pick: the pre-game ended, no civ chosen yet.
@@ -50,4 +50,29 @@ fn the_script_logs_the_orders_it_gives() {
     assert!(orders.iter().any(|o| matches!(o, Order::Disband { .. })), "a Disband");
     assert!(w.log.iter().any(|a| matches!(a, Action::SetGift { .. })), "a SetGift");
     assert!(w.log.iter().any(|a| matches!(a, Action::SetKeep { .. })), "a SetKeep");
+}
+
+/// The Reach player's reinforcement preference: its first raise starts an army at the capital, and
+/// each later one goes into an army it already has (the M5 script's first offer into an army).
+#[test]
+fn the_reach_player_reinforces_an_army_before_it_raises_another() {
+    let mut w = small();
+    let first = *w.civs.keys().next().expect("a civ");
+    w.act(Action::ChooseCiv { civ: Some(first) }).expect("a civ can be led at the pick");
+    let mut reach = Reach::default();
+    for _ in 0..40 {
+        reach.orders(&mut w);
+        w.act(Action::EndTurn).expect("ending a turn is allowed once the orders are given");
+    }
+    let raises: Vec<Option<u32>> = w
+        .log
+        .iter()
+        .filter_map(|a| match a {
+            Action::Order { order: Order::Raise { into, .. }, .. } => Some(*into),
+            _ => None,
+        })
+        .collect();
+    assert!(raises.len() >= 2, "the player raised {} times in 40 turns", raises.len());
+    assert_eq!(raises[0], None, "the first raise starts an army at the capital: {raises:?}");
+    assert!(raises[1..].iter().all(Option::is_some), "every later raise goes into an army: {raises:?}");
 }

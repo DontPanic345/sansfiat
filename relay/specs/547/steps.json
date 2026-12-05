@@ -1,0 +1,45 @@
+[
+  {
+    "id": "build-1",
+    "title": "Port the measured Reach player and report four end results per civ",
+    "part": "easel",
+    "model": "haiku",
+    "effort": "high",
+    "points": 4,
+    "why": "Open 0, New 1, Miss 3, Reach 0. Spec-review measured the exact order stream on all three named maps. The multi-view reader and result-turn lookup have exact oracles. The real-map replay catches a stale offer missed by a short test. Rescored the settled CLI and player work to Haiku high. About 7 files and 330 lines including the player and data, sweep assembly, led rows, small regression and control table, plus the main sweep with a floor."
+  },
+  {
+    "id": "build-2",
+    "title": "Resolve every clan at its home, count its people, and stage both outcomes",
+    "part": "easel",
+    "model": "haiku",
+    "effort": "high",
+    "points": 4,
+    "why": "Open 0, New 1, Miss 1, Reach 2. The transition table, competing market joins, stage layouts, score range and real opening are settled. Existing join, stage, judge and repair code supply the patterns. Core and stage regressions catch rule mistakes. Haiku high handles the cross-cutting but specified work. About 28 files and 1050 lines including two JSON stages and their generator, facts, rule and judge, replay and page pins, replaced tests, engine map and rule.md. The canvas owns the long rule-only sweep."
+  },
+  {
+    "id": "build-3",
+    "title": "Show the clan's civ and the warrior's next turn in Reach, inspect and play",
+    "part": "easel",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 3,
+    "why": "Open 0, New 1, Miss 1, Reach 1. The same measured encounter supplies the state, words, actionable order and expiry. A staged page press and CLI/inspect tests check the player-facing data. The canvas holds editorial judgement in real play. Rescored the settled views to Haiku medium. About 13 files and 510 lines including outlook, text and panel modules, the inspect correction, a possible clan panel move counted twice, page script, existing view pins, views.md and shots."
+  },
+  {
+    "id": "build-4",
+    "title": "Play the planner's attack and defence on real maps and measure the piece",
+    "part": "canvas",
+    "model": "opus",
+    "effort": "low",
+    "points": 10,
+    "why": "Open 4, New 1, Miss 3, Reach 2. Priorities and numbers compete with feeding an army and defending a capital. Only actual orders, outcomes and the matched retro games show whether the decisions work. Opus low holds the open planner and page work together and may revise the easels. About 8 files and 650 lines including extracted or new clan planning (moves counted twice), data, choice tests, pins, engine map, evidence and shots, plus the rule-only sweep and final sweep with a floor."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "Read the three sweeps, evidence and play result. Run both stage proofs and the page script, play the real Red opening, inspect a clan on successive turns and an AI defence, and give the merge verdict in Standing and doubt against current main. Append superseding design decisions and report the page result."
+  }
+]

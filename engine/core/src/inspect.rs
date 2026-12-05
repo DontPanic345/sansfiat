@@ -64,7 +64,7 @@ fn subject(w: &World, id: u32) -> Option<Value> {
         let civ = w.civs.get(&u.civ).map(|c| c.name.clone());
         (u.kind().name(), u.actor.home, json!(u), json!({ "civ": u.civ, "civName": civ }))
     } else if let Some(c) = w.clans.get(&id) {
-        ("clan", c.actor.home, json!(c), json!({ "civ": civs::tile_civ(w, c.actor.home) }))
+        ("clan", c.actor.home, json!(c), clan_extra(w, c))
     } else if let Some(c) = w.civs.get(&id) {
         let units: Vec<u32> = w.units.values().filter(|u| u.civ == id).map(|u| u.id).collect();
         ("civ", c.capital, json!(c), json!({ "name": c.name, "units": units }))
@@ -79,6 +79,21 @@ fn subject(w: &World, id: u32) -> Option<Value> {
     v["notes"] = notes(w, id);
     v["events"] = events(w, |e| [e.clan, e.market, e.other, e.civ, e.unit].contains(&Some(id)));
     Some(v)
+}
+
+/// A clan's allegiance beside its state: its civ (by army, market or founding, never the tile), the
+/// land's civ on its home, and its freed provenance, with whether the release is this turn's
+/// (`freed.turn + 1 == turn`, the turn just ended). A mismatch with the land is shown, not inferred.
+fn clan_extra(w: &World, c: &crate::clans::Clan) -> Value {
+    let land = civs::tile_civ(w, c.actor.home);
+    let fresh = c.freed.is_some_and(|f| f.turn + 1 == w.turn);
+    json!({
+        "civ": c.civ,
+        "landCiv": land,
+        "landMatches": land == c.civ,
+        "freed": c.freed,
+        "freshRelease": fresh,
+    })
 }
 
 /// A tile: its state, what stands on it, whose it is, and the events on it.

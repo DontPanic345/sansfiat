@@ -8,7 +8,7 @@ use serde::Serialize;
 
 use crate::civs::{alive, tile_civ};
 use crate::data::{JUDGE, TERRAIN, UNIT};
-use crate::events::EventKind;
+use crate::events::{By, EventKind};
 use crate::judge_fields::Fields;
 use crate::judge_ring::Supply;
 pub use crate::judge_scores::*;
@@ -137,16 +137,13 @@ pub struct Watch {
     clans_left: u32,
     clans_joined: u32,
     /// Each clan whose home is on the land of a civ it isn't of: that civ, and the turn it came to be so.
-    on_land: BTreeMap<u32, (u32, u32)>,
-    /// Clans that came to a civ with their home on its land, and the turns they had waited there.
-    land_joins: u32,
-    land_wait: u32,
+    /// Clans an army won (`By::Army`), and clans armies freed from a rival (`ClanFreed`).
+    army_wins: u32,
+    releases: u32,
     /// Tiles of claims lost to a rival's unit (`ClaimTaken`).
     claim_taken: u32,
     /// Capitals taken after the pick (`CapitalFell`).
     capitals_fallen: u32,
-    /// Each civ's Standing in its parts at +200.
-    parts_200: Option<BTreeMap<u32, stats::Parts>>,
     /// Each civ's land at +200.
     civs_200: Vec<CivLand>,
     economy: Economy,
@@ -190,12 +187,10 @@ impl Watch {
             event_mark: w.events.len(),
             clans_left: 0,
             clans_joined: 0,
-            on_land: BTreeMap::new(),
-            land_joins: 0,
-            land_wait: 0,
+            army_wins: 0,
+            releases: 0,
             claim_taken: 0,
             capitals_fallen: 0,
-            parts_200: None,
             civs_200: Vec::new(),
             economy: Economy::default(),
             supply: Supply::pick(w),
@@ -234,18 +229,6 @@ impl Watch {
                 }
             }
         }
-        let mut on_land = BTreeMap::new();
-        for (&id, k) in &w.clans {
-            let Some(civ) = tile_civ(w, k.home) else { continue };
-            let since = self.on_land.get(&id).filter(|&&(c, _)| c == civ).map(|&(_, t)| t);
-            if k.civ != Some(civ) {
-                on_land.insert(id, (civ, since.unwrap_or(w.turn)));
-            } else if self.clan_civ.get(&id).is_some_and(|&was| was != Some(civ)) {
-                self.land_joins += 1;
-                self.land_wait += since.map_or(0, |t| w.turn - t);
-            }
-        }
-        self.on_land = on_land;
         self.clan_civ = clan_civs(w);
 
         let land = land_civs(w);
@@ -255,7 +238,11 @@ impl Watch {
         for e in &w.events[self.event_mark..] {
             match e.kind {
                 EventKind::ClanLeft => self.clans_left += 1,
-                EventKind::ClanJoined => self.clans_joined += 1,
+                EventKind::ClanJoined => {
+                    self.clans_joined += 1;
+                    self.army_wins += u32::from(e.by == Some(By::Army));
+                }
+                EventKind::ClanFreed => self.releases += 1,
                 EventKind::ClaimTaken => self.claim_taken += e.amount.unwrap_or(0.0) as u32,
                 EventKind::CapitalFell => self.capitals_fallen += 1,
                 _ => {}
@@ -305,7 +292,6 @@ impl Watch {
         self.festival = festival;
         if now == 200 {
             self.trails_200 = Some(stats::trails(w));
-            self.parts_200 = Some(stats::standing_parts(w));
             self.civs_200 = civ_lands(w);
             self.supply.at_200(w);
         }
@@ -390,7 +376,6 @@ impl Watch {
         let share = |offset: u32| at(offset).map(|s| s.values().sum::<f64>());
         let top = |offset: u32| at(offset).map(|s| s.values().copied().fold(0.0, f64::max));
         let (lowest, highest) = self.spread_range();
-        let parts = self.parts_200.as_ref();
         Scores {
             standing: StandingScores {
                 civs: at(0)
@@ -400,15 +385,12 @@ impl Watch {
                                 id,
                                 at_100: at(100).and_then(|m| m.get(&id).copied()),
                                 at_200: at(200).and_then(|m| m.get(&id).copied()),
-                                clans_200: parts.and_then(|p| p.get(&id)).map(|p| p.clans),
-                                land_200: parts.and_then(|p| p.get(&id)).map(|p| p.land),
                             })
                             .collect()
                     })
                     .unwrap_or_default(),
                 top_200: top(200),
                 aligned_200: share(200),
-                on_land_200: parts.map(|p| p.values().map(|p| p.land).sum()),
             },
             doubt: DoubtScores {
                 lead_changes: self.lead_changes,
@@ -425,8 +407,8 @@ impl Watch {
                 land_changed: self.land_changed,
                 clans_left: self.clans_left,
                 clans_joined: self.clans_joined,
-                land_joins: self.land_joins,
-                land_wait: self.land_wait,
+                army_wins: self.army_wins,
+                releases: self.releases,
                 claim_taken: self.claim_taken,
             },
             land: LandScores {

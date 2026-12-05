@@ -254,3 +254,25 @@ pub const FIGHT: FightRules = FightRules {
            and a party of 2-3 still lasts its contested turns; a beaten stack retreats a step and starves \
            or surrenders at surrender 3 (the stack's and surrender story's armies both do).",
 };
+
+/// How the planner weighs clan homes (`units::ai_clans`).
+pub struct HomeRules {
+    /// Hex steps: a rival army this near a home of the civ's clans sends an army to stand on it.
+    pub danger: i32,
+    /// A rival's people at a home weigh this many times an unaligned clan's: winning them also takes
+    /// them from the rival's Standing.
+    pub rival: f64,
+    /// Turns' walk: the farthest home a party, which lives off the land, goes to win.
+    pub party_walk: u32,
+    pub note: &'static str,
+}
+
+pub const HOMES: HomeRules = HomeRules {
+    danger: 1,
+    rival: 2.0,
+    party_walk: 6,
+    note: "Tried on the seven retro maps against the rule-only planner (relay/specs/547/evidence.md). danger 1: \
+           a rival beside the home steps onto it next turn; at 2 posted armies kept each other home and \
+           clans joined fell from 155 to 104. party_walk 6: an unbounded party walked off and starved. rival 2: a rival's clan moves the gap between the two civs twice, \
+           which pays for its second turn end.",
+};

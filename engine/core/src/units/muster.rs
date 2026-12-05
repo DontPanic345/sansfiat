@@ -107,15 +107,7 @@ pub fn can_raise(w: &World, civ: u32, n: u32, store: usize) -> Result<Vec<u32>, 
 
 /// The clan a disbanded warrior goes to: the civ's own, else its biggest.
 fn home_clan(w: &World, civ: u32) -> Option<u32> {
-    let own = w.civs.get(&civ)?.clan;
-    if w.clans.contains_key(&own) {
-        return Some(own);
-    }
-    w.clans
-        .values()
-        .filter(|c| c.civ == Some(civ))
-        .min_by(|a, b| b.people.total_cmp(&a.people).then(a.id.cmp(&b.id)))
-        .map(|c| c.id)
+    crate::civs::own_clan(w, civ)
 }
 
 /// Adds `k` people of `fighter` (each with the pack share taken from the store) to `civ`'s army

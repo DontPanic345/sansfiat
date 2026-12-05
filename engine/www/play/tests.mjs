@@ -41,6 +41,8 @@ const NAMES = [
   'army-takes-and-cuts-a-claim',
   'settlement-founded-and-fed',
   'line-finds-another-store',
+  'army-wins-a-clan',
+  'nobody-wins-a-shared-home',
 ];
 const TEST = 'ring-starves-an-army';
 // The ring's surrender hold: by turn 9.

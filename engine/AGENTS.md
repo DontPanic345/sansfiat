@@ -25,13 +25,13 @@ node www/shots.mjs --units|--clans|--places DIR  # those views: exit 1 unless ea
 node www/shots-probe.mjs --hits|--pop|--overlays|--layers|--pan|--shift  # the map probes; --hits, --pop exit 1
 ```
 
-`cargo test` runs optimised: whole pre-games are too slow otherwise.
+`cargo test` runs optimised: pre-games are too slow otherwise.
 
 ## Layout
 
 | Folder | What it holds |
 | --- | --- |
-| `core/src/` | The world and its systems, in the order a turn runs them: `world.rs` first (`World`, the `TURN` steps, `act`, `run`, `save`, `SAVE_VERSION`), then `land.rs`, `clans.rs` (move, harvest, eat; `homes.rs`, `fields.rs`, `dividing.rs` beneath), `markets.rs` and `market.rs` (festivals and barter), `exchange.rs` (an army's line to a market, its pay and its stall, `Config.exchange` the control) and `lots.rs`, `settle.rs`, `settling.rs` (a clan's settled state: a reading), `leaning.rs`, `civs.rs`, `units/`, `claim.rs`, and `pregame.rs` and `over.rs` (the end). `actors.rs` is what every actor does (`spoil`, `eat`, `walk_cost`, `carry`); `map.rs` makes the ground; `orders.rs` takes orders; `stats.rs` makes the digests; `judge*.rs` score a game and never change it, nor does `inspect.rs`; `stage*.rs` and `maptext.rs` build a staged world. |
+| `core/src/` | The world and its systems, in the order a turn runs them: `world.rs` first (`World`, the `TURN` steps, `act`, `run`, `save`, `SAVE_VERSION`), then `land.rs`, `clans.rs` (move, harvest, eat; `homes.rs`, `fields.rs`, `dividing.rs` beneath), `markets.rs` and `market.rs` (festivals and barter), `exchange.rs` (an army's line to a market, its pay and its stall, `Config.exchange` the control) and `lots.rs`, `settle.rs`, `settling.rs` (a clan's settled state: a reading), `leaning.rs` and `leaning/army.rs`, `civs.rs`, `units/`, `claim.rs`, and `pregame.rs` and `over.rs` (the end). `actors.rs` is what every actor does (`spoil`, `eat`, `walk_cost`, `carry`); `map.rs` makes the ground; `orders.rs` takes orders; `stats.rs` makes the digests; `judge*.rs` score a game and never change it, nor does `inspect.rs`; `stage*.rs` and `maptext.rs` build a staged world. |
 | `core/src/data/` | Every rule's number and `Config`, one file a system (`goods.rs`, `map.rs`, `clans.rs`, `civs.rs`, `units.rs`, `game.rs`), each in days (`DAY`), food, turns, people or a share; tune here first. `mod.rs` re-exports them all. |
 | `core/src/units/` | Armies and scouts: `ai.rs` (the planner, which the `ai` step runs), `camp.rs` (an army's turn and zone), `line.rs` (paths, cuts, `ring`), `forage.rs` (what a unit eats), `muster.rs`, `search.rs` (the route search), `paths.rs` (the turn's cached paths and reach), `scout.rs`, `fight.rs`. |
 | `core/stage/` | Stage tests as data, one JSON file each (a `StageSpec`, its orders and holds, which read facts on armies, lines, tiles, stores, capitals, clans and events, in `core/src/stage_fact.rs`), listed in `core/src/stage_test.rs`'s `LIST`; `Run` plays one a turn at a time. |
@@ -64,4 +64,4 @@ node www/shots-probe.mjs --hits|--pop|--overlays|--layers|--pan|--shift  # the m
   give the same digest every turn (`./cross-build.sh`).
 - `clear` conserves every good exactly.
 - `wasm-bindgen` is pinned to the installed `wasm-bindgen-cli`.
-- This file stays under 8 KB; `check.sh` holds it there.
+- Under 8 KB: `check.sh` holds it.
