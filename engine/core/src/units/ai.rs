@@ -379,7 +379,8 @@ fn defence_at(w: &World, civ: u32, tile: usize) -> f64 {
 /// What the army is for this turn, the first that applies:
 /// 1. **Feed it.** Hungry, or its line cut by a rival: it marches home, to the store its line ends
 ///    at (the capital with no line), through whoever stands in
-///    the way. It leaves its own land only with `PLAN.packed` of its pack; off it with under
+///    the way. It leaves its own land only with `PLAN.packed` of its pack, or with what it has over
+///    `PLAN.low` turns when its store can't fill it; off it with under
 ///    `PLAN.low` turns in its pack it halts and lives off the tile (foraging, or pillaging a
 ///    rival's), and marches home once the tile is bare.
 /// 2. **Hold the land.** A rival army on its civ's land or beside it: it marches onto it
@@ -433,8 +434,12 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         };
         return go(w, give, home, why.to_string());
     }
-    // An army sets out with its pack full: on its own land it waits for it.
-    let packed = total(&u.store) + EPS >= PLAN.packed * pack_cap(people);
+    // An army sets out with its pack full: on its own land it waits for it. At its store it waits only
+    // for food the store holds: one that can't fill the pack sets out with what it has, if that's
+    // more than `PLAN.low` turns.
+    let (pack, full) = (total(&u.store), PLAN.packed * pack_cap(people));
+    let stocked = settle::store(w, civ, home).map_or(0.0, total) + pack + EPS >= full;
+    let packed = pack + EPS >= full || (here == home && !stocked && !low);
     let party = people <= PLAN.party + EPS;
     if !w.config.fight {
         return stand(w, civ, id, paths, give);
@@ -512,7 +517,7 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
                 format!("holds the clan home at {} until its people are won ({:.0} there)", w.at(g.home), g.people);
             return hold(w, civ, id, give, text);
         }
-        if !packed && home_ground {
+        if !packed && home_ground && dest != Some(g.home) {
             return fill(w, give);
         }
         return go(w, give, g.home, format!("marches to win the clans at {} ({:.0} people)", w.at(g.home), g.people));

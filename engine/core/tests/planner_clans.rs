@@ -55,3 +55,22 @@ fn an_army_stands_on_its_clans_home_against_a_rival() {
     let army = units::camp(&w, ids[0]).unwrap().id;
     assert!(moves(&mut w, ids[0]).contains(&(army, home)));
 }
+
+#[test]
+fn an_army_whose_store_cannot_fill_its_pack_sets_out_with_what_it_has() {
+    let (mut w, ids, clans) = three();
+    w.act(Action::ChooseCiv { civ: None }).unwrap();
+    let home = at_big(-3, 0);
+    clan_at(&mut w, clans[0], home, None);
+    let army = units::camp(&w, ids[0]).unwrap().id;
+    let capital = w.civs[&ids[0]].capital;
+    let people = w.units[&army].people;
+    // Half a pack, more than the planner's low mark, and an empty store at the capital: waiting there
+    // fills nothing.
+    let u = w.units.get_mut(&army).unwrap();
+    u.actor.home = capital;
+    u.store = engine::Basket::default();
+    u.store[0] = units::pack_cap(people) / 2.0;
+    w.civs.get_mut(&ids[0]).unwrap().store = engine::Basket::default();
+    assert!(moves(&mut w, ids[0]).contains(&(army, home)));
+}
