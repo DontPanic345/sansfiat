@@ -25,7 +25,15 @@ The canvas can fix the comparison or the capture setup if real-map evidence expo
 
 - [The runner probe](probe.md) produces [a PNG](image-probe.png) from `codex exec` with
   the built-in tool. The image decodes and shows the requested cup. The build uses that
-  same generation route for a transparent sheet with the Boon Year study as reference.
+  same generation route, with the Boon Year study as reference.
+- The probe's file is RGB with an opaque pale ground. The tool may not return alpha, so
+  the build asks for a transparent sheet and, when the file comes back opaque, asks for
+  one flat background colour far from the earth palette and the civ colours (a pure
+  magenta, say), then mattes it. The committed `units.png` is the matted RGBA; the raw
+  generation and the matte script sit under `relay/specs/557/`, and the cut reads only
+  the committed RGBA. A pale or green ground is not keyed: a pale one leaves a halo on
+  forest and a green one a fringe on grass. Spec-review could not re-probe this, as
+  Codex is not signed in on a Claude runner.
 - The study's walkers have simple wraps, bundles, baskets and sandals in ochre, clay red
   and undyed cloth. Its woven containers, clay vessels and wooden tools fit the first
   agricultural societies of `docs/design/vision.md`. Use the silhouettes, earth pigments
@@ -50,13 +58,24 @@ The canvas can fix the comparison or the capture setup if real-map evidence expo
 - The army reads as a broad, upright figure with a round hide or wicker shield and a
   wooden spear with a stone point. The scout reads as a striding figure with a broad
   carried pack and a walking staff. Use simple woven or hide clothing, wood, plant fibre,
-  stone and leather. Keep clan colour in cloth, such as a wrap or banner. Keep shield faces,
-  skin, tools and weapons out of the tint mask. Avoid metal armour, steel weapons,
-  uniforms and elaborate heraldry.
-- The loop allows three candidate rounds total, including the first generation. An
+  stone and leather. Keep clan colour in cloth, such as a wrap, a sash, a pennant on the spear or staff,
+  or a shield face of dyed hide or cloth. Keep skin, wood, stone and bare wicker out of
+  the tint mask. Avoid metal armour, steel weapons, uniforms and elaborate heraldry.
+- The units take nothing from `actors.png`. #443's camp and scout carry the study's flag
+  as an `over` cut from `actor.flag`; the new cells drop it, and any banner the figures
+  carry is drawn on the generated sheet. `actor.camp`, `actor.scout` and `actor.flag`
+  leave `sources.js` once nothing cuts them; `place.flag` and `FLAG_CLOTH`, which the
+  capital uses, stay.
+- The cloth has to be broad. Spec-review measured #443's masks in the 96 × 96 cell: the
+  camp's cloth is 1398 pixels (shield face 789, flag 97, tunic 512) and the scout's 1071
+  (flag 200). On the page at `k=18` those give 136–138 and 113–128 tinted pixels, about one
+  for every 9–10 in the cell. A mask under about 1000 cloth pixels in the cell will miss
+  the 100-pixel bar; a tunic alone, like #443's camp without its shield and flag, gives
+  about 50.
+- The loop allows three generated images, the first generation and up to two edits. An
   image revision uses the preceding sheet as its edit target. Fix the failed measure
-  and preserve passing details. A cut or mask fix can be the next round on the same
-  sheet. Stop at the first full pass. At the cap, record what fails and stop the build
+  and preserve passing details. Cut, matte and mask-recipe fixes on the same image do
+  not use a round: they are deterministic and cost seconds. Stop at the first full pass. At the cap, record what fails and stop the build
   with a blocker and evidence. Ship only art that passes the critique.
 - Record CC0 1.0 Universal for rights Sans Fiat holds in the generated probe, the accepted
   unit sheet and the four unit cells cut from it. Name the generator, reference and paths.
@@ -130,3 +149,22 @@ and the page verdict in `critique.md`.
 
 None of the listed ideas concerns the art track or unit art. They stay with their
 gameplay systems.
+
+## Spec-review
+
+Spec-review checked the plan against the atlas code and the page on main:
+
+- `shots.mjs --units` on main passes every unit view up to `small2-camps-selected`, then
+  exits 1 with "no unit to select" at tile 257, as `control.md` says. The whole run takes
+  about a minute, so paired captures on main and the branch cost the canvas little.
+- The cloth counts under Decisions come from cutting #443's masks with and without the
+  flag and shield. They turned the old rule that kept shield faces out of the tint into
+  the broad-cloth rule: without the shield and flag the camp would miss the tint bar.
+- The probe's PNG is RGB, so the matte fallback is settled here rather than found by a
+  failed round. Codex isn't signed in on the spec-review runner, so whether the tool
+  returns alpha stays for the canvas's first generation.
+- The canvas rounds now count generated images only; recipe fixes are free.
+- `relay/vendors/codex.mjs` runs a step named in Codex's own names as it is, so
+  build-2's `astra` `medium` with `hold: only` reaches `gpt-6.2-astra` at medium.
+- `relay/specs/443/proto/compare-main.mjs` already compares every key by its own
+  rectangle with the four unit keys set apart; build-1 generalises it to two directories.
