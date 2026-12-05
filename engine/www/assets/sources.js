@@ -3,7 +3,7 @@
 import { CLAN, FRINGE, HEX_R, PLACE, TREE, UNIT } from './placeholders.js';
 
 /** Source studies, by name: repo paths, outside the site. */
-export const FILES = { terrain: 'docs/proposals/map-art/terrain.png', actors: 'docs/proposals/map-art/actors.png' };
+export const FILES = { terrain: 'docs/proposals/map-art/terrain.png', actors: 'docs/proposals/map-art/actors.png', units: 'docs/proposals/map-art/units.png' };
 
 /** A region: an explicit hex in a source file, in source px, and how it is cleaned. */
 export const REGIONS = {
@@ -163,23 +163,16 @@ const RUN = [[1040, 878], [1240, 878], [1240, 906], [1040, 906]];
 REGIONS['bank.left'] = { file: 'terrain', rect: [1040, 878, 200, 29], keep: RUN, key: 'bank', ground: [1102, 902], scale: BANK_SCALE, note: 'the shore bank, the level run\'s left part, turned to each edge' };
 REGIONS['bank.right'] = { ...REGIONS['bank.left'], ground: [1178, 902], note: 'the shore bank, the level run\'s right part, turned to each edge' };
 
-// The actors: the study's figures and banner on transparent ground (key `actor`). Each stands alone in its box, the
-// box with a margin of 3 px as its keep-polygon. A figure's ground point is its feet; the flag's is its pole's top,
-// so it hangs from the point it is set on.
-REGIONS['actor.camp'] = {
-  file: 'actors', rect: [580, 69, 135, 193], keep: [[580, 69], [715, 69], [715, 262], [580, 262]],
-  key: 'actor', ground: [645, 256], scale: 0.48,
-  note: "the round-shield spearman, standing: his feet at (645, 256), the spear's head at the box's top",
+// The source has faint alpha noise on the clear ground. The floor keeps the painted edges.
+REGIONS['unit.camp'] = {
+  file: 'units', rect: [152, 28, 600, 832], keep: [[152, 28], [752, 28], [752, 860], [152, 860]],
+  key: 'actor', ground: [405, 847], scale: 0.111, floor: 96,
+  note: 'the upright spearman behind his cloth-faced wicker shield',
 };
-REGIONS['actor.scout'] = {
-  file: 'actors', rect: [190, 104, 117, 155], keep: [[190, 104], [307, 104], [307, 259], [190, 259]],
-  key: 'actor', ground: [246, 253], scale: 0.6,
-  note: "the walker with a pack and a staff, standing: his feet at (246, 253), the staff's top at about (294, 149)",
-};
-REGIONS['actor.flag'] = {
-  file: 'actors', rect: [1357, 97, 110, 163], keep: [[1357, 97], [1467, 97], [1467, 260], [1357, 260]],
-  key: 'actor', ground: [1372, 106], scale: 0.2,
-  note: "the study's flag, its pole's top at (1372, 106): the cloth hangs to the right of the pole, the pole runs down past it",
+REGIONS['unit.scout'] = {
+  file: 'units', rect: [878, 98, 794, 748], keep: [[878, 98], [1672, 98], [1672, 846], [878, 846]],
+  key: 'actor', ground: [1274, 832], scale: 0.118, floor: 96,
+  note: 'the striding scout with a rolled pack, woven mantle and staff',
 };
 // The clans: the study's second row, each group on transparent ground (key `actor`). Each keep-polygon is its box with a
 // 3 px margin, less what the box holds that is not the group. `floor` 128 clears the row's soft fringe (alpha under 128).
@@ -328,33 +321,32 @@ for (const kind of FRINGE) {
   }
 }
 
-// The unit figures: the study's round-shield spearman (the camp) and walker (the scout), each standing 88 px tall with
-// its feet at the anchor (48, 92), and the study's flag cut small, its pole's top on the spear's shaft below the head
-// (the camp) or on the staff's top (the scout). A mask is its figure's spec with `cloth` and the `grey` op: the flag's
-// cloth, and for the camp the round shield's face (an ellipse in the study, 31 by 34 px about (675.5, 193.5)).
 const UNIT_ANCHOR = [UNIT.ax, UNIT.ay];
 const FLAG_CLOTH = [[1380, 132], [1394, 133], [1427, 132], [1429, 126], [1438, 124], [1451, 124], [1454, 130], [1454, 180], [1450, 184], [1446, 188], [1428, 191], [1421, 195], [1397, 195], [1380, 191]];
-const SHIELD_FACE = [[706.5, 193.5], [705.4, 202.3], [702.3, 210.5], [697.4, 217.5], [691, 222.9], [683.5, 226.3], [675.5, 227.5], [667.5, 226.3], [660, 222.9], [653.6, 217.5], [648.7, 210.5], [645.6, 202.3], [644.5, 193.5], [645.6, 184.7], [648.7, 176.5], [653.6, 169.5], [660, 164.1], [667.5, 160.7], [675.5, 159.5], [683.5, 160.7], [691, 164.1], [697.4, 169.5], [702.3, 176.5], [705.4, 184.7]];
-// The tunic: the study's ochre cloth, a polygon round the body (the skin, hair, boots, pack and gloves lie outside it), less the
-// outline's darkest pixels. Points are read off a 6x crop of each figure: its origin plus the crop's px over 6.
-const crop6 = (ox, oy, pts) => pts.map(([x, y]) => [ox + x / 6, oy + y / 6]);
-const lit = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b >= 60;
-const CAMP_TUNIC = { poly: crop6(580, 69, [[150, 560], [230, 490], [330, 480], [430, 540], [420, 640], [370, 700], [360, 930], [240, 930], [190, 880], [190, 780], [140, 770], [140, 590]]), where: lit };
-const SCOUT_BODY = { poly: crop6(190, 104, [[200, 340], [250, 290], [320, 285], [335, 360], [435, 360], [455, 335], [500, 325], [545, 420], [495, 475], [490, 580], [310, 580], [305, 430], [175, 420]]), where: lit };
-const SCOUT_SHORTS = { poly: crop6(190, 104, [[190, 590], [500, 590], [505, 710], [300, 715], [185, 690]]), where: lit };
-// The cloth's grey runs from this up to white: high, so the civ's colour stays bright under the art's shading.
 const GREY = { op: 'grey', lo: 190 };
-const CAMP_FLAG = { region: 'actor.flag', at: [25, 34] };
-const SCOUT_FLAG = { region: 'actor.flag', at: [75.5, 30] };
-CELLS['unit.camp'] = { region: 'actor.camp', over: [CAMP_FLAG], ops: [], anchor: UNIT_ANCHOR };
-CELLS['unit.camp.mask'] = { region: 'actor.camp', over: [CAMP_FLAG], cloth: { 'actor.camp': [SHIELD_FACE, CAMP_TUNIC], 'actor.flag': [FLAG_CLOTH] }, ops: [GREY], anchor: UNIT_ANCHOR };
-CELLS['unit.scout'] = { region: 'actor.scout', over: [SCOUT_FLAG], ops: [], anchor: UNIT_ANCHOR };
-CELLS['unit.scout.mask'] = { region: 'actor.scout', over: [SCOUT_FLAG], cloth: { 'actor.scout': [SCOUT_BODY, SCOUT_SHORTS], 'actor.flag': [FLAG_CLOTH] }, ops: [GREY], anchor: UNIT_ANCHOR };
+
+// Within the shield and wraps, the brick dye separates cloth from wicker, cord, skin and pack.
+const dye = (r, g, b) => g < 0.52 * r && b > 0.49 * g;
+const UNIT_CLOTH = {
+  camp: [
+    { poly: [[345, 483], [367, 322], [466, 214], [588, 190], [688, 215], [745, 337], [742, 540], [636, 677], [462, 685], [350, 610]], where: dye },
+    { poly: [[218, 543], [266, 364], [306, 375], [284, 212], [257, 193], [311, 150], [358, 160], [402, 232], [462, 264], [357, 390], [320, 567]], where: dye },
+  ],
+  scout: [
+    { poly: [[878, 541], [902, 408], [1103, 306], [1194, 310], [1277, 220], [1364, 178], [1429, 204], [1460, 266], [1529, 275], [1535, 336], [1432, 438], [1356, 463], [1305, 555], [1219, 638], [1198, 693], [1021, 624]], where: dye },
+  ],
+};
+for (const kind of ['camp', 'scout']) {
+  const region = `unit.${kind}`;
+  CELLS[region] = { region, ops: [], anchor: UNIT_ANCHOR };
+  CELLS[`${region}.mask`] = { region, cloth: { [region]: UNIT_CLOTH[kind] }, ops: [GREY], anchor: UNIT_ANCHOR };
+}
 
 // The clans' cloth, read off 4x crops of the study (source px): the hide's two flaps (the opening's dark, the poles and
 // the basket left out), the hearth's tent canvas (the poles, the man, the fire and the smoke left out), and the walkers'
 // tunics, dress and shawl and the child's tunic (skin, hair, packs, staff and boots left out, by `isCloth`).
 const CLAN_ANCHOR = [CLAN.ax, CLAN.ay];
+const lit = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b >= 60;
 const isCloth = (r, g, b) => lit(r, g, b) && b < 0.5 * r; // not skin, which is pinker: its blue is over half its red
 const TENT_LEFT = [[242.5, 387.5], [220, 391.3], [190, 411.3], [152.5, 420], [132.5, 426.3], [130, 470], [132.5, 520], [152.5, 530], [185, 530], [187.5, 490], [210, 490], [230, 500], [230, 415]];
 const TENT_RIGHT = [[250, 400], [260, 422.5], [282.5, 440], [302.5, 457.5], [322.5, 485.5], [310, 488], [290, 483.8], [270, 481.3], [252.5, 481.3]];

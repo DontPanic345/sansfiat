@@ -1,0 +1,94 @@
+{
+  "view": {
+    "name": "medium9-gold-1510",
+    "size": "medium",
+    "seed": 9,
+    "window": "laptop",
+    "k": 18,
+    "lead": "Gold",
+    "raise": 3,
+    "on": "at",
+    "at": 1510,
+    "units": true
+  },
+  "cam": {
+    "cx": 21.650635094610966,
+    "cy": -16.5,
+    "k": 18
+  },
+  "digest": "74257c93020c58df",
+  "turn": 295,
+  "viewport": [
+    1280,
+    800
+  ],
+  "dpr": 1,
+  "drawn": [
+    {
+      "unit": 593,
+      "civ": 590,
+      "kind": "scout",
+      "x": 635.6800000000001,
+      "y": 237,
+      "w": 25.919999999999998,
+      "h": 25.919999999999998,
+      "selected": false,
+      "hungry": false
+    },
+    {
+      "unit": 602,
+      "civ": 590,
+      "kind": "camp",
+      "x": 573.3261709275205,
+      "y": 291,
+      "w": 25.919999999999998,
+      "h": 25.919999999999998,
+      "selected": false,
+      "hungry": false
+    }
+  ],
+  "rows": [
+    {
+      "unit": 593,
+      "civ": 590,
+      "kind": "scout",
+      "x": 635.6800000000001,
+      "y": 237,
+      "w": 25.919999999999998,
+      "h": 25.919999999999998,
+      "selected": false,
+      "hungry": false,
+      "clipped": false,
+      "opaque": 410,
+      "tinted": 206,
+      "mean": [
+        184.17,
+        64.25,
+        57.71
+      ],
+      "nearest": 590,
+      "terrain": "forest"
+    },
+    {
+      "unit": 602,
+      "civ": 590,
+      "kind": "camp",
+      "x": 573.3261709275205,
+      "y": 291,
+      "w": 25.919999999999998,
+      "h": 25.919999999999998,
+      "selected": false,
+      "hungry": false,
+      "clipped": false,
+      "opaque": 349,
+      "tinted": 173,
+      "mean": [
+        185.82,
+        74.77,
+        62.14
+      ],
+      "nearest": 590,
+      "terrain": "coast"
+    }
+  ]
+}

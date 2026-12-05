@@ -133,7 +133,7 @@ export function layout() {
   row();
   for (const u of UNITS) {
     const at = { ax: UNIT.ax, ay: UNIT.ay };
-    put(`unit.${u}`, UNIT.w, UNIT.h, `${u} figure, standing, its feet at the anchor, transparent outside: cut from the actor study`, at);
+    put(`unit.${u}`, UNIT.w, UNIT.h, `${u} figure, feet at the anchor, transparent outside: cut from the unit sheet`, at);
     put(`unit.${u}.mask`, UNIT.w, UNIT.h, `${u} mask: its cloth in grey (the civ's colour shows through when it is tinted by multiply), transparent elsewhere, drawn over the figure`, at);
   }
   row();

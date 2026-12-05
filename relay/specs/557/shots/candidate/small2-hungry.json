@@ -1,0 +1,125 @@
+{
+  "view": {
+    "name": "small2-hungry",
+    "size": "small",
+    "seed": 2,
+    "window": "laptop",
+    "k": 18,
+    "turns": 11,
+    "on": "at",
+    "at": 285,
+    "units": true
+  },
+  "cam": {
+    "cx": -4.330127018922193,
+    "cy": 4.5,
+    "k": 18
+  },
+  "digest": "a17e17c60c1bf3ab",
+  "turn": 292,
+  "viewport": [
+    1280,
+    800
+  ],
+  "dpr": 1,
+  "drawn": [
+    {
+      "unit": 456,
+      "civ": 453,
+      "kind": "scout",
+      "x": 370.67622644196183,
+      "y": -6,
+      "w": 25.919999999999998,
+      "h": 25.919999999999998,
+      "selected": false,
+      "hungry": false
+    },
+    {
+      "unit": 458,
+      "civ": 455,
+      "kind": "scout",
+      "x": 495.38388458692094,
+      "y": 480,
+      "w": 25.919999999999998,
+      "h": 25.919999999999998,
+      "selected": false,
+      "hungry": false
+    },
+    {
+      "unit": 467,
+      "civ": 455,
+      "kind": "camp",
+      "x": 635.68,
+      "y": 237,
+      "w": 25.919999999999998,
+      "h": 25.919999999999998,
+      "selected": false,
+      "hungry": true
+    }
+  ],
+  "rows": [
+    {
+      "unit": 456,
+      "civ": 453,
+      "kind": "scout",
+      "x": 370.67622644196183,
+      "y": -6,
+      "w": 25.919999999999998,
+      "h": 25.919999999999998,
+      "selected": false,
+      "hungry": false,
+      "clipped": true,
+      "opaque": 410,
+      "tinted": 206,
+      "mean": [
+        184.17,
+        64.25,
+        57.7
+      ],
+      "nearest": 453,
+      "terrain": "marsh"
+    },
+    {
+      "unit": 458,
+      "civ": 455,
+      "kind": "scout",
+      "x": 495.38388458692094,
+      "y": 480,
+      "w": 25.919999999999998,
+      "h": 25.919999999999998,
+      "selected": false,
+      "hungry": false,
+      "clipped": true,
+      "opaque": 411,
+      "tinted": 209,
+      "mean": [
+        184.26,
+        135.25,
+        50.81
+      ],
+      "nearest": 455,
+      "terrain": "forest"
+    },
+    {
+      "unit": 467,
+      "civ": 455,
+      "kind": "camp",
+      "x": 635.68,
+      "y": 237,
+      "w": 25.919999999999998,
+      "h": 25.919999999999998,
+      "selected": false,
+      "hungry": true,
+      "clipped": false,
+      "opaque": 701,
+      "tinted": 172,
+      "mean": [
+        190.35,
+        133.72,
+        55.66
+      ],
+      "nearest": 455,
+      "terrain": "coast"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "view": {
+    "name": "medium9-red-1510",
+    "size": "medium",
+    "seed": 9,
+    "window": "laptop",
+    "k": 18,
+    "lead": "Red",
+    "raise": 3,
+    "on": "at",
+    "at": 1510,
+    "units": true
+  },
+  "cam": {
+    "cx": 21.650635094610966,
+    "cy": -16.5,
+    "k": 18
+  },
+  "digest": "01a4a6509889c5d4",
+  "turn": 297,
+  "viewport": [
+    1280,
+    800
+  ],
+  "dpr": 1,
+  "drawn": [
+    {
+      "unit": 593,
+      "civ": 590,
+      "kind": "scout",
+      "x": 613,
+      "y": 237,
+      "w": 25.919999999999998,
+      "h": 25.919999999999998,
+      "selected": false,
+      "hungry": false
+    },
+    {
+      "unit": 596,
+      "civ": 590,
+      "kind": "camp",
+      "x": 641.08,
+      "y": 237,
+      "w": 25.919999999999998,
+      "h": 25.919999999999998,
+      "selected": false,
+      "hungry": false
+    }
+  ],
+  "rows": [
+    {
+      "unit": 593,
+      "civ": 590,
+      "kind": "scout",
+      "x": 613,
+      "y": 237,
+      "w": 25.919999999999998,
+      "h": 25.919999999999998,
+      "selected": false,
+      "hungry": false,
+      "clipped": false,
+      "opaque": 426,
+      "tinted": 113,
+      "mean": [
+        153.51,
+        57.82,
+        50.7
+      ],
+      "nearest": 590,
+      "terrain": "forest"
+    },
+    {
+      "unit": 596,
+      "civ": 590,
+      "kind": "camp",
+      "x": 641.08,
+      "y": 237,
+      "w": 25.919999999999998,
+      "h": 25.919999999999998,
+      "selected": false,
+      "hungry": false,
+      "clipped": false,
+      "opaque": 341,
+      "tinted": 136,
+      "mean": [
+        162.49,
+        60.96,
+        57.2
+      ],
+      "nearest": 590,
+      "terrain": "forest"
+    }
+  ]
+}
