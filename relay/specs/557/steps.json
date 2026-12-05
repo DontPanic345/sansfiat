@@ -1,0 +1,28 @@
+[
+  {
+    "id": "build-1",
+    "title": "Document the art track and prepare the atlas comparison",
+    "part": "easel",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 2,
+    "why": "Open 0 (docs, licence scope and comparison are specified), New 1 (adapt #443's comparison), Miss 1 (check an equal pair and a changed anchor), Reach 0 (docs and one proof script). Haiku medium for settled work. About 5 files and 120 lines across the roadmap, process, licence, comparison and evidence."
+  },
+  {
+    "id": "build-2",
+    "title": "Draw, critique and cut the generated unit sheet",
+    "part": "canvas",
+    "model": "astra",
+    "effort": "medium",
+    "hold": "only",
+    "points": 11,
+    "why": "Open 4 (cut, alpha, shape, cloth and final appearance judged by eye), New 3 (first image generation and revision loop on the runner), Miss 3 (real-map play and paired captures catch lost shapes or colours), Reach 1 (unit recipes feed the existing atlas and page). Astra medium is the Opus-medium rung and the image tool needs Codex only. About 6 text files and 180 lines including atlas manifest entries, cut recipes, any capture adjustments, engine map if needed and evidence, plus the source sheet, runtime atlas and about 10 PNG captures."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "Read the runner probe, art loop, atlas comparison and play evidence. Inspect the final unit art on the page on medium 9 at play zoom and give the PR verdict."
+  }
+]
