@@ -121,7 +121,7 @@ motion comes from people, land and what they learn, not from the weather.
 | Placeholder art on the atlas                                    | M3, piece P                 | So art is a file swap                                        |
 | Sound hooks: feed events to a sound bus, silent                 | M3, piece P                 | So sound is a file swap                                      |
 | Motion for each mechanic                                        | With its page step, from M4 | Judged by eye, so it rides on a piece the owner plays anyway |
-| Codex unit art: the first sheet, `units.png`                    | Piece 557, now              | The camp and scout are on main, and the study is the reference |
+| Codex unit art: the first sheet, `units.png`                    | Piece 557                   | The camp and scout are on main, and the study is the reference |
 | Codex icon art                                                  | After M5                    | Kinds, herds and carriers exist then                         |
 | Codex tile art                                                  | After M7                    | The biomes are settled then, not before                      |
 | Paid sound                                                      | After M7                    | The feed's events have stood for several milestones          |
