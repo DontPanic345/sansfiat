@@ -1,0 +1,24 @@
+turn 294 (+0): civ 590 7.6%, civ 591 5.1%, civ 592 5.1%; leader civ 590
+turn 304 (+10): civ 590 7.4%, civ 591 7.2%, civ 592 4.7%; leader civ 590
+turn 314 (+20): civ 590 7.2%, civ 591 7.7%, civ 592 5.6%; leader civ 591
+turn 324 (+30): civ 590 6.6%, civ 591 9.9%, civ 592 5.5%; leader civ 591
+turn 334 (+40): civ 590 6.9%, civ 591 9.9%, civ 592 10.2%; leader civ 591
+turn 344 (+50): civ 590 6.9%, civ 591 10.2%, civ 592 13.8%; leader civ 592
+turn 354 (+60): civ 590 6.8%, civ 591 10.8%, civ 592 14.1%; leader civ 592
+turn 364 (+70): civ 590 7.0%, civ 591 10.2%, civ 592 16.5%; leader civ 592
+turn 374 (+80): civ 590 6.9%, civ 591 10.9%, civ 592 16.4%; leader civ 592
+turn 384 (+90): civ 590 6.9%, civ 591 12.0%, civ 592 16.1%; leader civ 592
+turn 394 (+100): civ 590 7.0%, civ 591 11.0%, civ 592 16.0%; leader civ 592
+led civ 592: Standing at +109 15.8% (rank 1) in the game, 4.1% (rank 3) with every civ on the AI, 3.4% (rank 3) idle led civ
+end (game / control / idle): goes on +109 rank 1 / goes on +109 rank 3 / goes on +109 rank 3
+land (game / control): 43 / 60 tiles claimed
+doubt (game / control): lead changes 2 / 1, spread +109 0.090 / 0.069, swings 3 / 0
+motion (game / control): clans changed 34 / 6, people 209.3 / 27.8, land tiles 47 / 64, clans left 0 / 0, claimed tiles taken 0 / 0
+fight (game / control): people fallen 0.00 / 0.00, tiles taken 0 / 0, armies surrendered 0 / 0
+fight by civ (game): 590: fallen 0.00 taken 0 surrendered 0; 591: fallen 0.00 taken 0 surrendered 0; 592: fallen 0.00 taken 0 surrendered 0
+fields (game / control): farming share at +200 - / -, field tiles at +200 - / -, store turns at a pack 91 / 59 of 109
+trade (game): army-turns fed at a foreign market 0 (food 0.0 of 0.0 needed), at its own 0, unit-turns trading 0; trades 21327, largest count share at +200 obsidian 0.0%, by worth obsidian 0.0%
+settling, led civ (game / control): settled at +100 11/31 clans (78/184 people) / 0/10 clans (0/44 people), at +200 - / -, settles 7 / 0, back to gathering 3 / 2; towns at +200 0 / 0, capital towns 0 / 0
+player orders: 30 (disband 1, move 15, raise 5, route 2, setGift 3, switches 2, zone 2), 27.52 per 100 turns; turns with none 88 of 109, longest run 33
+player lines: 1 refused, 32 noted
+  refused at turn 316: {"type":"raise","n":4} (refused: the store can't fill their packs)

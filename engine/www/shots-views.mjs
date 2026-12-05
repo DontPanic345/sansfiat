@@ -167,6 +167,13 @@ export const VIEWS = [
   { name: 'medium9-fields-close', size: 'medium', seed: 9, window: 'laptop', k: 35, on: 'forest-fields', tile: 828, turns: 8 },
   { name: 'small2-marsh-fields-close', size: 'small', seed: 2, window: 'laptop', k: 35, on: 'marsh-fields', tile: 535, turns: 8 },
   // The unit views (#443): the figures, the stacks and the lineup, each set up on main by proto/scenes.mjs and lineup.mjs.
+  // Raised armies on the retro map: both leads see the same forest and plains.
+  ...['Red', 'Gold'].flatMap((lead) => [1510, 566].map((at) => ({
+    name: `medium9-${lead.toLowerCase()}-${at}`, size: 'medium', seed: 9, window: 'laptop', k: 18,
+    lead, raise: 3, on: 'at', at, units: true,
+  }))),
+  { name: 'medium9-gold-and-blue', size: 'medium', seed: 9, window: 'laptop', k: 18, lead: 'Gold', raise: 3, on: 'at', between: [40, 566], units: true },
+  { name: 'small2-gold-forest', size: 'small', seed: 2, window: 'laptop', k: 18, turns: 8, on: 'at', at: 69, units: true },
   { name: 'medium9-units-play', size: 'medium', seed: 9, window: 'laptop', k: 18, raise: 3, on: 'at', between: [547, 780], units: true },
   { name: 'medium9-stack-close', size: 'medium', seed: 9, window: 'laptop', k: 35, raise: 3, on: 'at', at: 547, units: true },
   { name: 'medium9-wood-close', size: 'medium', seed: 9, window: 'laptop', k: 35, on: 'at', at: 780, units: true },
@@ -180,9 +187,10 @@ export const VIEWS = [
   { name: 'lineup-close', window: 'laptop', k: 35, stage: 'lineup', on: 'at', between: [125, 170], units: true },
   { name: 'lineup-play', window: 'laptop', k: 18, stage: 'lineup', on: 'at', between: [125, 170], units: true },
   { name: 'lineup-edge', window: 'phone', k: 6, stage: 'lineup', on: 'at', between: [125, 170], units: true },
-  // The signals: a unit selected (white edge), and a hungry camp selected (white over red).
+  // Selection on a fed stack and the red edge on a hungry camp.
   { name: 'lineup-selected', window: 'laptop', k: 18, stage: 'lineup', on: 'at', between: [125, 170], select: { kind: 'camp', civ: 'red' }, units: true },
-  { name: 'small2-camps-selected', size: 'small', seed: 2, window: 'laptop', k: 35, turns: 8, on: 'at', at: 257, select: { tile: 257 }, units: true }, // the camp on 257 after 8 turns (527 has none)
+  { name: 'small2-hungry', size: 'small', seed: 2, window: 'laptop', k: 18, turns: 11, on: 'at', at: 285, units: true },
+  { name: 'small2-camps-selected', size: 'small', seed: 2, window: 'laptop', k: 18, turns: 8, on: 'at', at: 475, select: { tile: 475, kind: 'camp' }, units: true },
   // The clan views (#444): the clans as cells, their states and kinds, each set up on main by proto/scene.mjs and lineup.mjs.
   { name: 'medium9-clans-play', size: 'medium', seed: 9, window: 'laptop', k: 18, turns: 16, on: 'at', between: [734, 874], clans: true },
   { name: 'medium9-clans-close', size: 'medium', seed: 9, window: 'laptop', k: 35, turns: 16, on: 'at', between: [734, 874], clans: true },

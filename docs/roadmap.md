@@ -102,7 +102,7 @@ motion comes from people, land and what they learn, not from the weather.
 ### 2.9 M11: Finished
 
 1. Every way to win weighed and chosen; the start screen's options and settings; learning the
-   touch points; balance from automatic players across strategies; paid art and sound in; a
+   touch points; balance from automatic players across strategies; the art sheets and paid sound in; a
    save that survives versions; a release on Pages and itch.io.
 
 ## 3. Alongside every milestone
@@ -118,10 +118,20 @@ motion comes from people, land and what they learn, not from the weather.
 | What                                                            | When                        | Why then                                                     |
 | --------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------ |
 | The HUD and menus: top bar, bottom panel, start and end screens | M3, piece P                 | The game needs them to be played                             |
-| Placeholder art on the atlas                                    | M3, piece P                 | So paid art is a file swap                                   |
+| Placeholder art on the atlas                                    | M3, piece P                 | So art is a file swap                                        |
 | Sound hooks: feed events to a sound bus, silent                 | M3, piece P                 | So sound is a file swap                                      |
 | Motion for each mechanic                                        | With its page step, from M4 | Judged by eye, so it rides on a piece the owner plays anyway |
-| Paid tile art                                                   | After M7                    | The biomes are settled then, not before                      |
-| Paid unit and icon art                                          | After M5                    | Kinds, herds and carriers exist then                         |
+| Codex unit art: the first sheet, `units.png`                    | Piece 557                   | The camp and scout are on main, and the study is the reference |
+| Codex icon art                                                  | After M5                    | Kinds, herds and carriers exist then                         |
+| Codex tile art                                                  | After M7                    | The biomes are settled then, not before                      |
 | Paid sound                                                      | After M7                    | The feed's events have stood for several milestones          |
 | Settings screen, music, a polish pass                           | M11                         | There's something to set by then                             |
+
+### 4.1 The Codex art track
+
+1. Art is drawn by Codex, one sheet at a time, in the rows of the table above. Each sheet is
+   its own piece and PR, and the game piece in line waits while it is built.
+2. The first sheet is units: the camp and scout cells the atlas already has, redrawn from the
+   Boon Year study (`docs/proposals/boon-year-art-study.png`) and cut into `engine/www/assets/`.
+3. Process and delivery are in `process.md` §7. Licences are in `docs/art/LICENSES.md`.
+4. Sound stays on the paid track, after M7, through its manifest, `www/assets/sounds.json`.

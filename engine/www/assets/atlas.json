@@ -334,9 +334,9 @@
    "h": 96,
    "ax": 48,
    "ay": 92,
-   "note": "camp figure, standing, its feet at the anchor, transparent outside: cut from the actor study. Cut from actor.camp: the round-shield spearman, standing: his feet at (645, 256), the spear's head at the box's top",
-   "src": "actor.camp",
-   "flat": "#825b42"
+   "note": "camp figure, feet at the anchor, transparent outside: cut from the unit sheet. Cut from unit.camp: the upright spearman behind his cloth-faced wicker shield",
+   "src": "unit.camp",
+   "flat": "#9e5937"
   },
   "unit.camp.mask": {
    "x": 96,
@@ -345,9 +345,9 @@
    "h": 96,
    "ax": 48,
    "ay": 92,
-   "note": "camp mask: its cloth in grey (the civ's colour shows through when it is tinted by multiply), transparent elsewhere, drawn over the figure. Cut from actor.camp (grey): the round-shield spearman, standing: his feet at (645, 256), the spear's head at the box's top",
-   "src": "actor.camp",
-   "flat": "#dbdbdb"
+   "note": "camp mask: its cloth in grey (the civ's colour shows through when it is tinted by multiply), transparent elsewhere, drawn over the figure. Cut from unit.camp (grey): the upright spearman behind his cloth-faced wicker shield",
+   "src": "unit.camp",
+   "flat": "#e6e6e6"
   },
   "unit.scout": {
    "x": 192,
@@ -356,9 +356,9 @@
    "h": 96,
    "ax": 48,
    "ay": 92,
-   "note": "scout figure, standing, its feet at the anchor, transparent outside: cut from the actor study. Cut from actor.scout: the walker with a pack and a staff, standing: his feet at (246, 253), the staff's top at about (294, 149)",
-   "src": "actor.scout",
-   "flat": "#7d5534"
+   "note": "scout figure, feet at the anchor, transparent outside: cut from the unit sheet. Cut from unit.scout: the striding scout with a rolled pack, woven mantle and staff",
+   "src": "unit.scout",
+   "flat": "#975131"
   },
   "unit.scout.mask": {
    "x": 288,
@@ -367,9 +367,9 @@
    "h": 96,
    "ax": 48,
    "ay": 92,
-   "note": "scout mask: its cloth in grey (the civ's colour shows through when it is tinted by multiply), transparent elsewhere, drawn over the figure. Cut from actor.scout (grey): the walker with a pack and a staff, standing: his feet at (246, 253), the staff's top at about (294, 149)",
-   "src": "actor.scout",
-   "flat": "#d8d8d8"
+   "note": "scout mask: its cloth in grey (the civ's colour shows through when it is tinted by multiply), transparent elsewhere, drawn over the figure. Cut from unit.scout (grey): the striding scout with a rolled pack, woven mantle and staff",
+   "src": "unit.scout",
+   "flat": "#e7e7e7"
   },
   "clan.tent": {
    "x": 0,

@@ -38,7 +38,7 @@ piece builds the rest.
 | The judge | `sweep --judge`: the scores against controls on the retro maps, `--json`; `judge --compare` with a measured noise floor; `judge FILE` beside the AI and an idle led civ. A report the review reads with a rubric; CI runs no bands. A report with no verdicts: a piece's question names its number and its control | `sweep --judge` (`--json`, `--floor`), printing each number beside its control; `judge --compare` against the noise floor; `judge FILE` beside the AI and an idle led civ; the economy group (stores, levy, largest army) | Done in M4 S |
 | The player | `sansfiat play`: a led civ as text, orders as JSON lines; an LLM player and judge on every piece | `play` and the text view; the player and judge prompts in PR 124 | M4 (the Relay change and the play step) |
 | The page | An app: screens, a view model from `Sim.view()`, a draw layer per mechanic, one panel shape, keys, autosave, a Debug menu | Holds | Done in M3 P; grown by each piece |
-| Art | Placeholder tiles and icons on one atlas that paid art fills; `www/assets/atlas.json` names every cell | Holds | Done in M3 P; paid art after M5 and M7 (`roadmap.md`) |
+| Art | Placeholder tiles and icons on one atlas that Codex art fills; `www/assets/atlas.json` names every cell | Holds | Done in M3 P; Codex art after M5 and M7 (`roadmap.md`) |
 | Sound | A sound bus fed by feed events; `www/assets/sounds.json` maps event kinds to files | Holds, silent | Done in M3 P; paid sound after M7 |
 | Play scripts | One driver, `play.mjs`, a script per touch point, and one that presses every button and checks the world | The driver, the touch points and `buttons.mjs` | Done in M4 S |
 

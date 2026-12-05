@@ -100,7 +100,7 @@ const PLACE_BAR = { 35: 80, 18: 30 };
 /** Shoots a unit view into `out` and prints each unit's probe; false if a unit is nearest another civ's colour. On main,
  *  which has no probe, prints '-' and passes. */
 async function units(view, out) {
-  const { page, asked } = await setUp(view);
+  const { page, asked, cam, digest } = await setUp(view);
   try {
     const png = await page.eval("(() => { game.map.drawNow(); return game.map.canvas.toDataURL('image/png'); })()");
     writeFileSync(join(out, `${view.name}.png`), Buffer.from(png.split(',')[1], 'base64'));
@@ -110,6 +110,11 @@ async function units(view, out) {
       const v = game.view(), names = Object.fromEntries(Object.entries(m.byName).map(([k, x]) => [x, k]));
       return m.unitProbe().map((p) => ({ ...p, terrain: names[m.l.terrain[v.units[p.unit].tile]] }));
     })()`);
+    const scene = await page.eval(`({
+      turn: game.view().turn, viewport: [innerWidth, innerHeight], dpr: devicePixelRatio,
+      drawn: game.map.stats.units
+    })`);
+    writeFileSync(join(out, `${view.name}.json`), JSON.stringify({ view, cam, digest, ...scene, rows }, null, 2) + '\n');
     for (const e of page.errors()) throw new Error(`${view.name}: page error: ${e}`);
     if (rows === null) {
       console.log(`${view.name}  tile ${asked.tile}  -`);

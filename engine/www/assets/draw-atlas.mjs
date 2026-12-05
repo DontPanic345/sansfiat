@@ -123,7 +123,7 @@ function asserts() {
   // An `over` with no regions is the plain cut; a cloth polygon round the whole rectangle is the plain cut, with or without a colour test that accepts all; `grey` on a
   // white cell is white (a fill of white, cut with the op, keeps every opaque pixel at 255).
   {
-    const region = REGIONS['actor.camp'], size = sheet.cells['unit.camp'];
+    const region = REGIONS['unit.camp'], size = sheet.cells['unit.camp'];
     const plain = cut(sourceOf(region.file), region, { anchor: [UNIT.ax, UNIT.ay], ops: [] }, size);
     const none = cut(sourceOf(region.file), region, { anchor: [UNIT.ax, UNIT.ay], ops: [], over: [] }, size);
     if (Buffer.compare(Buffer.from(plain.data), Buffer.from(none.data)) !== 0) bad.push('assert: a cell with an over of no regions differs from the plain cut');

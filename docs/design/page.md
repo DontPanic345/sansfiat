@@ -68,3 +68,4 @@ player has, shows what changed and why, and stays out of the map's way.
 
 ---
 7. The Reach line names the soonest clan home an army of the civ's can win, with the turn ends it takes there, in place of a claim (4); a clan's panel names its civ, and a clan freed this turn names who freed it, telling the freer one more turn makes it theirs. The feed says a clan came by army, gifts or trade (2). (#547)
+8. The art that fills the atlas's cells is drawn by Codex, one sheet at a time, after the Boon Year study, in place of a paid set: a sheet is a piece judged by eye on the page. Sound stays paid. (#557)

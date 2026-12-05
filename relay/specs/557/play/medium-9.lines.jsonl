@@ -1,0 +1,94 @@
+{"turn":294,"line":"note meant: win clan 198 by army and start the gift did: raise 1 warriors army, gift 4 surprised: store is 10, nothing levies yet","result":"noted"}
+{"turn":294,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":294,"line":"note meant: feed clans did: set gift 3 surprised: nothing","result":"noted"}
+{"turn":294,"line":"{\"type\":\"setGift\",\"food\":3}","result":"ok"}
+{"turn":295,"line":"end 1","result":"ok"}
+{"turn":295,"line":"note meant: win clan 198 did: march army 596 there surprised: nothing","result":"noted"}
+{"turn":295,"line":"{\"type\":\"move\",\"unit\":596,\"to\":479}","result":"ok"}
+{"turn":295,"line":"note meant: scout explores did: route scout to 525 surprised: nothing","result":"noted"}
+{"turn":295,"line":"{\"type\":\"route\",\"unit\":595,\"from\":566,\"to\":525}","result":"ok"}
+{"turn":300,"line":"end 5","result":"ok"}
+{"turn":300,"line":"note meant: keep army fed, it is cut off and hungry did: turn on supply and forage switches surprised: pack hit 0 after arriving at 479 and clan 198 did not join","result":"noted"}
+{"turn":300,"line":"{\"type\":\"switches\",\"unit\":596,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":300,"line":"why 198","result":"ok"}
+{"turn":302,"line":"end 2","result":"ok"}
+{"turn":302,"line":"note meant: win clan 215 before the army starves did: move 596 to 367 surprised: clan 198 joined by turn 297 but army still cut off and shrinking","result":"noted"}
+{"turn":302,"line":"{\"type\":\"move\",\"unit\":596,\"to\":367}","result":"ok"}
+{"turn":305,"line":"end 3","result":"ok"}
+{"turn":305,"line":"note meant: win clan 624 close by (2 turns) with a fed army did: raise 3 warriors new army surprised: first army starved away at the far clan; nearer targets are cheaper","result":"noted"}
+{"turn":305,"line":"{\"type\":\"raise\",\"n\":3}","result":"ok"}
+{"turn":306,"line":"end 1","result":"ok"}
+{"turn":306,"line":"note meant: win clan 215 (3 turns) did: march 653 there with pack 12 surprised: 624 is no longer listed, 215 is","result":"noted"}
+{"turn":306,"line":"{\"type\":\"move\",\"unit\":653,\"to\":367}","result":"ok"}
+{"turn":310,"line":"end 4","result":"ok"}
+{"turn":310,"line":"view","result":"ok"}
+{"turn":310,"line":"note meant: keep winning with the army nearly out of pack did: go to clan 234, 1 turn away surprised: pack 0.7 after the win, line carries only 1.7 a turn","result":"noted"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":653,\"to\":441}","result":"ok"}
+{"turn":313,"line":"end 3","result":"ok"}
+{"turn":313,"line":"note meant: test the scout did: move scout to 525 surprised: nothing","result":"noted"}
+{"turn":313,"line":"{\"type\":\"move\",\"unit\":595,\"to\":525}","result":"ok"}
+{"turn":313,"line":"note meant: win clan 232 with last 2 warriors did: move 653 to 558 surprised: army hungry 3 turns, still cut off","result":"noted"}
+{"turn":313,"line":"{\"type\":\"move\",\"unit\":653,\"to\":558}","result":"ok"}
+{"turn":316,"line":"end 3","result":"ok"}
+{"turn":316,"line":"note meant: win clan 693 two turns out did: raise 4 warriors surprised: 653 vanished, 6 clans joined, Standing 5.4","result":"noted"}
+{"turn":316,"line":"{\"type\":\"raise\",\"n\":4}","result":"refused: the store can't fill their packs"}
+{"turn":317,"line":"end 1","result":"ok"}
+{"turn":317,"line":"note meant: fill the store so a raise can pack did: gift 0 and wait 4 turns surprised: raise refused, store cannot fill packs, store was near 0 though view showed raise as legal","result":"noted"}
+{"turn":317,"line":"{\"type\":\"setGift\",\"food\":0}","result":"ok"}
+{"turn":321,"line":"end 4","result":"ok"}
+{"turn":321,"line":"view","result":"ok"}
+{"turn":321,"line":"note meant: raise 3 and march did: raise 3 warriors surprised: nothing","result":"noted"}
+{"turn":321,"line":"{\"type\":\"raise\",\"n\":3}","result":"ok"}
+{"turn":322,"line":"end 1","result":"ok"}
+{"turn":322,"line":"view","result":"ok"}
+{"turn":322,"line":"note meant: win clan 746 did: march 749, gift back to 2 surprised: nothing","result":"noted"}
+{"turn":322,"line":"{\"type\":\"move\",\"unit\":749,\"to\":646}","result":"ok"}
+{"turn":322,"line":"{\"type\":\"setGift\",\"food\":2}","result":"ok"}
+{"turn":326,"line":"end 4","result":"ok"}
+{"turn":326,"line":"note meant: win clan 197 one step on, pack 3.2 did: march 749 surprised: joined 8","result":"noted"}
+{"turn":326,"line":"{\"type\":\"move\",\"unit\":749,\"to\":734}","result":"ok"}
+{"turn":329,"line":"end 3","result":"ok"}
+{"turn":329,"line":"note meant: chain-win clan 186 did: march 749 one step surprised: army pack 0, hungry 1, still no loss of people yet","result":"noted"}
+{"turn":329,"line":"{\"type\":\"move\",\"unit\":749,\"to\":780}","result":"ok"}
+{"turn":332,"line":"end 3","result":"ok"}
+{"turn":332,"line":"note meant: keep chain and add a second army did: march 749 to 208, raise 3 more surprised: store posted 48 so packs can fill now","result":"noted"}
+{"turn":332,"line":"{\"type\":\"move\",\"unit\":749,\"to\":735}","result":"ok"}
+{"turn":332,"line":"{\"type\":\"raise\",\"n\":3}","result":"ok"}
+{"turn":335,"line":"end 3","result":"ok"}
+{"turn":335,"line":"note meant: keep chaining and test supply did: march 749 to 781; army 804 set supply and stay home as capital guard surprised: rank 1 with 10 percent, 17 joined","result":"noted"}
+{"turn":335,"line":"{\"type\":\"move\",\"unit\":749,\"to\":781}","result":"ok"}
+{"turn":335,"line":"{\"type\":\"switches\",\"unit\":804,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":339,"line":"end 4","result":"ok"}
+{"turn":339,"line":"note meant: chain clan 600 did: march 749 surprised: nothing","result":"noted"}
+{"turn":339,"line":"{\"type\":\"move\",\"unit\":749,\"to\":827}","result":"ok"}
+{"turn":344,"line":"end 5","result":"ok"}
+{"turn":344,"line":"note meant: try pillage and zone levers did: zone 804 on its capital tile surprised: nothing","result":"noted"}
+{"turn":344,"line":"{\"type\":\"zone\",\"unit\":804,\"tiles\":[608,607]}","result":"ok"}
+{"turn":349,"line":"end 5","result":"ok"}
+{"turn":349,"line":"note meant: chain clan 785 did: march 749 surprised: Standing 13.3 but dipped from 13.8","result":"noted"}
+{"turn":349,"line":"{\"type\":\"move\",\"unit\":749,\"to\":734}","result":"ok"}
+{"turn":357,"line":"end 8","result":"ok"}
+{"turn":357,"line":"note meant: send fresh army to chain, retire the 1-warrior army did: zone 804 off, march 804 to 733 and disband 749 surprised: 749 shrank 2 to 1 sitting still, hunger","result":"noted"}
+{"turn":357,"line":"{\"type\":\"zone\",\"unit\":804,\"tiles\":[]}","result":"ok"}
+{"turn":357,"line":"{\"type\":\"move\",\"unit\":804,\"to\":733}","result":"ok"}
+{"turn":357,"line":"{\"type\":\"disband\",\"unit\":749}","result":"ok"}
+{"turn":361,"line":"end 4","result":"ok"}
+{"turn":361,"line":"note meant: win 799 and add an army did: move 804 to 646, raise 3 surprised: Standing 16.4","result":"noted"}
+{"turn":361,"line":"{\"type\":\"move\",\"unit\":804,\"to\":646}","result":"ok"}
+{"turn":361,"line":"{\"type\":\"raise\",\"n\":3}","result":"ok"}
+{"turn":369,"line":"end 8","result":"ok"}
+{"turn":369,"line":"note meant: keep holding lead and test scout did: end 10 with armies holding; route scout to 607 surprised: nothing","result":"noted"}
+{"turn":369,"line":"{\"type\":\"route\",\"unit\":595,\"from\":566,\"to\":607}","result":"ok"}
+{"turn":379,"line":"end 10","result":"ok"}
+{"turn":379,"line":"note meant: send 931 to the nearest clan did: march 931 to listed target surprised: nothing","result":"noted"}
+{"turn":379,"line":"note meant: reach turn 100 holding rank 1 did: end 10 with no target in reach surprised: no clan listed in reach for 931","result":"noted"}
+{"turn":389,"line":"end 10","result":"ok"}
+{"turn":389,"line":"note meant: finish did: end 6 surprised: nothing","result":"noted"}
+{"turn":395,"line":"end 6","result":"ok"}
+{"turn":395,"line":"view","result":"ok"}
+{"turn":399,"line":"end 4","result":"ok"}
+{"turn":403,"line":"end 4","result":"ok"}
+{"turn":403,"line":"note could not tell: gift: whether it reached any clan; it said reaches no clan most turns and joins came from armies","result":"noted"}
+{"turn":403,"line":"note could not tell: land and guard: never changed the claim; could not tell if painting more land would lean clans","result":"noted"}
+{"turn":403,"line":"note could not tell: army: how much food a march needs to arrive; packs hit 0 and shrank people while cut off","result":"noted"}
+{"turn":403,"line":"note could not tell: scout: what a route does for me; it only built a route, no clan or levy change","result":"noted"}
