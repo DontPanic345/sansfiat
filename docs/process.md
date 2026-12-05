@@ -1,8 +1,8 @@
 # How Sans Fiat gets built
 
-One person with a few hours a week, Claude Code on a Pro plan, and money for art and sound
-once the game earns them. The process turns those hours into a finished game by spending
-the owner's time on taste and decisions, and the plan's tokens on everything else.
+One person with a few hours a week, Claude Code on a Pro plan, Codex on the crew's runner for
+art, and money for sound once the game earns it. The process turns those hours into a finished
+game by spending the owner's time on taste and decisions, and the plan's tokens on everything else.
 
 ## 1. The loop
 
@@ -116,16 +116,24 @@ the owner's time on taste and decisions, and the plan's tokens on everything els
 
 ## 7. Art and sound
 
-1. The owner pays for them once a system's look has stood through a milestone, not before
-   (`roadmap.md`, The look and the sound). Until then the page draws placeholders to the atlas
-   the paid art will fill, so the swap is a file, not a piece.
+1. Art is on the Codex track. A system's sheet is drawn once its look has stood through a
+   milestone (`roadmap.md`, The look and the sound), and until then the page draws placeholders
+   to the atlas the sheet will fill, so the swap is a file, not a piece.
 
-2. The contract with an artist or a sound designer is a manifest, not a conversation:
-   `www/assets/atlas.json` names every cell and its size, and `www/assets/sounds.json` maps
-   each feed event kind to a file name. The brief is that manifest, the concept art in
-   `docs/art/` and a style line; what comes back is files dropped into `www/assets/`, checked
-   by the play scripts' screenshots. Licences go in `docs/art/LICENSES.md`. Nothing runs
-   against a service at play time: the page is files on Pages.
+2. **The art brief** is `engine/www/assets/atlas.json`, which names every cell and its size, and
+   `docs/proposals/boon-year-art-study.png` as the style reference. A Codex build generates one
+   sheet with Codex's built-in image tool. It then critiques the sheet in the atlas and on the
+   retro maps. It revises the sheet and cuts again, up to the limit its piece sets (three
+   generated images for the first sheet). The source sheet is committed to
+   `docs/proposals/map-art/`, beside the studies. The cut atlas is committed to
+   `engine/www/assets/`, beside the manifest. The page serves those checked-in files. Each sheet
+   goes through its own piece and PR, and the game piece in line waits for it. Licences go in
+   `docs/art/LICENSES.md`.
+
+3. **The sound contract** is a manifest, not a conversation: `www/assets/sounds.json` maps each
+   feed event kind to a file name. Sound is commissioned from a sound designer, who drops files
+   into `www/assets/`, checked by the play scripts' screenshots. Nothing runs against a service
+   at play time: the page is files on Pages.
 
 ## 8. Engineering under scarcity
 
