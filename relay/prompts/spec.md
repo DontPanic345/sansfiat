@@ -11,9 +11,7 @@ plan next, and the crew makes the steps from `steps.json` as spec-review leaves 
 - A brief for each build step, `build-1.md` …. A build gets its brief, the code and the
   earlier steps' results, and nothing else, so its brief carries what it needs. A brief names
   a file under `relay/specs/<piece>/` for any tables, maps and sweeps it produces. The review
-  reads the piece and the design itself, so it has no brief. The crew copies each brief into
-  its step's issue, and the build reads it from there, so a brief stays under 50,000
-  characters.
+  reads the piece and the design itself, so it has no brief.
 - `steps.json`: the build steps, then the review.
 
 ## What proves the piece

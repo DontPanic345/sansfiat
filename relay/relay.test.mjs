@@ -33,7 +33,7 @@ import {
     specReviewChoice,
     statusLine,
     stepBody,
-    briefOf,
+    repointLinks,
     stepsTable,
     playChoice,
     stepRank,
@@ -77,6 +77,7 @@ import {
 } from "./ideas.mjs";
 import {
     logTitle,
+    unwrap,
 } from "./github.mjs";
 import {
     initProblem,
@@ -399,13 +400,15 @@ test("usagePoints is each window's rise, and what was used since a reset", () =>
     assert.deepEqual(usagePoints(null, { session: 3, weekly: 10 }), { fiveHour: null, weekly: null });
 });
 
-test("a step's body is its status, its choice, its links and its brief", () => {
+test("a step's body is its status, its choice and its links, a build's to its brief", () => {
     const s = { id: "build-1", model: "opus", effort: "low", points: 10, part: "canvas", why: "Rivers are open." };
-    const body = stepBody(piece(4, []), s, { brief: "# build-1: Rivers\n\nBuild rivers.", pr: 7, route: "runs on the vendor with the most room" });
+    const body = stepBody(piece(4, []), s, { pr: 7, route: "runs on the vendor with the most room" });
     assert.match(body, /^\*\*Status:\*\* ready\n\nStep `build-1` at capability \*\*opus low\*\*, which runs on the vendor with the most room, 10 points, canvas\. Rivers are open\./);
     assert.match(body, /Piece #4 · PR #7 · \[spec\.md\]\(https:\/\/github\.com\/DontPanic345\/sansfiat\/blob\/relay\/4\/relay\/specs\/4\/spec\.md\)/);
-    assert.match(body, /^## build-1: Rivers/m);
-    assert.doesNotMatch(body, /blob\/relay\/4\/relay\/specs\/4\/build-1\.md/);
+    assert.match(body, /spec\.md\) · \[the brief\]\(https:\/\/github\.com\/DontPanic345\/sansfiat\/blob\/relay\/4\/relay\/specs\/4\/build-1\.md\)$/);
+    const closed = repointLinks(body, piece(4, []), "abc123");
+    assert.match(closed, /blob\/abc123\/relay\/specs\/4\/spec\.md\) · \[the brief\]\(\S+\/blob\/abc123\/relay\/specs\/4\/build-1\.md\)$/);
+    assert.doesNotMatch(closed, /blob\/relay\/4\//);
     assert.doesNotMatch(stepBody(piece(4, []), { id: "review", model: "sonnet", effort: "high", why: "w" }), /brief/);
     const done = withStatus(body, statusLine({ cost: 1.3, minutes: 12.6, attempts: 0 }, "done"));
     assert.match(done, /^\*\*Status:\*\* done, \$1\.30, 13 minutes\n/);
@@ -413,15 +416,6 @@ test("a step's body is its status, its choice, its links and its brief", () => {
     assert.equal(done.match(/\*\*Status:\*\*/g).length, 1);
     assert.equal(statusLine({ cost: 0.5, minutes: 3, attempts: 1 }, "pending", "half way"), "not finished (attempt 1 of 2), $0.50, 3 minutes: half way");
     assert.equal(withStatus("old body", "skipped"), "**Status:** skipped\n\nold body");
-});
-
-test("briefOf reads a step issue's brief, as the owner may have edited it", () => {
-    const s = { id: "build-1", model: "opus", effort: "low", why: "w" };
-    const body = writeMeta(stepBody(piece(4, []), s, { brief: "# build-1: Rivers\n\nBuild rivers." }), { id: "build-1" });
-    assert.equal(briefOf(body), "## build-1: Rivers\n\nBuild rivers.");
-    assert.equal(briefOf(body.replaceAll("\n", "\r\n").replace("Build rivers.", "Build lakes.")), "## build-1: Rivers\n\nBuild lakes.");
-    assert.equal(briefOf("**Status:** ready\n\n---\n\nThe brief as it was when this step was made.\n\n## b\n\nold"), "## b\n\nold");
-    assert.equal(briefOf(writeMeta(stepBody(piece(4, []), { ...s, id: "review" }), { id: "review" })), null);
 });
 
 test("initProblem refuses the wrong model and anything but auto mode", () => {
@@ -482,7 +476,7 @@ test("a build session gets its brief, not the design, and the owner's reply", ()
     assert.match(text, /\*\*spec\*\*: Wrote the spec\.\n- \*\*build-1\*\*/);
     assert.doesNotMatch(text, /Rivers flow south/);
     assert.match(text, /\*\*build-1\*\*: Built rivers\.\n  - Decided: Rivers flow east \(the map tilts\)/);
-    assert.throws(() => sessionPrompt(p, step("build-2"), files({ brief: null })), /holds no brief/);
+    assert.throws(() => sessionPrompt(p, step("build-2"), files({ brief: null })), /build-2\.md is missing/);
 });
 
 test("a review session gets the piece, the diff, the whole spec and the steps, with no brief", () => {
@@ -759,4 +753,61 @@ test("the steps table says what each run landed and what the pick chose", () => 
     assert.match(table, /\| #100 spec-twin \| done, all landed \|/);
     assert.match(table, /\| #100 spec-pick \| done, chose twin \|/);
     assert.match(table, /\$4\.00 at list price so far\./);
+});
+
+test("unwrap puts each paragraph and list item on one line, and leaves blocks as they are", () => {
+    const md = [
+        "**Goal:** Clans are won",
+        "by warriors.",
+        "**Spec:** opus medium",
+        "",
+        "A paragraph wrapped",
+        "  over lines.\r",
+        "",
+        "- An item that",
+        "  carries on.",
+        "  - A nested item",
+        "1. A numbered",
+        "   item.",
+        "",
+        "| a | b |",
+        "|---|---|",
+        "A line after a table.",
+        "",
+        "```",
+        "code stays",
+        "as it is",
+        "```",
+        "Ends with a break  ",
+        "here.",
+        "<!-- relay {\"id\":\"build-1\"} -->",
+        "# Heading",
+        "Text.",
+    ].join("\n");
+    const out = [
+        "**Goal:** Clans are won by warriors.",
+        "**Spec:** opus medium",
+        "",
+        "A paragraph wrapped over lines.",
+        "",
+        "- An item that carries on.",
+        "  - A nested item",
+        "1. A numbered item.",
+        "",
+        "| a | b |",
+        "|---|---|",
+        "A line after a table.",
+        "",
+        "```",
+        "code stays",
+        "as it is",
+        "```",
+        "Ends with a break  ",
+        "here.",
+        "<!-- relay {\"id\":\"build-1\"} -->",
+        "# Heading",
+        "Text.",
+    ].join("\n");
+    assert.equal(unwrap(md), out);
+    assert.equal(unwrap(out), out);
 });

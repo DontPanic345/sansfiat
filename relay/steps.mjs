@@ -385,27 +385,18 @@ const STATUS = /^\*\*Status:\*\*.*$/m;
 export const withStatus = (body, line) => (STATUS.test(body ?? "") ? body.replace(STATUS, () => `**Status:** ${line}`) : `**Status:** ${line}\n\n${body ?? ""}`);
 
 // A step issue's body: its status, its capability and where that sends it (`route`, from
-// balance.mjs's routeLine), why, its links, and a build's brief, which the build reads from here.
-// The vendor and model it ran on go in its status once it runs.
-export const stepBody = (piece, s, { brief, pr, route } = {}) => {
+// balance.mjs's routeLine), why, and its links, which for a build include its brief. The vendor
+// and model it ran on go in its status once it runs.
+export const stepBody = (piece, s, { pr, route } = {}) => {
     const blob = `https://github.com/${GH_REPO}/blob/${branchOf(piece)}/${specDir(piece)}`;
     const at = `capability **${s.model} ${s.effort}**${route ? `, which ${route}` : ""}${s.points != null ? `, ${s.points} points` : ""}${s.part ? `, ${s.part}` : ""}`;
-    const links = [`Piece #${piece.number}`, ...(pr ? [`PR #${pr}`] : []), `[spec.md](${blob}/spec.md)`];
-    const parts = [`**Status:** ready`, `Step \`${s.id}\` at ${at}. ${s.why ?? ""}`.trim(), links.join(" · ")];
-    if (brief) parts.push(`---\n\n${BRIEF_HEAD}\n\n${atLevel(brief.trim(), 2)}`);
-    return parts.join("\n\n");
+    const brief = stepKind(s.id) === "build" ? [`[the brief](${blob}/${s.id}.md)`] : [];
+    const links = [`Piece #${piece.number}`, ...(pr ? [`PR #${pr}`] : []), `[spec.md](${blob}/spec.md)`, ...brief];
+    return [`**Status:** ready`, `Step \`${s.id}\` at ${at}. ${s.why ?? ""}`.trim(), links.join(" · ")].join("\n\n");
 };
 
-const BRIEF_HEAD = "The brief. The build reads it from this issue, so an edit here is what it gets.";
-
-// The brief a step's issue holds, or null when it holds none.
-export const briefOf = (body) => {
-    const md = (body ?? "").replaceAll("\r\n", "\n");
-    const m = /^---\n\nThe brief\b[^\n]*\n\n/m.exec(md);
-    if (!m) return null;
-    const text = md.slice(m.index + m[0].length).replace(META, "").trim();
-    return text || null;
-};
+// A step's body with its links into the piece's branch pointed at `ref`, which outlives the branch.
+export const repointLinks = (body, piece, ref) => body.replaceAll(`/blob/${branchOf(piece)}/`, `/blob/${ref}/`);
 
 // The steps table in a PR description replaced with `table`, or put under its "Closes" line.
 // The description always opens with "Closes #<number>." so the merge closes the piece.

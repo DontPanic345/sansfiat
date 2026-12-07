@@ -20,15 +20,14 @@ export const findPr = async (piece) => {
     return prs[0] ?? null;
 };
 
-// A step's issue. A build's brief is copied in from the branch, and from then on the issue holds it.
+// A step's issue.
 const createStep = async (piece, s) => {
     const meta = { id: s.id, model: s.model, effort: s.effort, why: s.why ?? "", attempts: 0, status: "pending" };
     for (const k of ["hold", "points", "part", "of", "branch"]) if (s[k] != null) meta[k] = s[k];
-    const brief = stepKind(s.id) === "build" ? readRepo(`${specDir(piece)}/${s.id}.md`) : null;
     const pr = (await findPr(piece))?.number;
     const issue = await github("POST", "/issues", {
         title: `#${piece.number} ${s.id}: ${s.title}`,
-        body: writeMeta(stepBody(piece, s, { brief, pr, route: routeLine(piece, meta) }), meta),
+        body: writeMeta(stepBody(piece, s, { pr, route: routeLine(piece, meta) }), meta),
         labels: ["kind:step"],
     });
     await github("POST", `/issues/${piece.number}/sub_issues`, { sub_issue_id: issue.id });
@@ -186,8 +185,7 @@ const afterStep = async (piece, step, result) => {
     if (!pr && git("rev-list", `origin/main..origin/${branchOf(piece)}`)) {
         pr = await openPr(piece);
         log(`#${piece.number}: PR #${pr.number}`);
-        const tree = `https://github.com/${GH_REPO}/tree/${branchOf(piece)}/${specDir(piece)}`;
-        await comment(piece.number, `📎 The PR is #${pr.number}, a draft until its verdict, and the spec is in [\`${specDir(piece)}/\`](${tree}).`);
+        await comment(piece.number, `📎 The PR is #${pr.number}, a draft until its verdict.`);
     }
     // A twinned spec's runs file their findings after the pick, for the versions that landed.
     if (step.meta.branch) return;
@@ -382,7 +380,7 @@ export const runStep = async (piece, step, before, pick) => {
         const ideas = kind === "play" ? allIdeas(body) : openIdeas(body);
         prompt = stepPrompt(piece, step, { usage: before, ideas, vendor });
     } catch (e) {
-        // The session has no brief; only an edit to its issue fixes that.
+        // The spec can't brief the session; only a spec edit fixes that.
         step.body = withStatus(step.body, `blocked: ${e.message} (see #${piece.number})`);
         await saveMeta(step, { ...step.meta, status: "blocked" });
         await blockStep(piece, step, e.message);
