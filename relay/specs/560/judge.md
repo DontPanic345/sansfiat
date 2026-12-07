@@ -26,3 +26,9 @@ from founding, and a settled clan stays settled through a home move and for its 
 gathering line. Counted by the game's own state, settled clans move home more than gathering
 clans (1.06 against 0.46 per 100 clan-turns), most of it town steps, and move on about as often
 (0.047 against 0.051), where the judge's farmers almost never did (0.002).
+
+## Report checks
+
+The seven-map sweep reports seven pre-games ending by centres, zero panics and zero digest
+mismatches. Both text and JSON omit clan starvation and crowding counts. The played-game
+judge also omits both counts in text and JSON (small map, seed 2, civ 1).
