@@ -51,10 +51,9 @@ export const promptPath = (name) => (name.includes("/") ? `relay/${name}.md` : `
 // the step on that.
 // `files` holds `prompts` (name → text), `brief` and `spec` (null when missing), `design`
 // (path → text, null for a named file that doesn't exist), `designFiles` (every path in
-// docs/design/), `diffStat` (review only), `lastSpec` (spec only: the folder of the latest
-// other piece's spec, or null), `notes` (the retro's game step: the owner's notes, or null),
-// `started` and `cap` (when the session started, and the minutes it may run), `usage` (the
-// windows as the session starts, or null), `ideas` (the milestone's open ideas, or null) and
+// docs/design/), `diffStat` (review only), `notes` (the retro's game step: the owner's notes,
+// or null), `started` and `cap` (when the session started, and the minutes it may run), `usage`
+// (the windows as the session starts, or null), `ideas` (the milestone's open ideas, or null) and
 // `sides` (pick only: A's and B's diff stats against the piece's branch).
 export const sessionPrompt = (piece, step, files) => {
     const kind = stepKind(step.meta.id);
@@ -119,8 +118,7 @@ export const sessionPrompt = (piece, step, files) => {
             review: "Review this piece as built",
             whole: "Plan and build this whole piece in this one session, then hand it to the review",
         }[kind];
-        const like = kind === "spec" && files.lastSpec ? ` Write \`spec.md\` and the briefs as \`${files.lastSpec}/\` did.` : "";
-        parts.push(`# Your step: #${piece.number} ${id}\n\n${what}, as agreed with the owner.${like} The piece:`);
+        parts.push(`# Your step: #${piece.number} ${id}\n\n${what}, as agreed with the owner. The piece:`);
         parts.push(atLevel(`# The piece\n\n${piece.body.trim()}`));
     }
     if (step.meta.note) parts.push(`# The last attempt didn't finish\n\nPick up from here.\n\n${step.meta.note}`);
@@ -162,14 +160,6 @@ export const sessionPrompt = (piece, step, files) => {
     return parts.join("\n\n") + "\n";
 };
 
-// The latest other piece's spec folder, for the designer to write theirs like it.
-const lastSpec = (piece) => {
-    const dir = path.join(REPO, "relay/specs");
-    const pieces = fs.existsSync(dir) ? fs.readdirSync(dir).map(Number).filter((n) => n && n !== piece.number) : [];
-    const n = pieces.filter((n) => fs.existsSync(path.join(dir, String(n), "spec.md"))).sort((a, b) => b - a)[0];
-    return n ? `relay/specs/${n}` : null;
-};
-
 // The files a step's prompt draws on, read from the piece's branch. `extra` holds what the
 // crew read elsewhere: `usage` and `ideas`.
 export const stepPrompt = (piece, step, extra = {}) => {
@@ -184,7 +174,6 @@ export const stepPrompt = (piece, step, extra = {}) => {
         design: Object.fromEntries(designPaths(piece.body).map((f) => [f, readRepo(f)])),
         designFiles: fs.existsSync(designDir) ? fs.readdirSync(designDir).map((f) => `docs/design/${f}`) : [],
         diffStat: kind === "review" ? git("diff", "--stat=120", "origin/main...HEAD") : "",
-        lastSpec: kind === "spec" ? lastSpec(piece) : null,
         notes: piece.steps.find((s) => s.meta.id === "wait")?.meta.notes ?? null,
         started: new Date().toISOString(),
         cap: capOf(step.meta.id) / 60_000,

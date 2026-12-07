@@ -33,6 +33,7 @@ import {
     specReviewChoice,
     statusLine,
     stepBody,
+    repointLinks,
     stepsTable,
     playChoice,
     stepRank,
@@ -76,6 +77,7 @@ import {
 } from "./ideas.mjs";
 import {
     logTitle,
+    unwrap,
 } from "./github.mjs";
 import {
     initProblem,
@@ -398,12 +400,15 @@ test("usagePoints is each window's rise, and what was used since a reset", () =>
     assert.deepEqual(usagePoints(null, { session: 3, weekly: 10 }), { fiveHour: null, weekly: null });
 });
 
-test("a step's body is its status, its choice, its links and its brief as made", () => {
+test("a step's body is its status, its choice and its links, a build's to its brief", () => {
     const s = { id: "build-1", model: "opus", effort: "low", points: 10, part: "canvas", why: "Rivers are open." };
-    const body = stepBody(piece(4, []), s, { brief: "# build-1: Rivers\n\nBuild rivers.", pr: 7, route: "runs on the vendor with the most room" });
+    const body = stepBody(piece(4, []), s, { pr: 7, route: "runs on the vendor with the most room" });
     assert.match(body, /^\*\*Status:\*\* ready\n\nStep `build-1` at capability \*\*opus low\*\*, which runs on the vendor with the most room, 10 points, canvas\. Rivers are open\./);
     assert.match(body, /Piece #4 · PR #7 · \[spec\.md\]\(https:\/\/github\.com\/DontPanic345\/sansfiat\/blob\/relay\/4\/relay\/specs\/4\/spec\.md\)/);
-    assert.match(body, /^## build-1: Rivers/m);
+    assert.match(body, /spec\.md\) · \[the brief\]\(https:\/\/github\.com\/DontPanic345\/sansfiat\/blob\/relay\/4\/relay\/specs\/4\/build-1\.md\)$/);
+    const closed = repointLinks(body, piece(4, []), "abc123");
+    assert.match(closed, /blob\/abc123\/relay\/specs\/4\/spec\.md\) · \[the brief\]\(\S+\/blob\/abc123\/relay\/specs\/4\/build-1\.md\)$/);
+    assert.doesNotMatch(closed, /blob\/relay\/4\//);
     assert.doesNotMatch(stepBody(piece(4, []), { id: "review", model: "sonnet", effort: "high", why: "w" }), /brief/);
     const done = withStatus(body, statusLine({ cost: 1.3, minutes: 12.6, attempts: 0 }, "done"));
     assert.match(done, /^\*\*Status:\*\* done, \$1\.30, 13 minutes\n/);
@@ -748,4 +753,61 @@ test("the steps table says what each run landed and what the pick chose", () => 
     assert.match(table, /\| #100 spec-twin \| done, all landed \|/);
     assert.match(table, /\| #100 spec-pick \| done, chose twin \|/);
     assert.match(table, /\$4\.00 at list price so far\./);
+});
+
+test("unwrap puts each paragraph and list item on one line, and leaves blocks as they are", () => {
+    const md = [
+        "**Goal:** Clans are won",
+        "by warriors.",
+        "**Spec:** opus medium",
+        "",
+        "A paragraph wrapped",
+        "  over lines.\r",
+        "",
+        "- An item that",
+        "  carries on.",
+        "  - A nested item",
+        "1. A numbered",
+        "   item.",
+        "",
+        "| a | b |",
+        "|---|---|",
+        "A line after a table.",
+        "",
+        "```",
+        "code stays",
+        "as it is",
+        "```",
+        "Ends with a break  ",
+        "here.",
+        "<!-- relay {\"id\":\"build-1\"} -->",
+        "# Heading",
+        "Text.",
+    ].join("\n");
+    const out = [
+        "**Goal:** Clans are won by warriors.",
+        "**Spec:** opus medium",
+        "",
+        "A paragraph wrapped over lines.",
+        "",
+        "- An item that carries on.",
+        "  - A nested item",
+        "1. A numbered item.",
+        "",
+        "| a | b |",
+        "|---|---|",
+        "A line after a table.",
+        "",
+        "```",
+        "code stays",
+        "as it is",
+        "```",
+        "Ends with a break  ",
+        "here.",
+        "<!-- relay {\"id\":\"build-1\"} -->",
+        "# Heading",
+        "Text.",
+    ].join("\n");
+    assert.equal(unwrap(md), out);
+    assert.equal(unwrap(out), out);
 });
