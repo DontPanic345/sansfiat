@@ -1,0 +1,72 @@
+[
+  {
+    "id": "build-1",
+    "title": "The five properties over random seeds, sizes and orders (clay)",
+    "part": "clay",
+    "model": "opus",
+    "effort": "low",
+    "points": 9,
+    "why": "Open 2 (the five properties are decided; the step-by-step table of what may make or use food and people, and the order generators, are the build's), New 3 (no property test exists in the engine), Miss 3 (a weak property passes every check: only planted breaks and the later mutants run show it bites), Reach 1 (tests only, unless a property finds a real break and forces a guard in core). A clay at 9 holds the hard part: what the cull leans on when it drops an example test. Opus low by the ladder. About 4 files, 650 lines: core/tests/properties.rs (~500), properties.md (~120), engine/AGENTS.md (~3)."
+  },
+  {
+    "id": "build-2",
+    "title": "Main's mutants sample, first run (kiln)",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0 (one command, written and tested by the spec), New 0, Miss 0 (the records and their counts), Reach 0 (evidence only, in a worktree of main). Haiku low: it waits about 70 minutes on one background run of about 30 mutants and commits the records. 2 files, data only: mutants/main.jsonl, matrix-main.md."
+  },
+  {
+    "id": "build-3",
+    "title": "Main's mutants sample, second run (kiln)",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "As build-2: the same brief, carrying on from the records build-2 left. The sample is 100 mutants at 2-3 minutes each, and the spec ran the first slice of about 20."
+  },
+  {
+    "id": "build-4",
+    "title": "Main's mutants sample, third run and its matrix (kiln)",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "As build-2. Whatever is left after this, build-6 runs for at most 30 minutes, and anything still missing is named in answer.md."
+  },
+  {
+    "id": "build-5",
+    "title": "The cull by reading: inspect.rs first, how-pins, tuned numbers, repeats and the properties' examples (kiln)",
+    "part": "kiln",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 4 (each test's fate is a judgment against the written rule: no check says a promise is gone), New 1 (the stand-in list from build-1, and #546's retired.md as the pattern for culled.md), Miss 1 (the checks catch a broken build, and build-6's floor run catches a lost mutant; a lost promise no mutant reaches only reading catches), Reach 0 (tests only). Sonnet medium. Kept off Haiku: the judgment is the step. About 30-50 files touched, roughly -2000 lines of tests, culled.md (~200)."
+  },
+  {
+    "id": "build-6",
+    "title": "The cull by the matrix and the floor on the branch (kiln)",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "high",
+    "points": 4,
+    "why": "Open 2 (the matrix rule is exact through mutants.py --gone and --drop, but a candidate stays when reading finds a promise no mutant reaches), New 1 (cargo-mutants on a -F list, as mutants.sh does), Miss 1 (the targeted floor run must catch every listed mutant), Reach 0 (tests only). Haiku high. It waits up to 30 minutes on main's leftovers and on the floor run. About 5-15 files removed (~-1500 lines), culled.md's matrix section (~60), mutants/branch.jsonl."
+  },
+  {
+    "id": "build-7",
+    "title": "What the properties add, the minutes, and answer.md (kiln)",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 1,
+    "why": "Open 0 (every measurement is named, with its command), New 1 (the properties-only mutants run adapts mutants.sh), Miss 0 (the numbers are the deliverable), Reach 0 (evidence only). Haiku low. It waits on about 30 minutes of mutants and about 25 minutes of clean builds and test runs on main's and the branch's worktrees. 3 files, ~150 lines: answer.md, timing-branch.md, mutants/properties.jsonl."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "Reads answer.md, culled.md and properties.md. Runs the properties wide once (PROPERTY_CASES). Checks three culled tests at random for what now holds their promise. Runs two of mutants/branch.jsonl's mutants again with mutants.sh. Reads CI's minutes from the PR's last run beside main's 11 m 59 s. Writes the answer into the PR: the minutes, the floor, what the properties add, tests and lines gone, and main's surviving mutants by file."
+  }
+]
