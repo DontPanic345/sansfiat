@@ -19,7 +19,6 @@ pub struct Scores {
     pub doubt: DoubtScores,
     pub decisions: DecisionScores,
     pub motion: MotionScores,
-    pub health: HealthScores,
     pub land: LandScores,
     /// What fighting cost and moved, read from the civs' counters at the end of the watch.
     pub fight: FightScores,
@@ -201,16 +200,6 @@ impl DecisionScores {
             levers_repeated: if civs.is_empty() { 0.0 } else { repeated as f64 / civs.len() as f64 },
         }
     }
-}
-
-/// The clans' part of health (`docs/process.md` §4.1.5): starving and crowding, each counted on its
-/// own, since a death from crowding is not starving (clans §11.6). A band the judge holds, not a goal.
-#[derive(Clone, Debug, PartialEq, Serialize)]
-pub struct HealthScores {
-    /// Clan-turns past the pick that a clan ended starving (`Clan.starving`).
-    pub starving_turns: u32,
-    /// People crowding took past the pick (`Clan.crowded`), summed over the turns.
-    pub crowding_deaths: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]

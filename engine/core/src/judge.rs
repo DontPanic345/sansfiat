@@ -145,9 +145,6 @@ pub struct Watch {
     claim_taken: u32,
     /// Capitals taken after the pick (`CapitalFell`).
     capitals_fallen: u32,
-    /// Clan-turns a clan was starving, and the people crowding took, counted apart (`HealthScores`).
-    starving_turns: u32,
-    crowding_deaths: f64,
     /// Each civ's Standing in its parts at +200.
     parts_200: Option<BTreeMap<u32, stats::Parts>>,
     /// Each civ's land at +200.
@@ -198,8 +195,6 @@ impl Watch {
             land_wait: 0,
             claim_taken: 0,
             capitals_fallen: 0,
-            starving_turns: 0,
-            crowding_deaths: 0.0,
             parts_200: None,
             civs_200: Vec::new(),
             economy: Economy::default(),
@@ -252,10 +247,6 @@ impl Watch {
         }
         self.on_land = on_land;
         self.clan_civ = clan_civs(w);
-        for k in w.clans.values() {
-            self.starving_turns += k.starving as u32;
-            self.crowding_deaths += k.crowded;
-        }
 
         let land = land_civs(w);
         self.land_changed += self.land.iter().zip(&land).filter(|(a, b)| a != b).count() as u32;
@@ -438,7 +429,6 @@ impl Watch {
                 land_wait: self.land_wait,
                 claim_taken: self.claim_taken,
             },
-            health: HealthScores { starving_turns: self.starving_turns, crowding_deaths: self.crowding_deaths },
             land: LandScores {
                 at_pick: self.trails_pick.clone(),
                 at_200: self.trails_200.clone(),

@@ -308,11 +308,6 @@ fn print_game(j: &GameJudged, game: &Watch, control: &Watch) {
         cl.store_turns_at_pack,
         j.turns
     );
-    let (gh, ch) = (&j.game.health, &j.control.health);
-    println!(
-        "health (game / control): starving clan-turns {} / {}, crowding deaths {:.1} / {:.1}",
-        gh.starving_turns, ch.starving_turns, gh.crowding_deaths, ch.crowding_deaths
-    );
     let t = &j.game.trade;
     println!(
         "trade (game): army-turns fed at a foreign market {} (food {:.1} of {:.1} needed), at its own {}, unit-turns trading {}; trades {}, largest count share at +200 {} {:.1}%, by worth {} {:.1}%",
