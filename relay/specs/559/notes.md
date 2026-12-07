@@ -1,26 +1,7 @@
-# #559 notes
+# Runner notes
 
-For the builds:
+The review runner has cargo-mutants 27.1.0 and cargo-nextest 0.9.152. Check both versions in a cold session. The script needs a clean detached worktree and an unmutated green baseline. Pass a distinct label per shard, worktree and revision. Record into the evidence checkout from the script there. Keep the worktree's own target directory so a mutation run cannot replace another tree's executable.
 
-- `cargo-nextest` and `cargo-mutants` aren't on the runner. Install the prebuilt binaries:
-  `curl -LsSf https://get.nexte.st/latest/linux | tar zxf - -C ~/.cargo/bin` and
-  `gh release download -R sourcefrog/cargo-mutants -p 'cargo-mutants-x86_64-unknown-linux-gnu.tar.gz'`,
-  then untar and copy `cargo-mutants` into `~/.cargo/bin`. Both take seconds; `cargo install`
-  takes minutes.
-- Nextest's `--message-format libtest-json-plus` needs `NEXTEST_EXPERIMENTAL_LIBTEST_JSON=1`.
-  Its per-test `exec_time` is what `timing-main.md` sums.
-- `CARGO_PROFILE_DEV_DEBUG=0` cuts a test rebuild from ~105 s to ~75 s. But changing it
-  invalidates the build, so keep it the same across a step's runs (`mutants.sh` sets it).
-- cargo-mutants runs only the mutated package's tests unless `--test-workspace true`. Without
-  it, the CLI tests (`inspect.rs`, the save pins) never run on a core mutant. `mutants.sh`
-  passes it.
-- `outcomes.json` is rewritten after each mutant, so a run stopped with SIGINT (`timeout -s
-  INT`) still records what finished. `mutants.sh` checks the worktree out clean afterwards, in
-  case a mutant was left in place.
-- A full matrix over runners was tried and refused. A push holding
-  `.github/workflows/mutants.yml` on a `mutants/**` branch is blocked, because the crew's App has
-  no `workflows` permission. With that file on main, sixteen runners would do main's whole
-  sample in about two hours, and a full pass in a day.
-- Test linking dominates a rebuild. A core change rebuilds the lib (~20 s), the lib's own unit
-  tests (~12 s) and relinks about 60 test binaries. Merging each crate's tests into one binary
-  would cut that, for CI and for mutants. That's a next designer's call (spec decision 9).
+The shard selection and the two control failures are in spec-review.md. The plain matrix includes bins with observed kills. Use the control's nextest inventory to include zero-catch files. With --gone ENGINE the matrix includes present binaries and filters killers by name. Compare code and transitive test inputs before relying on a retained name as a witness.
+
+Use the same Cargo profile on both sides of a timing comparison. mutants.sh sets CARGO_PROFILE_DEV_DEBUG=0 for mutation builds only. Nextest per-test JSON uses NEXTEST_EXPERIMENTAL_LIBTEST_JSON=1 with --message-format libtest-json-plus. Keep the engine and Relay job timings separate.

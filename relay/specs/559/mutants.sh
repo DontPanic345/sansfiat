@@ -1,27 +1,35 @@
 #!/usr/bin/env bash
-# Usage: relay/specs/559/mutants.sh LABEL SECONDS ENGINE [-- NEXTEST-ARGS...]
-#
-# Runs the piece's sample (mutants.py) on the engine folder ENGINE, skipping the mutants already
-# in mutants/LABEL.jsonl, for at most SECONDS, then appends what finished to that file. Every
-# test runs on every mutant (--no-fail-fast), so a record names every test that caught it.
-# ENGINE is mutated in place while it runs and checked out clean after: give it a worktree with
-# nothing uncommitted that nothing else edits, such as
-# `git worktree add /tmp/main 9632c05` for main. Extra args go to `cargo nextest run`, such as
-# `-E 'binary(properties)'` to ask what one file catches.
+# Usage: mutants.sh LABEL SHARD ENGINE [-- NEXTEST-ARGS...]
+# Use a clean, detached worktree. A shard i/N visits indices i, i+N, ... in the manifest.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-label=$1 secs=$2 engine=$(cd "$3" && pwd)
+label=$1 shard=$2 engine=$(cd "$3" && pwd)
 shift 3
-[ "${1:-}" = "--" ] && shift
-export CARGO_PROFILE_DEV_DEBUG=0 NEXTEST_HIDE_PROGRESS_BAR=1 CARGO_TERM_COLOR=never
-re=$(python3 "$here/mutants.py" pending "$label" "$engine")
-if [ -z "$re" ]; then echo "every mutant of the sample is in mutants/$label.jsonl"; exit 0; fi
+[[ ${1:-} != -- ]] || shift
+cd "$engine"
+if git symbolic-ref -q HEAD >/dev/null || [[ -n $(git status --porcelain --untracked-files=all) ]]; then
+    echo 'Use a clean detached worktree for the mutation run.' >&2
+    exit 1
+fi
+export CARGO_PROFILE_DEV_DEBUG=0 NEXTEST_HIDE_PROGRESS_BAR=1 CARGO_TERM_COLOR=never NO_COLOR=1
+args=(--workspace --exclude 'core/src/data/**' --shard "$shard" --sharding round-robin)
 out=$(mktemp -d)
-echo "the run's output: $out"
-(cd "$engine" && cargo build --tests --workspace -q)
-(cd "$engine" && timeout -s INT "$secs" cargo mutants --workspace --test-workspace true --in-place \
-  --test-tool nextest --exclude 'core/src/data/**' -F "$re" --baseline skip --timeout 900 \
-  --build-timeout 900 -o "$out" -- --no-fail-fast --failure-output never --success-output never "$@") || true
-(cd "$engine" && git checkout -q -- .)
+echo "Mutation logs: $out"
+cargo mutants --list "${args[@]}" > "$out/expected"
+# With no failure output the nextest summary still names every failing binary and test.
+status=0
+cargo mutants "${args[@]}" --test-workspace true --in-place --test-tool nextest \
+    --baseline skip --timeout 900 --build-timeout 900 -o "$out" \
+    -- --no-fail-fast --failure-output never --success-output never "$@" || status=$?
 python3 "$here/mutants.py" record "$label" "$out"
-echo "$(wc -l < "$here/mutants/$label.jsonl") mutants in mutants/$label.jsonl"
+# cargo-mutants reports missed mutants and timeouts with exit codes 2 and 3.
+case $status in 0|2|3) ;; *) exit "$status";; esac
+python3 - "$out" <<'PY'
+import json, pathlib, sys
+d = pathlib.Path(sys.argv[1])
+out = json.loads((d / "mutants.out/outcomes.json").read_text())
+names = [m["scenario"]["Mutant"]["name"] for m in out["outcomes"] if isinstance(m["scenario"], dict)]
+if sorted(names) != sorted((d / "expected").read_text().splitlines()):
+    sys.exit("Shard outcomes differ from its manifest")
+PY
+git diff --exit-code --quiet

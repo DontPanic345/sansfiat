@@ -1,39 +1,11 @@
-# #559 build-2, build-3 and build-4: main's mutants sample (each step has this same brief)
+# Build 2 — Cull tests and verify every lost witness
 
-You run part of main's mutants sample and commit what it found. Every mutant takes 2–3 minutes,
-so the step is mostly waiting on one command. `spec.md`'s "The mutants method" says why the
-run takes this shape. The tools are written and tested: don't change them unless they fail.
+Use the complete control matrix and the clay's stand-in table. The scope is core/tests, cli/tests and relay/relay.test.mjs. Keep the clay's shape, the stage tests and runners, and cli/tests/save.rs. If a property needs a small correction record the decision and renew affected evidence. Read spec.md and spec-review.md for the agreed control, the mutation commands, and the known CLI witness.
 
-## Do
+1. Reconcile the main manifest and records. List missed identities, unviables and timeouts separately. Confirm all expected outcomes are accounted for. For each Rust integration file inventory all its tests, including files with zero catches. Read the ordinary matrix and the one with fixed pins set aside. A redo uses a fresh label. Preserve the raw evidence in mutants/.
+2. Start with cli/tests/inspect.rs. The --diff parser is CLI-only. Retire the expensive duplicated setup, preserve unique promises with a cheap genuine CLI invocation in the CLI suite, and replay the mutant that deletes `--diff` against the replacement. Check --id, --list, --turn and source/error handling too. Keep tests that prove the stage's promises in their stage.
+3. Read the remaining files, slowest first, then Relay. Drop a test that pins an implementation or tuned literal, repeats a promise, or is wholly covered by a property. Replace an over-specific assertion with its relationship if the test also proves behavior. For matrix candidates check cumulative removals one file at a time. A genuinely unique promise can keep a file even with zero unique kills. Record file/test, decision, promise, surviving witness and any keep exception in relay/specs/559/culled.md. Remove unused test helpers only.
+4. For every main kill identify a retained unchanged killer, including its helper, fixtures, build configuration and execution path. Treat uncertainty as a changed witness. The names-only view from mutants.py matrix main --gone engine cannot prove this. Re-run every affected identity on the committed branch in a clean worktree. Require a behavioral killer for every previously behavioral kill, and a killer for every pin-only kill. Allow new properties to supply the witness. Restore the smallest behavior check if a mutant escapes, then rerun all affected identities against the final change. Retain both attempt and final records under separate labels. If a batch is large it belongs on the same machine runners as the control.
+5. Write floor.md mapping each main kill to the final branch witness or rerun and giving both set differences. Keep mutants/branch.jsonl for actual reruns (empty is valid with an unchanged witness for every identity). Write matrix-main.md and link the survivor list. Run node --test relay/*.test.mjs if Relay changes and engine/check.sh once if engine tests change. Record final source and evidence SHAs.
 
-1. Make a worktree of the control (`main` at `9632c05`, not the branch), with its own build:
-
-   ```
-   git worktree add /tmp/main 9632c05
-   ```
-
-2. Run the sample's pending mutants for 70 minutes, in one call in the background, and wait for
-   it to finish (it re-invokes you). Don't poll it.
-
-   ```
-   relay/specs/559/mutants.sh main 4200 /tmp/main/engine
-   ```
-
-   It builds the worktree's tests (a few minutes the first time), runs every test on each
-   mutant, and appends each finished mutant to `relay/specs/559/mutants/main.jsonl`. It skips
-   the mutants already there, so each step carries on where the last one stopped. If it
-   prints "every mutant of the sample is in mutants/main.jsonl", the sample is done: go to 3.
-
-3. Write the matrix: `python3 relay/specs/559/mutants.py matrix main > relay/specs/559/matrix-main.md`.
-
-4. Commit `mutants/main.jsonl` and `matrix-main.md`, and push.
-
-## Done
-
-`mutants/main.jsonl` holds more records than when you started, committed. Your summary says how
-many of the sample's 100 are done, and the caught, missed and timed-out counts, from
-`matrix-main.md`'s first table.
-
-If a record has `outcome` other than caught, missed, timeout or unviable, or a caught mutant
-has no `killers`, the log parser missed a line. Fix the regex in `mutants.py` (`FAIL`), say so
-in your summary, and run `mutants.py record` again on the run's output folder.
+No cull is an answer. The floor and promises decide what goes.
