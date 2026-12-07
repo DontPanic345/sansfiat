@@ -19,7 +19,8 @@ game by spending the owner's time on taste and decisions, and the plan's tokens 
    each as the issue Relay reads, with the question each answers. Game pieces and Relay
    changes are separate files.
 5. **Pieces.** Opened once the owner has read the proposal. Big by area: a piece is a system
-   the player meets, not a fix around an edge.
+   the player meets, not a fix around an edge. Once a piece is open its issue is the piece,
+   and the proposal is a record.
 6. **Relay.** Builds each piece in cold sessions and merges it when its review says so. The
    owner's only stops are a blocker's reply and a merge the crew wouldn't make.
 7. **Play.** A session plays each piece before it merges, and its note sits on the PR. The

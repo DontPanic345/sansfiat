@@ -1,12 +1,13 @@
 // A session's prompt: its step's prompt files first, then the piece, the spec, the brief and
-// what the steps before it said, read from the piece's branch.
+// what the steps before it said. The piece and the brief come from their issues, the rest from
+// the piece's branch.
 
 import fs from "node:fs";
 import path from "node:path";
 import { MARKS, USAGE_EVERY_MIN } from "./usage-hook.mjs";
 import { REPO, readRepo } from "./base.mjs";
 import { usageLine } from "./pace.mjs";
-import { playChoice, designPaths, RETRO_STEPS, stepKind, capOf, sortSteps, branchOf, specDir, pairBranches, sideOf, pairSteps, retroDir, atLevel, stepsTable } from "./steps.mjs";
+import { playChoice, designPaths, RETRO_STEPS, stepKind, capOf, sortSteps, branchOf, specDir, pairBranches, sideOf, pairSteps, retroDir, atLevel, stepsTable, briefOf } from "./steps.mjs";
 import { ideaList } from "./ideas.mjs";
 import { git } from "./git.mjs";
 
@@ -47,8 +48,8 @@ export const retroFor = (md, id) =>
 export const promptPath = (name) => (name.includes("/") ? `relay/${name}.md` : `relay/prompts/${name}.md`);
 
 // A session's whole prompt: its step first, then only the material that serves it, then
-// the rules for its kind of step. Throws when a build step has no brief; the crew blocks
-// the step on that.
+// the rules for its kind of step. Throws when a build step's issue holds no brief; the crew
+// blocks the step on that.
 // `files` holds `prompts` (name → text), `brief` and `spec` (null when missing), `design`
 // (path → text, null for a named file that doesn't exist), `designFiles` (every path in
 // docs/design/), `diffStat` (review only), `lastSpec` (spec only: the folder of the latest
@@ -81,7 +82,7 @@ export const sessionPrompt = (piece, step, files) => {
             `\`${step.meta.branch ?? branchOf(piece)}\`, and ${where}. This prompt holds how Relay works; the design and the code hold the rest.${clock}${used}${fell}`,
     ];
     if (kind === "build") {
-        if (!files.brief) throw new Error(`${specDir(piece)}/${id}.md is missing`);
+        if (!files.brief) throw new Error(`#${step.number}'s issue holds no brief`);
         parts.push(atLevel(files.brief.trim(), 1));
     } else if (kind === "pick") {
         const pair = pairSteps(piece.steps);
@@ -170,8 +171,8 @@ const lastSpec = (piece) => {
     return n ? `relay/specs/${n}` : null;
 };
 
-// The files a step's prompt draws on, read from the piece's branch. `extra` holds what the
-// crew read elsewhere: `usage` and `ideas`.
+// The files a step's prompt draws on: a build's brief from its issue, the rest from the piece's
+// branch. `extra` holds what the crew read elsewhere: `usage` and `ideas`.
 export const stepPrompt = (piece, step, extra = {}) => {
     const kind = stepKind(step.meta.id);
     const prompts = Object.fromEntries([...promptsFor(step.meta.id), "session"].map((n) => [n, readRepo(promptPath(n))]));
@@ -179,7 +180,7 @@ export const stepPrompt = (piece, step, extra = {}) => {
     const files = {
         prompts,
         ...extra,
-        brief: readRepo(`${specDir(piece)}/${step.meta.id}.md`),
+        brief: kind === "build" ? briefOf(step.body) : null,
         spec: readRepo(`${specDir(piece)}/spec.md`),
         design: Object.fromEntries(designPaths(piece.body).map((f) => [f, readRepo(f)])),
         designFiles: fs.existsSync(designDir) ? fs.readdirSync(designDir).map((f) => `docs/design/${f}`) : [],

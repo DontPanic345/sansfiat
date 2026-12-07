@@ -31,8 +31,8 @@ them in `play.md`, and the crew files none.
 
 ## `ladder`
 
-Writes `ladder.md`, from the step blocks, the specs, briefs and `steps.json`, the PRs and the
-transcripts.
+Writes `ladder.md`, from the step blocks, the specs, `steps.json`, the briefs as their step
+issues hold them, the PRs and the transcripts.
 
 Quality comes first, and Opus is the default. A spec looks for seams, settled work it can carve
 out so a cheaper model assists Opus, and a piece with no seam is one `magnum` step. A Henry Ford

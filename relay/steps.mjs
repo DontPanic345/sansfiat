@@ -385,19 +385,26 @@ const STATUS = /^\*\*Status:\*\*.*$/m;
 export const withStatus = (body, line) => (STATUS.test(body ?? "") ? body.replace(STATUS, () => `**Status:** ${line}`) : `**Status:** ${line}\n\n${body ?? ""}`);
 
 // A step issue's body: its status, its capability and where that sends it (`route`, from
-// balance.mjs's routeLine), why, its links, and its brief as it was when the step was made.
+// balance.mjs's routeLine), why, its links, and a build's brief, which the build reads from here.
 // The vendor and model it ran on go in its status once it runs.
 export const stepBody = (piece, s, { brief, pr, route } = {}) => {
     const blob = `https://github.com/${GH_REPO}/blob/${branchOf(piece)}/${specDir(piece)}`;
     const at = `capability **${s.model} ${s.effort}**${route ? `, which ${route}` : ""}${s.points != null ? `, ${s.points} points` : ""}${s.part ? `, ${s.part}` : ""}`;
-    const links = [`Piece #${piece.number}`, ...(pr ? [`PR #${pr}`] : []), `[spec.md](${blob}/spec.md)`, ...(brief ? [`[the brief](${blob}/${s.id}.md)`] : [])];
+    const links = [`Piece #${piece.number}`, ...(pr ? [`PR #${pr}`] : []), `[spec.md](${blob}/spec.md)`];
     const parts = [`**Status:** ready`, `Step \`${s.id}\` at ${at}. ${s.why ?? ""}`.trim(), links.join(" · ")];
-    if (brief) {
-        const text = brief.trim();
-        const cut = text.length > 55_000 ? `${text.slice(0, 55_000)}\n\n…cut here; the rest is in the brief on the branch.` : text;
-        parts.push(`---\n\nThe brief as it was when this step was made. The file on the branch is the one builds keep up.\n\n${atLevel(cut, 2)}`);
-    }
+    if (brief) parts.push(`---\n\n${BRIEF_HEAD}\n\n${atLevel(brief.trim(), 2)}`);
     return parts.join("\n\n");
+};
+
+const BRIEF_HEAD = "The brief. The build reads it from this issue, so an edit here is what it gets.";
+
+// The brief a step's issue holds, or null when it holds none.
+export const briefOf = (body) => {
+    const md = (body ?? "").replaceAll("\r\n", "\n");
+    const m = /^---\n\nThe brief\b[^\n]*\n\n/m.exec(md);
+    if (!m) return null;
+    const text = md.slice(m.index + m[0].length).replace(META, "").trim();
+    return text || null;
 };
 
 // The steps table in a PR description replaced with `table`, or put under its "Closes" line.

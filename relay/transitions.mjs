@@ -20,7 +20,7 @@ export const findPr = async (piece) => {
     return prs[0] ?? null;
 };
 
-// A step's issue, with its brief as it is on the branch now.
+// A step's issue. A build's brief is copied in from the branch, and from then on the issue holds it.
 const createStep = async (piece, s) => {
     const meta = { id: s.id, model: s.model, effort: s.effort, why: s.why ?? "", attempts: 0, status: "pending" };
     for (const k of ["hold", "points", "part", "of", "branch"]) if (s[k] != null) meta[k] = s[k];
@@ -382,7 +382,7 @@ export const runStep = async (piece, step, before, pick) => {
         const ideas = kind === "play" ? allIdeas(body) : openIdeas(body);
         prompt = stepPrompt(piece, step, { usage: before, ideas, vendor });
     } catch (e) {
-        // The spec can't brief the session; only a spec edit fixes that.
+        // The session has no brief; only an edit to its issue fixes that.
         step.body = withStatus(step.body, `blocked: ${e.message} (see #${piece.number})`);
         await saveMeta(step, { ...step.meta, status: "blocked" });
         await blockStep(piece, step, e.message);

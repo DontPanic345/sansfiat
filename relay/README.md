@@ -32,6 +32,9 @@ Relay reads these lines from its body, in any order:
 **After:** #31
 ```
 
+Once it is open, the issue is the piece. Relay reads only the issue, and a change to the piece
+is an edit to it. The proposal stays as it was merged, as a record.
+
 `Spec` and `Spec-review` each name a model and an effort, and the piece runs stepped. A piece
 with a `Whole` line instead runs whole: its first session, on the model and effort it names,
 plans and builds it (below); it runs Opus medium, since on Fable a whole piece took 1.6x the
@@ -50,11 +53,12 @@ also held until every piece its `After` line names is merged. Every `docs/design
 the body goes to the spec, spec-review and review sessions in full.
 
 Its **steps** are sub-issues. A step's body is its status line, its model, effort, points, part
-and why, links to the piece, the PR, `spec.md` and its brief, and the brief as it was when the
-step was made; the brief on the branch is the one builds keep up. A hidden
+and why, links to the piece, the PR and `spec.md`, and a build's brief. The spec drafts each
+brief on the branch, and the crew copies it into the step's issue when it makes the step. From
+then on the build reads its brief from the issue, and the file on the branch is a draft. A hidden
 `<!-- relay {...} -->` block carries its attempts, cost, minutes, usage, summary and
 decisions. Step issues get no comments: the status line says how the step stands. The spec,
-the briefs and `steps.json` live on the piece's branch, `relay/<number>`, in
+the drafted briefs and `steps.json` live on the piece's branch, `relay/<number>`, in
 `relay/specs/<number>/`. A twinned spec's two runs each carry their `branch`, and the pick
 records what it `chose`, which runs were `good` enough, how much its `extras` mattered, and each
 run how much of it was `picked`.

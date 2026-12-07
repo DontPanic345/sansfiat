@@ -33,6 +33,7 @@ import {
     specReviewChoice,
     statusLine,
     stepBody,
+    briefOf,
     stepsTable,
     playChoice,
     stepRank,
@@ -398,12 +399,13 @@ test("usagePoints is each window's rise, and what was used since a reset", () =>
     assert.deepEqual(usagePoints(null, { session: 3, weekly: 10 }), { fiveHour: null, weekly: null });
 });
 
-test("a step's body is its status, its choice, its links and its brief as made", () => {
+test("a step's body is its status, its choice, its links and its brief", () => {
     const s = { id: "build-1", model: "opus", effort: "low", points: 10, part: "canvas", why: "Rivers are open." };
     const body = stepBody(piece(4, []), s, { brief: "# build-1: Rivers\n\nBuild rivers.", pr: 7, route: "runs on the vendor with the most room" });
     assert.match(body, /^\*\*Status:\*\* ready\n\nStep `build-1` at capability \*\*opus low\*\*, which runs on the vendor with the most room, 10 points, canvas\. Rivers are open\./);
     assert.match(body, /Piece #4 · PR #7 · \[spec\.md\]\(https:\/\/github\.com\/DontPanic345\/sansfiat\/blob\/relay\/4\/relay\/specs\/4\/spec\.md\)/);
     assert.match(body, /^## build-1: Rivers/m);
+    assert.doesNotMatch(body, /blob\/relay\/4\/relay\/specs\/4\/build-1\.md/);
     assert.doesNotMatch(stepBody(piece(4, []), { id: "review", model: "sonnet", effort: "high", why: "w" }), /brief/);
     const done = withStatus(body, statusLine({ cost: 1.3, minutes: 12.6, attempts: 0 }, "done"));
     assert.match(done, /^\*\*Status:\*\* done, \$1\.30, 13 minutes\n/);
@@ -411,6 +413,15 @@ test("a step's body is its status, its choice, its links and its brief as made",
     assert.equal(done.match(/\*\*Status:\*\*/g).length, 1);
     assert.equal(statusLine({ cost: 0.5, minutes: 3, attempts: 1 }, "pending", "half way"), "not finished (attempt 1 of 2), $0.50, 3 minutes: half way");
     assert.equal(withStatus("old body", "skipped"), "**Status:** skipped\n\nold body");
+});
+
+test("briefOf reads a step issue's brief, as the owner may have edited it", () => {
+    const s = { id: "build-1", model: "opus", effort: "low", why: "w" };
+    const body = writeMeta(stepBody(piece(4, []), s, { brief: "# build-1: Rivers\n\nBuild rivers." }), { id: "build-1" });
+    assert.equal(briefOf(body), "## build-1: Rivers\n\nBuild rivers.");
+    assert.equal(briefOf(body.replaceAll("\n", "\r\n").replace("Build rivers.", "Build lakes.")), "## build-1: Rivers\n\nBuild lakes.");
+    assert.equal(briefOf("**Status:** ready\n\n---\n\nThe brief as it was when this step was made.\n\n## b\n\nold"), "## b\n\nold");
+    assert.equal(briefOf(writeMeta(stepBody(piece(4, []), { ...s, id: "review" }), { id: "review" })), null);
 });
 
 test("initProblem refuses the wrong model and anything but auto mode", () => {
@@ -471,7 +482,7 @@ test("a build session gets its brief, not the design, and the owner's reply", ()
     assert.match(text, /\*\*spec\*\*: Wrote the spec\.\n- \*\*build-1\*\*/);
     assert.doesNotMatch(text, /Rivers flow south/);
     assert.match(text, /\*\*build-1\*\*: Built rivers\.\n  - Decided: Rivers flow east \(the map tilts\)/);
-    assert.throws(() => sessionPrompt(p, step("build-2"), files({ brief: null })), /build-2\.md is missing/);
+    assert.throws(() => sessionPrompt(p, step("build-2"), files({ brief: null })), /holds no brief/);
 });
 
 test("a review session gets the piece, the diff, the whole spec and the steps, with no brief", () => {
