@@ -70,7 +70,8 @@ def binary(test):
 
 def present(engine):
     out = subprocess.run(["cargo", "nextest", "list", "--workspace", "--message-format", "oneline"],
-                         cwd=engine, check=True, capture_output=True, text=True).stdout
+                         cwd=engine, check=True, capture_output=True, text=True,
+                         env={**os.environ, "CARGO_TERM_COLOR": "never", "NO_COLOR": "1"}).stdout
     return {l.strip() for l in out.splitlines() if l.strip()}
 
 def matrix(label, drop, gone=None):

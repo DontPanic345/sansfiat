@@ -69,8 +69,16 @@ times that. So:
   every killer outside the pins was culled or changed, plus main's missed mutants with only the
   properties running, to count what the properties add.
 
-The spec ran the first slice of main's sample (shard `0/249`, a third of it) while it wrote this.
-It's in `mutants/main.jsonl`, and build-2 to build-4 run the rest.
+The spec ran the first 14 of main's sample while it wrote this: 10 caught, 4 missed, about
+3 minutes each (73 s build, ~110 s tests; a mutant that breaks the map fails in 2 s). They're in
+`mutants/main.jsonl` and `matrix-main.md`. A fresh worktree's first build takes about 8 minutes,
+so each of build-2 to build-4 runs about 20, and build-6 tops up for 30 minutes. Expect about
+85 of the 100; build-6 names what's missing, and the floor is read on what ran.
+
+What the 14 already show: the pins caught 7 of the 10, and 58 binaries each caught at least
+one. Only `claim` and `markets` caught one alone. On a sample this size nearly every file
+catches nothing alone. So the matrix is a filter, not a verdict: it names the candidates, and
+reading decides (build-6).
 
 ## Shape: Clay and Kiln
 

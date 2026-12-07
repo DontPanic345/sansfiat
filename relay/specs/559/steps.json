@@ -15,7 +15,7 @@
     "model": "haiku",
     "effort": "low",
     "points": 0,
-    "why": "Open 0 (one command, written and tested by the spec), New 0, Miss 0 (the records and their counts), Reach 0 (evidence only, in a worktree of main). Haiku low: it waits about 70 minutes on one background run of about 30 mutants and commits the records. 2 files, data only: mutants/main.jsonl, matrix-main.md."
+    "why": "Open 0 (one command, written and tested by the spec), New 0, Miss 0 (the records and their counts), Reach 0 (evidence only, in a worktree of main). Haiku low: it waits about 70 minutes on one background run of about 20 mutants and commits the records. 2 files, data only: mutants/main.jsonl, matrix-main.md."
   },
   {
     "id": "build-3",
@@ -24,7 +24,7 @@
     "model": "haiku",
     "effort": "low",
     "points": 0,
-    "why": "As build-2: the same brief, carrying on from the records build-2 left. The sample is 100 mutants at 2-3 minutes each, and the spec ran the first slice of about 20."
+    "why": "As build-2: the same brief, carrying on from the records build-2 left. The sample is 100 mutants at 2-3 minutes each, and the spec ran the first 14."
   },
   {
     "id": "build-4",
