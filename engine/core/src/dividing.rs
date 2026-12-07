@@ -1,5 +1,5 @@
 //! Dividing: a big clan divides its land into two clans, and a clan with no land to divide, or a
-//! starving one, sends a daughter to a site it can settle.
+//! starving one, sends a daughter to a site it can live on.
 
 use crate::actors;
 use crate::clans::{self, new_clan, pick_site, site_value, sites};
@@ -53,7 +53,7 @@ fn halve(w: &World, tiles: &[usize]) -> [Vec<usize>; 2] {
 }
 
 /// A big clan divides like a cell: the daughter takes the half of the land it holds away from home,
-/// with half the people and half the store, and settles its middle. Each half keeps only the
+/// with half the people and half the store, and makes its home at its middle. Each half keeps only the
 /// tiles connected to its home; the rest are freed.
 pub fn divide_land(w: &mut World, id: u32) {
     let c = w.clans[&id].clone();

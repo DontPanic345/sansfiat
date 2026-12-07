@@ -1,5 +1,5 @@
 //! Fields in the judge: per civ and in total, the tiles with fields and the people farming at +100 and
-//! +200, the turns a civ's store held a pack, and how settled farmers and gatherers move turn by
+//! +200, the turns a civ's store held a pack, and how settled and gathering clans move turn by
 //! turn. `Watch` reads these after each turn and reports them as the `fields` group; the world
 //! is only read.
 
@@ -13,10 +13,6 @@ use crate::events::EventKind;
 use crate::fields;
 use crate::units;
 use crate::world::World;
-
-/// The farmer turns in a row, before a turn, from which a clan counts as a settled farmer on it. A
-/// line the judge draws, not a rule.
-pub const FIELD_SETTLED: u32 = 10;
 
 /// The field counts of one civ's clans and tiles, or of every clan and tile (`FieldScores.total`).
 /// A clan-turn counts under the clan's civ at the turn's end; the total counts unaligned clans too.
@@ -36,12 +32,12 @@ pub struct FieldCiv {
     /// Turns the civ's store held `units::pack_cap(UNIT.first)` or more, and its turns alive.
     pub store_turns_at_pack: u32,
     pub turns: u32,
-    /// Clan-turns of settled farmers (farmers `FIELD_SETTLED` turns in a row before the turn), their
-    /// home moves, and their moves on (`ClanMoved`).
+    /// Clan-turns of settled clans (`Clan.settled` before the turn), their home moves, and their moves
+    /// on (`ClanMoved`).
     pub settled_turns: u32,
     pub settled_home_moves: u32,
     pub settled_moved_on: u32,
-    /// As `settled_*`, for gatherers: clans with no fields before the turn.
+    /// As `settled_*`, for gathering clans: those not settled before the turn.
     pub gatherer_turns: u32,
     pub gatherer_home_moves: u32,
     pub gatherer_moved_on: u32,
@@ -83,13 +79,11 @@ pub struct FieldScores {
     pub civs_never_at_pack: u32,
 }
 
-/// What the watch remembers of a clan from the turn before: its home, its fields and its farmer turns
-/// in a row.
+/// What the watch remembers of a clan from the turn before: its home and whether it was settled.
 #[derive(Clone, Copy, Debug)]
 struct Before {
     home: usize,
-    fields: f64,
-    run: u32,
+    settled: bool,
 }
 
 /// The judge's field counts as the watch carries them.
@@ -113,11 +107,7 @@ impl Fields {
     }
 
     fn remember(&mut self, w: &World) {
-        let old = std::mem::take(&mut self.clans);
-        for (&id, c) in &w.clans {
-            let run = if fields::farmer(c) { old.get(&id).map_or(0, |b| b.run) + 1 } else { 0 };
-            self.clans.insert(id, Before { home: c.home, fields: c.fields, run });
-        }
+        self.clans = w.clans.iter().map(|(&id, c)| (id, Before { home: c.home, settled: c.settled })).collect();
     }
 
     /// The tiles with fields at this moment, by the civ of the clan that claims each.
@@ -161,11 +151,11 @@ impl Fields {
             let home = (b.home != c.home) as u32;
             let on = moved.get(&id).copied().unwrap_or(0);
             f.clan_turns += 1;
-            if b.run >= FIELD_SETTLED {
+            if b.settled {
                 f.settled_turns += 1;
                 f.settled_home_moves += home;
                 f.settled_moved_on += on;
-            } else if b.fields <= 0.0 {
+            } else {
                 f.gatherer_turns += 1;
                 f.gatherer_home_moves += home;
                 f.gatherer_moved_on += on;

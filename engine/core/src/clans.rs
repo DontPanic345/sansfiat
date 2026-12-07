@@ -642,7 +642,7 @@ pub fn pick_site(w: &mut World, scored: &[(usize, f64)], min: f64) -> Option<usi
     ok.last().map(|&(site, _)| site)
 }
 
-/// Moving on: after `patience` starving turns, a clan settles a site within `move_range` worth
+/// Moving on: after `patience` starving turns, a clan moves to a site within `move_range` worth
 /// more than its territory by `move_margin`. A civ's clan weighs its civ's signposts first
 /// (`settle::draw`), and goes to one by chance where it is worth that much more. It frees its territory; home and territory become
 /// the site.

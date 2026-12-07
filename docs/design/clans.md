@@ -134,7 +134,7 @@ kept unless this file changes them.
 3. A clan whose home is on nobody's land leans by gifts and trade and joins the civ it leans to most. A civ's clan off its land stays until it leans to a rival. (#102, #352)
 4. A clan's home is where it lives, not land it holds: many clans may live on one tile. A clan gathers only the tiles it claims, and never claims a tile another clan holds. (#156)
 5. A daughter, or a clan moving on, may go to its civ's signpost instead of its own best site, by chance weighted by the walk and the tile's worth; a clan that can't get there doesn't try, and the first of the civ's clans to live on a signpost founds a settlement there. Nobody is sent: the signpost is a draw, not an order. (#353)
-6. Crowding kills: each turn a clan loses a share of its people that rises with the square of the people on its home tile past one clan's size. A lone clan loses none. A death from crowding is not starving, and the judge counts it on its own. (#426)
+6. Crowding kills: each turn a clan loses a share of its people that rises with the square of the people on its home tile past one clan's size. A lone clan loses none. A death from crowding is not starving. (#426)
 
 ---
 7. After founding, land no longer makes a clan anyone's: a civ wins a clan by an army that ends a turn on its home with no other civ's army there, which makes an unaligned clan its own and a rival's unaligned, so a rival's clan takes two turn ends, in a row or apart. A scout wins nothing. A won clan stays its civ's after the army leaves, and a freed clan leans and joins by gifts and trade like any unaligned clan. This replaces 2, so Standing is won by sending people, not by painting land. (#547)

@@ -146,7 +146,7 @@ impl Event {
                 format!("A town forms at {at}: {} clans live by the festival", self.amount.unwrap_or(0.0) as u32)
             }
             EventKind::SettlementFounded => {
-                format!("{} founds a settlement at {at}: clan {clan} settled at the signpost", self.civ_name(w))
+                format!("{} founds a settlement at {at}: clan {clan} came to live at the signpost", self.civ_name(w))
             }
             EventKind::SettlementTaken => {
                 let by = self.other.and_then(|id| w.civs.get(&id)).map_or("A rival", |c| c.name.as_str());

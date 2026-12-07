@@ -12,7 +12,6 @@ use crate::data::CLAN;
 use crate::events::EventKind;
 use crate::fields;
 use crate::homes;
-use crate::judge_fields::FIELD_SETTLED;
 use crate::towns::{towns, Town};
 use crate::world::World;
 
@@ -88,7 +87,7 @@ impl TownCiv {
     }
 }
 
-/// Home moves over every turn past the pick (as `FieldCiv`'s settled counts): settled farmers' town
+/// Home moves over every turn past the pick (as `FieldCiv`'s settled counts): settled clans' town
 /// steps and other home moves, and town clans' moves off their town's tile, with their clan-turns.
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
 pub struct TownMoves {
@@ -117,7 +116,7 @@ pub struct TownScores {
 #[derive(Clone, Copy, Debug)]
 struct Before {
     home: usize,
-    run: u32,
+    settled: bool,
     in_town: bool,
 }
 
@@ -159,11 +158,10 @@ impl Towns {
     }
 
     fn remember(&mut self, w: &World) {
-        let old = std::mem::take(&mut self.clans);
+        self.clans.clear();
         let tiles: BTreeSet<usize> = towns(w).iter().map(|t| t.tile).collect();
         for (&id, c) in &w.clans {
-            let run = if fields::farmer(c) { old.get(&id).map_or(0, |b| b.run) + 1 } else { 0 };
-            self.clans.insert(id, Before { home: c.home, run, in_town: tiles.contains(&c.home) });
+            self.clans.insert(id, Before { home: c.home, settled: c.settled, in_town: tiles.contains(&c.home) });
         }
     }
 
@@ -195,7 +193,7 @@ impl Towns {
         for (&id, c) in &w.clans {
             let Some(b) = self.clans.get(&id).copied() else { continue };
             let moved = b.home != c.home;
-            if b.run >= FIELD_SETTLED {
+            if b.settled {
                 self.moves.settled_turns += 1;
                 if moved {
                     if town_step(w, b.home, c.home, c.market) {

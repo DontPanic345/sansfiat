@@ -277,7 +277,7 @@ pub(super) fn search(w: &mut World, id: u32, ladder: &mut Ladder, start: f64, sh
             }
             continue;
         }
-        // No reveal can be reached. Once the candidates are none, the known route is settled and
+        // No reveal can be reached. Once the candidates are none, the known route is set and
         // its trails are built; while candidates remain unreached, the first reachable trail on the
         // possible path is built instead (a pass that opens the land beyond).
         let known_cost = plan.known.as_ref().map(|k| k.1);

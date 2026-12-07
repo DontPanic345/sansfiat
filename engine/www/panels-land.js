@@ -67,7 +67,7 @@ export function tileShape(ctx, sel) {
     if (source) {
       numbers.push({ label: 'Source', value: source, tip: `A source of ${source}: the clan that holds this tile gives a share of its days to digging it` });
     }
-    numbers.push({ label: 'Trail', value: t.trail ? 'yes' : 'no', tip: 'A trail, worn by the walks over the tile' });
+    numbers.push({ label: 'Trail', value: t.trail ? 'yes' : 'no', tip: 'A trail, worn by the walks over the tile or built by a scout' });
     if (t.wild_grain > 0) {
       numbers.push({ label: 'Tame', value: `${Math.round((100 * t.tame) / rules.tame_turns)}%`, tip: 'Share of the way to a hearth: the wild grain tamed here' });
     }

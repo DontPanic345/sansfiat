@@ -47,8 +47,8 @@ pub struct World {
     pub markets: BTreeMap<u32, Market>,
     /// People moved between clans at festivals, over the whole run.
     pub moved: f64,
-    /// People in all clans at the end of each of the last `PREGAME.settle_turns` pre-game turns,
-    /// oldest first: whether the pre-game has settled.
+    /// People in all clans at the end of each of the last `PREGAME.level_turns` pre-game turns,
+    /// oldest first: whether the pre-game's people have levelled off.
     #[serde(default)]
     pub people_seen: Vec<f64>,
     /// The next id for a clan, a market or a civ, from 1.

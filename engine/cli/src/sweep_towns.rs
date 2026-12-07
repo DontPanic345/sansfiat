@@ -179,7 +179,7 @@ pub(crate) fn bounds(t: &TotalTowns, floor: &dyn Fn(&str) -> f64) -> Vec<Bound> 
     let off = per_100(t.moves.town_moves_off, t.moves.town_turns);
     let g = t.gatherer_home_moves_per_100;
     add(
-        "settled farmers stay",
+        "settled clans stay",
         format!(
             "settled home moves less town steps {settled_other:.3} per 100 (town steps {:.3}); town clans' moves off {off:.3}; gatherers {g:.3}",
             per_100(t.moves.settled_town_steps, t.moves.settled_turns)

@@ -25,7 +25,7 @@ pub struct Scores {
     pub economy: EconomyScores,
     /// The ring and the units inside and outside it, and the clans' territory.
     pub supply: SupplyScores,
-    /// Fields and farmers, the store's packs, and how settled farmers and gatherers move.
+    /// Fields and farmers, the store's packs, and how settled and gathering clans move.
     pub fields: FieldScores,
     /// Towns that form, and what town clans, farmers outside towns and all clans walk and trade.
     pub towns: TownScores,

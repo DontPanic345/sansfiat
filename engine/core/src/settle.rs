@@ -295,7 +295,7 @@ pub fn found(w: &mut World, civ: u32, tile: usize, clan: u32) -> u32 {
     w.emit(Event::new(EventKind::SettlementFounded, tile).civ(civ).clan(clan).market(market));
     let (at, name) = (w.at(tile), w.civs[&civ].name.clone());
     w.note(civ, format!("clan {clan} settled at its signpost at {at}: a settlement is founded"));
-    w.note(clan, format!("founded {name}'s settlement at {at}: it settled at the signpost"));
+    w.note(clan, format!("founded {name}'s settlement at {at}: it came to live at the signpost"));
     w.note(id, format!("founded by clan {clan} of {name}"));
     id
 }

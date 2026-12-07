@@ -187,7 +187,7 @@ fn land(w: &mut World, civ: u32, give: Give) {
     }
 }
 
-/// The signposts: a signpost nobody has settled in `SETTLE.plan_stale` turns is removed; and every
+/// The signposts: a signpost none of the civ's clans has come to live on in `SETTLE.plan_stale` turns is removed; and every
 /// `SETTLE.plan_every` turns, while the civ keeps fewer than `SETTLE.signposts`, one is posted on the
 /// site the planner likes best (`signpost_plan`).
 fn signposts(w: &mut World, civ: u32, give: Give) {
