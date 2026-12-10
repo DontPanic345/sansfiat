@@ -1,7 +1,7 @@
 # Runner notes
 
-The review runner has cargo-mutants 27.1.0 and cargo-nextest 0.9.152. Check both versions in a cold session. The script needs a clean detached worktree and an unmutated green baseline. Pass a distinct label per shard, worktree and revision. Record into the evidence checkout from the script there. Keep the worktree's own target directory so a mutation run cannot replace another tree's executable.
+Use spec.md, campaign.md and the brief matching the build number. The pilot's 15 records in mutants/main.jsonl predate the full sharded worker. Import them into their manifest shards with the original control SHA. matrix-main.md is partial until build-34 publishes the reconciled matrix. No branch observations come from that pilot.
 
-The shard selection and the two control failures are in spec-review.md. The plain matrix includes bins with observed kills. Use the control's nextest inventory to include zero-catch files. With --gone ENGINE the matrix includes present binaries and filters killers by name. Compare code and transitive test inputs before relying on a retained name as a witness.
+Keep CARGO_PROFILE_DEV_DEBUG=0 for mutation runs. Timing uses the normal workspace profiles on every revision. A clean baseline and the same runner/test configuration precede mutation measurements. Only sansfiat::save holds permanent digest pins; nextest names for CLI unit binaries can differ from names displayed in timing tables.
 
-Use the same Cargo profile on both sides of a timing comparison. mutants.sh sets CARGO_PROFILE_DEV_DEBUG=0 for mutation builds only. Nextest per-test JSON uses NEXTEST_EXPERIMENTAL_LIBTEST_JSON=1 with --message-format libtest-json-plus. Keep the engine and Relay job timings separate.
+The prior spec-review identified both owner decisions. The reply includes the salt fix in #559 and requires a full campaign. spec-review.md and salt.md record the experimental checks; the implementation belongs to build-1.

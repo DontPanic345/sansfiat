@@ -1,36 +1,630 @@
 [
   {
     "id": "build-1",
-    "title": "Shape five properties that fail on a broken rule",
+    "title": "Repair salt keeping and shape five behavioral properties",
     "part": "clay",
     "model": "opus",
     "effort": "low",
-    "points": 8,
-    "why": "Open 2, New 3, Miss 3, Reach 0. The hard part is an independent oracle for mixed flows and invalid orders, exercised on real led games. Opus shapes it. Two to three files, about 500 lines of tests and 100 lines of evidence."
+    "points": 10,
+    "why": "Open 2, New 3, Miss 3, Reach 2. Opus shapes independent oracles on generated led games and verifies the salt repair that runs every turn. About eight files, 500 lines of tests, a handful of rule and protocol lines, and 100 lines of evidence. The repair is measured; generation and accounting are the hard part."
   },
   {
     "id": "build-2",
-    "title": "Cull from the promises and verify the cumulative floor",
+    "title": "Build and exercise the sharded mutation worker",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "high",
+    "points": 4,
+    "why": "Open 0, New 3, Miss 1, Reach 0. The protocol and partition are settled. Haiku implements restartable collection across jobs and checks it against real and deliberately incomplete receipts. About five files and 350 lines of worker, checks and evidence."
+  },
+  {
+    "id": "build-3",
+    "title": "Measure main shards 0–15 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-4",
+    "title": "Measure main shards 16–31 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-5",
+    "title": "Measure main shards 32–47 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-6",
+    "title": "Measure main shards 48–63 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-7",
+    "title": "Measure main shards 64–79 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-8",
+    "title": "Measure main shards 80–95 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-9",
+    "title": "Measure main shards 96–111 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-10",
+    "title": "Measure main shards 112–127 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-11",
+    "title": "Measure main shards 128–143 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-12",
+    "title": "Measure main shards 144–159 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-13",
+    "title": "Measure main shards 160–175 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-14",
+    "title": "Measure main shards 176–191 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-15",
+    "title": "Measure main shards 192–207 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-16",
+    "title": "Measure main shards 208–223 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-17",
+    "title": "Measure main shards 224–239 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-18",
+    "title": "Measure main shards 240–255 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-19",
+    "title": "Measure main shards 256–271 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-20",
+    "title": "Measure main shards 272–287 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-21",
+    "title": "Measure main shards 288–303 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-22",
+    "title": "Measure main shards 304–319 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-23",
+    "title": "Measure main shards 320–335 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-24",
+    "title": "Measure main shards 336–351 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-25",
+    "title": "Measure main shards 352–367 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-26",
+    "title": "Measure main shards 368–383 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-27",
+    "title": "Measure main shards 384–399 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-28",
+    "title": "Measure main shards 400–415 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-29",
+    "title": "Measure main shards 416–431 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-30",
+    "title": "Measure main shards 432–447 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-31",
+    "title": "Measure main shards 448–463 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-32",
+    "title": "Measure main shards 464–479 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-33",
+    "title": "Measure main shards 480–495 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-34",
+    "title": "Measure main shards 496–511 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint main shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities. The last wave also checks all 512 receipts and writes the complete matrix."
+  },
+  {
+    "id": "build-35",
+    "title": "Cull against the complete main matrix",
     "part": "kiln",
     "model": "sonnet",
     "effort": "medium",
     "points": 6,
-    "why": "Open 4, New 1, Miss 1, Reach 0. Which examples still own a promise takes judgment across tests. The clay, the complete matrix and targeted reruns settle the criteria and catch lost witnesses. Combine the two culls so the same reader handles overlapping files and their replacements. Sonnet applies the criteria. Read about 15,000 test lines, touch up to 30–50 files and about 2,000 lines, plus the decision and witness tables. Identical machine batches have no Relay step."
+    "why": "Open 4, New 1, Miss 1, Reach 0. Which example still owns a promise takes judgment; the clay and cumulative witness sets supply the criteria, with direct mutant checks for replacements. Sonnet reads about 15,000 lines across 60 binaries and Relay; up to 30–50 test files and 2,000 lines may change, plus the cull table and source receipt."
   },
   {
-    "id": "build-3",
-    "title": "Time the final suites and count new catches",
+    "id": "build-36",
+    "title": "Measure branch shards 0–15 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-37",
+    "title": "Measure branch shards 16–31 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-38",
+    "title": "Measure branch shards 32–47 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-39",
+    "title": "Measure branch shards 48–63 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-40",
+    "title": "Measure branch shards 64–79 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-41",
+    "title": "Measure branch shards 80–95 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-42",
+    "title": "Measure branch shards 96–111 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-43",
+    "title": "Measure branch shards 112–127 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-44",
+    "title": "Measure branch shards 128–143 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-45",
+    "title": "Measure branch shards 144–159 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-46",
+    "title": "Measure branch shards 160–175 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-47",
+    "title": "Measure branch shards 176–191 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-48",
+    "title": "Measure branch shards 192–207 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-49",
+    "title": "Measure branch shards 208–223 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-50",
+    "title": "Measure branch shards 224–239 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-51",
+    "title": "Measure branch shards 240–255 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-52",
+    "title": "Measure branch shards 256–271 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-53",
+    "title": "Measure branch shards 272–287 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-54",
+    "title": "Measure branch shards 288–303 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-55",
+    "title": "Measure branch shards 304–319 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-56",
+    "title": "Measure branch shards 320–335 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-57",
+    "title": "Measure branch shards 336–351 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-58",
+    "title": "Measure branch shards 352–367 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-59",
+    "title": "Measure branch shards 368–383 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-60",
+    "title": "Measure branch shards 384–399 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-61",
+    "title": "Measure branch shards 400–415 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-62",
+    "title": "Measure branch shards 416–431 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-63",
+    "title": "Measure branch shards 432–447 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-64",
+    "title": "Measure branch shards 448–463 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-65",
+    "title": "Measure branch shards 464–479 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-66",
+    "title": "Measure branch shards 480–495 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities."
+  },
+  {
+    "id": "build-67",
+    "title": "Measure branch shards 496–511 of 512",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. Haiku applies the verified worker to 16 disjoint branch shards. About 16 data files with 250–272 outcome rows and a wave receipt. Independent workers keep a measured wave inside one session; the collector checks the identities. The last wave also checks all 512 receipts and writes the complete matrix."
+  },
+  {
+    "id": "build-68",
+    "title": "Close the identity floor and verify property gains",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "high",
+    "points": 4,
+    "why": "Open 2, New 1, Miss 1, Reach 0. Haiku reconciles both complete sets, restores focused tests for any loss and uses the worker to check attribution on the salt-only engine. The pass condition is exact. About three evidence files and up to a few focused test files, roughly 150 edited lines plus identity records."
+  },
+  {
+    "id": "build-69",
+    "title": "Time the verified suites and answer the cost question",
     "part": "kiln",
     "model": "haiku",
     "effort": "low",
     "points": 1,
-    "why": "Open 0, New 1, Miss 0, Reach 0. Haiku applies the paired timing protocol and reads the batch results. About four evidence files, roughly 100 lines of prose and tables plus machine records and per-test durations."
+    "why": "Open 0, New 1, Miss 0, Reach 0. Haiku applies the paired timing protocol and reads verified coverage and job results. About five evidence files, 100 lines of prose plus the per-test rows."
   },
   {
     "id": "review",
     "title": "Review the piece",
     "model": "opus",
     "effort": "medium",
-    "why": "Verify the complete identity floor, real-map properties, CLI replacement, survivor list and final CI cost. Give the answer and its evidence in the PR."
+    "why": "Check the seven-map salt and property evidence, full identity partition, CLI witness and final CI minutes. Put the answer and its evidence in the PR."
   }
 ]
