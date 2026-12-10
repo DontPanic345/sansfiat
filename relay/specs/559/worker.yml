@@ -24,6 +24,7 @@ jobs:
         run: |
           jq -e '
             ([.tools, .source] | all(.[]; type == "string" and test("^[a-f0-9]{40}$"))) and
+            (.ticket | type == "string" and length > 0) and
             (.suite == "main" or .suite == "branch" or .suite == "verify") and
             (.of | type == "number" and . == floor and . >= 1) and
             (.of as $n | .shards | type == "array" and
@@ -59,6 +60,8 @@ jobs:
           path: source
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.1
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-mutants@27.1.0,cargo-nextest@0.9.152

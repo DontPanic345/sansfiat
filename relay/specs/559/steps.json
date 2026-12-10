@@ -15,7 +15,7 @@
     "model": "haiku",
     "effort": "high",
     "points": 4,
-    "why": "Open 0, New 3, Miss 1, Reach 0. The protocol and partition are settled. Haiku implements restartable collection across jobs and checks it against real and deliberately incomplete receipts. About five files and 350 lines of worker, checks and evidence."
+    "why": "Open 0, New 3, Miss 1, Reach 0. The protocol and partition are settled. Haiku implements restartable collection across jobs and checks it against real receipts and a filtered test run presented as a full suite. About five files and 350 lines of worker, checks and evidence."
   },
   {
     "id": "build-3",
