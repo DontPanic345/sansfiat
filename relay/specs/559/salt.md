@@ -45,3 +45,9 @@ The two native CLIs each printed turns 0 through 325 for every watched map with 
 | medium 8 | 26 | 2f65e415e3731b46 | d0fe39e7035aadfa |
 | medium 9 | 21 | 17edf141bd817912 | 5d9a506b9f4d805e |
 | large 8 | 30 | e15718a130874872 | a1884bdb5f4bc235 |
+
+## The existing page checks on the repair
+
+In a disposable checkout of the control, the salt bound, version 38 and the five recorded CLI pins are the only changes to the rules and fingerprints. With the page's version assertion at 38, `node www/check.mjs` passes. On repaired small 2, `node www/play/game.mjs --no-cli` leads Red at turn 287, raises and moves a camp, continues at turn 302, and saves at 317. Replaying its saved file with the native `sansfiat digest --game FILE` gives the same turn 317 digest as wasm, `38316125e9c06e86`.
+
+The unchanged required `node www/play/win.mjs` exits 1. It expects the pick at 281. The warrior still raises and the Move order to tile 155 succeeds. At +4 clan 189 has no civ. At +6 the script finds no defending army on the target, and clan 29's panel reads Red where it expects Gold. This script checks an uncontested win on the march and a defended rival home at the destination. Changing the pick turn alone cannot recover those checks. `www/play/all.mjs` includes win.mjs in the engine CI job.
