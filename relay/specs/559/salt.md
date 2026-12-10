@@ -60,3 +60,5 @@ On a scratch v38 build with the measured salt bound and the round-trip JSON read
 | 3 | 219 | 293 | Red and Blue camps both stand on clan 92's home at 219. The clan belongs to Blue, inspect reports freshRelease false, and the selected clan's Civ field reads Blue. |
 
 Restart from the pick between the two orders. This gives the existing win.mjs assertions a real encounter for each promise if the owner assigns the fixture refresh to this piece or to P.
+
+The full unedited www/play/all.mjs on that scratch build ran 33 scripts in Chrome. Thirty-two passed, including game.mjs with its native replay. Only win.mjs failed. The old pick and capital, the win at +4, the defending camp and the clan panel no longer match. The two replacement encounters above ran separately from that suite.
