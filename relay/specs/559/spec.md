@@ -1,6 +1,6 @@
 # #559 Tests that prove behaviour
 
-How many runner minutes do cargo test and CI take when a property stands in for a group of examples? The condition is that the branch still catches **every mutant caught on main outside core/src/data/**. Main remains `9632c05784c50f91ef2d8dd47c36d153c2302edd`. A separate salt-only revision isolates the cost of changed game trajectories from the cost of the edited tests.
+How many runner minutes do cargo test and CI take when a property stands in for a group of examples? The condition is that the branch still catches **every mutant caught on main outside core/src/data/**. Main remains `9632c05784c50f91ef2d8dd47c36d153c2302edd`. Record the salt-only revision and the repaired engine with the old tests. The latter is the paired control for attributing cost and catches to test changes.
 
 ## Clay and Kiln
 
@@ -8,7 +8,7 @@ The clay shapes the independent generators and accounting for five properties. I
 
 | Build | Deliverable | Evidence under relay/specs/559/ |
 |---|---|---|
-| 1 | Repair salt at its source, then shape the five properties | salt.md, properties.md, separate salt-only SHA |
+| 1 | Repair salt at its source, then shape the five properties | salt.md, properties.md, salt-only and repaired old-suite SHAs |
 | 2 | Implement and exercise the sharded runner, collector and retry | worker.md, full manifests, validated smoke receipt |
 | 3–34 | Measure all main mutants and the failing tests in each binary | mutants/main/, matrix-main.md and the main survivor list |
 | 35 | Cull, beginning with CLI inspect, and freeze the candidate suite | culled.md, branch-target.md |
@@ -24,7 +24,7 @@ The clay shapes the independent generators and accounting for five properties. I
 - **Mutation method.** Design says cargo-mutants runs once per test file. Running every active nextest test with fail-fast disabled on each mutant gives the file-by-mutant matrix with one rebuild per mutant. Use cargo-mutants 27.1.0 and nextest 0.9.152. Include the fixed digest pins in the floor and also tabulate unique behavioral witnesses with only sansfiat::save set aside. digest_game derives its expected result at runtime. Keep actual failures from unit binaries, stage tests and the CLI. Classify main misses, timeouts and unviables separately. Preserve each identity and outcome. A count, a surviving test name or the original pilot cannot certify the floor.
 - **Capacity.** The owner requests the complete sharded run in this piece. campaign.md defines all 512 shards on each revision, 32 concurrent-worker waves per pass, the submission and retry contract, and the worker installation. Build-1 can proceed before worker installation. Build-2 supplies and tests the machinery; live worker access gates the first wave. Every wave has a numbered brief and a completeness gate. The pilot supplies up to 15 control observations after build-2 verifies their suite and provenance. The last wave on each side reconciles to the full inventory.
 - **Cull.** Begin with the duplicated CLI inspect test. A real --diff deletion escaped every core test. Keep that parser promise at the CLI boundary. Keep stage-owned tests and the save pins. For cumulative drops read what each file uniquely catches and which documented promises the mutant model cannot reach. An assertion derived from a configured rate can prove a transfer relationship. Remove a tuned literal, or an implementation check, while preserving the relationship it stands for. Judge JS tests against Relay's contracts. No cull is an answer.
-- **Cost.** Time paired cargo test build and run and nextest wall time on the same idle runner. Save every test's duration and skip status. Report main, the salt-only engine with the old suite and the final branch. Compare the final PR's engine job, cargo build/run within check.sh and parallel Relay job with main CI run 47802729330. Keep machine mutation hours separate from ordinary CI. Build-69 owns the timings; no speedup is presumed.
+- **Cost.** Time paired cargo test build and run and nextest wall time on the same idle runner. Save every test's duration and skip status. Report main, salt-only, both repairs with the old suite, and final. Compare the final PR's engine job, cargo build/run within check.sh and parallel Relay job with main CI run 47802729330. Keep machine mutation hours separate from ordinary CI. Build-69 owns the timings; no speedup is presumed.
 
 ## Review
 
@@ -33,5 +33,11 @@ Read salt.md, properties.md, culled.md, both complete matrices, floor.md, timing
 Reconcile all shards against both ordered manifests. Verify every main catch has a final branch killer, every missed identity is listed and timeouts and unviables have separate evidence. Recompute cumulative drops with the digest pins set aside. Read three removed tests (all when fewer), including the CLI replacement. Replay the missing --diff arm on the final CLI and one claimed property gain on a main survivor if present. Inspect any later correction and revalidate doubtful witnesses.
 
 Compare main and final PR CI on the same jobs. Report measured build, run and CI minutes, tests and lines added and removed, the floor, new property witnesses and the salt effect in the PR. State runner and cache differences. Incomplete identity evidence or a surviving main catch cannot pass review. No play session or new player control.
+
+## Scope needed before the builds
+
+The salt change moves the opening used by the required page check in www/play/win.mjs. The page scripts belong to P. salt.md gives two verified encounters on the repaired map. A fixture refresh requires the owner's scope exception for this check or a prerequisite delivered by P. The cull never removes its behavioral assertions.
+
+The existing JSON reader also changes a legal fractional gift on reload. spec-review.md gives the failing digests and the successful native and wasm probes with serde_json's float_roundtrip feature. The replay property needs the production reader corrected, either here with the owner's agreement or as a prerequisite. Build-1 records the old-test revision after both repairs, before adding a property, so build-68 and build-69 can compare identical engines.
 
 The open ideas on raises, far clans and army hunger change other rules. This piece takes none.

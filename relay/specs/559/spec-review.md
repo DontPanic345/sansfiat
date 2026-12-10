@@ -50,3 +50,16 @@ Each wave needs 16 independent hosted jobs to achieve the estimated wall time. T
 The pilot recorder accepted a disposable MissedMutant record whose entire nextest summary was `1 test run: 1 passed, 0 skipped`. Main runs 533 tests and skips seven. This exercises a filtered run with a valid summary, independently of the earlier checks for missing logs and killer names. Build-2 compares the executed and skipped test IDs with its baseline inventory before certifying a row. A targeted rerun carries its own test selection. Each of the 15 pilot rows needs equivalent evidence or a full-suite rerun of that identity.
 
 The worker template installs Rust 1.100.1 and checks that a request has a ticket. Its jq predicate accepted a 16-shard wave and a singleton and rejected a missing, empty or non-string ticket, duplicate indices and an out-of-range index. The remote has no `measure/559` branch at this review. Build-2 still needs the one-time worker installation or equivalent runner pool for its end-to-end smoke.
+
+## Fractional actions survive the wire format
+
+On main, check-replay.rs leads the first civ on small seed 2 and gives it a legal fractional gift at the pick. The world logs 29.609109433276842. Loading its own serialized save reads 29.60910943327684. The original digest is 7434ce9fa843944d and replay gives 1f0be79ba942f99d. The assertion exits 101. The world copies the action into its log and save, while native and wasm load through serde_json::from_str.
+
+In a disposable main checkout, copy check-replay.rs to engine/core/examples/. From engine/ run:
+
+```sh
+cargo run --locked -p engine --example check-replay
+cargo run --locked -p engine --example check-replay --features serde_json/float_roundtrip
+```
+
+The second command preserves the parsed gift and passes the digest assertion. A second probe constructs the originally accepted f64 directly. On the salt repair, with version 38 and float_roundtrip enabled in the shared workspace dependency, that gift round-trips to digest 4ff6569a84a11d8a in native Rust and through wasm Sim.act, save and load. The control uses the original reader for every mutation. Use an old-suite commit with the same production reader as the candidate for attributing test changes.
