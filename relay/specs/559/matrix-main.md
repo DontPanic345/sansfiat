@@ -1,4 +1,6 @@
-# Mutants `main`
+# Main pilot — 15 of 8,276 mutants
+
+Control 9632c05. Fourteen rows are from the original sample and one is the CLI-only --diff witness. Build-34 replaces this pilot view after reconciling the full manifest.
 
 | Outcome | Mutants |
 |---|---|

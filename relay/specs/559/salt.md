@@ -31,3 +31,17 @@ Both CLIs use the same seed, size and turn arguments as cli/tests/save.rs. The s
 | 2 | 300 | led, state | 595881b3f11b9f7c | 23edcc4bc26cce5c |
 
 On both sources cargo-mutants 27.1.0 lists 8,276 identities outside core/src/data/**. Their ordered newline-terminated text has SHA-256 7afc6706f1d5524d840405de295855c4b58c94b4aa34d9d7e6b000469d8b110c. Applying the bound to the entire conditional preserves the columns of both division operators; applying it inside the positive arm shifts four mutant names. Build-2 verifies the actual target inventory against mutants/manifest-main.txt.gz.
+
+## Where replay first changes
+
+The two native CLIs each printed turns 0 through 325 for every watched map with `digest --size SIZE --seed SEED --turns 325`. The first differing turn precedes the pick on all seven. A two-turn save from main exited 2 when replayed by the repair and named versions 37 and 38. The repair replayed its own two-turn save successfully.
+
+| Map | First different turn | Main digest | Repair digest |
+|---|---:|---|---|
+| small 2 | 32 | e8abd7c7c8ea6beb | c12ea742f2f023dc |
+| small 3 | 26 | c508893d95051c9c | 4601a98a12ff3c66 |
+| small 6 | 27 | f15adf2a85bb67be | 8664b5faf3db1e69 |
+| small 9 | 37 | 2ae9c256358fb0ce | ef707878a215f4b7 |
+| medium 8 | 26 | 2f65e415e3731b46 | d0fe39e7035aadfa |
+| medium 9 | 21 | 17edf141bd817912 | 5d9a506b9f4d805e |
+| large 8 | 30 | e15718a130874872 | a1884bdb5f4bc235 |
