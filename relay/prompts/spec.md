@@ -23,7 +23,9 @@ A piece is proved on the page: the change works there, as a player meets it. A s
 reading on the retro maps and the sweep support that proof; none stands in for it.
 
 The owner's lines are the piece: its Goal, its Acceptance criteria and every Decided line. Copy
-each into `checks.md` word for word, one heading a line, and under it write:
+each into `checks.md` word for word, one heading a line keyed as QA and the review key it:
+`Goal`, then `AC1` … in the Acceptance criteria's order, then `D1` … in the Decided lines'
+order. Under each write:
 
 - **Step:** the step that makes it hold.
 - **Page:** what a script on the page does and sees that shows the line works
