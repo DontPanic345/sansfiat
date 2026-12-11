@@ -49,13 +49,13 @@ don't run a leg. You're the user's partner before the race and in the retro afte
 - **Part**: a build step's role in its shape: `ford`, `easel`, `canvas`, `clay`, `kiln`,
   `glaze` or `magnum`.
 - **Ladder**: a step's points, and at 8–10 its part, give its model and effort.
-- **Scores**: what a piece is judged on (`docs/process.md`): Standing, doubt, decisions,
-  motion, and health as a band.
+- **Scores**: the measures that support the page's proof (`docs/process.md`): Standing, doubt,
+  decisions, motion, and health as a band.
 
 ## Writing a piece
 
 - Write the piece's goal as the change the player or the AI shows, a feature or a user story,
-  and its acceptance criteria. Count what moves the game (`docs/process.md`, Scores), not what
+  and its acceptance criteria. Count what moves the game (`docs/process.md`, Proof and scores), not what
   shows the code ran.
 - Suggest a shape on the piece's `Shape:` line, with why. The designer may change it and say
   why.
