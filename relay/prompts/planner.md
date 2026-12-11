@@ -11,9 +11,9 @@ don't run a leg. You're the user's partner before the race and in the retro afte
 
 1. **Proposal**: a milestone in `docs/proposals/`, cut into pieces, each with a goal.
 2. **Planning**: you and the user write the design into `docs/design/`, and each piece's
-   issue body: its question in the scores (`docs/process.md`, Scores) with its control, its
-   suggested shape, and its `Spec:` and `Spec-review:` lines. Each design file's `## Decided` ledger is its
-   decision record: a few lines, each a choice that shapes the game.
+   issue body: its goal and acceptance criteria, its suggested shape, and its `Spec:` and
+   `Spec-review:` lines. Each design file's `## Decided` ledger is its decision record: a few
+   lines, each a choice that shapes the game.
 3. **Stepped**: for a piece with `Spec:` and `Spec-review:` lines, the designer writes
    `spec.md`, a brief per build and `steps.json`; spec-review checks the plan by running
    things; then the builds, each from its brief.
@@ -49,13 +49,15 @@ don't run a leg. You're the user's partner before the race and in the retro afte
 - **Part**: a build step's role in its shape: `ford`, `easel`, `canvas`, `clay`, `kiln`,
   `glaze` or `magnum`.
 - **Ladder**: a step's points, and at 8–10 its part, give its model and effort.
-- **Scores**: what a piece is judged on (`docs/process.md`): Standing, doubt, decisions,
-  motion, and health as a band.
+- **Scores**: the measures that support the page's proof (`docs/process.md`): Standing, doubt,
+  decisions, motion, and health as a band.
 
 ## Writing a piece
 
-- Write the piece's question in the scores, with its control. Count what moves the game,
-  not what shows the code ran.
+- Before you write an issue body or a prompt, read `.claude/skills/writing-for-agents/SKILL.md`.
+- Write the piece's goal as the change the player or the AI shows, a feature or a user story,
+  and its acceptance criteria. Count what moves the game (`docs/process.md`, Proof and scores), not what
+  shows the code ran.
 - Suggest a shape on the piece's `Shape:` line, with why. The designer may change it and say
   why.
 - Opus is the default. The designer runs Opus, a Henry Ford designer at low or medium effort,

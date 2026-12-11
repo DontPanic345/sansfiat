@@ -18,15 +18,20 @@ it, so a milestone starts before all its pieces are approved. A piece with no mi
 Relay reads these lines from its body, in any order:
 
 ```
-**Goal:** what the piece delivers, and its question in the scores with its control
+**Goal:** what the player or the AI does differently, as a feature or a user story
+**Acceptance criteria:**
+- what is true when it's done, a line each
 **Spec:** opus medium
 **Spec-review:** astra medium
 **Twin:** opus medium: why
 **Play:** sonnet
 **Shape:** Easel and Canvas: why
 **Review:** same
+**Base:** fe5fe53
+**Build:** sol only
 **Design:** docs/design/clans.md
-**Decided:** …
+**Decided:**
+- …
 **In scope:** …
 **Out of scope:** …
 **After:** #31
@@ -46,15 +51,17 @@ the better.
 `prefer` or `any`, as `**Spec-review:** sol medium only` (see Vendors).
 `Play` names the play step's model (medium unless it names an effort, and "three seeds" plays
 three maps), or `none`.
-`Shape` is a suggestion the designer may change.
-`Review: same` keeps the reviews on the vendor that did the work (see Vendors). A
+`Acceptance criteria` and `Decided` are lists, a line each. `Shape` is a suggestion the
+designer may change.
+`Review: same` keeps the reviews on the vendor that did the work (see Vendors); a `Review` line
+that names a model pins the review to it instead. `Base` and `Build` make a benchmark (below). A
 field's value carries on over hard-wrapped lines to a blank line or the next field. A piece is
 also held until every piece its `After` line names is merged. Every `docs/design/*.md` path in
 the body goes to the spec, spec-review and review sessions in full.
 
 Its **steps** are sub-issues. A step's body is its status line, its model, effort, points, part
-and why, and links to the piece, the PR, `spec.md` and a build's brief. When the piece closes,
-the links point at the merge commit, or at the `proof/<n>` tag if it closed unmerged. A hidden
+and why, and links to the piece, the PR, `spec.md` and a build's brief. When the piece merges,
+the links point at the merge commit. A hidden
 `<!-- relay {...} -->` block carries its attempts, cost, minutes, usage, summary and
 decisions. Step issues get no comments: the status line says how the step stands. The spec,
 the briefs and `steps.json` live on the piece's branch, `relay/<number>`, in
@@ -93,12 +100,33 @@ prompt carries every earlier step's summary and decisions; the play step's carri
 alone.
 
 Otherwise it's the owner's turn: merge the PR, which closes the piece, or close the piece,
-which tags the branch head `proof/<number>` and closes the PR. Closing a piece closes its open
+which closes the PR. Closing a piece closes its open
 steps. The owner plays the game on main or on a PR's preview, and what plays badly becomes a
 new piece.
 
 The crew works on the oldest piece that has a step to run, so a later piece goes ahead only
 while an earlier one waits on the owner, and never ahead of a piece its `After` line names.
+
+## Benchmarks
+
+A **benchmark** reruns an earlier piece to compare build shapes, models and prompts on the
+same work (`relay/bench.mjs`). Its issue is the old piece's, with a `Base` line naming the commit
+before that piece merged, and it sits in the `Benchmarks` milestone, which has no retro, so it
+holds up no real milestone. Its branch starts from `relay/<n>-base`, which the crew makes once:
+the base commit with main's `relay/` on top, its specs, retro and runs left as the commit had
+them. So its sessions follow today's prompts on the old game. Each session is told it is a
+benchmark; the review diffs against the base branch and never merges main in.
+
+`Build: <model> [effort] [hold]` pins every build step from `steps.json` to that model, keeping
+the spec's effort unless it names one, held `only` unless it names another hold; a `Review`
+line that names a model pins the review the same way. So one arm of a benchmark runs the models
+it names whatever its spec chose. `Spec-review: none` and `Review: none` drop those steps, since
+a benchmark's own grader judges its builds: the builds follow the spec's `steps.json` as it
+wrote it, and the piece ends after its last build or play step.
+
+The PR goes against the base branch, and the crew never merges it. None of
+its ideas or findings is filed, and no open ideas reach its prompts, so every arm plans the same
+work. The grader records the head SHA it graded; the owner closes the piece once it is graded.
 
 ## How a step counts
 
@@ -122,8 +150,8 @@ next session, and starts a run.
 What a session notices that the owner would have to decide goes under `ideas`, never into code,
 and the play step's problems go under `findings`. A builder's note goes in the piece's
 `notes.md`, and what a designer could settle is settled. Each idea has a class. A `fix` names
-the line it breaks (a design line or its ledger, a piece's Goal or Decided line, a touch point,
-or health), has a repro, restores that line without editing design prose, and fits one Ford
+the line it breaks (a design line or its ledger, a piece's Goal, Acceptance criteria or Decided
+line, a touch point, or health), has a repro, restores that line without editing design prose, and fits one Ford
 build with nothing new. Everything else is an `ask`.
 
 The crew files them:
@@ -328,6 +356,7 @@ The crew's modules:
 | `vendors/prices.json` | Codex's list prices per million tokens |
 | `steps.mjs` | Piece fields and steps: order, kinds, caps, twins and picks, a step's body and status, `applyResult` |
 | `prompt.mjs` | The session's prompt, and the spec and brief it names |
+| `bench.mjs` | Benchmarks: the `Base` commit and its branch, the `Build` and `Review` pins, what a benchmark session is told |
 | `ideas.mjs` | Ideas and findings: their sorting, the ideas issue, `parseProposal` |
 | `github.mjs` | GitHub requests, labels, loading pieces and steps, `saveMeta`, `closeStep` |
 | `board.mjs` | The project board: `loadBoard`, `setBoard`, `setStatus` |
