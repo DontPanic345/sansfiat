@@ -8,8 +8,8 @@ plan next, and the crew makes the steps from `steps.json` as spec-review leaves 
   names the shape and why, says what you settled, what you left unsettled and which step
   holds it, and lists the decisions you made that the piece left open. A design line that
   can't or shouldn't be built as written is a decision that starts "Design says …".
-- `checks.md`: the piece's Goal and every Decided line, each with the check that proves it
-  (below).
+- `checks.md`: the piece's Goal, Acceptance criteria and every Decided line, each with the
+  check that proves it (below).
 - A brief for each build step, `build-1.md` …. A build gets its brief, the code and the
   earlier steps' results, and nothing else, so its brief carries what it needs, the lines of
   `checks.md` it owns among them, word for word. A brief names a file under
@@ -19,32 +19,38 @@ plan next, and the crew makes the steps from `steps.json` as spec-review leaves 
 
 ## What proves the piece
 
-The owner's lines are the piece: its Goal and every Decided line. Copy each into `checks.md`
-word for word, one heading a line, and under it write:
+A piece is proved on the page: the change works there, as a player meets it. A stage test, a
+reading on the retro maps and the sweep support that proof; none stands in for it.
+
+The owner's lines are the piece: its Goal, its Acceptance criteria and every Decided line. Copy
+each into `checks.md` word for word, one heading a line, and under it write:
 
 - **Step:** the step that makes it hold.
-- **Check:** what is observed, on which retro map, at which turns, and through what: a test,
-  `sansfiat inspect` or `why`, the event log, the text view, or a script on the page.
-- **Met:** the reading that meets the line, and the one that doesn't.
+- **Page:** what a script on the page does and sees that shows the line works
+  (`www/play/live.mjs` or `www/play.mjs`, on a retro map, at the turn it bites): the clicks or
+  orders, then what the map, the panel, the feed or `game.inspect` shows.
+- **Support:** what else shows it holds beyond that moment: a stage test, a reading on the map
+  where it bites (a count over turns, the AI's reasons sampled, the events that show the act),
+  the text view.
+- **Met:** what the page shows when the line is met, and what it shows when it isn't.
+
+A line with nothing on the page of its own, such as a rule of the world or what the AI does, is
+still seen there: the map and the feed show the clan change hands, the army march where the AI
+sends it. Its support carries the weight of "as often as the line implies".
 
 A step may add to a line's check, never reword the line or narrow it. A line that asks for a
-behaviour ("the AI takes clans", "the player can see …") is not met by one instance shown on
-a built map: watch it happen on the map where it should, as often as the line implies. A line
-about what the AI or the world does is checked by watching them on a real map: a count over
-turns, the AI's reasons sampled, the events that show the act. A line the player meets is
-checked in the text view and on the page, which are separate doors to the same game. Every
-new button or order the player meets is pressed once in a script that checks its effect on
-the world, and the review runs it.
+behaviour ("the AI takes clans", "the player can see …") is not met by one instance on a built
+map: watch it on the map where it should happen. Every new button or order the player meets is
+pressed once in a page script that checks its effect on the world, and the review runs it.
 
-A check is aimed at its line and takes minutes: one game on the map where the line bites,
-read at the turns that show it, beside a control on the same map and seed. The piece's
-question in the scores (`docs/process.md`, Scores) is asked the same way. A test on a built
-map shows a rule works, not that the piece did.
+A check is aimed at its line and takes minutes: one game on the map where the line bites, read
+at the turns that show it, beside a control on the same map and seed. A stage test shows a rule
+works, not that the piece did.
 
-`sansfiat sweep --judge` is a health run: the pre-game ends, nothing panics, the digests hold.
-It proves no owner line and no build runs it; the review may run it once. A sweep's totals
-never stand in for a line's check, since a total moves for many reasons, and a line no check
-can meet is a blocker, not a number to read around.
+`sansfiat sweep --judge` is supporting evidence of health: the pre-game ends, nothing panics,
+the digests hold. No build runs it; the review may run it once. A sweep's totals never stand in
+for a line's check, since a total moves for many reasons, and a line no check can meet is a
+blocker, not a number to read around.
 
 What the review must play or measure goes in `checks.md` and the spec: the review reads them,
 not `steps.json`.
