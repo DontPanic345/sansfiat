@@ -27,6 +27,8 @@ Relay reads these lines from its body, in any order:
 **Play:** sonnet
 **Shape:** Easel and Canvas: why
 **Review:** same
+**Base:** fe5fe53
+**Build:** sol only
 **Design:** docs/design/clans.md
 **Decided:**
 - …
@@ -51,7 +53,8 @@ the better.
 three maps), or `none`.
 `Acceptance criteria` and `Decided` are lists, a line each. `Shape` is a suggestion the
 designer may change.
-`Review: same` keeps the reviews on the vendor that did the work (see Vendors). A
+`Review: same` keeps the reviews on the vendor that did the work (see Vendors); a `Review` line
+that names a model pins the review to it instead. `Base` and `Build` make a benchmark (below). A
 field's value carries on over hard-wrapped lines to a blank line or the next field. A piece is
 also held until every piece its `After` line names is merged. Every `docs/design/*.md` path in
 the body goes to the spec, spec-review and review sessions in full.
@@ -103,6 +106,27 @@ new piece.
 
 The crew works on the oldest piece that has a step to run, so a later piece goes ahead only
 while an earlier one waits on the owner, and never ahead of a piece its `After` line names.
+
+## Benchmarks
+
+A **benchmark** reruns an earlier piece to compare build shapes, models and prompts on the
+same work (`relay/bench.mjs`). Its issue is the old piece's, with a `Base` line naming the commit
+before that piece merged, and it sits in the `Benchmarks` milestone, which has no retro, so it
+holds up no real milestone. Its branch starts from `relay/<n>-base`, which the crew makes once:
+the base commit with main's `relay/` on top, its specs, retro and runs left as the commit had
+them. So its sessions follow today's prompts on the old game. Each session is told it is a
+benchmark; the review diffs against the base branch and never merges main in.
+
+`Build: <model> [effort] [hold]` pins every build step from `steps.json` to that model, keeping
+the spec's effort unless it names one, held `only` unless it names another hold; a `Review`
+line that names a model pins the review the same way. So one arm of a benchmark runs the models
+it names whatever its spec chose. `Spec-review: none` and `Review: none` drop those steps, since
+a benchmark's own grader judges its builds: the builds follow the spec's `steps.json` as it
+wrote it, and the piece ends after its last build or play step.
+
+The PR goes against the base branch, and the crew never merges it. None of
+its ideas or findings is filed, and no open ideas reach its prompts, so every arm plans the same
+work. The grader records the head SHA it graded; the owner closes the piece once it is graded.
 
 ## How a step counts
 
@@ -332,6 +356,7 @@ The crew's modules:
 | `vendors/prices.json` | Codex's list prices per million tokens |
 | `steps.mjs` | Piece fields and steps: order, kinds, caps, twins and picks, a step's body and status, `applyResult` |
 | `prompt.mjs` | The session's prompt, and the spec and brief it names |
+| `bench.mjs` | Benchmarks: the `Base` commit and its branch, the `Build` and `Review` pins, what a benchmark session is told |
 | `ideas.mjs` | Ideas and findings: their sorting, the ideas issue, `parseProposal` |
 | `github.mjs` | GitHub requests, labels, loading pieces and steps, `saveMeta`, `closeStep` |
 | `board.mjs` | The project board: `loadBoard`, `setBoard`, `setStatus` |
