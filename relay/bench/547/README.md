@@ -2,17 +2,20 @@
 
 #547 (a civ wins a clan by sending a warrior to it) merged as #598 with its AI planner still
 marching on capitals (#618). It is rerun here from its base commit, `fe5fe53`, under different
-models for the spec and the builds, to test the owner's hypothesis: **Opus writing the spec for
+top-tier designers and two builders, to test the owner's hypothesis: **Opus writing the spec for
 Sol builds gives the best quality for the cost.** Every run is graded by one fixed grader that
 reads what the build does in the game, never how it is written.
 
 | File | What |
 |---|---|
-| `issue.md` | The benchmark issue, one per arm |
+| `issue.md` | The benchmark issues: the spec, build and whole runs |
+| `ask-astra.md` | The piece that has Astra high draft its rubric on Relay |
 | `probe.rs` | An example that plays one all-AI game and prints a JSON line a turn from the pick |
 | `grade.py`, `checks.json` | Score the probe's games on the seven retro maps against the owner's lines |
 | `rubric.md` | The page checks, which grade each line, and how the readings support them |
 | `drafts/rubric-opus.md` | Opus high's independent draft of the whole rubric, with its own calibration |
+| `drafts/rubric-astra.md` | Astra high's, written on Relay from the issue (`ask-astra.md`) |
+| `results.md` | Each graded run: its head, its lines, its cost and its sessions' context |
 | `calibration.md` | What the grader gives the base, #547's merge and a planner fix |
 | `planner-fix.diff` | The planner fix: a positive control, applied to #547's merge |
 
@@ -53,67 +56,81 @@ How the Acceptance criteria map to the checks:
 **How it was built.** v0 (`grade.py`) was written from the owner's lines and calibrated on three
 controls: the base, which must fail; #547's merge, which must fail the planner line the review
 missed; and a planner fix on top of #547's merge (`planner-fix.diff`), which must pass it.
-Opus high then drafted a whole rubric independently, without reading v0
-(`drafts/rubric-opus.md`). The two agree on every rule line and on the planner's failure, and
-the draft adds staged scenarios and a Standing-over-idle check. Astra high drafts the third
-rubric once the reference builds exist; the three are reconciled into one, recalibrated on the
-reference builds (the best must pass) and frozen before any other arm is graded.
+Opus high, a Claude Code session on this branch, then drafted a whole rubric independently,
+without reading v0 (`drafts/rubric-opus.md`). The two agree on every rule line and on the
+planner's failure, and the draft adds staged scenarios and a Standing-over-idle check. Astra
+high drafts the third on Relay, from the issue's lines on the base commit, without reading
+either (`ask-astra.md`). The three are reconciled into one, recalibrated on the three controls,
+and frozen before the first arm runs. No reference build is needed: the rubric comes from the
+issue's lines, and the controls show it tells a pass from a fail.
 
 ## The arms
 
-The fixed grader judges every build, so no arm runs a spec-review, a play or QA step, or a
-review (`Spec-review: none`, `QA: none`, `Review: none`; with no `QA` or `Play` line Relay
-adds neither). An arm is the spec and its builds, pinned with `only`, so they are all that
-differ.
+One stage. Only top-tier models design: Opus high and Astra high each write one spec and stop.
+Each spec is then built by Sonnet and by Sol, at low, medium and high effort, every build step on
+that model and effort. The builders share the spec, so the designers' comparison stays clean.
+Opus and Astra also each do the whole piece in one `whole` session, at high effort to match the
+specs (the whole step runs Opus medium by default). No run has a spec-review, QA or a review:
+the fixed grader judges every build.
 
-| Arm | Spec | Builds | Asks |
+| Run | Designer | Builder | Runs |
 |---|---|---|---|
-| **R-O** | Opus high | Opus high | Reference: the best all-Claude build |
-| **R-A** | Astra high | Astra high | Reference: the best all-Codex build |
-| **A** | Opus medium | Sol high | The hypothesis |
-| **B** | Sol high | Sol high | Is Opus's spec worth its cost? |
-| **C** | Opus medium | Opus medium | Are Sol's builds worse than Opus's? |
-| **D** | Opus medium | Haiku high | #547's own shape, under the new prompts |
+| Spec O, Spec A | Opus high, Astra high | none: the spec only | 2 |
+| O-Sonnet, O-Sol | Opus high's spec | Sonnet, Sol at low, medium, high | 6 |
+| A-Sonnet, A-Sol | Astra high's spec | Sonnet, Sol at low, medium, high | 6 |
+| W-O, W-A | Opus high whole, Astra high whole | its own (`Build` pins any builds it plans) | 2 |
 
-Two more arms are worth running if the core four leave it open: **E**, Sonnet spec and Sol
-builds, and **W**, one whole Opus medium session with no steps.
+That is 16 runs, one each, and 14 graded heads. Repeats cost more than they tell.
 
-## Runs, in stages
+The comparisons it answers:
 
-One run per arm: repeats cost more than they tell.
+- **Designer:** Opus's spec against Astra's, each built six ways.
+- **Builder:** Sonnet against Sol, effort by effort, on the same spec: where one stops gaining.
+- **Shape:** the stepped piece against one whole session on the same model.
 
-1. **References**, R-O and R-A (2 runs). Then the Astra rubric draft, the reconciliation and
-   the frozen grader. If neither reference passes the planner line, the grader's planner
-   thresholds are the question, and the owner hears before stage 2.
-2. **The core arms**, A to D (4 runs), graded.
+## The order
 
-That is 6 runs in all. E and W can follow as one run each if the core four leave it open.
+1. Astra's rubric draft (`ask-astra.md`), then the reconciliation and the frozen grader.
+2. The two spec runs.
+3. The twelve build runs, once their spec has ended, and the two whole runs.
+4. Each head graded as it ends.
+
+Relay paces every run on its vendor's windows; when one runs low, the runs wait for it.
 
 ## What a run costs, and what is measured
 
-From each run's step blocks: the list price, the minutes, each vendor's 5-hour and weekly points
-used, and the attempts. #547's own run cost about $13 list, took about 4.3 hours and used about
-6 points of the Claude week, of which its spec-review and review were about $4.35 and 2 points.
+From each run's step blocks: the list price, the minutes, each vendor's 5-hour and weekly points,
+the attempts, and each session's peak context and compactions. Relay records context and
+compactions for both vendors: Claude's from its stream, Codex's from its rollout file.
 
-| Arm | Claude week points, estimated | Codex |
-|---|---|---|
-| R-O | 7.25 (spec, builds) | none |
-| R-A | none | spec and builds: the heaviest |
-| A | 1.25 (spec) | builds |
-| B | none | spec and builds |
-| C | 4.75 (spec, builds) | none |
-| D | 2.75 (spec, builds) | none |
+The estimate scales #547's own run (#598): its Opus medium spec cost $2.57 and 1 weekly point,
+its four builds $5.63, and its whole run about $13 for 6 points, so about $2.20 a Claude weekly
+point. High effort costs about 1.5 times medium and low about 0.7 times. Sonnet is 0.6 times
+Opus's price, Sol 0.4 times and Astra 1.6 times. A build run on Opus medium is about $12, and a
+whole run about 1.6 times a stepped one.
 
-The Claude estimate scales #547's points by each step's price; the Codex side is unmeasured
-until the first run. Stage 1 comes to about 7 Claude week points and stage 2 to about 9: about
-16 for all 6 runs. Grading adds about 1 to 2 points a build for the page
-session, and the rest of the grader runs on CI's time.
+| Runs | Claude, list $ | Claude weekly points | Codex, list $ |
+|---|---|---|---|
+| Astra's rubric draft | none | none | about $5 |
+| Spec O, Spec A | about $4 | about 2 | about $6 |
+| 6 Sonnet builds | about $47 | about 21 | none |
+| 6 Sol builds | none | none | about $32 |
+| W-O, W-A | about $20 | about 9 | about $32 |
+| **All 16 runs** | **about $71** | **about 32** | **about $75** |
+
+Grading adds a page session for each of the 14 heads, about 1 to 2 Claude weekly points each,
+so 15 to 25 points; the readings run on a script. Codex's weekly points are measured on the
+first runs: Relay reads the Codex windows but no run has measured a whole piece on them yet.
 
 ## The decision
 
-An arm's quality is its lines met (met 2, partly 1) on its one run. The hypothesis holds if arm
-A meets as many lines as the best arm and costs less than every arm that does. It fails if a
-cheaper arm (B or D) does as well, or if only Opus or Astra builds pass the planner line.
+Each run is graded line by line (met 2, partly 1, not met 0), and the AI line (D6) is reported on
+its own beside the total. The hypothesis holds if Opus's spec built by Sol meets as many lines,
+and the AI line as well, as the best run, and costs less than every run that does. It fails if
+Sonnet builds of the same spec do as well for less, if Astra's spec does better under the same
+builders, or if only a whole run passes the AI line.
 
-Each graded build is recorded by its head SHA in `results.md`; runs aren't merged and their
-branches needn't be kept.
+Each graded head is recorded by its SHA in `results.md`, with each line's verdict, the AI line,
+the list price, the weekly points, the minutes, the attempts and each session's peak context and
+compactions, and which session wrote each rubric draft, on which model and effort. Runs aren't
+merged and their branches needn't be kept.

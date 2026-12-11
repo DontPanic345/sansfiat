@@ -1,15 +1,25 @@
-# The #547 benchmark issue, one per arm
+# The #547 benchmark issues
 
-Each arm's run is a `kind:piece` issue in the Benchmarks milestone with this body. Only the
-title's arm, and the `Spec` and `Build` lines, change between arms. No arm runs a
-spec-review or a review: the fixed grader judges every build. The
-Goal, Acceptance criteria and Decided lines are #547's, in the shape of the issue template
-(#623): what the player and the AI do differently, then what is true when it's done. The
-Decided lines are #547's word for word, less its last, which asked the review to put the sweep's
-doubt and Standing beside main's in the PR: no arm runs a review, and the grader reads the
-judge's numbers itself.
+Each run is a `kind:piece` issue in the Benchmarks milestone. The Goal, Acceptance criteria and
+Decided lines are #547's, in the shape of the issue template (#623): what the player and the AI
+do differently, then what is true when it's done. The Decided lines are #547's word for word,
+less its last, which asked the review to put the sweep's doubt and Standing beside main's in the
+PR: no run has a review, and the grader reads the judge's numbers itself. No run has a
+spec-review, QA or a review: the fixed grader judges every build.
 
-Title: `Bench #547, <arm>: a civ wins a clan by sending a warrior to it`
+The runs differ only in the lines between `**Base:**` and `**Review:**`:
+
+| Run | Title | Lines |
+|---|---|---|
+| Spec O | `Bench #547, spec Opus high` | `**Spec:** opus high only`, `**Build:** none` |
+| Spec A | `Bench #547, spec Astra high` | `**Spec:** astra high only`, `**Build:** none` |
+| Build | `Bench #547, <spec> spec, <builder> <effort> builds` | `**Spec:** from #<spec run>`, `**Build:** <sonnet or sol> <low, medium or high> only` |
+| Whole | `Bench #547, whole <Opus or Astra> high` | `**Whole:** <opus or astra> high only`, `**Build:** <opus or astra> high only` |
+
+A build run starts once its spec run has ended. A whole run that hands on to builds keeps them on
+its own model by its `Build` line. The rubric draft is its own piece (`ask-astra.md`).
+
+The body, here for a spec run:
 
 ```
 **Goal:** As a player, I win a clan by sending a warrior to stand on its home, and I can see on
@@ -27,11 +37,11 @@ freed clan mine. The AI wins and defends clans the same way.
 
 **Base:** fe5fe53
 
-**Spec:** <spec model> only
+**Spec:** opus high only
 
 **Spec-review:** none
 
-**Build:** <build model> only
+**Build:** none
 
 **QA:** none
 

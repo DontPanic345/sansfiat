@@ -61,12 +61,12 @@ commits over 200 turns. It agrees on every rule line (base fails, #547 meets) an
 planner: #547's armies are bound for rival capitals far more than for clans (43% against 14%
 in its count), and its Standing gain over idle (0.043) is inside the noise. It adds staged
 worlds for the rare moments, Standing over idle from `sweep --judge`, the share of people won by
-armies, and a defence count. Its least sure thresholds are the planner's targets, which the
-reference builds will set.
+armies, and a defence count. Its least sure thresholds are the planner's targets: the reconciliation with Astra's draft
+settles them before any arm is graded.
 
 ## Not calibrated here
 
 The page checks (`rubric.md`) need headless Chrome, which CI has and this machine doesn't. They
-run first on #547's merge and the reference builds, before any arm is graded. Opus's draft
+run first on the base, #547's merge and the planner fix, before any arm is graded. Opus's draft
 found #547's panel text for a freed clan ("one more turn here makes it yours") and its page
 script `www/play/win.mjs` checking it on small 2.
