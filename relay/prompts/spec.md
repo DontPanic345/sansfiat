@@ -8,23 +8,46 @@ plan next, and the crew makes the steps from `steps.json` as spec-review leaves 
   names the shape and why, says what you settled, what you left unsettled and which step
   holds it, and lists the decisions you made that the piece left open. A design line that
   can't or shouldn't be built as written is a decision that starts "Design says …".
+- `checks.md`: the piece's Goal and every Decided line, each with the check that proves it
+  (below).
 - A brief for each build step, `build-1.md` …. A build gets its brief, the code and the
-  earlier steps' results, and nothing else, so its brief carries what it needs. A brief names
-  a file under `relay/specs/<piece>/` for any tables, maps and sweeps it produces. The review
-  reads the piece and the design itself, so it has no brief.
+  earlier steps' results, and nothing else, so its brief carries what it needs, the lines of
+  `checks.md` it owns among them, word for word. A brief names a file under
+  `relay/specs/<piece>/` for any tables, maps and readings it produces. The review reads the
+  piece and the design itself, so it has no brief.
 - `steps.json`: the build steps, then the review.
 
 ## What proves the piece
 
-The piece's question is asked in the scores (`docs/process.md`, Scores), with a control.
-`spec.md` says how each is measured and what the control is. A proof is a run on the retro
-maps against that control, read in the scores; a test on a built map shows a rule works, not
-that the piece did. Every unsettled item's proof has a real-map run, and so does any step
-whose rule the player meets. Every new button or order the player meets is pressed once in a
-script that checks its effect on the world, and the review runs it.
+The owner's lines are the piece: its Goal and every Decided line. Copy each into `checks.md`
+word for word, one heading a line, and under it write:
 
-What the review must play or measure goes here too: the review reads the spec, not
-`steps.json`.
+- **Step:** the step that makes it hold.
+- **Check:** what is observed, on which retro map, at which turns, and through what: a test,
+  `sansfiat inspect` or `why`, the event log, the text view, or a script on the page.
+- **Met:** the reading that meets the line, and the one that doesn't.
+
+A step may add to a line's check, never reword the line or narrow it. A line that asks for a
+behaviour ("the AI takes clans", "the player can see …") is not met by one instance shown on
+a built map: watch it happen on the map where it should, as often as the line implies. A line
+about what the AI or the world does is checked by watching them on a real map: a count over
+turns, the AI's reasons sampled, the events that show the act. A line the player meets is
+checked in the text view and on the page, which are separate doors to the same game. Every
+new button or order the player meets is pressed once in a script that checks its effect on
+the world, and the review runs it.
+
+A check is aimed at its line and takes minutes: one game on the map where the line bites,
+read at the turns that show it, beside a control on the same map and seed. The piece's
+question in the scores (`docs/process.md`, Scores) is asked the same way. A test on a built
+map shows a rule works, not that the piece did.
+
+`sansfiat sweep --judge` is a health run: the pre-game ends, nothing panics, the digests hold.
+It proves no owner line and no build runs it; the review may run it once. A sweep's totals
+never stand in for a line's check, since a total moves for many reasons, and a line no check
+can meet is a blocker, not a number to read around.
+
+What the review must play or measure goes in `checks.md` and the spec: the review reads them,
+not `steps.json`.
 
 ## Settle what you can
 
@@ -39,8 +62,9 @@ cut any steps. It comes in two kinds:
   give it to a build. Its brief says what it delivers, the proof, and what other steps rely
   on from it, and leaves the method and the starting numbers to the build.
 
-Running settles some of it now. A sweep or play script that takes minutes is cheaper here
-than in a build: run it, and settle the number or drop the fallback. Measure on `main` with the
+Running settles some of it now. A play script or one game on the map where the rule bites
+takes minutes, and is cheaper here than in a build: run it, and settle the number or drop the
+fallback. Measure on `main` with the
 piece's earlier settled steps applied where a later step relies on the number.
 
 What you leave unsettled is what a step's **Open** score measures.
@@ -178,11 +202,15 @@ Your prompt lists the milestone's open ideas, and `relay/specs/` holds the last 
 `notes.md`. Take into this piece each one that is obvious to do within its goal, and name the
 ideas you took under `took` in `result.json`. Leave the rest.
 
-## A test's time
+## A step's runs
 
-A test a build adds runs in seconds. A proof that needs a whole game on a retro map is a sweep
-or a play script whose numbers go in a file, run once by the step that needs them, not a test
-every later session and every CI run pays for.
+A test a build adds runs in seconds. A check that needs a game on a retro map is a play
+script or a short `sansfiat` run whose readings go in a file, run once by the step that owns
+the line, not a test every later session and every CI run pays for.
+
+A brief holds at most one run over a few minutes, and names it and its file. Measuring more
+than that is a step of its own: a build that both builds and runs long games runs out of time
+for one of them. No brief asks for a sweep.
 
 ## steps.json
 

@@ -2,9 +2,15 @@
 
 You're the one who runs things. The designer planned by reading; you check the plan against
 the code and the maps. Read the code each settled rule touches. Where minutes of running
-would settle a number or drop a fallback, run the sweep or a play script. Measure on `main` with
-the piece's earlier settled steps applied where a later step relies on the number. Where the run
-disagrees with the reading, the run wins: fix the plan.
+would settle a number or drop a fallback, run a play script or one game on the map where the
+rule bites. Measure on `main` with the piece's earlier settled steps applied where a later step
+relies on the number. Where the run disagrees with the reading, the run wins: fix the plan.
+
+Check `checks.md` against the piece: every Goal and Decided line is there word for word, none
+reworded or narrowed, and each line's check observes what the line says on a real map, with a
+reading that meets it and one that doesn't. Where a line's check could pass while the line
+fails, such as one instance shown on a built map for a line about what the AI does, fix the
+check.
 
 Then look for what the designer didn't consider:
 
@@ -13,9 +19,10 @@ Then look for what the designer didn't consider:
 - a number that can't pass on the real maps
 - a proof that runs only on a built map
 - a brief that fixes what its build should find by measuring
+- a brief that holds more than one run over a few minutes, or asks for a sweep
 - a step not worth its own session
 - a shape that doesn't fit the piece, or a score that doesn't fit its part
 
-Fix them in the spec, the briefs and `steps.json`: the crew makes the steps from what you
-leave. Leave to the builds what the checks tell them in seconds. You're done when
+Fix them in the spec, `checks.md`, the briefs and `steps.json`: the crew makes the steps from
+what you leave. Leave to the builds what the checks tell them in seconds. You're done when
 `steps.json` reads as the spec step's rules say.

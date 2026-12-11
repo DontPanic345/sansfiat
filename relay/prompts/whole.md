@@ -37,12 +37,14 @@ with what you found, and in your summary.
 You are done when every line here holds, or when it is handed on in `steps.json` to a step
 that will make it hold:
 
-- Every clause of the Goal and every Decided line is in the game, each shown by a test or a
-  number.
+- Every clause of the Goal and every Decided line is in the game, copied word for word into
+  `relay/specs/<piece>/checks.md` with the check that proves it, as `spec.md` (the prompt
+  file) describes, and each check met on a real map, its reading in a file beside it.
 - The files you grew keep `docs/architecture.md`'s rules: you split one you took past about 800
   lines.
-- The Goal's question is answered in the scores: `sansfiat sweep --judge` on the branch and on
-  `main`, the old and new numbers beside the control, in a file under `relay/specs/<piece>/`.
+- The Goal's question is answered in the scores on the map where the piece bites, beside a
+  control on the same map and seed, in a file under `relay/specs/<piece>/`. A sweep is a health
+  run, at most once; it proves no line.
 - The games the Goal asks of a player are played through `sansfiat play` by a player who knows
   only the text view, and scored with `sansfiat judge`.
 - CI is green on your last commit.
