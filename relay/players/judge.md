@@ -47,9 +47,8 @@ is public.
 4. **idle**: a turn, or a run of turns, where the player did nothing though something called for a
    decision (Standing falling, a clan near joining, a hungry army), or where the game gave the
    player nothing to decide. A turn inside an `end N` while an army marches isn't idle.
-5. **missed line**: a stronger play the evidence shows was open and the player never tried (a
-   refusal waited out for 20 turns when `why` named a cause the player could change), and what it
-   would have changed.
+5. **missed line**: a stronger play the evidence shows was open and the player never tried, and
+   what it would have changed.
 
 Then list the families of lever the player never tried: the gift, the land and the guard, an army
 (raise, move, zone, forage or supply, pillage, disband), the scout.

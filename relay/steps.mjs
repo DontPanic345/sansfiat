@@ -85,9 +85,9 @@ export const specReviewChoice = (body) => readChoice(pieceField(body, "Spec-revi
 // step: the benchmark's grader judges its builds. Any other piece keeps both.
 export const drops = (body, field) => Boolean(pieceField(body, "Base")) && /^\s*none\b/i.test(pieceField(body, field) ?? "");
 
-// `**QA:** opus high, two seeds`: the QA step's model, at medium unless the line names an effort,
-// and how many seeds it plays. An older piece's `**Play:**` line stands in for it. A piece with
-// neither line gets QA on Opus medium; `none` skips it.
+// `**QA:** opus high`: the QA step's model, at medium unless the line names an effort. An older
+// piece's `**Play:**` line stands in for it. A piece with neither line gets QA on Opus medium;
+// `none` skips it.
 const COUNTS = { one: 1, two: 2, three: 3, four: 4, five: 5 };
 
 export const QA_DEFAULT = { model: "opus", effort: "medium", seeds: 1, why: "The piece names no QA line, so the default: every owner line gets a verdict before the review." };

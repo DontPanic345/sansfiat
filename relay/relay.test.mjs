@@ -577,7 +577,7 @@ test("a QA session gets the piece, the owner's lines word for word, the spec's p
     const prompts = { ...files().prompts, qa: "# QA step", "players/player": "# The player", "players/judge": "# The judge" };
     const spec = "# Spec\n\n## Rules\n\nx\n\n## Play and proof\n\nLead Red on small 2 and watch the planner.\n\n## Steps\n\ny";
     const text = sessionPrompt(p, step("qa"), files({ prompts, spec, started: "2026-11-07T01:00:00Z", cap: 90 }));
-    assert.match(text, /QA this piece's branch: a verdict on every owner line, .* on 3 seeds/);
+    assert.match(text, /QA this piece's branch: a verdict on every owner line, then two led games, one on the piece and one general/);
     assert.match(text, /# The owner's lines[\s\S]*- \*\*D3\*\*: The AI and its planner \(`units\/ai.rs`\) play by the new rule, and makes clever strategic decisions about which clans to take and which to defend\./);
     assert.match(text, /# The spec's plan for play and proof[\s\S]*Lead Red on small 2/);
     assert.doesNotMatch(text, /## Steps\n\ny/);

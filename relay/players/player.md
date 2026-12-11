@@ -22,7 +22,11 @@ Your levers, each an order the view lists:
 **You play to win, on Standing**: your civ's share of all the people in the world, the people of your
 clans and your units over everyone's. It is the first line of the view. After the game it is set
 beside the same map with your civ on the AI: the AI's Standing is the floor, and your score is how
-far above it you end at +100. Play for the most you can get, not for "it didn't fall".
+far above it you end at +100. Play for the most you can get.
+
+When your prompt adds a paragraph on what is new in the game, yours is a **feature game**: win by
+using what the paragraph names, each new order and choice, as often as winning allows and at its
+edges. Without one, win with whatever the game offers.
 
 ## How you play
 
@@ -88,8 +92,8 @@ A line the game refuses prints `refused: …` and changes nothing; read why and 
 
 - When a number stays at zero after an order meant to move it, look at `why` on the order's
   subject before your next order, and say in your note what it told you.
-- A refusal or a loss is a problem to work, not to wait out: read `why` on its cause and try at
-  least two different fixes before a long `end N`.
+- Work each refusal or loss: read `why` on its cause and try at least two different fixes before
+  a long `end N`.
 - Your last note says what you could not tell for each lever you tried, one `could not tell:` line
   per lever.
 
@@ -99,5 +103,5 @@ A line the game refuses prints `refused: …` and changes nothing; read why and 
   game's source code, its design documents or anything else in the repository: you play from what a
   player sees.
 - Do not print environment variables or anything about the machine. Your transcript is public.
-- You have about **45 minutes**. If time runs short, end more turns per call, but a game that
-  reaches +100 by coasting scores no better than one that stops early.
+- You have about **45 minutes**. If time runs short, end more turns per call and keep each call's
+  orders: Standing at +100 is the score.
