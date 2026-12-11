@@ -4,9 +4,9 @@
 import fs from "node:fs";
 import { MARKS } from "./usage-hook.mjs";
 import { RESULT, OWNER, GH_REPO, log, readRepo, sleep } from "./base.mjs";
-import { baseOf, baseBranch, baseRef, pinSteps } from "./bench.mjs";
+import { baseOf, baseBranch, baseRef, pinSteps, benchDone } from "./bench.mjs";
 import { dollars, cents, usagePoints } from "./pace.mjs";
-import { writeMeta, specChoice, specReviewChoice, playChoice, wholeChoice, checksGreen, RETRO_STEPS, stepKind, VERDICTS, branchOf, specDir, pairSteps, pickOutcome, pickVerdict, specSteps, planSteps, milestoneTag, isRetro, checkSteps, checkDone, retroBody, statusLine, withStatus, stepBody, withTable, readResult, freeStop, applyResult, stepsTable } from "./steps.mjs";
+import { writeMeta, specChoice, specReviewChoice, drops, playChoice, wholeChoice, checksGreen, RETRO_STEPS, stepKind, VERDICTS, branchOf, specDir, pairSteps, pickOutcome, pickVerdict, specSteps, planSteps, milestoneTag, isRetro, checkSteps, checkDone, retroBody, statusLine, withStatus, stepBody, withTable, readResult, freeStop, applyResult, stepsTable } from "./steps.mjs";
 import { stepPrompt } from "./prompt.mjs";
 import { sortFindings, findingText, ideasTitle, IDEAS_BODY, withIdeas, tickIdeas, openIdeas, allIdeas, settledIdeas, fixesBody, parseProposal, withNumbers } from "./ideas.mjs";
 import { logTitle, github, graphql, comment, addLabel, askOwner, allPages, loadPiece, saveMeta, closeStep } from "./github.mjs";
@@ -76,7 +76,9 @@ const readSteps = (piece, builds) => checkSteps(readRepo(`${specDir(piece)}/step
 export const plan = async (piece) => {
     checkoutPiece(piece);
     const whole = piece.steps.find((s) => s.meta.id === "whole");
-    const review = whole ?? piece.steps.find((s) => s.meta.id === "spec-review");
+    // A benchmark that drops its spec-review plans from the spec, and runs the spec again if
+    // steps.json can't be read.
+    const review = whole ?? piece.steps.find((s) => s.meta.id === (drops(piece.body, "Spec-review") ? "spec" : "spec-review"));
     if (!review) {
         const choice = specReviewChoice(piece.body) ?? { model: "astra", effort: "medium", why: "The piece names no spec-review, so the default." };
         await createStep(piece, { id: "spec-review", title: "Review the spec", ...choice });
@@ -199,8 +201,11 @@ const afterStep = async (piece, step, result) => {
         await comment(piece.number, `📝 The proposal is on ${pr?.html_url ?? "the branch"}. Correct it there and merge it: the crew then opens its pieces, each waiting for your \`/relay run\`.`);
         await askOwner(piece.number);
         await setStatus(piece, "Review", "your merge");
-    } else if (!VERDICTS.includes(kind)) await setStatus(piece, "Building");
-    else {
+    } else if (!VERDICTS.includes(kind)) {
+        const fresh = await loadPiece(piece.number);
+        if (benchDone(fresh, fresh.steps, step)) await benchEnd(fresh, pr);
+        else await setStatus(piece, "Building");
+    } else {
         if (pr) {
             const fresh = await loadPiece(piece.number);
             const { body } = await github("GET", `/pulls/${pr.number}`);
@@ -208,11 +213,8 @@ const afterStep = async (piece, step, result) => {
             await markReady(pr);
         }
         const why = await autoMerge(piece, pr, result);
-        if (why && baseOf(piece)) {
-            await comment(piece.number, `🔍 The benchmark's review is done on ${pr?.html_url ?? "the PR"}. The crew never merges a benchmark: close this piece once it is graded, and record the head SHA the grader read.`);
-            await askOwner(piece.number);
-            await setStatus(piece, "Review", "your close");
-        } else if (why) {
+        if (why && baseOf(piece)) await benchEnd(piece, null);
+        else if (why) {
             await comment(
                 piece.number,
                 `🔍 The ${kind === "whole" ? "piece" : "review"} is done on ${pr?.html_url ?? "the PR"}, but ${why}. Its description ends with the verdict. Merge it, which closes this piece, or close this piece to drop it.`,
@@ -221,6 +223,19 @@ const afterStep = async (piece, step, result) => {
             await setStatus(piece, "Review", "your merge");
         }
     }
+};
+
+// A benchmark's end, after its review or, when it drops the review, its last step: the steps
+// table on the PR and the owner's turn to grade it and close it. The crew never merges it.
+const benchEnd = async (piece, pr) => {
+    if (pr) {
+        const { body } = await github("GET", `/pulls/${pr.number}`);
+        await github("PATCH", `/pulls/${pr.number}`, { body: withTable(body, stepsTable(piece.steps), piece.number) });
+    }
+    const where = pr?.html_url ?? (await findPr(piece))?.html_url ?? "its branch";
+    await comment(piece.number, `🔍 The benchmark's steps are done on ${where}. The crew never merges a benchmark: grade its head, record the SHA the grader read, then close this piece.`);
+    await askOwner(piece.number);
+    await setStatus(piece, "Review", "your close");
 };
 
 // After the pick: each run of the twinned spec records how much of it landed, and files its

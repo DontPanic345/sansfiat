@@ -120,9 +120,11 @@ benchmark; the review diffs against the base branch and never merges main in.
 `Build: <model> [effort] [hold]` pins every build step from `steps.json` to that model, keeping
 the spec's effort unless it names one, held `only` unless it names another hold; a `Review`
 line that names a model pins the review the same way. So one arm of a benchmark runs the models
-it names whatever its spec chose.
+it names whatever its spec chose. `Spec-review: none` and `Review: none` drop those steps, since
+a benchmark's own grader judges its builds: the builds follow the spec's `steps.json` as it
+wrote it, and the piece ends after its last build or play step.
 
-The PR goes against the base branch, and the crew never merges it, whatever the verdict. None of
+The PR goes against the base branch, and the crew never merges it. None of
 its ideas or findings is filed, and no open ideas reach its prompts, so every arm plans the same
 work. The grader records the head SHA it graded; the owner closes the piece once it is graded.
 

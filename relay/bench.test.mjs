@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { baseOf, baseBranch, baseRef, pinChoice, pinSteps, fromMain, baseNote } from "./bench.mjs";
+import { baseOf, baseBranch, baseRef, pinChoice, pinSteps, fromMain, baseNote, benchDone } from "./bench.mjs";
+import { drops, holdReason } from "./steps.mjs";
 import { sessionPrompt } from "./prompt.mjs";
 
 const piece = (body) => ({
@@ -49,6 +50,28 @@ test("Build and Review lines pin those steps, and the rest keep the spec's choic
     assert.match(pinned[0].why, /^Open 0\. The piece's Build line pins it: sol only$/);
     assert.equal(pinned[1].part, "canvas");
     assert.deepEqual(pinSteps(steps, "**Goal:** clans.\n**Review:** same"), steps);
+});
+
+test("a benchmark may drop its spec-review and review, and ends at its last step", () => {
+    const lean = "**Goal:** clans.\n**Spec:** opus medium\n**Spec-review:** none\n**Base:** fe5fe53\n**Build:** sol only\n**Review:** none";
+    assert.equal(drops(lean, "Spec-review"), true);
+    assert.equal(drops(lean, "Review"), true);
+    assert.equal(drops(BODY, "Review"), false);
+    // Only a benchmark drops them: without a Base line, none is no model and the piece waits.
+    assert.equal(drops("**Spec-review:** none", "Spec-review"), false);
+    const owner = (body) => ({ ...piece(body), author: "DontPanic345" });
+    assert.equal(holdReason(owner(lean)), null);
+    assert.match(holdReason(owner("**Goal:** clans.\n**Spec:** opus medium\n**Spec-review:** none")), /Spec-review/);
+    const steps = [
+        { id: "build-1", title: "Rules", part: "easel", model: "haiku", effort: "high", points: 4, why: "Open 0." },
+        { id: "review", title: "Review the piece", model: "opus", effort: "medium", why: "Judges." },
+    ];
+    assert.deepEqual(pinSteps(steps, lean).map((s) => [s.id, s.model]), [["build-1", "sol"]]);
+    const issue = (number, id, state) => ({ number, state, meta: { id } });
+    const run = [issue(1, "spec", "closed"), issue(2, "build-1", "closed"), issue(3, "play", "open")];
+    assert.equal(benchDone(piece(lean), run, run[2]), true);
+    assert.equal(benchDone(piece(lean), run, run[1]), false);
+    assert.equal(benchDone(piece(BODY), run, run[2]), false);
 });
 
 test("a base branch takes main's Relay but keeps the commit's specs, retro and runs", () => {
