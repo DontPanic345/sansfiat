@@ -18,8 +18,8 @@ it should be, and everything else serves that.
 - The design is the owner's. Build what `docs/design/` says. Where it's silent, decide the
   way it points and record the decision; the review adds it to the design file's Decided
   ledger, and the owner promotes it into the prose or strikes it.
-- A piece answers one question, in the scores that matter (`docs/process.md`, Scores). Count
-  what moves the game, not what shows the code ran.
+- A piece delivers one goal, a change the player or the AI shows, with acceptance criteria.
+  Count what moves the game (`docs/process.md`, Scores), not what shows the code ran.
 - Prove on the maps the game is played on. A built test map shows a rule works; the retro
   maps show the piece does.
 - Every number lives in `engine/core/src/data/`, a file per system. A rule's reason is one `note` beside it.
