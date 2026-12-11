@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { baseOf, baseBranch, baseRef, pinChoice, pinSteps, fromMain, baseNote, benchDone } from "./bench.mjs";
-import { drops, holdReason } from "./steps.mjs";
+import { baseOf, baseBranch, baseRef, specBranch, pinChoice, pinSteps, fromMain, baseNote, benchDone } from "./bench.mjs";
+import { drops, holdReason, specFrom, specDir, askChoice, stepKind, stepRank } from "./steps.mjs";
 import { sessionPrompt } from "./prompt.mjs";
 
 const piece = (body) => ({
@@ -89,4 +89,48 @@ test("a benchmark session is told it builds on its base, and the review diffs ag
     assert.match(text, /never merge `origin\/main` in/);
     assert.match(text, /The piece's changes against `relay\/630-base`/);
     assert.doesNotMatch(sessionPrompt(piece("**Goal:** clans."), step, files), /benchmark/);
+});
+
+test("an arm that builds another arm's spec shares its branch, spec and base, and runs no spec", () => {
+    const from = "**Goal:** clans.\n**Spec:** from #640\n**Spec-review:** none\n**Base:** fe5fe53\n**Build:** sonnet low only\n**Review:** none";
+    assert.equal(specFrom(from), 640);
+    assert.equal(specFrom("**Spec:** from #640"), null);
+    assert.equal(specFrom(BODY), null);
+    assert.equal(specDir(piece(from)), "relay/specs/640");
+    assert.equal(specDir(piece(BODY)), "relay/specs/630");
+    assert.equal(specBranch(piece(from)), "relay/640");
+    assert.equal(specBranch(piece(BODY)), null);
+    assert.equal(baseBranch(piece(from)), "relay/640-base");
+    assert.equal(holdReason({ ...piece(from), author: "DontPanic345" }), null);
+    // Its steps are only builds, so one build that closes ends it.
+    const issue = (number, id, state) => ({ number, state, meta: { id } });
+    const run = [issue(2, "build-1", "open")];
+    assert.equal(benchDone(piece(from), run, run[0]), true);
+});
+
+test("Build: none ends a benchmark after its spec", () => {
+    const only = "**Goal:** clans.\n**Spec:** astra high only\n**Spec-review:** none\n**Base:** fe5fe53\n**Build:** none\n**Review:** none";
+    const steps = [
+        { id: "build-1", title: "Rules", part: "easel", model: "haiku", effort: "high", points: 4, why: "Open 0." },
+        { id: "review", title: "Review the piece", model: "opus", effort: "medium", why: "Judges." },
+    ];
+    assert.deepEqual(pinSteps(steps, only), []);
+    assert.equal(pinSteps(steps, "**Goal:** clans.\n**Build:** none").length, 2);
+});
+
+test("an Ask line runs one ask session on its model, and the piece ends with it", () => {
+    const ask = "**Goal:** draft a rubric.\n**Base:** fe5fe53\n**Ask:** astra high only\n**Review:** none";
+    assert.deepEqual(askChoice(ask), { model: "astra", effort: "high", hold: "only", why: "astra high only" });
+    assert.equal(askChoice("**Ask:** astra high only"), null);
+    assert.equal(stepKind("ask"), "ask");
+    assert.equal(stepRank("ask"), 0);
+    assert.equal(holdReason({ ...piece(ask), author: "DontPanic345" }), null);
+    const issue = (number, id, state) => ({ number, state, meta: { id } });
+    const run = [issue(2, "ask", "open")];
+    assert.equal(benchDone(piece(ask), run, run[0]), true);
+    const prompt = sessionPrompt(piece(ask), { meta: { id: "ask" } }, { prompts: { ask: "# Ask\n\nThe ask rules.", session: "# Every Relay session" } });
+    assert.match(prompt, /Do the one job this piece asks/);
+    assert.match(prompt, /draft a rubric/);
+    assert.match(prompt, /The ask rules/);
+    assert.match(prompt, /A benchmark run/);
 });

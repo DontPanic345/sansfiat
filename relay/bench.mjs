@@ -5,10 +5,12 @@
 // never merges it and files none of its ideas; the grader records the head SHA it graded.
 // `**Build:**` and `**Review:**` lines pin those steps' model, so an arm of a
 // benchmark runs the models it names whatever the spec chose; `**Spec-review:** none` and
-// `**Review:** none` drop those steps, and the piece ends at its last build or play step. Pure logic, covered by
-// relay.test.mjs.
+// `**Review:** none` drop those steps, and the piece ends at its last build or play step.
+// `**Build:** none` ends it after its spec; `**Spec:** from #<n>` builds arm #<n>'s spec from
+// that arm's branch and runs no spec; `**Ask:**` runs one session that does what the body asks.
+// Pure logic, covered by bench.test.mjs.
 
-import { LINE_MODELS, EFFORTS, HOLDS, pieceField, branchOf, drops } from "./steps.mjs";
+import { LINE_MODELS, EFFORTS, HOLDS, pieceField, drops, specFrom, askChoice } from "./steps.mjs";
 
 // `**Base:** fe5fe53`: the commit a benchmark piece builds from, or null.
 export const baseOf = (piece) => {
@@ -16,7 +18,14 @@ export const baseOf = (piece) => {
     return m ? m[1].toLowerCase() : null;
 };
 
-export const baseBranch = (piece) => `${branchOf(piece)}-base`;
+// A benchmark's base branch; an arm that builds another arm's spec shares that arm's.
+export const baseBranch = (piece) => `relay/${specFrom(piece?.body) ?? piece.number}-base`;
+
+// The branch a benchmark arm's own branch starts from when it builds another arm's spec, or null.
+export const specBranch = (piece) => {
+    const from = specFrom(piece?.body);
+    return from ? `relay/${from}` : null;
+};
 
 // What the piece's changes are measured against: its base branch, or main.
 export const baseRef = (piece) => (baseOf(piece) ? `origin/${baseBranch(piece)}` : "origin/main");
@@ -52,6 +61,7 @@ export const pinSteps = (steps, body) => {
     const review = pinChoice(pieceField(body, "Review"));
     return steps
         .filter((s) => !(s.id === "review" && drops(body, "Review")))
+        .filter((s) => !(/^build-\d+$/.test(s.id) && drops(body, "Build")))
         .map((s) => {
             if (build && /^build-\d+$/.test(s.id)) return pin(s, build, "Build");
             if (review && s.id === "review") return pin(s, review, "Review");
@@ -61,7 +71,10 @@ export const pinSteps = (steps, body) => {
 
 // Whether a benchmark that drops its review is done once \`step\` is: every other step is closed.
 export const benchDone = (piece, steps, step) =>
-    Boolean(baseOf(piece)) && drops(piece.body, "Review") && steps.length > 1 && steps.every((s) => s.state === "closed" || s.number === step.number);
+    Boolean(baseOf(piece)) &&
+    drops(piece.body, "Review") &&
+    steps.length > (specFrom(piece.body) || askChoice(piece.body) ? 0 : 1) &&
+    steps.every((s) => s.state === "closed" || s.number === step.number);
 
 // The top-level entries of `relay/` a base branch takes from main: everything but a piece's specs,
 // the retro's files and the runs, which belong to the commit it builds on.

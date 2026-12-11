@@ -16,6 +16,8 @@ in one of two shapes:
   line runs its spec twice from the same commit on two branches, and a **pick** lands one version
   or parts of both before spec-review.
 
+A benchmark with an `Ask:` line runs one **ask** session that does what the piece's body asks.
+
 When a milestone's pieces are built, a retro runs the same way, as `retro.md` says.
 
 No one watches in between. Each later step sees every earlier step's summary and decisions.

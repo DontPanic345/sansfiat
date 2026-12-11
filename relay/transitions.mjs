@@ -6,7 +6,7 @@ import { MARKS } from "./usage-hook.mjs";
 import { RESULT, OWNER, GH_REPO, log, readRepo, sleep } from "./base.mjs";
 import { baseOf, baseBranch, baseRef, pinSteps, benchDone } from "./bench.mjs";
 import { dollars, cents, usagePoints } from "./pace.mjs";
-import { writeMeta, specChoice, specReviewChoice, drops, playChoice, wholeChoice, checksGreen, RETRO_STEPS, stepKind, VERDICTS, branchOf, specDir, pairSteps, pickOutcome, pickVerdict, specSteps, planSteps, milestoneTag, isRetro, checkSteps, checkDone, retroBody, statusLine, withStatus, stepBody, withTable, readResult, freeStop, applyResult, stepsTable } from "./steps.mjs";
+import { writeMeta, specChoice, specReviewChoice, drops, playChoice, wholeChoice, askChoice, specFrom, checksGreen, RETRO_STEPS, stepKind, VERDICTS, branchOf, specDir, pairSteps, pickOutcome, pickVerdict, specSteps, planSteps, milestoneTag, isRetro, checkSteps, checkDone, retroBody, statusLine, withStatus, stepBody, withTable, readResult, freeStop, applyResult, stepsTable } from "./steps.mjs";
 import { stepPrompt } from "./prompt.mjs";
 import { sortFindings, findingText, ideasTitle, IDEAS_BODY, withIdeas, tickIdeas, openIdeas, allIdeas, settledIdeas, fixesBody, parseProposal, withNumbers } from "./ideas.mjs";
 import { logTitle, github, graphql, comment, addLabel, askOwner, allPages, loadPiece, saveMeta, closeStep } from "./github.mjs";
@@ -62,6 +62,14 @@ export const startPiece = async (piece) => {
         await setStatus(piece, "Building");
         return;
     }
+    const ask = askChoice(piece.body);
+    if (ask) {
+        await createStep(piece, { id: "ask", title: "What the piece asks", ...ask });
+        await setStatus(piece, "Building");
+        return;
+    }
+    // A benchmark arm that builds another arm's spec plans its builds from that spec at once.
+    if (specFrom(piece.body)) return plan(piece);
     const { model, effort, hold, why } = specChoice(piece.body);
     for (const s of specSteps(piece, { id: "spec", title: "Spec and briefs", model, effort, hold, why })) await createStep(piece, s);
     await setStatus(piece, "Spec");
@@ -79,20 +87,30 @@ export const plan = async (piece) => {
     // A benchmark that drops its spec-review plans from the spec, and runs the spec again if
     // steps.json can't be read.
     const review = whole ?? piece.steps.find((s) => s.meta.id === (drops(piece.body, "Spec-review") ? "spec" : "spec-review"));
-    if (!review) {
+    const from = specFrom(piece.body);
+    if (!review && !from) {
         const choice = specReviewChoice(piece.body) ?? { model: "astra", effort: "medium", why: "The piece names no spec-review, so the default." };
         await createStep(piece, { id: "spec-review", title: "Review the spec", ...choice });
         await setStatus(piece, "Spec");
         return;
     }
     const { steps, error } = readSteps(piece, whole ? 0 : 1);
+    if (error && !review) {
+        await comment(piece.number, `⛔ This arm builds #${from}'s spec, but \`${specDir(piece)}/steps.json\` can't be read on its branch: ${error}. Finish #${from}'s spec, then \`/relay retry\`.`);
+        await addLabel(piece.number, "waiting");
+        await askOwner(piece.number);
+        return;
+    }
     if (error) {
         await github("PATCH", `/issues/${review.number}`, { state: "open" });
         await saveMeta(review, { ...review.meta, status: "pending", note: `steps.json can't be read: ${error}` });
         log(`#${piece.number}: ${error}; ${review.meta.id} runs again`);
         return;
     }
-    for (const s of planSteps(pinSteps(steps, piece.body), playChoice(piece.body))) await createStep(piece, s);
+    const next = planSteps(pinSteps(steps, piece.body), playChoice(piece.body));
+    for (const s of next) await createStep(piece, s);
+    // A benchmark arm that stops after its spec (`Build: none`) has nothing left to make.
+    if (!next.length && baseOf(piece)) return benchEnd(await loadPiece(piece.number), await findPr(piece));
     await setStatus(piece, "Building");
 };
 
@@ -236,6 +254,7 @@ const benchEnd = async (piece, pr) => {
     }
     const where = pr?.html_url ?? (await findPr(piece))?.html_url ?? "its branch";
     await comment(piece.number, `🔍 The benchmark's steps are done on ${where}. The crew never merges a benchmark: grade its head, record the SHA the grader read, then close this piece.`);
+    await addLabel(piece.number, "waiting");
     await askOwner(piece.number);
     await setStatus(piece, "Review", "your close");
 };
@@ -397,7 +416,7 @@ export const runStep = async (piece, step, before, pick) => {
     if (pick.sameVendor) step.meta.sameVendor = true;
     else delete step.meta.sameVendor;
     await setBoard(step.nodeId, { Vendor: vendor.name, Model: ran.board });
-    await setStatus(piece, { review: "Review", build: "Building", play: "Building", retro: "Building", whole: "Building" }[kind] ?? "Spec");
+    await setStatus(piece, { review: "Review", build: "Building", play: "Building", retro: "Building", whole: "Building", ask: "Building" }[kind] ?? "Spec");
     let prompt;
     try {
         const body = ["spec", "whole", "play"].includes(kind) && !baseOf(piece) ? (await ideasIssue(piece.milestone, { open: false }))?.body : null;

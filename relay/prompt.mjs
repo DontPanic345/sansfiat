@@ -29,6 +29,7 @@ export const PROMPTS_FOR = {
     play: ["play", "players/player", "players/judge"],
     review: ["review", "players/judge"],
     whole: ["whole"],
+    ask: ["ask"],
     retro: ["retro"],
 };
 
@@ -118,6 +119,7 @@ export const sessionPrompt = (piece, step, files) => {
             play: `Play this piece's branch and write its play note, on ${playChoice(piece.body)?.seeds ?? 1} seed${(playChoice(piece.body)?.seeds ?? 1) > 1 ? "s" : ""}`,
             review: "Review this piece as built",
             whole: "Plan and build this whole piece in this one session, then hand it to the review",
+            ask: "Do the one job this piece asks",
         }[kind];
         parts.push(`# Your step: #${piece.number} ${id}\n\n${what}, as agreed with the owner. The piece:`);
         parts.push(atLevel(`# The piece\n\n${piece.body.trim()}`));
