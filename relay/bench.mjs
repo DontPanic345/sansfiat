@@ -5,7 +5,7 @@
 // never merges it and files none of its ideas; the grader records the head SHA it graded.
 // `**Build:**` and `**Review:**` lines pin those steps' model, so an arm of a
 // benchmark runs the models it names whatever the spec chose; `**Spec-review:** none` and
-// `**Review:** none` drop those steps, and the piece ends at its last build or play step. Pure logic, covered by
+// `**Review:** none` drop those steps, and the piece ends at its last build or QA step. Pure logic, covered by
 // relay.test.mjs.
 
 import { LINE_MODELS, EFFORTS, HOLDS, pieceField, branchOf, drops } from "./steps.mjs";

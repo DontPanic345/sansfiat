@@ -1,0 +1,99 @@
+{
+ "map": "small 6",
+ "pick": 250,
+ "turns": 200,
+ "changes": {
+  "civ fell": 40,
+  "join:trade": 7,
+  "join:land": 23,
+  "left:land": 4
+ },
+ "sole_cases": {
+  "unaligned": 4,
+  "unaligned_won": 0,
+  "rival": 6,
+  "rival_freed": 2,
+  "own": 34,
+  "own_kept": 34
+ },
+ "contested_homes_with_clans": 0,
+ "contested_changes": 0,
+ "army_events_without_sole_army": 0,
+ "unexplained": [],
+ "land_joins": 27,
+ "violations": [
+  {
+   "turn": 252,
+   "clan": 116,
+   "home": 714,
+   "kind": "sole army on rival home, not freed",
+   "civ": 410,
+   "was": 411,
+   "is": 411
+  },
+  {
+   "turn": 254,
+   "clan": 316,
+   "home": 314,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 412,
+   "is": null
+  },
+  {
+   "turn": 255,
+   "clan": 316,
+   "home": 314,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 412,
+   "is": null
+  },
+  {
+   "turn": 283,
+   "clan": 158,
+   "home": 86,
+   "kind": "sole army on rival home, not freed",
+   "civ": 410,
+   "was": 412,
+   "is": 412
+  },
+  {
+   "turn": 285,
+   "clan": 158,
+   "home": 86,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 410,
+   "is": null
+  },
+  {
+   "turn": 286,
+   "clan": 444,
+   "home": 132,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 410,
+   "is": null
+  }
+ ],
+ "standing_err": 0,
+ "freed": {
+  "total": 0,
+  "then_won_army": 0,
+  "then_joined_gift_trade": 0,
+  "still_free_at_end": 0,
+  "retaken_by_from": 0,
+  "leaning_grew": 0
+ },
+ "scouts_on_unaligned_homes_no_army": 0,
+ "scout_wins": 0,
+ "zone_only_unaligned_homes": 0,
+ "zone_only_changes": 0,
+ "ended": 285,
+ "final_standing": {
+  "410": 0.2483,
+  "411": 0,
+  "412": 0
+ },
+ "final_clans_by_civ": {
+  "410": 32,
+  "none": 104
+ }
+}

@@ -9,10 +9,9 @@ import { VENDORS } from "./vendors/index.mjs";
 
 const MAX_ATTEMPTS = 2;
 
-export const SESSION_TIMEOUT_MS = Number(process.env.RELAY_SESSION_MIN ?? 90) * 60_000;
-
-// A whole step's session runs as long as a 5-hour usage window.
-const WHOLE_TIMEOUT_MS = Number(process.env.RELAY_WHOLE_MIN ?? 300) * 60_000;
+// The crew's safety net, not a budget: a session runs as long as its work takes, up to a 5-hour
+// usage window. Prompts name no time; a step starts only in a job with this much left.
+export const SESSION_TIMEOUT_MS = Number(process.env.RELAY_SESSION_MIN ?? 300) * 60_000;
 
 export const MODELS = ["haiku", "sonnet", "opus"];
 
@@ -85,18 +84,100 @@ export const specReviewChoice = (body) => readChoice(pieceField(body, "Spec-revi
 // step: the benchmark's grader judges its builds. Any other piece keeps both.
 export const drops = (body, field) => Boolean(pieceField(body, "Base")) && /^\s*none\b/i.test(pieceField(body, field) ?? "");
 
-// `**Play:** sonnet, three seeds`: the play step's model, at medium unless the line names an
-// effort, and how many seeds it plays; null for `none` or no line.
+// `**QA:** opus high`: the QA step's model, at medium unless the line names an effort. An older
+// piece's `**Play:**` line stands in for it. A piece with neither line gets QA on Opus medium;
+// `none` skips it.
 const COUNTS = { one: 1, two: 2, three: 3, four: 4, five: 5 };
 
-export const playChoice = (body) => {
-    const line = pieceField(body, "Play");
-    const words = (line ?? "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+export const QA_DEFAULT = { model: "opus", effort: "medium", seeds: 1, why: "The piece names no QA line, so the default: every owner line gets a verdict before the review." };
+
+export const qaChoice = (body) => {
+    const line = pieceField(body, "QA") ?? pieceField(body, "Play");
+    if (line == null) return QA_DEFAULT;
+    const words = line.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
     const model = words.find((w) => MODELS.includes(w));
     if (!model || words[0] === "none") return null;
     const i = words.findIndex((w) => /^seeds?$/.test(w));
     const seeds = i > 0 ? Number(words[i - 1]) || COUNTS[words[i - 1]] || 1 : 1;
     return { model, effort: words.find((w) => EFFORTS.includes(w)) ?? "medium", seeds, why: line };
+};
+
+// A list field's items, word for word, wrapped lines joined: the field's own line when it holds
+// text, then each `-`, `*` or numbered item up to the next field, heading or rule.
+export const listField = (body, name) => {
+    const rows = (body ?? "").split(/\r?\n/);
+    const head = new RegExp(`^[\\s>*-]*${name}[*\\s]*:[*\\s]*(.*)$`, "i");
+    const at = rows.findIndex((l) => head.test(l));
+    if (at < 0) return [];
+    const items = [];
+    const inline = head.exec(rows[at])[1].trim();
+    if (inline) items.push(inline);
+    let open = Boolean(inline);
+    for (const l of rows.slice(at + 1)) {
+        if (/^\s*\*\*[^*]+:/.test(l) || /^\s*#/.test(l) || /^\s*---\s*$/.test(l)) break;
+        const item = /^\s*(?:[-*]|\d+\.)\s+(.*)$/.exec(l);
+        if (item) {
+            items.push(item[1].replace(/^\[[ xX]\]\s+/, "").trim());
+            open = true;
+        } else if (!l.trim()) open = false;
+        else if (open) items[items.length - 1] += ` ${l.trim()}`;
+    }
+    return items;
+};
+
+// The owner's lines, word for word: the Goal, each Decided item (`D1` on) and each Acceptance
+// Criteria item (`AC1` on). Each one gets a verdict from QA and from the review, and the crew
+// merges only when every one is met.
+export const ownerLines = (body) => {
+    const goal = pieceField(body, "Goal");
+    return [
+        ...(goal ? [{ id: "Goal", text: goal }] : []),
+        ...listField(body, "Decided").map((text, i) => ({ id: `D${i + 1}`, text })),
+        ...listField(body, "Acceptance criteria").map((text, i) => ({ id: `AC${i + 1}`, text })),
+    ];
+};
+
+// The verdicts a QA step or a review gives an owner line.
+export const VERDICT_WORDS = ["met", "partly", "unmet", "untestable"];
+
+// Words that say a line was put off. A line whose verdict or evidence says one is unmet,
+// whatever its verdict reads.
+export const DEFERRED = /\b(next (tuning )?pass|not done|deferred|defer|later pass|follow[- ]?up|missed|out of time|no time|not shown|todo|not yet)\b/i;
+
+// A step's `checks` against the owner's lines: the error, or null when every line has a verdict.
+export const checksError = (lines, checks) => {
+    if (!lines.length) return null;
+    if (!Array.isArray(checks)) return "result.json has no `checks`: give every owner line a verdict";
+    for (const l of lines) {
+        const c = checks.find((x) => x?.id === l.id);
+        if (!c) return `\`checks\` has no verdict for ${l.id}`;
+        if (!VERDICT_WORDS.includes(c.verdict)) return `${l.id}: verdict must be one of ${VERDICT_WORDS.join(", ")}`;
+        if (!String(c.evidence ?? "").trim()) return `${l.id}: a verdict needs its evidence (a file and a turn, or a command and what it printed)`;
+    }
+    return null;
+};
+
+// Whether a line's check reads as met: its verdict says met and nothing in it says it was put off.
+export const isMet = (c) => c?.verdict === "met" && !DEFERRED.test(`${c.evidence ?? ""} ${c.note ?? ""}`);
+
+// Why the crew won't merge on a review's `merge: true`, or null when it may. Every owner line must be
+// met in the review's checks. A line QA found short of met is met only with the commit that fixed
+// it (`fixed`), and `landed(sha)` says whether that commit is on the branch after QA's.
+export const mergeRefusal = (lines, review, qa = null, landed = () => true) => {
+    if (!lines.length) return null;
+    const missing = checksError(lines, review?.checks);
+    if (missing) return missing;
+    const short = [];
+    for (const l of lines) {
+        const c = review.checks.find((x) => x.id === l.id);
+        if (!isMet(c)) {
+            short.push(`${l.id} is ${c.verdict === "met" ? "met but put off" : c.verdict}`);
+            continue;
+        }
+        const found = (qa ?? []).find((x) => x?.id === l.id);
+        if (found && !isMet(found) && !(c.fixed && landed(c.fixed))) short.push(`${l.id} was ${found.verdict} in QA and no fix after QA is named`);
+    }
+    return short.length ? `not every owner line is met: ${short.join("; ")}` : null;
 };
 
 // `**Whole:** opus medium`: one session does the whole piece, on this model and effort.
@@ -128,7 +209,7 @@ export const RETRO_STEPS = [
 
 const RETRO_IDS = RETRO_STEPS.map((s) => s.id);
 
-// Steps run spec, spec-review, build-1 … build-N, play, review; a retro's run in RETRO_STEPS.
+// Steps run spec, spec-review, build-1 … build-N, qa, review; a retro's run in RETRO_STEPS.
 // A whole piece has the one step, `whole`.
 export const stepRank = (id) => {
     if (RETRO_IDS.includes(id)) return 2000 + RETRO_IDS.indexOf(id);
@@ -136,7 +217,7 @@ export const stepRank = (id) => {
     if (id === "spec-twin") return 0.25;
     if (id === "spec-pick") return 0.5;
     if (id === "spec-review") return 1;
-    if (id === "play") return 999;
+    if (id === "qa" || id === "play") return 999;
     if (id === "review") return 1000;
     const m = /^build-(\d+)$/.exec(id);
     return m ? 1 + Number(m[1]) : 500;
@@ -147,14 +228,16 @@ export const stepKind = (id) => {
     if (RETRO_IDS.includes(id)) return "retro";
     if (id === "spec-pick") return "pick";
     if (id === "spec-twin") return "spec";
-    return ["spec", "spec-review", "play", "review", "whole"].includes(id) ? id : "build";
+    // A piece started before QA may still hold a play step: it runs as QA does.
+    if (id === "play") return "qa";
+    return ["spec", "spec-review", "qa", "review", "whole"].includes(id) ? id : "build";
 };
 
 // The steps whose `result.json` carries the merge verdict the crew acts on.
 export const VERDICTS = ["review"];
 
 // How long a step's session may run, and the 5-hour usage it may start at.
-export const capOf = (id) => (stepKind(id) === "whole" ? WHOLE_TIMEOUT_MS : SESSION_TIMEOUT_MS);
+export const capOf = () => SESSION_TIMEOUT_MS;
 
 export const stopOf = (id) => (stepKind(id) === "whole" ? WHOLE_STOP : SESSION_STOP);
 
@@ -216,10 +299,10 @@ export const specSteps = (piece, spec, coin = Math.random) => {
     ];
 };
 
-// steps.json's steps as the crew makes them: the play step goes in before the review.
-export const planSteps = (steps, play) => {
-    if (!play) return steps;
-    return [...steps.slice(0, -1), { id: "play", title: "Play the branch", model: play.model, effort: play.effort, why: `The piece's Play line: ${play.why}` }, steps.at(-1)];
+// steps.json's steps as the crew makes them: the QA step goes in before the review.
+export const planSteps = (steps, qa) => {
+    if (!qa) return steps;
+    return [...steps.slice(0, -1), { id: "qa", title: "QA the branch against the owner's lines", model: qa.model, effort: qa.effort, why: `The piece's QA line: ${qa.why}` }, steps.at(-1)];
 };
 
 // `M4` → `m4`, from the milestone's title; null without one.
@@ -266,8 +349,9 @@ export const checkSteps = (text, builds = 1) => {
 
 // A finished step's result as the crew takes it. A review is done only with its merge verdict. A
 // whole step is done only by handing on to the steps its steps.json lists, which end in the review:
-// it gives no verdict. `stepsError` is why that steps.json can't be read, or null.
-export const checkDone = (kind, result, stepsError) => {
+// it gives no verdict. `stepsError` is why that steps.json can't be read, or null. A QA step and a
+// review are done only with a verdict on every one of `lines`, the owner's.
+export const checkDone = (kind, result, stepsError, lines = []) => {
     if (result?.status !== "done") return { result, handed: false };
     if (kind === "whole") {
         if (!stepsError) return { result, handed: true };
@@ -275,6 +359,10 @@ export const checkDone = (kind, result, stepsError) => {
     }
     if (VERDICTS.includes(kind) && typeof result.merge !== "boolean") {
         return { result: { status: "pending", note: 'You reported done without `merge`: result.json needs `"merge": true` or `false`.' }, handed: false };
+    }
+    if (["qa", ...VERDICTS].includes(kind)) {
+        const error = checksError(lines, result.checks);
+        if (error) return { result: { status: "pending", note: `You reported done, but ${error}.` }, handed: false };
     }
     return { result, handed: false };
 };

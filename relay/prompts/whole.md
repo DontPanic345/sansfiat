@@ -15,7 +15,7 @@ spend the same window.
 - Spend the window on what only you can do: the design, the core, the rules that have to be
   right. Hand on what a cheaper session can do from a brief (below).
 - Keep `relay/specs/<piece>/progress.md` current: the plan, and what is done.
-- Commit and push before every long run and at least every twenty minutes.
+- Commit and push before every long run and after each piece of work that stands on its own.
 - At 70%, plan the hand-on. At 85%, hand on: write a brief for each part still to build, list
   them in `steps.json` before the review, push, and finish `done`. Finish `pending` only when
   the window ends you before you can.
@@ -25,8 +25,8 @@ spend the same window.
 You always finish by handing on. Write `relay/specs/<piece>/steps.json` as `spec.md` (the
 prompt file) describes it: any `build-N` steps, each with a brief `build-N.md` that carries all
 its build needs, then `review`. Score each build on `spec.md`'s ladder, the mismatch rule
-included: a canvas, glaze or clay under 8 is re-cut or re-scored, and its `why` says which. The crew makes those steps, and adds a play step before the
-review when the piece's `Play:` line names a model. A review alone is the usual hand-on: a cold
+included: a canvas, glaze or clay under 8 is re-cut or re-scored, and its `why` says which. The crew makes those steps, and adds a QA step before the
+review unless the piece's `QA:` line says `none`. A review alone is the usual hand-on: a cold
 reader judges what you built on a different axis than you can, and gives the merge verdict.
 
 Hand on what is settled. What is still open when you stop goes in a build's brief as a question

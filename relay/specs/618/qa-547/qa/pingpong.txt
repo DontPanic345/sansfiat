@@ -1,0 +1,44 @@
+== branch small-3, turns 330-342
+civ 174 army 180: tiles [148, 60, 148, 60, 148, 60, 148, 60, 148, 60, 148, 60, 148] flips 11  <- back and forth
+    ['marches to win the clans at (-3, -5) (16 people)'] ['fills its pack at its capital before it sets out']
+civ 175 army 181: tiles [394, 394, 394, 394, 394, 394, 394, 394, 394, 394, 394, 394, 394] flips 0
+== branch small-9, turns 330-342
+civ 348 army 357: tiles [361, 271, 361, 271, 361, 271, 361, 271, 361, 271, 361, 271, 361] flips 11  <- back and forth
+    ['fills its pack at its capital before it sets out'] ['marches to win the clans at (-3, -9) (9 people)']
+civ 349 army 358: tiles [235, 235, 235, 235, 235, 235, 235, 235, 235, 235, 235, 235, 235] flips 0
+civ 347 army 412: tiles [620, 620, 620, 620, 620, 620, 620, 620, 620, 620, 620, 620, 620] flips 0
+== branch medium-9, turns 330-342
+civ 590 army 601: tiles [1419, 1510, 1419, 1510, 1419, 1510, 1510, 1510, 1510, 1510, 1510, 1510, 1510] flips 4  <- back and forth
+    ["marches on Gold's capital at (-6, 5): it outweighs it"] []
+civ 591 army 602: tiles [40, 37, 40, 37, 40, 37, 40, 69, 40, 69, 40, 69, 40] flips 10  <- back and forth
+    ['fills its pack at its capital before it sets out'] ["marches on Red's capital at (18, -11): it outweighs it"]
+civ 592 army 603: tiles [566, 648, 566, 648, 566, 648, 566, 648, 566, 648, 566, 648, 566] flips 11  <- back and forth
+    ["marches to defend its clans' home at (-6, 5)"] ["marches on Red's capital at (18, -11): it outweighs it"]
+== branch small-6, turns 330-342
+civ 410 army 417: tiles [472, 472, 472, 472, 472, 472, 472, 472, 472, 472, 472, 472, 472] flips 0
+civ 411 army 418: tiles [755, 755, 755, 755, 755, 755, 755, 755, 755, 755, 755, 755, 755] flips 0
+civ 412 army 419: tiles [29, 44, 29, 44, 29, 44, 29, 44, 29, 44, 29, 44, 29] flips 11  <- back and forth
+    ['marches to win the clans at (-12, 13) (21 people)'] ['fills its pack at its capital before it sets out']
+== branch small-2, turns 330-342
+civ 453 army 466: tiles [221, 223, 254, 254, 223, 223, 222, 192, 166, 166, 194, 170, 192] flips 0
+civ 454 army 467: tiles [286, 286, 410, 475, 506, 506, 378, 286, 256, 256, 346, 475, 506] flips 0
+civ 455 army 468: tiles [135, 184, 111, 204, 286, 204, 110, 69, 135, 184, 111, 69, 69] flips 1
+== main small-3, turns 330-342
+civ 174 army 180: tiles [60, 148, 60, 148, 60, 148, 60, 148, 60, 148, 60, 148, 60] flips 11  <- back and forth
+    ['hungry: it marches home'] []
+civ 175 army 181: tiles [394, 394, 394, 394, 394, 394, 394, 394, 394, 394, 394, 394, 394] flips 0
+== main small-9, turns 330-342
+civ 347 army 356: tiles [620, 510, 620, 510, 620, 510, 620, 510, 620, 510, 620, 510, 620] flips 11  <- back and forth
+    ['fills its pack at its capital before it sets out'] []
+civ 348 army 357: tiles [361, 490, 361, 490, 361, 490, 361, 490, 361, 490, 361, 490, 361] flips 11  <- back and forth
+    ['fills its pack at its capital before it sets out'] ["marches on Gold's capital at (-6, 10): it outweighs it"]
+civ 349 army 460: tiles [235, 235, 235, 235, 235, 235, 235, 235, 235, 235, 235, 235, 235] flips 0
+== main medium-9, turns 330-342
+civ 590 army 601: tiles [1388, 1212, 1212, 1355, 1355, 1420, 1510, 1419, 1321, 1173, 1173, 1321, 1420] flips 0
+civ 591 army 602: tiles [37, 88, 37, 40, 37, 40, 37, 88, 37, 40, 37, 40, 37] flips 8  <- back and forth
+    ["marches on Gold's capital at (-6, 5): it outweighs it"] []
+civ 592 army 648: tiles [372, 301, 336, 447, 566, 447, 372, 301, 336, 447, 566, 447, 372] flips 2
+== main medium-8, turns 330-342
+civ 744 army 755: tiles [1189, 1226, 1185, 1184, 1186, 1227, 1068, 845, 845, 1025, 1025, 1189, 1189] flips 0
+civ 746 army 875: tiles [420, 418] flips 0
+civ 746 army 886: tiles [311, 213, 212, 311, 381, 419, 386, 386, 420, 418] flips 0

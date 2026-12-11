@@ -35,7 +35,11 @@ import {
     stepBody,
     repointLinks,
     stepsTable,
-    playChoice,
+    qaChoice,
+    QA_DEFAULT,
+    ownerLines,
+    checksError,
+    mergeRefusal,
     stepRank,
     stepKind,
     waitOver,
@@ -63,6 +67,7 @@ import {
 import {
     sessionPrompt,
     promptPath,
+    qaPlan,
 } from "./prompt.mjs";
 import {
     sortFindings,
@@ -213,23 +218,102 @@ test("pieceAction starts, plans after the spec and after spec-review, then runs 
     assert.equal(pieceAction(finished), null);
 });
 
-test("the Play line names the play step's model, its effort and its seeds", () => {
-    assert.deepEqual(playChoice("**Play:** sonnet"), { model: "sonnet", effort: "medium", seeds: 1, why: "sonnet" });
-    assert.equal(playChoice("**Play:** sonnet, three seeds").seeds, 3);
-    assert.equal(playChoice("**Play:** opus high, 2 seeds").effort, "high");
-    assert.equal(playChoice("**Play:** none"), null);
-    assert.equal(playChoice("**Goal:** x"), null);
+test("the QA line names the QA step's model, its effort and its seeds; an old Play line stands in, and no line means the default", () => {
+    assert.deepEqual(qaChoice("**QA:** sonnet"), { model: "sonnet", effort: "medium", seeds: 1, why: "sonnet" });
+    assert.equal(qaChoice("**QA:** sonnet, three seeds").seeds, 3);
+    assert.equal(qaChoice("**QA:** opus high, 2 seeds").effort, "high");
+    assert.equal(qaChoice("**QA:** none"), null);
+    assert.deepEqual(qaChoice("**Play:** sonnet"), { model: "sonnet", effort: "medium", seeds: 1, why: "sonnet" });
+    assert.equal(qaChoice("**Play:** none"), null);
+    assert.equal(qaChoice("**Goal:** x"), QA_DEFAULT);
+    assert.equal(QA_DEFAULT.model, "opus");
 });
 
-test("a piece's play step runs after its builds and before its review; a retro's steps in order", () => {
-    const ids = ["review", "play", "build-2", "spec", "build-1", "spec-review"];
-    assert.deepEqual([...ids].sort((a, b) => stepRank(a) - stepRank(b)), ["spec", "spec-review", "build-1", "build-2", "play", "review"]);
+test("a piece's QA step runs after its builds and before its review; an old play step runs as QA; a retro's steps in order", () => {
+    const ids = ["review", "qa", "build-2", "spec", "build-1", "spec-review"];
+    assert.deepEqual([...ids].sort((a, b) => stepRank(a) - stepRank(b)), ["spec", "spec-review", "build-1", "build-2", "qa", "review"]);
+    assert.equal(stepRank("play"), stepRank("qa"));
     const retro = RETRO_STEPS.map((s) => s.id);
     assert.deepEqual([...retro].reverse().sort((a, b) => stepRank(a) - stepRank(b)), retro);
     assert.deepEqual(retro, ["check", "ladder", "architecture", "relay", "wait", "game", "retro", "proposal"]);
-    assert.deepEqual(["play", "wait", "ladder", "build-3"].map(stepKind), ["play", "wait", "retro", "build"]);
+    assert.deepEqual(["qa", "play", "wait", "ladder", "build-3"].map(stepKind), ["qa", "qa", "wait", "retro", "build"]);
     assert.equal(promptPath("players/player"), "relay/players/player.md");
-    assert.equal(promptPath("play"), "relay/prompts/play.md");
+    assert.equal(promptPath("qa"), "relay/prompts/qa.md");
+});
+
+// #547's body, as the owner wrote it: its Decided items wrap over lines, and one is the line the
+// merge let through (#618).
+const P547 = `**Goal:** A civ wins a clan by sending a warrior to it, and the stage shows it: the rules below are shown on 1-2 stage tests. An army that ends its turn on an unaligned clan's home makes the clan its civ's.
+clan stays its civ's after the army leaves.
+
+**Spec:** opus medium
+
+**Play:** sonnet
+
+**Decided:**
+
+- At the end of a turn, a civ's army on a clan's home tile, with no army of another civ on that
+  tile, acts on every clan living there.
+- A clan stays aligned after the army leaves.
+- The AI and its planner (\`units/ai.rs\`) play by the new rule, and makes clever strategic decisions about which clans to take and which to defend.
+
+**In scope:** whose a clan is.
+
+**After:** #546
+`;
+
+test("the owner's lines are the Goal and each Decided item, word for word, wrapped lines joined", () => {
+    const lines = ownerLines(P547);
+    assert.deepEqual(lines.map((l) => l.id), ["Goal", "D1", "D2", "D3"]);
+    assert.match(lines[0].text, /^A civ wins a clan .* makes the clan its civ's\. clan stays its civ's after the army leaves\.$/);
+    assert.equal(lines[1].text, "At the end of a turn, a civ's army on a clan's home tile, with no army of another civ on that tile, acts on every clan living there.");
+    assert.equal(lines[3].text, "The AI and its planner (`units/ai.rs`) play by the new rule, and makes clever strategic decisions about which clans to take and which to defend.");
+    assert.deepEqual(ownerLines("**Goal:** rivers.\n**Decided:** one line only.\n\n**In scope:** x"), [
+        { id: "Goal", text: "rivers." },
+        { id: "D1", text: "one line only." },
+    ]);
+    assert.deepEqual(ownerLines("no fields"), []);
+    const ac = ownerLines("**Goal:** rivers.\n\n**Acceptance Criteria:**\n\n- [ ] A river runs downhill to the sea\n  on every retro map.\n- Fish live in rivers.\n\n**Decided:**\n\n1. Rivers are blue.");
+    assert.deepEqual(ac.map((l) => [l.id, l.text]), [
+        ["Goal", "rivers."],
+        ["D1", "Rivers are blue."],
+        ["AC1", "A river runs downhill to the sea on every retro map."],
+        ["AC2", "Fish live in rivers."],
+    ]);
+});
+
+const met = (id, extra = {}) => ({ id, verdict: "met", evidence: `qa/${id}.md, turn 300`, ...extra });
+
+test("QA and the review are done only with a verdict and evidence on every owner line", () => {
+    const lines = ownerLines(P547);
+    const all = lines.map((l) => met(l.id));
+    assert.equal(checkDone("qa", { status: "done", checks: all }, null, lines).result.status, "done");
+    const none = checkDone("qa", { status: "done" }, null, lines).result;
+    assert.equal(none.status, "pending");
+    assert.match(none.note, /no `checks`/);
+    assert.match(checkDone("review", { status: "done", merge: true, checks: all.slice(1) }, null, lines).result.note, /no verdict for Goal/);
+    assert.match(checksError(lines, [...all.slice(0, 3), { id: "D3", verdict: "met" }]), /D3: a verdict needs its evidence/);
+    assert.match(checksError(lines, [...all.slice(0, 3), { id: "D3", verdict: "kinda", evidence: "x" }]), /D3: verdict must be one of/);
+    assert.equal(checkDone("build", { status: "done" }, null, lines).result.status, "done");
+    assert.equal(checkDone("review", { status: "done", merge: false }, null).result.status, "done");
+});
+
+test("the crew merges only when every owner line is met: #547 would not have merged", () => {
+    const lines = ownerLines(P547);
+    const all = lines.map((l) => met(l.id));
+    assert.equal(mergeRefusal(lines, { merge: true, checks: all }), null);
+    assert.equal(mergeRefusal([], { merge: true }), null);
+    // #547's review: D3 put off by build-4 and called not shown, with merge true.
+    const review547 = { merge: true, checks: [...all.slice(0, 3), met("D3", { evidence: "army wins 35 -> 107; the judge says not shown" })] };
+    assert.match(mergeRefusal(lines, review547), /D3 is met but put off/);
+    assert.match(mergeRefusal(lines, { merge: true, checks: [...all.slice(0, 3), met("D3", { verdict: "partly" })] }), /D3 is partly/);
+    assert.match(mergeRefusal(lines, { merge: true, checks: [...all.slice(0, 3), met("D3", { note: "worth the next tuning pass" })] }), /D3 is met but put off/);
+    assert.match(mergeRefusal(lines, { merge: true }), /no `checks`/);
+    // QA found D3 unmet: the review's met needs the commit after QA that fixed it.
+    const qa = [...all.slice(0, 3), { id: "D3", verdict: "unmet", evidence: "no army reason names a clan" }];
+    assert.match(mergeRefusal(lines, { merge: true, checks: all }, qa), /D3 was unmet in QA and no fix after QA is named/);
+    assert.match(mergeRefusal(lines, { merge: true, checks: [...all.slice(0, 3), met("D3", { fixed: "abc123" })] }, qa, () => false), /D3 was unmet in QA/);
+    assert.equal(mergeRefusal(lines, { merge: true, checks: [...all.slice(0, 3), met("D3", { fixed: "abc123" })] }, qa, (sha) => sha === "abc123"), null);
 });
 
 test("a retro waits for the owner's notes, `go`, or 72 hours after the step before", () => {
@@ -488,14 +572,28 @@ test("a review session gets the piece, the diff, the whole spec and the steps, w
     assert.match(text, /# The steps\n\nPut this table .*\n\n\| Step \|/);
 });
 
-test("a play session gets the piece, its seeds, the player and the judge, and no design", () => {
-    const p = piece(4, [], [], { body: "**Goal:** rivers.\n**Play:** sonnet, three seeds" });
-    const prompts = { ...files().prompts, play: "# Play step", "players/player": "# The player", "players/judge": "# The judge" };
-    const text = sessionPrompt(p, step("play"), files({ prompts, started: "2026-11-07T01:00:00Z", cap: 90 }));
-    assert.match(text, /Play this piece's branch and write its play note, on 3 seeds/);
-    assert.match(text, /# Play step[\s\S]*# The player[\s\S]*# The judge/);
-    assert.doesNotMatch(text, /Rivers run downhill/);
-    assert.match(text, /started at 2026-11-07T01:00:00Z, and the crew stops it after 90 minutes/);
+test("a QA session gets the piece, the owner's lines word for word, the spec's plan, the design, the earlier steps and its prompts", () => {
+    const p = piece(4, [], [step("build-1", "closed", { summary: "Built it. Not done: the take half." })], { body: P547.replace("**Play:** sonnet", "**QA:** opus high, three seeds\n**Design:** docs/design/map.md") });
+    const prompts = { ...files().prompts, qa: "# QA step", "players/player": "# The player", "players/judge": "# The judge" };
+    const spec = "# Spec\n\n## Rules\n\nx\n\n## Play and proof\n\nLead Red on small 2 and watch the planner.\n\n## Steps\n\ny";
+    const text = sessionPrompt(p, step("qa"), files({ prompts, spec, started: "2026-11-07T01:00:00Z", cap: 90 }));
+    assert.match(text, /QA this piece's branch: a verdict on every owner line, then two led games, one on the piece and one general/);
+    assert.match(text, /# The owner's lines[\s\S]*- \*\*D3\*\*: The AI and its planner \(`units\/ai.rs`\) play by the new rule, and makes clever strategic decisions about which clans to take and which to defend\./);
+    assert.match(text, /# The spec's plan for play and proof[\s\S]*Lead Red on small 2/);
+    assert.doesNotMatch(text, /## Steps\n\ny/);
+    assert.match(text, /Rivers run downhill/);
+    assert.match(text, /Not done: the take half/);
+    assert.match(text, /# QA step[\s\S]*# The player[\s\S]*# The judge/);
+    assert.doesNotMatch(text, /minutes/);
+    assert.match(sessionPrompt(p, step("qa"), files({ prompts, spec: "# Spec" })), /The spec names none/);
+    assert.equal(qaPlan("# Spec\n\n## How we prove it\n\nz"), "## How we prove it\n\nz");
+});
+
+test("a review session gets the owner's lines and QA's verdicts", () => {
+    const qa = step("qa", "closed", { checks: [{ id: "D3", verdict: "unmet", evidence: "no army reason | names a clan" }], summary: "QA'd." });
+    const text = sessionPrompt(piece(4, [], [qa], { body: P547 }), step("review"), files({ brief: null }));
+    assert.match(text, /# The owner's lines[\s\S]*`fixed`, the commit after QA's/);
+    assert.match(text, /# QA's verdicts\n\n\| Line \| QA's verdict \| Evidence \|\n\|---\|---\|---\|\n\| D3 \| unmet \| no army reason \\\| names a clan \|/);
 });
 
 test("a retro session works in the milestone's retro folder, and the game step gets the owner's notes", () => {
@@ -543,9 +641,9 @@ test("a Whole line gives the piece one step, with no spec, that runs and then is
     assert.equal(pieceAction(piece(1, [], [step("whole", "closed")], { body: WHOLE })), null);
 });
 
-test("a whole step runs five hours, and starts only on a 5-hour window that is at most half used", () => {
+test("every session gets a five-hour safety net, and a whole step starts only on a 5-hour window that is at most half used", () => {
     assert.equal(capOf("whole"), 300 * 60_000);
-    assert.equal(capOf("build-1"), 90 * 60_000);
+    assert.equal(capOf("build-1"), 300 * 60_000);
     assert.equal(stopOf("whole"), WHOLE_STOP);
     assert.equal(pace({ session: 49, weekly: 0, weeklyResetsAt: resets }, day(1), stopOf("whole")).ok, true);
     const used = pace({ session: 60, weekly: 0, weeklyResetsAt: resets, sessionResetsAt: resets }, day(1), stopOf("whole"));
@@ -554,11 +652,11 @@ test("a whole step runs five hours, and starts only on a 5-hour window that is a
     assert.equal(pace({ session: 60, weekly: 0, weeklyResetsAt: resets }, day(1), stopOf("review")).ok, true);
 });
 
-test("a whole session gets the piece, its design, its cap and the whole prompt", () => {
+test("a whole session gets the piece, its design and the whole prompt, and no time", () => {
     const f = files({ prompts: { whole: "# Whole step", session: "# Every session" }, started: "2026-11-10T00:00:00.000Z", cap: 300 });
     const text = sessionPrompt(piece(4, [], [], { body: WHOLE }), step("whole", "open", { model: "opus" }), f);
     assert.match(text, /Plan and build this whole piece in this one session, then hand it to the review/);
-    assert.match(text, /stops it after 300 minutes/);
+    assert.doesNotMatch(text, /stops it after/);
     assert.match(text, /a rival/);
     assert.match(text, /Rivers run downhill/);
     assert.ok(text.indexOf("# Whole step") < text.indexOf("# Every session"));
@@ -572,7 +670,7 @@ test("a whole step may hand on: the crew plans from its steps.json, the review a
     assert.equal(pieceAction(piece(1, [], [step("whole", "closed", { handed: true })], { body: WHOLE })).action, "plan");
     assert.equal(stepRank("whole") < stepRank("build-1"), true);
     const made = planSteps([{ id: "build-1" }, review], { model: "sonnet", effort: "medium", why: "sonnet" });
-    assert.deepEqual(made.map((s) => s.id), ["build-1", "play", "review"]);
+    assert.deepEqual(made.map((s) => s.id), ["build-1", "qa", "review"]);
     assert.deepEqual(planSteps([review], null), [review]);
 });
 

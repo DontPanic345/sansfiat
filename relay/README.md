@@ -24,7 +24,7 @@ Relay reads these lines from its body, in any order:
 **Spec:** opus medium
 **Spec-review:** astra medium
 **Twin:** opus medium: why
-**Play:** sonnet
+**QA:** opus medium
 **Shape:** Easel and Canvas: why
 **Review:** same
 **Base:** fe5fe53
@@ -49,10 +49,12 @@ the better.
 `Spec`, `Twin`, `Spec-review` and `Whole` may name one of Codex's own models (`sol`, `astra`,
 `terra`, `luna`) in place of one of Claude's, and may follow the effort with a hold: `only`,
 `prefer` or `any`, as `**Spec-review:** sol medium only` (see Vendors).
-`Play` names the play step's model (medium unless it names an effort, and "three seeds" plays
-three maps), or `none`.
-`Acceptance criteria` and `Decided` are lists, a line each. `Shape` is a suggestion the
-designer may change.
+`QA` names the QA step's model (medium unless it names an effort), or `none`; a piece with no
+`QA` line gets QA on Opus medium, and an older piece's `Play` line stands in for it.
+`Acceptance criteria` and `Decided` are lists, a line each. The Goal, each `Decided` item and
+each `Acceptance criteria` item are the **owner's lines**: the crew copies them word for word to
+QA and the review, each gives every line a verdict, and the crew merges only when every one is
+met (How a step counts). `Shape` is a suggestion the designer may change.
 `Review: same` keeps the reviews on the vendor that did the work (see Vendors); a `Review` line
 that names a model pins the review to it instead. `Base` and `Build` make a benchmark (below). A
 field's value carries on over hard-wrapped lines to a blank line or the next field. A piece is
@@ -71,17 +73,19 @@ run how much of it was `picked`.
 
 | Step | What it does |
 |---|---|
-| `whole` | One session on the model the piece's `Whole` line names, up to five hours, that plans and builds the piece however it chooses (`prompts/whole.md`). It always hands on: it writes `steps.json` with any builds and their briefs, then `review`, which gives the verdict |
+| `whole` | One session on the model the piece's `Whole` line names that plans and builds the piece however it chooses (`prompts/whole.md`). It always hands on: it writes `steps.json` with any builds and their briefs, then `review`, which gives the verdict |
 | `spec` | A stepped piece's first step. The designer settles what it can, picks a shape, and writes the spec, a brief per build, and `steps.json` with each build's part and each step's model, effort, points and why (`prompts/spec.md` has the shapes and the ladder). Runs on the model the piece's `Spec` line names |
 | `spec-review` | Reads the code each settled rule touches, runs the sweep or a play script where minutes settle a number, and fixes the plan where the run disagrees with the reading. Runs on the model the piece's `Spec-review` line names, never at low effort |
 | `build-N` | Builds what its brief says |
 | `spec-twin` | A piece with a `Twin` line runs its spec twice from the same commit: `spec` on the `Spec` line's model and effort and `spec-twin` on the `Twin` line's, on branches `relay/<number>-spec-a` and `-b`, a coin deciding which run takes which. Neither sees the other's summary, the twin is told it is `spec`, and neither commits with a co-author trailer. A blocker on either blocks both, and the owner's reply goes to both |
 | `spec-pick` | Judges each spec on its own, says whether it is good enough and whether the stronger one's extras are significant, writes `pick.md`, and merges A, B or parts of both into the piece's branch (`prompts/pick.md`). It sees the versions only as A and B. The crew turns its `chose` and `good` back into the runs, records which won and how much of each landed, and files the findings of each run that landed. Runs Opus medium, before spec-review |
-| `play` | Plays the branch through `sansfiat play` for 100 turns from the pick (`relay/players/player.md`), judges the game (`relay/players/judge.md`), and writes `play.md` with each finding classed `fix` or `ask`. The crew adds it before the review when the piece's `Play` line names a model |
-| `review` | Merges `main` in, judges the change against `main` with the rubric in `relay/players/judge.md`, reviews the whole piece against the piece and its design on the axes the builds couldn't check, fixes what is small, adds a decision of the ledger's weight to a design file's `## Decided` ledger, writes the PR description for the owner to read on a phone (the judge's verdict, the steps table, the answer in the scores, the ledger lines, screenshots and a merge verdict), and waits for CI on its own head commit. Its `result.json` must say `"merge": true` or `false`. The crew then rewrites the steps table with the review's row, marks the PR ready, and on a merge verdict waits up to ten minutes for CI to go green and merges it |
+| `qa` | Gives each owner line a verdict (met, partly, unmet, untestable) with evidence from real maps: it watches the AI on the same maps, has two helper players (`relay/players/player.md`) lead a civ to win, one chasing the piece's changes and one playing the whole game, and judges both games (`relay/players/judge.md`), plays the change through the page, and hunts for what the engine and the game do wrong, each outcome checked against the rule that fired (`prompts/qa.md`). It writes `qa.md`, and its `result.json` carries `checks` and `findings`. The crew adds it before the review unless the piece's `QA` line says `none`; a piece's old `play` step runs as QA |
+| `review` | Merges `main` in, judges the change against `main` with the rubric in `relay/players/judge.md`, reviews the whole piece against the piece and its design on the axes the builds couldn't check, fixes what is small, adds a decision of the ledger's weight to a design file's `## Decided` ledger, writes the PR description for the owner to read on a phone (the judge's verdict, the steps table, the answer in the scores, the ledger lines, screenshots and a merge verdict), and waits for CI on its own head commit. Its `result.json` must say `"merge": true` or `false` and give every owner line its own verdict under `checks`. The crew then rewrites the steps table with the review's row, marks the PR ready, and on a merge verdict with every owner line met waits up to ten minutes for CI to go green and merges it |
 
-A whole step starts only while the 5-hour window is under 50%, and only in a job with five
-hours left, so a run that has already spent its time starts a fresh one. The prompt gives the session both usage windows as it starts. On Claude a hook
+Every session runs as long as its work takes. The crew's cap is a safety net of five hours
+(`RELAY_SESSION_MIN`, a 5-hour window), and a step starts only in a job with that much left
+(the job's own limit is 355 minutes), so a run that has already spent its time starts a fresh
+one. A whole step also starts only while the 5-hour window is under 50%. The prompt gives the session both usage windows as it starts. On Claude a hook
 (`usage-hook.mjs`) repeats them every ten minutes, on every session, and speaks as the 5-hour
 window passes 70% (commit) and 85% (stop: commit, push, write the result and end). Codex has no
 hook: the crew reads its windows from the rollout as it runs and stops the session itself as the
@@ -94,10 +98,10 @@ unfinished, the crew commits what it left uncommitted to the piece's branch and 
 attempt so; a session that wrote no result leaves its last message as the note.
 
 The crew makes the steps after a whole step that hands on, or after spec-review, from
-`steps.json` as that step left it, with the play step before the review. Neither is done until
+`steps.json` as that step left it, with the QA step before the review. Neither is done until
 `steps.json` reads cleanly. Then the crew carries on, with no stop for the owner. Every step's
-prompt carries every earlier step's summary and decisions; the play step's carries the piece
-alone.
+prompt carries every earlier step's summary and decisions; QA's player, a helper, gets none of
+it.
 
 Otherwise it's the owner's turn: merge the PR, which closes the piece, or close the piece,
 which closes the PR. Closing a piece closes its open
@@ -122,7 +126,7 @@ the spec's effort unless it names one, held `only` unless it names another hold;
 line that names a model pins the review the same way. So one arm of a benchmark runs the models
 it names whatever its spec chose. `Spec-review: none` and `Review: none` drop those steps, since
 a benchmark's own grader judges its builds: the builds follow the spec's `steps.json` as it
-wrote it, and the piece ends after its last build or play step.
+wrote it, and the piece ends after its last build or QA step.
 
 The PR goes against the base branch, and the crew never merges it. None of
 its ideas or findings is filed, and no open ideas reach its prompts, so every arm plans the same
@@ -141,6 +145,14 @@ writes `relay/runs/result.json`:
   (a crash or timeout counts) block the step.
 - `blocked`, with a `blocker`: the step can't go on as it stands.
 
+QA and the review are done only with `checks`: a verdict on every owner line (`id`, `verdict`,
+`evidence`, `note`), the verdict one of `met`, `partly`, `unmet` or `untestable`. The crew keeps
+QA's with the commit it gave them on and shows them to the review. On the review's
+`"merge": true` the crew merges only when every line is met in the review's checks: a line whose
+evidence or note says it was put off ("next pass", "not done", "not shown") counts as unmet, and a
+line QA found short of met is met only with `fixed`, a commit on the branch after QA's. Otherwise
+the PR goes to the owner with the lines that held it.
+
 A blocked step labels the piece `waiting` and assigns it to the owner, as a verdict that isn't
 merge and a proposal ready for its merge do. The owner's reply on the piece unblocks it, goes to the
 next session, and starts a run.
@@ -148,7 +160,7 @@ next session, and starts a run.
 ## Fix or idea
 
 What a session notices that the owner would have to decide goes under `ideas`, never into code,
-and the play step's problems go under `findings`. A builder's note goes in the piece's
+and QA's bugs go under `findings`. A builder's note goes in the piece's
 `notes.md`, and what a designer could settle is settled. Each idea has a class. A `fix` names
 the line it breaks (a design line or its ledger, a piece's Goal, Acceptance criteria or Decided
 line, a touch point, or health), has a repro, restores that line without editing design prose, and fits one Ford
@@ -160,7 +172,7 @@ The crew files them:
   time and keeps (`relay:fixes`). It runs after the milestone's other pieces, its spec on Opus low
   and its spec-review on Opus medium, since its findings are settled, each repro becoming a test. A `fix` that comes after the fixes piece has started is an `ask`.
 - An `ask` becomes a line on the milestone's one ideas issue, "Ideas from M<n>" (`kind:idea`).
-  A spec, whole or play session's prompt lists the open lines; a designer takes the obvious
+  A spec, whole or QA session's prompt lists the open lines; a designer takes the obvious
   ones into its piece and names them under `took`, and the crew ticks them. A title already
   there is skipped.
 - A retro's ideas stay in its angle files. Its proposal ends with `## Ideas`, a line for every
@@ -199,12 +211,14 @@ The crew writes each session's whole prompt and saves it beside the transcript i
 Spec and spec-review sessions get the piece and its design files; build sessions get only
 their brief, which carries all the design it needs; the review gets no brief, but the piece,
 the design files, the diff, the whole spec and the steps table. The pick gets the piece, its design files and each spec's summary, decisions, ideas and diff
-stat, as A and B; later steps see the pick's summary in place of the two runs'. The play step gets the piece,
-`prompts/play.md` and both of `players/`. A whole session gets the piece, its design files and
-`prompts/whole.md`. A spec, whole or play session also gets the milestone's open ideas. A retro
+stat, as A and B; later steps see the pick's summary in place of the two runs'. QA gets the piece, the
+owner's lines, the spec's sections on play and proof, the design files, every earlier step's
+summary, `prompts/qa.md` and both of `players/`; the review gets the owner's lines and QA's
+verdicts too. A whole session gets the piece, its design files and
+`prompts/whole.md`. A spec, whole or QA session also gets the milestone's open ideas. A retro
 step gets the retro issue and `prompts/retro.md`, and the game step the owner's notes. Every
-session gets when it started, its cap and the usage windows, `prompts/session.md` and its
-kind's prompt, and every session but the play step the earlier steps' summaries and decisions.
+session gets the usage windows, `prompts/session.md` and its
+kind's prompt, and the earlier steps' summaries and decisions.
 
 Sessions never see the App's key. The crew keeps a fresh installation token in a file that
 git's credential helper and a `gh` wrapper read, so a session never outlives its
@@ -248,7 +262,7 @@ vendor, and a rung takes its role's (`ROLE` in `balance.mjs`):
 - spec-review and review prefer the vendor that didn't do the work they judge (below);
 - a twinned spec's twin and its pick prefer the spec's vendor, so the pick compares efforts, not
   vendors;
-- spec, play and the retro prefer Claude;
+- spec, QA and the retro prefer Claude;
 - builds and whole steps run on any.
 
 The crew walks the pieces oldest first and runs the first step a vendor with room can take. A step
@@ -319,7 +333,7 @@ with Status first, so one that fails doesn't stop the rest:
 | Field | Type | Options |
 |---|---|---|
 | Status | Single select | Ready, Spec, Building, Waiting, Review, Done |
-| Step | Single select | spec, spec-review, build, play, review, whole, retro |
+| Step | Single select | spec, spec-review, build, qa, review, whole, retro |
 | Vendor | Single select | claude, codex |
 | Model | Single select | haiku, sonnet, opus, sol, astra, terra, luna |
 | Effort | Single select | low, medium, high |
@@ -337,11 +351,20 @@ the step blocks and the steps table carry the vendor's own (`gpt-6.2-sol`).
 | File | Written by |
 |---|---|
 | `*.mjs`, tests | Claude Code sessions, by hand |
-| `prompts/*.md` | The owner. How the flow works, for the sessions in it |
-| `players/*.md` | The owner. The player and the judge, for the play step and the review |
+| `prompts/*.md` | The owner. How the flow works, for the sessions in it (Writing a prompt, below) |
+| `players/*.md` | The owner. The player and the judge, for QA, the retro's check and the review |
 | `retro/<m>/` | The retro's sessions, on the retro's branch |
 | `specs/<n>/` | The piece's sessions, on its branch: the spec, the briefs, `steps.json`, evidence and `notes.md` |
 | `runs/` | The crew and sessions: prompts, transcripts, `result.json`. Not committed |
+
+### Writing a prompt
+
+A prompt gives no time: no limit, no expected duration, no minutes per step or section. A
+session estimates its own work, and the crew only makes sure it has enough time (its cap is a
+safety net, above). When sessions run long or short, the retro changes the guidance on the work,
+not a clock. Write a prompt as `.claude/skills/writing-for-agents` says where that skill is in
+the repository: steps that end on what makes them done, and no example drawn from the answer a
+step should find.
 
 The crew's modules:
 
