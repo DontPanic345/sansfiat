@@ -209,7 +209,7 @@ const afterStep = async (piece, step, result) => {
         }
         const why = await autoMerge(piece, pr, result);
         if (why && baseOf(piece)) {
-            await comment(piece.number, `🔍 The benchmark's review is done on ${pr?.html_url ?? "the PR"}. The crew never merges a benchmark: close this piece once it is graded, and its branch stays as \`proof/${piece.number}\`.`);
+            await comment(piece.number, `🔍 The benchmark's review is done on ${pr?.html_url ?? "the PR"}. The crew never merges a benchmark: close this piece once it is graded, and record the head SHA the grader read.`);
             await askOwner(piece.number);
             await setStatus(piece, "Review", "your close");
         } else if (why) {

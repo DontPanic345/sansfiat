@@ -2,8 +2,8 @@
 // instead of main, so build shapes, models and prompts can be compared on the same work. Its
 // branch starts from `relay/<n>-base`, which is that commit with main's Relay on top, so its
 // sessions follow today's prompts on the old game. Its PR goes against that branch, the crew
-// never merges it and files none of its ideas, and closing it keeps the branch as `proof/<n>`
-// for the grader. `**Build:**` and `**Review:**` lines pin those steps' model, so an arm of a
+// never merges it and files none of its ideas; the grader records the head SHA it graded.
+// `**Build:**` and `**Review:**` lines pin those steps' model, so an arm of a
 // benchmark runs the models it names whatever the spec chose. Pure logic, covered by
 // relay.test.mjs.
 

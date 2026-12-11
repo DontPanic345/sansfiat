@@ -124,7 +124,7 @@ it names whatever its spec chose.
 
 The PR goes against the base branch, and the crew never merges it, whatever the verdict. None of
 its ideas or findings is filed, and no open ideas reach its prompts, so every arm plans the same
-work. The owner closes it once it is graded, which tags its head `proof/<n>`.
+work. The grader records the head SHA it graded; the owner closes the piece once it is graded.
 
 ## How a step counts
 
