@@ -1,0 +1,76 @@
+// A benchmark piece: one rerun of an old piece, built from the commit its `**Base:**` line names
+// instead of main, so build shapes, models and prompts can be compared on the same work. Its
+// branch starts from `relay/<n>-base`, which is that commit with main's Relay on top, so its
+// sessions follow today's prompts on the old game. Its PR goes against that branch, the crew
+// never merges it and files none of its ideas, and closing it keeps the branch as `proof/<n>`
+// for the grader. `**Build:**` and `**Review:**` lines pin those steps' model, so an arm of a
+// benchmark runs the models it names whatever the spec chose. Pure logic, covered by
+// relay.test.mjs.
+
+import { LINE_MODELS, EFFORTS, HOLDS, pieceField, branchOf } from "./steps.mjs";
+
+// `**Base:** fe5fe53`: the commit a benchmark piece builds from, or null.
+export const baseOf = (piece) => {
+    const m = /^\s*`?([0-9a-f]{7,40})\b/i.exec(pieceField(piece?.body, "Base") ?? "");
+    return m ? m[1].toLowerCase() : null;
+};
+
+export const baseBranch = (piece) => `${branchOf(piece)}-base`;
+
+// What the piece's changes are measured against: its base branch, or main.
+export const baseRef = (piece) => (baseOf(piece) ? `origin/${baseBranch(piece)}` : "origin/main");
+
+// `sol only`, `sol medium only`, `opus medium: why`: a model, and the effort and hold when named;
+// null when the line names no model. `same` names none.
+export const pinChoice = (line) => {
+    const words = (line ?? "")
+        .toLowerCase()
+        .split(/[\s,;:()]+/)
+        .map((w) => w.replace(/^[*_`'"]+|[.*_`'"!?]+$/g, ""))
+        .filter(Boolean);
+    const model = words.find((w) => LINE_MODELS.includes(w));
+    if (!model) return null;
+    const effort = words.find((w) => EFFORTS.includes(w)) ?? null;
+    const hold = words.find((w) => HOLDS.includes(w)) ?? "only";
+    return { model, effort, hold, why: line.trim() };
+};
+
+const pin = (s, choice, line) => ({
+    ...s,
+    model: choice.model,
+    effort: choice.effort ?? s.effort,
+    hold: choice.hold,
+    why: `${s.why ?? ""} The piece's ${line} line pins it: ${choice.why}`.trim(),
+});
+
+// The steps from steps.json with the piece's `Build` line on every build and its `Review` line on
+// the review. A pin without an effort keeps the effort the spec chose.
+export const pinSteps = (steps, body) => {
+    const build = pinChoice(pieceField(body, "Build"));
+    const review = pinChoice(pieceField(body, "Review"));
+    return steps.map((s) => {
+        if (build && /^build-\d+$/.test(s.id)) return pin(s, build, "Build");
+        if (review && s.id === "review") return pin(s, review, "Review");
+        return s;
+    });
+};
+
+// The top-level entries of `relay/` a base branch takes from main: everything but a piece's specs,
+// the retro's files and the runs, which belong to the commit it builds on.
+const OWN = /^relay\/(specs|retro|runs)$/;
+
+export const fromMain = (entries) => entries.filter((p) => p && !OWN.test(p));
+
+// What a benchmark session is told about where it stands.
+export const baseNote = (piece) => {
+    const sha = baseOf(piece);
+    if (!sha) return null;
+    const ref = baseRef(piece);
+    return (
+        `# A benchmark run\n\nThis piece reruns earlier work to compare how Relay builds it. It builds from \`${sha}\`, ` +
+        `not main: \`${baseBranch(piece)}\` is that commit with main's Relay on top. Measure and compare against ` +
+        `\`${ref}\` wherever your prompt says main, never merge \`origin/main\` in, and leave the game on main out of your ` +
+        `reading. Its PR is against \`${baseBranch(piece)}\` and the crew never merges it, so a review gives its verdict ` +
+        `as for any piece and the owner reads it. Ideas and findings stay in your result: none is filed.`
+    );
+};

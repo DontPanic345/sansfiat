@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import { MARKS } from "./usage-hook.mjs";
 import { RESULT, OWNER, GH_REPO, log, readRepo, sleep } from "./base.mjs";
+import { baseOf, baseBranch, baseRef, pinSteps } from "./bench.mjs";
 import { dollars, cents, usagePoints } from "./pace.mjs";
 import { writeMeta, specChoice, specReviewChoice, playChoice, wholeChoice, checksGreen, RETRO_STEPS, stepKind, VERDICTS, branchOf, specDir, pairSteps, pickOutcome, pickVerdict, specSteps, planSteps, milestoneTag, isRetro, checkSteps, checkDone, retroBody, statusLine, withStatus, stepBody, withTable, readResult, freeStop, applyResult, stepsTable } from "./steps.mjs";
 import { stepPrompt } from "./prompt.mjs";
@@ -89,7 +90,7 @@ export const plan = async (piece) => {
         log(`#${piece.number}: ${error}; ${review.meta.id} runs again`);
         return;
     }
-    for (const s of planSteps(steps, playChoice(piece.body))) await createStep(piece, s);
+    for (const s of planSteps(pinSteps(steps, piece.body), playChoice(piece.body))) await createStep(piece, s);
     await setStatus(piece, "Building");
 };
 
@@ -124,6 +125,7 @@ const blockStep = async (piece, step, why) => {
 const autoMerge = async (piece, pr, result) => {
     if (!pr) return "there's no PR";
     if (result.merge !== true) return "its verdict isn't merge";
+    if (baseOf(piece)) return `it's a benchmark run on ${baseOf(piece).slice(0, 10)}, which the crew never merges`;
     let why = "CI didn't finish in ten minutes";
     for (let i = 0; i < 20; i++, await sleep(30_000)) {
         const head = (await github("GET", `/pulls/${pr.number}`)).head.sha;
@@ -157,7 +159,7 @@ export const mergePr = async (pr, sha, title, put = (body) => github("PUT", `/pu
 
 // A piece's PR is a draft until its verdict, so nothing asks for the owner's eyes before then.
 const openPr = async (piece) => {
-    const pr = { title: piece.title, head: branchOf(piece), base: "main", body: `Closes #${piece.number}.` };
+    const pr = { title: piece.title, head: branchOf(piece), base: baseOf(piece) ? baseBranch(piece) : "main", body: `Closes #${piece.number}.` };
     try {
         return await github("POST", "/pulls", { ...pr, draft: true });
     } catch (e) {
@@ -182,7 +184,7 @@ const markReady = async (pr) => {
 const afterStep = async (piece, step, result) => {
     const kind = stepKind(step.meta.id);
     let pr = await findPr(piece);
-    if (!pr && git("rev-list", `origin/main..origin/${branchOf(piece)}`)) {
+    if (!pr && git("rev-list", `${baseRef(piece)}..origin/${branchOf(piece)}`)) {
         pr = await openPr(piece);
         log(`#${piece.number}: PR #${pr.number}`);
         await comment(piece.number, `📎 The PR is #${pr.number}, a draft until its verdict.`);
@@ -206,7 +208,11 @@ const afterStep = async (piece, step, result) => {
             await markReady(pr);
         }
         const why = await autoMerge(piece, pr, result);
-        if (why) {
+        if (why && baseOf(piece)) {
+            await comment(piece.number, `🔍 The benchmark's review is done on ${pr?.html_url ?? "the PR"}. The crew never merges a benchmark: close this piece once it is graded, and its branch stays as \`proof/${piece.number}\`.`);
+            await askOwner(piece.number);
+            await setStatus(piece, "Review", "your close");
+        } else if (why) {
             await comment(
                 piece.number,
                 `🔍 The ${kind === "whole" ? "piece" : "review"} is done on ${pr?.html_url ?? "the PR"}, but ${why}. Its description ends with the verdict. Merge it, which closes this piece, or close this piece to keep the branch as \`proof/${piece.number}\`.`,
@@ -253,8 +259,9 @@ const ideasIssue = async (milestone, { open = true } = {}) => {
 
 // A step's `fix` findings go on its milestone's fixes piece while that hasn't started; the rest
 // are lines on the milestone's ideas issue, and the ideas the step took are ticked there. A
-// retro's ideas stay in its angle files, which its proposal reads.
+// retro's ideas stay in its angle files, which its proposal reads, and a benchmark's in its step blocks.
 const fileFindings = async (piece, step, result) => {
+    if (baseOf(piece)) return;
     const { fix, ask } = sortFindings(result, { retro: isRetro(piece), milestone: piece.milestone });
     const took = (Array.isArray(result?.took) ? result.took : []).map(String);
     if (isRetro(piece) || (!fix.length && !ask.length && !took.length)) return;
@@ -376,7 +383,7 @@ export const runStep = async (piece, step, before, pick) => {
     await setStatus(piece, { review: "Review", build: "Building", play: "Building", retro: "Building", whole: "Building" }[kind] ?? "Spec");
     let prompt;
     try {
-        const body = ["spec", "whole", "play"].includes(kind) ? (await ideasIssue(piece.milestone, { open: false }))?.body : null;
+        const body = ["spec", "whole", "play"].includes(kind) && !baseOf(piece) ? (await ideasIssue(piece.milestone, { open: false }))?.body : null;
         const ideas = kind === "play" ? allIdeas(body) : openIdeas(body);
         prompt = stepPrompt(piece, step, { usage: before, ideas, vendor });
     } catch (e) {
