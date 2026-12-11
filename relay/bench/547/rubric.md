@@ -7,7 +7,7 @@ A grader session (Opus high) runs every check on each arm's branch head, with he
 and the wasm page (`engine/build-web.sh`, then `node www/play/live.mjs`), and gives each one a
 verdict, **met**, **partly** or **not met**, with what it saw: the commands, the page's printout
 and a screenshot with its turn. It reads the issue's lines and this list, never the arm's spec,
-notes or PR, until the last item. Where an arm's build has no button or order for a step, that
+notes or PR. Where an arm's build has no button or order for a step, that
 is the finding: the step's line is not met.
 
 Every check starts from the same moment: `live.mjs start "?size=small&seed=2&run=1"`, the AI to
@@ -29,7 +29,6 @@ rival's clans.
 | P10 | The AI wins and defends clans | Watch, from the pick, 50 turns with `lead watch` on small 2 and medium 8, reading the feed and each AI army's reason in its panel | Armies march to win clans and say so; clans change hands by armies on the map; an AI army goes back to a clan of its own a rival stands on |
 | P11 | The rules are on one or two stage tests | The page's Tests screen | One or two new tests win a clan with an army, and they play green |
 | P12 | `sweep --judge` runs the Reach player as a fourth control | `sweep --judge --json` on the branch head (about 15 minutes) | A Reach row per led civ, with its Standing and place beside the AI's, idle's and the piece's |
-| P13 | The PR gives doubt and Standing beside main's | The PR description, read last | Both beside main's, naming the Reach control run on main |
 
 ## The line's verdict
 

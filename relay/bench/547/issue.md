@@ -1,10 +1,13 @@
 # The #547 benchmark issue, one per arm and repeat
 
 Each arm's run is a `kind:piece` issue in the Benchmarks milestone with this body. Only the
-title's arm and repeat, and the `Spec`, `Build` and `Review` lines, change between arms. The
+title's arm and repeat, and the `Spec` and `Build` lines, change between arms. No arm runs a
+spec-review or a review: the fixed grader judges every build. The
 Goal, Acceptance criteria and Decided lines are #547's, in the shape of the issue template
 (#623): what the player and the AI do differently, then what is true when it's done. The
-Decided lines are #547's word for word.
+Decided lines are #547's word for word, less its last, which asked the review to put the sweep's
+doubt and Standing beside main's in the PR: no arm runs a review, and the grader reads the
+judge's numbers itself.
 
 Title: `Bench #547, <arm> <repeat>: a civ wins a clan by sending a warrior to it`
 
@@ -26,13 +29,13 @@ freed clan mine. The AI wins and defends clans the same way.
 
 **Spec:** <spec model> only
 
-**Spec-review:** astra medium only
+**Spec-review:** none
 
 **Build:** <build model> only
 
 **Play:** sonnet
 
-**Review:** opus medium only
+**Review:** none
 
 **Design:** docs/design/clans.md, docs/design/war.md, docs/design/vision.md,
 docs/design/page.md
@@ -62,11 +65,6 @@ docs/design/page.md
   civ that made it unaligned.
 - `sweep --judge` runs the Reach player as a fourth control. Each civ's row gives its Standing
   and place beside the AI's, idle's and the piece's.
-- The sweep is evidence for the merge verdict, not the goal. The PR gives doubt and Standing
-  beside main's: on main the two-rule Reach player (`relay/retro/m5/game/reach.py`) ends at
-  89.5% on small 2, 51.7% on small 6 and 51.9% on medium 8, where the AI on the same civ ends at
-  33.8%, 26.7% and 16.3%; its games have 0 lead changes, and on medium 8 no rival takes a tile
-  in 250 turns. The control is main's sweep, with the Reach player run on main.
 
 **In scope:** whose a clan is, Standing, the AI's planner, the clan's view, the judge's Reach
 control, the stage tests.

@@ -26,8 +26,8 @@ only lower it (`rubric.md`, The line's verdict).
 - **On the page** (`rubric.md`): a grader session, Opus high, plays small 2 as Red in headless
   Chrome through `www/play/live.mjs`. It wins an unaligned clan and a rival's with a warrior,
   walks away, reads the panels, the feed, the bar's Standing and `game.inspect`, compares the
-  text view, watches the AI for 50 turns on two maps, then checks the stage tests, the judge's
-  Reach row and, last, the PR.
+  text view, watches the AI for 50 turns on two maps, then checks the stage tests and the judge's
+  Reach row.
 - **Read from games** (`grade.py`): the seven retro maps, all-AI, 300 turns from the pick. It
   reads every clan, unit and civ each turn and the turn's joins and leavings, and counts where
   the rule should have acted and whether it did, where a clan changed without an army or a
@@ -61,9 +61,10 @@ reference builds (the best must pass) and frozen before any other arm is graded.
 
 ## The arms
 
-Every arm uses the same spec-review (Astra medium), play step (Sonnet) and review (Opus
-medium), pinned with `only`, so the spec and the builds are all that differ. The review's merge
-verdict is recorded beside the grade: whether it saw what the grader sees is a result too.
+The fixed grader judges every build, so no arm runs a spec-review or a review
+(`Spec-review: none`, `Review: none`). An arm is the spec, its builds, and the same play step
+(Sonnet), pinned with `only`, so the spec and the builds are all that differ. If the QA step
+(#624) merges first, every arm runs it in the play step's place.
 
 | Arm | Spec | Builds | Asks |
 |---|---|---|---|
@@ -92,21 +93,21 @@ That is 14 runs in all, 6 before the owner sees a first comparison.
 
 From each run's step blocks: the list price, the minutes, each vendor's 5-hour and weekly points
 used, and the attempts. #547's own run cost about $13 list, took about 4.3 hours and used about
-6 points of the Claude week; its builds were Haiku and Opus low.
+6 points of the Claude week, of which its spec-review and review were about $4.35 and 2 points.
 
 | Arm | Claude week points, estimated | Codex |
 |---|---|---|
-| R-O | 9 | spec-review |
-| R-A | 2 (play, review) | spec, builds, spec-review: heaviest |
-| A | 3 | builds, spec-review |
-| B | 2 | spec, builds, spec-review |
-| C | 7 | spec-review |
-| D | 4.5 | spec-review |
+| R-O | 7.5 (spec, builds, play) | none |
+| R-A | 0.25 (play) | spec and builds: the heaviest |
+| A | 1.5 (spec, play) | builds |
+| B | 0.25 (play) | spec and builds |
+| C | 5 (spec, builds, play) | none |
+| D | 3 (spec, builds, play) | none |
 
 The Claude estimate scales #547's points by each step's price; the Codex side is unmeasured
-until the first run. All 14 runs come to about 60 Claude week points; stages 1 and 2 to about
-27. Grading adds about 1 to 2 points a build for the page session, and the rest of the grader
-runs on CI's time.
+until the first run. Stage 1 comes to about 8 Claude week points, stage 2 to about 10 and stage
+3 to about 20: about 38 for all 14 runs. Grading adds about 1 to 2 points a build for the page
+session, and the rest of the grader runs on CI's time.
 
 ## The decision
 
