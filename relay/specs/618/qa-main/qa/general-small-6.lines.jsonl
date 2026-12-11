@@ -1,0 +1,430 @@
+{"turn":250,"line":"note meant: grow Standing fastest; the view says an army on a clan home wins it did: raise one warrior into a new army to follow the reach line to clan 324 surprised: no clan in reach trades at my market so the gift reaches nobody","result":"noted"}
+{"turn":250,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":250,"line":"view","result":"ok"}
+{"turn":250,"line":"view","result":"ok"}
+{"turn":250,"line":"note meant: win unaligned clan 378 (5.2 people) did: march army 416 from 755 to its home 739, 5 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":250,"line":"{\"type\":\"move\",\"unit\":416,\"to\":739}","result":"ok"}
+{"turn":250,"line":"view","result":"ok"}
+{"turn":250,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":252,"line":"end 2","result":"ok"}
+{"turn":252,"line":"view","result":"ok"}
+{"turn":252,"line":"note meant: win unaligned clan 254 (6.4 people) did: march army 416 from 739 to its home 673, 3 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":252,"line":"{\"type\":\"move\",\"unit\":416,\"to\":673}","result":"ok"}
+{"turn":252,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":254,"line":"end 2","result":"ok"}
+{"turn":254,"line":"view","result":"ok"}
+{"turn":254,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 47.8 and I have 1 armies surprised: nothing","result":"noted"}
+{"turn":254,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":254,"line":"note meant: win unaligned clan 160 (7.3 people) did: march army 416 from 673 to its home 625, 3 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":254,"line":"{\"type\":\"move\",\"unit\":416,\"to\":625}","result":"ok"}
+{"turn":254,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":256,"line":"end 2","result":"ok"}
+{"turn":256,"line":"view","result":"ok"}
+{"turn":256,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 53.3 and I have 2 armies surprised: nothing","result":"noted"}
+{"turn":256,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":256,"line":"note meant: win unaligned clan 291 (6.6 people) did: march army 416 from 625 to its home 570, 2 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":256,"line":"{\"type\":\"move\",\"unit\":416,\"to\":570}","result":"ok"}
+{"turn":256,"line":"note meant: win unaligned clan 363 (7.6 people) did: march army 425 from 755 to its home 595, 8 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":256,"line":"{\"type\":\"move\",\"unit\":425,\"to\":595}","result":"ok"}
+{"turn":256,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":258,"line":"end 2","result":"ok"}
+{"turn":258,"line":"view","result":"ok"}
+{"turn":258,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 52.7 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":258,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":258,"line":"note meant: win unaligned clan 183 (5.8 people) did: march army 416 from 570 to its home 514, 3 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":258,"line":"{\"type\":\"move\",\"unit\":416,\"to\":514}","result":"ok"}
+{"turn":258,"line":"note meant: win unaligned clan 326 (7.0 people) did: march army 425 from 595 to its home 566, 2 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":258,"line":"{\"type\":\"move\",\"unit\":425,\"to\":566}","result":"ok"}
+{"turn":258,"line":"note meant: win unaligned clan 341 (5.5 people) did: march army 433 from 755 to its home 769, 6 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":258,"line":"{\"type\":\"move\",\"unit\":433,\"to\":769}","result":"ok"}
+{"turn":258,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":260,"line":"end 2","result":"ok"}
+{"turn":260,"line":"view","result":"ok"}
+{"turn":260,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 52.5 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":260,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":260,"line":"note meant: win Red clan 324 (7.9 people) did: march army 425 from 566 to its home 593, 1 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":260,"line":"{\"type\":\"move\",\"unit\":425,\"to\":593}","result":"ok"}
+{"turn":260,"line":"note meant: win unaligned clan 232 (6.4 people) did: march army 433 from 769 to its home 704, 5 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":260,"line":"{\"type\":\"move\",\"unit\":433,\"to\":704}","result":"ok"}
+{"turn":260,"line":"note meant: win unaligned clan 334 (7.1 people) did: march army 441 from 755 to its home 760, 5 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":260,"line":"{\"type\":\"move\",\"unit\":441,\"to\":760}","result":"ok"}
+{"turn":260,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":262,"line":"end 2","result":"ok"}
+{"turn":262,"line":"view","result":"ok"}
+{"turn":262,"line":"note meant: keep army 433 fed far from home did: order it to forage, its line is cut and the pack is 0.2 turns surprised: the line carries 0.5 food a turn to a one-warrior army","result":"noted"}
+{"turn":262,"line":"{\"type\":\"forage\",\"unit\":433}","result":"ok"}
+{"turn":262,"line":"note meant: the gift reaches no clan; try a bigger gift in case a clan comes to trade did: set gift 6 surprised: every unaligned clan in reach trades at another market","result":"noted"}
+{"turn":262,"line":"{\"type\":\"setGift\",\"food\":6}","result":"ok"}
+{"turn":262,"line":"view","result":"ok"}
+{"turn":262,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 53.0 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":262,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":262,"line":"note meant: win unaligned clan 146 (4.0 people) did: march army 433 from 704 to its home 659, 2 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":433,\"to\":659}","result":"ok"}
+{"turn":262,"line":"note meant: win unaligned clan 453 (4.1 people) did: march army 441 from 760 to its home 798, 2 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":441,\"to\":798}","result":"ok"}
+{"turn":262,"line":"note meant: win Red clan 376 (11.2 people) did: march army 451 from 755 to its home 472, 11 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":451,\"to\":472}","result":"ok"}
+{"turn":262,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":264,"line":"end 2","result":"ok"}
+{"turn":264,"line":"view","result":"ok"}
+{"turn":264,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 50.2 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":264,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":264,"line":"note meant: win unaligned clan 219 (4.0 people) did: march army 433 from 659 to its home 658, 1 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":264,"line":"{\"type\":\"move\",\"unit\":433,\"to\":658}","result":"ok"}
+{"turn":264,"line":"note meant: win unaligned clan 363 (7.7 people) did: march army 441 from 798 to its home 594, 9 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":264,"line":"{\"type\":\"move\",\"unit\":441,\"to\":594}","result":"ok"}
+{"turn":264,"line":"note meant: win Red clan 376 (10.5 people) did: march army 456 from 755 to its home 472, 11 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":264,"line":"{\"type\":\"move\",\"unit\":456,\"to\":472}","result":"ok"}
+{"turn":264,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":266,"line":"end 2","result":"ok"}
+{"turn":266,"line":"view","result":"ok"}
+{"turn":266,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 47.2 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":266,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":266,"line":"note meant: win Red clan 224 (13.6 people) did: march army 464 from 755 to its home 408, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":266,"line":"{\"type\":\"move\",\"unit\":464,\"to\":408}","result":"ok"}
+{"turn":266,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":268,"line":"end 2","result":"ok"}
+{"turn":268,"line":"view","result":"ok"}
+{"turn":268,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 46.7 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":268,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":268,"line":"note meant: win unaligned clan 363 (6.9 people) did: march army 441 from 594 to its home 567, 1 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":268,"line":"{\"type\":\"move\",\"unit\":441,\"to\":567}","result":"ok"}
+{"turn":268,"line":"note meant: win Red clan 307 (13.4 people) did: march army 469 from 755 to its home 407, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":268,"line":"{\"type\":\"move\",\"unit\":469,\"to\":407}","result":"ok"}
+{"turn":268,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":270,"line":"end 2","result":"ok"}
+{"turn":270,"line":"view","result":"ok"}
+{"turn":270,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 52.5 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":270,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":270,"line":"note meant: win unaligned clan 468 (6.2 people) did: march army 441 from 567 to its home 593, 2 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":270,"line":"{\"type\":\"move\",\"unit\":441,\"to\":593}","result":"ok"}
+{"turn":270,"line":"note meant: win Red clan 222 (11.1 people) did: march army 470 from 755 to its home 505, 10 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":270,"line":"{\"type\":\"move\",\"unit\":470,\"to\":505}","result":"ok"}
+{"turn":270,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":272,"line":"end 2","result":"ok"}
+{"turn":272,"line":"view","result":"ok"}
+{"turn":272,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 50.5 and I have 5 armies surprised: nothing","result":"noted"}
+{"turn":272,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":272,"line":"note meant: win Red clan 261 (12.1 people) did: march army 441 from 593 to its home 441, 7 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":272,"line":"{\"type\":\"move\",\"unit\":441,\"to\":441}","result":"ok"}
+{"turn":272,"line":"note meant: win Red clan 375 (10.4 people) did: march army 476 from 755 to its home 499, 11 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":272,"line":"{\"type\":\"move\",\"unit\":476,\"to\":499}","result":"ok"}
+{"turn":272,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":274,"line":"end 2","result":"ok"}
+{"turn":274,"line":"note checkpoint: standing 21.2% raising: one-warrior armies on clan homes, Red clans freed and won blocking: armies starve beyond 5 steps; the gift reaches nobody next: push toward Red, its capital area holds big clans","result":"noted"}
+{"turn":274,"line":"view","result":"ok"}
+{"turn":274,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 50.7 and I have 5 armies surprised: nothing","result":"noted"}
+{"turn":274,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":274,"line":"note meant: win unaligned clan 224 (10.2 people) did: march army 469 from 407 to its home 408, 1 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":274,"line":"{\"type\":\"move\",\"unit\":469,\"to\":408}","result":"ok"}
+{"turn":274,"line":"note meant: win Red clan 261 (8.9 people) did: march army 470 from 505 to its home 472, 3 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":274,"line":"{\"type\":\"move\",\"unit\":470,\"to\":472}","result":"ok"}
+{"turn":274,"line":"note meant: win unaligned clan 110 (7.4 people) did: march army 483 from 755 to its home 527, 12 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":274,"line":"{\"type\":\"move\",\"unit\":483,\"to\":527}","result":"ok"}
+{"turn":274,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":276,"line":"end 2","result":"ok"}
+{"turn":276,"line":"view","result":"ok"}
+{"turn":276,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.8 and I have 4 armies surprised: nothing","result":"noted"}
+{"turn":276,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":276,"line":"note meant: win unaligned clan 461 (12.0 people) did: march army 469 from 408 to its home 441, 1 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":276,"line":"{\"type\":\"move\",\"unit\":469,\"to\":441}","result":"ok"}
+{"turn":276,"line":"note meant: win unaligned clan 286 (7.4 people) did: march army 487 from 755 to its home 623, 9 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":276,"line":"{\"type\":\"move\",\"unit\":487,\"to\":623}","result":"ok"}
+{"turn":276,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":278,"line":"end 2","result":"ok"}
+{"turn":278,"line":"view","result":"ok"}
+{"turn":278,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.7 and I have 5 armies surprised: nothing","result":"noted"}
+{"turn":278,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":278,"line":"note meant: win unaligned clan 316 (6.9 people) did: march army 469 from 441 to its home 314, 4 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":278,"line":"{\"type\":\"move\",\"unit\":469,\"to\":314}","result":"ok"}
+{"turn":278,"line":"note meant: win unaligned clan 143 (3.9 people) did: march army 476 from 499 to its home 529, 1 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":278,"line":"{\"type\":\"move\",\"unit\":476,\"to\":529}","result":"ok"}
+{"turn":278,"line":"note meant: win unaligned clan 48 (7.0 people) did: march army 490 from 755 to its home 449, 12 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":278,"line":"{\"type\":\"move\",\"unit\":490,\"to\":449}","result":"ok"}
+{"turn":278,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":280,"line":"end 2","result":"ok"}
+{"turn":280,"line":"view","result":"ok"}
+{"turn":280,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 48.7 and I have 6 armies surprised: nothing","result":"noted"}
+{"turn":280,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":280,"line":"note meant: win unaligned clan 206 (7.8 people) did: march army 469 from 314 to its home 345, 1 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":469,\"to\":345}","result":"ok"}
+{"turn":280,"line":"note meant: win unaligned clan 107 (5.5 people) did: march army 476 from 529 to its home 467, 3 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":476,\"to\":467}","result":"ok"}
+{"turn":280,"line":"note meant: win unaligned clan 126 (5.2 people) did: march army 483 from 527 to its home 554, 2 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":483,\"to\":554}","result":"ok"}
+{"turn":280,"line":"note meant: win unaligned clan 183 (5.8 people) did: march army 487 from 623 to its home 514, 5 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":487,\"to\":514}","result":"ok"}
+{"turn":280,"line":"note meant: win unaligned clan 367 (7.2 people) did: march army 496 from 755 to its home 416, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":416}","result":"ok"}
+{"turn":280,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":282,"line":"end 2","result":"ok"}
+{"turn":282,"line":"view","result":"ok"}
+{"turn":282,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 48.6 and I have 5 armies surprised: nothing","result":"noted"}
+{"turn":282,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":282,"line":"note meant: win unaligned clan 243 (6.3 people) did: march army 483 from 554 to its home 495, 2 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":282,"line":"{\"type\":\"move\",\"unit\":483,\"to\":495}","result":"ok"}
+{"turn":282,"line":"note meant: win unaligned clan 322 (8.4 people) did: march army 487 from 514 to its home 292, 7 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":282,"line":"{\"type\":\"move\",\"unit\":487,\"to\":292}","result":"ok"}
+{"turn":282,"line":"note meant: win unaligned clan 209 (5.3 people) did: march army 501 from 755 to its home 765, 10 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":282,"line":"{\"type\":\"move\",\"unit\":501,\"to\":765}","result":"ok"}
+{"turn":282,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":284,"line":"end 2","result":"ok"}
+{"turn":284,"line":"view","result":"ok"}
+{"turn":284,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.4 and I have 4 armies surprised: nothing","result":"noted"}
+{"turn":284,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":284,"line":"note meant: win unaligned clan 48 (7.0 people) did: march army 507 from 755 to its home 449, 12 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":284,"line":"{\"type\":\"move\",\"unit\":507,\"to\":449}","result":"ok"}
+{"turn":284,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":286,"line":"end 2","result":"ok"}
+{"turn":286,"line":"view","result":"ok"}
+{"turn":286,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 50.2 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":286,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":286,"line":"note meant: win unaligned clan 249 (3.1 people) did: march army 501 from 765 to its home 724, 2 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":501,\"to\":724}","result":"ok"}
+{"turn":286,"line":"note meant: win unaligned clan 367 (7.2 people) did: march army 509 from 755 to its home 416, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":509,\"to\":416}","result":"ok"}
+{"turn":286,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":288,"line":"end 2","result":"ok"}
+{"turn":288,"line":"view","result":"ok"}
+{"turn":288,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.1 and I have 4 armies surprised: nothing","result":"noted"}
+{"turn":288,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":288,"line":"note meant: win unaligned clan 156 (5.1 people) did: march army 501 from 724 to its home 679, 2 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":501,\"to\":679}","result":"ok"}
+{"turn":288,"line":"note meant: win unaligned clan 153 (5.1 people) did: march army 511 from 755 to its home 609, 11 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":511,\"to\":609}","result":"ok"}
+{"turn":288,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":290,"line":"end 2","result":"ok"}
+{"turn":290,"line":"note meant: Red fell to my army at 275, its clans are unaligned did: keep sweeping homes with RIVAL now Gold surprised: Red 10-man army walked off its capital twice while my one-warrior army stood next to it","result":"noted"}
+{"turn":290,"line":"view","result":"ok"}
+{"turn":290,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.9 and I have 4 armies surprised: nothing","result":"noted"}
+{"turn":290,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":290,"line":"note meant: win unaligned clan 246 (3.8 people) did: march army 501 from 679 to its home 680, 1 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":290,"line":"{\"type\":\"move\",\"unit\":501,\"to\":680}","result":"ok"}
+{"turn":290,"line":"note meant: win unaligned clan 48 (7.0 people) did: march army 514 from 755 to its home 449, 12 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":290,"line":"{\"type\":\"move\",\"unit\":514,\"to\":449}","result":"ok"}
+{"turn":290,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":292,"line":"end 2","result":"ok"}
+{"turn":292,"line":"view","result":"ok"}
+{"turn":292,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.5 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":292,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":292,"line":"note meant: win unaligned clan 219 (4.0 people) did: march army 511 from 609 to its home 658, 2 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":292,"line":"{\"type\":\"move\",\"unit\":511,\"to\":658}","result":"ok"}
+{"turn":292,"line":"note meant: win unaligned clan 367 (7.1 people) did: march army 515 from 755 to its home 416, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":292,"line":"{\"type\":\"move\",\"unit\":515,\"to\":416}","result":"ok"}
+{"turn":292,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":294,"line":"end 2","result":"ok"}
+{"turn":294,"line":"view","result":"ok"}
+{"turn":294,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 53.3 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":294,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":294,"line":"note meant: win unaligned clan 238 (4.0 people) did: march army 517 from 755 to its home 501, 10 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":517,\"to\":501}","result":"ok"}
+{"turn":294,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":296,"line":"end 2","result":"ok"}
+{"turn":296,"line":"view","result":"ok"}
+{"turn":296,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 53.3 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":296,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":296,"line":"note meant: win unaligned clan 48 (7.0 people) did: march army 519 from 755 to its home 449, 12 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":296,"line":"{\"type\":\"move\",\"unit\":519,\"to\":449}","result":"ok"}
+{"turn":296,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":298,"line":"end 2","result":"ok"}
+{"turn":298,"line":"view","result":"ok"}
+{"turn":298,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 50.7 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":298,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":298,"line":"note meant: win unaligned clan 206 (7.2 people) did: march army 517 from 501 to its home 345, 5 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":517,\"to\":345}","result":"ok"}
+{"turn":298,"line":"note meant: win unaligned clan 367 (7.1 people) did: march army 524 from 755 to its home 416, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":524,\"to\":416}","result":"ok"}
+{"turn":298,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":300,"line":"end 2","result":"ok"}
+{"turn":300,"line":"view","result":"ok"}
+{"turn":300,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.8 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":300,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":300,"line":"note meant: win unaligned clan 438 (4.2 people) did: march army 527 from 755 to its home 414, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":300,"line":"{\"type\":\"move\",\"unit\":527,\"to\":414}","result":"ok"}
+{"turn":300,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":302,"line":"end 2","result":"ok"}
+{"turn":302,"line":"view","result":"ok"}
+{"turn":302,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.8 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":302,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":302,"line":"note meant: win unaligned clan 48 (7.0 people) did: march army 530 from 755 to its home 449, 12 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":302,"line":"{\"type\":\"move\",\"unit\":530,\"to\":449}","result":"ok"}
+{"turn":302,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":304,"line":"end 2","result":"ok"}
+{"turn":304,"line":"view","result":"ok"}
+{"turn":304,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.9 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":304,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":304,"line":"note meant: win unaligned clan 367 (7.1 people) did: march army 533 from 755 to its home 416, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":304,"line":"{\"type\":\"move\",\"unit\":533,\"to\":416}","result":"ok"}
+{"turn":304,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":306,"line":"end 2","result":"ok"}
+{"turn":306,"line":"note checkpoint: standing rising past 36% raising: armies on Red old clan homes blocking: Gold armies contest freed clans; armies starve far out next: keep cycling armies, try Gold clans","result":"noted"}
+{"turn":306,"line":"view","result":"ok"}
+{"turn":306,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.4 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":306,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":306,"line":"note meant: win unaligned clan 438 (4.2 people) did: march army 534 from 755 to its home 414, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":306,"line":"{\"type\":\"move\",\"unit\":534,\"to\":414}","result":"ok"}
+{"turn":306,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":308,"line":"end 2","result":"ok"}
+{"turn":308,"line":"view","result":"ok"}
+{"turn":308,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.5 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":308,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":308,"line":"note meant: win unaligned clan 48 (7.0 people) did: march army 535 from 755 to its home 449, 12 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":308,"line":"{\"type\":\"move\",\"unit\":535,\"to\":449}","result":"ok"}
+{"turn":308,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":310,"line":"end 2","result":"ok"}
+{"turn":310,"line":"view","result":"ok"}
+{"turn":310,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 50.0 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":310,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":310,"line":"note meant: win unaligned clan 367 (7.1 people) did: march army 538 from 755 to its home 416, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":538,\"to\":416}","result":"ok"}
+{"turn":310,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":312,"line":"end 2","result":"ok"}
+{"turn":312,"line":"view","result":"ok"}
+{"turn":312,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.2 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":312,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":312,"line":"note meant: win unaligned clan 438 (4.2 people) did: march army 540 from 755 to its home 414, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":540,\"to\":414}","result":"ok"}
+{"turn":312,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":314,"line":"end 2","result":"ok"}
+{"turn":314,"line":"view","result":"ok"}
+{"turn":314,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.3 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":314,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":314,"line":"note meant: win unaligned clan 48 (7.0 people) did: march army 542 from 755 to its home 449, 12 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":314,"line":"{\"type\":\"move\",\"unit\":542,\"to\":449}","result":"ok"}
+{"turn":314,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":316,"line":"end 2","result":"ok"}
+{"turn":316,"line":"view","result":"ok"}
+{"turn":316,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.9 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":316,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":316,"line":"note meant: win unaligned clan 367 (7.2 people) did: march army 544 from 755 to its home 416, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":316,"line":"{\"type\":\"move\",\"unit\":544,\"to\":416}","result":"ok"}
+{"turn":316,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":318,"line":"end 2","result":"ok"}
+{"turn":318,"line":"view","result":"ok"}
+{"turn":318,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.6 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":318,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":318,"line":"note meant: win unaligned clan 438 (4.2 people) did: march army 545 from 755 to its home 414, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":318,"line":"{\"type\":\"move\",\"unit\":545,\"to\":414}","result":"ok"}
+{"turn":318,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":320,"line":"end 2","result":"ok"}
+{"turn":320,"line":"view","result":"ok"}
+{"turn":320,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.5 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":320,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":320,"line":"note meant: win unaligned clan 48 (7.0 people) did: march army 549 from 755 to its home 449, 12 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":320,"line":"{\"type\":\"move\",\"unit\":549,\"to\":449}","result":"ok"}
+{"turn":320,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":322,"line":"end 2","result":"ok"}
+{"turn":322,"line":"view","result":"ok"}
+{"turn":322,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.0 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":322,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":322,"line":"note meant: win unaligned clan 367 (7.2 people) did: march army 552 from 755 to its home 416, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":322,"line":"{\"type\":\"move\",\"unit\":552,\"to\":416}","result":"ok"}
+{"turn":322,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":324,"line":"end 2","result":"ok"}
+{"turn":324,"line":"note checkpoint: standing 37.8% raising: holding the won clans blocking: Gold armies free clans back, and nothing in reach is unaligned within 13 steps next: keep armies out, spend the store on more armies","result":"noted"}
+{"turn":324,"line":"view","result":"ok"}
+{"turn":324,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.1 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":324,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":324,"line":"note meant: win unaligned clan 96 (7.4 people) did: march army 553 from 755 to its home 339, 15 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":324,"line":"{\"type\":\"move\",\"unit\":553,\"to\":339}","result":"ok"}
+{"turn":324,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":326,"line":"end 2","result":"ok"}
+{"turn":326,"line":"view","result":"ok"}
+{"turn":326,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.1 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":326,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":326,"line":"note meant: win unaligned clan 48 (7.0 people) did: march army 555 from 755 to its home 449, 12 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":326,"line":"{\"type\":\"move\",\"unit\":555,\"to\":449}","result":"ok"}
+{"turn":326,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":328,"line":"end 2","result":"ok"}
+{"turn":328,"line":"view","result":"ok"}
+{"turn":328,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.1 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":328,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":328,"line":"note meant: win unaligned clan 367 (7.3 people) did: march army 556 from 755 to its home 416, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":328,"line":"{\"type\":\"move\",\"unit\":556,\"to\":416}","result":"ok"}
+{"turn":328,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":330,"line":"end 2","result":"ok"}
+{"turn":330,"line":"view","result":"ok"}
+{"turn":330,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 50.0 and I have 4 armies surprised: nothing","result":"noted"}
+{"turn":330,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":330,"line":"note meant: win unaligned clan 308 (6.1 people) did: march army 553 from 339 to its home 280, 2 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":330,"line":"{\"type\":\"move\",\"unit\":553,\"to\":280}","result":"ok"}
+{"turn":330,"line":"note meant: win unaligned clan 206 (7.2 people) did: march army 557 from 755 to its home 345, 15 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":330,"line":"{\"type\":\"move\",\"unit\":557,\"to\":345}","result":"ok"}
+{"turn":330,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":332,"line":"end 2","result":"ok"}
+{"turn":332,"line":"view","result":"ok"}
+{"turn":332,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 48.9 and I have 4 armies surprised: nothing","result":"noted"}
+{"turn":332,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":332,"line":"note meant: win unaligned clan 448 (7.2 people) did: march army 553 from 280 to its home 225, 2 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":332,"line":"{\"type\":\"move\",\"unit\":553,\"to\":225}","result":"ok"}
+{"turn":332,"line":"note meant: win unaligned clan 48 (7.0 people) did: march army 563 from 755 to its home 449, 12 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":332,"line":"{\"type\":\"move\",\"unit\":563,\"to\":449}","result":"ok"}
+{"turn":332,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":334,"line":"end 2","result":"ok"}
+{"turn":334,"line":"view","result":"ok"}
+{"turn":334,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 48.8 and I have 4 armies surprised: nothing","result":"noted"}
+{"turn":334,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":334,"line":"note meant: win Gold clan 37 (11.4 people) did: march army 553 from 225 to its home 103, 5 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":334,"line":"{\"type\":\"move\",\"unit\":553,\"to\":103}","result":"ok"}
+{"turn":334,"line":"note meant: win unaligned clan 367 (7.3 people) did: march army 566 from 755 to its home 416, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":334,"line":"{\"type\":\"move\",\"unit\":566,\"to\":416}","result":"ok"}
+{"turn":334,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":336,"line":"end 2","result":"ok"}
+{"turn":336,"line":"view","result":"ok"}
+{"turn":336,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.0 and I have 4 armies surprised: nothing","result":"noted"}
+{"turn":336,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":336,"line":"note meant: win unaligned clan 518 (6.1 people) did: march army 557 from 345 to its home 346, 1 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":336,"line":"{\"type\":\"move\",\"unit\":557,\"to\":346}","result":"ok"}
+{"turn":336,"line":"note meant: win unaligned clan 150 (6.1 people) did: march army 567 from 755 to its home 434, 15 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":336,"line":"{\"type\":\"move\",\"unit\":567,\"to\":434}","result":"ok"}
+{"turn":336,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":338,"line":"end 2","result":"ok"}
+{"turn":338,"line":"view","result":"ok"}
+{"turn":338,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 49.5 and I have 4 armies surprised: nothing","result":"noted"}
+{"turn":338,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":338,"line":"note meant: win Gold clan 429 (10.8 people) did: march army 557 from 346 to its home 259, 3 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":338,"line":"{\"type\":\"move\",\"unit\":557,\"to\":259}","result":"ok"}
+{"turn":338,"line":"note meant: win unaligned clan 48 (7.0 people) did: march army 569 from 755 to its home 449, 12 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":338,"line":"{\"type\":\"move\",\"unit\":569,\"to\":449}","result":"ok"}
+{"turn":338,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":340,"line":"end 2","result":"ok"}
+{"turn":340,"line":"view","result":"ok"}
+{"turn":340,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 50.7 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":340,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":340,"line":"note meant: win unaligned clan 367 (7.3 people) did: march army 570 from 755 to its home 416, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":340,"line":"{\"type\":\"move\",\"unit\":570,\"to\":416}","result":"ok"}
+{"turn":340,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":342,"line":"end 2","result":"ok"}
+{"turn":342,"line":"view","result":"ok"}
+{"turn":342,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 50.0 and I have 4 armies surprised: nothing","result":"noted"}
+{"turn":342,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":342,"line":"note meant: win unaligned clan 250 (5.4 people) did: march army 567 from 434 to its home 336, 3 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":342,"line":"{\"type\":\"move\",\"unit\":567,\"to\":336}","result":"ok"}
+{"turn":342,"line":"note meant: win unaligned clan 465 (5.0 people) did: march army 571 from 755 to its home 372, 14 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":342,"line":"{\"type\":\"move\",\"unit\":571,\"to\":372}","result":"ok"}
+{"turn":342,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":344,"line":"end 2","result":"ok"}
+{"turn":344,"line":"view","result":"ok"}
+{"turn":344,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 50.0 and I have 4 armies surprised: nothing","result":"noted"}
+{"turn":344,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":344,"line":"note meant: win unaligned clan 48 (7.0 people) did: march army 573 from 755 to its home 449, 12 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":344,"line":"{\"type\":\"move\",\"unit\":573,\"to\":449}","result":"ok"}
+{"turn":344,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":346,"line":"end 2","result":"ok"}
+{"turn":346,"line":"view","result":"ok"}
+{"turn":346,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 50.0 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":346,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":346,"line":"note meant: win unaligned clan 367 (7.4 people) did: march army 575 from 755 to its home 416, 13 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":346,"line":"{\"type\":\"move\",\"unit\":575,\"to\":416}","result":"ok"}
+{"turn":346,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":348,"line":"end 2","result":"ok"}
+{"turn":348,"line":"view","result":"ok"}
+{"turn":348,"line":"note meant: more armies to win more clan homes did: raise one warrior into a new army, the store holds 50.0 and I have 3 armies surprised: nothing","result":"noted"}
+{"turn":348,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":348,"line":"note meant: win unaligned clan 526 (5.2 people) did: march army 576 from 755 to its home 347, 15 steps, the best people per step in reach surprised: nothing","result":"noted"}
+{"turn":348,"line":"{\"type\":\"move\",\"unit\":576,\"to\":347}","result":"ok"}
+{"turn":348,"line":"note meant: let the armies walk to their homes did: end 2, every army has a march or is refilling, no other order raises Standing faster surprised: nothing","result":"noted"}
+{"turn":350,"line":"end 2","result":"ok"}
+{"turn":350,"line":"note could not tell: gift: why no clan ever trades at my market, the gift reached nobody in 100 turns","result":"noted"}
+{"turn":350,"line":"note could not tell: armies: how far an army can walk before its line is cut, and why a 10-man rival army left its capital to my one man","result":"noted"}
+{"turn":350,"line":"note could not tell: forage: whether foraging fed the army; nothing in the view changed after the order","result":"noted"}

@@ -1,0 +1,263 @@
+{"turn":281,"line":"note meant: win unaligned clans next to my land by standing warriors on their homes did: raise 3 warriors into a new army at the capital to send toward clan 429 at 307 and its neighbours surprised: the view says 2.0 people in the army though I have no army yet","result":"noted"}
+{"turn":281,"line":"{\"type\":\"raise\",\"n\":3}","result":"ok"}
+{"turn":281,"line":"why 459","result":"ok"}
+{"turn":281,"line":"note meant: win clan 429 (6.2 people, unaligned) at 307 which is closer and larger than the suggested clan 10 did: march army 459 to 307 surprised: I asked for 3 warriors and got 2, with no refusal","result":"noted"}
+{"turn":281,"line":"{\"type\":\"move\",\"unit\":459,\"to\":307}","result":"ok"}
+{"turn":281,"line":"note meant: get army 459 to 307 did: end 3 turns while it marches (2-3 turns away) surprised: nothing","result":"noted"}
+{"turn":284,"line":"end 3","result":"ok"}
+{"turn":284,"line":"why 459","result":"ok"}
+{"turn":284,"line":"why 429","result":"ok"}
+{"turn":284,"line":"note meant: chain army 459 onto the next unaligned home did: move 459 to 338 (clan 401, 1 turn away) as the reach line offers surprised: clan 429 divided the turn it joined and its daughter 469 stayed unaligned","result":"noted"}
+{"turn":284,"line":"{\"type\":\"move\",\"unit\":459,\"to\":338}","result":"ok"}
+{"turn":284,"line":"note meant: a second army to win clan 265 (7.2 people) at 252 near my land did: raise 2 warriors from the 20 food store surprised: only n 1 is listed as legal","result":"noted"}
+{"turn":284,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":284,"line":"view","result":"ok"}
+{"turn":284,"line":"note meant: win clan 265 (7.2 people) at 252 (-5,-1) did: march army 471 there surprised: the reach line names only army 459, nothing for the new army","result":"noted"}
+{"turn":284,"line":"{\"type\":\"move\",\"unit\":471,\"to\":252}","result":"ok"}
+{"turn":284,"line":"note meant: let both armies reach their clan homes did: end 2 (459 is one turn away, 471 about two) surprised: nothing","result":"noted"}
+{"turn":286,"line":"end 2","result":"ok"}
+{"turn":286,"line":"why 401","result":"ok"}
+{"turn":286,"line":"why 471","result":"ok"}
+{"turn":286,"line":"note meant: keep 459 winning clans eastward did: move 459 to 402 (clan 88, 6.7 people) though its pack is 0.7 and cut off, it forages surprised: armies far from home are always cut off","result":"noted"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":459,\"to\":402}","result":"ok"}
+{"turn":286,"line":"note meant: third army for clan 386 (8.6 people) at 342 (-2,-1) did: raise 1 and march it surprised: nothing","result":"noted"}
+{"turn":286,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":286,"line":"view","result":"ok"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":484,\"to\":342}","result":"ok"}
+{"turn":286,"line":"note meant: let 459, 471 and 484 reach their clan homes did: end 2 surprised: nothing","result":"noted"}
+{"turn":288,"line":"end 2","result":"ok"}
+{"turn":288,"line":"view","result":"ok"}
+{"turn":288,"line":"note meant: one more clan for hungry 459 then back to supply did: move 459 to 403 (clan 122, adjacent) surprised: 459 is hungry with an empty pack after only 3 steps from land","result":"noted"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":459,\"to\":403}","result":"ok"}
+{"turn":288,"line":"note meant: 471 to clan 193 at 339 nearer my land did: move it surprised: nothing","result":"noted"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":471,\"to\":339}","result":"ok"}
+{"turn":288,"line":"note meant: arrivals did: end 2 surprised: nothing","result":"noted"}
+{"turn":290,"line":"end 2","result":"ok"}
+{"turn":290,"line":"note meant: keep hungry armies marching (a marching army does not surrender) onto more unaligned homes did: 459 to 405 (clan 385), 484 to 407 (clan 379, 7.9) surprised: Blue is at 0.0% - its capital fell to Gold at 289, so all of Blue clans are now unaligned and open to an army","result":"noted"}
+{"turn":290,"line":"{\"type\":\"move\",\"unit\":459,\"to\":405}","result":"ok"}
+{"turn":290,"line":"{\"type\":\"move\",\"unit\":484,\"to\":407}","result":"ok"}
+{"turn":290,"line":"note meant: bring 471 (hungry 2 turns) back to my land to refill did: move to 277 surprised: nothing","result":"noted"}
+{"turn":290,"line":"{\"type\":\"move\",\"unit\":471,\"to\":277}","result":"ok"}
+{"turn":290,"line":"note meant: a big army to go win the leaderless Blue clans around (3,2) did: raise 3 warriors surprised: nothing","result":"noted"}
+{"turn":290,"line":"{\"type\":\"raise\",\"n\":3}","result":"ok"}
+{"turn":290,"line":"view","result":"ok"}
+{"turn":290,"line":"view","result":"ok"}
+{"turn":290,"line":"note meant: test whether raise caps at 2 did: raise 2 more into army 498 surprised: raise 3 made 2 warriors twice now","result":"noted"}
+{"turn":290,"line":"{\"type\":\"raise\",\"n\":2,\"into\":498}","result":"ok"}
+{"turn":290,"line":"why 498","result":"ok"}
+{"turn":290,"line":"note meant: send the 4-warrior army into the ex-Blue clans west of (3,2) did: move 498 to 378 (clan 282 at (-1,3), was Blue, 7.2) surprised: a second raise of 2 worked, so the cap is per order","result":"noted"}
+{"turn":290,"line":"{\"type\":\"move\",\"unit\":498,\"to\":378}","result":"ok"}
+{"turn":290,"line":"note meant: arrivals and refill did: end 2 surprised: nothing","result":"noted"}
+{"turn":292,"line":"end 2","result":"ok"}
+{"turn":292,"line":"note meant: save the last warrior of 459 (hungry 3 turns) did: send it home to 249 on my land surprised: 459 order to 405 two hexes away walked 9 steps west, and 471 starved away entirely on its way home","result":"noted"}
+{"turn":292,"line":"{\"type\":\"move\",\"unit\":459,\"to\":249}","result":"ok"}
+{"turn":292,"line":"note meant: 484 takes clan 385 as the reach line says did: move to 405 surprised: nothing","result":"noted"}
+{"turn":292,"line":"{\"type\":\"move\",\"unit\":484,\"to\":405}","result":"ok"}
+{"turn":292,"line":"note meant: armies marching did: end 3 surprised: nothing","result":"noted"}
+{"turn":295,"line":"end 3","result":"ok"}
+{"turn":295,"line":"note meant: 498 is on clan 238 home at 316 now and will win it at the turn end, then 378 next did: end 1 surprised: a 4-warrior pack of 20 lasted only 4 turns of marching","result":"noted"}
+{"turn":296,"line":"end 1","result":"ok"}
+{"turn":296,"line":"note meant: bring 484 (hungry, 1 warrior) home did: move 484 to 249 surprised: nothing","result":"noted"}
+{"turn":296,"line":"{\"type\":\"move\",\"unit\":484,\"to\":249}","result":"ok"}
+{"turn":296,"line":"note meant: a fresh army from the 49-food store for the unaligned clans west of my land (clan 56 at 123, clan 2 at 57) did: raise 2 and move to 123 surprised: nothing","result":"noted"}
+{"turn":296,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":296,"line":"view","result":"ok"}
+{"turn":296,"line":"note meant: march 513 to the clan the view offers did: move 513 to 300 surprised: army 498 surrendered to Gold on reaching (-1,3), 4 warriors lost","result":"noted"}
+{"turn":296,"line":"{\"type\":\"move\",\"unit\":513,\"to\":300}","result":"ok"}
+{"turn":296,"line":"view","result":"ok"}
+{"turn":296,"line":"note meant: another army to win clans did: raise 2 warriors from the 42-food store surprised: nothing","result":"noted"}
+{"turn":296,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":296,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":299,"line":"end 3","result":"ok"}
+{"turn":299,"line":"view","result":"ok"}
+{"turn":299,"line":"note meant: win the next clan home the view offers did: {\"type\":\"move\",\"unit\":513,\"to\":393} - clan 1 at 393 (0, -15): 1 turns, then one turn end there surprised: nothing","result":"noted"}
+{"turn":299,"line":"{\"type\":\"move\",\"unit\":513,\"to\":393}","result":"ok"}
+{"turn":299,"line":"note meant: another army to win clans did: raise 2 warriors from the 42-food store surprised: nothing","result":"noted"}
+{"turn":299,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":299,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":302,"line":"end 3","result":"ok"}
+{"turn":302,"line":"view","result":"ok"}
+{"turn":302,"line":"note meant: win the next clan home the view offers did: {\"type\":\"move\",\"unit\":513,\"to\":362} - clan 4 at 362 (-1, -13): 1 turns, then one turn end there surprised: nothing","result":"noted"}
+{"turn":302,"line":"{\"type\":\"move\",\"unit\":513,\"to\":362}","result":"ok"}
+{"turn":302,"line":"note meant: another army to win clans did: raise 2 warriors from the 34-food store surprised: nothing","result":"noted"}
+{"turn":302,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":302,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":305,"line":"end 3","result":"ok"}
+{"turn":305,"line":"view","result":"ok"}
+{"turn":305,"line":"note meant: save hungry army 513 (hungry 3 turns) did: send it home to 194 to refill surprised: armies go hungry within a few turns off my land","result":"noted"}
+{"turn":305,"line":"{\"type\":\"move\",\"unit\":513,\"to\":194}","result":"ok"}
+{"turn":305,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":308,"line":"end 3","result":"ok"}
+{"turn":308,"line":"view","result":"ok"}
+{"turn":308,"line":"note meant: win the next clan home the view offers did: {\"type\":\"move\",\"unit\":514,\"to\":307} - clan 469 at 307 (-3, -5): 2 turns, then one turn end there surprised: nothing","result":"noted"}
+{"turn":308,"line":"{\"type\":\"move\",\"unit\":514,\"to\":307}","result":"ok"}
+{"turn":308,"line":"note meant: another army to win clans did: raise 2 warriors from the 19-food store surprised: nothing","result":"noted"}
+{"turn":308,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":308,"line":"note checkpoint: standing 33.5 raising: armies standing on unaligned clan homes blocking: hunger off my land, rivals' armies next: keep short marches from land","result":"noted"}
+{"turn":308,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":311,"line":"end 3","result":"ok"}
+{"turn":311,"line":"view","result":"ok"}
+{"turn":311,"line":"note meant: win the next clan home the view offers did: {\"type\":\"move\",\"unit\":514,\"to\":57} - clan 2 at 57 (-13, 0): 3 turns, then one turn end there surprised: nothing","result":"noted"}
+{"turn":311,"line":"{\"type\":\"move\",\"unit\":514,\"to\":57}","result":"ok"}
+{"turn":311,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":314,"line":"end 3","result":"ok"}
+{"turn":314,"line":"view","result":"ok"}
+{"turn":314,"line":"note meant: save hungry army 514 (hungry 2 turns) did: send it home to 194 to refill surprised: armies go hungry within a few turns off my land","result":"noted"}
+{"turn":314,"line":"{\"type\":\"move\",\"unit\":514,\"to\":194}","result":"ok"}
+{"turn":314,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":317,"line":"end 3","result":"ok"}
+{"turn":317,"line":"view","result":"ok"}
+{"turn":317,"line":"note meant: win the next clan home the view offers did: {\"type\":\"move\",\"unit\":521,\"to\":427} - clan 7 at 427 (1, -14): 3 turns, then one turn end there surprised: nothing","result":"noted"}
+{"turn":317,"line":"{\"type\":\"move\",\"unit\":521,\"to\":427}","result":"ok"}
+{"turn":317,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":320,"line":"end 3","result":"ok"}
+{"turn":320,"line":"view","result":"ok"}
+{"turn":320,"line":"note meant: win the next clan home the view offers did: {\"type\":\"move\",\"unit\":521,\"to\":396} - clan 18 at 396 (0, -12): 1 turns, then one turn end there surprised: nothing","result":"noted"}
+{"turn":320,"line":"{\"type\":\"move\",\"unit\":521,\"to\":396}","result":"ok"}
+{"turn":320,"line":"note meant: another army to win clans did: raise 2 warriors from the 23-food store surprised: nothing","result":"noted"}
+{"turn":320,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":320,"line":"note meant: let marches land did: end 1 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":321,"line":"end 1","result":"ok"}
+{"turn":321,"line":"view","result":"ok"}
+{"turn":321,"line":"view","result":"ok"}
+{"turn":321,"line":"note meant: use the three idle armies at the capital on the nearest unaligned homes from the clan roster did: 527 to 122 (clan 56 on my own land, unaligned), 543 to 148 (clan 70), 572 to 333 (clan 325) surprised: the view offers a march only for one army; three armies sat idle at the capital for many turns, and clan 56 lives on my own land yet is unaligned","result":"noted"}
+{"turn":321,"line":"{\"type\":\"move\",\"unit\":527,\"to\":122}","result":"ok"}
+{"turn":321,"line":"{\"type\":\"move\",\"unit\":543,\"to\":148}","result":"ok"}
+{"turn":321,"line":"{\"type\":\"move\",\"unit\":572,\"to\":333}","result":"ok"}
+{"turn":321,"line":"{\"type\":\"move\",\"unit\":521,\"to\":490}","result":"ok"}
+{"turn":321,"line":"view","result":"ok"}
+{"turn":321,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":324,"line":"end 3","result":"ok"}
+{"turn":324,"line":"view","result":"ok"}
+{"turn":324,"line":"note meant: win the next clan home the view offers did: {\"type\":\"move\",\"unit\":527,\"to\":38} - clan 39 at 38 (-14, 1): 1 turns, then one turn end there surprised: nothing","result":"noted"}
+{"turn":324,"line":"{\"type\":\"move\",\"unit\":527,\"to\":38}","result":"ok"}
+{"turn":324,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":327,"line":"end 3","result":"ok"}
+{"turn":327,"line":"view","result":"ok"}
+{"turn":327,"line":"note meant: win the next clan home the view offers did: {\"type\":\"move\",\"unit\":527,\"to\":40} - clan 12 at 40 (-14, 3): 1 turns, then one turn end there surprised: nothing","result":"noted"}
+{"turn":327,"line":"{\"type\":\"move\",\"unit\":527,\"to\":40}","result":"ok"}
+{"turn":327,"line":"note meant: save hungry army 543 (hungry 2 turns) did: send it home to 194 to refill surprised: armies go hungry within a few turns off my land","result":"noted"}
+{"turn":327,"line":"{\"type\":\"move\",\"unit\":543,\"to\":194}","result":"ok"}
+{"turn":327,"line":"note meant: save hungry army 572 (hungry 3 turns) did: send it home to 194 to refill surprised: armies go hungry within a few turns off my land","result":"noted"}
+{"turn":327,"line":"{\"type\":\"move\",\"unit\":572,\"to\":194}","result":"ok"}
+{"turn":327,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":330,"line":"end 3","result":"ok"}
+{"turn":330,"line":"view","result":"ok"}
+{"turn":330,"line":"note meant: save hungry army 527 (hungry 2 turns) did: send it home to 194 to refill surprised: armies go hungry within a few turns off my land","result":"noted"}
+{"turn":330,"line":"{\"type\":\"move\",\"unit\":527,\"to\":194}","result":"ok"}
+{"turn":330,"line":"note meant: another army to win clans did: raise 2 warriors from the 50-food store surprised: nothing","result":"noted"}
+{"turn":330,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":330,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":333,"line":"end 3","result":"ok"}
+{"turn":333,"line":"view","result":"ok"}
+{"turn":333,"line":"note meant: win the next clan home the view offers did: {\"type\":\"move\",\"unit\":543,\"to\":102} - clan 89 at 102 (-11, 2): 3 turns, then one turn end there surprised: nothing","result":"noted"}
+{"turn":333,"line":"{\"type\":\"move\",\"unit\":543,\"to\":102}","result":"ok"}
+{"turn":333,"line":"note meant: another army to win clans did: raise 2 warriors from the 48-food store surprised: nothing","result":"noted"}
+{"turn":333,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":333,"line":"note checkpoint: standing 40.9 raising: armies standing on unaligned clan homes blocking: hunger off my land, rivals' armies next: keep short marches from land","result":"noted"}
+{"turn":333,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":336,"line":"end 3","result":"ok"}
+{"turn":336,"line":"view","result":"ok"}
+{"turn":336,"line":"note meant: win the next clan home the view offers did: {\"type\":\"move\",\"unit\":543,\"to\":44} - clan 19 at 44 (-14, 7): 2 turns, then one turn end there surprised: nothing","result":"noted"}
+{"turn":336,"line":"{\"type\":\"move\",\"unit\":543,\"to\":44}","result":"ok"}
+{"turn":336,"line":"note meant: another army to win clans did: raise 2 warriors from the 46-food store surprised: nothing","result":"noted"}
+{"turn":336,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":336,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":339,"line":"end 3","result":"ok"}
+{"turn":339,"line":"view","result":"ok"}
+{"turn":339,"line":"note meant: save hungry army 543 (hungry 3 turns) did: send it home to 194 to refill surprised: armies go hungry within a few turns off my land","result":"noted"}
+{"turn":339,"line":"{\"type\":\"move\",\"unit\":543,\"to\":194}","result":"ok"}
+{"turn":339,"line":"note meant: let marches land did: end 2 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":341,"line":"end 2","result":"ok"}
+{"turn":341,"line":"view","result":"ok"}
+{"turn":341,"line":"note meant: take a rival clan, which takes two turn ends: Gold clan 29 (6.6) at 155 (-9,8), Gold army of 3.4 sits at (-13,4) did: send armies 577 and 583 (2 each) to 155 together so they outweigh Gold surprised: Gold capital at (-13,12) has no army on it, only its scout","result":"noted"}
+{"turn":341,"line":"{\"type\":\"move\",\"unit\":577,\"to\":155}","result":"ok"}
+{"turn":341,"line":"{\"type\":\"move\",\"unit\":583,\"to\":155}","result":"ok"}
+{"turn":341,"line":"note meant: arrive did: end 2 surprised: nothing","result":"noted"}
+{"turn":343,"line":"end 2","result":"ok"}
+{"turn":343,"line":"why 577","result":"ok"}
+{"turn":343,"line":"note meant: armies 577 and 583 march 17 steps to Gold clan 29 did: end 3 as they are marching surprised: nothing","result":"noted"}
+{"turn":346,"line":"end 3","result":"ok"}
+{"turn":346,"line":"why 29","result":"ok"}
+{"turn":346,"line":"note meant: my two armies share clan 29 home with Gold army 468 (3.4), so nobody wins it until one side leaves or falls did: end 1 to see the skirmish surprised: the army lines do not mention the Gold army on the same tile; I learned it from inspect","result":"noted"}
+{"turn":347,"line":"end 1","result":"ok"}
+{"turn":347,"line":"note meant: watch the fight did: end 1 surprised: nothing","result":"noted"}
+{"turn":348,"line":"end 1","result":"ok"}
+{"turn":348,"line":"note meant: win back Gold clan 588 that lives on my own land at 146 (-9,-1): two turn ends on its home did: move army 587 there surprised: Gold now has two clans (588, 537) living on my land five steps from my capital","result":"noted"}
+{"turn":348,"line":"{\"type\":\"move\",\"unit\":587,\"to\":146}","result":"ok"}
+{"turn":348,"line":"note meant: 577 takes the unaligned clan 120 the view offers did: move it surprised: nothing","result":"noted"}
+{"turn":348,"line":"{\"type\":\"move\",\"unit\":577,\"to\":231}","result":"ok"}
+{"turn":348,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":349,"line":"end 1","result":"ok"}
+{"turn":349,"line":"note meant: 587 approaches Gold clan 588 at 146 did: end 1 surprised: 587 went east first, away from 146","result":"noted"}
+{"turn":350,"line":"end 1","result":"ok"}
+{"turn":350,"line":"note meant: 587 approaches Gold clan 588 at 146 did: end 1 surprised: 587 went east first, away from 146","result":"noted"}
+{"turn":351,"line":"end 1","result":"ok"}
+{"turn":351,"line":"note meant: 587 approaches Gold clan 588 at 146 did: end 1 surprised: 587 went east first, away from 146","result":"noted"}
+{"turn":352,"line":"end 1","result":"ok"}
+{"turn":352,"line":"note meant: free Gold clan 537 at 123 (-10,0), leave, and come back later to see whether the release holds did: move 587 to 123 surprised: nothing","result":"noted"}
+{"turn":352,"line":"{\"type\":\"move\",\"unit\":587,\"to\":123}","result":"ok"}
+{"turn":352,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":353,"line":"end 1","result":"ok"}
+{"turn":353,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":354,"line":"end 1","result":"ok"}
+{"turn":354,"line":"note meant: bring 587 home to refill (pack 0, hungry 1) did: move to 194 surprised: nothing","result":"noted"}
+{"turn":354,"line":"{\"type\":\"move\",\"unit\":587,\"to\":194}","result":"ok"}
+{"turn":354,"line":"view","result":"ok"}
+{"turn":354,"line":"note meant: save hungry army 577 (hungry 3 turns) did: send it home to 194 to refill surprised: armies go hungry within a few turns off my land","result":"noted"}
+{"turn":354,"line":"{\"type\":\"move\",\"unit\":577,\"to\":194}","result":"ok"}
+{"turn":354,"line":"note meant: another army to win clans did: raise 2 warriors from the 49-food store surprised: nothing","result":"noted"}
+{"turn":354,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":354,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":357,"line":"end 3","result":"ok"}
+{"turn":357,"line":"view","result":"ok"}
+{"turn":357,"line":"note meant: win the next clan home the view offers did: {\"type\":\"move\",\"unit\":587,\"to\":256} - clan 189 at 256 (-5, 3): 3 turns, then one turn end there surprised: nothing","result":"noted"}
+{"turn":357,"line":"{\"type\":\"move\",\"unit\":587,\"to\":256}","result":"ok"}
+{"turn":357,"line":"note meant: another army to win clans did: raise 2 warriors from the 46-food store surprised: nothing","result":"noted"}
+{"turn":357,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":357,"line":"note checkpoint: standing 42.8 raising: armies standing on unaligned clan homes blocking: hunger off my land, rivals' armies next: keep short marches from land","result":"noted"}
+{"turn":357,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":360,"line":"end 3","result":"ok"}
+{"turn":360,"line":"view","result":"ok"}
+{"turn":360,"line":"note meant: save hungry army 587 (hungry 3 turns) did: send it home to 194 to refill surprised: armies go hungry within a few turns off my land","result":"noted"}
+{"turn":360,"line":"{\"type\":\"move\",\"unit\":587,\"to\":194}","result":"ok"}
+{"turn":360,"line":"note meant: another army to win clans did: raise 2 warriors from the 39-food store surprised: nothing","result":"noted"}
+{"turn":360,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":360,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":363,"line":"end 3","result":"ok"}
+{"turn":363,"line":"view","result":"ok"}
+{"turn":363,"line":"note meant: win the next clan home the view offers did: {\"type\":\"move\",\"unit\":602,\"to\":430} - clan 262 at 430 (1, -11): 4 turns, then one turn end there surprised: nothing","result":"noted"}
+{"turn":363,"line":"{\"type\":\"move\",\"unit\":602,\"to\":430}","result":"ok"}
+{"turn":363,"line":"note meant: another army to win clans did: raise 2 warriors from the 24-food store surprised: nothing","result":"noted"}
+{"turn":363,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":363,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":366,"line":"end 3","result":"ok"}
+{"turn":366,"line":"view","result":"ok"}
+{"turn":366,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":369,"line":"end 3","result":"ok"}
+{"turn":369,"line":"view","result":"ok"}
+{"turn":369,"line":"note meant: save hungry army 602 (hungry 3 turns) did: send it home to 194 to refill surprised: armies go hungry within a few turns off my land","result":"noted"}
+{"turn":369,"line":"{\"type\":\"move\",\"unit\":602,\"to\":194}","result":"ok"}
+{"turn":369,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":372,"line":"end 3","result":"ok"}
+{"turn":372,"line":"view","result":"ok"}
+{"turn":372,"line":"note meant: win the next clan home the view offers did: {\"type\":\"move\",\"unit\":605,\"to\":366} - clan 367 at 366 (-1, -9): 4 turns, then one turn end there surprised: nothing","result":"noted"}
+{"turn":372,"line":"{\"type\":\"move\",\"unit\":605,\"to\":366}","result":"ok"}
+{"turn":372,"line":"note meant: another army to win clans did: raise 2 warriors from the 17-food store surprised: nothing","result":"noted"}
+{"turn":372,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":372,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":375,"line":"end 3","result":"ok"}
+{"turn":375,"line":"view","result":"ok"}
+{"turn":375,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":378,"line":"end 3","result":"ok"}
+{"turn":378,"line":"view","result":"ok"}
+{"turn":378,"line":"note meant: win the next clan home the view offers did: {\"type\":\"move\",\"unit\":605,\"to\":549} - clan 309 at 549 (5, -14): 4 turns, then one turn end there surprised: nothing","result":"noted"}
+{"turn":378,"line":"{\"type\":\"move\",\"unit\":605,\"to\":549}","result":"ok"}
+{"turn":378,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":381,"line":"end 3","result":"ok"}
+{"turn":381,"line":"view","result":"ok"}
+{"turn":381,"line":"view","result":"ok"}
+{"turn":381,"line":"note could not tell: armies: the view offers a march for only one army a turn, so idle armies at the capital get no clan to go to; I had to read the clan roster and count hexes myself","result":"noted"}
+{"turn":381,"line":"note could not tell: armies: whether a rival army stands on the clan home I march to - the army line does not name a rival on its own tile","result":"noted"}
+{"turn":381,"line":"note could not tell: armies: how far an army can walk before hunger - packs ran out in 3-4 turns and orders to a tile 2 hexes away walked 9 steps","result":"noted"}
+{"turn":381,"line":"note could not tell: gift: the gift reaches no clan at my market all game and the view never says what would make one trade there","result":"noted"}

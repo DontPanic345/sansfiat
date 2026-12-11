@@ -1,0 +1,21 @@
+small 2 led civ 1: none
+small 2 led civ 2: Blue fell 286 to 455
+small 2 led civ 3: Gold fell 331 to 454
+small 3 led civ 1: Red fell 181 to 176
+small 3 led civ 2: Gold fell 189 to 174
+small 3 led civ 3: Gold fell 181 to 174
+small 6 led civ 1: Red fell 253 to 411
+small 6 led civ 2: Blue fell 253 to 410
+small 6 led civ 3: Blue fell 253 to 410
+small 9 led civ 1: Red fell 253 to 349
+small 9 led civ 2: Red fell 334 to 349
+small 9 led civ 3: none
+medium 8 led civ 1: none
+medium 8 led civ 2: none
+medium 8 led civ 3: none
+medium 9 led civ 1: none
+medium 9 led civ 2: none
+medium 9 led civ 3: none
+large 8 led civ 1: Gold fell 315 to 1600
+large 8 led civ 2: none
+large 8 led civ 3: Gold fell 312 to 1600
