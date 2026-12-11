@@ -12,8 +12,6 @@ the whole step.
   most. When it names none, play medium 8, then small 6, then small 2. Play the first one, or as many as your step says. CIV is the piece's number modulo
   three, plus one, so the pieces of a milestone play different civs.
 - GAME for each is `relay/specs/<piece>/play/<size>-<seed>.json`. Its lines file sits beside it.
-- Split your time: about 45 minutes of play for one map, and less each for more, with 15 left for
-  the judging.
 
 ## Playing
 

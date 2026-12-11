@@ -53,7 +53,8 @@ It answers three things:
    step whose work Opus redid wasn't a seam. Name what marked each good seam in the piece and the
    code before the spec cut it, so the next spec can find one by reading.
 3. **A session's size.** A session aims to end with its last turn at 20–25% of the context
-   window. Set each step's context share and compactions beside its estimate, and say, in the
+   window. Minutes are read, never prescribed: a prompt names no time, and where a step ran long
+   or short, the change you propose is to the guidance on its work, not a clock. Set each step's context share and compactions beside its estimate, and say, in the
    axes above, how much work fits that budget. A step far outside the band shows where the
    estimate went wrong.
 

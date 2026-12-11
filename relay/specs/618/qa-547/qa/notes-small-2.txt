@@ -1,0 +1,40 @@
++15 civ 453 army 466 2.0p at 166 [other]: 292: hungry: it marches home
++15 civ 454 army 467 4.0p at 506 [defend]: 295: stands on its clans' home at (3, 2) against a rival army
++15 civ 455 army 468 4.0p at 89 [capital]: 294: marches on Blue's capital at (3, 2): it outweighs it
++30 civ 453 army 466 4.0p at 193 [capital]: 308: marches on Gold's capital at (-13, 12): it outweighs it
++30 civ 454 army 467 3.0p at 475 [other]: 308: its pack is low and the land here is bare: it marches home
++30 civ 455 army 468 4.0p at 155 [capital]: 310: marches on Blue's capital at (3, 2): it outweighs it
++45 civ 453 army 466 4.0p at 223 [other]: 324: its pack is low and the land here is bare: it marches home
++45 civ 454 army 467 4.0p at 378 [capital]: 325: marches on Red's capital at (-8, -6): it outweighs it
++45 civ 455 army 468 4.0p at 69 [capital]: 322: its line brings food from its capital, 0.0 days: no store holds a turn of its food: the least labour (other stores: its settlement at (-8, 12) 12.7 days)
++60 civ 453 army 466 4.0p at 170 [capital]: 339: marches on Gold's capital at (-13, 12): it outweighs it
++60 civ 454 army 467 3.0p at 475 [other]: 339: hungry: it marches home
++60 civ 455 army 468 4.0p at 69 [capital]: 340: its line brings food from its capital, 0.0 days: no store holds a turn of its food: the least labour (other stores: its settlement at (-8, 12) 12.0 days)
++75 civ 453 army 466 4.0p at 192 [other]: 354: its pack is low and the land here is bare: it marches home
++75 civ 454 army 467 3.0p at 475 [other]: 354: hungry: it marches home
++75 civ 455 army 468 4.0p at 204 [capital]: 354: marches on Blue's capital at (3, 2): it outweighs it
++90 civ 453 army 466 4.0p at 223 [capital]: 370: its line brings food from its settlement at (-6, -2), 0.0 days: no store holds a turn of its food: the least labour (other stores: its capital 24.0 days)
++90 civ 454 army 467 4.0p at 506 [other]: 368: hungry: it marches home
++90 civ 455 army 468 5.0p at 69 [defend]: 368: marches to defend its clans' home at (-13, 12)
++105 civ 453 army 466 4.0p at 223 [other]: 385: its pack is low and the land here is bare: it marches home
++105 civ 454 army 467 4.0p at 255 [capital]: 383: marches on Red's capital at (-8, -6): it outweighs it
++105 civ 455 army 468 5.0p at 69 [capital]: 385: its line brings food from its settlement at (-8, 12), 12.7 days: no store holds a turn of its food: the least labour (other stores: its capital 0.0 days, under a turn of its food, its settlement at (-6, 5) 16.0 days, under a turn of its food)
++120 civ 453 army 466 3.2p at 253 [other]: 400: its pack is low and the land here is bare: it marches home
++120 civ 454 army 467 0.1p at 286 [other]: 400: hungry: it marches home
++120 civ 455 army 468 5.0p at 69 [capital]: 400: its line brings food from its capital, 0.0 days: no store holds a turn of its food: the least labour (other stores: its settlement at (-8, 12) 12.7 days)
++135 civ 453 army 466 3.3p at 256 [capital]: 414: marches on Blue's capital at (3, 2): it outweighs it
++135 civ 454 army 467 4.4p at 378 [defend]: 414: marches to defend its clans' home at (3, 2)
++135 civ 455 army 468 5.0p at 69 [capital]: 415: its line brings food from its capital, 0.0 days: no store holds a turn of its food: the least labour (other stores: its settlement at (-8, 12) 12.7 days)
++150 civ 453 army 466 3.3p at 256 [other]: 430: its pack is low and the land here is bare: it marches home
++150 civ 454 army 467 9.4p at 378 [capital]: 429: its line brings food from its capital, 0.0 days: no store holds a turn of its food: the least labour (other stores: its settlement at (-6, 5) 22.7 days)
++150 civ 455 army 468 5.0p at 111 [capital]: 429: its line brings food from its settlement at (-8, 12), 0.0 days: no store holds a turn of its food: the least labour (other stores: its capital 16.0 days, under a turn of its food)
++165 civ 453 army 466 2.5p at 316 [other]: 445: its pack is low and the land here is bare: it marches home
++165 civ 454 army 467 7.3p at 443 [defend]: 445: marches to defend its clans' home at (0, 2)
++165 civ 455 army 468 5.0p at 184 [capital]: 445: its line brings food from its settlement at (-8, 12), 0.0 days: no store holds a turn of its food: the least labour (other stores: its capital 16.0 days, under a turn of its food)
++180 civ 453 army 466 0.5p at 230 [capital]: 458: its line brings food from its settlement at (-6, 5), 0.0 days: no store holds a turn of its food: the least labour (other stores: its capital cut off, its settlement at (-6, -2) cut off)
++180 civ 454 army 467 6.3p at 286 [other]: 459: marches on the rival army at (-6, 5): it outweighs it
++180 civ 455 army 468 3.5p at 69 [capital]: 459: its line brings food from its capital, 0.0 days: no store holds a turn of its food: the least labour (other stores: its settlement at (-8, 12) 13.3 days)
++195 civ 454 army 467 5.3p at 506 [other]: 473: hungry: it marches home
++195 civ 455 army 468 3.5p at 69 [capital]: 475: its line brings food from its capital, 0.0 days: no store holds a turn of its food: the least labour (other stores: its settlement at (-8, 12) 13.3 days)
++195 civ 453 army 672 2.0p at 253 [capital]: 474: marches on Blue's capital at (3, 2): it outweighs it
+by civ and intent: {(453, 'capital'): 6, (453, 'other'): 7, (454, 'capital'): 3, (454, 'defend'): 3, (454, 'other'): 7, (455, 'capital'): 12, (455, 'defend'): 1}

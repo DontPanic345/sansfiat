@@ -1,0 +1,195 @@
+{"turn":250,"line":"note meant: hold my capital first, Red is only 11 steps away did: raise 2 warriors as a guard that stays home surprised: Blue starts last on Standing","result":"noted"}
+{"turn":250,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":250,"line":"note meant: lean clans with the gift did: set gift 4 surprised: the gift reaches no clan at my market","result":"noted"}
+{"turn":250,"line":"{\"type\":\"setGift\",\"food\":4}","result":"ok"}
+{"turn":250,"line":"note meant: watch a turn did: end 1 surprised: nothing","result":"noted"}
+{"turn":251,"line":"end 1","result":"ok"}
+{"turn":251,"line":"view","result":"ok"}
+{"turn":251,"line":"note checkpoint: standing 9.5 raising: armies standing on unaligned clan homes blocking: hunger off my land, rivals' armies next: keep short marches from land","result":"noted"}
+{"turn":251,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":254,"line":"end 3","result":"ok"}
+{"turn":254,"line":"view","result":"ok"}
+{"turn":254,"line":"note meant: another army to win clans did: raise 2 warriors from the 36-food store surprised: nothing","result":"noted"}
+{"turn":254,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":254,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":257,"line":"end 3","result":"ok"}
+{"turn":257,"line":"view","result":"ok"}
+{"turn":257,"line":"note meant: another army to win clans did: raise 2 warriors from the 28-food store surprised: nothing","result":"noted"}
+{"turn":257,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":257,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":260,"line":"end 3","result":"ok"}
+{"turn":260,"line":"view","result":"ok"}
+{"turn":260,"line":"note meant: another army to win clans did: raise 2 warriors from the 25-food store surprised: nothing","result":"noted"}
+{"turn":260,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":260,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":263,"line":"end 3","result":"ok"}
+{"turn":263,"line":"view","result":"ok"}
+{"turn":263,"line":"note meant: another army to win clans did: raise 2 warriors from the 18-food store surprised: nothing","result":"noted"}
+{"turn":263,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":263,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":266,"line":"end 3","result":"ok"}
+{"turn":266,"line":"view","result":"ok"}
+{"turn":266,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":269,"line":"end 3","result":"ok"}
+{"turn":269,"line":"view","result":"ok"}
+{"turn":269,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":272,"line":"end 3","result":"ok"}
+{"turn":272,"line":"view","result":"ok"}
+{"turn":272,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":275,"line":"end 3","result":"ok"}
+{"turn":275,"line":"view","result":"ok"}
+{"turn":275,"line":"note checkpoint: standing 9.7 raising: armies standing on unaligned clan homes blocking: hunger off my land, rivals' armies next: keep short marches from land","result":"noted"}
+{"turn":275,"line":"note meant: let marches land did: end 3 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":278,"line":"end 3","result":"ok"}
+{"turn":278,"line":"view","result":"ok"}
+{"turn":278,"line":"note meant: let marches land did: end 2 because each army is marching to or standing on a clan home and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":280,"line":"end 2","result":"ok"}
+{"turn":280,"line":"view","result":"ok"}
+{"turn":280,"line":"view","result":"ok"}
+{"turn":280,"line":"view","result":"ok"}
+{"turn":280,"line":"note meant: win unaligned clan 334 (7.1 people, 5 hexes) did: march army 425 onto its home at 760 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":425,\"to\":760}","result":"ok"}
+{"turn":280,"line":"note meant: win unaligned clan 254 (7.1 people, 8 hexes) did: march army 436 onto its home at 673 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":436,\"to\":673}","result":"ok"}
+{"turn":280,"line":"note meant: win unaligned clan 341 (5.5 people, 6 hexes) did: march army 447 onto its home at 769 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":447,\"to\":769}","result":"ok"}
+{"turn":280,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":283,"line":"end 3","result":"ok"}
+{"turn":283,"line":"view","result":"ok"}
+{"turn":283,"line":"note meant: win unaligned clan 483 (4.1 people, 2 hexes) did: march army 425 onto its home at 798 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":283,"line":"{\"type\":\"move\",\"unit\":425,\"to\":798}","result":"ok"}
+{"turn":283,"line":"note meant: win unaligned clan 291 (6.1 people, 3 hexes) did: march army 436 onto its home at 596 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":283,"line":"{\"type\":\"move\",\"unit\":436,\"to\":596}","result":"ok"}
+{"turn":283,"line":"note meant: another army to win clans did: raise 2 warriors from the 22-food store surprised: nothing","result":"noted"}
+{"turn":283,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":283,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":286,"line":"end 3","result":"ok"}
+{"turn":286,"line":"view","result":"ok"}
+{"turn":286,"line":"note meant: win unaligned clan 160 (4.5 people, 8 hexes) did: march army 425 onto its home at 625 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":425,\"to\":625}","result":"ok"}
+{"turn":286,"line":"note meant: refill hungry army 436 (hungry 3) did: send it home surprised: packs empty within 3-4 turns off my land","result":"noted"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":436,\"to\":755}","result":"ok"}
+{"turn":286,"line":"note meant: win unaligned clan 481 (4.3 people, 8 hexes) did: march army 487 onto its home at 566 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":487,\"to\":566}","result":"ok"}
+{"turn":286,"line":"note meant: another army to win clans did: raise 2 warriors from the 29-food store surprised: nothing","result":"noted"}
+{"turn":286,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":286,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":289,"line":"end 3","result":"ok"}
+{"turn":289,"line":"view","result":"ok"}
+{"turn":289,"line":"note meant: win unaligned clan 481 (4.3 people, 8 hexes) did: march army 436 onto its home at 566 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":289,"line":"{\"type\":\"move\",\"unit\":436,\"to\":566}","result":"ok"}
+{"turn":289,"line":"note meant: win unaligned clan 463 (3.7 people, 8 hexes) did: march army 490 onto its home at 567 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":289,"line":"{\"type\":\"move\",\"unit\":490,\"to\":567}","result":"ok"}
+{"turn":289,"line":"note meant: another army to win clans did: raise 2 warriors from the 30-food store surprised: nothing","result":"noted"}
+{"turn":289,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":289,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":292,"line":"end 3","result":"ok"}
+{"turn":292,"line":"view","result":"ok"}
+{"turn":292,"line":"note meant: refill hungry army 436 (hungry 3) did: send it home surprised: packs empty within 3-4 turns off my land","result":"noted"}
+{"turn":292,"line":"{\"type\":\"move\",\"unit\":436,\"to\":755}","result":"ok"}
+{"turn":292,"line":"note meant: refill hungry army 490 (hungry 3) did: send it home surprised: packs empty within 3-4 turns off my land","result":"noted"}
+{"turn":292,"line":"{\"type\":\"move\",\"unit\":490,\"to\":755}","result":"ok"}
+{"turn":292,"line":"note meant: another army to win clans did: raise 2 warriors from the 37-food store surprised: nothing","result":"noted"}
+{"turn":292,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":292,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":295,"line":"end 3","result":"ok"}
+{"turn":295,"line":"view","result":"ok"}
+{"turn":295,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":298,"line":"end 3","result":"ok"}
+{"turn":298,"line":"view","result":"ok"}
+{"turn":298,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":301,"line":"end 3","result":"ok"}
+{"turn":301,"line":"view","result":"ok"}
+{"turn":301,"line":"note checkpoint: standing 15.9 raising: armies on clan homes blocking: hunger off my land and rival armies next: shorter marches","result":"noted"}
+{"turn":301,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":304,"line":"end 3","result":"ok"}
+{"turn":304,"line":"view","result":"ok"}
+{"turn":304,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":307,"line":"end 3","result":"ok"}
+{"turn":307,"line":"view","result":"ok"}
+{"turn":307,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":310,"line":"end 3","result":"ok"}
+{"turn":310,"line":"view","result":"ok"}
+{"turn":310,"line":"view","result":"ok"}
+{"turn":310,"line":"note meant: win unaligned clan 286 (3.7 people, 9 hexes) did: march army 436 onto its home at 623 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":436,\"to\":623}","result":"ok"}
+{"turn":310,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":313,"line":"end 3","result":"ok"}
+{"turn":313,"line":"view","result":"ok"}
+{"turn":313,"line":"note meant: refill hungry army 436 (hungry 3) did: send it home surprised: packs empty within 3-4 turns off my land","result":"noted"}
+{"turn":313,"line":"{\"type\":\"move\",\"unit\":436,\"to\":755}","result":"ok"}
+{"turn":313,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":316,"line":"end 3","result":"ok"}
+{"turn":316,"line":"view","result":"ok"}
+{"turn":316,"line":"note meant: win unaligned clan 525 (3.2 people, 7 hexes) did: march army 436 onto its home at 593 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":316,"line":"{\"type\":\"move\",\"unit\":436,\"to\":593}","result":"ok"}
+{"turn":316,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":319,"line":"end 3","result":"ok"}
+{"turn":319,"line":"view","result":"ok"}
+{"turn":319,"line":"note meant: refill hungry army 436 (hungry 3) did: send it home surprised: packs empty within 3-4 turns off my land","result":"noted"}
+{"turn":319,"line":"{\"type\":\"move\",\"unit\":436,\"to\":755}","result":"ok"}
+{"turn":319,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":322,"line":"end 3","result":"ok"}
+{"turn":322,"line":"view","result":"ok"}
+{"turn":322,"line":"note meant: win Red clan 525 (3.6 people, 7 hexes) did: march army 436 onto its home at 593 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":322,"line":"{\"type\":\"move\",\"unit\":436,\"to\":593}","result":"ok"}
+{"turn":322,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":325,"line":"end 3","result":"ok"}
+{"turn":325,"line":"view","result":"ok"}
+{"turn":325,"line":"note meant: refill hungry army 436 (hungry 3) did: send it home surprised: packs empty within 3-4 turns off my land","result":"noted"}
+{"turn":325,"line":"{\"type\":\"move\",\"unit\":436,\"to\":755}","result":"ok"}
+{"turn":325,"line":"note checkpoint: standing 16.0 raising: armies on clan homes blocking: hunger off my land and rival armies next: shorter marches","result":"noted"}
+{"turn":325,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":328,"line":"end 3","result":"ok"}
+{"turn":328,"line":"view","result":"ok"}
+{"turn":328,"line":"note meant: win unaligned clan 525 (2.3 people, 7 hexes) did: march army 436 onto its home at 593 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":328,"line":"{\"type\":\"move\",\"unit\":436,\"to\":593}","result":"ok"}
+{"turn":328,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":331,"line":"end 3","result":"ok"}
+{"turn":331,"line":"view","result":"ok"}
+{"turn":331,"line":"note meant: refill hungry army 436 (hungry 3) did: send it home surprised: packs empty within 3-4 turns off my land","result":"noted"}
+{"turn":331,"line":"{\"type\":\"move\",\"unit\":436,\"to\":755}","result":"ok"}
+{"turn":331,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":334,"line":"end 3","result":"ok"}
+{"turn":334,"line":"view","result":"ok"}
+{"turn":334,"line":"note meant: win unaligned clan 525 (2.3 people, 7 hexes) did: march army 436 onto its home at 593 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":334,"line":"{\"type\":\"move\",\"unit\":436,\"to\":593}","result":"ok"}
+{"turn":334,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":337,"line":"end 3","result":"ok"}
+{"turn":337,"line":"view","result":"ok"}
+{"turn":337,"line":"note meant: refill hungry army 436 (hungry 3) did: send it home surprised: packs empty within 3-4 turns off my land","result":"noted"}
+{"turn":337,"line":"{\"type\":\"move\",\"unit\":436,\"to\":755}","result":"ok"}
+{"turn":337,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":340,"line":"end 3","result":"ok"}
+{"turn":340,"line":"view","result":"ok"}
+{"turn":340,"line":"note meant: win unaligned clan 525 (2.3 people, 7 hexes) did: march army 436 onto its home at 593 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":340,"line":"{\"type\":\"move\",\"unit\":436,\"to\":593}","result":"ok"}
+{"turn":340,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":343,"line":"end 3","result":"ok"}
+{"turn":343,"line":"view","result":"ok"}
+{"turn":343,"line":"note meant: refill hungry army 436 (hungry 3) did: send it home surprised: packs empty within 3-4 turns off my land","result":"noted"}
+{"turn":343,"line":"{\"type\":\"move\",\"unit\":436,\"to\":755}","result":"ok"}
+{"turn":343,"line":"note meant: win Red clan 555 (3.8 people, 6 hexes) did: march army 490 onto its home at 780 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":343,"line":"{\"type\":\"move\",\"unit\":490,\"to\":780}","result":"ok"}
+{"turn":343,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":346,"line":"end 3","result":"ok"}
+{"turn":346,"line":"view","result":"ok"}
+{"turn":346,"line":"note meant: win unaligned clan 525 (2.3 people, 7 hexes) did: march army 436 onto its home at 593 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":346,"line":"{\"type\":\"move\",\"unit\":436,\"to\":593}","result":"ok"}
+{"turn":346,"line":"note meant: win unaligned clan 455 (4.9 people, 8 hexes) did: march army 490 onto its home at 598 surprised: the view offers a march for only one army, so I pick homes from the clan roster","result":"noted"}
+{"turn":346,"line":"{\"type\":\"move\",\"unit\":490,\"to\":598}","result":"ok"}
+{"turn":346,"line":"note meant: let marches land did: end 3: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":349,"line":"end 3","result":"ok"}
+{"turn":349,"line":"view","result":"ok"}
+{"turn":349,"line":"note meant: refill hungry army 436 (hungry 3) did: send it home surprised: packs empty within 3-4 turns off my land","result":"noted"}
+{"turn":349,"line":"{\"type\":\"move\",\"unit\":436,\"to\":755}","result":"ok"}
+{"turn":349,"line":"note meant: another army to win clans did: raise 2 warriors from the 13-food store surprised: nothing","result":"noted"}
+{"turn":349,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":349,"line":"note meant: let marches land did: end 1: each army is marching, standing on a home or refilling, and the store refills for the next raise surprised: nothing","result":"noted"}
+{"turn":350,"line":"end 1","result":"ok"}
+{"turn":350,"line":"view","result":"ok"}
+{"turn":350,"line":"view","result":"ok"}
+{"turn":350,"line":"note meant: end at +100 did: end 1 surprised: nothing","result":"noted"}
+{"turn":351,"line":"end 1","result":"ok"}
+{"turn":351,"line":"note could not tell: armies: which clan homes another army is bound for or standing on; and the view offers a march only for the lowest-numbered army, my capital guard","result":"noted"}
+{"turn":351,"line":"note could not tell: gift: whom the gift reaches; it said reaches no clan at my market while clans joined count rose","result":"noted"}

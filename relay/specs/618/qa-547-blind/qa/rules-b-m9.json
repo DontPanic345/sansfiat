@@ -1,0 +1,986 @@
+{
+ "seed": 9,
+ "radius": 23,
+ "pick": 294,
+ "last": 544,
+ "over": {
+  "by": null,
+  "turn": 544,
+  "why": "limit",
+  "winner": 591
+ },
+ "counts": {
+  "no-army:same": 53686,
+  "sole-own:stays": 866,
+  "sole-unaligned:won": 2,
+  "land-changed:clan-civ-same": 35,
+  "no-army:joined(Clan 611 joins Gold)": 1,
+  "no-army:joined(Clan 572 joins Red)": 1,
+  "no-army:joined(Clan 579 joins Red)": 1,
+  "no-army:joined(Clan 481 joins Blue)": 1
+ },
+ "maxStandingErr": 0,
+ "errRows": [],
+ "series": [
+  {
+   "turn": 319,
+   "since": 25,
+   "standing": {
+    "Red": 6.78,
+    "Blue": 7.47,
+    "Gold": 4.39
+   },
+   "clans": {
+    "Red": 17,
+    "Blue": 17,
+    "Gold": 10
+   }
+  },
+  {
+   "turn": 344,
+   "since": 50,
+   "standing": {
+    "Red": 5.95,
+    "Blue": 10.53,
+    "Gold": 4.16
+   },
+   "clans": {
+    "Red": 14,
+    "Blue": 20,
+    "Gold": 10
+   }
+  },
+  {
+   "turn": 369,
+   "since": 75,
+   "standing": {
+    "Red": 5.89,
+    "Blue": 10.28,
+    "Gold": 4.13
+   },
+   "clans": {
+    "Red": 11,
+    "Blue": 18,
+    "Gold": 10
+   }
+  },
+  {
+   "turn": 394,
+   "since": 100,
+   "standing": {
+    "Red": 5.88,
+    "Blue": 10.6,
+    "Gold": 4.07
+   },
+   "clans": {
+    "Red": 11,
+    "Blue": 19,
+    "Gold": 10
+   }
+  },
+  {
+   "turn": 419,
+   "since": 125,
+   "standing": {
+    "Red": 5.92,
+    "Blue": 11.52,
+    "Gold": 4.1
+   },
+   "clans": {
+    "Red": 11,
+    "Blue": 19,
+    "Gold": 10
+   }
+  },
+  {
+   "turn": 444,
+   "since": 150,
+   "standing": {
+    "Red": 5.71,
+    "Blue": 11.92,
+    "Gold": 3.96
+   },
+   "clans": {
+    "Red": 11,
+    "Blue": 22,
+    "Gold": 10
+   }
+  },
+  {
+   "turn": 469,
+   "since": 175,
+   "standing": {
+    "Red": 5.75,
+    "Blue": 11.77,
+    "Gold": 3.98
+   },
+   "clans": {
+    "Red": 11,
+    "Blue": 22,
+    "Gold": 10
+   }
+  },
+  {
+   "turn": 494,
+   "since": 200,
+   "standing": {
+    "Red": 5.68,
+    "Blue": 11.59,
+    "Gold": 3.93
+   },
+   "clans": {
+    "Red": 11,
+    "Blue": 22,
+    "Gold": 10
+   }
+  },
+  {
+   "turn": 519,
+   "since": 225,
+   "standing": {
+    "Red": 5.58,
+    "Blue": 11.45,
+    "Gold": 3.86
+   },
+   "clans": {
+    "Red": 11,
+    "Blue": 22,
+    "Gold": 10
+   }
+  },
+  {
+   "turn": 544,
+   "since": 250,
+   "standing": {
+    "Red": 5.57,
+    "Blue": 11.92,
+    "Gold": 3.85
+   },
+   "clans": {
+    "Red": 11,
+    "Blue": 23,
+    "Gold": 10
+   }
+  }
+ ],
+ "samples": {
+  "sole-unaligned:won": [
+   {
+    "turn": 296,
+    "clan": 527,
+    "home": 1355,
+    "before": null,
+    "after": 590,
+    "armies": [
+     590
+    ],
+    "scouts": [],
+    "freedBefore": null,
+    "freedAfter": null,
+    "ev": [
+     "clanJoined:Clan 527 joins Red: won by Red's army on its home"
+    ]
+   },
+   {
+    "turn": 297,
+    "clan": 119,
+    "home": 1212,
+    "before": null,
+    "after": 590,
+    "armies": [
+     590
+    ],
+    "scouts": [],
+    "freedBefore": null,
+    "freedAfter": null,
+    "ev": [
+     "clanJoined:Clan 119 joins Red: won by Red's army on its home"
+    ]
+   }
+  ],
+  "land-changed:clan-civ-same": [
+   {
+    "turn": 297,
+    "clan": 311,
+    "home": 61,
+    "before": null,
+    "after": null,
+    "armies": [],
+    "scouts": [],
+    "freedBefore": null,
+    "freedAfter": null,
+    "ev": [],
+    "landBefore": null,
+    "landAfter": 591
+   },
+   {
+    "turn": 298,
+    "clan": 236,
+    "home": 689,
+    "before": null,
+    "after": null,
+    "armies": [],
+    "scouts": [],
+    "freedBefore": null,
+    "freedAfter": null,
+    "ev": [],
+    "landBefore": null,
+    "landAfter": 592
+   },
+   {
+    "turn": 298,
+    "clan": 511,
+    "home": 123,
+    "before": null,
+    "after": null,
+    "armies": [],
+    "scouts": [],
+    "freedBefore": null,
+    "freedAfter": null,
+    "ev": [],
+    "landBefore": null,
+    "landAfter": 591
+   },
+   {
+    "turn": 300,
+    "clan": 197,
+    "home": 734,
+    "before": null,
+    "after": null,
+    "armies": [],
+    "scouts": [],
+    "freedBefore": null,
+    "freedAfter": null,
+    "ev": [],
+    "landBefore": null,
+    "landAfter": 592
+   },
+   {
+    "turn": 300,
+    "clan": 221,
+    "home": 734,
+    "before": null,
+    "after": null,
+    "armies": [],
+    "scouts": [],
+    "freedBefore": null,
+    "freedAfter": null,
+    "ev": [],
+    "landBefore": null,
+    "landAfter": 592
+   },
+   {
+    "turn": 300,
+    "clan": 615,
+    "home": 46,
+    "before": null,
+    "after": null,
+    "armies": [],
+    "scouts": [],
+    "freedBefore": null,
+    "freedAfter": null,
+    "ev": [],
+    "landBefore": null,
+    "landAfter": 591
+   }
+  ],
+  "no-army:joined(Clan 611 joins Gold)": [
+   {
+    "turn": 302,
+    "clan": 611,
+    "home": 646,
+    "before": null,
+    "after": 592,
+    "armies": [],
+    "scouts": [],
+    "freedBefore": null,
+    "freedAfter": null,
+    "ev": [
+     "clanJoined:Clan 611 joins Gold: won by Gold's gifts"
+    ]
+   }
+  ],
+  "no-army:joined(Clan 572 joins Red)": [
+   {
+    "turn": 315,
+    "clan": 572,
+    "home": 1561,
+    "before": null,
+    "after": 590,
+    "armies": [],
+    "scouts": [],
+    "freedBefore": null,
+    "freedAfter": null,
+    "ev": [
+     "clanJoined:Clan 572 joins Red: won by Red's gifts"
+    ]
+   }
+  ],
+  "no-army:joined(Clan 579 joins Red)": [
+   {
+    "turn": 319,
+    "clan": 579,
+    "home": 1504,
+    "before": null,
+    "after": 590,
+    "armies": [],
+    "scouts": [],
+    "freedBefore": null,
+    "freedAfter": null,
+    "ev": [
+     "clanJoined:Clan 579 joins Red: won by Red's gifts"
+    ]
+   }
+  ],
+  "no-army:joined(Clan 481 joins Blue)": [
+   {
+    "turn": 320,
+    "clan": 481,
+    "home": 44,
+    "before": null,
+    "after": 591,
+    "armies": [],
+    "scouts": [],
+    "freedBefore": null,
+    "freedAfter": null,
+    "ev": [
+     "clanJoined:Clan 481 joins Blue: won by Blue's gifts"
+    ]
+   }
+  ]
+ },
+ "all": [
+  {
+   "k": "sole-unaligned:won",
+   "turn": 296,
+   "clan": 527,
+   "home": 1355,
+   "before": null,
+   "after": 590,
+   "armies": [
+    590
+   ],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [
+    "clanJoined:Clan 527 joins Red: won by Red's army on its home"
+   ]
+  },
+  {
+   "k": "sole-unaligned:won",
+   "turn": 297,
+   "clan": 119,
+   "home": 1212,
+   "before": null,
+   "after": 590,
+   "armies": [
+    590
+   ],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [
+    "clanJoined:Clan 119 joins Red: won by Red's army on its home"
+   ]
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 297,
+   "clan": 311,
+   "home": 61,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 591
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 298,
+   "clan": 236,
+   "home": 689,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 592
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 298,
+   "clan": 511,
+   "home": 123,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 591
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 300,
+   "clan": 197,
+   "home": 734,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 592
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 300,
+   "clan": 221,
+   "home": 734,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 592
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 300,
+   "clan": 615,
+   "home": 46,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 591
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 301,
+   "clan": 208,
+   "home": 735,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 592
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 301,
+   "clan": 223,
+   "home": 735,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 592
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 302,
+   "clan": 214,
+   "home": 781,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [
+    "clanFarming:Clan 214 takes up fields at (-1, 0)",
+    "clanDivided:Clan 214 divides; clan 631 makes its home at (2, -4)"
+   ],
+   "landBefore": null,
+   "landAfter": 592
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 302,
+   "clan": 314,
+   "home": 116,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 591
+  },
+  {
+   "k": "no-army:joined(Clan 611 joins Gold)",
+   "turn": 302,
+   "clan": 611,
+   "home": 646,
+   "before": null,
+   "after": 592,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [
+    "clanJoined:Clan 611 joins Gold: won by Gold's gifts"
+   ]
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 303,
+   "clan": 622,
+   "home": 645,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [
+    "clanFarming:Clan 622 takes up fields at (-4, -1)"
+   ],
+   "landBefore": null,
+   "landAfter": 592
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 304,
+   "clan": 186,
+   "home": 780,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 592
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 306,
+   "clan": 599,
+   "home": 827,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 592
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 307,
+   "clan": 610,
+   "home": 828,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 592
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 307,
+   "clan": 621,
+   "home": 1450,
+   "before": 590,
+   "after": 590,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 590
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 308,
+   "clan": 656,
+   "home": 644,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [
+    "clanStarving:Clan 656 is starving"
+   ],
+   "landBefore": null,
+   "landAfter": 592
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 308,
+   "clan": 666,
+   "home": 1543,
+   "before": 590,
+   "after": 590,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 590
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 309,
+   "clan": 629,
+   "home": 826,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 592
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 310,
+   "clan": 251,
+   "home": 1390,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 590
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 310,
+   "clan": 565,
+   "home": 154,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 591
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 310,
+   "clan": 679,
+   "home": 873,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [
+    "clanStarving:Clan 679 is starving"
+   ],
+   "landBefore": null,
+   "landAfter": 592
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 311,
+   "clan": 142,
+   "home": 1597,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 590
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 312,
+   "clan": 685,
+   "home": 73,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 591
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 313,
+   "clan": 667,
+   "home": 1320,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 590
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 313,
+   "clan": 684,
+   "home": 100,
+   "before": 591,
+   "after": 591,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [
+    "clanStarving:Clan 684 is starving"
+   ],
+   "landBefore": null,
+   "landAfter": 591
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 314,
+   "clan": 572,
+   "home": 1561,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [
+    "clanStarving:Clan 572 is starving"
+   ],
+   "landBefore": null,
+   "landAfter": 590
+  },
+  {
+   "k": "no-army:joined(Clan 572 joins Red)",
+   "turn": 315,
+   "clan": 572,
+   "home": 1561,
+   "before": null,
+   "after": 590,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [
+    "clanJoined:Clan 572 joins Red: won by Red's gifts"
+   ]
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 315,
+   "clan": 664,
+   "home": 157,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 591
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 315,
+   "clan": 702,
+   "home": 1391,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 590
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 317,
+   "clan": 682,
+   "home": 1322,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 590
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 319,
+   "clan": 263,
+   "home": 205,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 591
+  },
+  {
+   "k": "no-army:joined(Clan 579 joins Red)",
+   "turn": 319,
+   "clan": 579,
+   "home": 1504,
+   "before": null,
+   "after": 590,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [
+    "clanJoined:Clan 579 joins Red: won by Red's gifts"
+   ]
+  },
+  {
+   "k": "no-army:joined(Clan 481 joins Blue)",
+   "turn": 320,
+   "clan": 481,
+   "home": 44,
+   "before": null,
+   "after": 591,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [
+    "clanJoined:Clan 481 joins Blue: won by Blue's gifts"
+   ]
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 320,
+   "clan": 737,
+   "home": 1588,
+   "before": 590,
+   "after": 590,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 590
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 321,
+   "clan": 1,
+   "home": 1532,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 590
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 321,
+   "clan": 260,
+   "home": 268,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 591
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 325,
+   "clan": 157,
+   "home": 33,
+   "before": null,
+   "after": null,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 591
+  },
+  {
+   "k": "land-changed:clan-civ-same",
+   "turn": 326,
+   "clan": 763,
+   "home": 242,
+   "before": 591,
+   "after": 591,
+   "armies": [],
+   "scouts": [],
+   "freedBefore": null,
+   "freedAfter": null,
+   "ev": [],
+   "landBefore": null,
+   "landAfter": 591
+  }
+ ]
+}

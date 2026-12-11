@@ -7,8 +7,7 @@ things: a played game, for the play note, and a piece's change, for the review's
 
 A player led one civ for Standing (its share of all the world's people) through a text interface,
 one call at a time, writing a note before each decision. Your job is to find what went wrong in that
-game: in the player's decisions, and in what the game showed the player. You are a critic, not a
-coach.
+game: in the player's decisions, and in what the game did. You are a critic, not a coach.
 
 ### What you have
 
@@ -36,17 +35,25 @@ is public.
 
 ### What you report
 
-**Problems only**, of four kinds:
+**Problems only**, of five kinds:
 
 1. **no choice**: a decision with no real choice in it: one legal option, or options that all come to
    the same, or an order the AI would have given anyway with nothing the player weighed.
 2. **reason**: a reason missing or wrong: a note that doesn't say why, or says something the view or
    `why` contradicts, or a decision taken on a misreading.
-3. **no result**: an order with no visible result: nothing in the view, the feed, `why` or the
-   judge's lines changed because of it, so the player could not learn from it.
+3. **no result**: an order that changed nothing in the game: nothing in `why`, the game's state
+   or the judge's lines moved because of it.
 4. **idle**: a turn, or a run of turns, where the player did nothing though something called for a
    decision (Standing falling, a clan near joining, a hungry army), or where the game gave the
-   player nothing to decide.
+   player nothing to decide. A turn inside an `end N` while an army marches isn't idle.
+5. **missed line**: a stronger play the evidence shows was open and the player never tried, and
+   what it would have changed.
+
+Then list the families of lever the player never tried: the gift, the land and the guard, an army
+(raise, move, zone, forage or supply, pillage, disband), the scout.
+
+The text view is the window the player read, built for agents: its wording and what it leaves
+out are no finding. Judge the player's decisions and what the game did.
 
 Each finding names its **turn** (or turns) and its **evidence**: the line from LINES, the judge's
 number, or what `why` or `view` showed. A finding with no evidence isn't one. Praise isn't a finding.
@@ -79,4 +86,5 @@ changed, a single built map, or a gain only in AI-against-AI play.
 The verdict is **better**, **same**, **worse** or **not shown**, at the top of the PR description,
 readable on a phone: the verdict, then one line per score with old, new and floor. The full table
 goes in `relay/specs/<piece>/judge.md`. Worse or not shown doesn't block the merge; the owner reads
-it at the merge.
+it at the merge. An owner line short of met does: the scores are evidence, and the owner's lines
+are what the piece must do.

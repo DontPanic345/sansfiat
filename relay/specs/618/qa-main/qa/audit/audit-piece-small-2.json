@@ -1,0 +1,50 @@
+{
+ "map": "small 2",
+ "pick": 281,
+ "turns": 200,
+ "changes": {
+  "join:army": 10,
+  "join:gift": 2,
+  "freed": 7,
+  "left:gift": 1
+ },
+ "sole_cases": {
+  "unaligned": 10,
+  "unaligned_won": 10,
+  "rival": 7,
+  "rival_freed": 7,
+  "own": 412,
+  "own_kept": 412
+ },
+ "contested_homes_with_clans": 1,
+ "contested_changes": 0,
+ "army_events_without_sole_army": 0,
+ "unexplained": [],
+ "land_joins": 0,
+ "violations": [],
+ "standing_err": 1.1102230246251565e-16,
+ "freed": {
+  "total": 7,
+  "then_won_army": 1,
+  "then_joined_gift_trade": 0,
+  "still_free_at_end": 0,
+  "retaken_by_from": 0,
+  "leaning_grew": 0
+ },
+ "scouts_on_unaligned_homes_no_army": 0,
+ "scout_wins": 0,
+ "zone_only_unaligned_homes": 0,
+ "zone_only_changes": 0,
+ "ended": 481,
+ "final_standing": {
+  "453": 0.3051,
+  "454": 0.284,
+  "455": 0.0587
+ },
+ "final_clans_by_civ": {
+  "453": 36,
+  "454": 46,
+  "455": 12,
+  "none": 72
+ }
+}

@@ -1,0 +1,392 @@
+{
+ "map": "small 2",
+ "pick": 281,
+ "turns": 200,
+ "changes": {
+  "join:land": 20,
+  "join:gift": 1,
+  "left:land": 2,
+  "civ fell": 37,
+  "join:trade": 1
+ },
+ "sole_cases": {
+  "unaligned": 24,
+  "unaligned_won": 1,
+  "rival": 31,
+  "rival_freed": 1,
+  "own": 163,
+  "own_kept": 163
+ },
+ "contested_homes_with_clans": 5,
+ "contested_changes": 0,
+ "army_events_without_sole_army": 0,
+ "unexplained": [],
+ "land_joins": 22,
+ "violations": [
+  {
+   "turn": 284,
+   "clan": 19,
+   "home": 44,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 285,
+   "clan": 19,
+   "home": 44,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 286,
+   "clan": 472,
+   "home": 286,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 453,
+   "is": 453
+  },
+  {
+   "turn": 287,
+   "clan": 472,
+   "home": 286,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 453,
+   "is": 453
+  },
+  {
+   "turn": 295,
+   "clan": 330,
+   "home": 475,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 454,
+   "is": 454
+  },
+  {
+   "turn": 296,
+   "clan": 330,
+   "home": 475,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 454,
+   "is": 454
+  },
+  {
+   "turn": 302,
+   "clan": 516,
+   "home": 256,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 453,
+   "is": 453
+  },
+  {
+   "turn": 303,
+   "clan": 493,
+   "home": 204,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 455,
+   "is": null
+  },
+  {
+   "turn": 304,
+   "clan": 493,
+   "home": 204,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 455,
+   "is": null
+  },
+  {
+   "turn": 305,
+   "clan": 89,
+   "home": 102,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 305,
+   "clan": 493,
+   "home": 204,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 454,
+   "is": null
+  },
+  {
+   "turn": 306,
+   "clan": 89,
+   "home": 102,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 309,
+   "clan": 89,
+   "home": 102,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 312,
+   "clan": 548,
+   "home": 254,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 313,
+   "clan": 560,
+   "home": 286,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 454,
+   "is": 454
+  },
+  {
+   "turn": 316,
+   "clan": 477,
+   "home": 443,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 454,
+   "is": 454
+  },
+  {
+   "turn": 316,
+   "clan": 492,
+   "home": 443,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 454,
+   "is": 454
+  },
+  {
+   "turn": 318,
+   "clan": 477,
+   "home": 443,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 454,
+   "is": 454
+  },
+  {
+   "turn": 318,
+   "clan": 492,
+   "home": 443,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 454,
+   "is": 454
+  },
+  {
+   "turn": 319,
+   "clan": 548,
+   "home": 254,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 319,
+   "clan": 554,
+   "home": 475,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 454,
+   "is": 454
+  },
+  {
+   "turn": 321,
+   "clan": 547,
+   "home": 378,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 455,
+   "is": null
+  },
+  {
+   "turn": 323,
+   "clan": 559,
+   "home": 229,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 324,
+   "clan": 559,
+   "home": 229,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 327,
+   "clan": 548,
+   "home": 254,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 328,
+   "clan": 592,
+   "home": 101,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 453,
+   "is": 453
+  },
+  {
+   "turn": 329,
+   "clan": 62,
+   "home": 195,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 453,
+   "is": 453
+  },
+  {
+   "turn": 330,
+   "clan": 62,
+   "home": 195,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 453,
+   "is": 453
+  },
+  {
+   "turn": 331,
+   "clan": 592,
+   "home": 101,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 453,
+   "is": 453
+  },
+  {
+   "turn": 332,
+   "clan": 592,
+   "home": 101,
+   "kind": "sole army on rival home, not freed",
+   "civ": 455,
+   "was": 453,
+   "is": 453
+  },
+  {
+   "turn": 335,
+   "clan": 548,
+   "home": 254,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 337,
+   "clan": 29,
+   "home": 179,
+   "kind": "sole army on rival home, not freed",
+   "civ": 453,
+   "was": 455,
+   "is": 455
+  },
+  {
+   "turn": 338,
+   "clan": 29,
+   "home": 179,
+   "kind": "sole army on rival home, not freed",
+   "civ": 453,
+   "was": 455,
+   "is": 455
+  },
+  {
+   "turn": 339,
+   "clan": 559,
+   "home": 229,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 340,
+   "clan": 559,
+   "home": 229,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 348,
+   "clan": 29,
+   "home": 179,
+   "kind": "sole army on rival home, not freed",
+   "civ": 453,
+   "was": 455,
+   "is": 455
+  },
+  {
+   "turn": 349,
+   "clan": 29,
+   "home": 179,
+   "kind": "sole army on rival home, not freed",
+   "civ": 453,
+   "was": 455,
+   "is": 455
+  },
+  {
+   "turn": 350,
+   "clan": 559,
+   "home": 229,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 351,
+   "clan": 559,
+   "home": 229,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 453,
+   "is": null
+  },
+  {
+   "turn": 359,
+   "clan": 29,
+   "home": 179,
+   "kind": "sole army on rival home, not freed",
+   "civ": 453,
+   "was": 455,
+   "is": 455
+  }
+ ],
+ "standing_err": 5.551115123125783e-17,
+ "freed": {
+  "total": 0,
+  "then_won_army": 0,
+  "then_joined_gift_trade": 0,
+  "still_free_at_end": 0,
+  "retaken_by_from": 0,
+  "leaning_grew": 0
+ },
+ "scouts_on_unaligned_homes_no_army": 0,
+ "scout_wins": 0,
+ "zone_only_unaligned_homes": 0,
+ "zone_only_changes": 0,
+ "ended": 481,
+ "final_standing": {
+  "453": 0.3696,
+  "454": 0,
+  "455": 0.0779
+ },
+ "final_clans_by_civ": {
+  "453": 45,
+  "455": 19,
+  "none": 101
+ }
+}

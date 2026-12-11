@@ -5,7 +5,7 @@
 // never merges it and files none of its ideas; the grader records the head SHA it graded.
 // `**Build:**` and `**Review:**` lines pin those steps' model, so an arm of a
 // benchmark runs the models it names whatever the spec chose; `**Spec-review:** none` and
-// `**Review:** none` drop those steps, and the piece ends at its last build or play step.
+// `**Review:** none` drop those steps, and the piece ends at its last build or QA step.
 // `**Build:** none` ends it after its spec; `**Spec:** from #<n>` builds arm #<n>'s spec from
 // that arm's branch and runs no spec; `**Ask:**` runs one session that does what the body asks.
 // Pure logic, covered by bench.test.mjs.

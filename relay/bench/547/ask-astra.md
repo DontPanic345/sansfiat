@@ -34,6 +34,8 @@ draft's appendices.
 
 **Ask:** astra high only
 
+**QA:** none
+
 **Review:** none
 
 **Design:** docs/design/clans.md, docs/design/war.md, docs/design/vision.md,
