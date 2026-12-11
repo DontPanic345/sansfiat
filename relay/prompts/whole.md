@@ -15,7 +15,7 @@ spend the same window.
 - Spend the window on what only you can do: the design, the core, the rules that have to be
   right. Hand on what a cheaper session can do from a brief (below).
 - Keep `relay/specs/<piece>/progress.md` current: the plan, and what is done.
-- Commit and push before every long run and at least every twenty minutes.
+- Commit and push before every long run and after each piece of work that stands on its own.
 - At 70%, plan the hand-on. At 85%, hand on: write a brief for each part still to build, list
   them in `steps.json` before the review, push, and finish `done`. Finish `pending` only when
   the window ends you before you can.

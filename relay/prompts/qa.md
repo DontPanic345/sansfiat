@@ -11,10 +11,10 @@ a real map, beside a control. What the builders wrote (the spec, `checks.md`, th
 `notes.md`, the evidence files) tells you where to look; your own runs decide. You write findings
 with repros, and the builds after you change the code.
 
-Work through the steps in order. Each ends on what makes it done, and the minutes beside it are its
-share of your cap. Commit and push to the branch as you go.
+Work through the steps in order; each ends on what makes it done. Commit and push to the branch as
+you go.
 
-## 1. The checklist (10 minutes)
+## 1. The checklist
 
 Your prompt holds the owner's lines, copied from the piece word for word, each with an id: `Goal`,
 each Decided line (`D1` …) and each Acceptance criteria line (`AC1` …). They are the only lines you
@@ -36,7 +36,7 @@ then:
 Done when every line has its claims, and every claim has its number, both observables and a
 proving step.
 
-## 2. Two games (5 minutes to start)
+## 2. Two games
 
 A player meets what a person meets. Two players each lead a civ for 100 turns, as helper sessions
 (the Agent or Task tool) that play while you work on, each given the player's rules below this
@@ -54,7 +54,7 @@ helper tool, play both yourself first, as the player's rules say, the feature ga
 
 Done when both games are under way, or both are played.
 
-## 3. The AI's games (30 minutes)
+## 3. The AI's games
 
 Most lines are about what the world or the AI does, and those are watched over turns on real maps.
 A built test map or a unit test shows a rule runs; a real map shows the piece does.
@@ -74,10 +74,10 @@ A built test map or a unit test shows a rule runs; a real map shows the piece do
 - Set each table beside its control: `main` on the same map and seed, or the same run with the
   piece's lever off where the CLI has one.
 
-Done when every claim has its table on two maps, beside its control. `sweep --judge` proves no
-line; a single run that takes more than five minutes needs a reason in `qa.md`.
+Done when every claim has its table on two maps, beside its control. A targeted run per map proves
+a line; `sweep --judge` proves none.
 
-## 4. The page (15 minutes)
+## 4. The page
 
 The page is the game for most players, and it runs the same engine as wasm. Build it
 (`engine/build-web.sh`) and play the piece through it:
@@ -94,7 +94,7 @@ The page is the game for most players, and it runs the same engine as wasm. Buil
 Done when you have reached each of the piece's changes through the page. Every disagreement between
 page and engine, and every error or alert `live.mjs` prints, is a bug.
 
-## 5. The hunt (the rest, keeping 15 minutes)
+## 5. The hunt
 
 Now be the game's **adversary**. Bugs anywhere in the game count, in the piece or outside it. The
 serious ones stop a player, lose their civ for nothing, or let them win for nothing.
@@ -110,7 +110,7 @@ serious ones stop a player, lose their civ for nothing, or let them win for noth
 Each bug is one line with its **repro**: the command, or the lines file and turn, that shows it on
 this branch, and whether `main` shows it too.
 
-## 6. Judge and write (15 minutes)
+## 6. Judge and write
 
 Judge each led game as the judge's play note says, with `BINARY judge GAME`. For the feature game,
 add which of the piece's changes the player reached and used, and where the view stopped them. Set

@@ -103,5 +103,5 @@ A line the game refuses prints `refused: …` and changes nothing; read why and 
   game's source code, its design documents or anything else in the repository: you play from what a
   player sees.
 - Do not print environment variables or anything about the machine. Your transcript is public.
-- You have about **45 minutes**. If time runs short, end more turns per call and keep each call's
-  orders: Standing at +100 is the score.
+- Standing at +100 is the score: reach +100, and spend your calls on the turns where an order can
+  raise it.

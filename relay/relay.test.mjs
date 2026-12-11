@@ -584,7 +584,7 @@ test("a QA session gets the piece, the owner's lines word for word, the spec's p
     assert.match(text, /Rivers run downhill/);
     assert.match(text, /Not done: the take half/);
     assert.match(text, /# QA step[\s\S]*# The player[\s\S]*# The judge/);
-    assert.match(text, /started at 2026-11-07T01:00:00Z, and the crew stops it after 90 minutes/);
+    assert.doesNotMatch(text, /minutes/);
     assert.match(sessionPrompt(p, step("qa"), files({ prompts, spec: "# Spec" })), /The spec names none/);
     assert.equal(qaPlan("# Spec\n\n## How we prove it\n\nz"), "## How we prove it\n\nz");
 });
@@ -641,9 +641,9 @@ test("a Whole line gives the piece one step, with no spec, that runs and then is
     assert.equal(pieceAction(piece(1, [], [step("whole", "closed")], { body: WHOLE })), null);
 });
 
-test("a whole step runs five hours, and starts only on a 5-hour window that is at most half used", () => {
+test("every session gets a five-hour safety net, and a whole step starts only on a 5-hour window that is at most half used", () => {
     assert.equal(capOf("whole"), 300 * 60_000);
-    assert.equal(capOf("build-1"), 90 * 60_000);
+    assert.equal(capOf("build-1"), 300 * 60_000);
     assert.equal(stopOf("whole"), WHOLE_STOP);
     assert.equal(pace({ session: 49, weekly: 0, weeklyResetsAt: resets }, day(1), stopOf("whole")).ok, true);
     const used = pace({ session: 60, weekly: 0, weeklyResetsAt: resets, sessionResetsAt: resets }, day(1), stopOf("whole"));
@@ -652,11 +652,11 @@ test("a whole step runs five hours, and starts only on a 5-hour window that is a
     assert.equal(pace({ session: 60, weekly: 0, weeklyResetsAt: resets }, day(1), stopOf("review")).ok, true);
 });
 
-test("a whole session gets the piece, its design, its cap and the whole prompt", () => {
+test("a whole session gets the piece, its design and the whole prompt, and no time", () => {
     const f = files({ prompts: { whole: "# Whole step", session: "# Every session" }, started: "2026-11-10T00:00:00.000Z", cap: 300 });
     const text = sessionPrompt(piece(4, [], [], { body: WHOLE }), step("whole", "open", { model: "opus" }), f);
     assert.match(text, /Plan and build this whole piece in this one session, then hand it to the review/);
-    assert.match(text, /stops it after 300 minutes/);
+    assert.doesNotMatch(text, /stops it after/);
     assert.match(text, /a rival/);
     assert.match(text, /Rivers run downhill/);
     assert.ok(text.indexOf("# Whole step") < text.indexOf("# Every session"));

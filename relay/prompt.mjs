@@ -6,7 +6,7 @@ import path from "node:path";
 import { MARKS, USAGE_EVERY_MIN } from "./usage-hook.mjs";
 import { REPO, readRepo } from "./base.mjs";
 import { usageLine } from "./pace.mjs";
-import { qaChoice, ownerLines, designPaths, RETRO_STEPS, stepKind, capOf, sortSteps, branchOf, specDir, pairBranches, sideOf, pairSteps, retroDir, atLevel, stepsTable } from "./steps.mjs";
+import { qaChoice, ownerLines, designPaths, RETRO_STEPS, stepKind, sortSteps, branchOf, specDir, pairBranches, sideOf, pairSteps, retroDir, atLevel, stepsTable } from "./steps.mjs";
 import { ideaList } from "./ideas.mjs";
 import { git } from "./git.mjs";
 import { baseNote, baseRef } from "./bench.mjs";
@@ -69,7 +69,7 @@ export const promptPath = (name) => (name.includes("/") ? `relay/${name}.md` : `
 // `files` holds `prompts` (name → text), `brief` and `spec` (null when missing), `design`
 // (path → text, null for a named file that doesn't exist), `designFiles` (every path in
 // docs/design/), `diffStat` (review only), `notes` (the retro's game step: the owner's notes,
-// or null), `started` and `cap` (when the session started, and the minutes it may run), `usage`
+// or null), `usage`
 // (the windows as the session starts, or null), `ideas` (the milestone's open ideas, or null) and
 // `sides` (pick only: A's and B's diff stats against the piece's branch).
 export const sessionPrompt = (piece, step, files) => {
@@ -78,9 +78,6 @@ export const sessionPrompt = (piece, step, files) => {
     // A twin is told it's the step it twins, so the two versions can't be told apart.
     const id = kind === "pick" ? step.meta.id : step.meta.of ?? step.meta.id;
     const where = retro ? `the milestone's retro files live in \`${retroDir(piece)}/\`` : `its spec lives in \`${specDir(piece)}/\``;
-    const clock = files.started
-        ? ` The session started at ${files.started}, and the crew stops it after ${files.cap} minutes: check the clock (\`date -u\`) before giving up on time.`
-        : "";
     // A vendor with no hook hears its windows once; the crew stops it at the last mark.
     const used = !files.usage
         ? ""
@@ -94,7 +91,7 @@ export const sessionPrompt = (piece, step, files) => {
     const parts = [
         `You are a Relay session for Sans Fiat, in GitHub Actions with no other context: one cold session ` +
             `doing one step of ${retro ? "retro" : "piece"} #${piece.number}, "${piece.title}". You are on its branch, ` +
-            `\`${step.meta.branch ?? branchOf(piece)}\`, and ${where}. This prompt holds how Relay works; the design and the code hold the rest.${clock}${used}${fell}`,
+            `\`${step.meta.branch ?? branchOf(piece)}\`, and ${where}. This prompt holds how Relay works; the design and the code hold the rest.${used}${fell}`,
     ];
     if (kind === "build") {
         if (!files.brief) throw new Error(`${specDir(piece)}/${id}.md is missing`);
@@ -211,8 +208,6 @@ export const stepPrompt = (piece, step, extra = {}) => {
         designFiles: fs.existsSync(designDir) ? fs.readdirSync(designDir).map((f) => `docs/design/${f}`) : [],
         diffStat: kind === "review" ? git("diff", "--stat=120", `${baseRef(piece)}...HEAD`) : "",
         notes: piece.steps.find((s) => s.meta.id === "wait")?.meta.notes ?? null,
-        started: new Date().toISOString(),
-        cap: capOf(step.meta.id) / 60_000,
         sameVendor: step.meta.sameVendor === true,
     };
     if (kind === "pick") {

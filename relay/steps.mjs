@@ -9,10 +9,9 @@ import { VENDORS } from "./vendors/index.mjs";
 
 const MAX_ATTEMPTS = 2;
 
-export const SESSION_TIMEOUT_MS = Number(process.env.RELAY_SESSION_MIN ?? 90) * 60_000;
-
-// A whole step's session runs as long as a 5-hour usage window.
-const WHOLE_TIMEOUT_MS = Number(process.env.RELAY_WHOLE_MIN ?? 300) * 60_000;
+// The crew's safety net, not a budget: a session runs as long as its work takes, up to a 5-hour
+// usage window. Prompts name no time; a step starts only in a job with this much left.
+export const SESSION_TIMEOUT_MS = Number(process.env.RELAY_SESSION_MIN ?? 300) * 60_000;
 
 export const MODELS = ["haiku", "sonnet", "opus"];
 
@@ -238,7 +237,7 @@ export const stepKind = (id) => {
 export const VERDICTS = ["review"];
 
 // How long a step's session may run, and the 5-hour usage it may start at.
-export const capOf = (id) => (stepKind(id) === "whole" ? WHOLE_TIMEOUT_MS : SESSION_TIMEOUT_MS);
+export const capOf = () => SESSION_TIMEOUT_MS;
 
 export const stopOf = (id) => (stepKind(id) === "whole" ? WHOLE_STOP : SESSION_STOP);
 
