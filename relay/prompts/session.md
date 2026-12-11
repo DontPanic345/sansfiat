@@ -33,7 +33,7 @@ runs it again on a commit it didn't change.
 
 What reaches GitHub is read by the owner, on a phone: the PR's description, a blocker, an idea.
 Write those for a person, short and finished. Everything else is below the line and goes in
-files under `relay/specs/<piece>/`: tables, sweeps, working notes, builder's notes for the next
+files under `relay/specs/<piece>/`: tables, readings, working notes, builder's notes for the next
 session (`notes.md`). Your summary and decisions are below the line too: they go to the
 sessions after you, not onto the PR.
 
@@ -106,7 +106,7 @@ that is outside your step is a `fix` for the milestone's fixes piece, or a line 
      because the design hasn't fleshed out the mechanic, and extending the design is the fix. A
      stopgap that gets the step past the block is named as a stopgap, with what it leaves undone.
    - `summary` is one paragraph for the later steps: what they build on and must know, not a
-     list of what the diff shows. Tables, maps and sweeps go in a file under
+     list of what the diff shows. Tables, maps and readings go in a file under
      `relay/specs/<piece>/`, which the summary names.
    - `decisions` are choices the piece, the design and your brief left open that the owner
      might overrule: a rule, a number or a scope line. How you built it is the diff, not a
