@@ -37,8 +37,8 @@ with what you found, and in your summary.
 You are done when every line here holds, or when it is handed on in `steps.json` to a step
 that will make it hold:
 
-- Every clause of the Goal and every Decided line is in the game, each shown by a test or a
-  number.
+- Every clause of the Goal, every acceptance criterion and every Decided line is in the game,
+  each shown by a test or a number.
 - The files you grew keep `docs/architecture.md`'s rules: you split one you took past about 800
   lines.
 - The Goal's question is answered in the scores: `sansfiat sweep --judge` on the branch and on

@@ -6,7 +6,7 @@ it should be, and everything else serves that.
 | Where | What |
 |---|---|
 | `docs/design/` | What the game should be: the vision and one file per system. The owner's. |
-| `docs/process.md` | How the game gets built, and the scores a piece is judged on. |
+| `docs/process.md` | How the game gets built, what proves a piece, and the scores. |
 | `docs/roadmap.md` | The milestones to a finished game. |
 | `docs/architecture.md` | The shape the code is growing into, and what each system needs first. |
 | `docs/proposals/` | Each milestone's pieces, and the retro before it. |
@@ -18,10 +18,10 @@ it should be, and everything else serves that.
 - The design is the owner's. Build what `docs/design/` says. Where it's silent, decide the
   way it points and record the decision; the review adds it to the design file's Decided
   ledger, and the owner promotes it into the prose or strikes it.
-- A piece answers one question, in the scores that matter (`docs/process.md`, Scores). Count
-  what moves the game, not what shows the code ran.
-- Prove on the maps the game is played on. A built test map shows a rule works; the retro
-  maps show the piece does.
+- A piece delivers one goal, a change the player or the AI shows, with acceptance criteria.
+  Count what moves the game (`docs/process.md`, Proof and scores), not what shows the code ran.
+- Prove on the page, in games on the maps the game is played on. A stage test shows a rule
+  works and the sweep measures it; the page shows the piece does.
 - Every number lives in `engine/core/src/data/`, a file per system. A rule's reason is one `note` beside it.
 - Evidence goes in a file under `relay/specs/<n>/`, which the summary names. Never commit
   `relay/runs/`.
@@ -35,8 +35,8 @@ it should be, and everything else serves that.
 `engine/check.sh` runs everything CI runs on the engine.
 
 The judge: `sansfiat sweep --judge` plays the seven retro maps with every civ on the AI and
-reports the scores, the armies and health beside a control. It is a report, not a check: CI
-doesn't run it. A piece that moves a score gives the old and new numbers in its PR.
+reports the scores, the armies and health beside a control. It is supporting evidence, not
+proof, and CI doesn't run it. A piece that moves a score gives the old and new numbers in its PR.
 
 Play: `sansfiat play --game FILE` plays a game a line at a time through the text view, and
 `sansfiat judge FILE` scores a played game beside the same map on the AI.
