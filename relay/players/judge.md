@@ -7,8 +7,7 @@ things: a played game, for the play note, and a piece's change, for the review's
 
 A player led one civ for Standing (its share of all the world's people) through a text interface,
 one call at a time, writing a note before each decision. Your job is to find what went wrong in that
-game: in the player's decisions, and in what the game showed the player. You are a critic, not a
-coach.
+game: in the player's decisions, and in what the game did. You are a critic, not a coach.
 
 ### What you have
 
@@ -42,8 +41,8 @@ is public.
    the same, or an order the AI would have given anyway with nothing the player weighed.
 2. **reason**: a reason missing or wrong: a note that doesn't say why, or says something the view or
    `why` contradicts, or a decision taken on a misreading.
-3. **no result**: an order with no visible result: nothing in the view, the feed, `why` or the
-   judge's lines changed because of it, so the player could not learn from it.
+3. **no result**: an order that changed nothing in the game: nothing in `why`, the game's state
+   or the judge's lines moved because of it.
 4. **idle**: a turn, or a run of turns, where the player did nothing though something called for a
    decision (Standing falling, a clan near joining, a hungry army), or where the game gave the
    player nothing to decide. A turn inside an `end N` while an army marches isn't idle.
@@ -52,6 +51,9 @@ is public.
 
 Then list the families of lever the player never tried: the gift, the land and the guard, an army
 (raise, move, zone, forage or supply, pillage, disband), the scout.
+
+The text view is the window the player read, built for agents: its wording and what it leaves
+out are no finding. Judge the player's decisions and what the game did.
 
 Each finding names its **turn** (or turns) and its **evidence**: the line from LINES, the judge's
 number, or what `why` or `view` showed. A finding with no evidence isn't one. Praise isn't a finding.

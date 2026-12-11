@@ -12,7 +12,7 @@ in one of two shapes:
 - **Stepped**: **spec** plans the piece (a spec, a brief for each build, and `steps.json`);
   **spec-review** checks the plan by running things and fixes it; **build-1** to **build-n**
   each build what their brief says; **qa** gives a verdict on each of the owner's lines and hunts
-  for bugs through the text view, the engine and the page; **review** reviews the whole piece,
+  for what the engine and the game do wrong; **review** reviews the whole piece,
   gives each owner line its own verdict and the merge verdict. A piece with a `Twin:`
   line runs its spec twice from the same commit on two branches, and a **pick** lands one version
   or parts of both before spec-review.

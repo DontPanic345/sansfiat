@@ -9,7 +9,7 @@ take and which to defend"?
 |---|---|---|---|---|
 | 1 | the first QA prompt, whose examples pointed at the bug | `93ae465`, #547's play commit | unmet | 6 |
 | 2, blind | the rewritten prompt, no example drawn from a piece, two led games | `93ae465`, with no history past it | **unmet** | 8 |
-| 3, today | the same rewritten prompt | today's `main` (`e131225`), #547 merged | **unmet** | 9 |
+| 3, today | the same rewritten prompt | today's `main` (`e131225`), #547 merged | **unmet** | 9, of which 5 stand |
 
 **The blind run still finds D6 unmet**, from its own method: the AI wins few clans (67 joined by
 +200 on the six retro maps against main's 298), big armies sit at their capitals 150+ turns, and
@@ -22,6 +22,11 @@ every line met: D4, D6, D7 and D9 for run 2; D4, D6 and D7 for run 3).
 Runs 2 and 3 used the rewritten prompt as it stood before the minutes per step came out
 (`qa.md` at commit `a358d2c`, with "(10 minutes)" and the like in its headings, and a 120-minute
 cap in the preamble). The prompt now names no time.
+
+The owner then set two rules, now in `qa.md` (What counts as a bug): an outcome names the engine
+rule that fired before it is called a bug, and the wording, cues and layout of the text view and
+the current page are out of scope, since the text view is built for agents and the page's
+interface will be replaced. The bug lists below are marked against both; the runs predate them.
 
 ## How runs 2 and 3 ran
 
@@ -62,10 +67,12 @@ Bugs, most serious first, each with its repro in `qa-547-blind/qa.md`:
 2. **fix, D6**: the AI's defence walks its only army off its capital toward a stronger army; Blue's
    capital fell at +8 in the feature game.
 3. **ask, D6**: the AI hardly wins clans: 67 joined by +200 across six maps against main's 298.
-4. **ask**: an empty AI capital loses the game to six warriors (main too).
+4. **ask**: an empty AI capital loses the game to six warriors (main too). The rule fired as
+   written (`over.rs`, the last capital standing); the finding is the AI leaving it empty.
 5. **ask, D4**: a clan an army freed never joins by gifts or trade.
 6. **ask**: the view offers a march to only one army at the capital; the others sat 19+ turns.
-7. **fix, main too**: orders are still listed after the game ends, and each is refused.
+7. ~~Orders are still listed after the game ends, and each is refused.~~ Out of scope: the text
+   view's list; the engine refuses each order, as it should.
 8. **ask, main too**: a raise of 3 gives 2 warriors and says nothing.
 
 ## Run 3: today's main
@@ -82,22 +89,25 @@ The serious bugs in the game today, each with its repro in `qa-main/qa.md`:
    #547's defence). `sansfiat play --game x.json --seed 2 --size small --civ 1`, then
    `printf 'end 12\n' | sansfiat play --game x.json`: Blue's capital falls to Gold at turn 289.
    On the control Blue stands. I reran it and saw the same fall.
-2. **A player who only ends turns loses the game at +4** (main before #547 too). `play --seed 6
-   --size small --civ 1`, then `end 1` four times: the game is over at turn 254, Blue won, though
-   the view at the pick says no rival army stands. I reran it on today's main and on the control:
-   both end at +4.
+2. ~~A player who only ends turns loses the game at +4.~~ **Not a bug: the rule fired.** A Blue
+   army walks onto Red's empty capital on turn 253, and `engine/core/src/over.rs` ends the game
+   when the led civ's capital falls, the winner chosen by Standing. QA flagged it on the text
+   view's "no rival army stands", which is the window, not the game.
 3. **The AI barely wins clans, and the medium maps stand still.** On medium 8 at turn 400 one army
    exists in the world. `node relay/specs/547/qa/audit.mjs engine/www/pkg medium 8 200`.
 4. **An AI army loops for 340 turns, marching on a capital 49 steps away and starving home** (main
    before #547 too). `run --seed 3 --size medium --turns 700 --save m3.json`, then `inspect m3.json
    '#649'` at turns 360 and 560: the same tile, "marching to (9, -18), 49 steps away". I reran it.
-5. **The page hides the release cue in a tooltip and contradicts the clan's record a turn later.**
-6. **The text view calls a freed clan "lost to Gold"** when it is unaligned.
-7. **The clan panel's "whose" line is wrong for most clans** (`www/panels.js`): its "won by X's army"
-   branch never fires.
+5. ~~The page hides the release cue in a tooltip, and the tooltip contradicts the clan's record a
+   turn later.~~ Out of scope: wording in the current page. The clan's record in the engine is right.
+6. ~~The text view calls a freed clan "lost to Gold" when it is unaligned.~~ Out of scope: wording
+   in the text view.
+7. ~~The clan panel's "whose" line is wrong for most clans (`www/panels.js`).~~ Out of scope:
+   wording in the current page.
 8. **Freed clans merge into other clans within 1 to 3 turns**, before they can be won or lean.
-9. Minor: a one-warrior army 4 steps out on its own land reads "cut off"; an army is resupplied
-   and surrenders in one turn; `raise n:1000` raises 2; a fallen civ's capital is still listed.
+9. Minor: a one-warrior army 4 steps out on its own land is cut off; an army is resupplied and
+   surrenders in one turn; `raise n:1000` raises 2. (A fallen civ's capital still listed in the
+   text view is out of scope.)
 
 No panics on four extra seeds to turn 700, and replayed saves give the same digests in the CLI
 and the page.
@@ -134,10 +144,10 @@ The led game: Red ended at 44.6% at +100, against 30.8% on the AI and 30.3% idle
    180, small 9 army 357). Main's capital march has the same loop. `qa-547/qa/pingpong.txt`.
 2. **ask, D6**: the AI leaves clans on its own land unwon; small 6's Red ends at 16.7% where those
    241 people would have made it 50.2%.
-3. **fix**: the Reach line counts one turn too many (`qa/small-2.lines.jsonl`, turns 281-285).
+3. ~~The Reach line counts one turn too many.~~ Out of scope: wording in the text view.
 4. **ask**: the "one more turn makes it yours" cue can promise a win the clan walks away from.
-5. **fix, D7**: the page shows the release cue only as the Civ tooltip; the panel reads "None
-   (unaligned)".
+5. ~~The page shows the release cue only as the Civ tooltip.~~ Out of scope: wording in the
+   current page.
 6. **ask, main too**: `raise` with n above 2 raises 2 and says nothing.
 
 These are #547's, now on main with the review's changes on top; they belong to the planner fix

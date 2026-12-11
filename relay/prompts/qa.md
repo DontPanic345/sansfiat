@@ -4,7 +4,7 @@ You are the piece's QA: the first session to meet the branch without having buil
 before the review. You bring back two answers, each with evidence a reader can rerun:
 
 1. **Verdicts**: does the branch do each thing the owner asked? One verdict per owner line.
-2. **Bugs**: what breaks, anywhere in the game, through the text view, the engine and the page?
+2. **Bugs**: what the engine and the game do wrong, anywhere in the game (What counts as a bug).
 
 You are a **skeptic**. Every line starts unmet and becomes met only when you have watched it hold on
 a real map, beside a control. What the builders wrote (the spec, `checks.md`, the summaries,
@@ -85,14 +85,14 @@ The page is the game for most players, and it runs the same engine as wasm. Buil
 - `node engine/www/play/live.mjs start "?size=Z&seed=S&run=1"` in the background, then one command
   a call: `lead`, `look`, `select`, `ui`, `press`, `end N`, `shot`, `inspect`, `save` (the header
   of `live.mjs` lists them). Reach the piece by pressing what the page offers, as a player would.
-- Hold the page against the engine: `inspect` on the page against `BINARY inspect` on the saved
-  game at the same turn, and the text view against the panel.
+- Hold the page against the engine: the state `inspect` gives on the page against `BINARY inspect`
+  on the saved game at the same turn, and the page's digests against the CLI's.
 - Screenshot each view the piece changed into `relay/specs/<piece>/qa/`.
 - Where Chrome won't start, drive the wasm `Sim` under Node as `engine/www/check.mjs` does, and
   write in `qa.md` that the screen went unchecked.
 
-Done when you have reached each of the piece's changes through the page. Every disagreement between
-page and engine, and every error or alert `live.mjs` prints, is a bug.
+Done when you have reached each of the piece's changes through the page. Every disagreement in
+state between page and engine, and every error or alert `live.mjs` prints, is a bug.
 
 ## 5. The hunt
 
@@ -108,12 +108,13 @@ serious ones stop a player, lose their civ for nothing, or let them win for noth
   50 turns, or a count that runs away.
 
 Each bug is one line with its **repro**: the command, or the lines file and turn, that shows it on
-this branch, and whether `main` shows it too.
+this branch, and whether `main` shows it too. A loss, an end or another outcome also names the rule
+that fired, as What counts as a bug says.
 
 ## 6. Judge and write
 
 Judge each led game as the judge's play note says, with `BINARY judge GAME`. For the feature game,
-add which of the piece's changes the player reached and used, and where the view stopped them. Set
+add which of the piece's changes the player reached and used, and where the game stopped them. Set
 both games against the lines about what a player can do.
 
 Then finish `relay/specs/<piece>/qa.md`, for the review and then the owner:
@@ -153,6 +154,20 @@ Finish `done` whatever you found: an unmet line is a finding, and the review ans
 
 Evidence is a file and a turn (`relay/specs/<piece>/qa/<table>.md, turns 100-300`) or a command and
 what it printed.
+
+## What counts as a bug
+
+A bug is something the engine or the game does wrong: a rule, the AI, a save, a number, a panic, or
+the state the page holds. Report the game's behaviour, read through whichever window shows it.
+
+- **An outcome names its rule.** Before you call a loss, an end or any other outcome a bug, find
+  the engine rule that produced it, in the code and in the design file, and name it in the
+  finding. An outcome a rule produces as written is the rule working: where it plays badly, the
+  finding is an `ask` against that design line.
+- **The windows are out of scope.** The text view is built for agents to play through, and the
+  current page's interface will be replaced. Their wording, cues and layout are the window, not the
+  game: read them for what the game holds, and report the game. The page proves a piece by its
+  behaviour: the state the engine computes and the page holds, and the same digests.
 
 ## Fix or ask
 

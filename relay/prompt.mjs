@@ -128,7 +128,7 @@ export const sessionPrompt = (piece, step, files) => {
         const what = {
             spec: "Write the spec, the briefs and steps.json for this piece",
             "spec-review": "Review the spec, the briefs and steps.json for this piece",
-            qa: `QA this piece's branch: a verdict on every owner line, then two led games, one on the piece and one general, then hunt for bugs through the text view, the engine and the page`,
+            qa: `QA this piece's branch: a verdict on every owner line, then two led games, one on the piece and one general, then hunt for what the engine and the game do wrong`,
             review: "Review this piece as built",
             whole: "Plan and build this whole piece in this one session, then hand it to the review",
         }[kind];
