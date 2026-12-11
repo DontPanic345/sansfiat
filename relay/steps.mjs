@@ -81,6 +81,10 @@ export const specChoice = (body) => readChoice(pieceField(body, "Spec"));
 
 export const specReviewChoice = (body) => readChoice(pieceField(body, "Spec-review"));
 
+// A benchmark (a `Base:` line) whose `Spec-review:` or `Review:` line says `none` runs without that
+// step: the benchmark's grader judges its builds. Any other piece keeps both.
+export const drops = (body, field) => Boolean(pieceField(body, "Base")) && /^\s*none\b/i.test(pieceField(body, field) ?? "");
+
 // `**QA:** opus high, two seeds`: the QA step's model, at medium unless the line names an effort,
 // and how many seeds it plays. An older piece's `**Play:**` line stands in for it. A piece with
 // neither line gets QA on Opus medium; `none` skips it.
@@ -396,7 +400,7 @@ export const holdReason = (piece) => {
     if (piece.before?.length) return `after the milestone's other pieces (${piece.before.map((n) => `#${n}`).join(", ")})`;
     if (piece.steps.length === 0 && !isRetro(piece) && !wholeChoice(piece.body)) {
         if (!specChoice(piece.body)) return "the body has no `Spec:` model and effort";
-        if (!specReviewChoice(piece.body)) return "the body has no `Spec-review:` model and effort";
+        if (!specReviewChoice(piece.body) && !drops(piece.body, "Spec-review")) return "the body has no `Spec-review:` model and effort";
     }
     return null;
 };

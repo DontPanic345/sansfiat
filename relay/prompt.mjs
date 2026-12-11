@@ -9,6 +9,7 @@ import { usageLine } from "./pace.mjs";
 import { qaChoice, ownerLines, designPaths, RETRO_STEPS, stepKind, capOf, sortSteps, branchOf, specDir, pairBranches, sideOf, pairSteps, retroDir, atLevel, stepsTable } from "./steps.mjs";
 import { ideaList } from "./ideas.mjs";
 import { git } from "./git.mjs";
+import { baseNote, baseRef } from "./bench.mjs";
 
 // A finished step's summary and decisions, as later steps see them. The spec's and
 // spec-review's decisions are in spec.md, so only their summaries come here.
@@ -137,6 +138,8 @@ export const sessionPrompt = (piece, step, files) => {
         parts.push(`# Your step: #${piece.number} ${id}\n\n${what}, as agreed with the owner. The piece:`);
         parts.push(atLevel(`# The piece\n\n${piece.body.trim()}`));
     }
+    const bench = baseNote(piece);
+    if (bench) parts.push(bench);
     const lines = ownerLines(piece.body);
     if (["qa", "review"].includes(kind) && lines.length) {
         const how =
@@ -170,7 +173,7 @@ export const sessionPrompt = (piece, step, files) => {
         parts.push(`# The design\n\n${builds}${rest}`);
     }
     if (kind === "review") {
-        parts.push(`# The diff to review\n\nThe piece's changes against \`main\`:\n\n\`\`\`\n${(files.diffStat ?? "").trim()}\n\`\`\``);
+        parts.push(`# The diff to review\n\nThe piece's changes against \`${baseRef(piece).replace("origin/", "")}\`:\n\n\`\`\`\n${(files.diffStat ?? "").trim()}\n\`\`\``);
         if (files.spec) parts.push(`# The whole spec\n\n${atLevel(files.spec.trim())}`);
         parts.push(`# The steps\n\nPut this table in the PR description under the judge's block. The crew rewrites it with your own row after you finish:\n\n${stepsTable(piece.steps)}`);
     }
@@ -206,7 +209,7 @@ export const stepPrompt = (piece, step, extra = {}) => {
         spec: readRepo(`${specDir(piece)}/spec.md`),
         design: Object.fromEntries(designPaths(piece.body).map((f) => [f, readRepo(f)])),
         designFiles: fs.existsSync(designDir) ? fs.readdirSync(designDir).map((f) => `docs/design/${f}`) : [],
-        diffStat: kind === "review" ? git("diff", "--stat=120", "origin/main...HEAD") : "",
+        diffStat: kind === "review" ? git("diff", "--stat=120", `${baseRef(piece)}...HEAD`) : "",
         notes: piece.steps.find((s) => s.meta.id === "wait")?.meta.notes ?? null,
         started: new Date().toISOString(),
         cap: capOf(step.meta.id) / 60_000,
