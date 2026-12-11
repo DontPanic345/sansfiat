@@ -7,12 +7,13 @@ Relay builds it as a run of steps, each a cold session like you, on the piece's 
 in one of two shapes:
 
 - **Whole**, when the piece has a `Whole:` line: one session, **whole**, plans and builds the
-  piece. It ends the piece itself, or hands on to **build**, **play** and **review** steps it
+  piece. It ends the piece itself, or hands on to **build**, **qa** and **review** steps it
   writes into `steps.json`.
 - **Stepped**: **spec** plans the piece (a spec, a brief for each build, and `steps.json`);
   **spec-review** checks the plan by running things and fixes it; **build-1** to **build-n**
-  each build what their brief says; **play**, when the piece's `Play:` line names a model, plays
-  the branch; **review** reviews the whole piece and gives the verdict. A piece with a `Twin:`
+  each build what their brief says; **qa** gives a verdict on each of the owner's lines and hunts
+  for bugs through the text view, the engine and the page; **review** reviews the whole piece,
+  gives each owner line its own verdict and the merge verdict. A piece with a `Twin:`
   line runs its spec twice from the same commit on two branches, and a **pick** lands one version
   or parts of both before spec-review.
 
@@ -53,7 +54,7 @@ player would notice. Most sessions have none, and three is many.
 - What you'd tell the next builder (a slow function, a test to tidy, a file to split) is a line
   in `relay/specs/<piece>/notes.md`.
 - What breaks a line the design already fixes is a `fix`: it names the line, has a repro, and
-  fits one Ford build with nothing new (`play.md` says it in full).
+  fits one Ford build with nothing new (`qa.md` says it in full).
 
 The crew puts a `fix` on the milestone's fixes piece and an idea on the milestone's one ideas
 issue. A designer's prompt lists the open ideas: it takes the obvious ones into its piece and
@@ -111,8 +112,10 @@ that is outside your step is a `fix` for the milestone's fixes piece, or a line 
    - `decisions` are choices the piece, the design and your brief left open that the owner
      might overrule: a rule, a number or a scope line. How you built it is the diff, not a
      decision. A build that follows its brief has none.
-   - `ideas` each have a `title`, a `body` and a `class`; a `fix` also has a `repro`. The play step
+   - `ideas` each have a `title`, a `body` and a `class`; a `fix` also has a `repro`. The QA step
      puts its findings under `findings` in the same form.
+   - QA and the review add `checks`: a verdict on each owner line (`id`, `verdict`, `evidence`),
+     as `qa.md` says. Without one for every line the step isn't done.
    - `took` names the open ideas this step built, by title.
    - The review adds `"merge": true` or `false`: without it the step isn't done. A whole step
      gives no verdict: it is done when its `steps.json` hands on to the review.

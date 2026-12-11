@@ -1,0 +1,14 @@
++15 civ 744 army 755 4.0p at 1150 [other]: 293: its pack is low and the land here is bare: it marches home
++30 civ 744 army 755 4.0p at 1068 [capital]: 306: marches on Gold's capital at (-16, 16): it outweighs it
++45 civ 744 army 755 4.0p at 1184 [other]: 322: its pack is low and the land here is bare: it marches home
++60 civ 744 army 755 4.0p at 845 [capital]: 336: marches on Gold's capital at (-16, 16): it outweighs it
++75 civ 744 army 755 2.0p at 1189 [other]: 352: hungry: it marches home
++90 civ 744 army 755 4.0p at 1186 [capital]: 369: marches on Gold's capital at (-16, 16): it outweighs it
++105 civ 744 army 755 4.0p at 845 [capital]: 380: marches on Gold's capital at (-16, 16): it outweighs it
++120 civ 744 army 755 2.0p at 1226 [other]: 399: its pack is low and the land here is bare: it marches home
++135 civ 744 army 755 4.0p at 1227 [capital]: 413: marches on Gold's capital at (-16, 16): it outweighs it
++150 civ 744 army 755 3.0p at 1025 [other]: 429: hungry: it marches home
++165 civ 744 army 755 3.0p at 1185 [other]: 443: its pack is low and the land here is bare: it marches home
++180 civ 744 army 755 4.0p at 1068 [capital]: 457: marches on Gold's capital at (-16, 16): it outweighs it
++195 civ 744 army 755 2.0p at 1189 [other]: 473: hungry: it marches home
+by civ and intent: {(744, 'capital'): 6, (744, 'other'): 7}

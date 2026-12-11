@@ -6,7 +6,7 @@ import path from "node:path";
 import { MARKS, USAGE_EVERY_MIN } from "./usage-hook.mjs";
 import { REPO, readRepo } from "./base.mjs";
 import { usageLine } from "./pace.mjs";
-import { playChoice, designPaths, RETRO_STEPS, stepKind, capOf, sortSteps, branchOf, specDir, pairBranches, sideOf, pairSteps, retroDir, atLevel, stepsTable } from "./steps.mjs";
+import { qaChoice, ownerLines, designPaths, RETRO_STEPS, stepKind, capOf, sortSteps, branchOf, specDir, pairBranches, sideOf, pairSteps, retroDir, atLevel, stepsTable } from "./steps.mjs";
 import { ideaList } from "./ideas.mjs";
 import { git } from "./git.mjs";
 
@@ -25,7 +25,9 @@ export const PROMPTS_FOR = {
     "spec-review": ["spec-review", "spec"],
     build: ["build"],
     pick: ["pick"],
+    // The retro's check plays main as the old play step did; a piece's QA step replaces it.
     play: ["play", "players/player", "players/judge"],
+    qa: ["qa", "players/player", "players/judge"],
     review: ["review", "players/judge"],
     whole: ["whole"],
     retro: ["retro"],
@@ -33,6 +35,20 @@ export const PROMPTS_FOR = {
 
 // A step's prompt files: the retro's play check plays as a play step does.
 export const promptsFor = (id) => (id === "check" ? [...PROMPTS_FOR.retro, ...PROMPTS_FOR.play] : PROMPTS_FOR[stepKind(id)]);
+
+// The owner's lines as a checklist, word for word, for QA and the review.
+export const linesList = (lines) => lines.map((l) => `- **${l.id}**: ${l.text}`).join("\n");
+
+// A spec's section that plans play or QA, or null: the plan QA follows.
+export const qaPlan = (spec) => {
+    if (!spec) return null;
+    const sections = spec.split(/^(?=#{2,3} )/m).filter((x) => /^#{2,3} .*\b(play|qa|proof|prove|check)/i.test(x));
+    return sections.length ? sections.join("\n").trim() : null;
+};
+
+// QA's verdicts, as the review reads them.
+export const verdictTable = (checks) =>
+    ["| Line | QA's verdict | Evidence |", "|---|---|---|", ...(checks ?? []).map((c) => `| ${c.id} | ${c.verdict} | ${String(c.evidence ?? "").replaceAll("|", "\\|").replaceAll("\n", " ")} |`)].join("\n");
 
 // `retro.md` as one retro step reads it: the shared sections and that step's own.
 export const retroFor = (md, id) =>
@@ -114,12 +130,28 @@ export const sessionPrompt = (piece, step, files) => {
         const what = {
             spec: "Write the spec, the briefs and steps.json for this piece",
             "spec-review": "Review the spec, the briefs and steps.json for this piece",
-            play: `Play this piece's branch and write its play note, on ${playChoice(piece.body)?.seeds ?? 1} seed${(playChoice(piece.body)?.seeds ?? 1) > 1 ? "s" : ""}`,
+            qa: `QA this piece's branch: a verdict on every owner line, then hunt for bugs through the text view, the engine and the page, leading a civ on ${qaChoice(piece.body)?.seeds ?? 1} seed${(qaChoice(piece.body)?.seeds ?? 1) > 1 ? "s" : ""}`,
             review: "Review this piece as built",
             whole: "Plan and build this whole piece in this one session, then hand it to the review",
         }[kind];
         parts.push(`# Your step: #${piece.number} ${id}\n\n${what}, as agreed with the owner. The piece:`);
         parts.push(atLevel(`# The piece\n\n${piece.body.trim()}`));
+    }
+    const lines = ownerLines(piece.body);
+    if (["qa", "review"].includes(kind) && lines.length) {
+        const how =
+            kind === "qa"
+                ? "Copied by the crew from the piece, word for word. Give each one a verdict in `result.json` under `checks`, as the QA step below says. A spec, brief or summary that words a line differently doesn't change it: the line here is the one you check."
+                : "Copied by the crew from the piece, word for word. Give each one a verdict in `result.json` under `checks`, as QA did. The crew merges on `\"merge\": true` only when every line is met; a line QA found short of met is met only with `fixed`, the commit after QA's that fixed it.";
+        parts.push(`# The owner's lines\n\n${how}\n\n${linesList(lines)}`);
+    }
+    if (kind === "qa") {
+        const plan = qaPlan(files.spec);
+        parts.push(plan ? `# The spec's plan for play and proof\n\nA plan, not the lines: where it words a line differently, the owner's line holds.\n\n${atLevel(plan, 2)}` : "# The spec's plan for play and proof\n\nThe spec names none: choose the maps and checks yourself.");
+    }
+    if (kind === "review") {
+        const qa = piece.steps.find((s) => ["qa", "play"].includes(s.meta.id) && Array.isArray(s.meta.checks));
+        if (qa) parts.push(`# QA's verdicts\n\n${verdictTable(qa.meta.checks)}`);
     }
     if (step.meta.note) parts.push(`# The last attempt didn't finish\n\nPick up from here.\n\n${step.meta.note}`);
     if (step.meta.reply) {
@@ -128,7 +160,7 @@ export const sessionPrompt = (piece, step, files) => {
                 `\`${id}\`, only: a later step is another session's, even if the reply says to carry on.\n\n"""${step.meta.reply}"""`,
         );
     }
-    if (!["build", "play", "retro"].includes(kind)) {
+    if (!["build", "retro"].includes(kind)) {
         const named = Object.entries(files.design ?? {});
         const builds = named.length
             ? named.map(([f, text]) => `## \`${f}\`\n\n${text ? atLevel(text.trim(), 3) : "That file doesn't exist yet."}`).join("\n\n")
@@ -142,16 +174,17 @@ export const sessionPrompt = (piece, step, files) => {
         if (files.spec) parts.push(`# The whole spec\n\n${atLevel(files.spec.trim())}`);
         parts.push(`# The steps\n\nPut this table in the PR description under the judge's block. The crew rewrites it with your own row after you finish:\n\n${stepsTable(piece.steps)}`);
     }
-    if (["spec", "whole", "play"].includes(kind) && files.ideas) {
+    if (["spec", "whole", "qa"].includes(kind) && files.ideas) {
         const what =
-            kind === "play"
+            kind === "qa"
                 ? "Sessions before you noticed these. A finding that repeats an open line adds nothing: leave it out. A ticked line was taken by a piece: if what it names still happens, say so in a finding that quotes its title and says what you saw."
                 : "Sessions before you noticed these. Take into this piece each one that is obvious to do within its goal, and name its title under `took` in `result.json`.";
-        parts.push(`# The milestone's ${kind === "play" ? "" : "open "}ideas\n\n${what}\n\n${files.ideas}`);
+        parts.push(`# The milestone's ${kind === "qa" ? "" : "open "}ideas\n\n${what}\n\n${files.ideas}`);
     }
-    // The player plays as a player: the piece says what is new, and how it was built isn't its to know.
-    // The two versions of a twinned spec stay apart; the pick's summary says what landed.
-    const done = kind === "play" ? [] : sortSteps(piece.steps).filter((s) => s.state === "closed" && s.meta.summary && !s.meta.branch);
+    // QA reads every step's summary: a build that put a line off says so there. Its player, a
+    // helper, is given none of it. The two versions of a twinned spec stay apart; the pick's summary
+    // says what landed.
+    const done = sortSteps(piece.steps).filter((s) => s.state === "closed" && s.meta.summary && !s.meta.branch);
     if (done.length) parts.push(`# This piece so far\n\n${done.map(soFar).join("\n")}`);
     for (const name of [...promptsFor(step.meta.id), "session"]) {
         const text = name === "retro" && files.prompts[name] ? retroFor(files.prompts[name], id) : files.prompts[name];
