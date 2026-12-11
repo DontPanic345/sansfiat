@@ -50,9 +50,9 @@ at the turns that show it, beside a control on the same map and seed. A stage te
 works, not that the piece did.
 
 `sansfiat sweep --judge` is supporting evidence of health: the pre-game ends, nothing panics,
-the digests hold. No build runs it; the review may run it once. A sweep's totals never stand in
-for a line's check, since a total moves for many reasons, and a line no check can meet is a
-blocker, not a number to read around.
+the digests hold. Only an assistant step runs it (A step's runs, below), and the review may
+run it once. A sweep's totals never stand in for a line's check, since a total moves for many
+reasons, and a line no check can meet is a blocker, not a number to read around.
 
 What the review must play or measure goes in `checks.md` and the spec: the review reads them,
 not `steps.json`.
@@ -216,9 +216,11 @@ A test a build adds runs in seconds. A check that needs a game on a retro map is
 script or a short `sansfiat` run whose readings go in a file, run once by the step that owns
 the line, not a test every later session and every CI run pays for.
 
-A brief holds at most one run over a few minutes, and names it and its file. Measuring more
-than that is a step of its own: a build that both builds and runs long games runs out of time
-for one of them. No brief asks for a sweep.
+The `canvas`, `clay` and `glaze` steps hold the hard work and none of the tedium: their briefs
+ask for no long runs and no sweep. Long runs, such as games across the retro maps, readings
+over many turns or a sweep, are the assistant steps' job: a `ford`, `easel` or `kiln` by the
+ladder, which may hold as many as the piece needs, each named in its brief with its file. Where
+a canvas, clay or glaze needs a reading, an assistant step before or after it takes it.
 
 ## steps.json
 

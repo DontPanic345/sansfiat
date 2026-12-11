@@ -19,7 +19,8 @@ Then look for what the designer didn't consider:
 - a number that can't pass on the real maps
 - a proof that runs only on a built map, or never on the page
 - a brief that fixes what its build should find by measuring
-- a brief that holds more than one run over a few minutes, or asks for a sweep
+- a `canvas`, `clay` or `glaze` brief that holds a long run or a sweep, which belong to an
+  assistant step
 - a step not worth its own session
 - a shape that doesn't fit the piece, or a score that doesn't fit its part
 
