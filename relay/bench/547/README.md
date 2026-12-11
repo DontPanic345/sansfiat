@@ -8,7 +8,7 @@ reads what the build does in the game, never how it is written.
 
 | File | What |
 |---|---|
-| `issue.md` | The benchmark issue, one per arm and repeat |
+| `issue.md` | The benchmark issue, one per arm |
 | `probe.rs` | An example that plays one all-AI game and prints a JSON line a turn from the pick |
 | `grade.py`, `checks.json` | Score the probe's games on the seven retro maps against the owner's lines |
 | `rubric.md` | The page checks, which grade each line, and how the readings support them |
@@ -80,14 +80,14 @@ builds, and **W**, one whole Opus medium session with no steps.
 
 ## Runs, in stages
 
-1. **References**, one run each of R-O and R-A (2 runs). Then the Astra rubric draft, the
-   reconciliation and the frozen grader. If neither reference passes the planner line, the
-   grader's planner thresholds are the question, and the owner hears before stage 2.
-2. **One of each core arm**, A to D (4 runs), graded.
-3. **Two more repeats** of each core arm (8 runs), so each arm's spread is known. Stage 3 can be
-   cut to the arms whose stage-2 grades sit close.
+One run per arm: repeats cost more than they tell.
 
-That is 14 runs in all, 6 before the owner sees a first comparison.
+1. **References**, R-O and R-A (2 runs). Then the Astra rubric draft, the reconciliation and
+   the frozen grader. If neither reference passes the planner line, the grader's planner
+   thresholds are the question, and the owner hears before stage 2.
+2. **The core arms**, A to D (4 runs), graded.
+
+That is 6 runs in all. E and W can follow as one run each if the core four leave it open.
 
 ## What a run costs, and what is measured
 
@@ -105,16 +105,15 @@ used, and the attempts. #547's own run cost about $13 list, took about 4.3 hours
 | D | 3 (spec, builds, play) | none |
 
 The Claude estimate scales #547's points by each step's price; the Codex side is unmeasured
-until the first run. Stage 1 comes to about 8 Claude week points, stage 2 to about 10 and stage
-3 to about 20: about 38 for all 14 runs. Grading adds about 1 to 2 points a build for the page
+until the first run. Stage 1 comes to about 8 Claude week points and stage 2 to about 10: about
+18 for all 6 runs. Grading adds about 1 to 2 points a build for the page
 session, and the rest of the grader runs on CI's time.
 
 ## The decision
 
-An arm's quality is its lines met (met 2, partly 1), averaged over its repeats, with its spread.
-The hypothesis holds if arm A's quality is within the spread of the best arm's and A costs less
-than every arm that reaches it. It fails if a cheaper arm (B or D) does as well, or if only Opus
-or Astra builds pass the planner line.
+An arm's quality is its lines met (met 2, partly 1) on its one run. The hypothesis holds if arm
+A meets as many lines as the best arm and costs less than every arm that does. It fails if a
+cheaper arm (B or D) does as well, or if only Opus or Astra builds pass the planner line.
 
 Each graded build is recorded by its head SHA in `results.md`; runs aren't merged and their
 branches needn't be kept.

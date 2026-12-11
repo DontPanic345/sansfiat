@@ -1,7 +1,7 @@
-# The #547 benchmark issue, one per arm and repeat
+# The #547 benchmark issue, one per arm
 
 Each arm's run is a `kind:piece` issue in the Benchmarks milestone with this body. Only the
-title's arm and repeat, and the `Spec` and `Build` lines, change between arms. No arm runs a
+title's arm, and the `Spec` and `Build` lines, change between arms. No arm runs a
 spec-review or a review: the fixed grader judges every build. The
 Goal, Acceptance criteria and Decided lines are #547's, in the shape of the issue template
 (#623): what the player and the AI do differently, then what is true when it's done. The
@@ -9,7 +9,7 @@ Decided lines are #547's word for word, less its last, which asked the review to
 doubt and Standing beside main's in the PR: no arm runs a review, and the grader reads the
 judge's numbers itself.
 
-Title: `Bench #547, <arm> <repeat>: a civ wins a clan by sending a warrior to it`
+Title: `Bench #547, <arm>: a civ wins a clan by sending a warrior to it`
 
 ```
 **Goal:** As a player, I win a clan by sending a warrior to stand on its home, and I can see on
