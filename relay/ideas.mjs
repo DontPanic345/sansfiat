@@ -67,7 +67,10 @@ export const settledIdeas = (md) => {
 // The fixes piece a milestone's `fix` findings go to.
 export const fixesBody = (milestone) =>
     [
-        `**Goal:** Every \`fix\` finding of ${milestone} below works as the line it names says, and its repro is a test on the stage that fails on main and passes here.`,
+        `**Goal:** Every \`fix\` finding of ${milestone} below works as the line it names says.`,
+        "",
+        "**Acceptance criteria:**",
+        "- Each finding's repro is a test on the stage that fails on main and passes here.",
         "",
         "**Spec:** opus low: each fix restores a line the design already fixes",
         "",

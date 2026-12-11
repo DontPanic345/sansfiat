@@ -215,7 +215,7 @@ const afterStep = async (piece, step, result) => {
         } else if (why) {
             await comment(
                 piece.number,
-                `🔍 The ${kind === "whole" ? "piece" : "review"} is done on ${pr?.html_url ?? "the PR"}, but ${why}. Its description ends with the verdict. Merge it, which closes this piece, or close this piece to keep the branch as \`proof/${piece.number}\`.`,
+                `🔍 The ${kind === "whole" ? "piece" : "review"} is done on ${pr?.html_url ?? "the PR"}, but ${why}. Its description ends with the verdict. Merge it, which closes this piece, or close this piece to drop it.`,
             );
             await askOwner(piece.number);
             await setStatus(piece, "Review", "your merge");

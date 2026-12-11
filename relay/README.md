@@ -18,7 +18,9 @@ it, so a milestone starts before all its pieces are approved. A piece with no mi
 Relay reads these lines from its body, in any order:
 
 ```
-**Goal:** what the piece delivers, and its question in the scores with its control
+**Goal:** what the player or the AI does differently, as a feature or a user story
+**Acceptance criteria:**
+- what is true when it's done, a line each
 **Spec:** opus medium
 **Spec-review:** astra medium
 **Twin:** opus medium: why
@@ -28,7 +30,8 @@ Relay reads these lines from its body, in any order:
 **Base:** fe5fe53
 **Build:** sol only
 **Design:** docs/design/clans.md
-**Decided:** …
+**Decided:**
+- …
 **In scope:** …
 **Out of scope:** …
 **After:** #31
@@ -48,7 +51,8 @@ the better.
 `prefer` or `any`, as `**Spec-review:** sol medium only` (see Vendors).
 `Play` names the play step's model (medium unless it names an effort, and "three seeds" plays
 three maps), or `none`.
-`Shape` is a suggestion the designer may change.
+`Acceptance criteria` and `Decided` are lists, a line each. `Shape` is a suggestion the
+designer may change.
 `Review: same` keeps the reviews on the vendor that did the work (see Vendors); a `Review` line
 that names a model pins the review to it instead. `Base` and `Build` make a benchmark (below). A
 field's value carries on over hard-wrapped lines to a blank line or the next field. A piece is
@@ -56,8 +60,8 @@ also held until every piece its `After` line names is merged. Every `docs/design
 the body goes to the spec, spec-review and review sessions in full.
 
 Its **steps** are sub-issues. A step's body is its status line, its model, effort, points, part
-and why, and links to the piece, the PR, `spec.md` and a build's brief. When the piece closes,
-the links point at the merge commit, or at the `proof/<n>` tag if it closed unmerged. A hidden
+and why, and links to the piece, the PR, `spec.md` and a build's brief. When the piece merges,
+the links point at the merge commit. A hidden
 `<!-- relay {...} -->` block carries its attempts, cost, minutes, usage, summary and
 decisions. Step issues get no comments: the status line says how the step stands. The spec,
 the briefs and `steps.json` live on the piece's branch, `relay/<number>`, in
@@ -96,7 +100,7 @@ prompt carries every earlier step's summary and decisions; the play step's carri
 alone.
 
 Otherwise it's the owner's turn: merge the PR, which closes the piece, or close the piece,
-which tags the branch head `proof/<number>` and closes the PR. Closing a piece closes its open
+which closes the PR. Closing a piece closes its open
 steps. The owner plays the game on main or on a PR's preview, and what plays badly becomes a
 new piece.
 
@@ -144,8 +148,8 @@ next session, and starts a run.
 What a session notices that the owner would have to decide goes under `ideas`, never into code,
 and the play step's problems go under `findings`. A builder's note goes in the piece's
 `notes.md`, and what a designer could settle is settled. Each idea has a class. A `fix` names
-the line it breaks (a design line or its ledger, a piece's Goal or Decided line, a touch point,
-or health), has a repro, restores that line without editing design prose, and fits one Ford
+the line it breaks (a design line or its ledger, a piece's Goal, Acceptance criteria or Decided
+line, a touch point, or health), has a repro, restores that line without editing design prose, and fits one Ford
 build with nothing new. Everything else is an `ask`.
 
 The crew files them:
