@@ -54,6 +54,7 @@ don't run a leg. You're the user's partner before the race and in the retro afte
 
 ## Writing a piece
 
+- Before you write an issue body or a prompt, read `.claude/skills/writing-for-agents/SKILL.md`.
 - Write the piece's goal as the change the player or the AI shows, a feature or a user story,
   and its acceptance criteria. Count what moves the game (`docs/process.md`, Proof and scores), not what
   shows the code ran.
