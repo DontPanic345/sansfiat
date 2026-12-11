@@ -33,7 +33,7 @@ freed clan mine. The AI wins and defends clans the same way.
 
 **Build:** <build model> only
 
-**Play:** sonnet
+**QA:** none
 
 **Review:** none
 

@@ -61,10 +61,10 @@ reference builds (the best must pass) and frozen before any other arm is graded.
 
 ## The arms
 
-The fixed grader judges every build, so no arm runs a spec-review or a review
-(`Spec-review: none`, `Review: none`). An arm is the spec, its builds, and the same play step
-(Sonnet), pinned with `only`, so the spec and the builds are all that differ. If the QA step
-(#624) merges first, every arm runs it in the play step's place.
+The fixed grader judges every build, so no arm runs a spec-review, a play or QA step, or a
+review (`Spec-review: none`, `QA: none`, `Review: none`; with no `QA` or `Play` line Relay
+adds neither). An arm is the spec and its builds, pinned with `only`, so they are all that
+differ.
 
 | Arm | Spec | Builds | Asks |
 |---|---|---|---|
@@ -97,16 +97,16 @@ used, and the attempts. #547's own run cost about $13 list, took about 4.3 hours
 
 | Arm | Claude week points, estimated | Codex |
 |---|---|---|
-| R-O | 7.5 (spec, builds, play) | none |
-| R-A | 0.25 (play) | spec and builds: the heaviest |
-| A | 1.5 (spec, play) | builds |
-| B | 0.25 (play) | spec and builds |
-| C | 5 (spec, builds, play) | none |
-| D | 3 (spec, builds, play) | none |
+| R-O | 7.25 (spec, builds) | none |
+| R-A | none | spec and builds: the heaviest |
+| A | 1.25 (spec) | builds |
+| B | none | spec and builds |
+| C | 4.75 (spec, builds) | none |
+| D | 2.75 (spec, builds) | none |
 
 The Claude estimate scales #547's points by each step's price; the Codex side is unmeasured
-until the first run. Stage 1 comes to about 8 Claude week points and stage 2 to about 10: about
-18 for all 6 runs. Grading adds about 1 to 2 points a build for the page
+until the first run. Stage 1 comes to about 7 Claude week points and stage 2 to about 9: about
+16 for all 6 runs. Grading adds about 1 to 2 points a build for the page
 session, and the rest of the grader runs on CI's time.
 
 ## The decision
