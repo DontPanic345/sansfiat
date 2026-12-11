@@ -77,8 +77,9 @@ export const benchDone = (piece, steps, step) =>
     steps.every((s) => s.state === "closed" || s.number === step.number);
 
 // The top-level entries of `relay/` a base branch takes from main: everything but a piece's specs,
-// the retro's files and the runs, which belong to the commit it builds on.
-const OWN = /^relay\/(specs|retro|runs)$/;
+// the retro's files and the runs, which belong to the commit it builds on, and the benchmarks'
+// graders, which no run may see.
+const OWN = /^relay\/(specs|retro|runs|bench)$/;
 
 export const fromMain = (entries) => entries.filter((p) => p && !OWN.test(p));
 

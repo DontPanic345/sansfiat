@@ -119,7 +119,7 @@ same work (`relay/bench.mjs`). Its issue is the old piece's, with a `Base` line 
 before that piece merged, and it sits in the `Benchmarks` milestone, which has no retro, so it
 holds up no real milestone. Its branch starts from `relay/<n>-base`, which the crew makes once:
 the base commit with main's `relay/` on top, its specs, retro and runs left as the commit had
-them. So its sessions follow today's prompts on the old game. Each session is told it is a
+them, and without `relay/bench/`, so no run sees its grader. So its sessions follow today's prompts on the old game. Each session is told it is a
 benchmark; the review diffs against the base branch and never merges main in.
 
 `Build: <model> [effort] [hold]` pins every build step from `steps.json` to that model, keeping
