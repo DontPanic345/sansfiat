@@ -183,6 +183,11 @@ export const mergeRefusal = (lines, review, qa = null, landed = () => true) => {
 // `**Whole:** opus medium`: one session does the whole piece, on this model and effort.
 export const wholeChoice = (body) => readChoice(pieceField(body, "Whole"));
 
+// `**Ask:** astra high only` on a benchmark: one session does the one job the piece's body asks,
+// such as drafting a grader's rubric, on this model and effort, commits what it writes, and the
+// piece ends; null otherwise.
+export const askChoice = (body) => (pieceField(body, "Base") ? readChoice(pieceField(body, "Ask")) : null);
+
 // `**After:** #31, #32`: the pieces this one waits to see merged.
 export const afterOf = (body) => [...(pieceField(body, "After") ?? "").matchAll(/#(\d+)/g)].map((m) => Number(m[1]));
 
@@ -213,7 +218,7 @@ const RETRO_IDS = RETRO_STEPS.map((s) => s.id);
 // A whole piece has the one step, `whole`.
 export const stepRank = (id) => {
     if (RETRO_IDS.includes(id)) return 2000 + RETRO_IDS.indexOf(id);
-    if (id === "spec" || id === "whole") return 0;
+    if (id === "spec" || id === "whole" || id === "ask") return 0;
     if (id === "spec-twin") return 0.25;
     if (id === "spec-pick") return 0.5;
     if (id === "spec-review") return 1;
@@ -230,7 +235,7 @@ export const stepKind = (id) => {
     if (id === "spec-twin") return "spec";
     // A piece started before QA may still hold a play step: it runs as QA does.
     if (id === "play") return "qa";
-    return ["spec", "spec-review", "qa", "review", "whole"].includes(id) ? id : "build";
+    return ["spec", "spec-review", "qa", "review", "whole", "ask"].includes(id) ? id : "build";
 };
 
 // The steps whose `result.json` carries the merge verdict the crew acts on.
@@ -245,7 +250,15 @@ export const sortSteps = (steps) => [...steps].sort((a, b) => stepRank(a.meta.id
 
 export const branchOf = (piece) => `relay/${piece.number}`;
 
-export const specDir = (piece) => `relay/specs/${piece.number}`;
+// `**Spec:** from #612` on a benchmark: the piece builds the spec that benchmark arm #612 wrote,
+// from that arm's branch, and runs no spec of its own; null otherwise.
+export const specFrom = (body) => {
+    if (!pieceField(body, "Base")) return null;
+    const m = /^\s*from\s+#(\d+)\b/i.exec(pieceField(body, "Spec") ?? "");
+    return m ? Number(m[1]) : null;
+};
+
+export const specDir = (piece) => `relay/specs/${specFrom(piece?.body) ?? piece.number}`;
 
 // `**Twin:** opus medium: why`: the spec runs twice from the same commit, on the Spec line's model
 // and effort and on the twin's, each on its own branch, and a pick on Opus medium lands one
@@ -397,7 +410,8 @@ export const holdReason = (piece) => {
     const unmerged = (piece.after ?? []).filter((a) => !a.merged).map((a) => `#${a.number}`);
     if (unmerged.length) return `after ${unmerged.join(", ")}, not merged yet`;
     if (piece.before?.length) return `after the milestone's other pieces (${piece.before.map((n) => `#${n}`).join(", ")})`;
-    if (piece.steps.length === 0 && !isRetro(piece) && !wholeChoice(piece.body)) {
+    if (piece.steps.length === 0 && !isRetro(piece) && !wholeChoice(piece.body) && !askChoice(piece.body)) {
+        if (specFrom(piece.body)) return null;
         if (!specChoice(piece.body)) return "the body has no `Spec:` model and effort";
         if (!specReviewChoice(piece.body) && !drops(piece.body, "Spec-review")) return "the body has no `Spec-review:` model and effort";
     }

@@ -2,7 +2,7 @@
 
 import { log, sh } from "./base.mjs";
 import { branchOf, pairBranches } from "./steps.mjs";
-import { baseOf, baseBranch, fromMain } from "./bench.mjs";
+import { baseOf, baseBranch, specBranch, fromMain } from "./bench.mjs";
 
 export const git = (...args) => sh("git", args);
 
@@ -44,8 +44,8 @@ const makeBase = (piece, sha) => {
     return `origin/${base}`;
 };
 
-// Checks out the piece's branch, making it from main if it doesn't exist yet, or a benchmark
-// piece's from its base branch.
+// Checks out the piece's branch, making it from main if it doesn't exist yet, a benchmark
+// piece's from its base branch, or from the arm whose spec it builds.
 export const checkoutPiece = (piece) => {
     const branch = branchOf(piece);
     git("fetch", "-q", "origin", "main");
@@ -56,7 +56,12 @@ export const checkoutPiece = (piece) => {
         exists = false;
     }
     const sha = baseOf(piece);
-    const from = exists ? `origin/${branch}` : sha ? makeBase(piece, sha) : "origin/main";
+    const spec = specBranch(piece);
+    if (!exists && spec) {
+        makeBase(piece, sha);
+        git("fetch", "-q", "origin", spec);
+    }
+    const from = exists ? `origin/${branch}` : spec ? `origin/${spec}` : sha ? makeBase(piece, sha) : "origin/main";
     git("checkout", "-q", "-B", branch, from);
     if (!exists) {
         git("push", "-q", "origin", `HEAD:${branch}`);

@@ -74,6 +74,7 @@ run how much of it was `picked`.
 | Step | What it does |
 |---|---|
 | `whole` | One session on the model the piece's `Whole` line names that plans and builds the piece however it chooses (`prompts/whole.md`). It always hands on: it writes `steps.json` with any builds and their briefs, then `review`, which gives the verdict |
+| `ask` | A benchmark with an `Ask` line: one session on the model it names that does the one job the body asks and commits the files it names (`prompts/ask.md`). The piece ends with it |
 | `spec` | A stepped piece's first step. The designer settles what it can, picks a shape, and writes the spec, a brief per build, and `steps.json` with each build's part and each step's model, effort, points and why (`prompts/spec.md` has the shapes and the ladder). Runs on the model the piece's `Spec` line names |
 | `spec-review` | Reads the code each settled rule touches, runs the sweep or a play script where minutes settle a number, and fixes the plan where the run disagrees with the reading. Runs on the model the piece's `Spec-review` line names, never at low effort |
 | `build-N` | Builds what its brief says |
@@ -127,6 +128,13 @@ line that names a model pins the review the same way. So one arm of a benchmark 
 it names whatever its spec chose. `Spec-review: none` and `Review: none` drop those steps, since
 a benchmark's own grader judges its builds: the builds follow the spec's `steps.json` as it
 wrote it, and the piece ends after its last build or QA step.
+
+`Build: none` ends an arm after its spec. `Spec: from #<n>` makes an arm that builds arm #<n>'s
+spec: it runs no spec, its branch starts from #<n>'s, its builds read `relay/specs/<n>/`, and it
+shares #<n>'s base branch, so several builders can build the one spec. Start it once #<n>'s spec
+is done. `Ask: <model> <effort> [hold]` runs one **ask** session (`prompts/ask.md`) that does the
+one job the body names, such as drafting a grader's rubric from the piece's lines, commits what
+it writes, and ends the piece.
 
 The PR goes against the base branch, and the crew never merges it. None of
 its ideas or findings is filed, and no open ideas reach its prompts, so every arm plans the same

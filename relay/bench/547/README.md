@@ -1,0 +1,136 @@
+# The #547 benchmark
+
+#547 (a civ wins a clan by sending a warrior to it) merged as #598 with its AI planner still
+marching on capitals (#618). It is rerun here from its base commit, `fe5fe53`, under different
+top-tier designers and two builders, to test the owner's hypothesis: **Opus writing the spec for
+Sol builds gives the best quality for the cost.** Every run is graded by one fixed grader that
+reads what the build does in the game, never how it is written.
+
+| File | What |
+|---|---|
+| `issue.md` | The benchmark issues: the spec, build and whole runs |
+| `ask-astra.md` | The piece that has Astra high draft its rubric on Relay |
+| `probe.rs` | An example that plays one all-AI game and prints a JSON line a turn from the pick |
+| `grade.py`, `checks.json` | Score the probe's games on the seven retro maps against the owner's lines |
+| `rubric.md` | The page checks, which grade each line, and how the readings support them |
+| `drafts/rubric-opus.md` | Opus high's independent draft of the whole rubric, with its own calibration |
+| `drafts/rubric-astra.md` | Astra high's, written on Relay from the issue (`ask-astra.md`) |
+| `results.md` | Each graded run: its head, its lines, its cost and its sessions' context |
+| `calibration.md` | What the grader gives the base, #547's merge and a planner fix |
+| `planner-fix.diff` | The planner fix: a positive control, applied to #547's merge |
+
+## The grader
+
+A piece is proved on the page, so the page checks are the grade, and the rest supports them.
+Each owner line, Decided and Acceptance criteria alike, has a page check and, where the world
+can be read, checks across the retro maps. A line's page check decides it, and its support can
+only lower it (`rubric.md`, The line's verdict).
+
+- **On the page** (`rubric.md`): a grader session, Opus high, plays small 2 as Red in headless
+  Chrome through `www/play/live.mjs`. It wins an unaligned clan and a rival's with a warrior,
+  walks away, reads the panels, the feed, the bar's Standing and `game.inspect`, compares the
+  text view, watches the AI for 50 turns on two maps, then checks the stage tests and the judge's
+  Reach row.
+- **Read from games** (`grade.py`): the seven retro maps, all-AI, 300 turns from the pick. It
+  reads every clan, unit and civ each turn and the turn's joins and leavings, and counts where
+  the rule should have acted and whether it did, where a clan changed without an army or a
+  leaning, where armies are bound, how many clans they win and how fast the unaligned share
+  falls. This is what holds a line "as often as it implies". About ten minutes a build.
+- **Staged** (from `drafts/rubric-opus.md`): the grader's own stage worlds, which force the
+  moments all-AI games rarely make: a clan freed and won with time between, a zone beside a home,
+  a shared home, land claimed under a clan, a freed clan leaning back, a defence, a choice
+  between a big clan and a small one.
+
+How the Acceptance criteria map to the checks:
+
+| Acceptance criterion | Page | Support |
+|---|---|---|
+| An army alone on an unaligned home makes the clan its civ's | P1 | D1 rule changes made; staged win-and-keep |
+| An army on a rival's clan frees it, then wins it | P2 | D1 rule changes made; staged two turns in a row and with time between |
+| A clan stays its civ's after the army leaves | P3 | D2 freed with no army, rival to rival without leaning |
+| Land alone makes a clan nobody's | P4 | D3 on land but not the land's, followed its tile; staged land claim |
+| A shared tile and a scout align nobody | P5 | D1 scout or contested changes; staged shared home and scouts |
+| Standing counts aligned clans and units | P6 | D5 standing error |
+| The rules are on one or two stage tests | P11 | |
+
+**How it was built.** v0 (`grade.py`) was written from the owner's lines and calibrated on three
+controls: the base, which must fail; #547's merge, which must fail the planner line the review
+missed; and a planner fix on top of #547's merge (`planner-fix.diff`), which must pass it.
+Opus high, a Claude Code session on this branch, then drafted a whole rubric independently,
+without reading v0 (`drafts/rubric-opus.md`). The two agree on every rule line and on the
+planner's failure, and the draft adds staged scenarios and a Standing-over-idle check. Astra
+high drafts the third on Relay, from the issue's lines on the base commit, without reading
+either (`ask-astra.md`). The three are reconciled into one, recalibrated on the three controls,
+and frozen before the first arm runs. No reference build is needed: the rubric comes from the
+issue's lines, and the controls show it tells a pass from a fail.
+
+## The arms
+
+One stage. Only top-tier models design: Opus high and Astra high each write one spec and stop.
+Each spec is then built by Sonnet and by Sol, at low, medium and high effort, every build step on
+that model and effort. The builders share the spec, so the designers' comparison stays clean.
+Opus and Astra also each do the whole piece in one `whole` session, at high effort to match the
+specs (the whole step runs Opus medium by default). No run has a spec-review, QA or a review:
+the fixed grader judges every build.
+
+| Run | Designer | Builder | Runs |
+|---|---|---|---|
+| Spec O, Spec A | Opus high, Astra high | none: the spec only | 2 |
+| O-Sonnet, O-Sol | Opus high's spec | Sonnet, Sol at low, medium, high | 6 |
+| A-Sonnet, A-Sol | Astra high's spec | Sonnet, Sol at low, medium, high | 6 |
+| W-O, W-A | Opus high whole, Astra high whole | its own (`Build` pins any builds it plans) | 2 |
+
+That is 16 runs, one each, and 14 graded heads. Repeats cost more than they tell.
+
+The comparisons it answers:
+
+- **Designer:** Opus's spec against Astra's, each built six ways.
+- **Builder:** Sonnet against Sol, effort by effort, on the same spec: where one stops gaining.
+- **Shape:** the stepped piece against one whole session on the same model.
+
+## The order
+
+1. Astra's rubric draft (`ask-astra.md`), then the reconciliation and the frozen grader.
+2. The two spec runs.
+3. The twelve build runs, once their spec has ended, and the two whole runs.
+4. Each head graded as it ends.
+
+Relay paces every run on its vendor's windows; when one runs low, the runs wait for it.
+
+## What a run costs, and what is measured
+
+From each run's step blocks: the list price, the minutes, each vendor's 5-hour and weekly points,
+the attempts, and each session's peak context and compactions. Relay records context and
+compactions for both vendors: Claude's from its stream, Codex's from its rollout file.
+
+The estimate scales #547's own run (#598): its Opus medium spec cost $2.57 and 1 weekly point,
+its four builds $5.63, and its whole run about $13 for 6 points, so about $2.20 a Claude weekly
+point. High effort costs about 1.5 times medium and low about 0.7 times. Sonnet is 0.6 times
+Opus's price, Sol 0.4 times and Astra 1.6 times. A build run on Opus medium is about $12, and a
+whole run about 1.6 times a stepped one.
+
+| Runs | Claude, list $ | Claude weekly points | Codex, list $ |
+|---|---|---|---|
+| Astra's rubric draft | none | none | about $5 |
+| Spec O, Spec A | about $4 | about 2 | about $6 |
+| 6 Sonnet builds | about $47 | about 21 | none |
+| 6 Sol builds | none | none | about $32 |
+| W-O, W-A | about $20 | about 9 | about $32 |
+| **All 16 runs** | **about $71** | **about 32** | **about $75** |
+
+Grading adds a page session for each of the 14 heads, about 1 to 2 Claude weekly points each,
+so 15 to 25 points; the readings run on a script. Codex's weekly points are measured on the
+first runs: Relay reads the Codex windows but no run has measured a whole piece on them yet.
+
+## The decision
+
+Each run is graded line by line (met 2, partly 1, not met 0), and the AI line (D6) is reported on
+its own beside the total. The hypothesis holds if Opus's spec built by Sol meets as many lines,
+and the AI line as well, as the best run, and costs less than every run that does. It fails if
+Sonnet builds of the same spec do as well for less, if Astra's spec does better under the same
+builders, or if only a whole run passes the AI line.
+
+Each graded head is recorded by its SHA in `results.md`, with each line's verdict, the AI line,
+the list price, the weekly points, the minutes, the attempts and each session's peak context and
+compactions, and which session wrote each rubric draft, on which model and effort. Runs aren't
+merged and their branches needn't be kept.
