@@ -74,8 +74,8 @@ test("a benchmark may drop its spec-review and review, and ends at its last step
     assert.equal(benchDone(piece(BODY), run, run[2]), false);
 });
 
-test("a base branch takes main's Relay but keeps the commit's specs, retro and runs", () => {
-    const entries = ["relay/README.md", "relay/prompts", "relay/players", "relay/specs", "relay/retro", "relay/steps.mjs", "relay/vendors", ""];
+test("a base branch takes main's Relay but keeps the commit's specs, retro and runs, and leaves out the graders", () => {
+    const entries = ["relay/README.md", "relay/prompts", "relay/players", "relay/specs", "relay/retro", "relay/bench", "relay/steps.mjs", "relay/vendors", ""];
     assert.deepEqual(fromMain(entries), ["relay/README.md", "relay/prompts", "relay/players", "relay/steps.mjs", "relay/vendors"]);
 });
 
