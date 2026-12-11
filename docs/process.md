@@ -16,7 +16,7 @@ game by spending the owner's time on taste and decisions, and the plan's tokens 
    Decided ledger at the foot of the file, so the design keeps up with the code and the
    owner promotes or strikes each line when they next plan.
 4. **Proposal.** A milestone in `docs/proposals/`, written in a planning session: the pieces,
-   each as the issue Relay reads, with the question each answers. Game pieces and Relay
+   each as the issue Relay reads, with its goal and acceptance criteria. Game pieces and Relay
    changes are separate files.
 5. **Pieces.** Opened once the owner has read the proposal. Big by area: a piece is a system
    the player meets, not a fix around an edge. Once a piece is open its issue is the piece,
@@ -64,9 +64,17 @@ game by spending the owner's time on taste and decisions, and the plan's tokens 
    share". The values live in `engine/core/src/data/` so a build can tune them, and a design
    file names a number only to say that one exists.
 
-## 4. Scores
+## 4. Proof and scores
 
-1. A piece is judged on what moves the game, in this order:
+1. **The page proves a piece.** A piece is done when its change works on the page: each
+   acceptance criterion can be seen there, in a game on a retro map, and a play script or
+   screenshots show it.
+
+2. **The stage and the sweep support it.** A stage test shows a rule works on a built map, and
+   `sansfiat sweep --judge` measures the scores below on the retro maps against a control. Both
+   are evidence for what the page shows, never a stand-in for it.
+
+3. The scores, in this order:
 
    1. **Standing.** A civ's share of the world's people who live on its land or in its clans.
       The score the game is played for, until the vision names another.
@@ -80,19 +88,19 @@ game by spending the owner's time on taste and decisions, and the plan's tokens 
       the digest it gave before. Health is a band the judge holds, not a goal. How many starve
       is the world's consequence, and no piece tunes against it.
 
-2. A piece's question is asked in the first four. Camps kept and clans joined are health: they
-   say the machinery runs, not that the game moved. `sansfiat sweep --judge` measures all five
-   on the retro maps against a control, and each piece adds its check.
+4. An acceptance criterion that a number checks names Standing, doubt, decisions or motion,
+   with its control. Camps kept and clans joined are health: they say the machinery runs, not
+   that the game moved.
 
 ## 5. Pieces
 
 1. **Big by area.** A piece is a system: land, armies, the page. Its builds are cut by area
    too, each with room to spare; M2's longest session used a third of its context and half
    its time.
-2. **One question**, in the scores, with a control, answered on the retro maps. A piece
-   without a question is a refactor, and its proof is the digests.
+2. **One goal**, a change the player or the AI shows, with acceptance criteria that hold on
+   the page. A piece that changes no behaviour is a refactor, and its proof is the digests.
 3. **The owner's stop is the merge.** The review's PR description carries the steps table,
-   the answer, the play note, the design edits and the screenshots, so a merge can be judged
+   each criterion's evidence, the play note, the design edits and the screenshots, so a merge can be judged
    from a phone.
 4. **No surprises.** A piece lists what's decided and what the designer settles. The designer
    settles by reading first and running second, and asks only when a choice would change the

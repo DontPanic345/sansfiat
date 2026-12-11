@@ -1,8 +1,8 @@
 # Road map
 
-Each milestone ends in something the owner plays, and each piece in it answers a question
-in the scores (`process.md`). The order is a plan, not a promise: the retro after each
-milestone re-cuts the next. Years don't differ: every year is the same, and the game's
+Each milestone ends in something the owner plays, and each piece in it changes what a player
+or the AI does, judged in the scores (`process.md`). The order is a plan, not a promise: the
+retro after each milestone re-cuts the next. Years don't differ: every year is the same, and the game's
 motion comes from people, land and what they learn, not from the weather.
 
 ## 1. What a finished game has
