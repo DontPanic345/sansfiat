@@ -143,13 +143,12 @@ first runs: Relay reads the Codex windows but no run has measured a whole piece 
 ## The decision
 
 Each run is graded line by line (met 2, partly 1, not met 0), and the AI line (D6) is reported on
-its own beside the total, with the strategy measures (D7 and the judged moments' score) beside
-it. The hypothesis holds if Opus's spec built by Sol meets as many lines,
-and the AI line and the strategy measures as well, as the best run, and costs less than every run that does. It fails if
+its own beside the total, with the strategy measures (D7 and the judged moments' score) beside it.
+The hypothesis holds if Opus's spec built by Sol meets as many lines, and the AI line and the
+strategy measures as well, as the best run, and costs less than every run that does. It fails if
 Sonnet builds of the same spec do as well for less, if Astra's spec does better under the same
-builders, if Sol's whole run does as well without Opus's plan, if Sol's build of Opus's spec falls short of
-Opus's own, or if only a whole run passes the
-AI line.
+builders, if Sol's whole run does as well without Opus's plan, if Sol's build of Opus's spec falls
+short of Opus's own, or if only a whole run passes the AI line.
 
 Each graded head is recorded by its SHA in `results.md`, with each line's verdict, the AI line,
 the list price, the weekly points, the minutes, the attempts and each session's peak context and
