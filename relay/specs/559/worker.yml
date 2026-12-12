@@ -1,0 +1,80 @@
+# Install as .github/workflows/mutants-559.yml on measure/559.
+# Relay pushes a request to that branch. Jobs only read source and return artifacts.
+name: Mutants for 559
+on:
+  push:
+    branches: [measure/559]
+    paths: [request.json]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.read.outputs.shards }}
+      tools: ${{ steps.read.outputs.tools }}
+      source: ${{ steps.read.outputs.source }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: read
+        run: |
+          jq -e '
+            ([.tools, .source] | all(.[]; type == "string" and test("^[a-f0-9]{40}$"))) and
+            (.ticket | type == "string" and length > 0) and
+            (.suite == "main" or .suite == "branch" or .suite == "verify") and
+            (.of | type == "number" and . == floor and . >= 1) and
+            (.of as $n | .shards | type == "array" and
+              length >= 1 and length <= 16 and length == (unique | length) and
+              all(.[]; type == "number" and . == floor and . >= 0 and . < $n))
+          ' request.json >/dev/null
+          for field in shards tools source; do
+            echo "$field=$(jq -cr ".$field" request.json)" >> "$GITHUB_OUTPUT"
+          done
+
+  shard:
+    needs: plan
+    runs-on: ubuntu-latest
+    # Includes cold setup and the occasional slow or timed-out mutant.
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: request
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.tools }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.source }}
+          path: source
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.1
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-mutants@27.1.0,cargo-nextest@0.9.152
+      - name: Run the assigned manifest entries
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir results
+          bash harness/relay/specs/559/worker.sh request/request.json "$SHARD" source/engine results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-${{ matrix.shard }}-attempt-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 14
