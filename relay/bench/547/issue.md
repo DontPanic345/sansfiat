@@ -11,10 +11,10 @@ The runs differ only in the lines between `**Base:**` and `**Review:**`:
 
 | Run | Title | Lines |
 |---|---|---|
-| Spec O | `Bench #547, spec Opus high` | `**Spec:** opus high only`, `**Build:** none` |
-| Spec A | `Bench #547, spec Astra high` | `**Spec:** astra high only`, `**Build:** none` |
+| Spec O | `Bench #547, spec Opus medium` | `**Spec:** opus medium only`, `**Build:** none` |
+| Spec A | `Bench #547, spec Astra medium` | `**Spec:** astra medium only`, `**Build:** none` |
 | Build | `Bench #547, <spec> spec, <builder> <effort> builds` | `**Spec:** from #<spec run>`, `**Build:** <sonnet or sol> <low, medium or high> only` |
-| Whole | `Bench #547, whole <Opus or Astra> high` | `**Whole:** <opus or astra> high only`, `**Build:** <opus or astra> high only` |
+| Whole | `Bench #547, whole <model> medium` | `**Whole:** <opus, astra, sonnet or sol> medium only`, `**Build:** <the same> medium only` |
 
 A build run starts once its spec run has ended. A whole run that hands on to builds keeps them on
 its own model by its `Build` line. The rubric draft is its own piece (`ask-astra.md`).
@@ -37,7 +37,7 @@ freed clan mine. The AI wins and defends clans the same way.
 
 **Base:** fe5fe53
 
-**Spec:** opus high only
+**Spec:** opus medium only
 
 **Spec-review:** none
 

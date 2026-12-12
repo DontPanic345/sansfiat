@@ -66,33 +66,35 @@ issue's lines, and the controls show it tells a pass from a fail.
 
 ## The arms
 
-One stage. Only top-tier models design: Opus high and Astra high each write one spec and stop.
-Each spec is then built by Sonnet and by Sol, at low, medium and high effort, every build step on
-that model and effort. The builders share the spec, so the designers' comparison stays clean.
-Opus and Astra also each do the whole piece in one `whole` session, at high effort to match the
-specs (the whole step runs Opus medium by default). No run has a spec-review, QA or a review:
-the fixed grader judges every build.
+One stage. Only top-tier models design: Opus medium and Astra medium each write one spec and
+stop. Each spec is then built by Sonnet and by Sol, at low, medium and high effort, every build
+step on that model and effort. The builders share the spec, so the designers' comparison stays
+clean. Opus, Astra, Sonnet and Sol also each do the whole piece in one `whole` session at
+medium, so each builder is seen with and without a top-tier plan. No run has a spec-review, QA
+or a review: the fixed grader judges every build.
 
 | Run | Designer | Builder | Runs |
 |---|---|---|---|
-| Spec O, Spec A | Opus high, Astra high | none: the spec only | 2 |
-| O-Sonnet, O-Sol | Opus high's spec | Sonnet, Sol at low, medium, high | 6 |
-| A-Sonnet, A-Sol | Astra high's spec | Sonnet, Sol at low, medium, high | 6 |
-| W-O, W-A | Opus high whole, Astra high whole | its own (`Build` pins any builds it plans) | 2 |
+| Spec O, Spec A | Opus medium, Astra medium | none: the spec only | 2 |
+| O-Sonnet, O-Sol | Opus's spec | Sonnet, Sol at low, medium, high | 6 |
+| A-Sonnet, A-Sol | Astra's spec | Sonnet, Sol at low, medium, high | 6 |
+| W-O, W-A, W-Sonnet, W-Sol | each model alone, medium | its own (`Build` pins any builds it plans) | 4 |
 
-That is 16 runs, one each, and 14 graded heads. Repeats cost more than they tell.
+That is 18 runs, one each, and 16 graded heads. Repeats cost more than they tell.
 
 The comparisons it answers:
 
+- **Plan:** Sonnet's and Sol's whole runs against the same model building Opus's or Astra's
+  spec: what a top-tier plan adds to each builder.
 - **Designer:** Opus's spec against Astra's, each built six ways.
 - **Builder:** Sonnet against Sol, effort by effort, on the same spec: where one stops gaining.
-- **Shape:** the stepped piece against one whole session on the same model.
+- **Shape:** Opus's and Astra's stepped pieces against their own whole runs.
 
 ## The order
 
 1. Astra's rubric draft (`ask-astra.md`), then the reconciliation and the frozen grader.
 2. The two spec runs.
-3. The twelve build runs, once their spec has ended, and the two whole runs.
+3. The twelve build runs, once their spec has ended, and the four whole runs.
 4. Each head graded as it ends.
 
 Relay paces every run on its vendor's windows; when one runs low, the runs wait for it.
@@ -112,14 +114,15 @@ whole run about 1.6 times a stepped one.
 | Runs | Claude, list $ | Claude weekly points | Codex, list $ |
 |---|---|---|---|
 | Astra's rubric draft | none | none | about $5 |
-| Spec O, Spec A | about $4 | about 2 | about $6 |
+| Spec O, Spec A | about $3 | about 1 | about $4 |
 | 6 Sonnet builds | about $47 | about 21 | none |
 | 6 Sol builds | none | none | about $32 |
-| W-O, W-A | about $20 | about 9 | about $32 |
-| **All 16 runs** | **about $71** | **about 32** | **about $75** |
+| W-O, W-Sonnet | about $24 | about 11 | none |
+| W-A, W-Sol | none | none | about $30 |
+| **All 18 runs** | **about $74** | **about 33** | **about $71** |
 
-Grading adds a page session for each of the 14 heads, about 1 to 2 Claude weekly points each,
-so 15 to 25 points; the readings run on a script. Codex's weekly points are measured on the
+Grading adds a page session for each of the 16 heads, about 1 to 2 Claude weekly points each,
+so 16 to 30 points; the readings run on a script. Codex's weekly points are measured on the
 first runs: Relay reads the Codex windows but no run has measured a whole piece on them yet.
 
 ## The decision
@@ -128,7 +131,8 @@ Each run is graded line by line (met 2, partly 1, not met 0), and the AI line (D
 its own beside the total. The hypothesis holds if Opus's spec built by Sol meets as many lines,
 and the AI line as well, as the best run, and costs less than every run that does. It fails if
 Sonnet builds of the same spec do as well for less, if Astra's spec does better under the same
-builders, or if only a whole run passes the AI line.
+builders, if Sol's whole run does as well without Opus's plan, or if only a whole run passes the
+AI line.
 
 Each graded head is recorded by its SHA in `results.md`, with each line's verdict, the AI line,
 the list price, the weekly points, the minutes, the attempts and each session's peak context and
