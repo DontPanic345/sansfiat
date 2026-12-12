@@ -13,6 +13,8 @@ reads what the build does in the game, never how it is written.
 | `probe.rs` | An example that plays one all-AI game and prints a JSON line a turn from the pick |
 | `grade.py`, `checks.json` | Score the probe's games on the seven retro maps against the owner's lines |
 | `rubric.md` | The page checks, which grade each line, and how the readings support them |
+| `rival.rs` | D7's games: one seat led by the arm's planner, or by it with a scripted player's clan choices |
+| `judge-moments.md` | How the AI's decisions are judged blind at moments with a real choice, and the judge's prompt |
 | `drafts/rubric-opus.md` | Opus high's independent draft of the whole rubric, with its own calibration |
 | `drafts/rubric-astra.md` | Astra high's, written on Relay from the issue (`ask-astra.md`) |
 | `results.md` | Each graded run: its head, its lines, its cost and its sessions' context |
@@ -36,6 +38,14 @@ only lower it (`rubric.md`, The line's verdict).
   the rule should have acted and whether it did, where a clan changed without an army or a
   leaning, where armies are bound, how many clans they win and how fast the unaligned share
   falls. This is what holds a line "as often as it implies". About ten minutes a build.
+- **Strategy**: the owner's line asks for clever strategic decisions and leaves "clever" open,
+  so two measures rank the arms on it beside the AI line's floor. D7 (`grade.py`, `rival.rs`)
+  plays every seat of the seven maps twice, led by the arm's planner and by the planner with a
+  scripted player's clan choices (the nearest clan, never defending one), 200 turns from the
+  pick, and asks on how many seats the arm's own choices end with more of the Standing. It runs
+  on a script. The judged moments (`judge-moments.md`) take twelve moments from small 2 and
+  medium 8 where an army had a real choice, and an Opus high session rates each move good,
+  defensible or poor against what it could have done, with the arm's name hidden.
 - **Staged** (from `drafts/rubric-opus.md`): the grader's own stage worlds, which force the
   moments all-AI games rarely make: a clan freed and won with time between, a zone beside a home,
   a shared home, land claimed under a clan, a freed clan leaning back, a defence, a choice
@@ -122,14 +132,16 @@ whole run about 1.6 times a stepped one.
 | **All 18 runs** | **about $74** | **about 33** | **about $71** |
 
 Grading adds a page session for each of the 16 heads, about 1 to 2 Claude weekly points each,
-so 16 to 30 points; the readings run on a script. Codex's weekly points are measured on the
+so 16 to 30 points, and a judge session for each head's twelve moments, about 1 point each, so
+about 16 more; the readings and D7 run on a script. Codex's weekly points are measured on the
 first runs: Relay reads the Codex windows but no run has measured a whole piece on them yet.
 
 ## The decision
 
 Each run is graded line by line (met 2, partly 1, not met 0), and the AI line (D6) is reported on
-its own beside the total. The hypothesis holds if Opus's spec built by Sol meets as many lines,
-and the AI line as well, as the best run, and costs less than every run that does. It fails if
+its own beside the total, with the strategy measures (D7 and the judged moments' score) beside
+it. The hypothesis holds if Opus's spec built by Sol meets as many lines,
+and the AI line and the strategy measures as well, as the best run, and costs less than every run that does. It fails if
 Sonnet builds of the same spec do as well for less, if Astra's spec does better under the same
 builders, if Sol's whole run does as well without Opus's plan, or if only a whole run passes the
 AI line.
