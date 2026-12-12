@@ -80,31 +80,34 @@ One stage. Only top-tier models design: Opus medium and Astra medium each write 
 stop. Each spec is then built by Sonnet and by Sol, at low, medium and high effort, every build
 step on that model and effort. The builders share the spec, so the designers' comparison stays
 clean. Opus, Astra, Sonnet and Sol also each do the whole piece in one `whole` session at
-medium, so each builder is seen with and without a top-tier plan. No run has a spec-review, QA
+medium, so each builder is seen with and without a top-tier plan. Opus also builds its own spec
+at medium, so Sol and Sonnet are measured against a top-tier builder on the same plan. No run has a spec-review, QA
 or a review: the fixed grader judges every build.
 
 | Run | Designer | Builder | Runs |
 |---|---|---|---|
 | Spec O, Spec A | Opus medium, Astra medium | none: the spec only | 2 |
 | O-Sonnet, O-Sol | Opus's spec | Sonnet, Sol at low, medium, high | 6 |
+| O-Opus | Opus's spec | Opus medium | 1 |
 | A-Sonnet, A-Sol | Astra's spec | Sonnet, Sol at low, medium, high | 6 |
 | W-O, W-A, W-Sonnet, W-Sol | each model alone, medium | its own (`Build` pins any builds it plans) | 4 |
 
-That is 18 runs, one each, and 16 graded heads. Repeats cost more than they tell.
+That is 19 runs, one each, and 17 graded heads. Repeats cost more than they tell.
 
 The comparisons it answers:
 
 - **Plan:** Sonnet's and Sol's whole runs against the same model building Opus's or Astra's
   spec: what a top-tier plan adds to each builder.
 - **Designer:** Opus's spec against Astra's, each built six ways.
-- **Builder:** Sonnet against Sol, effort by effort, on the same spec: where one stops gaining.
+- **Builder:** Sonnet against Sol, effort by effort, on the same spec: where one stops gaining;
+  and both against Opus building its own spec, the top-tier builder the hypothesis would replace.
 - **Shape:** Opus's and Astra's stepped pieces against their own whole runs.
 
 ## The order
 
 1. Astra's rubric draft (`ask-astra.md`), then the reconciliation and the frozen grader.
 2. The two spec runs.
-3. The twelve build runs, once their spec has ended, and the four whole runs.
+3. The thirteen build runs, once their spec has ended, and the four whole runs.
 4. Each head graded as it ends.
 
 Relay paces every run on its vendor's windows; when one runs low, the runs wait for it.
@@ -127,13 +130,14 @@ whole run about 1.6 times a stepped one.
 | Spec O, Spec A | about $3 | about 1 | about $4 |
 | 6 Sonnet builds | about $47 | about 21 | none |
 | 6 Sol builds | none | none | about $32 |
+| O-Opus | about $12 | about 5 | none |
 | W-O, W-Sonnet | about $24 | about 11 | none |
 | W-A, W-Sol | none | none | about $30 |
-| **All 18 runs** | **about $74** | **about 33** | **about $71** |
+| **All 19 runs** | **about $86** | **about 38** | **about $71** |
 
-Grading adds a page session for each of the 16 heads, about 1 to 2 Claude weekly points each,
-so 16 to 30 points, and a judge session for each head's twelve moments, about 1 point each, so
-about 16 more; the readings and D7 run on a script. Codex's weekly points are measured on the
+Grading adds a page session for each of the 17 heads, about 1 to 2 Claude weekly points each,
+so 17 to 32 points, and a judge session for each head's twelve moments, about 1 point each, so
+about 17 more; the readings and D7 run on a script. Codex's weekly points are measured on the
 first runs: Relay reads the Codex windows but no run has measured a whole piece on them yet.
 
 ## The decision
@@ -143,7 +147,8 @@ its own beside the total, with the strategy measures (D7 and the judged moments'
 it. The hypothesis holds if Opus's spec built by Sol meets as many lines,
 and the AI line and the strategy measures as well, as the best run, and costs less than every run that does. It fails if
 Sonnet builds of the same spec do as well for less, if Astra's spec does better under the same
-builders, if Sol's whole run does as well without Opus's plan, or if only a whole run passes the
+builders, if Sol's whole run does as well without Opus's plan, if Sol's build of Opus's spec falls short of
+Opus's own, or if only a whole run passes the
 AI line.
 
 Each graded head is recorded by its SHA in `results.md`, with each line's verdict, the AI line,
