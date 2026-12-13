@@ -136,9 +136,10 @@ is done. `Ask: <model> <effort> [hold]` runs one **ask** session (`prompts/ask.m
 one job the body names, such as drafting a grader's rubric from the piece's lines, commits what
 it writes, and ends the piece.
 
-The PR goes against the base branch, and the crew never merges it. None of
+The PR goes against the base branch, stays a draft, and the crew never merges it, marks it
+ready or assigns the owner. None of
 its ideas or findings is filed, and no open ideas reach its prompts, so every arm plans the same
-work. The grader records the head SHA it graded; the owner closes the piece once it is graded.
+work. The grader records the head SHA it graded and closes the piece once it is graded.
 
 ## How a step counts
 
@@ -147,7 +148,8 @@ writes `relay/runs/result.json`:
 
 - `done`, with a `summary` and any `decisions`: the crew closes the step and keeps both in its
   block for the sessions after it. The PR is made as a draft as soon as the branch has commits,
-  and the crew links it and the spec folder on the piece. It is marked ready at its verdict.
+  and the crew links it and the spec folder on the piece. It is marked ready at its verdict,
+  except a benchmark's.
   Nothing a step writes for other sessions is posted on the PR: its description is the owner's.
 - `pending`, with a `note`: the next attempt picks up from the note. Two unfinished attempts
   (a crash or timeout counts) block the step.

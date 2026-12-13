@@ -27,7 +27,8 @@ it should be, and everything else serves that.
   `relay/runs/`.
 - A PR answers an issue: its description opens `Closes #<n>`. Its branch is `issue/<n>-<slug>`,
   or Relay's `relay/<n>`. Open it as a draft. Once CI passes and the work is done, the session
-  that opened it marks it ready before it ends.
+  that opened it marks it ready before it ends. A benchmark's PR never merges, so it stays a
+  draft.
 - Write plainly, in the present tense. A comment says what is, not how it came to be: the
   commit carries the history.
 
