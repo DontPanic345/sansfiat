@@ -204,6 +204,10 @@ pub struct StageSpec {
     /// The turn limit after the pick, which replaces the size's (`Config.limit`); `None` is the size's.
     #[serde(default)]
     pub limit: Option<u32>,
+    /// Whether the planner gives the civs not led their orders (`Config.ai`); `None` is on. A page
+    /// script that must read one rule turn by turn sets it off, so a rival's army holds still.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ai: Option<bool>,
     /// Scouts moved onto their tiles, after the armies.
     #[serde(default)]
     pub scouts: Vec<ScoutSpec>,
@@ -239,6 +243,9 @@ impl Stage {
             _ => return Err("a stage needs one of map or retro".to_string()),
         };
         stage.world.config.limit = spec.limit;
+        if let Some(ai) = spec.ai {
+            stage.world.config.ai = ai;
+        }
         if let Some(text) = &spec.marks {
             stage.marks(text)?;
         }

@@ -58,3 +58,29 @@ fn free(w: &mut World, id: u32, by: u32, from: u32) {
     w.note(from, format!("clan {id} is freed from it by {new}'s army on its home"));
     w.note(by, format!("its army frees clan {id} from {old}: one more turn there makes it its clan"));
 }
+
+/// How a clan came to its civ, and when it was last freed, read off the events.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Came {
+    /// What brought it to the civ it last joined, and the turn: its latest `ClanJoined`, or a
+    /// `ClanLeft` that took it to a new civ. `None`: it has been its civ's since founding (or its
+    /// mother's).
+    pub by: Option<(By, u32)>,
+    /// The turn of its latest `ClanFreed`, and the civ it was freed from.
+    pub freed: Option<(u32, Option<u32>)>,
+}
+
+/// Every clan's `Came`, by id, in one pass over the events.
+pub fn came(w: &World) -> BTreeMap<u32, Came> {
+    let mut out: BTreeMap<u32, Came> = BTreeMap::new();
+    for e in &w.events {
+        let Some(id) = e.clan else { continue };
+        match e.kind {
+            EventKind::ClanJoined => out.entry(id).or_default().by = e.by.map(|b| (b, e.turn)),
+            EventKind::ClanLeft if e.other.is_some() => out.entry(id).or_default().by = e.by.map(|b| (b, e.turn)),
+            EventKind::ClanFreed => out.entry(id).or_default().freed = Some((e.turn, e.other)),
+            _ => {}
+        }
+    }
+    out
+}

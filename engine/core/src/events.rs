@@ -72,6 +72,15 @@ pub enum By {
 }
 
 impl By {
+    /// Its name in JSON: `army`, `gift`, `trade`.
+    pub fn key(self) -> &'static str {
+        match self {
+            By::Army => "army",
+            By::Gift => "gift",
+            By::Trade => "trade",
+        }
+    }
+
     /// The reason as the feed and a clan's notes word it, for the civ named `civ`.
     pub fn words(self, civ: &str) -> String {
         match self {

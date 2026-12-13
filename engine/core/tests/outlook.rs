@@ -9,33 +9,54 @@ use engine::data::*;
 use engine::outlook;
 use engine::Order;
 
-#[test]
-fn the_fewest_claim_tiles_to_a_clan_home_are_found_and_pressing_them_brings_no_clan() {
-    let (mut w, ids, _) = led();
-    let red = ids[0];
-    // An unaligned clan three steps south of Red's capital: its first claim is the ring one step out.
-    let home = at_big(-5, 3);
-    let id = 9_000;
+/// A clan not Red's, living alone on `home`, with no leaning.
+fn put_clan(w: &mut engine::World, id: u32, home: usize, people: f64, civ: Option<u32>) {
     let mut k = w.clans.values().next().unwrap().clone();
     k.id = id;
-    k.civ = None;
+    k.civ = civ;
     k.actor.home = home;
     k.actor.territory = vec![home];
     k.actor.market = None;
-    k.actor.people = 7.0;
+    k.actor.people = people;
     k.leaning.clear();
     w.clans.insert(id, k);
-    let to = outlook::claim_to(&w, red).expect("a claim reaches the clan");
-    assert_eq!((to.clan, to.home), (id, home));
-    assert_eq!(to.tiles.len(), 2, "two new tiles: {:?}", to.tiles);
-    assert_eq!(to.tiles.last(), Some(&home), "the path ends on the home");
-    // A claim brings no clan, so the reach line names none (an army standing on its home does).
+}
+
+#[test]
+fn the_army_part_names_the_army_that_wins_a_clan_soonest_or_a_raise() {
+    let (mut w, ids, _) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    let home = at_big(-5, 3);
+    put_clan(&mut w, 9_000, home, 7.0, None);
+    // Red's one army holds its capital, so the order is to raise one for the clan.
+    let k = outlook::reach(&w, red).clan.expect("a clan in reach");
+    assert_eq!((k.army, k.clan, k.home, k.rival), (None, 9_000, home, None));
+    assert!(matches!(k.order, Order::Raise { n: 1, into: None, at: None, .. }), "{:?}", k.order);
     let line = outlook::reach_line(&w, red);
-    assert!(!line.contains("brings clan"), "{line}");
+    assert!(line.contains("raise a warrior to win clan 9000 at (-5, 3)"), "{line}");
+    assert!(!line.contains("claim"), "{line}");
+    // Off the capital, the army is free: it is sent to the home.
+    let army = put_camp(&mut w, red, at_big(-5, 1));
+    let k = outlook::reach(&w, red).clan.unwrap();
+    assert_eq!((k.army, k.clan), (Some(army), 9_000));
+    assert_eq!(k.order, Order::Move { unit: army, to: home });
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains(&format!("army {army} to (-5, 3): wins clan 9000, 7.0 people")), "{line}");
+    // A rival's clan under the army costs one more turn, and is still the soonest at 0 + 1.
+    put_clan(&mut w, 9_001, at_big(-5, 1), 4.0, Some(blue));
+    let k = outlook::reach(&w, red).clan.unwrap();
+    assert_eq!((k.clan, k.rival), (9_001, Some(blue)));
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains("frees Blue's clan 9001, 4.0 people (one more turn makes it yours)"), "{line}");
+    // A rival's army on a home takes it out of the reach.
+    put_camp(&mut w, blue, at_big(-5, 1));
+    assert_eq!(outlook::reach(&w, red).clan.unwrap().clan, 9_000);
+    // A claim over the home brings no clan.
     let mut tiles = w.civs[&red].claim.clone();
-    tiles.extend(&to.tiles);
+    tiles.extend([at_big(-5, 2), home]);
     w.order(red, Order::Claim { tiles }).expect("the claim is accepted");
-    assert_eq!(w.clans[&id].civ, None, "the clan stays unaligned");
+    assert_eq!(w.clans[&9_000].civ, None, "the clan stays unaligned");
+    assert_eq!(outlook::reach(&w, red).clan.unwrap().clan, 9_000);
 }
 
 #[test]

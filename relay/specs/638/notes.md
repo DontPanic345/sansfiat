@@ -46,3 +46,27 @@ For the builds:
   output path), on `relay/specs/546/stagegen.py`. In `army-wins-a-clan` the claimed clan sits at
   (-2, 1), three steps off Red's market: at (-5, 1) it leaned to Red by trade and joined in about
   nine turns, which muddied the picture.
+
+## From build-2 (the views)
+
+- `outlook::army_clan(w, civ)` is the Reach line's army part (b), in `Reach.clan` (`ArmyClan { army,
+  clan, home, people, rival, order }`); `outlook::capital_army` is the army it leaves out. `ClaimTo` and
+  `claim_to` are gone. Reachability is `units::reachable` (`paths::flood`, now `pub(crate)`), one
+  flood per army. With no army free, `army: None` and the order is `Order::Raise { n: 1, .. }` from the
+  capital; a clan no army (or the capital) can walk to, or with a rival army on its home, is never named.
+- Small 2 as Red at the pick: "in reach: raise a warrior to win clan 2 at (-13, 0)". Clans 2 and 429
+  are both 6 steps from the capital (-8, -6), and the key breaks the tie on the lower home (57 < 307).
+- `won::came(w)` reads, in one pass over the events, every clan's latest join (`by`, turn) and latest
+  freeing (turn, the civ it left). The text view, `web/src/lib.rs`'s view rows (`came`, `came_turn`,
+  `freed`, `freed_turn`, `freed_from`) and the panel read it. `By::key()` gives `army`/`gift`/`trade`.
+- The text view's unaligned list puts first every clan freed by the led civ or freed from it, wherever
+  it lives, then the market's. The feed's `about` counts a `ClanFreed` whose `other` is the led civ, and
+  so does the page feed's `mine`.
+- The page's Civ row reads "Red (yours): won by your army on turn N" / "Red (yours) since founding" /
+  "Blue: won by gifts on turn N"; its tooltip is the rule. A freed clan has a `Freed` row: "Freed by you:
+  one more turn with an army on its home makes it yours" (or "…makes it Blue's").
+- `StageSpec.ai` (`Option<bool>`, `None` on) sets `Config.ai`: `won.mjs` sets it off, so Blue's army
+  holds still and build-4's AI can't change what the script reads. A stage gives a civ one army
+  (`Stage::army` moves the civ's camp), so `won.mjs` raises its marching army through Raise….
+- `clanFreed` has a feed kind (⚑) and reuses `clan-left.ogg` in `assets/sounds.json` (`art.mjs` needs
+  a file for every kind).

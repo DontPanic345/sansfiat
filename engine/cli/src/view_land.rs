@@ -2,7 +2,7 @@
 //! and settlements, and the rivals' settlements. Every number is read off the world.
 
 use engine::market::total;
-use engine::{claim, outlook, settle, World};
+use engine::{outlook, settle, Action, World};
 
 use crate::view::{tile, tiles};
 
@@ -75,34 +75,35 @@ pub(crate) fn settle_lines(w: &World, me: u32) -> String {
 }
 
 /// The claim order as the legal list offers it: the current claim's tiles, ready to copy, with what the
-/// order does to the land; and, when the reach holds a claim, the whole order that brings a clan.
+/// order does to the land. A claim brings no clan.
 pub(crate) fn claim_orders(w: &World, me: u32) -> String {
     let c = &w.civs[&me];
-    let ids = |list: &[usize]| list.iter().map(|t| t.to_string()).collect::<Vec<_>>().join(",");
-    let homes_held = w.clans.values().any(|k| k.civ == Some(me) && claim::tile_civ(w, k.home) == Some(me));
-    let clans = if homes_held {
-        "; a tile you leave out is dropped, and a clan whose home is on it is no longer yours"
-    } else {
-        "; a tile you leave out is dropped"
-    };
-    let mut out = format!(
-        "  {{\"type\":\"claim\",\"tiles\":[{}]}}  sets your land to exactly the tiles you list, with your capital and settlements: these are your {} tiles{clans}\n",
-        ids(&c.claim),
+    let ids = c.claim.iter().map(|t| t.to_string()).collect::<Vec<_>>().join(",");
+    format!(
+        "  {{\"type\":\"claim\",\"tiles\":[{ids}]}}  sets your land to exactly the tiles you list, with your capital and settlements: these are your {} tiles; a tile you leave out is dropped\n",
         c.claim.len()
-    );
-    if let Some(to) = outlook::reach(w, me).claim {
-        let mut all = c.claim.clone();
-        all.extend(&to.tiles);
-        all.sort_unstable();
-        all.dedup();
-        let (n, unit) = if to.tiles.len() == 1 { (1, "tile") } else { (to.tiles.len(), "tiles") };
-        let more = if to.clans > 1 { format!(" and {} more", to.clans - 1) } else { String::new() };
-        out += &format!(
-            "  {{\"type\":\"claim\",\"tiles\":[{}]}}  the claim in reach: adds {n} {unit}, {}, and brings clan {}{more}\n",
-            ids(&all),
-            tiles(w, &to.tiles),
-            to.clan
-        );
+    )
+}
+
+/// The Reach line's army order as the legal list offers it (`outlook::army_clan`), when it is legal.
+pub(crate) fn reach_order(w: &World, me: u32) -> String {
+    let Some(k) = outlook::army_clan(w, me) else { return String::new() };
+    if w.validate(&Action::Order { civ: me, order: k.order.clone() }).is_err() {
+        return String::new();
     }
-    out
+    let json = match k.army {
+        Some(unit) => format!("{{\"type\":\"move\",\"unit\":{unit},\"to\":{}}}", k.home),
+        None => "{\"type\":\"raise\",\"n\":1}".to_string(),
+    };
+    let what = match k.rival {
+        None => format!("wins clan {}, {:.1} people", k.clan, k.people),
+        Some(o) => format!(
+            "frees {}'s clan {}, {:.1} people: one more turn there makes it yours",
+            w.civs.get(&o).map_or("a rival", |c| c.name.as_str()),
+            k.clan,
+            k.people
+        ),
+    };
+    let how = if k.army.is_some() { "the army in reach" } else { "raise a warrior: the army in reach" };
+    format!("  {json}  {how}: to {}, an army ending its turn alone there {what}\n", tile(w, k.home))
 }
