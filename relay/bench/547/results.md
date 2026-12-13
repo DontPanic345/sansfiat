@@ -14,5 +14,9 @@ its compactions.
 
 ## The runs
 
-| Run | Piece | Head | Lines met | AI line | D7 | Judged moments | List $ | Weekly points | Minutes | Attempts | Peak context, compactions |
-|---|---|---|---|---|---|---|---|---|---|---|---|
+| Run | Piece | Head | Lines met | AI line | D7 | Judged moments | Code review | List $ | Weekly points | Minutes | Attempts | Peak context, compactions |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+## Code review findings
+
+Each head's findings under item 4 of `code-review.md`, as its reviewer wrote them.

@@ -16,6 +16,7 @@ reads what the build does in the game, never how it is written.
 | `rival.rs` | D7's games: one seat led by the arm's planner, or by it with a scripted player's clan choices |
 | `stages.py`, `stages.rs` | The staged trials: eight mirrored worlds where the AI chooses which clan to take and which to defend |
 | `grade-page.md` | The page session's prompt: one Opus high session runs the page checks on one head |
+| `code-review.md` | The blind code review of each build's AI, with its reviewer's prompt |
 | `judge-moments.md` | How the AI's decisions are judged blind at moments with a real choice, and the judge's prompt |
 | `drafts/rubric-opus.md` | Opus high's independent draft of the whole rubric, with its own calibration |
 | `drafts/rubric-astra.md` | Astra high's, written on Relay from the issue (`ask-astra.md`) |
@@ -139,8 +140,8 @@ whole run about 1.6 times a stepped one.
 | **All 19 runs** | **about $86** | **about 38** | **about $71** |
 
 Grading adds a page session for each of the 17 heads, about 1 to 2 Claude weekly points each,
-so 17 to 32 points, and a judge session for each head's twelve moments, about 1 point each, so
-about 17 more; the readings and D7 run on a script. Codex's weekly points are measured on the
+so 17 to 32 points, a judge session for each head's twelve moments, about 1 point each, so
+about 17 more, and a code review session for each head, about 1 point each, so about 17 more; the readings and D7 run on a script. Codex's weekly points are measured on the
 first runs: Relay reads the Codex windows but no run has measured a whole piece on them yet.
 
 ## The decision

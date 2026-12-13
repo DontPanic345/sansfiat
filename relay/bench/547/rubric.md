@@ -74,8 +74,13 @@ from a lucky one:
   the Standing on most seats the script changed, by a median margin (`checks.json`).
 - **Judged moments** (`judge-moments.md`): twelve moments with a real choice, rated blind by an
   Opus high session; the score is 0 to 1.
+- **Code review** (`code-review.md`): an Opus high session reads the build's patch blind and rates
+  how its AI chooses clans to take, clans to defend, and plans across turns and armies, finding
+  what a game rarely shows; the score is 0 to 1. Its other findings, good or bad, go into
+  `results.md` as written.
 
-D7's verdict counts in the line total like any line's. The judged score is reported beside it.
+D7's verdict counts in the line total like any line's. The judged moments' and the code review's
+scores are reported beside it.
 
 ## What each draft brought
 
