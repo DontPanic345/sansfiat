@@ -15,6 +15,7 @@ reads what the build does in the game, never how it is written.
 | `rubric.md` | The page checks, which grade each line, and how the readings support them |
 | `rival.rs` | D7's games: one seat led by the arm's planner, or by it with a scripted player's clan choices |
 | `stages.py`, `stages.rs` | The staged trials: eight mirrored worlds where the AI chooses which clan to take and which to defend |
+| `grade-page.md` | The page session's prompt: one Opus high session runs the page checks on one head |
 | `judge-moments.md` | How the AI's decisions are judged blind at moments with a real choice, and the judge's prompt |
 | `drafts/rubric-opus.md` | Opus high's independent draft of the whole rubric, with its own calibration |
 | `drafts/rubric-astra.md` | Astra high's, written on Relay from the issue (`ask-astra.md`) |
