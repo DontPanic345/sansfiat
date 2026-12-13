@@ -251,7 +251,7 @@ const afterStep = async (piece, step, result) => {
             const fresh = await loadPiece(piece.number);
             const { body } = await github("GET", `/pulls/${pr.number}`);
             await github("PATCH", `/pulls/${pr.number}`, { body: withTable(body, stepsTable(fresh.steps), piece.number) });
-            await markReady(pr);
+            if (!baseOf(piece)) await markReady(pr);
         }
         const why = await autoMerge(piece, pr, result);
         if (why && baseOf(piece)) await benchEnd(piece, null);
@@ -267,19 +267,17 @@ const afterStep = async (piece, step, result) => {
 };
 
 // A benchmark's end, after its review or, when it drops the review, its last step: the steps
-// table on the PR, marked ready, and the owner's turn to grade it and close it. The crew never
-// merges it.
+// table on the PR, which stays a draft, and the grader's turn to grade it and close it. A
+// benchmark never merges, so its PR is never marked ready and the owner isn't assigned.
 const benchEnd = async (piece, pr) => {
     if (pr) {
         const { body } = await github("GET", `/pulls/${pr.number}`);
         await github("PATCH", `/pulls/${pr.number}`, { body: withTable(body, stepsTable(piece.steps), piece.number) });
-        await markReady(pr);
     }
     const where = pr?.html_url ?? (await findPr(piece))?.html_url ?? "its branch";
     await comment(piece.number, `🔍 The benchmark's steps are done on ${where}. The crew never merges a benchmark: grade its head, record the SHA the grader read, then close this piece.`);
     await addLabel(piece.number, "waiting");
-    await askOwner(piece.number);
-    await setStatus(piece, "Review", "your close");
+    await setStatus(piece, "Review", "its grade");
 };
 
 // After the pick: each run of the twinned spec records how much of it landed, and files its
