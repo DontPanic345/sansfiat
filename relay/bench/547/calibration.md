@@ -95,3 +95,19 @@ The judged moments on #547's merge, small 2: the first "pick" moment, two turns 
 has an army with six unaligned clans three to five steps off march on Blue's capital 21 steps
 away, giving "marches on Blue's capital: it outweighs it" as its reason. That is #618's bug, as
 a judge would see it.
+
+## Strategy: the staged trials
+
+`stages.rs` on the eight worlds of `stages.py`, 13/12/2026. Each trial's deadline is its
+scripted run's win, or loss, plus four turns.
+
+| Trials passed | Base fe5fe53 | #547's merge 61af582 | Planner fix |
+|---|---|---|---|
+| Take the 9 first, of 4 | 0, not met | 4, met | 4, met |
+| Defend the threatened home, of 4 | 0, not met | 4, met | 4, met |
+
+On base no trial can be played: an army on a home wins nothing, so the scripted run never wins
+or loses the home. #547's merge and the fixed planner both take the 9 first on either side and go
+back to the home a rival marches on, so the trials are the AI line's floor and don't separate
+them; D7 does. The fixed planner is faster: it wins the 9 on the scripted run's own turn, where
+#547's merge wins it two or three turns later.

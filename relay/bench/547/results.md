@@ -10,7 +10,7 @@ its compactions.
 |---|---|---|
 | `grade.py`, `checks.json` (v0) | a Claude Code session on this branch | Opus high |
 | `drafts/rubric-opus.md` | a Claude Code subagent, without reading v0 | Opus high |
-| `drafts/rubric-astra.md` | Relay, `ask-astra.md`'s piece | Astra high |
+| `drafts/rubric-astra.md` | Relay, `ask-astra.md`'s piece (#633) | Astra high: $3.12 list, 8 minutes, Codex 37% of five hours and 6% of the week, peak context 40%, no compactions |
 
 ## The runs
 

@@ -14,6 +14,7 @@ reads what the build does in the game, never how it is written.
 | `grade.py`, `checks.json` | Score the probe's games on the seven retro maps against the owner's lines |
 | `rubric.md` | The page checks, which grade each line, and how the readings support them |
 | `rival.rs` | D7's games: one seat led by the arm's planner, or by it with a scripted player's clan choices |
+| `stages.py`, `stages.rs` | The staged trials: eight mirrored worlds where the AI chooses which clan to take and which to defend |
 | `judge-moments.md` | How the AI's decisions are judged blind at moments with a real choice, and the judge's prompt |
 | `drafts/rubric-opus.md` | Opus high's independent draft of the whole rubric, with its own calibration |
 | `drafts/rubric-astra.md` | Astra high's, written on Relay from the issue (`ask-astra.md`) |
@@ -46,10 +47,11 @@ only lower it (`rubric.md`, The line's verdict).
   on a script. The judged moments (`judge-moments.md`) take twelve moments from small 2 and
   medium 8 where an army had a real choice, and an Opus high session rates each move good,
   defensible or poor against what it could have done, with the arm's name hidden.
-- **Staged** (from `drafts/rubric-opus.md`): the grader's own stage worlds, which force the
-  moments all-AI games rarely make: a clan freed and won with time between, a zone beside a home,
-  a shared home, land claimed under a clan, a freed clan leaning back, a defence, a choice
-  between a big clan and a small one.
+- **Staged** (`stages.py`, `stages.rs`, from both drafts): eight mirrored worlds where the arm's
+  AI chooses, four between a home of 9 and a home of 3 to take, four where a rival marches on
+  one of two of its homes. A scripted run of each world sets its deadline. The page checks force
+  the rule's rare moments themselves: a clan freed and won with time between, a zone beside a
+  home, two armies on one home, land claimed out to a clan.
 
 How the Acceptance criteria map to the checks:
 
