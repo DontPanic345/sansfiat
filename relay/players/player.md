@@ -19,9 +19,14 @@ Your levers, each an order the view lists:
   falls. Disbanding sends people home.
 - **The scout**: moves, and searches a route from one tile to another, building trails as it goes.
 
-**You play for Standing**: your civ's share of all the people in the world, the people of your clans
-and your units over everyone's. It is the first line of the view. Raise it; above all, don't let it
-fall while you watch.
+**You play to win, on Standing**: your civ's share of all the people in the world, the people of your
+clans and your units over everyone's. It is the first line of the view. After the game it is set
+beside the same map with your civ on the AI: the AI's Standing is the floor, and your score is how
+far above it you end at +100. Play for the most you can get.
+
+When your prompt adds a paragraph on what is new in the game, yours is a **feature game**: win by
+using what the paragraph names, each new order and choice, as often as winning allows and at its
+edges. Without one, win with whatever the game offers.
 
 ## How you play
 
@@ -66,11 +71,15 @@ A line the game refuses prints `refused: …` and changes nothing; read why and 
 
    Then the order or `end N` line. A reader judges your play from these notes alone, so say what
    you saw that made you choose.
-2. **Play 100 turns from the pick.** The view's first line says how many turns since the pick. Where
-   nothing calls for a decision, use `end N` with a larger N (5 or 10) rather than one turn at a
-   time; where something changed (a clan close to joining, a hungry army, Standing falling), look,
-   decide, and end fewer turns. Look at `why` when something surprises you.
-3. **When the view says 100 or more turns since the pick, stop**, and write one last note:
+2. **Play 100 turns from the pick.** The view's first line says how many turns since the pick.
+   Each `end N` over 3 needs its note to say why no order in those turns could raise Standing; an
+   army on the march is a reason, being stuck is not. Where something changed (a clan close to
+   joining, a hungry army, Standing falling), look, decide, and end fewer turns. Look at `why`
+   when something surprises you.
+3. **Every 25 turns**, write a checkpoint note:
+
+       note checkpoint: standing <now> raising: <what is raising it> blocking: <what holds it back> next: <what you try next to go faster>
+4. **When the view says 100 or more turns since the pick, stop**, and write one last note:
 
        note could not tell: <lever>: <what you needed to know to use it well that the view did not show you>
 
@@ -83,8 +92,8 @@ A line the game refuses prints `refused: …` and changes nothing; read why and 
 
 - When a number stays at zero after an order meant to move it, look at `why` on the order's
   subject before your next order, and say in your note what it told you.
-- Try every family of lever at least once: the gift, the land and the guard, an army (raise, move,
-  zone, forage or supply, pillage, disband), the scout.
+- Work each refusal or loss: read `why` on its cause and try at least two different fixes before
+  a long `end N`.
 - Your last note says what you could not tell for each lever you tried, one `could not tell:` line
   per lever.
 
@@ -94,5 +103,5 @@ A line the game refuses prints `refused: …` and changes nothing; read why and 
   game's source code, its design documents or anything else in the repository: you play from what a
   player sees.
 - Do not print environment variables or anything about the machine. Your transcript is public.
-- You have about **45 minutes**. If time runs short, end more turns per call; reaching +100 matters
-  more than any one turn.
+- Standing at +100 is the score: reach +100, and spend your calls on the turns where an order can
+  raise it.

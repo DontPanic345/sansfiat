@@ -4,8 +4,9 @@
 import fs from "node:fs";
 import { MARKS } from "./usage-hook.mjs";
 import { RESULT, OWNER, GH_REPO, log, readRepo, sleep } from "./base.mjs";
+import { baseOf, baseBranch, baseRef, pinSteps, benchDone } from "./bench.mjs";
 import { dollars, cents, usagePoints } from "./pace.mjs";
-import { writeMeta, specChoice, specReviewChoice, playChoice, wholeChoice, checksGreen, RETRO_STEPS, stepKind, VERDICTS, branchOf, specDir, pairSteps, pickOutcome, pickVerdict, specSteps, planSteps, milestoneTag, isRetro, checkSteps, checkDone, retroBody, statusLine, withStatus, stepBody, withTable, readResult, freeStop, applyResult, stepsTable } from "./steps.mjs";
+import { writeMeta, specChoice, specReviewChoice, drops, qaChoice, ownerLines, mergeRefusal, wholeChoice, askChoice, specFrom, checksGreen, RETRO_STEPS, stepKind, VERDICTS, branchOf, specDir, pairSteps, pickOutcome, pickVerdict, specSteps, planSteps, milestoneTag, isRetro, checkSteps, checkDone, retroBody, statusLine, withStatus, stepBody, withTable, readResult, freeStop, applyResult, stepsTable } from "./steps.mjs";
 import { stepPrompt } from "./prompt.mjs";
 import { sortFindings, findingText, ideasTitle, IDEAS_BODY, withIdeas, tickIdeas, openIdeas, allIdeas, settledIdeas, fixesBody, parseProposal, withNumbers } from "./ideas.mjs";
 import { logTitle, github, graphql, comment, addLabel, askOwner, allPages, loadPiece, saveMeta, closeStep } from "./github.mjs";
@@ -20,15 +21,14 @@ export const findPr = async (piece) => {
     return prs[0] ?? null;
 };
 
-// A step's issue, with its brief as it is on the branch now.
+// A step's issue.
 const createStep = async (piece, s) => {
     const meta = { id: s.id, model: s.model, effort: s.effort, why: s.why ?? "", attempts: 0, status: "pending" };
     for (const k of ["hold", "points", "part", "of", "branch"]) if (s[k] != null) meta[k] = s[k];
-    const brief = stepKind(s.id) === "build" ? readRepo(`${specDir(piece)}/${s.id}.md`) : null;
     const pr = (await findPr(piece))?.number;
     const issue = await github("POST", "/issues", {
         title: `#${piece.number} ${s.id}: ${s.title}`,
-        body: writeMeta(stepBody(piece, s, { brief, pr, route: routeLine(piece, meta) }), meta),
+        body: writeMeta(stepBody(piece, s, { pr, route: routeLine(piece, meta) }), meta),
         labels: ["kind:step"],
     });
     await github("POST", `/issues/${piece.number}/sub_issues`, { sub_issue_id: issue.id });
@@ -62,6 +62,14 @@ export const startPiece = async (piece) => {
         await setStatus(piece, "Building");
         return;
     }
+    const ask = askChoice(piece.body);
+    if (ask) {
+        await createStep(piece, { id: "ask", title: "What the piece asks", ...ask });
+        await setStatus(piece, "Building");
+        return;
+    }
+    // A benchmark arm that builds another arm's spec plans its builds from that spec at once.
+    if (specFrom(piece.body)) return plan(piece);
     const { model, effort, hold, why } = specChoice(piece.body);
     for (const s of specSteps(piece, { id: "spec", title: "Spec and briefs", model, effort, hold, why })) await createStep(piece, s);
     await setStatus(piece, "Spec");
@@ -76,21 +84,33 @@ const readSteps = (piece, builds) => checkSteps(readRepo(`${specDir(piece)}/step
 export const plan = async (piece) => {
     checkoutPiece(piece);
     const whole = piece.steps.find((s) => s.meta.id === "whole");
-    const review = whole ?? piece.steps.find((s) => s.meta.id === "spec-review");
-    if (!review) {
+    // A benchmark that drops its spec-review plans from the spec, and runs the spec again if
+    // steps.json can't be read.
+    const review = whole ?? piece.steps.find((s) => s.meta.id === (drops(piece.body, "Spec-review") ? "spec" : "spec-review"));
+    const from = specFrom(piece.body);
+    if (!review && !from) {
         const choice = specReviewChoice(piece.body) ?? { model: "astra", effort: "medium", why: "The piece names no spec-review, so the default." };
         await createStep(piece, { id: "spec-review", title: "Review the spec", ...choice });
         await setStatus(piece, "Spec");
         return;
     }
     const { steps, error } = readSteps(piece, whole ? 0 : 1);
+    if (error && !review) {
+        await comment(piece.number, `⛔ This arm builds #${from}'s spec, but \`${specDir(piece)}/steps.json\` can't be read on its branch: ${error}. Finish #${from}'s spec, then \`/relay retry\`.`);
+        await addLabel(piece.number, "waiting");
+        await askOwner(piece.number);
+        return;
+    }
     if (error) {
         await github("PATCH", `/issues/${review.number}`, { state: "open" });
         await saveMeta(review, { ...review.meta, status: "pending", note: `steps.json can't be read: ${error}` });
         log(`#${piece.number}: ${error}; ${review.meta.id} runs again`);
         return;
     }
-    for (const s of planSteps(steps, playChoice(piece.body))) await createStep(piece, s);
+    const next = planSteps(pinSteps(steps, piece.body), qaChoice(piece.body));
+    for (const s of next) await createStep(piece, s);
+    // A benchmark arm that stops after its spec (`Build: none`) has nothing left to make.
+    if (!next.length && baseOf(piece)) return benchEnd(await loadPiece(piece.number), await findPr(piece));
     await setStatus(piece, "Building");
 };
 
@@ -120,11 +140,35 @@ const blockStep = async (piece, step, why) => {
     await setStatus(piece, "Waiting", "your answer");
 };
 
-// Merges the PR when the review says merge and CI on its head commit is green, waiting up to
-// ten minutes for CI to finish and the merge to go through. Returns why it didn't, or null.
+// Whether `sha` is on the piece's branch and came after the QA step's last commit.
+const landedAfterQa = (piece, sha) => {
+    const qa = piece.steps.find((s) => ["qa", "play"].includes(s.meta.id) && s.meta.head);
+    const tip = `origin/${branchOf(piece)}`;
+    try {
+        git("fetch", "-q", "origin", branchOf(piece));
+        const at = git("rev-parse", "--verify", `${sha}^{commit}`);
+        git("merge-base", "--is-ancestor", at, tip);
+        if (!qa) return true;
+        git("merge-base", "--is-ancestor", qa.meta.head, at);
+        return at !== git("rev-parse", qa.meta.head);
+    } catch {
+        return false;
+    }
+};
+
+// Merges the PR when the review says merge, every owner line is met, and CI on its head commit is
+// green, waiting up to ten minutes for CI to finish and the merge to go through. Returns why it
+// didn't, or null.
 const autoMerge = async (piece, pr, result) => {
     if (!pr) return "there's no PR";
     if (result.merge !== true) return "its verdict isn't merge";
+    if (baseOf(piece)) return `it's a benchmark run on ${baseOf(piece).slice(0, 10)}, which the crew never merges`;
+    const qa = piece.steps.find((s) => ["qa", "play"].includes(s.meta.id) && Array.isArray(s.meta.checks));
+    const refused = mergeRefusal(ownerLines(piece.body), result, qa?.meta.checks ?? null, (sha) => landedAfterQa(piece, sha));
+    if (refused) {
+        log(`#${piece.number}: no merge, ${refused}`);
+        return `the crew won't merge it: ${refused}`;
+    }
     let why = "CI didn't finish in ten minutes";
     for (let i = 0; i < 20; i++, await sleep(30_000)) {
         const head = (await github("GET", `/pulls/${pr.number}`)).head.sha;
@@ -158,7 +202,7 @@ export const mergePr = async (pr, sha, title, put = (body) => github("PUT", `/pu
 
 // A piece's PR is a draft until its verdict, so nothing asks for the owner's eyes before then.
 const openPr = async (piece) => {
-    const pr = { title: piece.title, head: branchOf(piece), base: "main", body: `Closes #${piece.number}.` };
+    const pr = { title: piece.title, head: branchOf(piece), base: baseOf(piece) ? baseBranch(piece) : "main", body: `Closes #${piece.number}.` };
     try {
         return await github("POST", "/pulls", { ...pr, draft: true });
     } catch (e) {
@@ -183,11 +227,10 @@ const markReady = async (pr) => {
 const afterStep = async (piece, step, result) => {
     const kind = stepKind(step.meta.id);
     let pr = await findPr(piece);
-    if (!pr && git("rev-list", `origin/main..origin/${branchOf(piece)}`)) {
+    if (!pr && git("rev-list", `${baseRef(piece)}..origin/${branchOf(piece)}`)) {
         pr = await openPr(piece);
         log(`#${piece.number}: PR #${pr.number}`);
-        const tree = `https://github.com/${GH_REPO}/tree/${branchOf(piece)}/${specDir(piece)}`;
-        await comment(piece.number, `📎 The PR is #${pr.number}, a draft until its verdict, and the spec is in [\`${specDir(piece)}/\`](${tree}).`);
+        await comment(piece.number, `📎 The PR is #${pr.number}, a draft until its verdict.`);
     }
     // A twinned spec's runs file their findings after the pick, for the versions that landed.
     if (step.meta.branch) return;
@@ -199,8 +242,11 @@ const afterStep = async (piece, step, result) => {
         await comment(piece.number, `📝 The proposal is on ${pr?.html_url ?? "the branch"}. Correct it there and merge it: the crew then opens its pieces, each waiting for your \`/relay run\`.`);
         await askOwner(piece.number);
         await setStatus(piece, "Review", "your merge");
-    } else if (!VERDICTS.includes(kind)) await setStatus(piece, "Building");
-    else {
+    } else if (!VERDICTS.includes(kind)) {
+        const fresh = await loadPiece(piece.number);
+        if (benchDone(fresh, fresh.steps, step)) await benchEnd(fresh, pr);
+        else await setStatus(piece, "Building");
+    } else {
         if (pr) {
             const fresh = await loadPiece(piece.number);
             const { body } = await github("GET", `/pulls/${pr.number}`);
@@ -208,15 +254,32 @@ const afterStep = async (piece, step, result) => {
             await markReady(pr);
         }
         const why = await autoMerge(piece, pr, result);
-        if (why) {
+        if (why && baseOf(piece)) await benchEnd(piece, null);
+        else if (why) {
             await comment(
                 piece.number,
-                `🔍 The ${kind === "whole" ? "piece" : "review"} is done on ${pr?.html_url ?? "the PR"}, but ${why}. Its description ends with the verdict. Merge it, which closes this piece, or close this piece to keep the branch as \`proof/${piece.number}\`.`,
+                `🔍 The ${kind === "whole" ? "piece" : "review"} is done on ${pr?.html_url ?? "the PR"}, but ${why}. Its description ends with the verdict. Merge it, which closes this piece, or close this piece to drop it.`,
             );
             await askOwner(piece.number);
             await setStatus(piece, "Review", "your merge");
         }
     }
+};
+
+// A benchmark's end, after its review or, when it drops the review, its last step: the steps
+// table on the PR, marked ready, and the owner's turn to grade it and close it. The crew never
+// merges it.
+const benchEnd = async (piece, pr) => {
+    if (pr) {
+        const { body } = await github("GET", `/pulls/${pr.number}`);
+        await github("PATCH", `/pulls/${pr.number}`, { body: withTable(body, stepsTable(piece.steps), piece.number) });
+        await markReady(pr);
+    }
+    const where = pr?.html_url ?? (await findPr(piece))?.html_url ?? "its branch";
+    await comment(piece.number, `🔍 The benchmark's steps are done on ${where}. The crew never merges a benchmark: grade its head, record the SHA the grader read, then close this piece.`);
+    await addLabel(piece.number, "waiting");
+    await askOwner(piece.number);
+    await setStatus(piece, "Review", "your close");
 };
 
 // After the pick: each run of the twinned spec records how much of it landed, and files its
@@ -255,8 +318,9 @@ const ideasIssue = async (milestone, { open = true } = {}) => {
 
 // A step's `fix` findings go on its milestone's fixes piece while that hasn't started; the rest
 // are lines on the milestone's ideas issue, and the ideas the step took are ticked there. A
-// retro's ideas stay in its angle files, which its proposal reads.
+// retro's ideas stay in its angle files, which its proposal reads, and a benchmark's in its step blocks.
 const fileFindings = async (piece, step, result) => {
+    if (baseOf(piece)) return;
     const { fix, ask } = sortFindings(result, { retro: isRetro(piece), milestone: piece.milestone });
     const took = (Array.isArray(result?.took) ? result.took : []).map(String);
     if (isRetro(piece) || (!fix.length && !ask.length && !took.length)) return;
@@ -375,11 +439,11 @@ export const runStep = async (piece, step, before, pick) => {
     if (pick.sameVendor) step.meta.sameVendor = true;
     else delete step.meta.sameVendor;
     await setBoard(step.nodeId, { Vendor: vendor.name, Model: ran.board });
-    await setStatus(piece, { review: "Review", build: "Building", play: "Building", retro: "Building", whole: "Building" }[kind] ?? "Spec");
+    await setStatus(piece, { review: "Review", build: "Building", qa: "Building", retro: "Building", whole: "Building", ask: "Building" }[kind] ?? "Spec");
     let prompt;
     try {
-        const body = ["spec", "whole", "play"].includes(kind) ? (await ideasIssue(piece.milestone, { open: false }))?.body : null;
-        const ideas = kind === "play" ? allIdeas(body) : openIdeas(body);
+        const body = ["spec", "whole", "qa"].includes(kind) && !baseOf(piece) ? (await ideasIssue(piece.milestone, { open: false }))?.body : null;
+        const ideas = kind === "qa" ? allIdeas(body) : openIdeas(body);
         prompt = stepPrompt(piece, step, { usage: before, ideas, vendor });
     } catch (e) {
         // The spec can't brief the session; only a spec edit fixes that.
@@ -406,7 +470,7 @@ export const runStep = async (piece, step, before, pick) => {
         const { error } = readSteps(piece);
         if (error) result = { status: "pending", note: `You reported done, but steps.json can't be read: ${error}` };
     }
-    const checked = checkDone(kind, result, kind === "whole" ? readSteps(piece, 0).error : null);
+    const checked = checkDone(kind, result, kind === "whole" ? readSteps(piece, 0).error : null, ownerLines(piece.body));
     result = checked.result;
     const { handed } = checked;
     let after = null;
@@ -449,6 +513,8 @@ export const runStep = async (piece, step, before, pick) => {
         meta.took = Array.isArray(result.took) ? result.took : [];
     }
     if (outcome === "done" && kind === "pick") Object.assign(meta, pickVerdict(pairSteps(piece.steps), result));
+    // QA's verdicts go to the review and the merge check, with the commit they were given on.
+    if (outcome === "done" && kind === "qa") Object.assign(meta, { checks: result.checks, head: git("rev-parse", "HEAD") });
     step.body = withStatus(step.body, statusLine(meta, outcome, outcome === "blocked" ? `${why} (see #${piece.number})` : meta.note));
     await saveMeta(step, meta);
     await setBoard(step.nodeId, {
