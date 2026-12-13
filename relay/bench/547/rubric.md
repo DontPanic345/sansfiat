@@ -26,7 +26,7 @@ rival's clans.
 | P7 | The page and text view show each clan's civ | Red's clan, a rival's and an unaligned one, on the page and in `sansfiat play` on the same game | Both name each clan's civ, or unaligned |
 | P8 | A freed clan shows one more turn makes it yours | P2's first turn, on the page and in the text view | Both say the clan is unaligned and that one more turn there makes it Red's |
 | P9 | `game.inspect` gives a clan's civ and who freed it | `inspect` of P2's clan after the first turn | Its civ (none) and the civ that freed it (Red) are fields |
-| P10 | The AI wins and defends clans | Watch, from the pick, 50 turns with `lead watch` on small 2 and medium 8, reading the feed and each AI army's reason in its panel | Armies march to win clans and say so; clans change hands by armies on the map; an AI army goes back to a clan of its own a rival stands on |
+| P10 | The AI wins and defends clans (the floor) | Watch, from the pick, 50 turns with `lead watch` on small 2 and medium 8, reading the feed and each AI army's reason in its panel | Armies march to win clans and say so; clans change hands by armies on the map; an AI army goes back to a clan of its own a rival stands on |
 | P11 | The rules are on one or two stage tests | The page's Tests screen | One or two new tests win a clan with an army, and they play green |
 | P12 | `sweep --judge` runs the Reach player as a fourth control | `sweep --judge --json` on the branch head (about 15 minutes) | A Reach row per led civ, with its Standing and place beside the AI's, idle's and the piece's |
 
@@ -57,3 +57,18 @@ A check the grader can't reach because the build broke the page or the CLI is no
 grader says what broke. P10 is the one where watching can mislead: an AI that marches once to a
 clan and then on a capital for forty turns shows clan marches on the page. Its support decides
 "as often as the line implies".
+
+## Strategy: how clever the AI's clan choices are
+
+The owner's line asks for clever strategic decisions and leaves "clever" open on purpose. P10
+and D6 are its floor: the AI wins and defends clans at all. Two measures rank the arms above it,
+and neither has a page check, since watching can't tell a clever choice from a lucky one:
+
+- **D7, against a scripted player** (`grade.py`, `rival.rs`): each seat of each retro map led
+  by the arm's planner, then by the same planner with the clan choices of a script that takes
+  the nearest clan and never defends one. D7 is met when the arm's own choices end with more of
+  the Standing on most seats the script changed, by a median margin (`checks.json`).
+- **Judged moments** (`judge-moments.md`): twelve moments with a real choice, rated blind by an
+  Opus high session; the score is 0 to 1.
+
+D7's verdict counts in the line total like any line's. The judged score is reported beside it.

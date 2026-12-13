@@ -5,9 +5,18 @@
 // `stats::standing`, which the base commit has. It never changes the world. `moves` is the
 // turn's `ClanJoined` and `ClanLeft` events, so the grader can tell a leaning from a rule.
 //
-// cargo run --release -p engine --example bench547 -- SEED RADIUS TURNS
+// With SAVE, it writes the game's save there at the end, so `sansfiat inspect` can read any unit's
+// reasons at any turn. With `near`, each line also gives each army what was around it, for the
+// judged decision moments: the clan homes within `NEAR` steps (none at a capital), with each
+// one's civ, people, steps and the armies on it, and the steps from the army's civ's capital to
+// the nearest rival army.
+//
+// cargo run --release -p engine --example bench547 -- SEED RADIUS TURNS [SAVE|-] [near]
 
-use engine::{stats, Config, World};
+use engine::{land, stats, Config, World};
+
+/// How far around an army `near` looks, in steps.
+const NEAR: i32 = 12;
 use serde_json::{json, Value};
 
 fn get<'a>(v: &'a Value, k: &str) -> &'a Value {
@@ -30,6 +39,7 @@ fn main() {
     config.seed = num(0, 2);
     config.radius = num(1, 16) as i32;
     let turns = num(2, 560);
+    let near = args.get(4).map(String::as_str) == Some("near");
     let mut w = World::new(config);
     let mut picked = false;
     let mut seen = 0;
@@ -67,6 +77,50 @@ fn main() {
             .map(|c| json!([get(c, "id"), get(c, "name"), get(c, "capital"), get(c, "fallen"), get(c, "claim")]))
             .collect();
         let standing: Value = stats::standing(&w).into_iter().map(|(k, s)| (k.to_string(), json!(s))).collect::<serde_json::Map<_, _>>().into();
-        println!("{}", json!({ "turn": w.turn, "phase": phase, "clans": clans, "units": units, "civs": civs, "standing": standing, "moves": moves }));
+        let mut line = json!({ "turn": w.turn, "phase": phase, "clans": clans, "units": units, "civs": civs, "standing": standing, "moves": moves });
+        if near {
+            line["near"] = around(&w);
+        }
+        println!("{line}");
     }
+    if let Some(path) = args.get(3).filter(|p| p.as_str() != "-") {
+        std::fs::write(path, serde_json::to_string(&w.save()).expect("a save serialises")).expect("the save is written");
+    }
+}
+
+// Each army's surroundings: `[id, civ, at, dest, homes, threat]`, where `homes` is
+// `[tile, civ, people, steps, [civs with an army on it]]` for each clan home within `NEAR` steps
+// that isn't at a capital, and `threat` is the steps from its civ's capital to the nearest rival
+// army, with its civ's armies within 2 steps of that capital.
+fn around(w: &World) -> Value {
+    let capitals: Vec<usize> = w.civs.values().map(|c| c.capital).collect();
+    let camps: Vec<_> = w.units.values().filter(|u| u.camp().is_some() && u.people > 0.0).collect();
+    let on = |tile: usize| -> Vec<u32> {
+        let mut v: Vec<u32> = camps.iter().filter(|u| u.home == tile).map(|u| u.civ).collect();
+        v.dedup();
+        v
+    };
+    camps
+        .iter()
+        .filter(|u| Some(u.civ) != w.player)
+        .map(|u| {
+            let homes: Vec<Value> = w
+                .clans
+                .values()
+                .filter(|c| c.people > 0.0 && !capitals.contains(&c.home))
+                .filter_map(|c| {
+                    let d = land::steps(w, u.home, c.home);
+                    (d <= NEAR).then(|| json!([c.home, c.civ, (c.people * 10.0).round() / 10.0, d, on(c.home)]))
+                })
+                .collect();
+            let capital = w.civs.get(&u.civ).map(|c| c.capital);
+            let threat = capital.map(|cap| {
+                let rival = camps.iter().filter(|o| o.civ != u.civ).map(|o| land::steps(w, cap, o.home)).min();
+                let guards = camps.iter().filter(|o| o.civ == u.civ && land::steps(w, cap, o.home) <= 2).count();
+                json!([rival, guards])
+            });
+            let dest = serde_json::to_value(&**u).ok().map(|v| get(&v, "dest").clone()).unwrap_or(Value::Null);
+            json!([u.id, u.civ, u.home, dest, homes, threat])
+        })
+        .collect()
 }

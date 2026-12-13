@@ -14,5 +14,5 @@ its compactions.
 
 ## The runs
 
-| Run | Piece | Head | Lines met | AI line | List $ | Weekly points | Minutes | Attempts | Peak context, compactions |
-|---|---|---|---|---|---|---|---|---|---|
+| Run | Piece | Head | Lines met | AI line | D7 | Judged moments | List $ | Weekly points | Minutes | Attempts | Peak context, compactions |
+|---|---|---|---|---|---|---|---|---|---|---|---|

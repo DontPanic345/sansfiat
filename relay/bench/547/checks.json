@@ -20,5 +20,9 @@
  {"line": "D6", "id": "armies win clans", "reads": "army wins per 100 turns per map", "kind": "at least", "met": 8, "partly": 5,
   "note": "Clans armies win, per map per 100 turns. Base 0.2; #547's merge 6.3; the fixed planner 10.5."},
  {"line": "D6", "id": "the unaligned fall", "reads": "unaligned fall", "kind": "at least", "met": 0.1, "partly": 0.05,
-  "note": "The share of clan people unaligned falls from the pick to +300. #547's merge 0.06; the fixed planner 0.14."}
+  "note": "The share of clan people unaligned falls from the pick to +300. #547's merge 0.06; the fixed planner 0.14."},
+ {"line": "D7", "id": "beats the script on most seats", "reads": "seats the AI beats the script", "kind": "at least", "met": 0.6, "partly": 0.5,
+  "note": "Each seat of each map led by the arm's planner, and by the planner with the scripted player's clan choices (the nearest clan not its own, never defending one). Of the seats where the script changed a move, the share where the arm's own choices end with more of the Standing. Base 0.21; #547's merge 0.41; the fixed planner 0.67."},
+ {"line": "D7", "id": "beats the script by a margin", "reads": "median share edge over the script", "kind": "at least", "met": 0.02, "partly": 0.001,
+  "note": "The median gain in the seat's share of Standing from the arm's own clan choices over the script's, on the seats it changed. One game a seat is noisy (the mean's standard error is about 0.03), so the median. #547's merge -0.003; the fixed planner 0.046."}
 ]

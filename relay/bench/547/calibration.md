@@ -70,3 +70,28 @@ The page checks (`rubric.md`) need headless Chrome, which CI has and this machin
 run first on the base, #547's merge and the planner fix, before any arm is graded. Opus's draft
 found #547's panel text for a freed clan ("one more turn here makes it yours") and its page
 script `www/play/win.mjs` checking it on small 2.
+
+## Strategy: D7 and the judged moments
+
+D7 on the same three commits, 12/12/2026: every seat of the seven maps (21 seats), led by the
+planner and by the planner with the scripted player's clan choices, 200 turns from the pick.
+
+| Reading | Base fe5fe53 | #547's merge 61af582 | Planner fix |
+|---|---|---|---|
+| Seats the script changed | 14 | 17 | 21 |
+| Clan moves it redirected | 253 | 556 | 1824 |
+| Seats the AI beats the script, of those | 0.21, not met | 0.41, not met | 0.67, met |
+| Median share edge over the script | 0.000, not met | -0.003, not met | 0.046, met |
+| Mean share edge (reported, not checked) | -0.110 | 0.021 | 0.014 |
+
+The fixed planner, which goes for clans and keeps its capital marches short, beats the script
+on two seats in three; #547's merge, which marches on capitals, on two in five. On base, armies
+win no clans, so the script's moves only shuffle where armies stand. One game a seat is noisy:
+the mean's standard error is about 0.03, larger than the mean edge, which is why D7 reads the
+seats won and the median. A seat the script changed no move on played the same game twice and
+is left out.
+
+The judged moments on #547's merge, small 2: the first "pick" moment, two turns after the pick,
+has an army with six unaligned clans three to five steps off march on Blue's capital 21 steps
+away, giving "marches on Blue's capital: it outweighs it" as its reason. That is #618's bug, as
+a judge would see it.
