@@ -367,7 +367,7 @@ pub fn found(w: &mut World) {
         let claim = if claim::may_claim(w, id) { claim::first(w, id) } else { vec![w.civs[&id].capital] };
         w.civs.get_mut(&id).unwrap().claim = claim;
     }
-    crate::leaning::land(w, true);
+    crate::leaning::founding_claim(w);
     for id in ids {
         units::raise_scout_at_founding(w, id);
     }

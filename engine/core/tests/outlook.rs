@@ -10,7 +10,7 @@ use engine::outlook;
 use engine::Order;
 
 #[test]
-fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_brings_the_clan() {
+fn the_fewest_claim_tiles_to_a_clan_home_are_found_and_pressing_them_brings_no_clan() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     // An unaligned clan three steps south of Red's capital: its first claim is the ring one step out.
@@ -29,13 +29,13 @@ fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_bring
     assert_eq!((to.clan, to.home), (id, home));
     assert_eq!(to.tiles.len(), 2, "two new tiles: {:?}", to.tiles);
     assert_eq!(to.tiles.last(), Some(&home), "the path ends on the home");
+    // A claim brings no clan, so the reach line names none (an army standing on its home does).
     let line = outlook::reach_line(&w, red);
-    assert!(line.starts_with("in reach: claim 2 tiles to (-5, 3) ((-5, 2), (-5, 3)): brings clan 9000"), "{line}");
-    // Pressing it: the claim the line names brings the clan.
+    assert!(!line.contains("brings clan"), "{line}");
     let mut tiles = w.civs[&red].claim.clone();
     tiles.extend(&to.tiles);
-    w.order(red, Order::Claim { tiles }).expect("the named claim is accepted");
-    assert_eq!(w.clans[&id].civ, Some(red), "the clan joins at once");
+    w.order(red, Order::Claim { tiles }).expect("the claim is accepted");
+    assert_eq!(w.clans[&id].civ, None, "the clan stays unaligned");
 }
 
 #[test]

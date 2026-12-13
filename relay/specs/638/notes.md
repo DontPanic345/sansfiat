@@ -11,3 +11,38 @@ For the builds:
   `settle.rs` and founding (`civs.rs`). Only founding's stays (spec D-3).
 - Stage clans on bare flats starve: give a clan to win food on its tiles (`relay/specs/546/notes.md`).
 - `inspect.rs` gives a clan an extra `civ` that is the tile's civ, not the clan's: build-1 renames it.
+
+## From build-1 (the rule)
+
+- `won::step` (`core/src/won.rs`) is the `win` step right after `claim`. It reuses `leaning::come`
+  (now `pub(crate)`, no `quiet`), which clears `freed`. Founding's join is
+  `leaning::founding_claim`, built on the same `align` helper. It isn't gated by `Config.fight`:
+  the spec gates it only on `playing()` and `is_out()`.
+- A freed clan: `Clan.freed = Some(civ)`, leanings and gifts cleared, `ClanFreed` (`civ` the freer,
+  `other` the civ it left), an alert for `other`. Stage fact `clanFreed {at, civ}`: with a civ, the
+  clan is unaligned and freed by it; with `civ: null`, freed by nobody, whatever its civ.
+- `SAVE_VERSION` 35. Pins in `cli/tests/save.rs`: 1/290 `209dd2aaf95d0a39`, 2/279 `307307248c6ed6ca`,
+  3/308 `b724d8f25ca749ec`, 2/300 led `82be13b72271c02c`, state `9e7084eb9318651b`.
+- Standing has one part: `stats::Parts { clans }`. Gone from the judge's JSON: `on_land_200`,
+  `CivStanding.land_200`, `SoloGain.land`, `TotalSolo.land`; from the page's view, `standing_land`.
+  `judge --compare` against the base shows those as missing on one side, nothing more.
+- `inspect` on a clan: top-level `civ` and `freed` are the clan's own, `land` the tile's civ.
+- For build-2: `outlook::reach` leaves `claim: None` (part (b) says nothing until you replace it);
+  `claim_to` still works and `core/tests/outlook.rs` reads it. `view.rs`'s clans line lost
+  "a home on your land makes a clan yours" for a stopgap sentence; `view_land.rs`'s reach order
+  never prints now. Still yours to reword: `www/panels.js` `whose()` (it says a claim covers a clan),
+  the Reach tooltip, `outlook.rs`'s "no claim joins its home" line, `view.rs`'s other clan lines.
+- Tests moved: `siege-and-fall` turn 4 now holds the capital's clan as Red's (the taking army wins
+  it the turn the capital falls, spec D-1). `cli/tests/play.rs`'s reach-order test became "no claim
+  is offered for a clan; the claim order is accepted and moves nothing". The rest are listed in
+  build-1's result.
+- A capital's own clan (`civ.clan`) can be freed if an army stands on its home off the capital
+  (D-9). Nothing breaks: `markets.rs` reads the civ link through `c.civ`, `repair` only fires
+  when the clan is gone. Worth watching in build-4's games.
+- One game on small 2, every civ on today's AI, 200 turns past the pick: 9 clans joined by army,
+  10 freed, 1 joined by gift, 1 left by gift (the base: 30 joined and 8 left by land). So the
+  current planner already wins some clans by walking over them.
+- The stage tests are written by `gen-army-wins.py` and `gen-shared-home.py` here (each takes the
+  output path), on `relay/specs/546/stagegen.py`. In `army-wins-a-clan` the claimed clan sits at
+  (-2, 1), three steps off Red's market: at (-5, 1) it leaned to Red by trade and joined in about
+  nine turns, which muddied the picture.
