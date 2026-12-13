@@ -70,3 +70,10 @@ For the builds:
   (`Stage::army` moves the civ's camp), so `won.mjs` raises its marching army through Raise….
 - `clanFreed` has a feed kind (⚑) and reuses `clan-left.ogg` in `assets/sounds.json` (`art.mjs` needs
   a file for every kind).
+
+## From build-3
+
+- `script::Reach` (core/src/script.rs) gives no gift order; `story reach` alone among the stories leaves the gift as it is. The guard number is `JUDGE.reach_guard` (4).
+- Clan motion is `judge_clans` (core/src/judge_clans.rs): `Scores.clans.civs[]` with `won freed lost gift trade` per civ, read from the events after the pick. `judge FILE` prints a `clan motion civ N (game / control / idle)` line per civ, with the led one marked `(led)`.
+- The sweep: `LedGame` has `auto`, `idle`, `reach` (each a `LedRun` with the led civ's `clans`) and `unled` (Standing and rank at the end of the map's all-AI run, and its clans). `TotalLed` adds `reach_*`, `unled_standing`, `reach_over_auto`, `reach_ahead_of_auto` and `clans_{reach,auto,idle,unled}` sums. The led part of the sweep now plays three games per civ, not two, so it takes about half as long again.
+- Reading for build-4: `relay/specs/638/reach.md` (Reach 46.9% vs AI-led 32.9% on small 2 civ 1).

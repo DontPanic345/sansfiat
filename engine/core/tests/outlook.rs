@@ -143,3 +143,41 @@ fn the_capital_line_names_its_guard_and_the_nearest_rival_army() {
         "{line}"
     );
 }
+
+#[test]
+fn the_reach_player_keeps_four_warriors_on_the_capital_and_walks_a_second_army_to_the_clan() {
+    let (mut w, ids, _) = led();
+    let red = ids[0];
+    let home = at_big(-5, 3);
+    put_clan(&mut w, 9_000, home, 7.0, None);
+    w.civs.get_mut(&red).unwrap().store[1] = 200.0;
+    let first = outlook::capital_army(&w, red).expect("Red's army holds its capital");
+    assert!(w.units[&first].people < JUDGE.reach_guard, "the guard starts short");
+    let mut sent = None;
+    for turn in 0..12 {
+        engine::script::Reach::orders(&mut w);
+        let guard = outlook::capital_army(&w, red).expect("an army holds the capital");
+        assert!(w.units[&guard].people >= JUDGE.reach_guard - 1e-9, "turn {turn}: the guard is raised to four");
+        let others: Vec<u32> = w
+            .units
+            .values()
+            .filter(|u| u.civ == red && u.kind() == engine::UnitKind::Camp && u.id != guard)
+            .map(|u| u.id)
+            .collect();
+        if let Some(&army) = others.first() {
+            sent.get_or_insert(army);
+        }
+        end_turn(&mut w);
+        if w.clans[&9_000].civ == Some(red) {
+            break;
+        }
+    }
+    let guard = outlook::capital_army(&w, red).expect("an army holds the capital");
+    assert!(w.units[&guard].people >= JUDGE.reach_guard - 1e-9, "{} warriors on the capital", w.units[&guard].people);
+    let army = sent.expect("a second army was raised");
+    assert_eq!(w.units[&army].home, home, "the second army stands on the clan's home");
+    assert_eq!(w.clans[&9_000].civ, Some(red), "the army won the clan");
+    assert!(w.events.iter().any(|e| e.kind == engine::EventKind::ClanJoined
+        && e.clan == Some(9_000)
+        && e.by == Some(engine::events::By::Army)));
+}

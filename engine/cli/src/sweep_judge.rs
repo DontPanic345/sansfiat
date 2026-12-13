@@ -89,7 +89,7 @@ pub(crate) struct MapJudged {
     /// The same map with `Config.exchange` off, and the run's trade read against it (`sweep_trade`).
     pub(crate) no_exchange: Scores,
     pub(crate) trade_vs_control: crate::sweep_trade::MapTrade,
-    /// Each civ led by the planner and led idle, to the game's end (`sweep_led`).
+    /// Each civ led by the planner, by the Reach player and idle, to the game's end, beside the unled run (`sweep_led`).
     pub(crate) led: Vec<LedGame>,
     /// Each civ's name, for the text (the ids are not the names' places in `CIVS`).
     #[serde(skip)]
@@ -225,7 +225,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         goods_vs_control,
         no_exchange,
         trade_vs_control,
-        led: map_led(base, &civs, draws),
+        led: map_led(base, &civs, draws, &w, &scores.clans),
         size: name.to_string(),
         seed,
         pick: watch.pick(),

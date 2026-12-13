@@ -140,3 +140,38 @@ impl Auto {
         });
     }
 }
+
+/// The Reach player: a led civ given only the two orders the Reach line points at
+/// (`relay/retro/m5/game/reach.py` on the army line). Each turn, in `Main`, through `World::act`:
+///
+/// 1. While the army holding its capital (`outlook::capital_army`) has under `JUDGE.reach_guard` warriors,
+///    or there is none: raise one warrior, into that army, else a new army at the capital.
+/// 2. The order the Reach line's army part names (`outlook::reach`'s `clan`): its move, or its raise.
+///
+/// Refusals are ignored. No gift, claim or other order. The judge leads each civ with it as the
+/// sweep's fourth control.
+pub struct Reach;
+
+impl Reach {
+    /// Gives the led civ's orders for the current turn, then leaves the turn to the caller. Nothing
+    /// before the pick, when watching, or after the end.
+    pub fn orders(w: &mut World) {
+        let (Phase::Main, Some(me)) = (w.phase, w.player) else { return };
+        let guard = crate::outlook::capital_army(w, me);
+        if guard.is_none_or(|id| w.units[&id].people + crate::units::EPS < crate::data::JUDGE.reach_guard) {
+            let _ = w.act(Action::Order {
+                civ: me,
+                order: Order::Raise {
+                    n: 1,
+                    kind: units::UnitKind::Camp,
+                    fighter: Fighter::Warriors,
+                    into: guard,
+                    at: None,
+                },
+            });
+        }
+        if let Some(part) = crate::outlook::reach(w, me).clan {
+            let _ = w.act(Action::Order { civ: me, order: part.order });
+        }
+    }
+}

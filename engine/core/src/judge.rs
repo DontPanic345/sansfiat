@@ -164,6 +164,8 @@ pub struct Watch {
     goods: crate::judge_goods::Goods,
     /// Who trades with whom (`judge_trade`).
     trade: crate::judge_trade::Trade,
+    /// Clans won, freed and joined, per civ (`judge_clans`).
+    clans: crate::judge_clans::Clans,
 }
 
 impl Watch {
@@ -205,6 +207,7 @@ impl Watch {
             settling: crate::judge_settling::Settling::pick(w),
             goods: crate::judge_goods::Goods::pick(w),
             trade: crate::judge_trade::Trade::pick(w),
+            clans: crate::judge_clans::Clans::pick(w),
         }
     }
 
@@ -283,6 +286,7 @@ impl Watch {
         self.settling.turn(w);
         self.goods.turn(w);
         self.trade.turn(w);
+        self.clans.turn(w);
 
         let now = self.turns();
         let mut festival = BTreeMap::new();
@@ -446,6 +450,7 @@ impl Watch {
             settling: self.settling.scores(),
             goods: self.goods.scores(),
             trade: self.trade.scores(),
+            clans: self.clans.scores(),
             end: self.end_scores(w),
         }
     }
