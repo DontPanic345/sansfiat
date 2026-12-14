@@ -19,6 +19,11 @@ mod forage;
 pub(crate) mod line;
 mod muster;
 mod paths;
+
+/// The tiles a march from `from` can reach by land, by tile: what `path_between` finds a path to.
+pub fn reach_map(w: &World, from: usize) -> Vec<bool> {
+    paths::flood(w, from)
+}
 mod scout;
 mod search;
 

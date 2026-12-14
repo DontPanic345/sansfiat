@@ -41,3 +41,16 @@ For the builds:
   Red's capital, where Red's army frees it: the test ends at turn 7.
 - Standing's `land_200`, `on_land_200`, `SoloGain.land`, `TotalSolo.land` and `standing_land` are
   gone; JSON readers of the sweep lose those keys.
+
+## build-2 (the views)
+
+- `outlook::army_clan` (type `ArmyClan`, `Reach.clan`; `ClaimTo` and `Reach.claim` are gone): the army not holding the capital
+  that wins a clan soonest by key (steps + 1 for a rival's clan, home, clan id; army id last); the order is a JSON string in
+  the struct (`{"type":"move","unit":U,"to":T}` or `{"type":"raise","n":1}`) so build-3's Reach player can parse or reuse it.
+  With no free army (or none that reaches a clan) it names the clan nearest the capital and the raise.
+  `units::reach_map(w, from)` is the public flood fill the reach test uses.
+- On small 2 at the pick the raise names clan 2 at (-13, 0), not 429: both are 6 steps from the capital and clan 2 has the lower home.
+- Page: the view's clan row has `why` (`army|gift|trade|founding`, civ'd clans), `joined_turn`, `freed_turn`; the clan's own
+  `since` is the settling turn, so the join turn is not `since`. Panel rows: Civ (rule tooltip), Whose, Freed.
+- `won.mjs` stages one Red army per civ (a stage has one camp a civ), so the shared-home check is a second stage where T is an
+  island with Red's and Blue's armies on it (the AI otherwise walks Blue's army away).

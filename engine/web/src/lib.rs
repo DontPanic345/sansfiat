@@ -299,6 +299,21 @@ impl Sim {
         let standing: Vec<(u32, &BTreeMap<u32, f64>)> =
             w.standing.iter().enumerate().map(|(k, s)| (picked + k as u32, s)).collect();
         let clan_civ: Vec<(u32, u32)> = w.clans.values().filter_map(|c| c.civ.map(|civ| (c.id, civ))).collect();
+        // Each clan's latest join (turn, reason) and latest freeing (turn), from the events.
+        let mut joined: BTreeMap<u32, (u32, Option<engine::events::By>)> = BTreeMap::new();
+        let mut freed: BTreeMap<u32, u32> = BTreeMap::new();
+        for e in &w.events {
+            let Some(id) = e.clan else { continue };
+            match e.kind {
+                engine::EventKind::ClanJoined => {
+                    joined.insert(id, (e.turn, e.by));
+                }
+                engine::EventKind::ClanFreed => {
+                    freed.insert(id, e.turn);
+                }
+                _ => {}
+            }
+        }
         let clans: BTreeMap<u32, serde_json::Value> = w
             .clans
             .values()
@@ -308,6 +323,21 @@ impl Sim {
                 row["plots"] = serde_json::to_value(fields::plots(w, k)).unwrap();
                 row["levied"] = w.levied.get(&k.id).copied().into();
                 row["land"] = engine::claim::tile_civ(w, k.home).into();
+                // Why it is its civ's (`army`, `gift`, `trade`, `founding`) and since which turn; when it was freed.
+                if k.civ.is_some() {
+                    let (turn, by) = joined.get(&k.id).copied().unzip();
+                    row["why"] = match by.flatten() {
+                        Some(engine::events::By::Army) => "army",
+                        Some(engine::events::By::Gift) => "gift",
+                        Some(engine::events::By::Trade) => "trade",
+                        _ => "founding",
+                    }
+                    .into();
+                    row["joined_turn"] = turn.into();
+                }
+                if k.freed.is_some() {
+                    row["freed_turn"] = freed.get(&k.id).copied().into();
+                }
                 (k.id, row)
             })
             .collect();
