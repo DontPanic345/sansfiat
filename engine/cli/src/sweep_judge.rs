@@ -53,14 +53,11 @@ pub(crate) struct Armies {
 }
 
 /// One civ's gain from claiming alone on a map (`--solo`): its Standing at +200 when only it claims,
-/// less its Standing at +200 in the no-claims control. `clans` and `land` are the two parts of that
-/// gain: its clans' and units' people, and the unaligned people on its land.
+/// less its Standing at +200 in the no-claims control.
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct SoloGain {
     pub(crate) civ: u32,
     pub(crate) gain: f64,
-    pub(crate) clans: f64,
-    pub(crate) land: f64,
 }
 
 /// One map that was judged.
@@ -148,13 +145,9 @@ fn played_all(configs: &[Config], draws: u32) -> Vec<(World, Watch)> {
     })
 }
 
-/// A civ's Standing at +200, and its clans' and its land's parts of it, from a run's scores.
-fn at_200(s: &Scores, civ: u32) -> (f64, f64, f64) {
-    s.standing
-        .civs
-        .iter()
-        .find(|c| c.id == civ)
-        .map_or((0.0, 0.0, 0.0), |c| (c.at_200.unwrap_or(0.0), c.clans_200.unwrap_or(0.0), c.land_200.unwrap_or(0.0)))
+/// A civ's Standing at +200, from a run's scores.
+fn at_200(s: &Scores, civ: u32) -> f64 {
+    s.standing.civs.iter().find(|c| c.id == civ).map_or(0.0, |c| c.at_200.unwrap_or(0.0))
 }
 
 /// Judges one map: the army run twice (their digests must agree), the `--no-army` control, the
@@ -205,10 +198,9 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         let configs: Vec<Config> = (0..civs.len() as u32).map(|k| Config { claims: Claims::Only(k), ..base }).collect();
         civs.iter()
             .zip(played_all(&configs, draws))
-            .map(|(&civ, (sw, swatch))| {
-                let (g, cl, la) = at_200(&swatch.scores(&sw, &civs), civ);
-                let (n, ncl, nla) = at_200(&no_claims, civ);
-                SoloGain { civ, gain: g - n, clans: cl - ncl, land: la - nla }
+            .map(|(&civ, (sw, swatch))| SoloGain {
+                civ,
+                gain: at_200(&swatch.scores(&sw, &civs), civ) - at_200(&no_claims, civ),
             })
             .collect()
     });
@@ -292,7 +284,6 @@ fn total(maps: &[MapJudged], panics: usize) -> Total {
         standing: TotalStanding {
             top_200: mean(&at(|m| m.scores.standing.top_200)),
             aligned_200: mean(&at(|m| m.scores.standing.aligned_200)),
-            on_land_200: mean(&at(|m| m.scores.standing.on_land_200)),
         },
         doubt: TotalDoubt {
             lead_changes: maps.iter().map(|m| m.scores.doubt.lead_changes).sum(),

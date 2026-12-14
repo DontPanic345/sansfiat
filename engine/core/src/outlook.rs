@@ -3,7 +3,7 @@
 //! Derived from the world each time it is read, never saved.
 //!
 //! In reach is any of (a) its gift reaches a clan (`civs::gift_reach`), (b) a claim joins the home of
-//! a clan not its own (`claim::check` accepts it, and `leaning::land` brings the clan at once), and
+//! a clan not its own (`claim::check` accepts it; an army standing alone on the home then wins the clan, `allegiance.rs`), and
 //! (c) a rival's tile lies inside the civ's ring (`units::ring`: an army's line feeds it there,
 //! whatever its size), so an army that ends its turn on it takes it.
 

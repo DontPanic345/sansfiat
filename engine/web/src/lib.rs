@@ -168,7 +168,7 @@ impl Sim {
             .filter(|(_, t)| t.wear.iter().any(|&x| x > 0.0))
             .map(|(i, t)| (i, t.wear, t.unworn))
             .collect();
-        let parts = stats::standing_parts(w);
+        let parts = stats::standing(w);
         let civ_rows: BTreeMap<u32, serde_json::Value> = w
             .civs
             .values()
@@ -200,9 +200,7 @@ impl Sim {
                     "given": c.given,
                     "joined": c.joined,
                     "gifted": c.gifted,
-                    "standing": part.clans + part.land,
-                    "standing_clans": part.clans,
-                    "standing_land": part.land,
+                    "standing": part,
                     "pressed": c.pressed,
                     "besieged": c.besieged,
                     "fallen": c.fallen,
