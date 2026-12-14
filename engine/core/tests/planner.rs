@@ -374,7 +374,7 @@ fn an_army_answers_a_rival_army_marching_to_its_clan_when_it_can_and_does_not_ch
     w.clans.get_mut(&clan).unwrap().civ = Some(red);
     stand(&mut w, red, at_big(-4, 0), 4.0);
     // A rival party of one marches to it: the army goes there, and says why.
-    let foe = stand(&mut w, blue, at_big(-2, 5), 1.0);
+    let foe = stand(&mut w, blue, at_big(-8, 11), 1.0);
     w.units.get_mut(&foe).unwrap().camp_mut().unwrap().dest = Some(home);
     let seen = planned(&mut w, red);
     let goes = some_army_goes(&w, &seen, red, home).unwrap_or_else(|| panic!("an army goes to the clan: {seen:?}"));

@@ -430,7 +430,7 @@ fn direct(w: &mut World, civ: u32, id: u32, main: bool, mission: Option<&Mission
         .units
         .values()
         .filter(|o| o.civ != civ && o.camp().is_some() && o.people > EPS)
-        .filter(|o| on_land(o.home) || steps(w, o.home, capital) <= PLAN.guard)
+        .filter(|o| on_land(o.home) || steps(w, o.home, capital) <= 1)
         .min_by_key(|o| (steps(w, o.home, capital), o.id))
         .map(|o| (o.id, o.home, o.people * super::fight::might(o).1));
     if let Some((foe, at, theirs)) = threat {
