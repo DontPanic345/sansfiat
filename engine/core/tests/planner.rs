@@ -326,3 +326,47 @@ fn a_place_changes_only_past_the_margin() {
     assert_eq!(rank_changes(&game, 1), 2, "and one change for the turn it passes both");
     assert_eq!(rank_changes(&game, 2), 1);
 }
+
+/// An unaligned clan of `people` at `home`, as a stage clan.
+fn loose_clan(w: &mut World, home: usize, people: f64) -> u32 {
+    let mut k = w.clans.values().next().unwrap().clone();
+    k.id = 9_000;
+    k.civ = None;
+    k.actor.home = home;
+    k.actor.territory = vec![home];
+    k.actor.market = None;
+    k.actor.people = people;
+    k.leaning.clear();
+    w.clans.insert(9_000, k);
+    9_000
+}
+
+#[test]
+fn it_raises_a_party_for_an_unaligned_clan_and_the_party_wins_it_with_its_reason_noted() {
+    let (mut w, ids, clans) = watched();
+    let red = ids[0];
+    w.clans.retain(|_, k| k.civ == Some(red));
+    w.clans.get_mut(&clans[0]).unwrap().people = 40.0;
+    let clan = loose_clan(&mut w, at_big(-5, 4), 7.0);
+    let army = army_of(&w, red);
+    w.units.get_mut(&army).unwrap().actor.people = 4.0;
+    rich(&mut w, red);
+    let seen = planned(&mut w, red);
+    assert!(
+        orders(&seen).iter().any(|o| matches!(o, Order::Raise { n: 1, kind: units::UnitKind::Camp, into: None, .. })),
+        "a new army, not one into the first: {seen:?}"
+    );
+    let party = w.units.values().filter(|u| u.civ == red && u.id != army).map(|u| u.id).max().expect("a party");
+    rich(&mut w, red);
+    planned(&mut w, red);
+    let note =
+        w.notes.get(&party).and_then(|n| n.iter().rev().find(|n| n.text.contains("clan"))).map(|n| n.text.clone());
+    assert!(note.is_some_and(|t| t.contains(&format!("clan {clan}"))), "the note names the clan");
+    for _ in 0..30 {
+        end_turn(&mut w);
+        if w.clans[&clan].civ == Some(red) {
+            break;
+        }
+    }
+    assert_eq!(w.clans[&clan].civ, Some(red), "the party's stand on its home won the clan");
+}

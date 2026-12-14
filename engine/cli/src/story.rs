@@ -263,7 +263,8 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
         "surrender" => (&SURRENDER, surrender),
         "conquest" => (&CONQUEST, conquest),
         "reach" => (&REACH, |s| engine::script::Reach::orders(&mut s.w)),
-        _ => return Err(format!("unknown story {name}: skirmish, stack, surrender, conquest or reach\n{USAGE}")),
+        "auto" => (&REACH, |s| engine::script::Auto::orders(&mut s.w)),
+        _ => return Err(format!("unknown story {name}: skirmish, stack, surrender, conquest, reach or auto\n{USAGE}")),
     };
     let (mut seed, mut radius, mut civ, mut turns, mut save) =
         (plan.seed, size(plan.size)?, plan.civ, plan.turns, None);
@@ -293,7 +294,7 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
     let me = civ_id(&w, civ)?;
     w.act(Action::ChooseCiv { civ: Some(me) })?;
     // The Reach player gives no gift: it keeps the default, as the AI does.
-    if name != "reach" {
+    if !matches!(name, "reach" | "auto") {
         w.act(Action::SetGift { food: 0.0 })?;
     }
     let cap = w.civs[&me].capital;
