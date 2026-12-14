@@ -7,9 +7,7 @@ use engine::events::EventKind;
 use engine::market::total;
 use engine::over::{self, Why};
 use engine::units::{self, Unit, UnitKind};
-use engine::{
-    civs, claim, fields, markets, settle, stats, towns, won, Action, Clan, Event, Order, Phase, World, GOODS,
-};
+use engine::{civs, fields, markets, settle, stats, towns, won, Action, Clan, Event, Order, Phase, World, GOODS};
 
 use crate::view_land::{claim_lines, claim_orders, settle_lines};
 
@@ -610,7 +608,7 @@ mod tests {
         let (red, blue) = (ids[0], ids[1]);
         stage.lead(red).unwrap();
         let w = stage.world_mut();
-        let mut add = |w: &mut engine::World, t: usize, civ: Option<u32>| {
+        let add = |w: &mut engine::World, t: usize, civ: Option<u32>| {
             let id = w.next_id;
             w.next_id += 1;
             let mut c = new_clan(id, t, 4.0);

@@ -47,3 +47,23 @@ For the builds:
   still leaves by `leave_run` turns drawn. The `lean` step no longer pins a civ's clan's leaning to
   `LEANING.join` on its land (that was `leaning::land`), so a civ's clan on its land fades like any
   and only the leave rule skips it.
+
+## From build-2 (the views)
+
+- **Reach line**: `outlook::army_clan(w, civ) -> Option<ArmyClan>` is `Reach.win` (part (b)); `ArmyClan { clan, home, people,
+  army: Option<u32>, rival: Option<u32> }` and `.order()` gives `Order::Move{unit,to}` or `Order::Raise{n:1,..}`. Key: steps
+  from the army plus 1 for a rival's clan, then lower home, then lower clan id; armies are every one but the largest on the
+  capital (ties to the lower id); a home a rival army stands on, or no walk reaches, is out (`units::walkable_from`, a flood).
+  With no army that reaches one: the same key from the capital, `army: None`, the raise order. Build-3's Reach player plays
+  `reach(w, civ).win.map(|a| a.order())`. On small 2 at the pick the line says "raise a warrior to win clan 2 at (-13, 0)":
+  clan 2 is nearer the capital than 429 by the key.
+- **Text view**: `won::whose(w, id, me)`, `won::joined`, `won::freed_on` (core/src/won.rs) read a clan's reason from its last
+  `ClanJoined` (no join: "since founding"). The clan line says it in place of "on your land"; the unaligned list adds the
+  freed text, and clans freed by or from the led civ outside its market's reach are listed after it.
+- **Page**: the view's clan row has `reason` (`army|gift|trade|founding`, null unaligned), `joined_on`, `freed` (the civ),
+  `freed_on` and `freed_from`. (`since` on a clan row is its walk's, not the join's.) The clan panel's `Civ` tooltip is the
+  `whose` words, and an unaligned freed clan has a `Freed` row. The feed's `mine` takes a `clanFreed` whose `other` is the led civ.
+- **Stage**: `ArmySpec.another: true` makes a camp of its own beside the civ's first (a stage civ otherwise has one army,
+  `Stage::army` moves it). `won.mjs` uses it for its second, third and fourth Red armies; a staged scout with `pack: 0`
+  wanders off a clan's home, so `won.mjs` gives it a pack and a `dest` on the home.
+- `WON_DEBUG=1 node www/play/won.mjs` dumps the units and clans after the first turn.
