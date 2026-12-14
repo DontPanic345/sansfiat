@@ -1,0 +1,343 @@
+metric                                                             A           B      change       floor
+standing
+  total.standing.aligned_200                                  0.4049      0.5466      0.1417           -
+  total.standing.on_land_200                                  0.0000           -   only in A           -
+  total.standing.top_200                                      0.2572      0.3168      0.0596           -
+doubt
+  total.doubt.lead_changes                                    9.0000      7.0000     -2.0000           -
+  total.doubt.maps_with_lead_change                           5.0000      3.0000     -2.0000           -
+  total.doubt.no_claims_lead_changes                          5.0000     21.0000     16.0000           -
+  total.doubt.no_claims_maps_with_lead_change                 2.0000      6.0000      4.0000           -
+  total.doubt.spread_100                                      0.2096      0.2213      0.0117           -
+  total.doubt.spread_200                                      0.2172      0.2607      0.0435           -
+  total.doubt.swings                                         14.0000     29.0000     15.0000           -
+decisions
+  total.decisions.ai_orders_per_100                          66.5762    159.4762     92.9000           -
+  total.decisions.by_kind.claim                              10.1460     20.6048     10.4587           -
+  total.decisions.by_kind.disband                             0.1952     14.5238     14.3286           -
+  total.decisions.by_kind.forage                              8.1095      7.3365     -0.7730           -
+  total.decisions.by_kind.move                               41.2365     92.0841     50.8476           -
+  total.decisions.by_kind.pillage                             0.0238      0.0397      0.0159           -
+  total.decisions.by_kind.raise                               5.3333     22.8587     17.5254           -
+  total.decisions.by_kind.setGift                             1.0000      1.5159      0.5159           -
+  total.decisions.by_kind.signpost                            0.3968      0.3508     -0.0460           -
+  total.decisions.by_kind.unpost                              0.0635      0.0984      0.0349           -
+  total.decisions.by_kind.zone                                0.0714      0.0635     -0.0079           -
+  total.decisions.levers_repeated                             4.4286      5.1905      0.7619           -
+motion
+  total.motion.claim_taken                                   56.0000    177.0000    121.0000           -
+  total.motion.clans_changed                                346.0000    658.0000    312.0000           -
+  total.motion.clans_joined                                 282.0000    506.0000    224.0000           -
+  total.motion.clans_left                                    18.0000      9.0000     -9.0000           -
+  total.motion.land_changed                                 703.0000   1218.0000    515.0000           -
+  total.motion.land_joins                                   223.0000    207.0000    -16.0000           -
+  total.motion.land_wait                                      0.0000   4197.0000   4197.0000           -
+  total.motion.people_changed                              1975.5173   3655.4139   1679.8966           -
+land
+  total.land.claimed_200                                     44.8095     66.6190     21.8095           -
+  total.land.festival_changes_per_100                         0.8250      0.8831      0.0581           -
+  total.land.flips_per_100                                    0.1082      0.1096      0.0014           -
+  total.land.homes_trailed.0                                  0.8419      0.8419      0.0000           -
+  total.land.homes_trailed.1                                  0.8519      0.8710      0.0191           -
+  total.land.markets_200                                    211.0000    211.0000      0.0000           -
+  total.land.markets_pick                                   208.0000    208.0000      0.0000           -
+  total.land.route_trailed.0                                  0.9863      0.9863      0.0000           -
+  total.land.route_trailed.1                                  0.9956      0.9976      0.0021           -
+  total.land.trading_200                                      0.9016      0.9094      0.0078           -
+  total.land.trading_pick                                     0.8844      0.8844      0.0000           -
+  total.land.worked_trailed.0                                 0.2996      0.2996      0.0000           -
+  total.land.worked_trailed.1                                 0.3122      0.3234      0.0112           -
+economy
+  total.economy.largest_army                                 18.5160     19.0000      0.4840           -
+  total.economy.levy_per_turn                                 9.5045     10.3542      0.8497           -
+  total.economy.store_max                                    55.5518     55.8925      0.3406           -
+  total.economy.store_mean                                   30.9311     26.1408     -4.7903           -
+  total.economy.turns_at_pack                               380.2857    364.0000    -16.2857           -
+armies
+  total.armies.camps_kept                                    16.0000      5.0000    -11.0000           -
+  total.armies.camps_lost                                    27.0000     49.0000     22.0000           -
+  total.armies.camps_of                                      21.0000     21.0000      0.0000           -
+  total.armies.people_vs_control                              0.9857      0.9685     -0.0172           -
+  total.armies.warriors_starved                             124.0000    217.0000     93.0000           -
+fight
+  total.fight.control_fallen                                  0.0000      0.0000      0.0000           -
+  total.fight.control_surrendered                             0.0000      0.0000      0.0000           -
+  total.fight.control_taken                                   0.0000      0.0000      0.0000           -
+  total.fight.fallen                                         21.9117     31.8282      9.9166           -
+  total.fight.surrendered                                     0.0000      2.0000      2.0000           -
+  total.fight.taken                                           8.0000      5.0000     -3.0000           -
+end
+  total.end.capitals_fallen                                   5.0000      3.0000     -2.0000           -
+  total.end.early                                             1.0000      0.0000     -1.0000           -
+  total.end.no_fight_capitals_fallen                          0.0000      0.0000      0.0000           -
+  total.end.no_fight_early                                    0.0000      0.0000      0.0000           -
+  total.end.no_fight_turns_mean                             228.5714    228.5714      0.0000           -
+  total.end.of                                                7.0000      7.0000      0.0000           -
+  total.end.turns_mean                                      205.0000    228.5714     23.5714           -
+health
+  total.health.digest_mismatches                              0.0000      0.0000      0.0000           -
+  total.health.panics                                         0.0000      0.0000      0.0000           -
+  total.health.pregame_by_centres                             7.0000      7.0000      0.0000           -
+fields_vs_control
+  total.fields_vs_control.ai_orders_per_100                  66.5762    159.4762     92.9000           -
+  total.fields_vs_control.aligned_200                         0.4049      0.5466      0.1417           -
+  total.fields_vs_control.aligned_gain                       -0.0844      0.0497      0.1341           -
+  total.fields_vs_control.civs                               21.0000     21.0000      0.0000           -
+  total.fields_vs_control.civs_never_at_pack                  3.0000      3.0000      0.0000           -
+  total.fields_vs_control.clans_changed                     346.0000    658.0000    312.0000           -
+  total.fields_vs_control.clans_joined                      282.0000    506.0000    224.0000           -
+  total.fields_vs_control.control_ai_orders_per_100          66.4762    152.3952     85.9190           -
+  total.fields_vs_control.control_aligned_200                 0.4893      0.4969      0.0076           -
+  total.fields_vs_control.control_civs_never_at_pack          5.0000      6.0000      1.0000           -
+  total.fields_vs_control.control_clans_changed             354.0000    472.0000    118.0000           -
+  total.fields_vs_control.control_clans_joined              267.0000    375.0000    108.0000           -
+  total.fields_vs_control.control_land_changed              937.0000   1438.0000    501.0000           -
+  total.fields_vs_control.control_lead_changes                6.0000      7.0000      1.0000           -
+  total.fields_vs_control.control_people_changed           1748.3754   2408.6654    660.2900           -
+  total.fields_vs_control.control_spread_200                  0.2608      0.2268     -0.0339           -
+  total.fields_vs_control.farming_civs                        9.0000      6.0000     -3.0000           -
+  total.fields_vs_control.farming_gain                       -0.0035      0.0986      0.1021           -
+  total.fields_vs_control.farming_gaining                     7.0000      6.0000     -1.0000           -
+  total.fields_vs_control.farming_over_others                 0.0432      0.1149      0.0717           -
+  total.fields_vs_control.gatherer_home_moves_per_100         0.2777      0.3154      0.0378           -
+  total.fields_vs_control.gatherer_moved_on_per_100           0.0634      0.0775      0.0140           -
+  total.fields_vs_control.land_changed                      703.0000   1218.0000    515.0000           -
+  total.fields_vs_control.lead_changes                        9.0000      7.0000     -2.0000           -
+  total.fields_vs_control.maps_top_farmer_at_pack             5.0000      5.0000      0.0000           -
+  total.fields_vs_control.maps_with_top_farmer                7.0000      7.0000      0.0000           -
+  total.fields_vs_control.others_gain                        -0.0466     -0.0163      0.0304           -
+  total.fields_vs_control.people_changed                   1975.5173   3655.4139   1679.8966           -
+  total.fields_vs_control.settled_home_moves_per_100          0.4354      0.5265      0.0910           -
+  total.fields_vs_control.settled_moved_on_per_100            0.0017      0.0000     -0.0017           -
+  total.fields_vs_control.spread_200                          0.2172      0.2607      0.0435           -
+goods_vs_control
+  total.goods_vs_control.armies_armed                         8.0000     85.0000     77.0000           -
+  total.goods_vs_control.control_share                        0.0000      0.0000      0.0000           -
+  total.goods_vs_control.festivals                        38258.0000  37652.0000   -606.0000           -
+  total.goods_vs_control.festivals_wares                  15306.0000  14292.0000  -1014.0000           -
+  total.goods_vs_control.goods.0.civ_stores_200               2.0000      1.0000     -1.0000           -
+  total.goods_vs_control.goods.0.festivals                10420.0000  10020.0000   -400.0000           -
+  total.goods_vs_control.goods.0.held_200                  3094.5938   3038.3519    -56.2419           -
+  total.goods_vs_control.goods.0.maps_away_200                7.0000      7.0000      0.0000           -
+  total.goods_vs_control.goods.0.max_steps_200               15.0000     13.0000     -2.0000           -
+  total.goods_vs_control.goods.0.mean_steps_200               3.8828      3.5434     -0.3394           -
+  total.goods_vs_control.goods.0.sources                    145.0000    145.0000      0.0000           -
+  total.goods_vs_control.goods.0.sources_held_200           139.0000    138.0000     -1.0000           -
+  total.goods_vs_control.goods.0.stores_200                 640.0000    565.0000    -75.0000           -
+  total.goods_vs_control.goods.0.stores_away_200            542.0000    468.0000    -74.0000           -
+  total.goods_vs_control.goods.1.civ_stores_200               4.0000      4.0000      0.0000           -
+  total.goods_vs_control.goods.1.festivals                 6421.0000   5773.0000   -648.0000           -
+  total.goods_vs_control.goods.1.held_200                   248.2760    239.7507     -8.5253           -
+  total.goods_vs_control.goods.1.maps_away_200                7.0000      7.0000      0.0000           -
+  total.goods_vs_control.goods.1.max_steps_200                9.0000      9.0000      0.0000           -
+  total.goods_vs_control.goods.1.mean_steps_200               3.2403      3.2884      0.0481           -
+  total.goods_vs_control.goods.1.sources                     61.0000     61.0000      0.0000           -
+  total.goods_vs_control.goods.1.sources_held_200            55.0000     55.0000      0.0000           -
+  total.goods_vs_control.goods.1.stores_200                 362.0000    319.0000    -43.0000           -
+  total.goods_vs_control.goods.1.stores_away_200            307.0000    266.0000    -41.0000           -
+  total.goods_vs_control.people_vs_control                    1.0307      1.0339      0.0032           -
+  total.goods_vs_control.share                                0.4001      0.3796     -0.0205           -
+led
+  total.led.ahead_of_idle                                    13.0000     17.0000      4.0000           -
+  total.led.early                                             8.0000      4.0000     -4.0000           -
+  total.led.fell                                              8.0000      4.0000     -4.0000           -
+  total.led.games                                            21.0000     21.0000      0.0000           -
+  total.led.idle_early                                        9.0000      9.0000      0.0000           -
+  total.led.idle_fell                                         9.0000      9.0000      0.0000           -
+  total.led.idle_lead_changes                                18.0000     18.0000      0.0000           -
+  total.led.idle_rank_changed                                14.0000     13.0000     -1.0000           -
+  total.led.idle_rank_changes                                24.0000     20.0000     -4.0000           -
+  total.led.idle_standing                                     0.0554      0.0475     -0.0079           -
+  total.led.idle_won                                          1.0000      1.0000      0.0000           -
+  total.led.lead_changes                                     44.0000     39.0000     -5.0000           -
+  total.led.motion_auto.freed                                      -    135.0000   only in B           -
+  total.led.motion_auto.freed_from                                 -    147.0000   only in B           -
+  total.led.motion_auto.gift                                       -      6.0000   only in B           -
+  total.led.motion_auto.trade                                      -      3.0000   only in B           -
+  total.led.motion_auto.won                                        -    481.0000   only in B           -
+  total.led.motion_idle.freed                                      -      0.0000   only in B           -
+  total.led.motion_idle.freed_from                                 -     42.0000   only in B           -
+  total.led.motion_idle.gift                                       -      8.0000   only in B           -
+  total.led.motion_idle.trade                                      -     17.0000   only in B           -
+  total.led.motion_idle.won                                        -      0.0000   only in B           -
+  total.led.motion_reach.freed                                     -    183.0000   only in B           -
+  total.led.motion_reach.freed_from                                -    173.0000   only in B           -
+  total.led.motion_reach.gift                                      -      8.0000   only in B           -
+  total.led.motion_reach.trade                                     -      8.0000   only in B           -
+  total.led.motion_reach.won                                       -    525.0000   only in B           -
+  total.led.motion_unled.freed                                     -    110.0000   only in B           -
+  total.led.motion_unled.freed_from                                -    110.0000   only in B           -
+  total.led.motion_unled.gift                                      -      4.0000   only in B           -
+  total.led.motion_unled.trade                                     -      7.0000   only in B           -
+  total.led.motion_unled.won                                       -    495.0000   only in B           -
+  total.led.over_idle                                         0.0442      0.1226      0.0784           -
+  total.led.rank_changed                                     15.0000     15.0000      0.0000           -
+  total.led.rank_changes                                     42.0000     47.0000      5.0000           -
+  total.led.reach_ahead_of_auto                                    -     11.0000   only in B           -
+  total.led.reach_early                                            -      2.0000   only in B           -
+  total.led.reach_fell                                             -      2.0000   only in B           -
+  total.led.reach_lead_changes                                     -     45.0000   only in B           -
+  total.led.reach_over_auto                                        -      0.0394   only in B           -
+  total.led.reach_rank_changed                                     -     14.0000   only in B           -
+  total.led.reach_rank_changes                                     -     47.0000   only in B           -
+  total.led.reach_standing                                         -      0.2095   only in B           -
+  total.led.reach_won                                              -      9.0000   only in B           -
+  total.led.standing                                          0.0996      0.1701      0.0705           -
+  total.led.won                                               6.0000      5.0000     -1.0000           -
+settle_vs_control
+  total.settle_vs_control.at_100                             11.0000      8.0000     -3.0000           -
+  total.settle_vs_control.at_200                             14.0000     10.0000     -4.0000           -
+  total.settle_vs_control.civs_down                           7.0000      5.0000     -2.0000           -
+  total.settle_vs_control.civs_of                            21.0000     21.0000      0.0000           -
+  total.settle_vs_control.civs_settled_200                   10.0000      7.0000     -3.0000           -
+  total.settle_vs_control.civs_up                            10.0000      7.0000     -3.0000           -
+  total.settle_vs_control.control_standing_200                0.1305      0.1697      0.0392           -
+  total.settle_vs_control.founded                            15.0000     11.0000     -4.0000           -
+  total.settle_vs_control.maps_settled_200                    6.0000      4.0000     -2.0000           -
+  total.settle_vs_control.people_vs_control                   0.9946      0.9801     -0.0145           -
+  total.settle_vs_control.posted                             20.0000     17.0000     -3.0000           -
+  total.settle_vs_control.settled_control_standing_200        0.1538      0.2171      0.0633           -
+  total.settle_vs_control.settled_standing_200                0.2035      0.2385      0.0350           -
+  total.settle_vs_control.standing_200                        0.1350      0.1822      0.0472           -
+  total.settle_vs_control.taken                               2.0000      4.0000      2.0000           -
+settling
+  total.settling.capital_towns_200                            3.0000      1.0000     -2.0000           -
+  total.settling.capitals_200                                16.0000     18.0000      2.0000           -
+  total.settling.changes_per_100                              0.0962      0.1029      0.0067           -
+  total.settling.civs.clan_turns                         114804.0000 153213.0000  38409.0000           -
+  total.settling.civs.clans_100                             507.0000    678.0000    171.0000           -
+  total.settling.civs.clans_200                             508.0000    716.0000    208.0000           -
+  total.settling.civs.gathering_born                       3758.9176   4891.8021   1132.8846           -
+  total.settling.civs.gathering_person_turns             501418.6764 664093.1963 162674.5199           -
+  total.settling.civs.goes_back                              34.0000     43.0000      9.0000           -
+  total.settling.civs.people_100                           3118.0086   4170.8356   1052.8271           -
+  total.settling.civs.people_200                           3240.2936   4514.6803   1274.3867           -
+  total.settling.civs.settled_100                           147.0000    179.0000     32.0000           -
+  total.settling.civs.settled_200                           134.0000    188.0000     54.0000           -
+  total.settling.civs.settled_born                         1607.9244   2725.2470   1117.3227           -
+  total.settling.civs.settled_people_100                    962.3685   1287.2145    324.8459           -
+  total.settling.civs.settled_people_200                    933.8827   1428.3883    494.5056           -
+  total.settling.civs.settled_person_turns               216621.9838 293989.1028  77367.1190           -
+  total.settling.civs.settles                               191.0000    226.0000     35.0000           -
+  total.settling.clans_changed                              438.0000    465.0000     27.0000           -
+  total.settling.clans_changed_twice                         11.0000     12.0000      1.0000           -
+  total.settling.total.clan_turns                        466677.0000 464452.0000  -2225.0000           -
+  total.settling.total.clans_100                           1818.0000   1838.0000     20.0000           -
+  total.settling.total.clans_200                           1833.0000   1830.0000     -3.0000           -
+  total.settling.total.gathering_born                      9307.1050  10010.8389    703.7339           -
+  total.settling.total.gathering_person_turns           2129149.54372083238.6998 -45910.8440           -
+  total.settling.total.goes_back                             60.0000     58.0000     -2.0000           -
+  total.settling.total.people_100                         10526.8097  10493.9613    -32.8484           -
+  total.settling.total.people_200                         10783.4775  10697.6375    -85.8400           -
+  total.settling.total.settled_100                          318.0000    339.0000     21.0000           -
+  total.settling.total.settled_200                          309.0000    325.0000     16.0000           -
+  total.settling.total.settled_born                        4329.9391   4569.5689    239.6298           -
+  total.settling.total.settled_people_100                  2338.9706   2443.7223    104.7517           -
+  total.settling.total.settled_people_200                  2363.9981   2532.1258    168.1277           -
+  total.settling.total.settled_person_turns              551075.3217 574754.9809  23679.6592           -
+  total.settling.total.settles                              389.0000    420.0000     31.0000           -
+  total.settling.towns_200                                   16.0000     13.0000     -3.0000           -
+  total.settling.unaligned.clan_turns                    351873.0000 311239.0000 -40634.0000           -
+  total.settling.unaligned.clans_100                       1311.0000   1160.0000   -151.0000           -
+  total.settling.unaligned.clans_200                       1325.0000   1114.0000   -211.0000           -
+  total.settling.unaligned.gathering_born                  5548.1874   5119.0368   -429.1507           -
+  total.settling.unaligned.gathering_person_turns       1627730.86731419145.5034-208585.3639           -
+  total.settling.unaligned.goes_back                         26.0000     15.0000    -11.0000           -
+  total.settling.unaligned.people_100                      7408.8011   6323.1256  -1085.6754           -
+  total.settling.unaligned.people_200                      7543.1839   6182.9572  -1360.2267           -
+  total.settling.unaligned.settled_100                      171.0000    160.0000    -11.0000           -
+  total.settling.unaligned.settled_200                      175.0000    137.0000    -38.0000           -
+  total.settling.unaligned.settled_born                    2722.0147   1844.3219   -877.6928           -
+  total.settling.unaligned.settled_people_100              1376.6021   1156.5078   -220.0942           -
+  total.settling.unaligned.settled_people_200              1430.1154   1103.7375   -326.3779           -
+  total.settling.unaligned.settled_person_turns          334453.3379 280765.8782 -53687.4598           -
+  total.settling.unaligned.settles                          198.0000    194.0000     -4.0000           -
+supply
+  total.supply.clan_territory_200                             2.9008      2.9025      0.0016           -
+  total.supply.clan_territory_pick                            3.2151      3.2151      0.0000           -
+  total.supply.counts.army_far                             1714.0000   2708.0000    994.0000           -
+  total.supply.counts.army_far_hungry                       556.0000    608.0000     52.0000           -
+  total.supply.counts.army_inside                          2241.0000   5469.0000   3228.0000           -
+  total.supply.counts.army_inside_hungry                    366.0000    341.0000    -25.0000           -
+  total.supply.counts.army_outside                         1276.0000   1999.0000    723.0000           -
+  total.supply.counts.army_outside_hungry                   425.0000    564.0000    139.0000           -
+  total.supply.counts.held_ring_200                         628.0000    684.0000     56.0000           -
+  total.supply.counts.held_ring_pick                        532.0000    532.0000      0.0000           -
+  total.supply.counts.ring_200                              846.0000    780.0000    -66.0000           -
+  total.supply.counts.ring_pick                             662.0000    662.0000      0.0000           -
+  total.supply.counts.scout_inside                         3607.0000   4142.0000    535.0000           -
+  total.supply.counts.scout_inside_hungry                     6.0000     12.0000      6.0000           -
+  total.supply.counts.scout_outside                           0.0000      0.0000      0.0000           -
+  total.supply.counts.scout_outside_hungry                    0.0000      0.0000      0.0000           -
+towns_vs_control
+  total.towns_vs_control.aligned_200                          0.4049      0.5466      0.1417           -
+  total.towns_vs_control.capitals_200                        16.0000     18.0000      2.0000           -
+  total.towns_vs_control.civs_never_at_pack                   3.0000      3.0000      0.0000           -
+  total.towns_vs_control.clans_changed                      346.0000    658.0000    312.0000           -
+  total.towns_vs_control.control_aligned_200                  0.4597      0.5333      0.0736           -
+  total.towns_vs_control.control_all.clan_turns          275513.0000 273817.0000  -1696.0000           -
+  total.towns_vs_control.control_all.traded               50013.8439  47207.9281  -2805.9158           -
+  total.towns_vs_control.control_all.traded_per_turn          0.1815      0.1724     -0.0091           -
+  total.towns_vs_control.control_all.walk                 63011.1171  61724.8054  -1286.3117           -
+  total.towns_vs_control.control_all.walk_per_turn            0.2287      0.2254     -0.0033           -
+  total.towns_vs_control.control_civs_never_at_pack           3.0000      3.0000      0.0000           -
+  total.towns_vs_control.control_clans_changed              329.0000    617.0000    288.0000           -
+  total.towns_vs_control.control_land_changed               887.0000   1345.0000    458.0000           -
+  total.towns_vs_control.control_people_changed            1809.1837   3619.9380   1810.7543           -
+  total.towns_vs_control.control_top_farmer_at_pack           6.0000      5.0000     -1.0000           -
+  total.towns_vs_control.formed                              37.0000     27.0000    -10.0000           -
+  total.towns_vs_control.gatherer_home_moves_per_100          0.2777      0.3154      0.0378           -
+  total.towns_vs_control.land_changed                       703.0000   1218.0000    515.0000           -
+  total.towns_vs_control.maps_with_town                       6.0000      5.0000     -1.0000           -
+  total.towns_vs_control.most_homes_200                       9.0000     11.0000      2.0000           -
+  total.towns_vs_control.moves.settled_other_moves           19.0000     45.0000     26.0000           -
+  total.towns_vs_control.moves.settled_town_steps           240.0000    263.0000     23.0000           -
+  total.towns_vs_control.moves.settled_turns              59479.0000  58503.0000   -976.0000           -
+  total.towns_vs_control.moves.town_moves_off                10.0000      3.0000     -7.0000           -
+  total.towns_vs_control.moves.town_turns                 19447.0000  19845.0000    398.0000           -
+  total.towns_vs_control.people_changed                    1975.5173   3655.4139   1679.8966           -
+  total.towns_vs_control.run.all.clan_turns              288189.0000 285620.0000  -2569.0000           -
+  total.towns_vs_control.run.all.traded                   51347.6683  52409.9084   1062.2401           -
+  total.towns_vs_control.run.all.traded_per_turn              0.1782      0.1835      0.0053           -
+  total.towns_vs_control.run.all.walk                     61869.6161  61892.6780     23.0619           -
+  total.towns_vs_control.run.all.walk_per_turn                0.2147      0.2167      0.0020           -
+  total.towns_vs_control.run.capital_towns_100                2.0000      0.0000     -2.0000           -
+  total.towns_vs_control.run.capital_towns_200                3.0000      1.0000     -2.0000           -
+  total.towns_vs_control.run.farmers_outside.clan_turns   34558.0000  35327.0000    769.0000           -
+  total.towns_vs_control.run.farmers_outside.traded        2943.5126   3455.4795    511.9669           -
+  total.towns_vs_control.run.farmers_outside.traded_per_turn      0.0852      0.0978      0.0126           -
+  total.towns_vs_control.run.farmers_outside.walk          6311.9692   6857.8932    545.9239           -
+  total.towns_vs_control.run.farmers_outside.walk_per_turn      0.1826      0.1941      0.0115           -
+  total.towns_vs_control.run.outside.clan_turns          274842.0000 273017.0000  -1825.0000           -
+  total.towns_vs_control.run.outside.traded               48272.7760  49702.2023   1429.4263           -
+  total.towns_vs_control.run.outside.traded_per_turn          0.1756      0.1820      0.0064           -
+  total.towns_vs_control.run.outside.walk                 61863.6010  61890.6157     27.0147           -
+  total.towns_vs_control.run.outside.walk_per_turn            0.2251      0.2267      0.0016           -
+  total.towns_vs_control.run.town.clan_turns              13347.0000  12603.0000   -744.0000           -
+  total.towns_vs_control.run.town.traded                   3074.8923   2707.7061   -367.1862           -
+  total.towns_vs_control.run.town.traded_per_turn             0.2304      0.2148     -0.0155           -
+  total.towns_vs_control.run.town.walk                        6.0150      2.0622     -3.9528           -
+  total.towns_vs_control.run.town.walk_per_turn               0.0005      0.0002     -0.0003           -
+  total.towns_vs_control.run.town_clans_200                  75.0000     70.0000     -5.0000           -
+  total.towns_vs_control.run.town_farmers_200                56.0000     49.0000     -7.0000           -
+  total.towns_vs_control.run.towns_100                       16.0000     17.0000      1.0000           -
+  total.towns_vs_control.run.towns_200                       16.0000     13.0000     -3.0000           -
+  total.towns_vs_control.run.towns_fields_200                16.0000     13.0000     -3.0000           -
+  total.towns_vs_control.small_capital_towns_200              1.0000      1.0000      0.0000           -
+  total.towns_vs_control.small_capitals_200                   8.0000     10.0000      2.0000           -
+  total.towns_vs_control.top_farmer_at_pack                   5.0000      5.0000      0.0000           -
+trade_vs_control
+  total.trade_vs_control.army_turns_foreign                  36.0000     16.0000    -20.0000           -
+  total.trade_vs_control.army_turns_own                       0.0000      0.0000      0.0000           -
+  total.trade_vs_control.control_army_turns_foreign           0.0000      0.0000      0.0000           -
+  total.trade_vs_control.control_army_turns_own               0.0000      0.0000      0.0000           -
+  total.trade_vs_control.food_foreign                        24.3248      2.8710    -21.4538           -
+  total.trade_vs_control.largest_count_200                    0.2094      0.2120      0.0026           -
+  total.trade_vs_control.largest_worth_200                    0.3793      0.3637     -0.0157           -
+  total.trade_vs_control.line_at_market                       6.0000      3.0000     -3.0000           -
+  total.trade_vs_control.need_foreign                       134.1981     19.0000   -115.1981           -
+  total.trade_vs_control.trades                          326510.0000 326197.0000   -313.0000           -
+  total.trade_vs_control.trades_200                        1644.0000   1638.0000     -6.0000           -
+  total.trade_vs_control.unit_turns                          36.0000     16.0000    -20.0000           -
+listed 322, changed 244, flagged 0, only in A 1, only in B 29
+no floor in either report: nothing is flagged

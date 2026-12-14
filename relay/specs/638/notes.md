@@ -102,3 +102,17 @@ For the builds:
   falls on small 3 as in the base. `army.mjs` stages an army of 8 that marches onto the rival's capital because the AI now takes its
   army home when a rival nears.
 - `check.sh` whole passes at this commit (9 min 44 s on the runner).
+
+## From build-5 (the readings)
+
+- `readings.md` has each line's verdict on top; the long runs are `sweep-piece.json.gz` / `sweep-base.json.gz` (`gunzip -c`, then
+  `sansfiat judge --compare`), `readings.py` (events, D3 claim cases, D6 answers, the armies' reasons; ~8 minutes on the runner, four
+  `sansfiat inspect` calls at a time) and `page-small2.mjs` (run from `engine/`: `node ../relay/specs/638/page-small2.mjs`, ~40 s; it
+  starts its own `live.mjs` pages and writes `page.md` and three shots).
+- Findings (no engine code changed): a freed clan is almost never answered by the civ it was freed from (9 of 100 with an army within 15
+  hexes, `readings.md` D6); the Reach player's lone trek to a rival's clans starves (from Red's capital on small 2 the nearest Blue clans are
+  12 to 14 hexes, 24 steps away; three raised warriors starve before they arrive) and on medium 9 and large 8 it wins 4 clans a game;
+  medium 8's Blue never raises an army; the judge's `land_joins` still counts a clan joining the civ whose land its home is on, by any cause.
+- Repro for the Reach trek: `node ../relay/specs/638/page-small2.mjs`, `page.md` Part 1: armies 490, 514 and 537 never reach their Blue clans.
+- The page script uses live.mjs's own HTTP door (`POST {cmd, args}`), so it needs no change to live.mjs; `lead` fails while the pre-game
+  still runs on the page, so the script waits for "Pre-game over" first.
