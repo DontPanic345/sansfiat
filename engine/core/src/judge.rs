@@ -136,6 +136,8 @@ pub struct Watch {
     event_mark: usize,
     clans_left: u32,
     clans_joined: u32,
+    /// Clans won, freed and lost by armies, and joined by gift and trade (`judge_clans`).
+    clan_motion: crate::judge_clans::ClanMotion,
     /// Each clan whose home is on the land of a civ it isn't of: that civ, and the turn it came to be so.
     on_land: BTreeMap<u32, (u32, u32)>,
     /// Clans that came to a civ with their home on its land, and the turns they had waited there.
@@ -190,6 +192,7 @@ impl Watch {
             event_mark: w.events.len(),
             clans_left: 0,
             clans_joined: 0,
+            clan_motion: Default::default(),
             on_land: BTreeMap::new(),
             land_joins: 0,
             land_wait: 0,
@@ -253,6 +256,7 @@ impl Watch {
         self.land = land;
 
         for e in &w.events[self.event_mark..] {
+            self.clan_motion.event(e);
             match e.kind {
                 EventKind::ClanLeft => self.clans_left += 1,
                 EventKind::ClanJoined => self.clans_joined += 1,
@@ -426,6 +430,7 @@ impl Watch {
                 land_joins: self.land_joins,
                 land_wait: self.land_wait,
                 claim_taken: self.claim_taken,
+                clans: self.clan_motion.clone(),
             },
             land: LandScores {
                 at_pick: self.trails_pick.clone(),
@@ -470,12 +475,14 @@ impl Watch {
         let at = over.as_ref().map_or(self.turns(), |o| o.turn) as usize;
         let ranks: BTreeMap<u32, usize> =
             w.standing.get(at).map(|s| s.keys().map(|&id| (id, rank_of(s, id))).collect()).unwrap_or_default();
+        let standings = w.standing.get(at).cloned().unwrap_or_default();
         EndScores {
             led_rank: w.player.and_then(|p| ranks.get(&p).copied()),
             over,
             early,
             capitals_fallen: self.capitals_fallen,
             ranks,
+            standings,
         }
     }
 }

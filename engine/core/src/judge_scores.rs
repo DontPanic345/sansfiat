@@ -60,6 +60,8 @@ pub struct EndScores {
     pub capitals_fallen: u32,
     /// Each civ's rank in Standing (1 the largest) at the end, or at the watch's last turn.
     pub ranks: BTreeMap<u32, usize>,
+    /// Each civ's Standing at the same turn.
+    pub standings: BTreeMap<u32, f64>,
     /// The led civ's rank, `None` when no civ is led (watching).
     pub led_rank: Option<usize>,
 }
@@ -213,4 +215,6 @@ pub struct MotionScores {
     pub land_wait: u32,
     /// Tiles of claims a rival's unit took (`ClaimTaken`).
     pub claim_taken: u32,
+    /// Each civ's clans won, freed, lost, and joined by gift and trade, from the events.
+    pub clans: crate::judge_clans::ClanMotion,
 }

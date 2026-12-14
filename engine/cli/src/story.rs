@@ -33,6 +33,7 @@ const SKIRMISH: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 80 };
 const STACK: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 80 };
 const SURRENDER: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 60 };
 const CONQUEST: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 0 };
+const REACH: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 0 };
 
 /// A story in progress: the world, the civ it leads and the nearest rival by path.
 struct Story {
@@ -261,7 +262,8 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
         "stack" => (&STACK, stack),
         "surrender" => (&SURRENDER, surrender),
         "conquest" => (&CONQUEST, conquest),
-        _ => return Err(format!("unknown story {name}: skirmish, stack, surrender or conquest\n{USAGE}")),
+        "reach" => (&REACH, |s| engine::script::Reach::orders(&mut s.w)),
+        _ => return Err(format!("unknown story {name}: skirmish, stack, surrender, conquest or reach\n{USAGE}")),
     };
     let (mut seed, mut radius, mut civ, mut turns, mut save) =
         (plan.seed, size(plan.size)?, plan.civ, plan.turns, None);
@@ -290,7 +292,10 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
     let mut w = to_pick(Config { seed, radius, fight, ..Config::default() });
     let me = civ_id(&w, civ)?;
     w.act(Action::ChooseCiv { civ: Some(me) })?;
-    w.act(Action::SetGift { food: 0.0 })?;
+    // The Reach player gives no gift: it keeps the default, as the AI does.
+    if name != "reach" {
+        w.act(Action::SetGift { food: 0.0 })?;
+    }
     let cap = w.civs[&me].capital;
     let rival = civs::alive(&w)
         .filter(|c| c.id != me)
