@@ -160,7 +160,7 @@ pub(crate) fn text(w: &World, since: usize) -> String {
         SETTLING.gathers * 100.0
     );
     for k in clans.iter().take(CLANS_NAMED) {
-        let home = if claim::tile_civ(w, k.home) == Some(me) { "on your land" } else { "off your land" };
+        let home = engine::won::whose(w, k, me);
         out += &format!(
             "  clan {} at {}: {:.1} people, {}, fed {:.2}{}, {home}, {}\n",
             k.id,
@@ -209,6 +209,8 @@ pub(crate) fn text(w: &World, since: usize) -> String {
         out += &format!("  and {} more\n", loose.len() - REACH_NAMED);
     }
 
+    out += &freed_lines(w, me);
+
     let capitals: Vec<String> = w.civs.values().map(|c| format!("civ {} {}", c.id, tile(w, c.capital))).collect();
     out += &format!("places: capitals {}\n", capitals.join(", "));
     let homes: Vec<usize> = clans.iter().map(|k| k.home).collect();
@@ -220,6 +222,29 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     out += &feed(w, me, since);
     out += &legal(w, me);
     out
+}
+
+/// The clans the led civ freed, and the ones a rival freed from it: what one more turn does.
+fn freed_lines(w: &World, me: u32) -> String {
+    let mut out = String::new();
+    for k in w.clans.values().filter(|k| k.civ.is_none() && k.freed.is_some()) {
+        let by = k.freed.unwrap_or(0);
+        let ev = w.events.iter().rev().find(|e| e.kind == engine::EventKind::ClanFreed && e.clan == Some(k.id));
+        let turn = ev.map_or(String::new(), |e| format!(" on turn {}", e.turn));
+        let rival = || w.civs.get(&by).map_or("a rival", |c| c.name.as_str());
+        let line = if by == me {
+            format!("freed by you{turn}: an army of yours ending a turn on its home makes it yours")
+        } else if ev.is_some_and(|e| e.other == Some(me)) {
+            format!("freed from you by {}{turn}: your army there wins it back", rival())
+        } else {
+            continue;
+        };
+        out += &format!("  clan {} at {}, {:.1} people, {line}\n", k.id, tile(w, k.home), k.people);
+    }
+    if out.is_empty() {
+        return out;
+    }
+    format!("freed clans:\n{out}")
 }
 
 /// One line per town on the led civ's land, or with one of its clans living on it: the tile, its
@@ -569,5 +594,28 @@ mod tests {
         assert!(line.contains("at its settlement at (-1, 0), no limit"), "{line}");
         assert!(!line.contains("at its store"), "{line}");
         assert!(line.contains("draws on its settlement at (-1, 0)"), "{line}");
+    }
+
+    /// A clan Red freed and a clan Blue freed from Red are listed with what one more turn does.
+    #[test]
+    fn a_freed_clan_is_listed_with_who_freed_it() {
+        let mut stage = Stage::flat(RADIUS);
+        let ids = stage.civs(&[tile(-6, 0), tile(6, 0)], 5.0);
+        let (red, blue) = (ids[0], ids[1]);
+        stage.lead(red).unwrap();
+        let (a, b) = (stage.clan(tile(-2, 0), 4.0), stage.clan(tile(-3, 2), 4.0));
+        let w = stage.world_mut();
+        w.clans.get_mut(&a).unwrap().freed = Some(red);
+        w.clans.get_mut(&b).unwrap().freed = Some(blue);
+        w.turn = 7;
+        w.emit(engine::Event::new(engine::EventKind::ClanFreed, tile(-2, 0)).civ(red).other(blue).clan(a));
+        w.emit(engine::Event::new(engine::EventKind::ClanFreed, tile(-3, 2)).civ(blue).other(red).clan(b));
+        let view = text(stage.world(), 0);
+        assert!(
+            view.contains("freed by you on turn 7: an army of yours ending a turn on its home makes it yours"),
+            "{view}"
+        );
+        assert!(view.contains("freed from you by Blue on turn 7: your army there wins it back"), "{view}");
+        assert!(!view.contains("brings clan") && !view.contains("makes a clan yours"), "{view}");
     }
 }

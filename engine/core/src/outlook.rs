@@ -2,8 +2,10 @@
 //! clan or a rival's land (the reach line), and who could take its capital (the capital line).
 //! Derived from the world each time it is read, never saved.
 //!
-//! In reach is any of (a) its gift reaches a clan (`civs::gift_reach`) and (c) a rival's tile lies inside the civ's ring (`units::ring`: an army's line feeds it there,
-//! whatever its size), so an army that ends its turn on it takes it.
+//! In reach is any of (a) its gift reaches a clan (`civs::gift_reach`), (b) an army of its own can
+//! win a clan: it ends a turn alone on the clan's home (a rival's clan takes a second turn), and (c) a
+//! rival's tile lies inside the civ's ring (`units::ring`: an army's line feeds it there, whatever its
+//! size), so an army that ends its turn on it takes it.
 
 use crate::civs;
 use crate::land::steps;
@@ -21,12 +23,28 @@ pub struct ArmyTo {
     pub army: Option<u32>,
 }
 
+/// The clan an army (b) can win soonest, with the order that does it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ArmyClan {
+    /// The army to send; `None` when the civ has none to spare, and the order raises one.
+    pub army: Option<u32>,
+    pub clan: u32,
+    pub home: usize,
+    pub people: f64,
+    /// The civ the clan is now, when it is a rival's.
+    pub rival: Option<u32>,
+    /// The order, as JSON.
+    pub order: String,
+}
+
 /// What a civ can order now that brings a clan or a rival's land, and the nearest of each kind.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Reach {
     /// The clans its gift reaches (a).
     pub gift: usize,
     pub army: Option<ArmyTo>,
+    /// The clan an army can win soonest (b).
+    pub army_clan: Option<ArmyClan>,
     /// The nearest clan not its own to its capital by steps: (clan, home).
     pub near_clan: Option<(u32, usize)>,
     /// The nearest rival tile to its capital by steps: (tile, rival).
@@ -36,14 +54,14 @@ pub struct Reach {
 impl Reach {
     /// Whether anything the civ can order now brings a clan or a rival's land.
     pub fn any(&self) -> bool {
-        self.gift > 0 || self.army.is_some()
+        self.gift > 0 || self.army.is_some() || self.army_clan.is_some()
     }
 }
 
 /// `civ`'s reach now.
 pub fn reach(w: &World, civ: u32) -> Reach {
     let Some(c) = w.civs.get(&civ).filter(|c| !c.is_out()) else {
-        return Reach { gift: 0, army: None, near_clan: None, near_rival: None };
+        return Reach { gift: 0, army: None, army_clan: None, near_clan: None, near_rival: None };
     };
     let cap = c.capital;
     let near_clan = w
@@ -53,12 +71,49 @@ pub fn reach(w: &World, civ: u32) -> Reach {
         .min_by_key(|k| (steps(w, cap, k.home), k.home, k.id))
         .map(|k| (k.id, k.home));
     let near_rival = rival_tiles(w, civ).into_iter().min_by_key(|&(t, _)| (steps(w, cap, t), t));
-    Reach { gift: civs::gift_reach(w, civ), army: army_to(w, civ), near_clan, near_rival }
+    Reach { gift: civs::gift_reach(w, civ), army: army_to(w, civ), army_clan: army_clan(w, civ), near_clan, near_rival }
 }
 
 /// Every tile of a standing rival's land, its capital among them, with that rival.
 fn rival_tiles(w: &World, civ: u32) -> Vec<(usize, u32)> {
     civs::alive(w).filter(|o| o.id != civ).flat_map(|o| o.claim.iter().map(move |&t| (t, o.id))).collect()
+}
+
+/// The clan not `civ`'s that one of its armies can win soonest (b), leaving out the army that holds
+/// the capital (the largest whose home is the capital, ties to the lower id). The key is steps from
+/// the army to the home, plus one for a rival's clan, then the lower home, then the lower clan id;
+/// only homes the army reaches and where no rival army stands. With no such army: the clan nearest
+/// the capital by the same key, and the order that raises one warrior.
+pub fn army_clan(w: &World, civ: u32) -> Option<ArmyClan> {
+    let cap = w.civs.get(&civ).filter(|c| !c.is_out())?.capital;
+    let armies: Vec<&units::Unit> =
+        w.units.values().filter(|u| u.civ == civ && u.kind() == UnitKind::Camp && u.people > 0.0).collect();
+    let holder = armies
+        .iter()
+        .filter(|u| u.home == cap)
+        .max_by(|a, b| a.people.total_cmp(&b.people).then(b.id.cmp(&a.id)))
+        .map(|u| u.id);
+    let held = |home: usize| {
+        w.units.values().any(|u| u.civ != civ && u.kind() == UnitKind::Camp && u.people > 0.0 && u.home == home)
+    };
+    let clans: Vec<&crate::Clan> = w.clans.values().filter(|k| k.civ != Some(civ) && !held(k.home)).collect();
+    let key = |from: usize, k: &crate::Clan| (steps(w, from, k.home) + i32::from(k.civ.is_some()), k.home, k.id);
+    let best = armies
+        .iter()
+        .filter(|u| Some(u.id) != holder)
+        .flat_map(|u| {
+            let seen = units::reachable_from(w, u.home);
+            clans.iter().filter(move |k| seen[k.home]).map(move |&k| (key(u.home, k), u.id, k))
+        })
+        .min_by_key(|&(k, id, _)| (k, id));
+    if let Some((_, id, k)) = best {
+        let order = format!("{{\"type\":\"move\",\"unit\":{id},\"to\":{}}}", k.home);
+        return Some(ArmyClan { army: Some(id), clan: k.id, home: k.home, people: k.people, rival: k.civ, order });
+    }
+    let seen = units::reachable_from(w, cap);
+    let k = clans.iter().filter(|k| seen[k.home]).min_by_key(|k| key(cap, k))?;
+    let order = "{\"type\":\"raise\",\"n\":1}".to_string();
+    Some(ArmyClan { army: None, clan: k.id, home: k.home, people: k.people, rival: k.civ, order })
 }
 
 /// The rival tile an army of `civ`'s could take (c): inside its ring, a rival capital first, else
@@ -113,6 +168,16 @@ pub fn reach_line(w: &World, civ: u32) -> String {
         return format!("nothing you can order now brings a clan or a rival's land; {clan}; {rival}");
     }
     let mut parts = Vec::new();
+    if let Some(a) = &r.army_clan {
+        let at = w.at(a.home);
+        parts.push(match (a.army, a.rival) {
+            (Some(id), None) => format!("army {id} to {at}: wins clan {}, {:.1} people", a.clan, a.people),
+            (Some(id), Some(o)) => {
+                format!("army {id} to {at}: frees {}'s clan {} (one more turn makes it yours)", name(o), a.clan)
+            }
+            (None, _) => format!("raise a warrior to win clan {} at {at}", a.clan),
+        });
+    }
     if r.gift > 0 {
         parts.push(format!("the gift reaches {} at your market", plural(r.gift, "clan")));
     }

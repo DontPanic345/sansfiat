@@ -62,3 +62,44 @@ fn free(w: &mut World, id: u32, from: u32, civ: u32) {
     w.note(civ, format!("its army freed clan {id} from {old}"));
     w.note(from, format!("clan {id} was freed from it by {new}'s army"));
 }
+
+/// How a clan came to its civ: the `By` and turn of its latest `ClanJoined`; `None` for a clan its
+/// civ has had since founding.
+pub fn joined(w: &World, clan: u32) -> Option<(Option<By>, u32)> {
+    w.events.iter().rev().find(|e| e.kind == EventKind::ClanJoined && e.clan == Some(clan)).map(|e| (e.by, e.turn))
+}
+
+/// The turn a clan was last freed (`ClanFreed`), if ever.
+pub fn freed_turn(w: &World, clan: u32) -> Option<u32> {
+    w.events.iter().rev().find(|e| e.kind == EventKind::ClanFreed && e.clan == Some(clan)).map(|e| e.turn)
+}
+
+/// A clan's civ as a line says it, for `me` (`you`, a name): why it is that civ's.
+pub fn whose(w: &World, k: &crate::Clan, me: u32) -> String {
+    let Some(civ) = k.civ else {
+        return match (k.freed, freed_turn(w, k.id)) {
+            (Some(f), t) => {
+                let turn = t.map_or(String::new(), |t| format!(" on turn {t}"));
+                if f == me {
+                    format!("freed by you{turn}")
+                } else {
+                    format!("freed by {}{turn}", w.civs.get(&f).map_or("a rival", |c| c.name.as_str()))
+                }
+            }
+            _ => "unaligned".to_string(),
+        };
+    };
+    let who = if civ == me {
+        "yours".to_string()
+    } else {
+        format!("{}'s", w.civs.get(&civ).map_or("a rival", |c| c.name.as_str()))
+    };
+    let mine = |s: &str| s.replace("{p}", if civ == me { "your" } else { "its" });
+    match joined(w, k.id) {
+        Some((Some(By::Army), t)) => format!("{who}: {} on turn {t}", mine("won by {p} army")),
+        Some((Some(By::Gift), t)) => format!("{who}: won by gifts on turn {t}"),
+        Some((Some(By::Trade), t)) => format!("{who}: won by trade on turn {t}"),
+        Some((None, t)) => format!("{who}: joined on turn {t}"),
+        None => format!("{who} since founding"),
+    }
+}

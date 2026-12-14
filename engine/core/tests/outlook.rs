@@ -118,3 +118,33 @@ fn the_capital_line_names_its_guard_and_the_nearest_rival_army() {
         "{line}"
     );
 }
+
+#[test]
+fn the_army_part_names_the_clan_an_army_wins_soonest_and_a_raise_when_none_can() {
+    let (mut w, ids, _) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    let free = |w: &mut engine::World, id: u32, home: usize, civ: Option<u32>| {
+        let mut k = w.clans.values().next().unwrap().clone();
+        k.id = id;
+        k.civ = civ;
+        k.actor.home = home;
+        k.actor.territory = vec![home];
+        k.actor.people = 7.0;
+        k.leaning.clear();
+        w.clans.insert(id, k);
+    };
+    free(&mut w, 9_000, at_big(0, 0), None);
+    free(&mut w, 9_001, at_big(-1, 1), Some(blue));
+    let r = outlook::reach(&w, red);
+    // The only camp holds the capital, so a raise is the order, for the clan nearest it.
+    let a = r.army_clan.expect("a clan");
+    assert_eq!((a.army, a.rival), (None, None));
+    assert!(outlook::reach_line(&w, red).contains("raise a warrior to win clan"), "{}", outlook::reach_line(&w, red));
+    // An army off the capital names the nearest clan; a rival's clan costs a step more.
+    let camp = camp_id(&w, red);
+    w.units.get_mut(&camp).unwrap().home = at_big(-2, 1);
+    let a = outlook::reach(&w, red).army_clan.expect("a clan");
+    assert_eq!((a.army, a.clan, a.rival), (Some(camp), 9_001, Some(blue)));
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains("frees Blue's clan 9001 (one more turn makes it yours)"), "{line}");
+}
