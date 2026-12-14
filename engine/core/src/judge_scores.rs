@@ -60,6 +60,8 @@ pub struct EndScores {
     pub capitals_fallen: u32,
     /// Each civ's rank in Standing (1 the largest) at the end, or at the watch's last turn.
     pub ranks: BTreeMap<u32, usize>,
+    /// Each civ's Standing at the same turn.
+    pub standings: BTreeMap<u32, f64>,
     /// The led civ's rank, `None` when no civ is led (watching).
     pub led_rank: Option<usize>,
 }
@@ -143,8 +145,6 @@ pub struct StandingScores {
     pub top_200: Option<f64>,
     /// The civs' Standing summed at +200: the share of the world in any civ.
     pub aligned_200: Option<f64>,
-    /// The share of the world in unaligned clans on some civ's held land at +200.
-    pub on_land_200: Option<f64>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -152,10 +152,8 @@ pub struct CivStanding {
     pub id: u32,
     pub at_100: Option<f64>,
     pub at_200: Option<f64>,
-    /// At +200, the part of `at_200` from the civ's clans and units, and from unaligned clans on its
-    /// held land.
+    /// At +200, the part of `at_200` from the civ's aligned clans and units: all of it.
     pub clans_200: Option<f64>,
-    pub land_200: Option<f64>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -217,4 +215,6 @@ pub struct MotionScores {
     pub land_wait: u32,
     /// Tiles of claims a rival's unit took (`ClaimTaken`).
     pub claim_taken: u32,
+    /// Each civ's clans won, freed, lost, and joined by gift and trade, from the events.
+    pub clans: crate::judge_clans::ClanMotion,
 }

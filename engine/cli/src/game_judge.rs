@@ -284,6 +284,15 @@ fn print_game(j: &GameJudged, game: &Watch, control: &Watch) {
         gm.claim_taken,
         cm.claim_taken
     );
+    let clans = |m: &engine::judge_clans::ClanMotion| {
+        let c = |id: u32| m.civs.get(&id).cloned().unwrap_or_default().text();
+        let all: Vec<String> = m.civs.iter().map(|(id, c)| format!("{id}: {}", c.text())).collect();
+        (c(j.led), all.join("; "))
+    };
+    let (gc, cc) = (clans(&gm.clans), clans(&cm.clans));
+    println!("clan motion of the led civ (game / control): {} / {}", gc.0, cc.0);
+    println!("clan motion by civ (game): {}", gc.1);
+    println!("clan motion by civ (control): {}", cc.1);
     let (gf, cf) = (&j.game.fight, &j.control.fight);
     let civs: Vec<String> = gf
         .civs

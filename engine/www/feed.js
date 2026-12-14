@@ -41,6 +41,7 @@ export const KINDS = {
   deployed: { icon: '⬡', color: '#9ecbff', label: 'Army deployed' },
   held: { icon: '⬢', color: '#9ecbff', label: 'Zone held' },
   lineCut: { icon: '✂', color: '#ff7b72', label: 'Line cut' },
+  clanFreed: { icon: '⚑', color: '#e08fd0', label: 'Clans freed' },
   clanLeft: { icon: '⇄', color: '#ffb347', label: 'Clans leave a civ' },
   claimTaken: { icon: '▧', color: '#d64545', label: 'Claims taken' },
   scoutRaised: { icon: '+', color: '#7fd3ff', label: 'Scouts raised' },

@@ -10,10 +10,10 @@ use engine::outlook;
 use engine::Order;
 
 #[test]
-fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_brings_the_clan() {
+fn a_claim_over_a_clan_home_brings_no_clan_and_an_army_is_how_it_is_won() {
     let (mut w, ids, _) = led();
     let red = ids[0];
-    // An unaligned clan three steps south of Red's capital: its first claim is the ring one step out.
+    // An unaligned clan three steps south of Red's capital.
     let home = at_big(-5, 3);
     let id = 9_000;
     let mut k = w.clans.values().next().unwrap().clone();
@@ -25,17 +25,18 @@ fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_bring
     k.actor.people = 7.0;
     k.leaning.clear();
     w.clans.insert(id, k);
-    let to = outlook::claim_to(&w, red).expect("a claim reaches the clan");
-    assert_eq!((to.clan, to.home), (id, home));
-    assert_eq!(to.tiles.len(), 2, "two new tiles: {:?}", to.tiles);
-    assert_eq!(to.tiles.last(), Some(&home), "the path ends on the home");
     let line = outlook::reach_line(&w, red);
-    assert!(line.starts_with("in reach: claim 2 tiles to (-5, 3) ((-5, 2), (-5, 3)): brings clan 9000"), "{line}");
-    // Pressing it: the claim the line names brings the clan.
+    assert!(!line.contains("brings clan"), "{line}");
+    // Red's one army holds the capital, so the way to the clan is a warrior raised.
+    let k = outlook::reach(&w, red).clan.expect("a clan is named");
+    assert_eq!((k.clan, k.army, k.rival, k.order.as_str()), (id, None, None, r#"{"type":"raise","n":1}"#));
+    assert!(line.contains(&format!("raise a warrior to win clan {id} at (-5, 3)")), "{line}");
+    // Pressing the claim over its home brings nothing.
     let mut tiles = w.civs[&red].claim.clone();
-    tiles.extend(&to.tiles);
-    w.order(red, Order::Claim { tiles }).expect("the named claim is accepted");
-    assert_eq!(w.clans[&id].civ, Some(red), "the clan joins at once");
+    tiles.extend([at_big(-5, 2), home]);
+    w.order(red, Order::Claim { tiles }).expect("the claim is accepted");
+    assert_eq!(engine::claim::tile_civ(&w, home), Some(red));
+    assert_eq!(w.clans[&id].civ, None, "the clan is nobody's");
 }
 
 #[test]
@@ -121,4 +122,46 @@ fn the_capital_line_names_its_guard_and_the_nearest_rival_army() {
         line.starts_with("no army of yours on it: a rival army that ends its turn there takes it, and the game"),
         "{line}"
     );
+}
+
+/// A clan on `home` of `civ`, 7 people, with a fresh id.
+fn clan_on(w: &mut engine::World, home: usize, civ: Option<u32>, id: u32) {
+    let mut k = w.clans.values().next().unwrap().clone();
+    k.id = id;
+    k.civ = civ;
+    k.actor.home = home;
+    k.actor.territory = vec![home];
+    k.actor.market = None;
+    k.actor.people = 7.0;
+    k.leaning.clear();
+    w.clans.insert(id, k);
+}
+
+#[test]
+fn an_army_off_the_capital_is_sent_to_the_clan_it_wins_soonest() {
+    let (mut w, ids, _) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    w.clans.retain(|_, k| k.civ.is_none() || k.civ == Some(red));
+    let army = put_camp(&mut w, red, at_big(-4, 0));
+    // An unaligned clan three steps off and a Blue clan three steps off: the second costs a turn more.
+    clan_on(&mut w, at_big(-1, 0), None, 9_000);
+    clan_on(&mut w, at_big(-4, 3), Some(blue), 9_001);
+    let k = outlook::reach(&w, red).clan.expect("a clan is named");
+    assert_eq!((k.clan, k.army, k.rival), (9_000, Some(army), None), "three steps beats three and a second turn");
+    assert_eq!(k.order, format!(r#"{{"type":"move","unit":{army},"to":{}}}"#, at_big(-1, 0)));
+    assert!(
+        outlook::reach_line(&w, red).contains(&format!("army {army} to (-1, 0): wins clan 9000")),
+        "{}",
+        outlook::reach_line(&w, red)
+    );
+    // Only the rival's clan is left: the line says one more turn makes it Red's.
+    w.clans.remove(&9_000);
+    let k = outlook::reach(&w, red).clan.expect("a clan is named");
+    assert_eq!((k.clan, k.rival), (9_001, Some(blue)));
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains("frees Blue's clan 9001") && line.contains("one more turn makes it yours"), "{line}");
+    // A rival army standing on its home takes it out of reach.
+    put_camp(&mut w, blue, at_big(-4, 3));
+    let k = outlook::reach(&w, red).clan;
+    assert!(k.as_ref().is_none_or(|k| k.clan != 9_001), "{k:?}");
 }

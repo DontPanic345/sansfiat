@@ -55,3 +55,18 @@ fn conquest_plays_to_the_end_and_judge_prints_the_end() {
     assert_eq!(line.trim(), format!("{} {}", w.turn, stats::digest(&w)));
     assert!(run(&["judge", file]).contains("end (game / control / idle)"), "judge prints the end line");
 }
+
+#[test]
+fn reach_saves_a_game_that_judge_reads_with_its_clan_motion() {
+    let dir = std::env::temp_dir().join("sansfiat-story");
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("reach.json");
+    let file = file.to_str().unwrap();
+    let said =
+        run(&["story", "reach", "--seed", "2", "--size", "small", "--civ", "1", "--turns", "40", "--save", file]);
+    assert!(said.contains("reach on small seed 2"), "{said}");
+    let save: Save = serde_json::from_str(&std::fs::read_to_string(file).unwrap()).unwrap();
+    assert!(World::replay(&save).is_ok());
+    let judged = run(&["judge", file]);
+    assert!(judged.contains("clan motion of the led civ (game / control): won"), "{judged}");
+}

@@ -60,6 +60,20 @@ pub struct PlanRules {
     pub party: f64,
     /// How many of the nearest rival tiles an army weighs when it picks one to pillage.
     pub looks: usize,
+    /// Steps: the farthest from its stores, and from the army, a clan's home is worth the walk.
+    pub range: i32,
+    /// Steps: an army leaves its capital bare for a rival's army on its land only this near the capital.
+    pub guard: i32,
+    /// Turns' walk: the farthest a party goes for a clan, from its army and from a store, on its pack.
+    pub trip: u32,
+    /// Steps: a rival's army this near a rival's clan answers an army coming for it within the two turns.
+    pub answer: i32,
+    /// A rival's clan weighs this many times its people: taking it frees a clan from the rival as well.
+    pub swing: f64,
+    /// A clan of the civ's own a rival's army stands on or marches to weighs this many times its people.
+    pub defend: f64,
+    /// The most armies a civ keeps out for clans at once.
+    pub parties: usize,
     pub note: &'static str,
 }
 
@@ -82,12 +96,24 @@ pub const PLAN: PlanRules = PlanRules {
     low: 1.0,
     party: 4.0,
     looks: 12,
+    range: 12,
+    guard: 2,
+    trip: 4,
+    answer: 6,
+    swing: 1.5,
+    defend: 3.0,
+    parties: 3,
     note: "Tuned on the seven retro maps against the judge's led games (relay/specs/157/canvas.md): feed 1.5 fills \
            a pack past spoilage where 1.25 never did; march 3 or 4 and a party of 4 keep an army where its pack \
            and the land feed it (a stack of 14 sent 16 steps starved every time); low 1 turns a party back \
            before it starves and still reaches a rival (2 kept every warrior fed but took 5 tiles against 17). hold 15 (relay/specs/336/scores.md): at 6 a party of 4 never widens the claim it is \
            founded with and 8 tiles change hands on the retro maps; at 15, 36 do and the lead changes 13 times; \
-           at 30 the claims cover the map and one capital falls where two did.",
+           at 30 the claims cover the map and one capital falls where two did. Clans, by the rule that an army alone on \
+           a home wins it (relay/specs/638/canvas.md): trip 4 turns and range 12 steps keep a one-warrior party fed \
+           (at 16 steps 216 were raised for 10 clans, 221 starved); parties 3 and a first army of a party's size \
+           first keep the capital (5 parties let small 3, 6 and 9 fall by +8, +13 and +52); guard 2 keeps the \
+           first army on the capital against a rival army off it; answer 6 steps is the owner's army that \
+           answers a freeing within the two turns; swing 1.5 and defend 3 order the clans worth the walk.",
 };
 
 pub struct UnitRules {

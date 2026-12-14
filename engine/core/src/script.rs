@@ -3,7 +3,7 @@
 
 use crate::data::{Fighter, FOREST, HILLS, LEANING, UNIT};
 use crate::world::{Action, Phase};
-use crate::{land, units, Order, World};
+use crate::{land, outlook, units, Order, World};
 
 /// The scripted game, between turns and before each `EndTurn`. `pick` is the turn `ChooseCiv` was
 /// acted, and `n` the turns since. Each order is the led civ's `Action::Order`; its camp or scout is
@@ -139,4 +139,45 @@ impl Auto {
             units::Decision::Gift(food) => w.act(Action::SetGift { food }),
         });
     }
+}
+
+/// The Reach player: the led civ's two rules for winning clans by armies. Every order goes through
+/// `World::act`, `Phase::Main` only, and a refusal is ignored.
+///
+/// 1. While the army holding its capital (the largest army whose home is the capital, ties to the
+///    lower id) has under `HOLD` warriors, or there is none, raise one: into that army, else a new
+///    army at the capital.
+/// 2. The order the Reach line's army part names (`outlook::reach`): its move, or its raise.
+///
+/// No gift, claim or other order.
+pub struct Reach;
+
+/// The warriors the capital's army keeps.
+const HOLD: f64 = 4.0;
+
+impl Reach {
+    /// Gives the led civ's orders for the current turn, then leaves the turn to the caller.
+    pub fn orders(w: &mut World) {
+        let (Phase::Main, Some(me)) = (w.phase, w.player) else { return };
+        let Some(cap) = w.civs.get(&me).filter(|c| !c.is_out()).map(|c| c.capital) else { return };
+        let holder = w
+            .units
+            .values()
+            .filter(|u| u.civ == me && u.kind() == units::UnitKind::Camp && u.home == cap && u.people > units::EPS)
+            .min_by(|a, b| b.people.total_cmp(&a.people).then(a.id.cmp(&b.id)))
+            .map(|u| (u.id, u.people));
+        if holder.is_none_or(|(_, people)| people < HOLD) {
+            let into = holder.map(|(id, _)| id);
+            let _ = w.act(Action::Order { civ: me, order: raise(into) });
+        }
+        let Some(clan) = outlook::reach(w, me).clan else { return };
+        if let Ok(order) = serde_json::from_str::<Order>(&clan.order) {
+            let _ = w.act(Action::Order { civ: me, order });
+        }
+    }
+}
+
+/// One warrior raised into `into`, or into a new army at the capital.
+fn raise(into: Option<u32>) -> Order {
+    Order::Raise { n: 1, kind: units::UnitKind::Camp, fighter: Fighter::Warriors, into, at: None }
 }
