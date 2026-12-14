@@ -1,6 +1,6 @@
 # #638 build-4 (canvas): the AI wins and defends clans
 
-Status: built and measured, not finished (see "Not done"). Readings are from release builds on the runner;
+Status: built, measured and watched; `check.sh` whole passed (see "Not done" for what was sampled). Readings are from release builds on the runner;
 `/tmp` tools were throwaway (`sansfiat run --events-json` counted by kind; `story auto|reach` + `judge`).
 
 ## What the planner does now (`core/src/units/ai_clans.rs`, numbers in `PLAN`)
@@ -58,12 +58,28 @@ about 2.3 -> 5 ms a turn, of which the clan part about 1.2).
   because lone parties don't guard what they win.
 - A civ's capital falls on small 3 (civ 176 / 175) as in the base: the stronger neighbour's army outweighs it.
 
-## Not done (the session ended at its usage cap)
+## Page watch, small 2 (all three civs on the AI, `live.mjs start "?size=small&seed=2&run=1"`, `lead watch`, `end 30` x4, `end 40`)
 
-- `check.sh` whole after the last edits: cargo, clippy, fmt and the digest pins (cli/tests/save.rs, updated to the
-  final code) were run; the page scripts were run one by one: `won.mjs` and `army.mjs` pass after `army.mjs`
-  was changed (a staged army of 8 marches onto the rival's capital, because the AI now takes its army home when a
-  rival nears; the skirmish check accepts the rival's side of the item). The last whole `check.sh` run predates
-  `army.mjs` passing; run it first.
-- A game watched on the page and the 20-turn reasons sample on the final binary (the earlier sample showed clan,
-  capital and post notes plus the units' own "hungry: it marches home" notes).
+Standing 21.5 / 21.2 / 8.4 at the pick (turn 281) went to 43.1 / 34.9 / 12.5 at turn 411. The feed showed the new
+rule at work: "Clan 582 is freed from Blue by Red's army: one more turn makes it Red's" (t339), "Clan 619 joins Gold: won by
+Gold's army standing on its home" (t368), "Clan 618 is freed from Red by Gold's army", "Clan 103 joins Blue: won by Blue's army
+standing on its home" (t409). Shots (in the session's /tmp/sansfiat-live, not committed): t310, t340, t370, t410; the
+borders (red, blue, gold outlines) at t410 are interleaved around the middle of the map where the armies trade clans.
+Selecting armies at t410 read the plan: "goes to clan 12 at (-14, 2): frees a rival's 7.3 people, and wins them next
+turn", "goes to clan 315 at (0, 9): a rival army threatens its 7.8 people", "marches on Gold's capital at (-13, 12): it
+outweighs it", "a rival army is near its capital: it holds it", "no clan is worth its walk: it goes home".
+
+## Reasons sample, small 2 all-AI, every 20 turns from 300 to 480 (`sample_notes.py`, final binary)
+
+Each camp's latest note that is not a travel line (marching, arrived, forages, its line, hungry) is one of: a clan to win
+("goes to clan N at (q, r): wins its P people, who have no civ"), a clan to free ("frees a rival's P people, and wins them
+next turn"), a clan to defend ("a rival army threatens its P people"), a capital ("marches on X's capital: it outweighs
+it"; "a rival army ... is on its land: it stands on its capital"), a post ("fills its pack at its settlement"), "no clan is
+worth its walk: it goes home", or the muster ("raised 1 more warriors: 4 in its army"). A "-" is an army whose newest
+notes are all travel lines. The full output is `relay/specs/638/sample_small2.txt`.
+
+## Not done
+
+- Only small 2 was sampled and watched on the page; the other six maps were read with `run --events-json` in the
+  tables above.
+- `check.sh` whole passed (exit 0, 9 min 44 s) on the last code commit.

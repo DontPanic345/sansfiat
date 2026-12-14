@@ -88,3 +88,17 @@ For the builds:
   (Reach, AI, idle, unled: Standing and place), then per map three clan-motion lines (unled, Reach-led, AI-led), then the totals.
   `led_run` leads by `Who { Ai, Idle, Reach }`. A sweep makes 9 led games a map now instead of 6 (three civs): time about 1.5x
   the led part. The sweep was not run here; the ignored `sweep_judge_json…` test reads the new keys.
+
+## From build-4 (the planner)
+
+- The clan part of the planner is `core/src/units/ai_clans.rs` (targets, parties, the capital guard, `claim_plan`, `land`); `ai.rs` is
+  624 lines. Numbers are in `PLAN` (`core/src/data/units.rs`): `party`, `parties`, `defend`, `edge`, `answer`, `guard`, `sortie`,
+  `low`, `worth`. Each army's planner note names the clan and why; the engine's own notes (line, hunger, marching) are written
+  after it in the same turn, so the newest planner note is not the newest note: `relay/specs/638/sample_notes.py FILE` prints the
+  newest non-travel note of every camp every 20 turns (small 2: `sample_small2.txt`).
+- `sansfiat story auto` plays `script::Auto` (the planner through the player's door): the AI-led control beside `story reach`.
+- Readings, findings and the bench are in `canvas.md`. Open for build-5's sweep: frees need contact (medium 8, 9, large 8's civ 1599
+  free nothing: a rival's clans lie beyond a party's pack), small 2's border clans change hands 3-4x the base's rate, and a capital
+  falls on small 3 as in the base. `army.mjs` stages an army of 8 that marches onto the rival's capital because the AI now takes its
+  army home when a rival nears.
+- `check.sh` whole passes at this commit (9 min 44 s on the runner).

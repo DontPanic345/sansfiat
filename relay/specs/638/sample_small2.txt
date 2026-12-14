@@ -1,0 +1,85 @@
+== turn 300
+ #466 civ Red 4.0: raised 1 more warriors: 4 in its army
+ #467 civ Red 1.0: -
+ #468 civ Blue 3.0: raised 1 more warriors: 3 in its army
+ #470 civ Gold 4.0: -
+ #471 civ Gold 1.0: stands on clan 499 at (-9, 13): wins its 6.8 people, who have no civ
+ #521 civ Red 1.0: goes to clan 18 at (0, -12): wins its 4.0 people, who have no civ
+== turn 320
+ #466 civ Red 4.0: marches on Blue's capital at (3, 2): it outweighs it
+ #468 civ Blue 4.0: hungry: it marches home
+ #470 civ Gold 4.0: -
+ #471 civ Gold 1.0: no clan is worth its walk: it goes home
+ #543 civ Gold 1.0: no clan is worth its walk: it goes home
+ #557 civ Red 1.0: -
+ #561 civ Red 1.0: -
+== turn 340
+ #466 civ Red 4.0: -
+ #468 civ Blue 3.0: -
+ #470 civ Gold 4.0: a rival army it can't beat is on its land: it stands on its capital
+ #566 civ Gold 1.0: goes to clan 531 at (-5, 8): frees a rival's 5.1 people, and wins them next turn
+ #571 civ Red 1.0: goes to clan 18 at (0, -12): wins its 4.0 people, who have no civ
+ #581 civ Red 1.0: no clan is worth its walk: it goes home
+ #586 civ Red 1.0: no clan is worth its walk: it goes home
+ #587 civ Gold 1.0: no clan is worth its walk: it goes home
+== turn 360
+ #466 civ Red 3.1: -
+ #468 civ Blue 3.0: -
+ #470 civ Gold 3.2: -
+ #611 civ Gold 1.0: goes to clan 12 at (-14, 3): a rival army threatens its 6.1 people
+ #630 civ Red 1.0: goes to clan 619 at (-6, 6): frees a rival's 7.6 people, and wins them next turn
+ #631 civ Red 1.0: goes to clan 12 at (-14, 3): frees a rival's 6.1 people, and wins them next turn
+== turn 380
+ #466 civ Red 3.1: marches on Gold's capital at (-13, 12): it outweighs it
+ #468 civ Blue 4.0: -
+ #470 civ Gold 3.2: -
+ #651 civ Gold 1.0: no clan is worth its walk: it goes home
+ #660 civ Red 1.0: no clan is worth its walk: it goes home
+ #661 civ Gold 1.0: no clan is worth its walk: it goes home
+== turn 400
+ #466 civ Red 3.1: -
+ #468 civ Blue 4.0: -
+ #470 civ Gold 3.2: -
+ #669 civ Gold 1.0: goes to clan 613 at (-5, 7): frees a rival's 7.1 people, and wins them next turn
+ #687 civ Red 1.0: no clan is worth its walk: it goes home
+ #688 civ Blue 1.0: -
+ #692 civ Red 1.0: -
+ #694 civ Gold 1.0: no clan is worth its walk: it goes home
+== turn 420
+ #466 civ Red 3.1: -
+ #468 civ Blue 4.0: -
+ #470 civ Gold 3.2: marches on Red's capital at (-8, -6): it outweighs it
+ #726 civ Red 1.0: goes to clan 619 at (-6, 6): frees a rival's 4.3 people, and wins them next turn
+ #727 civ Blue 1.0: no clan is worth its walk: it goes home
+ #730 civ Red 1.0: goes to clan 613 at (-5, 7): frees a rival's 7.1 people, and wins them next turn
+ #731 civ Gold 1.0: goes to clan 315 at (0, 9): frees a rival's 7.8 people, and wins them next turn
+== turn 440
+ #466 civ Red 3.1: fills its pack at its settlement at (-6, -2) before it sets out
+ #468 civ Blue 4.0: -
+ #470 civ Gold 3.2: -
+ #748 civ Blue 1.0: goes to clan 369 at (10, 1): wins its 4.8 people, who have no civ
+ #752 civ Gold 1.0: goes to clan 705 at (-14, 1): frees a rival's 4.0 people, and wins them next turn
+ #759 civ Red 1.0: -
+ #760 civ Blue 1.0: goes to clan 230 at (9, 2): wins its 5.2 people, who have no civ
+ #762 civ Blue 1.0: goes to clan 739 at (6, 6): frees a rival's 3.2 people, and wins them next turn
+ #764 civ Gold 1.0: goes to clan 144 at (4, 10): wins its 4.5 people, who have no civ
+== turn 460
+ #466 civ Red 3.1: marches on Blue's capital at (3, 2): it outweighs it
+ #468 civ Blue 9.8: -
+ #470 civ Gold 3.2: -
+ #785 civ Blue 1.0: -
+ #787 civ Gold 1.0: no clan is worth its walk: it goes home
+ #788 civ Red 1.0: goes to clan 781 at (-11, 1): frees a rival's 3.2 people, and wins them next turn
+ #790 civ Red 1.0: goes to clan 12 at (-14, 2): frees a rival's 7.7 people, and wins them next turn
+ #791 civ Gold 1.0: goes to clan 775 at (0, 10): frees a rival's 5.8 people, and wins them next turn
+ #792 civ Red 1.0: goes to clan 619 at (-6, 5): wins its 5.6 people, who have no civ
+== turn 480
+ #468 civ Blue 9.1: marches on the rival army at (-6, 5): it outweighs it
+ #470 civ Gold 2.1: stopped at (-5, 4): a rival's people are there
+ #785 civ Blue 1.0: a rival army is near its capital: it holds it
+ #791 civ Gold 1.0: -
+ #802 civ Red 4.0: a rival army it can't beat is on its land: it stands on its capital
+ #803 civ Gold 1.0: -
+ #806 civ Gold 1.0: goes to clan 702 at (-13, 4): frees a rival's 5.2 people, and wins them next turn
+ #823 civ Red 1.0: -
+ #825 civ Red 1.0: -
