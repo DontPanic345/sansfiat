@@ -37,6 +37,8 @@ pub struct Scores {
     pub goods: crate::judge_goods::GoodsScores,
     /// Who trades with whom (`judge_trade`).
     pub trade: crate::judge_trade::TradeScores,
+    /// Clans won, freed and lost by civ (`judge_clans`).
+    pub clans: crate::judge_clans::ClanScores,
     pub end: EndScores,
 }
 

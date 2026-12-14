@@ -164,6 +164,8 @@ pub struct Watch {
     goods: crate::judge_goods::Goods,
     /// Who trades with whom (`judge_trade`).
     trade: crate::judge_trade::Trade,
+    /// How clans change hands, by civ (`judge_clans`).
+    clans: crate::judge_clans::Clans,
 }
 
 impl Watch {
@@ -205,6 +207,7 @@ impl Watch {
             settling: crate::judge_settling::Settling::pick(w),
             goods: crate::judge_goods::Goods::pick(w),
             trade: crate::judge_trade::Trade::pick(w),
+            clans: Default::default(),
         }
     }
 
@@ -253,6 +256,7 @@ impl Watch {
         self.land = land;
 
         for e in &w.events[self.event_mark..] {
+            self.clans.event(e);
             match e.kind {
                 EventKind::ClanLeft => self.clans_left += 1,
                 EventKind::ClanJoined => self.clans_joined += 1,
@@ -446,6 +450,7 @@ impl Watch {
             settling: self.settling.scores(),
             goods: self.goods.scores(),
             trade: self.trade.scores(),
+            clans: self.clans.scores(),
             end: self.end_scores(w),
         }
     }

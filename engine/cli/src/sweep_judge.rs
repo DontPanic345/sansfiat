@@ -225,7 +225,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         goods_vs_control,
         no_exchange,
         trade_vs_control,
-        led: map_led(base, &civs, draws),
+        led: map_led(base, &civs, draws, &w, &scores),
         size: name.to_string(),
         seed,
         pick: watch.pick(),

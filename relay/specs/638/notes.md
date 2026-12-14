@@ -67,3 +67,24 @@ For the builds:
   `Stage::army` moves it). `won.mjs` uses it for its second, third and fourth Red armies; a staged scout with `pack: 0`
   wanders off a clan's home, so `won.mjs` gives it a pack and a `dest` on the home.
 - `WON_DEBUG=1 node www/play/won.mjs` dumps the units and clans after the first turn.
+
+## From build-3 (the judge)
+
+- `script::Reach::orders(w)` (core/src/script.rs, beside `Auto`): rule 1 raises one warrior into the largest army
+  whose home is the capital while it has under `REACH_GARRISON` (4) people, or a new army at the capital when there is
+  none; rule 2 plays `outlook::reach(w, me).win.map(|a| a.order())`. With only the capital's army the part names a raise,
+  so the Reach player's second army is a fresh raise at the capital, which the next turn's part sends at a clan. No other order,
+  and no `SetGift`: `story reach` does not set gift 0 as the war stories do (the sweep's Reach run gives none either).
+- `sansfiat story reach --seed N --size S --civ K --save F [--turns N]` (default small 2 civ 1, to the end). One game, small 2 civ 1,
+  is 1.6 s; `judge` on it 4.7 s. Its output is in `relay/specs/638/reach.md`.
+- Clan motion: `core/src/judge_clans.rs` (`ClanMotion { won, freed, freed_from, gift, trade }`, `Clans::of(events)`),
+  `Scores.clans { civs, total }`, read from the events after the pick: `ClanJoined` by army/gift/trade for the joiner,
+  `ClanFreed` for the freer (`freed`) and the civ it was freed from (`freed_from`, the event's `other`). `judge FILE` prints
+  the led civ's motion (game / control / idle) and every civ's, game and control.
+- Sweep: `LedGame { civ, auto, idle, reach, unled }`; `LedRun.motion` is the led civ's own motion in that run; `Unled { standing, rank,
+  motion }` is the map's all-AI run at its `Over` turn (`map_led` takes that world and its scores). `TotalLed` carries `reach_*`
+  (rank changes, lead changes, early, fell, won, standing), `reach_over_auto` (Reach's Standing less the planner-led civ's),
+  `reach_ahead_of_auto`, and `motion_{auto,idle,reach,unled}` summed over the led civs. The text prints a row a civ
+  (Reach, AI, idle, unled: Standing and place), then per map three clan-motion lines (unled, Reach-led, AI-led), then the totals.
+  `led_run` leads by `Who { Ai, Idle, Reach }`. A sweep makes 9 led games a map now instead of 6 (three civs): time about 1.5x
+  the led part. The sweep was not run here; the ignored `sweep_judge_json…` test reads the new keys.

@@ -170,3 +170,65 @@ fn the_army_part_names_the_army_that_wins_the_nearest_clan_and_the_raise_when_no
     put_camp(&mut w, blue, at_big(-2, 3));
     assert_ne!(outlook::reach(&w, red).win.unwrap().clan, 9_001);
 }
+
+/// The people of the largest army of `civ` on its capital.
+fn garrison(w: &engine::World, civ: u32) -> f64 {
+    let cap = w.civs[&civ].capital;
+    w.units
+        .values()
+        .filter(|u| u.civ == civ && u.kind() == engine::units::UnitKind::Camp && u.home == cap)
+        .map(|u| u.people)
+        .fold(0.0, f64::max)
+}
+
+#[test]
+fn the_reach_player_keeps_four_warriors_on_the_capital_and_walks_a_second_army_at_the_clan() {
+    let (mut w, ids, _) = led();
+    let red = ids[0];
+    let clan = at_big(-5, 3);
+    unaligned(&mut w, 9_000, clan);
+    let held = camp_id(&w, red);
+    w.units.get_mut(&held).unwrap().people = 2.0;
+    // Its store holds grain for the packs, and its clans have people to spare.
+    w.civs.get_mut(&red).unwrap().store[1] = 200.0;
+    for k in w.clans.values_mut().filter(|k| k.civ == Some(red)) {
+        k.actor.people = 30.0;
+    }
+    let armies = |w: &engine::World| {
+        w.units.values().filter(|u| u.civ == red && u.kind() == engine::units::UnitKind::Camp).count()
+    };
+    // The first turn: the one army holds the capital with two warriors, so one is raised into it; and
+    // the Reach line names a raise for the clan, which makes a second army at the capital.
+    engine::script::Reach::orders(&mut w);
+    let raises: Vec<&Order> = w
+        .log
+        .iter()
+        .filter_map(|a| match a {
+            engine::Action::Order { order: o @ Order::Raise { .. }, .. } => Some(o),
+            _ => None,
+        })
+        .collect();
+    assert!(raises.iter().any(|o| matches!(o, Order::Raise { into: Some(id), .. } if *id == held)), "{raises:?}");
+    assert!(raises.iter().any(|o| matches!(o, Order::Raise { into: None, .. })), "{raises:?}");
+    assert_eq!(armies(&w), 2, "the raise for the clan is a second army");
+    // Then the garrison fills to four and stays there, and the second army walks to the clan and wins it.
+    for _ in 0..6 {
+        w.act(engine::Action::EndTurn).unwrap();
+        engine::script::Reach::orders(&mut w);
+    }
+    assert!(garrison(&w, red) >= 4.0 - 1e-9, "the capital's army holds four: {}", garrison(&w, red));
+    assert_eq!(w.units[&held].home, w.civs[&red].capital, "the garrison stays on the capital");
+    let second = w.units.values().find(|u| u.civ == red && u.kind() == engine::units::UnitKind::Camp && u.id != held);
+    assert!(
+        w.log.iter().any(|a| matches!(a, engine::Action::Order { civ, order: Order::Move { unit, to } }
+            if *civ == red && *to == clan && Some(*unit) == second.map(|u| u.id))),
+        "the second army was sent to the clan's home"
+    );
+    assert!(
+        w.events.iter().any(|e| e.kind == engine::EventKind::ClanJoined
+            && e.clan == Some(9_000)
+            && e.civ == Some(red)
+            && e.by == Some(engine::events::By::Army)),
+        "the second army won the clan on its home"
+    );
+}

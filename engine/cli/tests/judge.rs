@@ -27,6 +27,16 @@ fn sweep_judge_json_has_the_claim_groups_and_keys() {
         assert!(m["end"]["early"].is_boolean() && m["end"]["capitals_fallen"].is_u64(), "{m}");
         assert!(m["end"]["ranks"].is_object() && m["no_fight"]["end"]["over"]["why"].is_string(), "{m}");
         assert!(m["no_fight"]["end"]["over"]["turn"].is_u64(), "{m}");
+        assert!(m["clans"]["total"]["won"].is_u64() && m["clans"]["civs"].is_object(), "{m}");
+        let led = m["led"].as_array().expect("the led games");
+        assert_eq!(led.len(), 3, "one led game per civ");
+        for g in led {
+            for who in ["auto", "idle", "reach"] {
+                assert!(g[who]["standing"].is_f64() && g[who]["rank"].is_u64(), "{who}: {g}");
+                assert!(g[who]["motion"]["won"].is_u64() && g[who]["motion"]["freed_from"].is_u64(), "{who}: {g}");
+            }
+            assert!(g["unled"]["standing"].is_f64() && g["unled"]["rank"].is_u64(), "{g}");
+        }
     }
     let t = &v["total"];
     assert!(t["solo"]["above"].is_u64() && t["solo"]["civs"].is_u64(), "{t}");
@@ -37,6 +47,8 @@ fn sweep_judge_json_has_the_claim_groups_and_keys() {
     assert!(t["economy"]["store_mean"].is_f64() && t["economy"]["levy_per_turn"].is_f64(), "{t}");
     assert!(t["economy"]["turns_at_pack"].is_f64() && t["economy"]["largest_army"].is_f64(), "{t}");
     assert_eq!(t["health"]["panics"], 0, "{t}");
+    assert!(t["led"]["reach_standing"].is_f64() && t["led"]["reach_over_auto"].is_f64(), "{t}");
+    assert!(t["led"]["motion_reach"]["won"].is_u64() && t["led"]["motion_unled"]["trade"].is_u64(), "{t}");
     assert!(t["end"]["early"].is_u64() && t["end"]["of"] == 7, "{t}");
     assert!(t["end"]["turns_mean"].is_f64() && t["end"]["no_fight_capitals_fallen"].is_u64(), "{t}");
 }
