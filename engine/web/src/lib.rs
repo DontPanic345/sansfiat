@@ -307,6 +307,7 @@ impl Sim {
                 row["plots"] = serde_json::to_value(fields::plots(w, k)).unwrap();
                 row["levied"] = w.levied.get(&k.id).copied().into();
                 row["land"] = engine::claim::tile_civ(w, k.home).into();
+                row["freed_by"] = engine::allegiance::freed_by(w, k.id).into();
                 (k.id, row)
             })
             .collect();

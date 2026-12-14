@@ -13,7 +13,7 @@ use crate::view_land::{claim_lines, claim_orders, settle_lines};
 /// The largest clans the view names.
 const CLANS_NAMED: usize = 5;
 /// The unaligned clans in reach it names, the strongest leaning first.
-const REACH_NAMED: usize = 6;
+const REACH_NAMED: usize = 1;
 /// The events about the led civ the feed shows, the newest first.
 const FEED_SHOWN: usize = 12;
 
@@ -208,6 +208,8 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     if loose.len() > REACH_NAMED {
         out += &format!("  and {} more\n", loose.len() - REACH_NAMED);
     }
+
+    out += &crate::view_clans::roster(w, me);
 
     let capitals: Vec<String> = w.civs.values().map(|c| format!("civ {} {}", c.id, tile(w, c.capital))).collect();
     out += &format!("places: capitals {}\n", capitals.join(", "));
