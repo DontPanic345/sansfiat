@@ -54,3 +54,17 @@ For the builds:
   `since` is the settling turn, so the join turn is not `since`. Panel rows: Civ (rule tooltip), Whose, Freed.
 - `won.mjs` stages one Red army per civ (a stage has one camp a civ), so the shared-home check is a second stage where T is an
   island with Red's and Blue's armies on it (the AI otherwise walks Blue's army away).
+
+## build-5 (the readings)
+
+- Files: `readings.md` (the verdicts on top, then the sweep tables and the event readings), `readings.py` (`python3 -I`; `--tables`
+  for the sweep part from the two gzipped JSONs), `page-small2.mjs` and `page.md`, `sweep-piece.json.gz`, `sweep-base.json.gz`.
+- Found, no engine change made: a clan the Reach line points at beyond a pack's walk can't be won by one warrior. At the pick on
+  small 2 the nearest rival clan to Red's capital is 17 steps (Gold's) and a warrior's pack carries about 12, so a Reach player
+  never frees a rival's clan before the rivals' land has grown toward it (S2 waits 40 turns). It is the "needs a rule: a longer
+  pack or a way to feed a party abroad" build-4 named for medium and large; small 2 has it too.
+- Found: the AI answers few freeings of its clans (9 of 40 it could reach, `readings.md` D6): its armies are keepers or parties
+  on their own trips; nothing sends an army back to a clan just freed. A planner step for it is the next change to D6.
+- `inspect --turn N` shows the world as turn N begins (what turn N-1's step did): an event stamped T is seen at `--turn T+1`. Its
+  help says "at the end of turn N". `readings.py` reads it that way.
+- Clans merge: a clan an army is marching to (or a freed clan) can be gone the next turn (`clanMerged`); the page script re-aims.
