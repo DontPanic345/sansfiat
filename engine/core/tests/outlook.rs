@@ -119,3 +119,54 @@ fn the_capital_line_names_its_guard_and_the_nearest_rival_army() {
         "{line}"
     );
 }
+
+/// An unaligned clan of 7 on `home`, as clan `id`.
+fn unaligned(w: &mut engine::World, id: u32, home: usize) {
+    let mut k = w.clans.values().next().unwrap().clone();
+    k.id = id;
+    k.civ = None;
+    k.actor.home = home;
+    k.actor.territory = vec![home];
+    k.actor.market = None;
+    k.actor.people = 7.0;
+    k.leaning.clear();
+    w.clans.insert(id, k);
+}
+
+#[test]
+fn the_army_part_names_the_army_that_wins_the_nearest_clan_and_the_raise_when_none_can() {
+    let (mut w, ids, _) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    unaligned(&mut w, 9_000, at_big(-5, 3));
+    unaligned(&mut w, 9_001, at_big(-2, 3));
+    // The one army holds the capital: the order is to raise a warrior for the nearest clan.
+    let win = outlook::reach(&w, red).win.expect("a clan to win");
+    assert_eq!((win.clan, win.army, win.rival), (9_000, None, None));
+    assert_eq!(
+        win.order(),
+        Order::Raise { n: 1, kind: engine::units::UnitKind::Camp, fighter: Default::default(), into: None, at: None }
+    );
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains("raise a warrior to win clan 9000 at (-5, 3)"), "{line}");
+    // A second army, off the capital: it wins the clan nearest to it, not the capital's.
+    let mut u = w.units[&camp_id(&w, red)].clone();
+    u.id = 9_100;
+    u.actor.home = at_big(-2, 2);
+    u.actor.territory = vec![at_big(-2, 2)];
+    u.camp_mut().unwrap().held = vec![at_big(-2, 2)];
+    w.units.insert(9_100, u);
+    let win = outlook::reach(&w, red).win.unwrap();
+    assert_eq!((win.clan, win.army), (9_001, Some(9_100)));
+    assert_eq!(win.order(), Order::Move { unit: 9_100, to: at_big(-2, 3) });
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains("army 9100 to (-2, 3): wins clan 9001, 7.0 people"), "{line}");
+    // A rival's clan costs a second turn: it is named as freed, and one more turn makes it the civ's.
+    w.clans.get_mut(&9_001).unwrap().civ = Some(blue);
+    let win = outlook::reach(&w, red).win.unwrap();
+    assert_eq!((win.clan, win.rival), (9_001, Some(blue)));
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains("frees Blue's clan 9001") && line.contains("one more turn makes it yours"), "{line}");
+    // A rival army standing on a home rules it out.
+    put_camp(&mut w, blue, at_big(-2, 3));
+    assert_ne!(outlook::reach(&w, red).win.unwrap().clan, 9_001);
+}

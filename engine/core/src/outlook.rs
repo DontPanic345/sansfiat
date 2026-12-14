@@ -91,11 +91,8 @@ pub fn reach(w: &World, civ: u32) -> Reach {
 pub fn army_clan(w: &World, civ: u32) -> Option<ArmyClan> {
     let c = w.civs.get(&civ).filter(|c| !c.is_out())?;
     let cap = c.capital;
-    let armies: Vec<_> = w
-        .units
-        .values()
-        .filter(|u| u.civ == civ && u.kind() == UnitKind::Camp && u.people > EPS)
-        .collect();
+    let armies: Vec<_> =
+        w.units.values().filter(|u| u.civ == civ && u.kind() == UnitKind::Camp && u.people > EPS).collect();
     let holder = armies
         .iter()
         .filter(|u| u.home == cap)

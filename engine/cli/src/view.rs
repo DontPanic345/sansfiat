@@ -3,11 +3,13 @@
 
 use engine::data::{Fighter, CIV, FIGHT, LEANING, SETTLE, SETTLING, UNIT};
 use engine::data::{ARMS, GOOD, KEEPING, N};
+use engine::events::EventKind;
 use engine::market::total;
 use engine::over::{self, Why};
 use engine::units::{self, Unit, UnitKind};
-use engine::events::EventKind;
-use engine::{civs, claim, fields, markets, settle, stats, towns, won, Action, Clan, Event, Order, Phase, World, GOODS};
+use engine::{
+    civs, claim, fields, markets, settle, stats, towns, won, Action, Clan, Event, Order, Phase, World, GOODS,
+};
 
 use crate::view_land::{claim_lines, claim_orders, settle_lines};
 
@@ -75,9 +77,7 @@ fn freed_text(w: &World, k: &Clan, me: u32) -> Option<String> {
     let by = k.freed.filter(|_| k.civ.is_none())?;
     let turn = won::freed_on(w, k.id)?;
     if by == me {
-        return Some(format!(
-            "freed by you on turn {turn}: an army of yours ending a turn on its home makes it yours"
-        ));
+        return Some(format!("freed by you on turn {turn}: an army of yours ending a turn on its home makes it yours"));
     }
     let from = w.events.iter().rev().find(|e| e.kind == EventKind::ClanFreed && e.clan == Some(k.id))?.other;
     (from == Some(me)).then(|| {
@@ -555,6 +555,7 @@ fn legal(w: &World, me: u32) -> String {
 #[cfg(test)]
 mod tests {
     use engine::clans::new_clan;
+    use engine::events::{By, Event, EventKind};
     use engine::hex::Hex;
     use engine::homes;
     use engine::map::index;
@@ -598,5 +599,52 @@ mod tests {
         assert!(line.contains("at its settlement at (-1, 0), no limit"), "{line}");
         assert!(!line.contains("at its store"), "{line}");
         assert!(line.contains("draws on its settlement at (-1, 0)"), "{line}");
+    }
+
+    /// A clan the led civ freed says so in the unaligned list; one freed from it by a rival says that; a clan won by
+    /// the army says how in its line.
+    #[test]
+    fn a_freed_clan_says_who_freed_it_and_what_one_more_turn_does() {
+        let mut stage = Stage::flat(RADIUS);
+        let ids = stage.civs(&[tile(-6, 0), tile(6, 0)], 5.0);
+        let (red, blue) = (ids[0], ids[1]);
+        stage.lead(red).unwrap();
+        let w = stage.world_mut();
+        let mut add = |w: &mut engine::World, t: usize, civ: Option<u32>| {
+            let id = w.next_id;
+            w.next_id += 1;
+            let mut c = new_clan(id, t, 4.0);
+            c.civ = civ;
+            w.clans.insert(id, c);
+            id
+        };
+        let by_red = add(w, tile(0, 2), None);
+        let from_red = add(w, tile(0, -2), None);
+        let won = add(w, tile(-3, 1), Some(red));
+        let event = |kind, t, civ, other, clan, by| {
+            let mut e = Event::new(kind, t).civ(civ).other(other).clan(clan);
+            e.by = by;
+            e.turn = 7;
+            e
+        };
+        w.events.push(event(EventKind::ClanFreed, tile(0, 2), red, blue, by_red, None));
+        w.events.push(event(EventKind::ClanFreed, tile(0, -2), blue, red, from_red, None));
+        w.events.push(event(EventKind::ClanJoined, tile(-3, 1), red, 0, won, Some(By::Army)));
+        w.clans.get_mut(&by_red).unwrap().freed = Some(red);
+        w.clans.get_mut(&from_red).unwrap().freed = Some(blue);
+        let view = text(stage.world(), 0);
+        let line =
+            |id: u32| view.lines().find(|l| l.starts_with(&format!("  clan {id} at"))).unwrap_or_default().to_string();
+        assert!(
+            line(by_red).contains("freed by you on turn 7: an army of yours ending a turn on its home makes it yours"),
+            "{view}"
+        );
+        assert!(
+            line(from_red).contains("freed from you by Blue on turn 7: your army there wins it back"),
+            "{}",
+            line(from_red)
+        );
+        assert!(line(won).contains("yours: won by your army on turn 7"), "{}", line(won));
+        assert!(!view.contains("brings clan") && !view.contains("makes a clan yours"), "no claim brings a clan");
     }
 }
