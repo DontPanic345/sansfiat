@@ -32,6 +32,7 @@ struct Plan {
 const SKIRMISH: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 80 };
 const STACK: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 80 };
 const SURRENDER: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 60 };
+const REACH: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 0 };
 const CONQUEST: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 0 };
 
 /// A story in progress: the world, the civ it leads and the nearest rival by path.
@@ -261,7 +262,8 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
         "stack" => (&STACK, stack),
         "surrender" => (&SURRENDER, surrender),
         "conquest" => (&CONQUEST, conquest),
-        _ => return Err(format!("unknown story {name}: skirmish, stack, surrender or conquest\n{USAGE}")),
+        "reach" => (&REACH, reach),
+        _ => return Err(format!("unknown story {name}: skirmish, stack, surrender, conquest or reach\n{USAGE}")),
     };
     let (mut seed, mut radius, mut civ, mut turns, mut save) =
         (plan.seed, size(plan.size)?, plan.civ, plan.turns, None);
@@ -290,7 +292,9 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
     let mut w = to_pick(Config { seed, radius, fight, ..Config::default() });
     let me = civ_id(&w, civ)?;
     w.act(Action::ChooseCiv { civ: Some(me) })?;
-    w.act(Action::SetGift { food: 0.0 })?;
+    if name != "reach" {
+        w.act(Action::SetGift { food: 0.0 })?;
+    }
     let cap = w.civs[&me].capital;
     let rival = civs::alive(&w)
         .filter(|c| c.id != me)
@@ -341,6 +345,12 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
         println!("  refused at +{n}: {order} ({why})");
     }
     Ok(())
+}
+
+/// **reach.** The Reach player (`script::Reach`) leads the civ: four warriors on its capital, a
+/// second army walked or raised to the clan the Reach line names. The gift is the default.
+fn reach(s: &mut Story) {
+    engine::script::Reach::orders(&mut s.w);
 }
 
 /// **skirmish.** The led civ claims a corridor along the path to the nearest rival's capital, out

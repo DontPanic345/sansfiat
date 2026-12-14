@@ -148,3 +148,46 @@ fn the_army_part_names_the_clan_an_army_wins_soonest_and_a_raise_when_none_can()
     let line = outlook::reach_line(&w, red);
     assert!(line.contains("frees Blue's clan 9001 (one more turn makes it yours)"), "{line}");
 }
+
+#[test]
+fn the_reach_player_holds_four_warriors_on_the_capital_and_sends_a_second_army_to_the_named_clan() {
+    use engine::script::Reach;
+    use engine::units::UnitKind;
+    let (mut w, ids, _) = led();
+    let red = ids[0];
+    let cap = w.civs[&red].capital;
+    let mut k = w.clans.values().next().unwrap().clone();
+    k.id = 9_000;
+    k.civ = None;
+    k.actor.home = at_big(-5, 5);
+    k.actor.territory = vec![at_big(-5, 5)];
+    k.actor.people = 7.0;
+    k.actor.store[1] = 10_000.0;
+    k.leaning.clear();
+    w.clans.insert(9_000, k);
+    for u in w.units.values_mut().filter(|u| u.civ == red && u.kind() == UnitKind::Camp) {
+        u.people = 4.0;
+    }
+    w.act(engine::Action::SetGift { food: 0.0 }).unwrap();
+    for _ in 0..30 {
+        w.civs.get_mut(&red).unwrap().actor.store[1] = 200.0;
+        Reach::orders(&mut w);
+        w.act(engine::Action::EndTurn).unwrap();
+    }
+    let armies: Vec<_> = w.units.values().filter(|u| u.civ == red && u.kind() == UnitKind::Camp).collect();
+    let holder = armies.iter().filter(|u| u.home == cap).map(|u| u.people).fold(0.0, f64::max);
+    assert!(
+        holder >= 4.0,
+        "four warriors hold the capital: {holder}; {:?}",
+        armies.iter().map(|u| (u.id, u.home, u.people)).collect::<Vec<_>>()
+    );
+    assert!(
+        w.events.iter().any(|e| e.kind == engine::events::EventKind::ClanJoined
+            && e.clan == Some(9_000)
+            && e.civ == Some(red)
+            && e.by == Some(engine::events::By::Army)),
+        "a second army raised and walked to the named clan wins it: {:?} {:?}",
+        w.events.iter().filter(|e| e.clan == Some(9_000)).map(|e| (e.turn, e.kind, e.by)).collect::<Vec<_>>(),
+        w.units.values().map(|u| (u.id, u.civ, u.home, u.people)).collect::<Vec<_>>()
+    );
+}
