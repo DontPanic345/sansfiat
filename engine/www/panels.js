@@ -375,7 +375,7 @@ function whose(ctx, k, civ) {
   const own = (c) => (c.id === me ? 'your' : `${c.name}’s`);
   const rule = 'A civ’s army ending a turn alone on a clan’s home wins it: an unaligned clan at once, a rival’s in two turns (freed, then won)';
   if (!civ) return `Unaligned: it joins the civ whose army ends a turn alone on its home, or the civ it leans to most. ${rule}`;
-  const since = k.since != null ? ` on turn ${k.since}` : '';
+  const since = k.joined_on != null ? ` on turn ${k.joined_on}` : '';
   switch (k.reason) {
     case 'army': return `Won by ${own(civ)} army standing on its home${since}. It stays ${civ.name}’s until a rival’s army stands on its home, it leans away, or ${civ.name} falls`;
     case 'gift': return `Won by ${civ.name}’s gifts${since}. It stays ${civ.name}’s until a rival’s army stands on its home, it leans away, or ${civ.name} falls`;

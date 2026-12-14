@@ -275,6 +275,17 @@ impl Stage {
             Some(u) => u.id,
             None => units::make_camp(&mut self.world, civ),
         };
+        self.place(id, i, people)
+    }
+
+    /// Another army of `civ`'s, a camp of its own with `people` warriors on tile `i`, beside the one
+    /// `army` places. Returns its unit id.
+    pub fn another_army(&mut self, civ: u32, i: usize, people: f64) -> u32 {
+        let id = units::make_camp(&mut self.world, civ);
+        self.place(id, i, people)
+    }
+
+    fn place(&mut self, id: u32, i: usize, people: f64) -> u32 {
         let u: &mut Unit = self.world.units.get_mut(&id).expect("the camp");
         u.actor.home = i;
         u.actor.territory = vec![i];

@@ -132,7 +132,7 @@ impl Sim {
     /// `levied` (the food it paid in levy this turn, null when it paid none), `land` (the civ whose land
     /// its home is on, or null), `freed` (the civ whose army freed it, while it is unaligned), `freed_on` and
     /// `freed_from` (the turn and the civ it was freed from), `reason` (`army`, `gift`, `trade` or `founding`: why
-    /// it is its civ's, null for none) and `since` (the turn it joined), `fields` (its share of its days on fields) and `plots` (`[[tile, days, grain]]`, its field tiles
+    /// it is its civ's, null for none) and `joined_on` (the turn it joined), `fields` (its share of its days on fields) and `plots` (`[[tile, days, grain]]`, its field tiles
     /// this turn, from `fields::plots`).
     /// `markets` is `{id: market}`, each market with `clans` (the clans whose festival it is).
     /// `rules()` gives `join`, the leaning a clan joins a civ at, for the tints. `units` is the camps,
@@ -330,7 +330,7 @@ impl Sim {
                     (_, Some(by)) => serde_json::to_value(by).unwrap(),
                     (_, None) => "founding".into(),
                 };
-                row["since"] = join.map(|j| j.0).into();
+                row["joined_on"] = join.map(|j| j.0).into();
                 let free = frees.get(&k.id).filter(|_| k.freed.is_some() && k.civ.is_none());
                 row["freed_on"] = free.map(|f| f.0).into();
                 row["freed_from"] = free.and_then(|f| f.1).into();
