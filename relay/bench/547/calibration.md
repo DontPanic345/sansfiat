@@ -95,3 +95,40 @@ The judged moments on #547's merge, small 2: the first "pick" moment, two turns 
 has an army with six unaligned clans three to five steps off march on Blue's capital 21 steps
 away, giving "marches on Blue's capital: it outweighs it" as its reason. That is #618's bug, as
 a judge would see it.
+
+## Strategy: the staged trials
+
+`stages.rs` on the eight worlds of `stages.py`, 13/12/2026. Each trial's deadline is its
+scripted run's win, or loss, plus four turns.
+
+| Trials passed | Base fe5fe53 | #547's merge 61af582 | Planner fix |
+|---|---|---|---|
+| Take the 9 first, of 4 | 0, not met | 4, met | 4, met |
+| Defend the threatened home, of 4 | 0, not met | 4, met | 4, met |
+
+On base no trial can be played: an army on a home wins nothing, so the scripted run never wins
+or loses the home. #547's merge and the fixed planner both take the 9 first on either side and go
+back to the home a rival marches on, so the trials are the AI line's floor and don't separate
+them; D7 does. The fixed planner is faster: it wins the 9 on the scripted run's own turn, where
+#547's merge wins it two or three turns later.
+
+## Strategy: the code review
+
+`code-review.md` on #547's merge and on the planner fix, 14/12/2026, one Opus high session each,
+each reading one blind patch.
+
+| Item | #547's merge 61af582 | Planner fix |
+|---|---|---|
+| 1. Which clans to take | some | some |
+| 2. Which to defend | some | some |
+| 3. Planning across turns and armies | none | some |
+| Score | 0.33 | 0.50 |
+
+Both reviewers found the same planner: a fresh score each turn of people over walk plus turn
+ends, a rival's people counted double, a defence that reads a rival army's heading, and no goal
+remembered or targets shared out. Neither found a bug that breaks a rule. Their notes the games
+don't show: `HOMES.danger` 1 can pin armies on a border home for good, the path search to every
+home each turn isn't cached, the planner tests pin no weighing, and the page's "Won by" line
+never shows. The fix's reviewer also noted that winning clans first leaves taking capitals and
+raids nearly unreachable. The two reviews disagreed on whether a civ fields more than one army,
+and on whether a goal kept by the score counts as kept; `code-review.md` now settles both.

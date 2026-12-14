@@ -3,16 +3,18 @@
 owner's lines. It measures outcomes in the world, never how a build wrote them, so a different
 but correct build scores the same.
 
-    grade.py ENGINE_DIR [--maps small:2,small:6,...] [--after 300] [--out DIR] [--no-rival]
-    grade.py --read DIR/*.jsonl [--rival-read DIR/rival.jsonl]   # score files already made
+    grade.py ENGINE_DIR [--maps small:2,small:6,...] [--after 300] [--out DIR] [--no-rival] [--no-stages]
+    grade.py --read DIR/*.jsonl [--rival-read DIR/rival.jsonl] [--stages-read DIR/stages.jsonl]   # score files already made
     grade.py ENGINE_DIR --moments [--out DIR]   # the judged decision moments, DIR/moments.json
 
 For each map it copies probe.rs into ENGINE_DIR/core/examples/bench547.rs, runs the game from
 the pick for --after turns, and scores the probe's lines. Then, for D7, it copies rival.rs and
 plays each map once per seat with that seat led twice: by the arm's planner, and by the planner
 with the scripted player's clan choices (rival.rs says how), 200 turns past the pick, and reads
-how much better the seat does under the arm's own choices. checks.json (beside this file) holds
-the thresholds; `--out` gets one JSON per map, rival.jsonl and grade.json with every verdict.
+how much better the seat does under the arm's own choices. Last, for D6, it plays the eight
+staged take and defend trials (stages.py writes them, stages.rs plays them) with the arm's AI.
+checks.json (beside this file) holds the thresholds; `--out` gets one JSON per map, rival.jsonl,
+stages.jsonl and grade.json with every verdict.
 """
 
 import argparse
@@ -67,6 +69,35 @@ def rival(engine, maps, out):
                     f.write(json.dumps(d) + "\n")
                 seat += 1
     return path
+
+
+def stages(engine, out):
+    """The staged take and defend trials, played by the arm's AI."""
+    sys.path.insert(0, HERE)
+    sys.dont_write_bytecode = True
+    import stages as worlds
+    trials = os.path.abspath(os.path.join(out, "stages"))
+    worlds.write(trials)
+    examples = os.path.join(engine, "core", "examples")
+    os.makedirs(examples, exist_ok=True)
+    shutil.copy(os.path.join(HERE, "stages.rs"), os.path.join(examples, "bench547stages.rs"))
+    subprocess.run(["cargo", "build", "-q", "--release", "-p", "engine", "--example", "bench547stages"], cwd=engine, check=True)
+    exe = os.path.join(engine, "target", "release", "examples", "bench547stages")
+    run = subprocess.run([exe, trials], cwd=engine, check=True, capture_output=True, text=True)
+    path = os.path.join(out, "stages.jsonl")
+    open(path, "w").write(run.stdout)
+    return path
+
+
+def stages_score(path):
+    """How many of the four take trials and the four defend trials the AI chose well."""
+    rows = [json.loads(l) for l in open(path) if l.strip()]
+    trials = [r for r in rows if "name" in r]
+    if not trials:
+        return None
+    won = lambda kind: sum(1 for r in trials if r["name"].startswith(kind) and r.get("success"))
+    return {"staged takes": won("take"), "staged defences": won("defend"),
+            "unplayable": [r["name"] for r in trials if not r.get("playable")]}
 
 
 def rival_score(path):
@@ -380,7 +411,7 @@ def score(path, after=300):
     }
 
 
-def verdicts(games, checks, edge=None):
+def verdicts(games, checks, edge=None, staged=None):
     """Each check's verdict over every map: met, partly or not met, with the reading."""
     tot = Counter()
     for g in games.values():
@@ -411,6 +442,9 @@ def verdicts(games, checks, edge=None):
     void = not edge or edge["clan moves redirected"] == 0
     for k in ("seats the AI beats the script", "median share edge over the script"):
         read[k] = float("-inf") if void else edge[k]
+    for k in ("staged takes", "staged defences"):
+        if staged:
+            read[k] = staged[k]
     out = []
     for c in checks:
         if c["reads"] not in read:
@@ -447,6 +481,8 @@ def main():
     ap.add_argument("--read", nargs="*")
     ap.add_argument("--rival-read")
     ap.add_argument("--no-rival", action="store_true")
+    ap.add_argument("--stages-read")
+    ap.add_argument("--no-stages", action="store_true")
     ap.add_argument("--moments", action="store_true", help="only make the judged decision moments")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -460,11 +496,15 @@ def main():
     edge = rival_score(rival_path) if rival_path else None
     if not edge:
         checks = [c for c in checks if c["line"] != "D7"]
-    result = {"games": games, "rival": edge, "checks": verdicts(games, checks, edge)}
+    stages_path = a.stages_read or (None if a.no_stages or a.read else stages(a.engine, a.out))
+    staged = stages_score(stages_path) if stages_path else None
+    if not staged:
+        checks = [c for c in checks if c["reads"] not in ("staged takes", "staged defences")]
+    result = {"games": games, "rival": edge, "staged": staged, "checks": verdicts(games, checks, edge, staged)}
     result["lines"] = lines(result["checks"])
     json.dump(result, open(os.path.join(a.out, "grade.json"), "w"), indent=1)
     for c in result["checks"]:
-        print(f'{c["verdict"]:8} {c["line"]:4} {c["check"]:24} {c["reads"]} = {c["value"]}')
+        print(f'{c["verdict"]:8} {c["line"]:4} {c["check"]:28} {c["reads"]} = {c["value"]}')
     print(" ".join(f"{k}: {v}" for k, v in result["lines"].items()))
 
 
