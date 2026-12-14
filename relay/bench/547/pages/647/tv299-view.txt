@@ -1,0 +1,66 @@
+turn 299, 18 of 200 turns since the pick at 281, phase main, leading civ 453
+standing, share of the people:
+  civ 453 Red 30.0%, rank 1 leader, you
+  civ 454 Blue 27.4%, rank 2
+  civ 455 Gold 7.1%, rank 3
+store 51.2 food: game 0.3, grain 39.8, fruit 0.0, fish 9.1, shellfish 2.1, salt 0.0, obsidian 0.0
+salt sources: 29 (-15, 11) (civ 455's clan 480), 30 (-15, 12) (civ 455's clan 440), 235 (-6, 10) (unaligned clan 368), 364 (-1, -11) (unaligned clan 325), 419 (0, 11) (unaligned clan 315), 422 (0, 14) (unaligned clan 205), 490 (3, -14) (unaligned clan 292), 506 (3, 2) (civ 454's clan 48), 644 (8, 0) (civ 454's clan 286), 645 (8, 1) (civ 454's clan 286), 697 (10, 4) (unaligned clan 260), 740 (12, 2) (unaligned clan 278)
+obsidian sources: 167 (-8, -5) (your clan 75), 228 (-6, 3) (nobody), 284 (-4, 2) (nobody), 338 (-2, -5) (your clan 401), 655 (9, -14) (unaligned clan 124)
+  a clan that holds a source gathers it and trades it at its festival; your store gets it by the levy and at your market. A salt keeps 10 food in a store at half its spoiling for a turn and is used up; a warrior raised takes 0.5 obsidian from the store he is raised from and fights 25% stronger
+keep 5.0 in force (not set: the default, a full pack for its camps, 5.0 now); gift 2.0 a turn, the most 60, reaches no clan at your market: gave 0.0, left 2.0; last turn posted 55.0; since founding gave 0.0, clans joined 6; reach: in reach: army 519 to (-4, -2): wins clan 511, 5.2 people; capital: no army of yours on it: a rival army that ends its turn there takes it, and the game; Gold's army of 2.2 is 12 steps away
+  scout 456 at 166 (-8, -6): idle; no route, pack 2.0 of 72 (1.0 turns), at its capital, hungry 0 turns
+  army 459 at 403 (0, -5): 1.0 warriors, 0.0 archers, pack 0.0 of 5.0 (0.0 turns), entrenched 9 turns, 0% armed with obsidian, dest none, line 39.3 days, carries 0.4 food a turn, draws on its capital, 39.3 days, cut off, hungry 1 turns, zone 403 (0, -5), held 403 (0, -5)
+  army 519 at 280 (-4, -2): 2.0 warriors, 0.0 archers, pack 2.4 of 10.0 (1.2 turns), entrenched 0 turns, 0% armed with obsidian, dest none, line 28.7 days, carries 1.0 food a turn, draws on its capital, 28.7 days, cut off, hungry 0 turns, zone 280 (-4, -2), held 280 (-4, -2)
+land: 43 tiles, your claim: 56 (-13, -1) 76 (-12, -2) 77 (-12, -1) 97 (-11, -3) 98 (-11, -2) 99 (-11, -1) 120 (-10, -3) 121 (-10, -2) 122 (-10, -1) 142 (-9, -5) 144 (-9, -3) 145 (-9, -2) 146 (-9, -1) 165 (-8, -7) 166 (-8, -6) 167 (-8, -5) 168 (-8, -4) 169 (-8, -3) 170 (-8, -2) 190 (-7, -8) 191 (-7, -7) 192 (-7, -6) 193 (-7, -5) 194 (-7, -4) 195 (-7, -3) 216 (-6, -9) 217 (-6, -8) 218 (-6, -7) 219 (-6, -6) 220 (-6, -5) 221 (-6, -4) 222 (-6, -3) 243 (-5, -10) 244 (-5, -9) 245 (-5, -8) 247 (-5, -6) 248 (-5, -5) 249 (-5, -4) 271 (-4, -11) 272 (-4, -10) 273 (-4, -9) 277 (-4, -5) 301 (-3, -11)
+  nobody stands on it: a rival army that ends its turn on a tile takes it, with any tiles that cuts off from your capital and settlements, unless an army of yours holds that tile
+clans: 39 with 274.2 people, 28 with their home on your land (an army of yours ending its turn alone on a clan's home wins it, and gifts and trade lean clans to you; land wins none); they paid 8.1 food in levy last turn; living: gathering 243.7 people, farming 30.6 in 3 settled clan(s), in the army 5.0 (a clan settles after 10 turns with 20% or more of its days on fields, and goes back after 10 under 10%); the largest:
+  clan 135 at 142 (-9, -5): yours since founding; 21.9 people, gathering, fed 1.00, fields 1 tile, 8.1 days, 23.0 grain, on your land, paid 1.57 food in levy
+  clan 55 at 166 (-8, -6): yours since founding; 16.3 people, settled, fed 1.00, fields 1 tile, 7.2 days, 20.6 grain, on your land, paid 6.53 food in levy
+  clan 98 at 248 (-5, -5): yours since founding; 14.9 people, gathering, fed 1.00, fields 1 tile, 5.9 days, 16.7 grain, on your land, pays no levy: it doesn't trade at the capital's market
+  clan 115 at 247 (-5, -6): yours since founding; 14.8 people, gathering, fed 1.00, fields 1 tile, 5.6 days, 15.9 grain, on your land, pays no levy: it doesn't trade at the capital's market
+  clan 92 at 219 (-6, -6): yours since founding; 14.5 people, gathering, fed 1.00, fields 1 tile, 5.1 days, 14.6 grain, on your land, pays no levy: it doesn't trade at the capital's market
+unaligned clans freed by you or from you, then those in reach of your market, leaning to each civ (join at 1.0; an army of yours ending its turn alone on a clan's home wins it; a gift reaches only those that trade there):
+  clan 511 at 280 (-4, -2), 5.2 people: freed by you on turn 298: an army of yours ending a turn on its home makes it yours; civ 453 0.00, civ 454 0.00, civ 455 0.00; trades at market 30, so your gift doesn't reach it
+  clan 10 at 300 (-3, -12), 4.6 people: civ 453 0.00, civ 454 0.00, civ 455 0.00; trades at market 34, so your gift doesn't reach it
+  clan 56 at 122 (-10, -1), 3.7 people: civ 453 0.00, civ 454 0.00, civ 455 0.00; trades at market 31, so your gift doesn't reach it
+places: capitals civ 453 166 (-8, -6), civ 454 506 (3, 2), civ 455 69 (-13, 12)
+  your clans' homes: 142 (-9, -5), 166 (-8, -6), 248 (-5, -5), 247 (-5, -6), 219 (-6, -6), 277 (-4, -5), 338 (-2, -5), 222 (-6, -3), 192 (-7, -6), 369 (-1, -6), 56 (-13, -1), 272 (-4, -10), 369 (-1, -6), 97 (-11, -3), 169 (-8, -3), 307 (-3, -5), 76 (-12, -2), 193 (-7, -5), 146 (-9, -1), 195 (-7, -3), 98 (-11, -2), 86 (-12, 8), 217 (-6, -8), 170 (-8, -2), 121 (-10, -2), 221 (-6, -4), 99 (-11, -1), 338 (-2, -5), 309 (-3, -3), 403 (0, -5), 254 (-5, 1), 251 (-5, -2), 193 (-7, -5), 165 (-8, -7), 176 (-8, 4), 245 (-5, -8), 216 (-6, -9), 220 (-6, -5), 77 (-12, -1)
+  the AI would post your camp at 194 (-7, -4)
+feed since the last call: 115 about you, 290 others
+  103 earlier not shown
+    296 ! Clan 520 is freed from Red by Gold's army: one more turn makes it Gold's
+    297   Red's army forages at (0, -5)
+    297 ! Red's army at (-6, -2) is cut off from its capital
+    298   Clan 62 takes up fields at (-7, -3)
+    298   Clan 20 divides; clan 526 makes its home at (-5, 1)
+    298   Clan 81 divides; clan 527 makes its home at (-5, -2)
+    298   Clan 401 divides; clan 528 makes its home at (-3, -3)
+    298 ! 1.4 people leave Red's clans for others
+    298 ! Red's army at (0, -5) goes hungry
+    298   Red's army at (-4, -2) is resupplied
+    298   Clan 511 is freed from Blue by Red's army: one more turn makes it Red's
+    298   Clan 429 settles at (-1, -6): a fifth or more of its days on fields for 10 turns
+legal orders:
+  {"type":"raise","n":1}  warriors, into a new army at your capital
+  {"type":"claim","tiles":[56,76,77,97,98,99,120,121,122,142,144,145,146,165,166,167,168,169,170,190,191,192,193,194,195,216,217,218,219,220,221,222,243,244,245,247,248,249,271,272,273,277,301]}  sets your land to exactly the tiles you list, with your capital and settlements: these are your 43 tiles; a tile you leave out is dropped
+  {"type":"move","unit":519,"to":280}  the army in reach: to 280 (-4, -2), an army ending its turn alone there wins clan 511, 5.2 people
+  {"type":"signpost","tile":<tile>}  a place for your clans to settle: land nobody lives on, 4 steps or more from every capital and settlement (you keep 3 at a time, 0 now); good sites: 223 (-6, -2)
+  {"type":"route","unit":456,"from":166,"to":<tile>}  to: any tile it may route to, such as 192 (-7, -6), 191 (-7, -7), 165 (-8, -7), 142 (-9, -5), 167 (-8, -5)
+  {"type":"disband","unit":459}
+  {"type":"disband","unit":459,"fighter":"warriors"}  its warriors
+  {"type":"move","unit":459,"to":<tile>}  to: 402 (0, -6), 370 (-1, -5), 194 (-7, -4)
+  {"type":"zone","unit":459,"tiles":[]}  undeploys
+  {"type":"switches","unit":459,"forage":<true or false>,"supply":<true or false>}
+  {"type":"resupply","unit":459}
+  {"type":"forage","unit":459}
+  {"type":"disband","unit":519}
+  {"type":"disband","unit":519,"fighter":"warriors"}  its warriors
+  {"type":"move","unit":519,"to":<tile>}  to: 309 (-3, -3), 251 (-5, -2), 252 (-5, -1), 281 (-4, -1), 194 (-7, -4)
+  {"type":"zone","unit":519,"tiles":[<tile>]}  tiles: 309 (-3, -3), 251 (-5, -2), 252 (-5, -1), 281 (-4, -1)
+  {"type":"zone","unit":519,"tiles":[]}  undeploys
+  {"type":"switches","unit":519,"forage":<true or false>,"supply":<true or false>}
+  {"type":"resupply","unit":519}
+  {"type":"forage","unit":519}
+  {"type":"setKeep","food":<0 or more, or null for the camp's full pack>}
+  {"type":"setGift","food":<0 to 60>}
+  end [N]: end N turns (1 by default)

@@ -1,0 +1,233 @@
+{
+  "at": {
+    "q": -3,
+    "r": -5,
+    "terrain": "hills",
+    "tile": 307
+  },
+  "civ": 453,
+  "events": [
+    {
+      "alert": false,
+      "by": "army",
+      "civ": 453,
+      "clan": 429,
+      "kind": "clanJoined",
+      "market": null,
+      "other": null,
+      "text": "Clan 429 joins Red: won by Red's army standing on its home",
+      "tile": 307,
+      "turn": 282,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 429,
+      "kind": "clanDivided",
+      "market": null,
+      "other": 469,
+      "text": "Clan 429 divides; clan 469 makes its home at (-4, -4)",
+      "tile": 278,
+      "turn": 282,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 429,
+      "kind": "clanFarming",
+      "market": null,
+      "other": null,
+      "text": "Clan 429 takes up fields at (-3, -5)",
+      "tile": 307,
+      "turn": 281,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 174,
+      "kind": "clanMerged",
+      "market": null,
+      "other": 429,
+      "text": "Clan 174 merges into clan 429",
+      "tile": 278,
+      "turn": 262,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 429,
+      "kind": "clanStarving",
+      "market": null,
+      "other": null,
+      "text": "Clan 429 is starving",
+      "tile": 307,
+      "turn": 262,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 174,
+      "kind": "clanDivided",
+      "market": null,
+      "other": 429,
+      "text": "Clan 174 divides; clan 429 makes its home at (-3, -5)",
+      "tile": 307,
+      "turn": 258,
+      "unit": null
+    }
+  ],
+  "freed": null,
+  "id": 429,
+  "kind": "clan",
+  "land": null,
+  "notes": [
+    {
+      "text": "joined Red: won by Red's army standing on its home",
+      "turn": 282
+    },
+    {
+      "text": "divided at 8 people (it splits at 8); clan 469 took the far 1 tiles",
+      "turn": 282
+    },
+    {
+      "text": "took in clan 174: 1.4 people",
+      "turn": 262
+    },
+    {
+      "text": "began starving: fed 76% of its need, short of shellfish",
+      "turn": 262
+    },
+    {
+      "text": "went to the festival at (-1, -6): worth 13.3 to it",
+      "turn": 259
+    },
+    {
+      "text": "born when clan 174 divided its land",
+      "turn": 258
+    }
+  ],
+  "phase": "main",
+  "state": {
+    "basket": [
+      0.2305182613317151,
+      7.686431877868385,
+      0.6517851271837581,
+      4.402048737829064,
+      0.051229356976894735,
+      0,
+      0.37683098119910524
+    ],
+    "civ": 453,
+    "drawn": 0,
+    "fed": true,
+    "fed_ratio": 1,
+    "fields": 0.2,
+    "freed": null,
+    "gifts": {},
+    "harvest": [
+      0.16357393886481242,
+      7.368556888096551,
+      0.5038889169771766,
+      3.807538150657193,
+      0,
+      0,
+      0
+    ],
+    "home": 307,
+    "hungry": 0,
+    "id": 429,
+    "leaning": {
+      "453": 1
+    },
+    "lots": [
+      {
+        "good": 6,
+        "markets": [
+          105
+        ],
+        "share": 0.8962370361190586,
+        "source": 338
+      },
+      {
+        "good": 6,
+        "markets": [
+          105,
+          105,
+          105,
+          105,
+          105,
+          105
+        ],
+        "share": 0.06986722118255492,
+        "source": 338
+      },
+      {
+        "good": 6,
+        "markets": [
+          105,
+          105
+        ],
+        "share": 0.021205713136003102,
+        "source": 338
+      },
+      {
+        "good": 6,
+        "markets": [
+          105,
+          105,
+          105
+        ],
+        "share": 0.012690029562383388,
+        "source": 338
+      }
+    ],
+    "market": 105,
+    "market_turns": 25,
+    "nursing": 5.724041928839108,
+    "parent": 174,
+    "people": 4.114155136353109,
+    "routes": [
+      {
+        "cost": 8,
+        "path": [
+          338,
+          369
+        ],
+        "to": 369
+      }
+    ],
+    "settle_run": 1,
+    "since": 260,
+    "sown": [
+      [
+        278,
+        1.2780760915568068
+      ],
+      [
+        307,
+        2.041281682068688
+      ]
+    ],
+    "starving": false,
+    "store": [
+      0,
+      1.605333215677872,
+      0,
+      0.5124475883322669,
+      0,
+      0,
+      0.18841549059955262
+    ],
+    "territory": [
+      307
+    ],
+    "walk": 1.0666666666666667,
+    "walkers": 1
+  },
+  "turn": 283
+}

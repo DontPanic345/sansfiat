@@ -1,0 +1,186 @@
+{
+  "at": {
+    "q": -4,
+    "r": -2,
+    "terrain": "plains",
+    "tile": 280
+  },
+  "civ": null,
+  "events": [
+    {
+      "alert": false,
+      "civ": 453,
+      "clan": 511,
+      "kind": "clanFreed",
+      "market": null,
+      "other": 454,
+      "text": "Clan 511 is freed from Blue by Red's army: one more turn makes it Red's",
+      "tile": 280,
+      "turn": 298,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 510,
+      "kind": "clanMerged",
+      "market": null,
+      "other": 511,
+      "text": "Clan 510 merges into clan 511",
+      "tile": 223,
+      "turn": 298,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 511,
+      "kind": "clanStarving",
+      "market": null,
+      "other": null,
+      "text": "Clan 511 is starving",
+      "tile": 280,
+      "turn": 298,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 48,
+      "kind": "clanDivided",
+      "market": null,
+      "other": 511,
+      "text": "Clan 48 divides; clan 511 makes its home at (-4, -2)",
+      "tile": 280,
+      "turn": 294,
+      "unit": null
+    }
+  ],
+  "freed": 453,
+  "id": 511,
+  "kind": "clan",
+  "land": null,
+  "notes": [
+    {
+      "text": "freed from Blue by Red's army on its home: one more turn of it makes it Red's",
+      "turn": 298
+    },
+    {
+      "text": "took in clan 510: 1.4 people",
+      "turn": 298
+    },
+    {
+      "text": "began starving: fed 72% of its need, short of fruit",
+      "turn": 298
+    },
+    {
+      "text": "went to the festival at (-3, 0): worth 6.7 to it",
+      "turn": 295
+    },
+    {
+      "text": "set out from clan 48 with 4 people",
+      "turn": 294
+    }
+  ],
+  "phase": "main",
+  "state": {
+    "basket": [
+      0.42775287082488356,
+      2.23229694525873,
+      0.13629214457393085,
+      0.3519057336668169,
+      0.16849910115625416,
+      0,
+      1.470108096422708e-16
+    ],
+    "civ": null,
+    "drawn": 0,
+    "fed": false,
+    "fed_ratio": 0.7185347334498762,
+    "fields": 0,
+    "freed": 453,
+    "gifts": {},
+    "harvest": [
+      0.5464178231279639,
+      3.1805924666173464,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "home": 280,
+    "hungry": 1,
+    "id": 511,
+    "leaning": {},
+    "lots": [
+      {
+        "good": 5,
+        "markets": [],
+        "share": 1,
+        "source": 506
+      },
+      {
+        "good": 6,
+        "markets": [],
+        "share": 0.699206696459157,
+        "source": 228
+      },
+      {
+        "good": 6,
+        "markets": [
+          36
+        ],
+        "share": 0.2433494279307057,
+        "source": 228
+      },
+      {
+        "good": 6,
+        "markets": [],
+        "share": 0.05009407482350026,
+        "source": 284
+      },
+      {
+        "good": 6,
+        "markets": [
+          36
+        ],
+        "share": 0.007349800786636936,
+        "source": 284
+      }
+    ],
+    "market": 30,
+    "market_turns": 4,
+    "parent": 48,
+    "people": 5.176898319865057,
+    "routes": [
+      {
+        "cost": 13.333333333333332,
+        "path": [
+          281,
+          311,
+          312
+        ],
+        "to": 312
+      }
+    ],
+    "since": 4,
+    "sown": [],
+    "starving": true,
+    "store": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.1418545670004352
+    ],
+    "territory": [
+      280
+    ],
+    "walk": 0,
+    "walkers": 1
+  },
+  "turn": 299
+}

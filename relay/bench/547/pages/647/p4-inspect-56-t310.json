@@ -1,0 +1,187 @@
+{
+  "at": {
+    "q": -10,
+    "r": -1,
+    "terrain": "plains",
+    "tile": 122
+  },
+  "civ": null,
+  "events": [
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 56,
+      "kind": "clanStarving",
+      "market": null,
+      "other": null,
+      "text": "Clan 56 is starving",
+      "tile": 123,
+      "turn": 281,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 56,
+      "kind": "clanStarving",
+      "market": null,
+      "other": null,
+      "text": "Clan 56 is starving",
+      "tile": 123,
+      "turn": 211,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 56,
+      "kind": "clanDivided",
+      "market": null,
+      "other": 392,
+      "text": "Clan 56 divides; clan 392 makes its home at (-9, -1)",
+      "tile": 146,
+      "turn": 209,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 56,
+      "kind": "clanStarving",
+      "market": null,
+      "other": null,
+      "text": "Clan 56 is starving",
+      "tile": 147,
+      "turn": 32,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 56,
+      "kind": "clanDivided",
+      "market": null,
+      "other": 70,
+      "text": "Clan 56 divides; clan 70 makes its home at (-9, 1)",
+      "tile": 148,
+      "turn": 31,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 27,
+      "kind": "clanDivided",
+      "market": null,
+      "other": 56,
+      "text": "Clan 27 divides; clan 56 makes its home at (-9, 0)",
+      "tile": 147,
+      "turn": 27,
+      "unit": null
+    }
+  ],
+  "freed": null,
+  "id": 56,
+  "kind": "clan",
+  "land": 453,
+  "notes": [
+    {
+      "text": "let go of 1 tile(s): land worth 0.98 now, 0.98 before",
+      "turn": 297
+    },
+    {
+      "text": "moved its home to the middle of its land",
+      "turn": 285
+    },
+    {
+      "text": "gave people to clans at its festival while starving",
+      "turn": 281
+    },
+    {
+      "text": "began starving: fed 78% of its need, short of fruit",
+      "turn": 281
+    },
+    {
+      "text": "starving 3 turns but no site within 4 steps is better",
+      "turn": 214
+    },
+    {
+      "text": "began starving: fed 77% of its need, short of fruit",
+      "turn": 211
+    },
+    {
+      "text": "divided at 9 people (it splits at 8); clan 392 took the far 2 tiles",
+      "turn": 209
+    },
+    {
+      "text": "let go of 1 tile(s): land worth 1.23 now, 1.21 before",
+      "turn": 139
+    }
+  ],
+  "phase": "main",
+  "state": {
+    "basket": [
+      0.3457457992380545,
+      5.135430051092779,
+      0.003602251550875142,
+      0.4305997770698595,
+      0.10194615575617191,
+      0,
+      0
+    ],
+    "civ": null,
+    "drawn": 0,
+    "fed": false,
+    "fed_ratio": 0.9343943697032141,
+    "fields": 0,
+    "freed": null,
+    "gifts": {},
+    "harvest": [
+      0.41159891494756395,
+      5.936608858016289,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "home": 122,
+    "hungry": 0,
+    "id": 56,
+    "leaning": {},
+    "market": 31,
+    "market_turns": 208,
+    "parent": 27,
+    "people": 3.701931298769389,
+    "routes": [
+      {
+        "cost": 6,
+        "path": [
+          99,
+          77,
+          76
+        ],
+        "to": 76
+      }
+    ],
+    "since": 310,
+    "sown": [],
+    "starving": false,
+    "store": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "territory": [
+      122,
+      145
+    ],
+    "walk": 0.4,
+    "walkers": 1
+  },
+  "turn": 310
+}

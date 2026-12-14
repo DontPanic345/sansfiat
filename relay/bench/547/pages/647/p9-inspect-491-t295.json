@@ -1,0 +1,226 @@
+{
+  "at": {
+    "q": -7,
+    "r": 6,
+    "terrain": "coast",
+    "tile": 204
+  },
+  "civ": null,
+  "events": [
+    {
+      "alert": false,
+      "civ": 453,
+      "clan": 491,
+      "kind": "clanFreed",
+      "market": null,
+      "other": 455,
+      "text": "Clan 491 is freed from Gold by Red's army: one more turn makes it Red's",
+      "tile": 204,
+      "turn": 294,
+      "unit": null
+    },
+    {
+      "alert": true,
+      "by": "army",
+      "civ": 455,
+      "clan": 491,
+      "kind": "clanJoined",
+      "market": null,
+      "other": null,
+      "text": "Clan 491 joins Gold: won by Gold's army standing on its home",
+      "tile": 204,
+      "turn": 288,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 120,
+      "kind": "clanDivided",
+      "market": null,
+      "other": 491,
+      "text": "Clan 120 divides; clan 491 makes its home at (-7, 6)",
+      "tile": 204,
+      "turn": 288,
+      "unit": null
+    }
+  ],
+  "freed": 453,
+  "id": 491,
+  "kind": "clan",
+  "land": null,
+  "notes": [
+    {
+      "text": "freed from Gold by Red's army on its home: one more turn of it makes it Red's",
+      "turn": 294
+    },
+    {
+      "text": "went to the festival at (-9, 8): worth 18.7 to it",
+      "turn": 289
+    },
+    {
+      "text": "joined Gold: won by Gold's army standing on its home",
+      "turn": 288
+    },
+    {
+      "text": "born when clan 120 divided its land",
+      "turn": 288
+    }
+  ],
+  "phase": "main",
+  "state": {
+    "basket": [
+      0.34456742882087144,
+      0.15206264832943292,
+      0.3046882161903825,
+      4.693255462512436,
+      2.038118822023996,
+      6.190021061871998,
+      0.08343444790823645
+    ],
+    "civ": null,
+    "drawn": 0,
+    "fed": true,
+    "fed_ratio": 1,
+    "fields": 0,
+    "freed": 453,
+    "gifts": {},
+    "harvest": [
+      0.3725999396360377,
+      0,
+      0.34148510638297874,
+      4.206746752945614,
+      2.092359909245301,
+      0,
+      0
+    ],
+    "home": 204,
+    "hungry": 0,
+    "id": 491,
+    "leaning": {},
+    "lots": [
+      {
+        "good": 5,
+        "markets": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "share": 0.8770956458851524,
+        "source": 29
+      },
+      {
+        "good": 5,
+        "markets": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "share": 0.09857104606199306,
+        "source": 30
+      },
+      {
+        "good": 5,
+        "markets": [
+          258,
+          258,
+          36,
+          36,
+          36,
+          36
+        ],
+        "share": 0.021100064164697133,
+        "source": 29
+      },
+      {
+        "good": 5,
+        "markets": [
+          258,
+          258,
+          258,
+          36,
+          36,
+          36
+        ],
+        "share": 0.0032332438881573526,
+        "source": 29
+      },
+      {
+        "good": 6,
+        "markets": [
+          36
+        ],
+        "share": 0.9815500148362432,
+        "source": 228
+      },
+      {
+        "good": 6,
+        "markets": [
+          36
+        ],
+        "share": 0.018059734998947825,
+        "source": 284
+      },
+      {
+        "good": 6,
+        "markets": [
+          36,
+          36
+        ],
+        "share": 0.0003902501638196059,
+        "source": 228
+      },
+      {
+        "good": 6,
+        "markets": [
+          34,
+          36
+        ],
+        "share": 9.895645432113296e-13,
+        "source": 167
+      }
+    ],
+    "market": 36,
+    "market_turns": 6,
+    "nursing": 1.159320265286041,
+    "parent": 120,
+    "people": 5.767388472751722,
+    "routes": [
+      {
+        "cost": 4,
+        "path": [
+          179,
+          155
+        ],
+        "to": 155
+      }
+    ],
+    "since": 295,
+    "sown": [],
+    "starving": false,
+    "store": [
+      0,
+      0,
+      0,
+      0.7961072502441663,
+      0,
+      6.1062202986884015,
+      0.08343444790823645
+    ],
+    "territory": [
+      204,
+      205,
+      229,
+      230
+    ],
+    "walk": 2.4,
+    "walkers": 1
+  },
+  "turn": 295
+}

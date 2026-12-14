@@ -1,0 +1,194 @@
+{
+  "at": {
+    "q": -10,
+    "r": 11,
+    "terrain": "coast",
+    "tile": 134
+  },
+  "civ": 454,
+  "events": [
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 282,
+      "kind": "clanDivided",
+      "market": null,
+      "other": 550,
+      "text": "Clan 282 divides; clan 550 makes its home at (-10, 11)",
+      "tile": 134,
+      "turn": 305,
+      "unit": null
+    }
+  ],
+  "freed": null,
+  "id": 550,
+  "kind": "clan",
+  "land": 455,
+  "notes": [
+    {
+      "text": "took in people at its festival",
+      "turn": 306
+    },
+    {
+      "text": "went to the festival at (-9, 8): worth 3.3 to it",
+      "turn": 306
+    },
+    {
+      "text": "set out from clan 282 with 4 people",
+      "turn": 305
+    }
+  ],
+  "phase": "main",
+  "state": {
+    "basket": [
+      0.903435743956037,
+      2.419336545592915,
+      0.6793403728150713,
+      2.628219445973172,
+      1.1656648609360927,
+      0.45296825926305045,
+      0.032207352420377575
+    ],
+    "civ": 454,
+    "drawn": 0,
+    "fed": true,
+    "fed_ratio": 1.2404053960178174,
+    "fields": 0.2,
+    "freed": null,
+    "gifts": {},
+    "harvest": [
+      1.0214847223022778,
+      3.028308080492317,
+      0.6999524658860692,
+      1.2481950302693012,
+      0.6729130452782355,
+      0,
+      0
+    ],
+    "home": 134,
+    "hungry": 0,
+    "id": 550,
+    "leaning": {
+      "454": 0.4134093490135645
+    },
+    "lots": [
+      {
+        "good": 5,
+        "markets": [
+          452,
+          452,
+          452,
+          36,
+          36,
+          36
+        ],
+        "share": 0.4146323785965592,
+        "source": 29
+      },
+      {
+        "good": 5,
+        "markets": [
+          36,
+          36,
+          36
+        ],
+        "share": 0.40880840744491864,
+        "source": 29
+      },
+      {
+        "good": 5,
+        "markets": [
+          36,
+          452,
+          452,
+          36,
+          36,
+          36
+        ],
+        "share": 0.13455526279891433,
+        "source": 29
+      },
+      {
+        "good": 5,
+        "markets": [
+          36
+        ],
+        "share": 0.04200395115960783,
+        "source": 29
+      },
+      {
+        "good": 6,
+        "markets": [
+          36
+        ],
+        "share": 0.9558925395841456,
+        "source": 228
+      },
+      {
+        "good": 6,
+        "markets": [
+          36
+        ],
+        "share": 0.017708604847080377,
+        "source": 284
+      },
+      {
+        "good": 6,
+        "markets": [
+          36,
+          36
+        ],
+        "share": 0.013691519013170039,
+        "source": 228
+      },
+      {
+        "good": 6,
+        "markets": [
+          34,
+          36
+        ],
+        "share": 0.012707336555604076,
+        "source": 167
+      }
+    ],
+    "market": 36,
+    "market_turns": 4,
+    "nursing": 1.9784130676766831,
+    "parent": 282,
+    "people": 6.519197366893275,
+    "routes": [
+      {
+        "cost": 8,
+        "path": [
+          111,
+          110,
+          132,
+          155
+        ],
+        "to": 155
+      }
+    ],
+    "settle_run": 5,
+    "since": 4,
+    "sown": [],
+    "starving": false,
+    "store": [
+      0,
+      0,
+      0,
+      0.16013206945445915,
+      0,
+      0.4361122519520547,
+      0.032207352420377575
+    ],
+    "territory": [
+      112,
+      113,
+      134,
+      136
+    ],
+    "walk": 4.533333333333333,
+    "walkers": 1
+  },
+  "turn": 310
+}
