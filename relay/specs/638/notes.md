@@ -108,3 +108,19 @@ For the builds:
 - Page scripts that stage a rival army and expect it to stay put need `ai: false`. `army.mjs`
   needed it: the AI's first army now goes home to hold its capital while a rival army is within
   8 steps.
+
+## From build-5 (the readings)
+
+- `readings.md` and `page.md` hold the readings; `readings.py` and `page-small2.mjs` make them. The sweep JSONs are
+  `sweep-piece.json.gz` and `sweep-base.json.gz`; `sweep-compare.txt` is `judge --compare base piece`.
+- `live.mjs list clans` gives where a clan is, not its home: use `inspect('#id').at` for the home.
+- A freed clan can move its home the next turn ("moved its home to the middle of its land"): an army standing on the
+  old home then wins nothing until it follows. On small 2 led as Red, clan 528 was freed on turn 304 at (-6, 3), moved
+  to (-5, 2) on 305, and joined Red on 306 once the army followed. Not a bug, but the panel's "one more turn makes it
+  yours" can mislead for a turn; a later designer may want the freed line to name the home.
+- The Reach line after Raise… of one warrior at the capital still says "raise a warrior": the new army is
+  `capital_army` and so never the Reach line's army part (build-2's rule). A player who raises the warrior the line asks
+  for is told to raise another.
+- A lone warrior sent 5 or more turns from Red's capital on small 2 is cut off and starves within a few turns; Blue's
+  clans are 13+ steps away early, so the page script waits for one within 6 turns' march.
+- D3 on medium 9 and large 8 and D6's "within 5 turns' walk" were not read: each replays the save per inspect.

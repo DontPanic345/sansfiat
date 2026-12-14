@@ -183,7 +183,8 @@ try {
     for (const c of await rows('clans')) {
       if (tried.has(c.id) || blueOn.has(`${c.q},${c.r}`)) continue;
       const k = await inspect(`#${c.id}`);
-      if (k.civ === BLUE && k.at.tile !== blueCap) near.push({ ...c, d: hexd(c, from) });
+      // `list clans` gives where a clan is; its home is `inspect`'s `at`.
+      if (k.civ === BLUE && k.at.tile !== blueCap) near.push({ id: c.id, q: k.at.q, r: k.at.r, d: hexd(k.at, from) });
     }
     // Hex steps mislead across water: the army's Move to… gives the march in turns. The nearest 12 are asked.
     near.sort((x, y) => x.d - y.d || x.id - y.id);
@@ -241,12 +242,22 @@ try {
     need(!!tl, `D7: the text view's line: "${tl?.trim()}"`);
     const claimWords = tv.split('\n').filter((l) => /claim[^\n]*(brings|makes)[^\n]*clan|clan[^\n]*joins[^\n]*claim/i.test(l));
     need(claimWords.length === 0, `AC4: the text view has ${claimWords.length} lines with a claim bringing a clan`);
-    await cmd('end');
+    // A clan may move its home (clanMoved): the army follows it, and the clan is Red's the turn it ends there alone.
+    let ended = (await cmd('end')).split('\n')[0];
+    for (let k = 0; k < 6; k++) {
+      const c = await inspect(`#${target.id}`).catch(() => null);
+      const a = await inspect(`#${marcher}`).catch(() => null);
+      if (!c || !a || c.civ !== null || c.at.tile === a.at.tile) break;
+      say(`  turn ${c.turn}: clan ${target.id} moved its home to (${c.at.q}, ${c.at.r}) (${c.notes.find((n) => /moved its home/.test(n.text))?.text ?? ''}); the army follows`);
+      await march(marcher, `${c.at.q},${c.at.r}`, 4);
+      ended = (await cmd('end')).split('\n')[0];
+    }
     const m2 = await inspect(`#${marcher}`).catch(() => null);
     const there = (await rows('units')).filter((x) => x.q === target.q && x.r === target.r && /kind camp/.test(x.line)).map((x) => x.line);
     say(`  after the second turn: army ${marcher} at ${m2 ? `(${m2.at.q}, ${m2.at.r})` : 'gone'}; armies on the home: ${there.join('; ') || 'none'}`);
     const k2 = await inspect(`#${target.id}`);
-    need(k2.civ === RED && k2.freed === null, `AC2: after the second turn inspect gives clan ${target.id} civ ${k2.civ}, freed ${k2.freed}`);
+    say(`  ${ended}; turn ${k2.turn}; clan ${target.id}'s home ${k2.state.home}, at tile ${k2.at.tile}; its latest events: ${k2.events.slice(0, 3).map((e) => `${e.turn} ${e.text}`).join(' | ')}`);
+    need(k2.civ === RED && k2.freed === null, `AC2: after the second turn on its home inspect gives clan ${target.id} civ ${k2.civ}, freed ${k2.freed}`);
     const p2 = await cmd('select', `#${target.id}`);
     need(/^Red \(yours\): won by your army on turn \d+$/.test(line(p2, 'Civ') ?? '') && line(p2, 'Freed') == null, `AC2: the panel: Civ "${line(p2, 'Civ')}", no Freed line`);
     const jl = await feed(`Clan ${target.id} joins Red`);

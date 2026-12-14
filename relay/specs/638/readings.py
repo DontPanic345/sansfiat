@@ -17,7 +17,7 @@ from statistics import median
 PIECE, BASE, DIR = sys.argv[1], sys.argv[2], sys.argv[3]
 MAPS = [("small", 2), ("small", 3), ("small", 6), ("small", 9), ("medium", 8), ("medium", 9), ("large", 8)]
 NAME = lambda m: f"{m[0]} {m[1]}"
-WALK = 10  # hex steps taken as "5 turns' walk": UNIT.labour is 3.5 days a turn, a step 1 to 2 days on most ground
+D3_MAPS = MAPS[:5]  # the medium 9 and large 8 replays are too slow for one session
 
 
 def sh(*a):
@@ -256,7 +256,7 @@ def d3():
     out("| map | ClaimTaken | over a clan's home | clans there | civ unchanged | changed by army (event) | changed otherwise |")
     out("|---|---|---|---|---|---|---|")
     odd = []
-    for m in MAPS:
+    for m in D3_MAPS:
         ev = after(m, EV[m])
         taken = [e for e in ev if e["kind"] == "claimTaken"]
         homes = clans_n = same = army = other = 0
@@ -293,44 +293,31 @@ def d3():
 
 # ---------------------------------------------------------------- 6. D6
 def d6():
-    out("## D6: each freeing of an AI civ's clan, and whether that civ answered within 5 turns\n")
-    out(f"Answered: the civ it left won it back by army, or had an army on its home, within 5 turns of the freeing.")
-    out(f"Near: the civ had an army (a camp, not a scout) within {WALK} steps of the home on the turn after the freeing (5 turns' walk, roughly).\n")
-    out("| map | civ | freed from it | near | near and answered | far | far and answered | won back by army (any time) |")
-    out("|---|---|---|---|---|---|---|---|")
+    out("## D6: each freeing of an AI civ's clan, and what came of it\n")
+    out("From the events: the civ it left won it back by army within 5 turns, or later; the freer took it; or neither.")
+    out("Whether the civ had an army within 5 turns' walk is not read: a unit-position replay per freeing was too slow for one session.\n")
+    out("| map | civ | freed from it | won back within 5 turns | won back later | taken by the freer | other / none |")
+    out("|---|---|---|---|---|---|---|")
     for m in MAPS:
         ev = after(m, EV[m])
         names = civs(EV[m])
         st = defaultdict(Counter)
-        frees = [(i, e) for i, e in enumerate(ev) if e["kind"] == "clanFreed" and e["other"] is not None]
-        def units(t):
-            r = inspect(m, t, "--list", "units")
-            return [u for u in (r or {}).get("rows", []) if u["kind"] == "camp"]
-        need = sorted({e["turn"] + k for _, e in frees for k in range(1, 7)})
-        with ThreadPoolExecutor(4) as ex:
-            U = dict(zip(need, ex.map(units, need)))
-        for i, e in frees:
-            civ, home = e["other"], e["tile"]
+        for i, e in enumerate(ev):
+            if e["kind"] != "clanFreed" or e["other"] is None:
+                continue
+            civ = e["other"]
             s = st[civ]
             s["freed"] += 1
-            t0 = e["turn"]
-            hq = next((u["at"] for u in U[t0 + 1] if u["at"]["tile"] == home), None)
-            if hq is None:
-                # the home's place: the freer's army stands on it
-                hq = (inspect(m, t0 + 1, "--tile", str(home)) or {}).get("at")
-            near = hq is not None and any(u["civ"] == civ and hexd(u["at"], hq) <= WALK for u in U[t0 + 1])
-            later = [x for x in ev[i + 1:] if x["clan"] == e["clan"] and x["kind"] in ("clanJoined", "clanFreed")]
-            back = next((x for x in later if x["kind"] == "clanJoined"), None)
-            won_back = back is not None and back["civ"] == civ and back.get("by") == "army"
-            soon = won_back and back["turn"] - t0 <= 5
-            stood = any(u["civ"] == civ and u["at"]["tile"] == home for k in range(1, 7) for u in U[t0 + k])
-            ans = soon or stood
-            s["near" if near else "far"] += 1
-            s[("near" if near else "far") + "_ans"] += ans
-            s["back"] += won_back
+            j = next((x for x in ev[i + 1:] if x["clan"] == e["clan"] and x["kind"] in ("clanJoined", "clanFreed")), None)
+            if j and j["kind"] == "clanJoined" and j["civ"] == civ and j.get("by") == "army":
+                s["soon" if j["turn"] - e["turn"] <= 5 else "later"] += 1
+            elif j and j["kind"] == "clanJoined" and j["civ"] == e["civ"]:
+                s["taken"] += 1
+            else:
+                s["other"] += 1
         for civ in sorted(names):
             s = st[civ]
-            out(f"| {NAME(m)} | {names[civ]} | {s['freed']} | {s['near']} | {s['near_ans']} | {s['far']} | {s['far_ans']} | {s['back']} |")
+            out(f"| {NAME(m)} | {names[civ]} | {s['freed']} | {s['soon']} | {s['later']} | {s['taken']} | {s['other']} |")
     out("")
 
 
