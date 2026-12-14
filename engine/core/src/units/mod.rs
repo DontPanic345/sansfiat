@@ -38,6 +38,7 @@ pub fn reachable_from(w: &World, from: usize) -> Vec<bool> {
     paths::flood(w, from)
 }
 
+mod ai_clans;
 pub use ai::{ai, claim_plan, outweighs, plan, post, signpost_plan, signpost_sites, Decision, Give};
 pub use camp::{zone_cap, CampState};
 pub(crate) use camp::{zone_of, zone_ok};

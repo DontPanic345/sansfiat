@@ -16,7 +16,7 @@ const out = resolve(at >= 0 ? args[at + 1] : mkdtempSync(join(tmpdir(), 'play-ar
 mkdirSync(out, { recursive: true });
 
 const TURNS = 80;
-// The people kept at the capital: enough that no rival outweighs it while the army is away.
+// The people kept at the capital: enough that no rival outweighs it while the army is away (Red also starts with a big army there, as the rival AI goes for the clan on its capital).
 const HOME = 5;
 // The forest at (-4, -1) and (-3, 0), inside the led civ's land.
 const R = 8;
@@ -30,7 +30,10 @@ const SPEC = {
   civs: [{ mark: 'A' }, { mark: 'B' }],
   people: 40,
   lead: 0,
-  armies: [{ civ: 1, at: { mark: 'E' }, people: 3 }],
+  armies: [
+    { civ: 0, at: { mark: 'A' }, people: 20 },
+    { civ: 1, at: { mark: 'E' }, people: 3 },
+  ],
   stores: [{ civ: 0, food: 400 }],
   // Grain on every tile, so a camp that marches off its line still finds food.
   food: Array.from({ length: 3 * R * (R + 1) + 1 }, (_, tile) => ({ at: { tile }, good: 1, amount: 200 })),
@@ -184,9 +187,10 @@ try {
       if (li) li.click(); })()`);
     await page.eval(frames);
     need((await page.data()).selected === `unit:${skirmish.unit}`, `a click on the skirmish selects the fight's first army ${skirmish.unit}`);
-    await selectKey(page, armyKey, skirmish.tile);
+    // The army may have drawn back from the fight since: it is found where it stands.
+    await selectKey(page, armyKey, await page.eval(`game.view().units[${army.id}].tile`));
     p = await page.panel();
-    need(p.doing?.includes('Fighting at'), `the army's panel says it is fighting ("${p.doing}")`);
+    need(p.doing?.includes('Fighting at') || p.reasons.some((r) => r.includes('retreats to')), `the army's panel says it is fighting or has drawn back ("${p.doing}")`);
     need(p.reasons.some((r) => r.includes('fought')), `the army's reasons give the fight ("${p.reasons[0] ?? 'none'}")`);
     await page.shot(join(out, 'army-fight.png'), 1);
   }

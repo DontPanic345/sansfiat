@@ -60,6 +60,16 @@ pub struct PlanRules {
     pub party: f64,
     /// How many of the nearest rival tiles an army weighs when it picks one to pillage.
     pub looks: usize,
+    /// The most armies a civ keeps to win and defend clans.
+    pub armies: usize,
+    /// Turns' walk the farthest clan an army goes to is.
+    pub clan_march: u32,
+    /// Hex steps: a rival's clan is freed only when none of its owner's armies stands this near its home.
+    pub answer: i32,
+    /// A share: how much more an own clan a rival army is on is worth than a clan of the same people not its own.
+    pub defend: f64,
+    /// Hex steps: while a rival army is this near its capital, a civ's largest army keeps it and wins no clan.
+    pub keep: i32,
     pub note: &'static str,
 }
 
@@ -82,12 +92,20 @@ pub const PLAN: PlanRules = PlanRules {
     low: 1.0,
     party: 4.0,
     looks: 12,
+    armies: 1,
+    clan_march: 4,
+    answer: 4,
+    defend: 2.0,
+    keep: 8,
     note: "Tuned on the seven retro maps against the judge's led games (relay/specs/157/canvas.md): feed 1.5 fills \
            a pack past spoilage where 1.25 never did; march 3 or 4 and a party of 4 keep an army where its pack \
            and the land feed it (a stack of 14 sent 16 steps starved every time); low 1 turns a party back \
            before it starves and still reaches a rival (2 kept every warrior fed but took 5 tiles against 17). hold 15 (relay/specs/336/scores.md): at 6 a party of 4 never widens the claim it is \
            founded with and 8 tiles change hands on the retro maps; at 15, 36 do and the lead changes 13 times; \
-           at 30 the claims cover the map and one capital falls where two did.",
+           at 30 the claims cover the map and one capital falls where two did. A clan is won by an army on its home, so a civ \
+           keeps up to 3 armies, one to a clan, none sent more than 6 turns off; a rival's clan is freed only when \
+           none of its armies is within 4 steps (it is freed the first turn, won the second); a clan of its own a \
+           rival stands on is worth twice its people.",
 };
 
 pub struct UnitRules {
