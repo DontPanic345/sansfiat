@@ -33,6 +33,12 @@ use crate::data::*;
 use crate::exchange::{Stall, UnitTrade};
 use crate::world::World;
 
+/// The tiles an army on `from` can walk to by the planner's steps (`paths::reaches`, as a list).
+pub fn reachable_from(w: &World, from: usize) -> Vec<bool> {
+    paths::flood(w, from)
+}
+
+mod ai_clans;
 pub use ai::{ai, claim_plan, outweighs, plan, post, signpost_plan, signpost_sites, Decision, Give};
 pub use camp::{zone_cap, CampState};
 pub(crate) use camp::{zone_of, zone_ok};

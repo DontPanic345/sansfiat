@@ -46,7 +46,7 @@ pub(super) fn within_march(w: &World, from: usize) -> BTreeMap<usize, f64> {
 /// The tiles reachable from `from` over the steps `path_between` takes: from `i` into a neighbour
 /// `j` when `step_cost(i, j)` is a step and `j` is walkable. `path_by` has no cost cap, so the flood
 /// reaches what the search does.
-fn flood(w: &World, from: usize) -> Vec<bool> {
+pub(super) fn flood(w: &World, from: usize) -> Vec<bool> {
     let mut seen = vec![false; w.tiles.len()];
     let mut todo = vec![from];
     seen[from] = true;

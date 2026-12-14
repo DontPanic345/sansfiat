@@ -10,7 +10,7 @@ use engine::outlook;
 use engine::Order;
 
 #[test]
-fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_brings_the_clan() {
+fn a_claim_over_a_clans_home_brings_no_clan_and_is_not_in_reach() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     // An unaligned clan three steps south of Red's capital: its first claim is the ring one step out.
@@ -25,17 +25,13 @@ fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_bring
     k.actor.people = 7.0;
     k.leaning.clear();
     w.clans.insert(id, k);
-    let to = outlook::claim_to(&w, red).expect("a claim reaches the clan");
-    assert_eq!((to.clan, to.home), (id, home));
-    assert_eq!(to.tiles.len(), 2, "two new tiles: {:?}", to.tiles);
-    assert_eq!(to.tiles.last(), Some(&home), "the path ends on the home");
-    let line = outlook::reach_line(&w, red);
-    assert!(line.starts_with("in reach: claim 2 tiles to (-5, 3) ((-5, 2), (-5, 3)): brings clan 9000"), "{line}");
-    // Pressing it: the claim the line names brings the clan.
+    // The claim over its home is accepted and brings no clan; the reach line names no claim.
     let mut tiles = w.civs[&red].claim.clone();
-    tiles.extend(&to.tiles);
-    w.order(red, Order::Claim { tiles }).expect("the named claim is accepted");
-    assert_eq!(w.clans[&id].civ, Some(red), "the clan joins at once");
+    tiles.extend([at_big(-5, 2), home]);
+    tiles.sort_unstable();
+    w.order(red, Order::Claim { tiles }).expect("the claim is accepted");
+    assert_eq!(w.clans[&id].civ, None, "a claim brings no clan");
+    assert!(!outlook::reach_line(&w, red).contains("claim"));
 }
 
 #[test]
@@ -120,5 +116,78 @@ fn the_capital_line_names_its_guard_and_the_nearest_rival_army() {
     assert!(
         line.starts_with("no army of yours on it: a rival army that ends its turn there takes it, and the game"),
         "{line}"
+    );
+}
+
+#[test]
+fn the_army_part_names_the_clan_an_army_wins_soonest_and_a_raise_when_none_can() {
+    let (mut w, ids, _) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    let free = |w: &mut engine::World, id: u32, home: usize, civ: Option<u32>| {
+        let mut k = w.clans.values().next().unwrap().clone();
+        k.id = id;
+        k.civ = civ;
+        k.actor.home = home;
+        k.actor.territory = vec![home];
+        k.actor.people = 7.0;
+        k.leaning.clear();
+        w.clans.insert(id, k);
+    };
+    free(&mut w, 9_000, at_big(0, 0), None);
+    free(&mut w, 9_001, at_big(-1, 1), Some(blue));
+    let r = outlook::reach(&w, red);
+    // The only camp holds the capital, so a raise is the order, for the clan nearest it.
+    let a = r.army_clan.expect("a clan");
+    assert_eq!((a.army, a.rival), (None, None));
+    assert!(outlook::reach_line(&w, red).contains("raise a warrior to win clan"), "{}", outlook::reach_line(&w, red));
+    // An army off the capital names the nearest clan; a rival's clan costs a step more.
+    let camp = camp_id(&w, red);
+    w.units.get_mut(&camp).unwrap().home = at_big(-2, 1);
+    let a = outlook::reach(&w, red).army_clan.expect("a clan");
+    assert_eq!((a.army, a.clan, a.rival), (Some(camp), 9_001, Some(blue)));
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains("frees Blue's clan 9001 (one more turn makes it yours)"), "{line}");
+}
+
+#[test]
+fn the_reach_player_holds_four_warriors_on_the_capital_and_sends_a_second_army_to_the_named_clan() {
+    use engine::script::Reach;
+    use engine::units::UnitKind;
+    let (mut w, ids, _) = led();
+    let red = ids[0];
+    let cap = w.civs[&red].capital;
+    let mut k = w.clans.values().next().unwrap().clone();
+    k.id = 9_000;
+    k.civ = None;
+    k.actor.home = at_big(-5, 5);
+    k.actor.territory = vec![at_big(-5, 5)];
+    k.actor.people = 7.0;
+    k.actor.store[1] = 10_000.0;
+    k.leaning.clear();
+    w.clans.insert(9_000, k);
+    for u in w.units.values_mut().filter(|u| u.civ == red && u.kind() == UnitKind::Camp) {
+        u.people = 4.0;
+    }
+    w.act(engine::Action::SetGift { food: 0.0 }).unwrap();
+    for _ in 0..30 {
+        w.civs.get_mut(&red).unwrap().actor.store[1] = 200.0;
+        Reach::orders(&mut w);
+        w.act(engine::Action::EndTurn).unwrap();
+    }
+    let armies: Vec<_> = w.units.values().filter(|u| u.civ == red && u.kind() == UnitKind::Camp).collect();
+    let holder = armies.iter().filter(|u| u.home == cap).map(|u| u.people).fold(0.0, f64::max);
+    assert!(
+        holder >= 4.0,
+        "four warriors hold the capital: {holder}; {:?}",
+        armies.iter().map(|u| (u.id, u.home, u.people)).collect::<Vec<_>>()
+    );
+    assert!(
+        w.events.iter().any(|e| e.kind == engine::events::EventKind::ClanJoined
+            && e.clan == Some(9_000)
+            && e.civ == Some(red)
+            && e.by == Some(engine::events::By::Army)),
+        "a second army raised and walked to the named clan wins it: {:?} {:?}",
+        w.events.iter().filter(|e| e.clan == Some(9_000)).map(|e| (e.turn, e.kind, e.by)).collect::<Vec<_>>(),
+        w.units.values().map(|u| (u.id, u.civ, u.home, u.people)).collect::<Vec<_>>()
     );
 }

@@ -140,3 +140,43 @@ impl Auto {
         });
     }
 }
+
+/// The Reach player: the led civ's orders for a turn, in `Phase::Main` only, through `World::act`.
+/// (1) While the army holding its capital (the largest whose `home` is the capital, ties to the
+/// lower id) has under 4 warriors, or there is none, it raises one warrior into that army, else a
+/// new army at the capital. (2) The order the Reach line's army part names (`outlook::reach`): its
+/// move or its raise. A refusal is ignored; no other order is given.
+pub struct Reach;
+
+impl Reach {
+    pub fn orders(w: &mut World) {
+        let (Phase::Main, Some(me)) = (w.phase, w.player) else { return };
+        let Some(cap) = w.civs.get(&me).map(|c| c.capital) else { return };
+        let holder = w
+            .units
+            .values()
+            .filter(|u| u.civ == me && u.kind() == units::UnitKind::Camp && u.people > 0.0 && u.home == cap)
+            .max_by(|a, b| a.people.total_cmp(&b.people).then(b.id.cmp(&a.id)))
+            .map(|u| (u.id, u.people));
+        if holder.is_none_or(|(_, p)| p < 4.0) {
+            let _ = w.act(Action::Order {
+                civ: me,
+                order: Order::Raise {
+                    n: 1,
+                    kind: units::UnitKind::Camp,
+                    fighter: Fighter::Warriors,
+                    into: holder.map(|h| h.0),
+                    at: None,
+                },
+            });
+        }
+        let Some(a) = crate::outlook::reach(w, me).army_clan else { return };
+        let order = match a.army {
+            Some(unit) => Order::Move { unit, to: a.home },
+            None => {
+                Order::Raise { n: 1, kind: units::UnitKind::Camp, fighter: Fighter::Warriors, into: None, at: None }
+            }
+        };
+        let _ = w.act(Action::Order { civ: me, order });
+    }
+}

@@ -29,6 +29,8 @@ struct GameJudged {
     idle: Scores,
     standing: Ending,
     land: Lands,
+    /// The led civ's clan motion in the game, in the control and in the idle control.
+    clans: [engine::judge_clans::ClanMotion; 3],
     player: Player,
 }
 
@@ -206,6 +208,8 @@ pub(crate) fn judge_game(args: &[String]) -> Result<(), String> {
             idle_end,
         },
         land: Lands { game: land_of(&w), control: land_of(&control) },
+        clans: [&w, &control, &idle_w]
+            .map(|x| engine::judge_clans::clan_motion(x, wt.pick()).get(&led).copied().unwrap_or_default()),
         player: Player {
             orders_per_100: if n > 0 { f64::from(player_orders) * 100.0 / f64::from(n) } else { 0.0 },
             orders_by_kind: by_kind,
@@ -256,6 +260,12 @@ fn print_game(j: &GameJudged, game: &Watch, control: &Watch) {
         rank(s.control_end.rank),
         s.idle_end.how,
         rank(s.idle_end.rank)
+    );
+    println!(
+        "clan motion, led civ (game / control / idle): {} / {} / {}",
+        j.clans[0].text(),
+        j.clans[1].text(),
+        j.clans[2].text()
     );
     let (l, c) = (&j.land.game, &j.land.control);
     println!("land (game / control): {} / {} tiles claimed", l.claimed, c.claimed);

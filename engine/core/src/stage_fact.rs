@@ -213,6 +213,11 @@ pub enum Fact {
         at: TileRef,
         civ: Option<usize>,
     },
+    /// The clan whose home is the tile was freed by the civ's army and is still unaligned.
+    ClanFreed {
+        at: TileRef,
+        civ: usize,
+    },
     ClanPeople {
         at: TileRef,
         #[serde(flatten)]
@@ -464,6 +469,10 @@ impl Reader<'_> {
                 let civ = self.opt_civ(*civ)?;
                 self.clan(at, w)?.is_some_and(|k| k.civ == civ)
             }
+            Fact::ClanFreed { at, civ } => {
+                let civ = self.civ(*civ)?;
+                self.clan(at, w)?.is_some_and(|k| k.civ.is_none() && k.freed == Some(civ))
+            }
             Fact::ClanPeople { at, cmp } => match self.clan(at, w)? {
                 Some(k) => cmp.holds(k.people)?,
                 None => false,
@@ -571,6 +580,9 @@ impl Reader<'_> {
             Fact::Besieged { civ } => format!("{} is besieged", self.civ_name(*civ, w)),
             Fact::ClanCiv { at: t, civ: Some(k) } => format!("the clan at {} is {}'s", at(t), self.civ_name(*k, w)),
             Fact::ClanCiv { at: t, civ: None } => format!("the clan at {} is unaligned", at(t)),
+            Fact::ClanFreed { at: t, civ: k } => {
+                format!("the clan at {} is unaligned, freed by {}'s army", at(t), self.civ_name(*k, w))
+            }
             Fact::ClanPeople { at: t, cmp } => format!("the clan at {} has {} people", at(t), cmp.words()),
             Fact::ClanHarvested { at: t } => format!("the clan at {} harvested", at(t)),
             Fact::Events { kind, civ, other, at: t, clan, amount, this_turn, cmp } => {

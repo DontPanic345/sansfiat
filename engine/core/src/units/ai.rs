@@ -5,6 +5,7 @@
 //! them; the automatic player's (`script::Auto`) is `World::act`, logged as a player's are. The
 //! planner has no order the player lacks.
 
+use super::ai_clans;
 use super::line::{line_by, path_between, ring, store_of, turns};
 use super::paths::{path_cached, reaches, within_march, Paths};
 use super::{camp, cut_off, givers_at, pack_cap, room, zone_cap, zone_of, zone_ok, UnitKind, EPS};
@@ -298,7 +299,8 @@ fn muster(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
         }
     }
     let people: f64 = w.clans.values().filter(|k| k.civ == Some(civ)).map(|k| k.people).sum();
-    let armed = army.map_or(0.0, |a| a.1);
+    let armed = armed(w, civ);
+    let more = army.is_some() && ai_clans::unserved(w, civ, paths);
     // A rival within a pack's march of a store, or on its land, is worth a full army; else a party.
     let marches: Vec<_> = stores.iter().map(|&s| (s, within_march(w, s))).collect();
     let near =
@@ -312,8 +314,8 @@ fn muster(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
     if armed + 1.0 > cap + EPS {
         return;
     }
-    let into = army.map(|a| a.0).filter(|&id| !cut_off(w, id));
-    if army.is_some() && into.is_none() {
+    let into = army.map(|a| a.0).filter(|&id| !cut_off(w, id)).filter(|_| !more);
+    if army.is_some() && into.is_none() && !more {
         return;
     }
     let capital = c.capital;
@@ -490,7 +492,7 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         return go(w, give, home, "it no longer outweighs the capital: it pulls back".to_string());
     }
 
-    // 4. Hurt the nearest rival.
+    // 4. Hurt the nearest rival's army, win or defend a clan, then take the rival's land.
     if people + EPS >= PLAN.raid {
         let abroad: Vec<u32> = w
             .units
@@ -506,6 +508,12 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
                 return go(w, give, t, format!("marches to {} to stand across a rival army's line", w.at(t)));
             }
         }
+        if let Some(g) = ai_clans::goal(w, civ, id, strength, paths) {
+            if !packed && home_ground && dest != Some(g.home) {
+                return fill(w, give);
+            }
+            return go(w, give, g.home, g.note);
+        }
         if ground.is_some_and(|c| c != civ) && dest.is_none() && w.tiles[here].fallow == 0 {
             if room(&w.units[&id]) > EPS {
                 let _ = give(w, civ, Decision::Order(Order::Pillage { unit: id }));
@@ -517,6 +525,15 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
                 return fill(w, give);
             }
             return go(w, give, t, format!("marches to {} to take a rival's land", w.at(t)));
+        }
+    }
+
+    if people + EPS < PLAN.raid {
+        if let Some(g) = ai_clans::goal(w, civ, id, strength, paths) {
+            if !packed && home_ground && dest != Some(g.home) {
+                return fill(w, give);
+            }
+            return go(w, give, g.home, g.note);
         }
     }
 
