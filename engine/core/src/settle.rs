@@ -297,7 +297,6 @@ pub fn found(w: &mut World, civ: u32, tile: usize, clan: u32) -> u32 {
     w.note(civ, format!("clan {clan} settled at its signpost at {at}: a settlement is founded"));
     w.note(clan, format!("founded {name}'s settlement at {at}: it settled at the signpost"));
     w.note(id, format!("founded by clan {clan} of {name}"));
-    crate::leaning::land(w, false);
     id
 }
 

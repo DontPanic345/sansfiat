@@ -2,7 +2,7 @@
 //! and settlements, and the rivals' settlements. Every number is read off the world.
 
 use engine::market::total;
-use engine::{claim, outlook, settle, World};
+use engine::{settle, World};
 
 use crate::view::{tile, tiles};
 
@@ -79,30 +79,11 @@ pub(crate) fn settle_lines(w: &World, me: u32) -> String {
 pub(crate) fn claim_orders(w: &World, me: u32) -> String {
     let c = &w.civs[&me];
     let ids = |list: &[usize]| list.iter().map(|t| t.to_string()).collect::<Vec<_>>().join(",");
-    let homes_held = w.clans.values().any(|k| k.civ == Some(me) && claim::tile_civ(w, k.home) == Some(me));
-    let clans = if homes_held {
-        "; a tile you leave out is dropped, and a clan whose home is on it is no longer yours"
-    } else {
-        "; a tile you leave out is dropped"
-    };
-    let mut out = format!(
+    let clans = "; a tile you leave out is dropped";
+    let out = format!(
         "  {{\"type\":\"claim\",\"tiles\":[{}]}}  sets your land to exactly the tiles you list, with your capital and settlements: these are your {} tiles{clans}\n",
         ids(&c.claim),
         c.claim.len()
     );
-    if let Some(to) = outlook::reach(w, me).claim {
-        let mut all = c.claim.clone();
-        all.extend(&to.tiles);
-        all.sort_unstable();
-        all.dedup();
-        let (n, unit) = if to.tiles.len() == 1 { (1, "tile") } else { (to.tiles.len(), "tiles") };
-        let more = if to.clans > 1 { format!(" and {} more", to.clans - 1) } else { String::new() };
-        out += &format!(
-            "  {{\"type\":\"claim\",\"tiles\":[{}]}}  the claim in reach: adds {n} {unit}, {}, and brings clan {}{more}\n",
-            ids(&all),
-            tiles(w, &to.tiles),
-            to.clan
-        );
-    }
     out
 }

@@ -16,13 +16,13 @@ fn sweep_judge_json_has_the_claim_groups_and_keys() {
     assert_eq!(maps.len(), 7, "the retro maps");
     for m in maps {
         assert!(m["no_claims"]["doubt"]["lead_changes"].is_u64(), "{m}");
-        assert!(m["standing"]["on_land_200"].is_f64() || m["standing"]["on_land_200"].is_null(), "{m}");
+        assert!(m["standing"].get("on_land_200").is_none(), "Standing has no land part: {m}");
         assert!(m["motion"]["clans_left"].is_u64() && m["motion"]["claim_taken"].is_u64(), "{m}");
         let civs = m["land"]["civs_200"].as_array().expect("land per civ at +200");
         assert!(civs.iter().all(|c| c["claimed"].is_u64() && c["held"].is_u64() && c["guard"].is_f64()), "{m}");
         let solo = m["solo"].as_array().expect("the solo runs, with --solo");
         assert_eq!(solo.len(), 3, "one solo run per civ");
-        assert!(solo.iter().all(|s| s["gain"].is_f64() && s["clans"].is_f64() && s["land"].is_f64()), "{m}");
+        assert!(solo.iter().all(|s| s["gain"].is_f64() && s["clans"].is_f64() && s.get("land").is_none()), "{m}");
         assert!(m["end"]["early"].is_boolean() && m["end"]["capitals_fallen"].is_u64(), "{m}");
         assert!(m["end"]["ranks"].is_object() && m["no_fight"]["end"]["over"]["why"].is_string(), "{m}");
         assert!(m["no_fight"]["end"]["over"]["turn"].is_u64(), "{m}");
@@ -32,7 +32,7 @@ fn sweep_judge_json_has_the_claim_groups_and_keys() {
     assert!(t["doubt"]["no_claims_lead_changes"].is_u64(), "{t}");
     assert!(t["motion"]["clans_joined"].is_u64(), "{t}");
     assert!(t["land"]["claimed_200"].is_f64() && t["land"]["guard_200"].is_f64(), "{t}");
-    assert!(t["standing"]["on_land_200"].is_f64(), "{t}");
+    assert!(t["standing"].get("on_land_200").is_none(), "{t}");
     assert!(t["economy"]["store_mean"].is_f64() && t["economy"]["levy_per_turn"].is_f64(), "{t}");
     assert!(t["economy"]["turns_at_pack"].is_f64() && t["economy"]["largest_army"].is_f64(), "{t}");
     assert_eq!(t["health"]["panics"], 0, "{t}");

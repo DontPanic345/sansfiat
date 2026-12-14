@@ -93,7 +93,6 @@ pub(crate) struct TotalLand {
 pub(crate) struct TotalStanding {
     pub(crate) top_200: f64,
     pub(crate) aligned_200: f64,
-    pub(crate) on_land_200: f64,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -162,14 +161,13 @@ pub(crate) fn total_economy(maps: &[MapJudged]) -> TotalEconomy {
     }
 }
 
-/// The solo gains over every civ of every map: the mean gain and its two parts, and the civs whose
+/// The solo gains over every civ of every map: the mean gain and its clans part, and the civs whose
 /// gain is above `JUDGE.solo_above`.
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct TotalSolo {
     pub(crate) civs: usize,
     pub(crate) gain: f64,
     pub(crate) clans: f64,
-    pub(crate) land: f64,
     pub(crate) above: u32,
 }
 
@@ -245,7 +243,6 @@ pub(crate) fn total_solo(maps: &[MapJudged]) -> Option<TotalSolo> {
         civs: gains.len(),
         gain: mean(&gains.iter().map(|g| g.gain).collect::<Vec<_>>()),
         clans: mean(&gains.iter().map(|g| g.clans).collect::<Vec<_>>()),
-        land: mean(&gains.iter().map(|g| g.land).collect::<Vec<_>>()),
         above: gains.iter().filter(|g| g.gain > JUDGE.solo_above).count() as u32,
     })
 }
