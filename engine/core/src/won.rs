@@ -59,3 +59,34 @@ fn free(w: &mut World, id: u32, from: u32, by: u32) {
     w.note(from, format!("clan {id} was freed from it by {new}'s army at {at}"));
     w.note(by, format!("its army freed {old}'s clan {id} at {at}: one more turn makes it its own"));
 }
+
+/// How clan `id` came to its civ, read from its last `ClanJoined` for that civ: the turn and the
+/// reason. `None` when it has no join since the pick: it was its civ's at founding.
+pub fn joined(w: &World, id: u32) -> Option<(u32, By)> {
+    let civ = w.clans.get(&id)?.civ?;
+    w.events
+        .iter()
+        .rev()
+        .find(|e| e.kind == EventKind::ClanJoined && e.clan == Some(id) && e.civ == Some(civ))
+        .and_then(|e| e.by.map(|b| (e.turn, b)))
+}
+
+/// The turn civ's army freed clan `id`, from its last `ClanFreed`.
+pub fn freed_on(w: &World, id: u32) -> Option<u32> {
+    w.events.iter().rev().find(|e| e.kind == EventKind::ClanFreed && e.clan == Some(id)).map(|e| e.turn)
+}
+
+/// A clan's civ and why, in words for the led civ `me`: "yours: won by your army on turn 290",
+/// "Blue's: won by gifts on turn 12", "yours since founding", "unaligned".
+pub fn whose(w: &World, id: u32, me: u32) -> String {
+    let Some(k) = w.clans.get(&id) else { return String::new() };
+    let Some(civ) = k.civ else { return "unaligned".to_string() };
+    let who = if civ == me { "yours".to_string() } else { format!("{}'s", w.civs[&civ].name) };
+    let own = if civ == me { "your".to_string() } else { format!("{}'s", w.civs[&civ].name) };
+    match joined(w, id) {
+        Some((turn, By::Army)) => format!("{who}: won by {own} army on turn {turn}"),
+        Some((turn, By::Gift)) => format!("{who}: won by gifts on turn {turn}"),
+        Some((turn, By::Trade)) => format!("{who}: won by trade on turn {turn}"),
+        None => format!("{who} since founding"),
+    }
+}

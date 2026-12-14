@@ -35,6 +35,11 @@ pub(super) fn reaches(w: &World, paths: &mut Paths, from: usize, to: usize) -> b
     to == from || paths.reach.entry(from).or_insert_with(|| flood(w, from))[to]
 }
 
+/// Every tile reachable by land from `from` over the steps `path_between` takes (a flood fill).
+pub fn walkable_from(w: &World, from: usize) -> Vec<bool> {
+    flood(w, from)
+}
+
 /// The tiles a march of `PLAN.march` turns from `from` can reach, with their cost. `turns` walks at
 /// most `UNIT.labour` of step cost a turn, so a tile past this bound is past the march. The slack
 /// keeps float rounding from dropping one at the edge.

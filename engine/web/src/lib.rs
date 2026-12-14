@@ -1,6 +1,7 @@
 use engine::data::{
     ARMS, CIV, FIELD, FIGHT, FIGHTERS, LEANING, NOTES, PREGAME, SETTLE, SETTLING, SIZES, TENDING, TRAIL, UNIT,
 };
+use engine::events::EventKind;
 use engine::inspect;
 use engine::map::Tile;
 use engine::over::{self, Why};
@@ -129,7 +130,9 @@ impl Sim {
     /// clan in `clans` carries `leaning` (civ id to leaning; empty for a clan with a civ), `routes`
     /// (its festival route: `[{to, path, cost}]`, the path from home, so its walk is home then the path),
     /// `levied` (the food it paid in levy this turn, null when it paid none), `land` (the civ whose land
-    /// its home is on, or null), `fields` (its share of its days on fields) and `plots` (`[[tile, days, grain]]`, its field tiles
+    /// its home is on, or null), `freed` (the civ whose army freed it, while it is unaligned), `freed_on` and
+    /// `freed_from` (the turn and the civ it was freed from), `reason` (`army`, `gift`, `trade` or `founding`: why
+    /// it is its civ's, null for none) and `since` (the turn it joined), `fields` (its share of its days on fields) and `plots` (`[[tile, days, grain]]`, its field tiles
     /// this turn, from `fields::plots`).
     /// `markets` is `{id: market}`, each market with `clans` (the clans whose festival it is).
     /// `rules()` gives `join`, the leaning a clan joins a civ at, for the tints. `units` is the camps,
@@ -299,11 +302,38 @@ impl Sim {
         let standing: Vec<(u32, &BTreeMap<u32, f64>)> =
             w.standing.iter().enumerate().map(|(k, s)| (picked + k as u32, s)).collect();
         let clan_civ: Vec<(u32, u32)> = w.clans.values().filter_map(|c| c.civ.map(|civ| (c.id, civ))).collect();
+        // Each clan's last join and last freeing, from the events.
+        let mut joins: BTreeMap<u32, (u32, Option<engine::events::By>, Option<u32>)> = BTreeMap::new();
+        let mut frees: BTreeMap<u32, (u32, Option<u32>)> = BTreeMap::new();
+        for e in &w.events {
+            let Some(id) = e.clan else { continue };
+            match e.kind {
+                EventKind::ClanJoined => {
+                    joins.insert(id, (e.turn, e.by, e.civ));
+                }
+                EventKind::ClanFreed => {
+                    frees.insert(id, (e.turn, e.other));
+                }
+                _ => {}
+            }
+        }
         let clans: BTreeMap<u32, serde_json::Value> = w
             .clans
             .values()
             .map(|k| {
                 let mut row = serde_json::to_value(k).unwrap();
+                // Why the clan is its civ's (`army`, `gift`, `trade`, or `founding`), and since when;
+                // for a freed clan, the turn it was freed and the civ it was freed from.
+                let join = joins.get(&k.id).filter(|j| j.2 == k.civ && k.civ.is_some());
+                row["reason"] = match (k.civ, join.and_then(|j| j.1)) {
+                    (None, _) => serde_json::Value::Null,
+                    (_, Some(by)) => serde_json::to_value(by).unwrap(),
+                    (_, None) => "founding".into(),
+                };
+                row["since"] = join.map(|j| j.0).into();
+                let free = frees.get(&k.id).filter(|_| k.freed.is_some() && k.civ.is_none());
+                row["freed_on"] = free.map(|f| f.0).into();
+                row["freed_from"] = free.and_then(|f| f.1).into();
                 row["fields"] = k.fields.into();
                 row["plots"] = serde_json::to_value(fields::plots(w, k)).unwrap();
                 row["levied"] = w.levied.get(&k.id).copied().into();

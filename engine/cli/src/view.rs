@@ -6,7 +6,8 @@ use engine::data::{ARMS, GOOD, KEEPING, N};
 use engine::market::total;
 use engine::over::{self, Why};
 use engine::units::{self, Unit, UnitKind};
-use engine::{civs, claim, fields, markets, settle, stats, towns, Action, Clan, Event, Order, Phase, World, GOODS};
+use engine::events::EventKind;
+use engine::{civs, claim, fields, markets, settle, stats, towns, won, Action, Clan, Event, Order, Phase, World, GOODS};
 
 use crate::view_land::{claim_lines, claim_orders, settle_lines};
 
@@ -64,6 +65,27 @@ fn about(w: &World, me: u32, e: &Event) -> bool {
     e.civ == Some(me)
         || e.unit.is_some_and(|u| w.units.get(&u).is_some_and(|x| x.civ == me))
         || e.clan.is_some_and(|k| w.clans.get(&k).is_some_and(|c| c.civ == Some(me)))
+        || (e.kind == EventKind::ClanFreed && e.other == Some(me))
+}
+
+/// What a freed clan's line says to the led civ `me`: "freed by you on turn N: …" when its army
+/// freed it, "freed from you by Blue on turn N: …" when a rival's did it to one of its clans, and
+/// nothing for a clan nobody freed or one that did not concern `me`.
+fn freed_text(w: &World, k: &Clan, me: u32) -> Option<String> {
+    let by = k.freed.filter(|_| k.civ.is_none())?;
+    let turn = won::freed_on(w, k.id)?;
+    if by == me {
+        return Some(format!(
+            "freed by you on turn {turn}: an army of yours ending a turn on its home makes it yours"
+        ));
+    }
+    let from = w.events.iter().rev().find(|e| e.kind == EventKind::ClanFreed && e.clan == Some(k.id))?.other;
+    (from == Some(me)).then(|| {
+        format!(
+            "freed from you by {} on turn {turn}: your army there wins it back",
+            w.civs.get(&by).map_or("a rival", |c| c.name.as_str())
+        )
+    })
 }
 
 /// The view of the world for the led civ, the feed being the events from index `since` on. A
@@ -144,11 +166,10 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     let mut clans: Vec<&Clan> = w.clans.values().filter(|k| k.civ == Some(me)).collect();
     clans.sort_by(|a, b| b.people.total_cmp(&a.people).then(a.id.cmp(&b.id)));
     let people: f64 = clans.iter().map(|k| k.people).sum();
-    let on_land = clans.iter().filter(|k| claim::tile_civ(w, k.home) == Some(me)).count();
     let levy = clans.iter().filter_map(|k| w.levied.get(&k.id)).fold(0.0, |a, p| a + p);
     let l = engine::settling::living(w, me);
     out += &format!(
-        "clans: {} with {people:.1} people, {on_land} with their home on your land; they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
+        "clans: {} with {people:.1} people; they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
         clans.len(),
         l.gathering,
         l.farming,
@@ -160,15 +181,15 @@ pub(crate) fn text(w: &World, since: usize) -> String {
         SETTLING.gathers * 100.0
     );
     for k in clans.iter().take(CLANS_NAMED) {
-        let home = if claim::tile_civ(w, k.home) == Some(me) { "on your land" } else { "off your land" };
         out += &format!(
-            "  clan {} at {}: {:.1} people, {}, fed {:.2}{}, {home}, {}\n",
+            "  clan {} at {}: {:.1} people, {}, fed {:.2}{}, {}, {}\n",
             k.id,
             tile(w, k.home),
             k.people,
             if k.settled { "settled" } else { "gathering" },
             k.fed_ratio,
             fields_text(w, k),
+            won::whose(w, k.id, me),
             levy_text(w, k)
         );
     }
@@ -197,8 +218,9 @@ pub(crate) fn text(w: &World, since: usize) -> String {
             Some(m) => format!("trades at market {m}, so your gift doesn't reach it"),
             None => "trades at no market, so your gift doesn't reach it".to_string(),
         };
+        let freed = freed_text(w, k, me).map_or(String::new(), |t| format!("; {t}"));
         out += &format!(
-            "  clan {id} at {}, {:.1} people{}: {}; {trades}\n",
+            "  clan {id} at {}, {:.1} people{}: {}; {trades}{freed}\n",
             tile(w, k.home),
             k.people,
             fields_text(w, k),
@@ -207,6 +229,13 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     }
     if loose.len() > REACH_NAMED {
         out += &format!("  and {} more\n", loose.len() - REACH_NAMED);
+    }
+    // The clans freed by or from the led civ that its market does not reach.
+    let named: Vec<u32> = loose.iter().take(REACH_NAMED).map(|&(_, id)| id).collect();
+    for k in w.clans.values().filter(|k| k.civ.is_none() && !named.contains(&k.id)) {
+        if let Some(text) = freed_text(w, k, me) {
+            out += &format!("  clan {} at {}, {:.1} people: {text}\n", k.id, tile(w, k.home), k.people);
+        }
     }
 
     let capitals: Vec<String> = w.civs.values().map(|c| format!("civ {} {}", c.id, tile(w, c.capital))).collect();
