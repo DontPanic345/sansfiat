@@ -33,6 +33,7 @@ const SKIRMISH: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 80 };
 const STACK: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 80 };
 const SURRENDER: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 60 };
 const CONQUEST: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 0 };
+const REACH: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 0 };
 
 /// A story in progress: the world, the civ it leads and the nearest rival by path.
 struct Story {
@@ -261,7 +262,9 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
         "stack" => (&STACK, stack),
         "surrender" => (&SURRENDER, surrender),
         "conquest" => (&CONQUEST, conquest),
-        _ => return Err(format!("unknown story {name}: skirmish, stack, surrender or conquest\n{USAGE}")),
+        "reach" => (&REACH, reach),
+        "auto" => (&REACH, auto),
+        _ => return Err(format!("unknown story {name}: skirmish, stack, surrender, conquest, reach or auto\n{USAGE}")),
     };
     let (mut seed, mut radius, mut civ, mut turns, mut save) =
         (plan.seed, size(plan.size)?, plan.civ, plan.turns, None);
@@ -290,7 +293,9 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
     let mut w = to_pick(Config { seed, radius, fight, ..Config::default() });
     let me = civ_id(&w, civ)?;
     w.act(Action::ChooseCiv { civ: Some(me) })?;
-    w.act(Action::SetGift { food: 0.0 })?;
+    if !matches!(name, "reach" | "auto") {
+        w.act(Action::SetGift { food: 0.0 })?;
+    }
     let cap = w.civs[&me].capital;
     let rival = civs::alive(&w)
         .filter(|c| c.id != me)
@@ -475,3 +480,16 @@ fn conquest(s: &mut Story) {
 const CONQUEST_WANT: u32 = 4;
 const CONQUEST_BY: u32 = 80;
 const CONQUEST_KEEP: f64 = 60.0;
+
+/// **reach.** The led civ is played by `script::Reach`, the judge's Reach control: it keeps four warriors
+/// on its capital and sends its other army (or raises a warrior) at the clan the Reach line names. It
+/// gives no gift, keep or other order, so the story leaves the gift at its default.
+fn reach(s: &mut Story) {
+    engine::script::Reach::orders(&mut s.w);
+}
+
+/// **auto.** The led civ is played by `script::Auto`, the planner through the player's door: the AI-led
+/// control beside the Reach player, with the gift left to the planner.
+fn auto(s: &mut Story) {
+    engine::script::Auto::orders(&mut s.w);
+}

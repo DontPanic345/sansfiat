@@ -102,7 +102,7 @@ fn a_first_claim_takes_in_the_ring_of_a_clan_near_the_capital() {
 }
 
 #[test]
-fn a_clan_on_the_civs_land_is_its_own_and_pays_the_levy_at_its_market_and_one_off_it_does_not() {
+fn a_clan_of_the_civ_pays_the_levy_at_its_market_and_an_unaligned_one_does_not() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     let mid = w.civs[&red].market;
@@ -115,30 +115,31 @@ fn a_clan_on_the_civs_land_is_its_own_and_pays_the_levy_at_its_market_and_one_of
         c.basket = [1.0; N];
     }
     w.civs.get_mut(&red).unwrap().store = [0.0; N];
-    engine::leaning::land(&mut w, false);
+    w.clans.get_mut(&on).unwrap().civ = Some(red);
     assert_eq!((w.clans[&on].civ, w.clans[&off].civ), (Some(red), None));
     levy(&mut w, mid);
-    assert!((total(&w.civs[&red].store) - CIV.levy * 5.0).abs() < 1e-9, "the land's clan paid");
+    assert!((total(&w.civs[&red].store) - CIV.levy * 5.0).abs() < 1e-9, "the civ's clan paid");
     assert!((w.levied[&on] - CIV.levy * 5.0).abs() < 1e-9, "and what it paid is kept for the views");
-    assert_eq!(w.clans[&off].basket, [1.0; N], "the stranger off the land paid nothing");
+    assert_eq!(w.clans[&off].basket, [1.0; N], "the unaligned clan paid nothing");
 }
 
 #[test]
-fn raising_an_army_leaves_standing_as_it_was_and_an_unaligned_clan_on_the_land_counts_toward_it() {
+fn raising_an_army_leaves_standing_as_it_was_and_an_unaligned_clan_on_the_land_adds_nothing() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     let before = standing(&w)[&red];
     w.order(red, Order::Raise { n: 1, kind: UnitKind::Camp, fighter: Default::default(), into: None, at: None })
         .unwrap();
     assert!((standing(&w)[&red] - before).abs() < 1e-12, "raising moves nobody between civs");
-    // An unaligned clan on Red's land: its people count for Red.
+    // An unaligned clan on Red's land counts for nobody: Red's part is its clans and units over the
+    // people of every clan and unit, which the clan joins only as one of the people in the world.
     hold_land(&mut w, red, &[at_big(-4, 0)]);
     let k = put(&mut w, &[at_big(-4, 0)], 4.0);
-    let on_land = standing(&w)[&red];
+    let parts = engine::stats::standing_parts(&w);
     let (mut mine, mut all) = (0.0, 0.0);
     for c in w.clans.values() {
         all += c.people;
-        if c.civ == Some(red) || (c.civ.is_none() && claim::tile_civ(&w, c.home) == Some(red)) {
+        if c.civ == Some(red) {
             mine += c.people;
         }
     }
@@ -148,7 +149,9 @@ fn raising_an_army_leaves_standing_as_it_was_and_an_unaligned_clan_on_the_land_c
             mine += u.people;
         }
     }
-    assert!((on_land - mine / all).abs() < 1e-12, "the unaligned clan counts: {on_land} vs {}", mine / all);
+    assert!((parts[&red].clans - mine / all).abs() < 1e-12, "aligned clans and units only: {}", parts[&red].clans);
+    assert_eq!(standing(&w)[&red], parts[&red].clans, "Standing is that part");
+    assert!(standing(&w)[&red] < before, "the unaligned clan's people are in the world and in nobody's Standing");
     assert!(w.clans[&k].civ.is_none());
 }
 

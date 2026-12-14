@@ -60,6 +60,25 @@ pub struct PlanRules {
     pub party: f64,
     /// How many of the nearest rival tiles an army weighs when it picks one to pillage.
     pub looks: usize,
+    /// The most parties (armies besides the one that holds the capital) a civ keeps to win clans.
+    pub parties: usize,
+    /// People a turn: the least an errand to a clan's home is worth (its people over the turns it walks
+    /// and waits).
+    pub worth: f64,
+    /// Hex steps: a rival's clan is freed only when no rival army that outweighs the party stands within
+    /// this many of its home, for a rival that can't be on it by the second turn doesn't answer.
+    pub answer: i32,
+    /// How many times a clan's people count when the clan is the civ's own and a rival threatens it.
+    pub defend: f64,
+    /// How many times an errand's worth counts when the army already goes to that home, so it isn't
+    /// dropped for a clan a little nearer.
+    pub stick: f64,
+    /// Hex steps from its capital: the army that holds the capital goes no farther than this to win a
+    /// clan, though it goes to defend one anywhere.
+    pub sortie: i32,
+    /// Hex steps from its capital: a rival army this near is a threat to hold the capital against, and
+    /// the army that holds it wins no clan while one is.
+    pub guard: i32,
     pub note: &'static str,
 }
 
@@ -82,12 +101,30 @@ pub const PLAN: PlanRules = PlanRules {
     low: 1.0,
     party: 4.0,
     looks: 12,
+    parties: 3,
+    worth: 0.3,
+    answer: 6,
+    defend: 2.0,
+    stick: 1.3,
+    sortie: 6,
+    guard: 9,
     note: "Tuned on the seven retro maps against the judge's led games (relay/specs/157/canvas.md): feed 1.5 fills \
            a pack past spoilage where 1.25 never did; march 3 or 4 and a party of 4 keep an army where its pack \
            and the land feed it (a stack of 14 sent 16 steps starved every time); low 1 turns a party back \
            before it starves and still reaches a rival (2 kept every warrior fed but took 5 tiles against 17). hold 15 (relay/specs/336/scores.md): at 6 a party of 4 never widens the claim it is \
            founded with and 8 tiles change hands on the retro maps; at 15, 36 do and the lead changes 13 times; \
-           at 30 the claims cover the map and one capital falls where two did.",
+           at 30 the claims cover the map and one capital falls where two did. The clan numbers \
+           (relay/specs/638/canvas.md, read on the seven retro maps and the led games): a clan is won by \
+           an army alone on its home, and a lone warrior does it, so parties of one are raised, 3 at most \
+           (1 won 24.0 of Standing on average over 15 led games, 2 won 22.3, 4 won 25.9: no more than the \
+           noise, and a civ's people are better in its clans than under arms); a party walks as far as its \
+           pack less `low` turns carries it, because a trek past it ends in hunger and an errand that wins \
+           nothing; worth 0.3 people a turn drops the clan too far for its size; answer 6 is the two turns \
+           a rival's clan takes to win, at three tiles a turn; defend 2 puts a clan a rival is on above one \
+           that is only near; stick 1.3 keeps an army to the home it goes to. guard 9, three turns' march: at \
+           6 a rival party walked onto an empty capital on small 2 and small 3 (the army that holds the \
+           capital was out on a clan, 4 to 6 steps away, when it came); sortie 6 keeps the army that \
+           holds the capital within two turns of it.",
 };
 
 pub struct UnitRules {

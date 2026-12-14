@@ -13,6 +13,7 @@
 //! the queries and the `units` step are here.
 
 mod ai;
+mod ai_clans;
 mod camp;
 pub mod fight;
 mod forage;
@@ -33,13 +34,15 @@ use crate::data::*;
 use crate::exchange::{Stall, UnitTrade};
 use crate::world::World;
 
-pub use ai::{ai, claim_plan, outweighs, plan, post, signpost_plan, signpost_sites, Decision, Give};
+pub use ai::{ai, outweighs, plan, post, signpost_plan, signpost_sites, Decision, Give};
+pub use ai_clans::claim_plan;
 pub use camp::{zone_cap, CampState};
 pub(crate) use camp::{zone_of, zone_ok};
 pub use line::{
     cut_at, cut_by_rival, cut_off, line, line_from, past_reach, path_between, ring, ring_capital, route, store_choice,
     store_line, store_of, turns,
 };
+pub use paths::walkable_from;
 pub use scout::{doing_text, pack_turns, shut, store_walk, Doing, ScoutState};
 pub use search::{route_plan, search_view, Plan, SearchView};
 

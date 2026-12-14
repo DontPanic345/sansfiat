@@ -3,10 +3,11 @@
 
 use engine::data::{Fighter, CIV, FIGHT, LEANING, SETTLE, SETTLING, UNIT};
 use engine::data::{ARMS, GOOD, KEEPING, N};
+use engine::events::EventKind;
 use engine::market::total;
 use engine::over::{self, Why};
 use engine::units::{self, Unit, UnitKind};
-use engine::{civs, claim, fields, markets, settle, stats, towns, Action, Clan, Event, Order, Phase, World, GOODS};
+use engine::{civs, fields, markets, settle, stats, towns, won, Action, Clan, Event, Order, Phase, World, GOODS};
 
 use crate::view_land::{claim_lines, claim_orders, settle_lines};
 
@@ -64,6 +65,25 @@ fn about(w: &World, me: u32, e: &Event) -> bool {
     e.civ == Some(me)
         || e.unit.is_some_and(|u| w.units.get(&u).is_some_and(|x| x.civ == me))
         || e.clan.is_some_and(|k| w.clans.get(&k).is_some_and(|c| c.civ == Some(me)))
+        || (e.kind == EventKind::ClanFreed && e.other == Some(me))
+}
+
+/// What a freed clan's line says to the led civ `me`: "freed by you on turn N: …" when its army
+/// freed it, "freed from you by Blue on turn N: …" when a rival's did it to one of its clans, and
+/// nothing for a clan nobody freed or one that did not concern `me`.
+fn freed_text(w: &World, k: &Clan, me: u32) -> Option<String> {
+    let by = k.freed.filter(|_| k.civ.is_none())?;
+    let turn = won::freed_on(w, k.id)?;
+    if by == me {
+        return Some(format!("freed by you on turn {turn}: an army of yours ending a turn on its home makes it yours"));
+    }
+    let from = w.events.iter().rev().find(|e| e.kind == EventKind::ClanFreed && e.clan == Some(k.id))?.other;
+    (from == Some(me)).then(|| {
+        format!(
+            "freed from you by {} on turn {turn}: your army there wins it back",
+            w.civs.get(&by).map_or("a rival", |c| c.name.as_str())
+        )
+    })
 }
 
 /// The view of the world for the led civ, the feed being the events from index `since` on. A
@@ -144,11 +164,10 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     let mut clans: Vec<&Clan> = w.clans.values().filter(|k| k.civ == Some(me)).collect();
     clans.sort_by(|a, b| b.people.total_cmp(&a.people).then(a.id.cmp(&b.id)));
     let people: f64 = clans.iter().map(|k| k.people).sum();
-    let on_land = clans.iter().filter(|k| claim::tile_civ(w, k.home) == Some(me)).count();
     let levy = clans.iter().filter_map(|k| w.levied.get(&k.id)).fold(0.0, |a, p| a + p);
     let l = engine::settling::living(w, me);
     out += &format!(
-        "clans: {} with {people:.1} people, {on_land} with their home on your land (a home on your land makes a clan yours); they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
+        "clans: {} with {people:.1} people; they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
         clans.len(),
         l.gathering,
         l.farming,
@@ -160,21 +179,21 @@ pub(crate) fn text(w: &World, since: usize) -> String {
         SETTLING.gathers * 100.0
     );
     for k in clans.iter().take(CLANS_NAMED) {
-        let home = if claim::tile_civ(w, k.home) == Some(me) { "on your land" } else { "off your land" };
         out += &format!(
-            "  clan {} at {}: {:.1} people, {}, fed {:.2}{}, {home}, {}\n",
+            "  clan {} at {}: {:.1} people, {}, fed {:.2}{}, {}, {}\n",
             k.id,
             tile(w, k.home),
             k.people,
             if k.settled { "settled" } else { "gathering" },
             k.fed_ratio,
             fields_text(w, k),
+            won::whose(w, k.id, me),
             levy_text(w, k)
         );
     }
 
     out += &town_lines(w, me);
-    out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}, or at once when your claim covers their home; a gift reaches only those that trade there):\n", LEANING.join);
+    out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}; a gift reaches only those that trade there):\n", LEANING.join);
     let reach = w.markets.get(&c.market).map(|m| markets::in_reach(w, m.tile).0).unwrap_or_default();
     let mut loose: Vec<(f64, u32)> = reach
         .iter()
@@ -197,8 +216,9 @@ pub(crate) fn text(w: &World, since: usize) -> String {
             Some(m) => format!("trades at market {m}, so your gift doesn't reach it"),
             None => "trades at no market, so your gift doesn't reach it".to_string(),
         };
+        let freed = freed_text(w, k, me).map_or(String::new(), |t| format!("; {t}"));
         out += &format!(
-            "  clan {id} at {}, {:.1} people{}: {}; {trades}\n",
+            "  clan {id} at {}, {:.1} people{}: {}; {trades}{freed}\n",
             tile(w, k.home),
             k.people,
             fields_text(w, k),
@@ -207,6 +227,13 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     }
     if loose.len() > REACH_NAMED {
         out += &format!("  and {} more\n", loose.len() - REACH_NAMED);
+    }
+    // The clans freed by or from the led civ that its market does not reach.
+    let named: Vec<u32> = loose.iter().take(REACH_NAMED).map(|&(_, id)| id).collect();
+    for k in w.clans.values().filter(|k| k.civ.is_none() && !named.contains(&k.id)) {
+        if let Some(text) = freed_text(w, k, me) {
+            out += &format!("  clan {} at {}, {:.1} people: {text}\n", k.id, tile(w, k.home), k.people);
+        }
     }
 
     let capitals: Vec<String> = w.civs.values().map(|c| format!("civ {} {}", c.id, tile(w, c.capital))).collect();
@@ -526,6 +553,7 @@ fn legal(w: &World, me: u32) -> String {
 #[cfg(test)]
 mod tests {
     use engine::clans::new_clan;
+    use engine::events::{By, Event, EventKind};
     use engine::hex::Hex;
     use engine::homes;
     use engine::map::index;
@@ -569,5 +597,52 @@ mod tests {
         assert!(line.contains("at its settlement at (-1, 0), no limit"), "{line}");
         assert!(!line.contains("at its store"), "{line}");
         assert!(line.contains("draws on its settlement at (-1, 0)"), "{line}");
+    }
+
+    /// A clan the led civ freed says so in the unaligned list; one freed from it by a rival says that; a clan won by
+    /// the army says how in its line.
+    #[test]
+    fn a_freed_clan_says_who_freed_it_and_what_one_more_turn_does() {
+        let mut stage = Stage::flat(RADIUS);
+        let ids = stage.civs(&[tile(-6, 0), tile(6, 0)], 5.0);
+        let (red, blue) = (ids[0], ids[1]);
+        stage.lead(red).unwrap();
+        let w = stage.world_mut();
+        let add = |w: &mut engine::World, t: usize, civ: Option<u32>| {
+            let id = w.next_id;
+            w.next_id += 1;
+            let mut c = new_clan(id, t, 4.0);
+            c.civ = civ;
+            w.clans.insert(id, c);
+            id
+        };
+        let by_red = add(w, tile(0, 2), None);
+        let from_red = add(w, tile(0, -2), None);
+        let won = add(w, tile(-3, 1), Some(red));
+        let event = |kind, t, civ, other, clan, by| {
+            let mut e = Event::new(kind, t).civ(civ).other(other).clan(clan);
+            e.by = by;
+            e.turn = 7;
+            e
+        };
+        w.events.push(event(EventKind::ClanFreed, tile(0, 2), red, blue, by_red, None));
+        w.events.push(event(EventKind::ClanFreed, tile(0, -2), blue, red, from_red, None));
+        w.events.push(event(EventKind::ClanJoined, tile(-3, 1), red, 0, won, Some(By::Army)));
+        w.clans.get_mut(&by_red).unwrap().freed = Some(red);
+        w.clans.get_mut(&from_red).unwrap().freed = Some(blue);
+        let view = text(stage.world(), 0);
+        let line =
+            |id: u32| view.lines().find(|l| l.starts_with(&format!("  clan {id} at"))).unwrap_or_default().to_string();
+        assert!(
+            line(by_red).contains("freed by you on turn 7: an army of yours ending a turn on its home makes it yours"),
+            "{view}"
+        );
+        assert!(
+            line(from_red).contains("freed from you by Blue on turn 7: your army there wins it back"),
+            "{}",
+            line(from_red)
+        );
+        assert!(line(won).contains("yours: won by your army on turn 7"), "{}", line(won));
+        assert!(!view.contains("brings clan") && !view.contains("makes a clan yours"), "no claim brings a clan");
     }
 }

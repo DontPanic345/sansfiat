@@ -284,6 +284,17 @@ fn print_game(j: &GameJudged, game: &Watch, control: &Watch) {
         gm.claim_taken,
         cm.claim_taken
     );
+    let motion = |s: &Scores| s.clans.civs.get(&j.led).copied().unwrap_or_default().text();
+    println!(
+        "clan motion, led civ (game / control / idle): {} / {} / {}",
+        motion(&j.game),
+        motion(&j.control),
+        motion(&j.idle)
+    );
+    let all =
+        |s: &Scores| s.clans.civs.iter().map(|(id, m)| format!("{id}: {}", m.text())).collect::<Vec<_>>().join("; ");
+    println!("clan motion by civ (game): {}", all(&j.game));
+    println!("clan motion by civ (control): {}", all(&j.control));
     let (gf, cf) = (&j.game.fight, &j.control.fight);
     let civs: Vec<String> = gf
         .civs

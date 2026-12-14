@@ -140,3 +140,38 @@ impl Auto {
         });
     }
 }
+
+/// The Reach player: a led civ played by two rules, the judge's control for the army-wins-a-clan
+/// rule. Each turn in `Phase::Main`, through `World::act`: (1) while the army holding its capital (the
+/// largest army whose home is the capital, ties to the lower id) has under `REACH_GARRISON` warriors,
+/// or there is none, one warrior is raised into it (a new army at the capital when there is none);
+/// (2) the order the Reach line's army part names (`outlook::reach`): the move, or the raise. A refusal
+/// is ignored. It gives no other order: no gift, no keep, no switches.
+pub struct Reach;
+
+/// The warriors the Reach player keeps on its capital.
+pub const REACH_GARRISON: f64 = 4.0;
+
+impl Reach {
+    /// Gives the led civ's orders for the current turn, then leaves the turn to the caller.
+    pub fn orders(w: &mut World) {
+        let (Phase::Main, Some(me)) = (w.phase, w.player) else { return };
+        let Some(cap) = w.civs.get(&me).map(|c| c.capital) else { return };
+        let holder = w
+            .units
+            .values()
+            .filter(|u| u.civ == me && u.kind() == units::UnitKind::Camp && u.people > units::EPS && u.home == cap)
+            .max_by(|a, b| a.people.total_cmp(&b.people).then(b.id.cmp(&a.id)))
+            .map(|u| (u.id, u.people));
+        if holder.is_none_or(|(_, people)| people < REACH_GARRISON) {
+            let into = holder.map(|(id, _)| id);
+            let _ = w.act(Action::Order {
+                civ: me,
+                order: Order::Raise { n: 1, kind: units::UnitKind::Camp, fighter: Fighter::Warriors, into, at: None },
+            });
+        }
+        if let Some(win) = crate::outlook::reach(w, me).win {
+            let _ = w.act(Action::Order { civ: me, order: win.order() });
+        }
+    }
+}

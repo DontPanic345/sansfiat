@@ -328,3 +328,25 @@ fn a_conquest_reads_as_early_with_its_capital_taken() {
     let at_end = &s.world().standing[over.turn as usize];
     assert_eq!(e.ranks[&me], rank_of(at_end, me), "the rank at the end, at Over");
 }
+
+#[test]
+fn clan_motion_counts_wins_frees_losses_and_joins_by_civ() {
+    use engine::events::{By, Event, EventKind};
+    use engine::judge_clans::{ClanMotion, Clans};
+    let joined = |civ: u32, by: By| Event::new(EventKind::ClanJoined, 0).civ(civ).clan(1).by(by);
+    let freed = |civ: u32, from: u32| Event::new(EventKind::ClanFreed, 0).civ(civ).other(from).clan(2);
+    let events = [
+        joined(1, By::Army),
+        joined(1, By::Army),
+        joined(1, By::Gift),
+        joined(2, By::Trade),
+        freed(1, 2),
+        freed(2, 1),
+        freed(1, 2),
+        Event::new(EventKind::ClanLeft, 0).civ(1),
+    ];
+    let s = Clans::of(&events);
+    assert_eq!(s.civs[&1], ClanMotion { won: 2, freed: 2, freed_from: 1, gift: 1, trade: 0 });
+    assert_eq!(s.civs[&2], ClanMotion { won: 0, freed: 1, freed_from: 2, gift: 0, trade: 1 });
+    assert_eq!(s.total, ClanMotion { won: 2, freed: 3, freed_from: 3, gift: 1, trade: 1 });
+}

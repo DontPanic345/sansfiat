@@ -30,7 +30,9 @@ const SPEC = {
   civs: [{ mark: 'A' }, { mark: 'B' }],
   people: 40,
   lead: 0,
-  armies: [{ civ: 1, at: { mark: 'E' }, people: 3 }],
+  // The rival's army of three, which its planner sends home when a rival nears its capital and keeps raising;
+  // and a led army of twelve, which the page marches onto it.
+  armies: [{ civ: 1, at: { mark: 'E' }, people: 3 }, { civ: 0, at: { mark: 'A' }, people: 8, another: true }],
   stores: [{ civ: 0, food: 400 }],
   // Grain on every tile, so a camp that marches off its line still finds food.
   food: Array.from({ length: 3 * R * (R + 1) + 1 }, (_, tile) => ({ at: { tile }, good: 1, amount: 200 })),
@@ -147,9 +149,15 @@ try {
   }
   need((await home()) >= HOME, `${(await home()).toFixed(1)} people stay at the capital`);
 
+  // The staged army of twelve marches: the one raised through the panel stays with the capital.
+  const striker = await page.eval(`(() => { const u = Object.values(game.view().units).find((x) => x.kind === 'camp' && x.civ === ${me} && x.people >= 8);
+    return u ? { id: u.id, tile: u.tile } : null; })()`);
+  need(striker != null, 'the staged army of twelve is there');
+  if (!striker) throw new Error('no staged army');
+  const strikerKey = `unit:${striker.id}`;
   // March: Move to… onto a rival army's tile if there is one (it is at the capital's door), else a rival's land tile: a contested one if the corridors meet one, else the nearest one held.
-  const target = await page.eval(`(() => { const v = game.view(), L = game.layout(), me = ${me};
-    const u = v.units[${army.id}];
+  const pickTarget = () => page.eval(`(() => { const v = game.view(), L = game.layout(), me = ${me};
+    const u = v.units[${striker.id}];
     const d = (a, b) => { const dq = L.q[a] - L.q[b], dr = L.r[a] - L.r[b]; return Math.max(Math.abs(dq), Math.abs(dr), Math.abs(dq + dr)); };
     const rival = (t) => Object.values(v.civs).some((c) => c.id !== me && c.land.includes(t));
     const contested = v.contested.filter(rival);
@@ -157,24 +165,36 @@ try {
     const pool = armies.length ? armies : contested.length ? contested : Object.values(v.civs).filter((c) => c.id !== me).flatMap((c) => c.land);
     pool.sort((a, b) => d(u.tile, a) - d(u.tile, b) || a - b);
     return pool[0] ?? null; })()`);
+  const target = await pickTarget();
   need(target != null, 'a rival holds a tile the army can march onto');
   if (target == null) throw new Error('no rival tile to march to');
-  await selectKey(page, armyKey, army.tile);
+  await selectKey(page, strikerKey, striker.tile);
   await page.button('Move to…');
   await page.click(target);
   await page.eval(frames);
-  const dest = await page.eval(`game.view().units[${army.id}].dest`);
+  const dest = await page.eval(`game.view().units[${striker.id}].dest`);
   need(dest === target, `the army marches to (${target}) by Move to…`);
 
   // End turns until the army stands on a contested tile with a skirmish in the feed, the army in it.
   const marched = await page.eval('game.view().turn');
   let skirmish = null;
   for (let k = 0; k < 60 && !skirmish; k++) {
-    const before = await page.eval(`game.view().units[${army.id}]?.tile ?? null`);
+    const before = await page.eval(`game.view().units[${striker.id}]?.tile ?? null`);
+    // The rival's army goes home to its capital as the army nears: when the army has arrived and the rival
+    // is elsewhere, it follows.
+    if (before != null && (await page.eval(`game.view().units[${striker.id}]?.dest ?? null`)) == null) {
+      const next = await pickTarget();
+      if (next != null && next !== before) {
+        await selectKey(page, strikerKey, before);
+        await page.button('Move to…');
+        await page.click(next);
+        await page.eval(frames);
+      }
+    }
     await page.button('End turn');
     // A fight the army is in: on its tile when the turn began, or where it stands now.
-    skirmish = await page.eval(`(() => { const v = game.view(), u = v.units[${army.id}];
-      return game.feed.items.findLast((it) => it.kind === 'skirmish' && it.civ === ${me} && it.turn >= ${marched} && (it.tile === ${before} || (u && it.tile === u.tile))) ?? null; })()`);
+    skirmish = await page.eval(`(() => { const v = game.view(), u = v.units[${striker.id}];
+      return game.feed.items.findLast((it) => it.kind === 'skirmish' && (it.civ === ${me} || it.other === ${me}) && it.turn >= ${marched} && (it.tile === ${before} || (u && it.tile === u.tile))) ?? null; })()`);
   }
   need(skirmish != null && skirmish.turn >= marched, `a skirmish with the army is in the feed (${skirmish ? `turn ${skirmish.turn}: ${skirmish.text}` : 'none'})`);
   if (skirmish) {
@@ -184,7 +204,7 @@ try {
       if (li) li.click(); })()`);
     await page.eval(frames);
     need((await page.data()).selected === `unit:${skirmish.unit}`, `a click on the skirmish selects the fight's first army ${skirmish.unit}`);
-    await selectKey(page, armyKey, skirmish.tile);
+    await selectKey(page, strikerKey, skirmish.tile);
     p = await page.panel();
     need(p.doing?.includes('Fighting at'), `the army's panel says it is fighting ("${p.doing}")`);
     need(p.reasons.some((r) => r.includes('fought')), `the army's reasons give the fight ("${p.reasons[0] ?? 'none'}")`);

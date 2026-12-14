@@ -119,6 +119,10 @@ pub struct ArmySpec {
     pub people: f64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pack: Option<f64>,
+    /// Another army of the civ, not its first: a camp of its own, raised empty at its capital then put
+    /// on `at`. Without it the civ's one staged army is moved.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub another: bool,
 }
 
 /// A worn trail on `at` when the stage is built: its traffic set to `walks` people-walks, and a trail
@@ -320,7 +324,7 @@ impl Stage {
         for a in &spec.armies {
             let civ = *ids.get(a.civ).ok_or(format!("armies: there is no civ {}", a.civ))?;
             let tile = stage.tile(&a.at)?;
-            let id = stage.army(civ, tile, a.people);
+            let id = if a.another { stage.another_army(civ, tile, a.people) } else { stage.army(civ, tile, a.people) };
             if let Some(pack) = a.pack {
                 let u = stage.world.units.get_mut(&id).expect("the army");
                 u.actor.store = [0.0; N];
