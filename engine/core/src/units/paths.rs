@@ -44,7 +44,12 @@ pub fn walkable_from(w: &World, from: usize) -> Vec<bool> {
 /// most `UNIT.labour` of step cost a turn, so a tile past this bound is past the march. The slack
 /// keeps float rounding from dropping one at the edge.
 pub(super) fn within_march(w: &World, from: usize) -> BTreeMap<usize, f64> {
-    let bound = (PLAN.march as f64 * UNIT.labour) * 1.001 + 1e-6;
+    within_turns(w, from, PLAN.march)
+}
+
+/// The tiles a march of `turns` turns from `from` can reach, with their cost.
+pub(super) fn within_turns(w: &World, from: usize, turns: u32) -> BTreeMap<usize, f64> {
+    let bound = (turns as f64 * UNIT.labour) * 1.001 + 1e-6;
     cost_map(w, &[from], bound, |i| walkable(w, i))
 }
 

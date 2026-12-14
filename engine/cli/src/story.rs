@@ -263,7 +263,8 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
         "surrender" => (&SURRENDER, surrender),
         "conquest" => (&CONQUEST, conquest),
         "reach" => (&REACH, reach),
-        _ => return Err(format!("unknown story {name}: skirmish, stack, surrender, conquest or reach\n{USAGE}")),
+        "auto" => (&REACH, auto),
+        _ => return Err(format!("unknown story {name}: skirmish, stack, surrender, conquest, reach or auto\n{USAGE}")),
     };
     let (mut seed, mut radius, mut civ, mut turns, mut save) =
         (plan.seed, size(plan.size)?, plan.civ, plan.turns, None);
@@ -292,7 +293,7 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
     let mut w = to_pick(Config { seed, radius, fight, ..Config::default() });
     let me = civ_id(&w, civ)?;
     w.act(Action::ChooseCiv { civ: Some(me) })?;
-    if name != "reach" {
+    if !matches!(name, "reach" | "auto") {
         w.act(Action::SetGift { food: 0.0 })?;
     }
     let cap = w.civs[&me].capital;
@@ -485,4 +486,10 @@ const CONQUEST_KEEP: f64 = 60.0;
 /// gives no gift, keep or other order, so the story leaves the gift at its default.
 fn reach(s: &mut Story) {
     engine::script::Reach::orders(&mut s.w);
+}
+
+/// **auto.** The led civ is played by `script::Auto`, the planner through the player's door: the AI-led
+/// control beside the Reach player, with the gift left to the planner.
+fn auto(s: &mut Story) {
+    engine::script::Auto::orders(&mut s.w);
 }
