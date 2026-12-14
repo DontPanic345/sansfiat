@@ -10,10 +10,10 @@ use engine::outlook;
 use engine::Order;
 
 #[test]
-fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_brings_the_clan() {
+fn a_claim_over_a_clan_home_is_not_in_reach_and_brings_no_clan() {
     let (mut w, ids, _) = led();
     let red = ids[0];
-    // An unaligned clan three steps south of Red's capital: its first claim is the ring one step out.
+    // An unaligned clan three steps south of Red's capital.
     let home = at_big(-5, 3);
     let id = 9_000;
     let mut k = w.clans.values().next().unwrap().clone();
@@ -25,17 +25,14 @@ fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_bring
     k.actor.people = 7.0;
     k.leaning.clear();
     w.clans.insert(id, k);
-    let to = outlook::claim_to(&w, red).expect("a claim reaches the clan");
-    assert_eq!((to.clan, to.home), (id, home));
-    assert_eq!(to.tiles.len(), 2, "two new tiles: {:?}", to.tiles);
-    assert_eq!(to.tiles.last(), Some(&home), "the path ends on the home");
     let line = outlook::reach_line(&w, red);
-    assert!(line.starts_with("in reach: claim 2 tiles to (-5, 3) ((-5, 2), (-5, 3)): brings clan 9000"), "{line}");
-    // Pressing it: the claim the line names brings the clan.
+    assert!(!line.contains("claim"), "no claim is offered: {line}");
+    // Pressing a claim over its home: the clan stays unaligned.
     let mut tiles = w.civs[&red].claim.clone();
-    tiles.extend(&to.tiles);
-    w.order(red, Order::Claim { tiles }).expect("the named claim is accepted");
-    assert_eq!(w.clans[&id].civ, Some(red), "the clan joins at once");
+    tiles.extend([at_big(-5, 1), at_big(-5, 2), home]);
+    w.order(red, Order::Claim { tiles }).expect("the claim is accepted");
+    assert!(w.civs[&red].claim.contains(&home));
+    assert_eq!(w.clans[&id].civ, None, "a claim brings no clan");
 }
 
 #[test]
