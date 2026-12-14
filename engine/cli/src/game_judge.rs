@@ -284,6 +284,16 @@ fn print_game(j: &GameJudged, game: &Watch, control: &Watch) {
         gm.claim_taken,
         cm.claim_taken
     );
+    for c in &j.game.clans.civs {
+        let mark = if c.id == j.led { " (led)" } else { "" };
+        println!(
+            "clan motion civ {}{mark} (game / control / idle): {} / {} / {}",
+            c.id,
+            c.text(),
+            j.control.clans.of(c.id).text(),
+            j.idle.clans.of(c.id).text()
+        );
+    }
     let (gf, cf) = (&j.game.fight, &j.control.fight);
     let civs: Vec<String> = gf
         .civs

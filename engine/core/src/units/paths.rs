@@ -10,12 +10,13 @@ use crate::data::*;
 use crate::land::{cost_map, step_cost};
 use crate::world::World;
 
-/// The planner's caches for one turn: the paths it has found by their ends, and the tiles
-/// reachable by land from each start.
+/// The planner's caches for one turn: the paths it has found by their ends, the tiles
+/// reachable by land from each start, and those a party's walk reaches from each start.
 #[derive(Default)]
 pub(super) struct Paths {
     paths: BTreeMap<(usize, usize), Option<Vec<usize>>>,
     reach: BTreeMap<usize, Vec<bool>>,
+    walk: BTreeMap<usize, BTreeMap<usize, f64>>,
 }
 
 impl Paths {
@@ -35,6 +36,20 @@ pub(super) fn reaches(w: &World, paths: &mut Paths, from: usize, to: usize) -> b
     to == from || paths.reach.entry(from).or_insert_with(|| flood(w, from))[to]
 }
 
+/// Whether a walk of `PLAN.walk` turns from `from` can reach `to`, by the bound `within_march` keeps
+/// (a flood from `from`, found once in `paths`).
+pub(super) fn in_walk(w: &World, paths: &mut Paths, from: usize, to: usize) -> bool {
+    to == from
+        || paths
+            .walk
+            .entry(from)
+            .or_insert_with(|| {
+                let bound = (PLAN.walk as f64 * UNIT.labour) * 1.001 + 1e-6;
+                cost_map(w, &[from], bound, |i| walkable(w, i))
+            })
+            .contains_key(&to)
+}
+
 /// The tiles a march of `PLAN.march` turns from `from` can reach, with their cost. `turns` walks at
 /// most `UNIT.labour` of step cost a turn, so a tile past this bound is past the march. The slack
 /// keeps float rounding from dropping one at the edge.
@@ -46,7 +61,7 @@ pub(super) fn within_march(w: &World, from: usize) -> BTreeMap<usize, f64> {
 /// The tiles reachable from `from` over the steps `path_between` takes: from `i` into a neighbour
 /// `j` when `step_cost(i, j)` is a step and `j` is walkable. `path_by` has no cost cap, so the flood
 /// reaches what the search does.
-fn flood(w: &World, from: usize) -> Vec<bool> {
+pub(crate) fn flood(w: &World, from: usize) -> Vec<bool> {
     let mut seen = vec![false; w.tiles.len()];
     let mut todo = vec![from];
     seen[from] = true;

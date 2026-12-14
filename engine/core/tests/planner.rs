@@ -127,9 +127,8 @@ fn the_claim_widens_toward_a_clan_while_its_armies_can_hold_it() {
     assert_eq!(new, vec![at_big(-3, 0)], "the tile toward the clan's home");
     let seen = planned(&mut w, red);
     assert!(orders(&seen).iter().any(|o| matches!(o, Order::Claim { tiles } if *tiles == want)), "{seen:?}");
-    // Its army gone: the claim stays, and it widens no further.
-    let army = army_of(&w, red);
-    w.units.remove(&army);
+    // Its armies gone (the first and the party the plan raised): the claim stays, and it widens no further.
+    w.units.retain(|_, u| u.civ != red || u.camp().is_none());
     rich(&mut w, red);
     assert_eq!(units::claim_plan(&w, red), w.civs[&red].claim);
 }
@@ -277,16 +276,19 @@ fn it_stands_across_the_line_of_a_rival_army_abroad_and_paints_its_zone_there() 
     let (path, cost, _) = units::line(&w, foe).expect("Blue's line home");
     let to = w.civs[&blue].capital;
     w.units.get_mut(&foe).unwrap().actor.routes = vec![Route { to, path: path.clone(), cost }];
-    // Red's army beside that line, where it needn't pass Blue's to reach it.
+    // Red's army beside that line, where it needn't pass Blue's to reach it; another holds its capital.
     let army = stand(&mut w, red, at_big(0, -1), 3.0);
+    garrison(&mut w, red, 3.0);
     let seen = planned(&mut w, red);
     let first = path[0];
     assert!(
         orders(&seen).iter().any(|o| matches!(o, Order::Move { unit, to } if *unit == army && *to == first)),
         "{seen:?}"
     );
-    // There, it paints its zone over the line's next tile.
+    // There, it paints its zone over the line's next tile (the garrison, a party with no clan to go
+    // to, went home to disband: another holds the capital).
     let army = stand(&mut w, red, first, 3.0);
+    garrison(&mut w, red, 3.0);
     let seen = planned(&mut w, red);
     assert!(
         orders(&seen)
@@ -325,4 +327,96 @@ fn a_place_changes_only_past_the_margin() {
     assert_eq!(rank_changes(&game[..3], 1), 1, "passed by more than {}", JUDGE.lead_margin);
     assert_eq!(rank_changes(&game, 1), 2, "and one change for the turn it passes both");
     assert_eq!(rank_changes(&game, 2), 1);
+}
+
+/// `civ`'s parties: its armies but its first.
+fn parties(w: &World, civ: u32) -> Vec<u32> {
+    let first = army_of(w, civ);
+    w.units.values().filter(|u| u.civ == civ && u.camp().is_some() && u.id != first).map(|u| u.id).collect()
+}
+
+/// The planner's note on `id` that names clan `k`'s home (the move adds its own after it).
+fn latest(w: &World, id: u32, k: u32) -> String {
+    let name = format!("clan {k}'s home");
+    w.notes[&id].iter().rev().find(|n| n.text.contains(&name)).map(|n| n.text.clone()).unwrap_or_default()
+}
+
+#[test]
+fn a_party_is_raised_for_an_unaligned_clan_and_sent_to_win_it() {
+    let (mut w, ids, clans) = watched();
+    let red = ids[0];
+    // A capital clan big enough to give a warrior; new units' ids past the built ones, as in a game.
+    w.clans.get_mut(&clans[0]).unwrap().people = 40.0;
+    w.next_id = 10_000;
+    rich(&mut w, red);
+    // An unaligned clan of six three steps from Red's capital, where no claim brings it.
+    let home = at_big(-2, 2);
+    let k = put(&mut w, &[home], 6.0);
+    let seen = planned(&mut w, red);
+    assert!(
+        orders(&seen).iter().any(|o| matches!(o, Order::Raise { n: 1, into: None, .. })),
+        "a party of one beside the first army: {seen:?}"
+    );
+    // Raised, it is sent the same turn.
+    let party = parties(&w, red)[0];
+    assert!(
+        orders(&seen).iter().any(|o| matches!(o, Order::Move { unit, to } if *unit == party && *to == home)),
+        "{seen:?}"
+    );
+    let note = latest(&w, party, k);
+    assert!(note.contains("to win it"), "{note}");
+}
+
+#[test]
+fn a_party_stands_against_a_rival_army_on_its_own_clans_home() {
+    let (mut w, ids, _) = watched();
+    let (red, blue) = (ids[0], ids[1]);
+    // Red's clan four steps out, a lone Blue warrior on its home: it would free it at the turn's end.
+    let home = at_big(-1, 0);
+    let k = put(&mut w, &[home], 6.0);
+    w.clans.get_mut(&k).unwrap().civ = Some(red);
+    let foe = stand(&mut w, blue, home, 1.0);
+    w.units.get_mut(&foe).unwrap().actor.routes.clear();
+    // A Red party of one at the capital, and another army holding the capital.
+    let party = garrison(&mut w, red, 1.0);
+    rich(&mut w, red);
+    let seen = planned(&mut w, red);
+    assert!(
+        orders(&seen).iter().any(|o| matches!(o, Order::Move { unit, to } if *unit == party && *to == home)),
+        "one warrior meets one: a shared home aligns nobody: {seen:?}"
+    );
+    let note = latest(&w, party, k);
+    assert!(note.contains("against Blue's army"), "{note}");
+}
+
+#[test]
+fn a_rivals_clan_is_freed_only_while_its_armies_are_too_far_to_answer() {
+    let (mut w, ids, _) = watched();
+    let (red, blue) = (ids[0], ids[1]);
+    // Blue's clan three steps from Red's capital.
+    let home = at_big(-2, -1);
+    let k = put(&mut w, &[home], 6.0);
+    w.clans.get_mut(&k).unwrap().civ = Some(blue);
+    let party = garrison(&mut w, red, 1.0);
+    // Blue's army three steps from that home could come back within the two turns: it is left.
+    let foe = stand(&mut w, blue, at_big(1, -1), 3.0);
+    rich(&mut w, red);
+    let seen = planned(&mut w, red);
+    assert!(
+        !orders(&seen).iter().any(|o| matches!(o, Order::Move { unit, to } if *unit == party && *to == home)),
+        "{seen:?}"
+    );
+    // That army back on Blue's capital: Red's party goes to free the clan.
+    let party = garrison(&mut w, red, 1.0);
+    let cap = w.civs[&blue].capital;
+    put_camp(&mut w, blue, cap);
+    assert_eq!(army_of(&w, blue), foe);
+    rich(&mut w, red);
+    let seen = planned(&mut w, red);
+    assert!(
+        orders(&seen).iter().any(|o| matches!(o, Order::Move { unit, to } if *unit == party && *to == home)),
+        "{seen:?}"
+    );
+    let note = latest(&w, party, k);
+    assert!(note.contains("to free it from Blue"), "{note}");
 }

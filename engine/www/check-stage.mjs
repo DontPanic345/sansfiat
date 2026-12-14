@@ -143,7 +143,16 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   assert.ok(plain.doing && !plain.doing.startsWith('Farms'), 'a clan with no share does not farm');
   // Whose the clan is and what it pays: its civ by name, and the levy it paid.
   const civName = view.civs[led].name;
-  assert.equal(plain.numbers.find((n) => n.label === 'Civ')?.value, civName, 'the clan panel names the clan\'s civ');
+  assert.equal(plain.numbers.find((n) => n.label === 'Civ')?.value, `${civName} (yours) since founding`, 'the clan panel names the clan\'s civ and why');
+  const won = JSON.parse(JSON.stringify(view));
+  Object.assign(won.clans[clan.id], { came: 'army', came_turn: 7 });
+  const byArmy = describe(ctxOf(sim)(won), sel).numbers.find((n) => n.label === 'Civ');
+  assert.equal(byArmy?.value, `${civName} (yours): won by your army on turn 7`, 'a clan won by an army says so');
+  assert.ok(/ends its turn alone on a clan’s home wins it/.test(byArmy.tip), 'and its tooltip gives the rule');
+  const freedView = JSON.parse(JSON.stringify(view));
+  Object.assign(freedView.clans[clan.id], { civ: null, leaning: {}, freed: led, freed_turn: 7, freed_from: null });
+  const freed = describe(ctxOf(sim)(freedView), sel).numbers.find((n) => n.label === 'Freed');
+  assert.equal(freed?.value, 'Freed by you: one more turn with an army on its home makes it yours', 'a freed clan has its freed line');
   const paid = JSON.parse(JSON.stringify(view));
   paid.clans[clan.id].levied = 0.42;
   paid.clans[clan.id].market = view.civs[led].market;

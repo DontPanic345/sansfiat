@@ -173,6 +173,7 @@ fn a_spec_round_trips_and_builds_the_builders_world() {
         signposts: Vec::new(),
         settlements: Vec::new(),
         limit: None,
+        ai: None,
         scouts: Vec::new(),
         stores: Vec::new(),
         trails: Vec::new(),

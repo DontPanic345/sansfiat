@@ -385,27 +385,33 @@ fn a_small_seed_runs_a_hundred_turns_past_the_pick_with_leanings_rising_and_a_fo
 }
 
 #[test]
-fn a_home_on_a_civs_land_makes_the_clan_that_civs_the_same_turn() {
-    let (mut w, civ, _) = scene();
+fn a_home_on_a_civs_land_makes_the_clan_nobodys_and_an_army_alone_on_it_makes_it_the_civs_that_turn() {
+    let (mut w, ids, _) = led();
+    let civ = ids[0];
     let (on, off) = (at_big(-5, 1), at_big(-4, 2));
     hold_land(&mut w, civ, &[on]);
     let a = put(&mut w, &[on], 6.0);
     let b = put(&mut w, &[off], 6.0);
     lean(&mut w);
-    assert_eq!(w.clans[&a].civ, Some(civ), "on its land: the civ's, with no leaning to wait for");
+    assert_eq!((w.clans[&a].civ, w.clans[&b].civ), (None, None), "its land makes no clan the civ's");
+    assert!(w.clans[&a].leaning.is_empty() && w.clans[&b].leaning.is_empty());
+    assert_eq!(kinds(&w, EventKind::ClanJoined), 0);
+    // The civ's army ends its turn alone on the clan's home: it wins it.
+    put_camp(&mut w, civ, on);
+    engine::won::step(&mut w);
+    assert_eq!(w.clans[&a].civ, Some(civ), "the army on its home wins it");
     assert_eq!(w.clans[&a].leaning.get(&civ), Some(&LEANING.join));
-    assert_eq!(w.clans[&b].civ, None, "off its land: unaligned, and leaning to nobody");
-    assert!(w.clans[&b].leaning.is_empty());
+    assert_eq!(w.clans[&b].civ, None, "a clan off the army's tile: unaligned");
     let joined: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClanJoined).collect();
     assert_eq!(joined.len(), 1);
-    assert_eq!((joined[0].clan, joined[0].civ, joined[0].by), (Some(a), Some(civ), Some(By::Land)));
+    assert_eq!((joined[0].clan, joined[0].civ, joined[0].by), (Some(a), Some(civ), Some(By::Army)));
     let name = w.civs[&civ].name.clone();
-    assert_eq!(joined[0].text(&w), format!("Clan {a} joins {name}: its home is on {name}'s land"));
+    assert_eq!(joined[0].text(&w), format!("Clan {a} joins {name}: won by {name}'s army standing on its home"));
     assert_eq!(w.civs[&civ].joined, 1);
 }
 
 #[test]
-fn a_claim_order_over_a_clans_home_makes_it_the_civs_at_once_and_it_pays_the_levy() {
+fn a_claim_order_over_a_clans_home_brings_no_clan_and_an_army_on_it_does_and_then_it_pays_the_levy() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     let (cap, mid) = (w.civs[&red].capital, w.civs[&red].market);
@@ -413,40 +419,86 @@ fn a_claim_order_over_a_clans_home_makes_it_the_civs_at_once_and_it_pays_the_lev
     let k = visitor(&mut w, mid, home, 6.0, [4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]);
     let before = stats::standing(&w)[&red];
     w.civs.get_mut(&red).unwrap().store = [0.0; N];
-    civs::levy(&mut w, mid);
-    assert_eq!(w.clans[&k].basket[0], 4.0, "an unaligned clan off the land pays nothing");
     w.act(led_order(&w, Order::Claim { tiles: vec![cap, at_big(-4, 0), home] })).unwrap();
-    assert_eq!(w.clans[&k].civ, Some(red), "the order alone makes it Red's");
-    assert!(
-        stats::standing(&w)[&red] > before,
-        "and it counts to Red's Standing: {} from {before}, claim {:?}",
-        stats::standing(&w)[&red],
-        w.civs[&red].claim
-    );
+    assert_eq!(claim::tile_civ(&w, home), Some(red));
+    assert_eq!(w.clans[&k].civ, None, "the order alone brings no clan");
+    assert_eq!(stats::standing(&w)[&red], before, "nor any Standing");
+    civs::levy(&mut w, mid);
+    assert_eq!(w.clans[&k].basket[0], 4.0, "an unaligned clan on the land pays nothing");
+    put_camp(&mut w, red, home);
+    engine::won::step(&mut w);
+    assert_eq!(w.clans[&k].civ, Some(red), "Red's army on its home wins it");
+    assert!(stats::standing(&w)[&red] > before, "and it counts to Red's Standing");
     civs::levy(&mut w, mid);
     assert!((w.clans[&k].basket[0] - 4.0 * (1.0 - CIV.levy)).abs() < 1e-9, "it pays the levy");
     assert!(units::givers(&w, red).contains(&k), "and Red can raise from it");
 }
 
 #[test]
-fn a_clan_whose_home_tile_is_taken_changes_civ_with_the_tile() {
+fn a_rival_taking_the_tile_under_a_civs_clan_leaves_the_clan_the_civs_and_its_army_there_frees_it() {
     let (mut w, ids, _) = led();
     let (red, blue) = (ids[0], ids[1]);
     hold_land(&mut w, blue, &(-2..=4).map(|q| at_big(q, 0)).collect::<Vec<_>>());
     w.order(red, Order::Claim { tiles: vec![at_big(-4, 0), at_big(-3, 0)] }).unwrap();
     let k = put(&mut w, &[at_big(-3, 0)], 6.0);
-    lean(&mut w);
-    assert_eq!(w.clans[&k].civ, Some(red));
+    w.clans.get_mut(&k).unwrap().civ = Some(red);
     put_camp(&mut w, blue, at_big(-3, 0));
     w.events.clear();
     claim::step(&mut w);
     assert_eq!(claim::tile_civ(&w, at_big(-3, 0)), Some(blue), "the tile joins Blue's land");
-    assert_eq!(w.clans[&k].civ, Some(blue), "and the clan is Blue's with it");
-    let left: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClanLeft).collect();
-    assert_eq!(left.len(), 1);
-    assert_eq!((left[0].civ, left[0].other, left[0].by), (Some(red), Some(blue), Some(By::Land)));
+    assert_eq!(w.clans[&k].civ, Some(red), "and the clan stays Red's");
+    assert_eq!(kinds(&w, EventKind::ClanLeft), 0);
+    // Blue's army on its home frees it: unaligned, its leanings cleared, Blue named.
+    w.clans.get_mut(&k).unwrap().leaning = [(red, 1.0)].into_iter().collect();
+    engine::won::step(&mut w);
+    let c = &w.clans[&k];
+    assert_eq!((c.civ, c.freed), (None, Some(blue)), "freed by Blue's army");
+    assert!(c.leaning.is_empty() && c.gifts.is_empty());
+    let freed: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClanFreed).collect();
+    assert_eq!(freed.len(), 1);
+    assert_eq!((freed[0].clan, freed[0].civ, freed[0].other), (Some(k), Some(blue), Some(red)));
     let (old, new) = (w.civs[&red].name.clone(), w.civs[&blue].name.clone());
-    assert_eq!(left[0].text(&w), format!("Clan {k} leaves {old} for {new}: its home is on {new}'s land"));
+    assert_eq!(
+        freed[0].text(&w),
+        format!("Clan {k} is freed from {old} by {new}'s army: one more turn makes it {new}'s")
+    );
+    // Red's lean step can't take it straight back; Blue's army's second turn makes it Blue's.
+    lean(&mut w);
+    assert_eq!(w.clans[&k].civ, None);
+    engine::won::step(&mut w);
+    assert_eq!((w.clans[&k].civ, w.clans[&k].freed), (Some(blue), None), "the second turn wins it");
+}
+
+#[test]
+fn a_freed_clan_with_its_leanings_cleared_joins_by_gifts_once_its_leaning_reaches_join() {
+    let (mut w, ids, _) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    let k = put(&mut w, &[at_big(-2, 3)], 6.0);
+    w.clans.get_mut(&k).unwrap().civ = Some(red);
+    put_camp(&mut w, blue, at_big(-2, 3));
+    engine::won::step(&mut w);
+    assert_eq!((w.clans[&k].civ, w.clans[&k].freed), (None, Some(blue)));
+    // Blue's army leaves; Red's gifts draw it back, a little a turn.
+    put_camp(&mut w, blue, at_big(4, 0));
+    w.events.clear();
+    let mut turns = 0;
+    while w.clans[&k].civ.is_none() {
+        let c = w.clans.get_mut(&k).unwrap();
+        *c.leaning.entry(red).or_insert(0.0) += 0.3;
+        *c.gifts.entry(red).or_insert(0.0) += 0.3;
+        let before = c.leaning[&red];
+        lean(&mut w);
+        turns += 1;
+        assert!(turns < 20, "it joins in the end");
+        if w.clans[&k].civ.is_none() {
+            assert!(before * (1.0 - LEANING.fade) < LEANING.join, "not before its leaning reaches join");
+        }
+    }
+    assert!(turns > 1, "its old leaning was cleared, so it took more than one turn");
+    let c = &w.clans[&k];
+    assert_eq!((c.civ, c.freed), (Some(red), None), "it joins by gifts and is freed no more");
+    let joined: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClanJoined).collect();
+    assert_eq!((joined.len(), joined[0].by), (1, Some(By::Gift)));
 }
 
 #[test]
@@ -458,7 +510,8 @@ fn a_clan_on_its_civs_land_never_leaves_and_one_whose_tile_is_nobodys_stays_unti
     w.order(red, Order::Claim { tiles: vec![home] }).unwrap();
     let k = put(&mut w, &[home], 6.0);
     lean(&mut w);
-    assert_eq!(w.clans[&k].civ, Some(red));
+    assert_eq!(w.clans[&k].civ, None, "the claim brings no clan");
+    w.clans.get_mut(&k).unwrap().civ = Some(red);
     // Drawn hard to Blue, on Red's land: it stays.
     for _ in 0..(LEANING.leave_run * 2) {
         w.clans.get_mut(&k).unwrap().leaning.insert(blue, 5.0);

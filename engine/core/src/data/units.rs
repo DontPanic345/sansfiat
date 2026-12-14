@@ -60,6 +60,37 @@ pub struct PlanRules {
     pub party: f64,
     /// How many of the nearest rival tiles an army weighs when it picks one to pillage.
     pub looks: usize,
+    /// People: the first army (the one holding the capital) has this many before a party is raised.
+    pub guard: f64,
+    /// Hex steps: while a rival army is this near its capital, the first army stands on it.
+    pub watch: i32,
+    /// The most parties (armies besides the first) a civ keeps, each sent to a clan's home.
+    pub parties: usize,
+    /// Hex steps: the farthest from its nearest store a clan's home is worth a party's walk.
+    pub clan_reach: i32,
+    /// Hex steps: a rival's clan is freed only while none of that rival's armies is this near its home,
+    /// too far to come back within the two turns winning it takes.
+    pub answer: i32,
+    /// Hex steps: the farthest from its nearest store a rival's clan is worth freeing.
+    pub free_reach: i32,
+    /// How many times better another clan home must score to turn a party from the one it marches to.
+    pub keep: f64,
+    /// Turns: the longest walk a party takes to a clan's home, about what its pack holds (`CARRY.warrior`).
+    pub walk: u32,
+    /// The weight of a person of a clan a rival freed (won back before that rival's second turn) or
+    /// the civ freed itself (one more turn makes it its own), against an unaligned clan's 1.
+    pub back: f64,
+    /// The weight of a person of a rival's clan, freed now and won the turn after.
+    pub free: f64,
+    /// The weight of a person of its own clan with a rival army on or marching to its home.
+    pub defend: f64,
+    /// How many times the rival armies' strength on its own clan's home, or a clan a rival freed, a
+    /// party's must be to go and stand there: a shared home aligns nobody, so matching them is enough.
+    pub contest: f64,
+    /// The weight of a target's steps from the civ's nearest store against the party's steps to it.
+    pub far: f64,
+    /// People (weighted): the least a clan home is worth before a party is raised for it.
+    pub worth: f64,
     pub note: &'static str,
 }
 
@@ -82,6 +113,20 @@ pub const PLAN: PlanRules = PlanRules {
     low: 1.0,
     party: 4.0,
     looks: 12,
+    guard: 3.0,
+    watch: 8,
+    parties: 3,
+    clan_reach: 14,
+    answer: 5,
+    free_reach: 7,
+    keep: 1.5,
+    walk: 5,
+    back: 2.0,
+    free: 1.0,
+    defend: 2.0,
+    contest: 1.0,
+    far: 0.5,
+    worth: 3.0,
     note: "Tuned on the seven retro maps against the judge's led games (relay/specs/157/canvas.md): feed 1.5 fills \
            a pack past spoilage where 1.25 never did; march 3 or 4 and a party of 4 keep an army where its pack \
            and the land feed it (a stack of 14 sent 16 steps starved every time); low 1 turns a party back \

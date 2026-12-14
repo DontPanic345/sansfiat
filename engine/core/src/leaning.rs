@@ -1,8 +1,9 @@
-//! Whose a clan is. A clan whose home is on a civ's land is that civ's (`land`). A clan whose home
-//! is on nobody's land leans: a civ gives food to the clans at its market and trades there, each
-//! clan leans towards the civ for it (`give`, and `markets::trade` for trade), and the `lean` step
-//! fades every leaning and joins a clan to the civ it leans to most once that reaches
-//! `LEANING.join`.
+//! Whose a clan is by leaning (`won.rs` is whose a clan is by armies). A civ gives food to the
+//! clans at its market and trades there, each unaligned clan leans towards the civ for it (`give`,
+//! and `markets::trade` for trade), wherever its home is, and the `lean` step fades every leaning
+//! and joins a clan to the civ it leans to most once that reaches `LEANING.join`. A claim over a
+//! clan's home brings the clan to nobody: only founding joins the clans on a civ's first claim
+//! (`founding_claim`).
 
 use std::collections::BTreeMap;
 
@@ -69,22 +70,25 @@ fn won_by(w: &World, id: u32, civ: u32) -> By {
     }
 }
 
-/// Clan `id` comes to civ `to` for `by`: its leaning there is at `LEANING.join` and its others are
-/// cleared. An unaligned clan joins (`ClanJoined`); a civ's clan leaves it (`ClanLeft`). Notes the
-/// clan and each civ. `quiet` (founding) makes no event and counts no joining.
-fn come(w: &mut World, id: u32, to: u32, by: By, quiet: bool) {
+/// Clan `id` is `to`'s: its leaning there is at `LEANING.join`, its others and its gifts are
+/// cleared, it is drawn nowhere and freed by nobody. Returns the civ it was and its home.
+fn align(w: &mut World, id: u32, to: u32) -> (Option<u32>, usize) {
     let c = w.clans.get_mut(&id).unwrap();
-    let (from, home) = (c.civ, c.home);
+    let was = (c.civ, c.home);
     c.civ = Some(to);
     c.leaning = BTreeMap::from([(to, LEANING.join)]);
     c.gifts.clear();
     c.drawn = 0;
+    c.freed = None;
+    was
+}
+
+/// Clan `id` comes to civ `to` for `by` (`align`). An unaligned clan joins (`ClanJoined`); a civ's
+/// clan leaves it (`ClanLeft`). Notes the clan and each civ. `won.rs` calls it for an army's win.
+pub(crate) fn come(w: &mut World, id: u32, to: u32, by: By) {
+    let (from, home) = align(w, id, to);
     let new = w.civs[&to].name.clone();
     let why = by.words(&new);
-    if quiet {
-        w.note(id, format!("joined {new} at founding: {why}"));
-        return;
-    }
     w.civs.get_mut(&to).unwrap().joined += 1;
     match from {
         None => {
@@ -102,11 +106,11 @@ fn come(w: &mut World, id: u32, to: u32, by: By, quiet: bool) {
     }
 }
 
-/// Every clan whose home is on a civ's land is that civ's: an unaligned one joins it and a rival's
-/// leaves for it (`come`, by land), all but a civ's own clan. A clan already the civ's keeps its
-/// leaning to it at `LEANING.join` or above and is drawn nowhere. Run by the `lean` step and
-/// wherever a claim changes, so a clan changes civ with its tile.
-pub fn land(w: &mut World, quiet: bool) {
+/// Founding only (`civs::found`), once every civ has its first claim: every clan whose home is on a
+/// civ's first claim is that civ's from the pick (founding.md Decided 3), quietly, with no event
+/// and no joining counted; all but another civ's own clan. Nothing else joins a clan by land: after
+/// founding a claim brings no clan (an army does, `won.rs`).
+pub fn founding_claim(w: &mut World) {
     let ids: Vec<u32> = w.clans.keys().copied().collect();
     for id in ids {
         let Some(civ) = claim::tile_civ(w, w.clans[&id].home) else { continue };
@@ -116,13 +120,15 @@ pub fn land(w: &mut World, quiet: bool) {
             *l = l.max(LEANING.join);
             c.drawn = 0;
         } else if !civs::is_civ_clan(w, id) {
-            come(w, id, civ, By::Land, quiet);
+            align(w, id, civ);
+            let new = w.civs[&civ].name.clone();
+            w.note(id, format!("joined {new} at founding: its home is on {new}'s first claim"));
         }
     }
 }
 
 /// The `lean` step, after `people`. Every clan's leanings fade by `LEANING.fade` and any under
-/// `LEANING.floor` go. Clans on a civ's land are that civ's (`land`). Then, in id order, an
+/// `LEANING.floor` go. A claim over a clan's home does nothing. Then, in id order, an
 /// unaligned clan whose strongest leaning (ties to the lower civ) is at least `LEANING.join` joins
 /// that civ. Then a civ's clan whose home is off its civ's land, drawn to a rival for `leave_run`
 /// turns, leaves for it (`leave`). Nothing before `Phase::Main`.
@@ -140,7 +146,6 @@ pub fn lean(w: &mut World) {
         let leaning = &c.leaning;
         c.gifts.retain(|k, _| leaning.contains_key(k));
     }
-    land(w, false);
     for &id in &ids {
         let c = &w.clans[&id];
         if c.civ.is_some() {
@@ -152,7 +157,7 @@ pub fn lean(w: &mut World) {
             _ => Some((k, v)),
         });
         let Some((civ, _)) = best.filter(|&(_, v)| v >= LEANING.join) else { continue };
-        come(w, id, civ, won_by(w, id, civ), false);
+        come(w, id, civ, won_by(w, id, civ));
     }
     for &id in &ids {
         let Some(own) = w.clans[&id].civ else { continue };
@@ -190,6 +195,6 @@ fn leave(w: &mut World, id: u32, to: u32) {
         .map(|d| d.id)
         .collect();
     for clan in std::iter::once(id).chain(daughters) {
-        come(w, clan, to, by, false);
+        come(w, clan, to, by);
     }
 }

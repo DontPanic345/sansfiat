@@ -129,7 +129,9 @@ impl Sim {
     /// clan in `clans` carries `leaning` (civ id to leaning; empty for a clan with a civ), `routes`
     /// (its festival route: `[{to, path, cost}]`, the path from home, so its walk is home then the path),
     /// `levied` (the food it paid in levy this turn, null when it paid none), `land` (the civ whose land
-    /// its home is on, or null), `fields` (its share of its days on fields) and `plots` (`[[tile, days, grain]]`, its field tiles
+    /// its home is on, or null), `came` (why it is its civ's: `army`, `gift`, `trade` or `founding`; null
+    /// unaligned) and `came_turn` (that join's turn), `freed` (the civ whose army freed it, while it is
+    /// unaligned), `freed_turn` and `freed_from` (the turn of that freeing and the civ it left; `won::came`), `fields` (its share of its days on fields) and `plots` (`[[tile, days, grain]]`, its field tiles
     /// this turn, from `fields::plots`).
     /// `markets` is `{id: market}`, each market with `clans` (the clans whose festival it is).
     /// `rules()` gives `join`, the leaning a clan joins a civ at, for the tints. `units` is the camps,
@@ -200,9 +202,8 @@ impl Sim {
                     "given": c.given,
                     "joined": c.joined,
                     "gifted": c.gifted,
-                    "standing": part.clans + part.land,
+                    "standing": part.clans,
                     "standing_clans": part.clans,
-                    "standing_land": part.land,
                     "pressed": c.pressed,
                     "besieged": c.besieged,
                     "fallen": c.fallen,
@@ -300,11 +301,25 @@ impl Sim {
         let standing: Vec<(u32, &BTreeMap<u32, f64>)> =
             w.standing.iter().enumerate().map(|(k, s)| (picked + k as u32, s)).collect();
         let clan_civ: Vec<(u32, u32)> = w.clans.values().filter_map(|c| c.civ.map(|civ| (c.id, civ))).collect();
+        let came = engine::won::came(w);
         let clans: BTreeMap<u32, serde_json::Value> = w
             .clans
             .values()
             .map(|k| {
                 let mut row = serde_json::to_value(k).unwrap();
+                let c = came.get(&k.id).copied().unwrap_or_default();
+                // Why it is its civ's, and when: by army, gift or trade, else since founding.
+                let (how, when) = match (k.civ, c.by) {
+                    (None, _) => (None, None),
+                    (Some(_), None) => (Some("founding"), None),
+                    (Some(_), Some((by, t))) => (Some(by.key()), Some(t)),
+                };
+                row["came"] = how.into();
+                row["came_turn"] = when.into();
+                row["freed"] = k.freed.into();
+                let freed = c.freed.filter(|_| k.freed.is_some());
+                row["freed_turn"] = freed.map(|f| f.0).into();
+                row["freed_from"] = freed.and_then(|f| f.1).into();
                 row["fields"] = k.fields.into();
                 row["plots"] = serde_json::to_value(fields::plots(w, k)).unwrap();
                 row["levied"] = w.levied.get(&k.id).copied().into();
