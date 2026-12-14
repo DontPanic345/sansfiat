@@ -1,0 +1,150 @@
+ended 1 of 1: stopped for no reason: all done
+turn 281 · Main game · Standing: Red 5.7%▲; Blue 3.8%; Gold 4.5%
+feed (57 new): 280 ·!4 clans are starving (94, 291, 682, 721) | 280 ·÷Clan 3 divides; clan 750 makes its home at (-1, 18) | 280 ·÷Clan 14 divides; clan 751 makes its home at (-4, -17) | 280 ·÷Clan 110 divides; clan 752 makes its home at (-1, 15) | 280 ·÷Clan 123 divides; clan 753 makes its home at (-14, -3) | 280 ·÷Clan 163 divides; clan 754 makes its home at (-15, 15) | 280 ·⇉Clan 94 merges into clan 154 | 280 ·⇉Clan 722 merges into clan 291 | 280 ·⇉Clan 733 merges into clan 739 | 280 ·⇉Clan 738 merges into clan 646 | 280 ·+Red raises an army at (8, 8) | 280 ·+Blue raises an army at (-16, 2) | 280 ·+Gold raises an army at (-16, 16) | 280 ·↻Gold's army at (-16, 16) is resupplied
+ended 1 of 1: stopped for no reason: all done
+turn 282 · Main game · Standing: Red 5.8%▲; Blue 3.8%; Gold 4.8%
+feed (16 new): 281 ·!Clan 409 is starving | 281 ·÷Clan 36 divides; clan 758 makes its home at (-8, -14) | 281 ·÷Clan 153 divides; clan 759 makes its home at (-6, -12) | 281 ·÷Clan 154 divides; clan 760 makes its home at (-5, -15) | 281 ·÷Clan 342 divides; clan 761 makes its home at (-10, 7) | 281 ·÷Clan 440 divides; clan 762 makes its home at (-19, 16) | 281 ·÷Clan 468 divides; clan 763 makes its home at (-13, 15) | 281 ·÷Clan 646 divides; clan 764 makes its home at (-2, -14) | 281 ·⇉Clan 409 merges into clan 153 | 281 ·⇉Clan 737 merges into clan 736 | 281 ·+Red raises more warriors for its army | 281 ·✂Red's army at (7, 14) is cut off from its capital | 281 ·✂Blue's army at (-11, -2) is cut off from its capital | 281 ·■A hearth is tamed at (-3, 12)
+ended 1 of 1: stopped for no reason: all done
+turn 283 · Main game · Standing: Red 5.9%▲; Blue 3.8%; Gold 4.9%
+feed (6 new): 282 ·≡Clan 721 takes up fields at (3, 12) | 282 ·≡Clan 581 takes up fields at (-22, 19) | 282 ·≡Clan 199 takes up fields at (6, 8) | 282 ·≡Clan 682 takes up fields at (3, 11) | 282 ·!9 clans are starving (154, 440, 534, 610, …) | 282 ·÷Clan 260 divides; clan 765 makes its home at (-10, -1)
+ended 1 of 1: stopped for no reason: all done
+turn 284 · Main game · Standing: Red 6.7%▲; Blue 3.8%; Gold 5.1%
+feed (13 new): 283 ·≡Clan 544 takes up fields at (-18, 14) | 283 ·!3 clans are starving (739, 761, 765) | 283 ·÷Clan 14 divides; clan 766 makes its home at (-4, -16) | 283 ·÷Clan 95 divides; clan 767 makes its home at (21, -12) | 283 ·÷Clan 96 divides; clan 768 makes its home at (8, 10) | 283 ·÷Clan 170 divides; clan 769 makes its home at (8, 7) | 283 ·⇉Clan 440 merges into clan 342 | 283 ·⇉Clan 697 merges into clan 682 | 283 ·⇉Clan 763 merges into clan 109 | 283 ··Blue's army forages at (-9, -2) | 283 ·✂Gold's army at (-10, 15) is cut off from its capital | 283 ·✚Clan 424 joins Gold: won by Gold's army standing on its home | 283 ·✚Clan 750 joins Red: won by Red's army standing on its home
+ended 1 of 1: stopped for no reason: all done
+turn 285 · Main game · Standing: Red 7.1%▲; Blue 3.7%; Gold 5.4%
+feed (15 new): 284 ·÷Clan 184 divides; clan 770 makes its home at (3, 10) | 284 ·÷Clan 252 divides; clan 771 makes its home at (2, 12) | 284 ·÷Clan 342 divides; clan 772 makes its home at (-17, 14) | 284 ·÷Clan 432 divides; clan 773 makes its home at (-7, -4) | 284 ·÷Clan 544 divides; clan 774 makes its home at (-22, 20) | 284 ·÷Clan 626 divides; clan 775 makes its home at (-15, 13) | 284 ·⇉Clan 761 merges into clan 728 | 284 ·⇉Clan 762 merges into clan 448 | 284 ·⇉Clan 765 merges into clan 153 | 284 ··Red's army forages at (-1, 18) | 284 ··Gold's army forages at (-10, 15) | 284 ·↻Gold's army at (-10, 15) is resupplied | 284 ·■A hearth is tamed at (-19, 17) | 284 ·⌂A town forms at (-2, 19): 3 clans live by the festival
+ended 1 of 1: stopped for no reason: all done
+turn 286 · Main game · Standing: Red 7.3%▲; Blue 3.7%; Gold 5.5%
+feed (13 new): 285 ·≡Clan 434 takes up fields at (4, 12) | 285 ·≡Clan 769 takes up fields at (8, 7) | 285 ·≡Clan 770 takes up fields at (3, 10) | 285 ·≡Clan 153 takes up fields at (-10, -3) | 285 ·!5 clans are starving (424, 432, 766, 767, …) | 285 ·÷Clan 3 divides; clan 776 makes its home at (-1, 17) | 285 ·÷Clan 153 divides; clan 777 makes its home at (-10, -1) | 285 ·÷Clan 448 divides; clan 778 makes its home at (-18, 16) | 285 ·÷Clan 450 divides; clan 779 makes its home at (-5, -11) | 285 ·÷Clan 728 divides; clan 780 makes its home at (-10, 6) | 285 ·!Red's army at (-5, 20) goes hungry | 285 ··Blue's army forages at (-7, -2) | 285 ·!Gold's army at (-11, 15) goes hungry
+ended 1 of 1: stopped for no reason: all done
+turn 287 · Main game · Standing: Red 7.5%▲; Blue 3.7%; Gold 5.7%
+feed (7 new): 286 ·≡Clan 342 takes up fields at (-17, 13) | 286 ·≡Clan 252 takes up fields at (8, 8) | 286 ·≡Clan 772 takes up fields at (-17, 14) | 286 ·!7 clans are starving (448, 728, 751, 774, …) | 286 ·⇉Clan 771 merges into clan 682 | 286 ··Red's army forages at (-5, 20) | 286 ·↻Red's army at (-5, 20) is resupplied
+ended 1 of 1: stopped for no reason: all done
+turn 288 · Main game · Standing: Red 8.1%▲; Blue 3.7%; Gold 5.8%
+feed (13 new): 287 ·≡Clan 109 takes up fields at (-13, 14) | 287 ·!2 clans are starving (768, 779) | 287 ·÷Clan 184 divides; clan 781 makes its home at (2, 12) | 287 ·÷Clan 282 divides; clan 782 makes its home at (-7, -9) | 287 ·÷Clan 682 divides; clan 783 makes its home at (4, 11) | 287 ·⌂Red founds a settlement at (2, 12): clan 781 settled at the signpost | 287 ·⇉Clan 424 merges into clan 449 | 287 ·⇉Clan 448 merges into clan 778 | 287 ·⇉Clan 759 merges into clan 779 | 287 ·⇉Clan 774 merges into clan 581 | 287 ·!Red's army at (-1, 18) goes hungry | 287 ··Blue's army forages at (-3, -3) | 287 ·✕Gold's warriors disband from hunger at (-16, 17); they rejoin clan 163
+ended 1 of 1: stopped for no reason: all done
+turn 289 · Main game · Standing: Red 8.5%▲; Blue 3.7%; Gold 5.9%
+feed (15 new): 288 ·≡Clan 682 takes up fields at (3, 11) | 288 ·≡Clan 751 takes up fields at (-4, -17) | 288 ·!4 clans are starving (244, 537, 775, 782) | 288 ·÷Clan 14 divides; clan 786 makes its home at (-7, -11) | 288 ·÷Clan 163 divides; clan 787 makes its home at (-16, 17) | 288 ·÷Clan 581 divides; clan 788 makes its home at (-21, 18) | 288 ·÷Clan 721 divides; clan 789 makes its home at (2, 13) | 288 ·÷Clan 736 divides; clan 790 makes its home at (-19, 17) | 288 ·⇉Clan 728 merges into clan 739 | 288 ·⇉Clan 766 merges into clan 135 | 288 ·⇉Clan 777 merges into clan 432 | 288 ·⇉Clan 778 merges into clan 714 | 288 ·+Gold raises an army at (-16, 16) | 288 ·!Blue's army at (-7, -2) goes hungry
+ended 1 of 1: stopped for no reason: all done
+turn 290 · Main game · Standing: Red 8.7%▲; Blue 3.6%; Gold 5.9%
+feed (13 new): 289 ·≡Clan 714 takes up fields at (-20, 16) | 289 ·≡Clan 721 takes up fields at (3, 12) | 289 ·!8 clans are starving (163, 417, 487, 581, …) | 289 ·÷Clan 135 divides; clan 792 makes its home at (-5, -13) | 289 ·÷Clan 153 divides; clan 793 makes its home at (-10, -1) | 289 ·÷Clan 244 divides; clan 794 makes its home at (-6, -12) | 289 ·÷Clan 342 divides; clan 795 makes its home at (-7, 4) | 289 ·÷Clan 544 divides; clan 796 makes its home at (-7, 5) | 289 ·⇉Clan 537 merges into clan 163 | 289 ·⇉Clan 779 merges into clan 126 | 289 ··Red's army forages at (3, 15) | 289 ··Blue's army forages at (-7, -2) | 289 ·↺Clan 200 goes back to gathering at (-16, 2): under a tenth of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 291 · Main game · Standing: Red 9.0%▲; Blue 4.1%; Gold 5.8%
+feed (25 new): 290 ·!Red's army at (7, 14) goes hungry | 290 ·!Blue's army at (-8, -2) goes hungry | 290 ·✂Gold's army at (-10, 15) is cut off from its capital | 290 ·✚Clan 432 joins Blue: won by Blue's army standing on its home | 290 ·⌂Clan 318 settles at (8, -16): a fifth or more of its days on fields for 10 turns | 290 ·⌂Clan 545 settles at (11, -16): a fifth or more of its days on fields for 10 turns | 290 ·⌂Clan 585 settles at (-12, -3): a fifth or more of its days on fields for 10 turns | 290 ·⌂Clan 626 settles at (-16, 12): a fifth or more of its days on fields for 10 turns | 290 ·⌂Clan 663 settles at (-14, 15): a fifth or more of its days on fields for 10 turns | 290 ·⌂Clan 665 settles at (0, 13): a fifth or more of its days on fields for 10 turns | 290 ·⌂Clan 672 settles at (-12, 16): a fifth or more of its days on fields for 10 turns | 290 ·⌂Clan 676 settles at (-14, 16): a fifth or more of its days on fields for 10 turns | 290 ·⌂Clan 680 settles at (4, 10): a fifth or more of its days on fields for 10 turns | 290 ·⌂Clan 752 settles at (-1, 16): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 292 · Main game · Standing: Red 9.4%▲; Blue 4.1%; Gold 5.8%
+feed (20 new): 291 ·÷Clan 714 divides; clan 804 makes its home at (-19, 16) | 291 ·÷Clan 750 divides; clan 805 makes its home at (0, 18) | 291 ·⇉Clan 581 merges into clan 736 | 291 ·⇉Clan 793 merges into clan 153 | 291 ·⇉Clan 794 merges into clan 792 | 291 ·⇉Clan 796 merges into clan 795 | 291 ··Red's army forages at (7, 14) | 291 ·↻Red's army at (7, 14) is resupplied | 291 ··Blue's army forages at (-8, -2) | 291 ·↻Blue's army at (-8, -2) is resupplied | 291 ··Gold's army forages at (-10, 15) | 291 ·↻Gold's army at (-10, 15) is resupplied | 291 ·⌂Clan 123 settles at (-13, -3): a fifth or more of its days on fields for 10 turns | 291 ·⌂Clan 736 settles at (-21, 18): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 293 · Main game · Standing: Red 9.5%▲; Blue 4.1%; Gold 5.8%
+feed (10 new): 292 ·≡Clan 342 takes up fields at (-17, 13) | 292 ·≡Clan 802 takes up fields at (7, 7) | 292 ·!6 clans are starving (432, 758, 767, 783, …) | 292 ·÷Clan 126 divides; clan 806 makes its home at (-10, -1) | 292 ·÷Clan 342 divides; clan 807 makes its home at (-7, 5) | 292 ·÷Clan 626 divides; clan 808 makes its home at (-15, 13) | 292 ·⇉Clan 795 merges into clan 799 | 292 ·!Red's army at (9, 11) goes hungry | 292 ·!Blue's army at (-8, -2) goes hungry | 292 ·!Gold's army at (-11, 15) goes hungry
+ended 1 of 1: stopped for no reason: all done
+turn 294 · Main game · Standing: Red 9.7%▲; Blue 4.0%; Gold 5.8%
+feed (17 new): 293 ·≡Clan 153 takes up fields at (-10, -3) | 293 ·!6 clans are starving (271, 773, 801, 804, …) | 293 ·÷Clan 135 divides; clan 809 makes its home at (-4, -14) | 293 ·÷Clan 184 divides; clan 810 makes its home at (7, 3) | 293 ·÷Clan 471 divides; clan 811 makes its home at (-22, 20) | 293 ·÷Clan 736 divides; clan 812 makes its home at (-20, 18) | 293 ·⇉Clan 112 merges into clan 231 | 293 ·⇉Clan 799 merges into clan 739 | 293 ·⇉Clan 804 merges into clan 714 | 293 ·⇢0.6 people leave Blue's clans for others | 293 ·+Red raises more warriors for its army | 293 ·↻Red's army at (8, 8) is resupplied | 293 ·⌂Clan 773 settles at (-7, -4): a fifth or more of its days on fields for 10 turns | 293 ·◉A market forms at (-22, 20)
+ended 1 of 1: stopped for no reason: all done
+turn 295 · Main game · Standing: Red 9.8%▲; Blue 3.9%; Gold 5.9%
+feed (11 new): 294 ·≡Clan 721 takes up fields at (3, 12) | 294 ·≡Clan 798 takes up fields at (-17, 15) | 294 ·!6 clans are starving (199, 291, 471, 767, …) | 294 ·÷Clan 544 divides; clan 814 makes its home at (-18, 15) | 294 ·⇉Clan 803 merges into clan 109 | 294 ·⇉Clan 807 merges into clan 739 | 294 ·⇢0.7 people leave Blue's clans for others | 294 ·+Red raises more warriors for its army | 294 ·✕Blue's warriors disband from hunger at (-15, 2); they rejoin clan 200 | 294 ·✕Gold's warriors disband from hunger at (-16, 17); they rejoin clan 163 | 294 ·⌂Clan 95 settles at (21, -11): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 296 · Main game · Standing: Red 9.7%▲; Blue 3.9%; Gold 6.3%
+feed (17 new): 295 ·≡Clan 153 takes up fields at (-10, -3) | 295 ·!5 clans are starving (83, 91, 736, 810, …) | 295 ·÷Clan 48 divides; clan 815 makes its home at (-4, 19) | 295 ·÷Clan 69 divides; clan 816 makes its home at (-9, -8) | 295 ·÷Clan 300 divides; clan 817 makes its home at (-15, 18) | 295 ·÷Clan 342 divides; clan 818 makes its home at (-7, 5) | 295 ·÷Clan 739 divides; clan 819 makes its home at (-8, 5) | 295 ·⇉Clan 471 merges into clan 790 | 295 ·⇉Clan 773 merges into clan 432 | 295 ·⇉Clan 801 merges into clan 140 | 295 ·⇉Clan 806 merges into clan 153 | 295 ·⇢2.1 people leave Blue's clans for others | 295 ·✂Red's army at (7, 14) is cut off from its capital | 295 ·⌂Clan 770 settles at (3, 10): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 297 · Main game · Standing: Red 9.7%▲; Blue 3.9%; Gold 6.3%
+feed (11 new): 296 ·≡Clan 199 takes up fields at (6, 8) | 296 ·≡Clan 231 takes up fields at (-14, 17) | 296 ·!4 clans are starving (170, 739, 767, 798) | 296 ·÷Clan 217 divides; clan 820 makes its home at (-8, -4) | 296 ·÷Clan 244 divides; clan 821 makes its home at (-4, -2) | 296 ·÷Clan 788 divides; clan 822 makes its home at (-21, 19) | 296 ·⇉Clan 792 merges into clan 646 | 296 ·⇉Clan 798 merges into clan 790 | 296 ·⌂Clan 434 settles at (3, 12): a fifth or more of its days on fields for 10 turns | 296 ·⌂Clan 667 settles at (-14, 17): a fifth or more of its days on fields for 10 turns | 296 ·⌂Clan 776 settles at (-1, 17): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 298 · Main game · Standing: Red 9.6%▲; Blue 3.9%; Gold 6.5%
+feed (17 new): 297 ·→Clan 809 moves on to (-6, -12) | 297 ·≡Clan 817 takes up fields at (-15, 18) | 297 ·!5 clans are starving (646, 816, 818, 819, …) | 297 ·÷Clan 153 divides; clan 823 makes its home at (-10, -1) | 297 ·÷Clan 790 divides; clan 824 makes its home at (-19, 16) | 297 ·⇉Clan 739 merges into clan 819 | 297 ·⇉Clan 809 merges into clan 135 | 297 ·⇉Clan 810 merges into clan 148 | 297 ·⇉Clan 814 merges into clan 544 | 297 ·⇢1.2 people leave Red's clans for others | 297 ··Red's army forages at (4, 15) | 297 ·↻Red's army at (4, 15) is resupplied | 297 ·⌂Clan 110 settles at (-1, 16): a fifth or more of its days on fields for 10 turns | 297 ·⌂Clan 790 settles at (-20, 18): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 299 · Main game · Standing: Red 9.6%▲; Blue 3.9%; Gold 6.6%
+feed (10 new): 298 ·≡Clan 170 takes up fields at (7, 8) | 298 ·≡Clan 342 takes up fields at (-17, 13) | 298 ·!7 clans are starving (148, 152, 767, 808, …) | 298 ·÷Clan 148 divides; clan 825 makes its home at (7, 4) | 298 ·÷Clan 544 divides; clan 826 makes its home at (-18, 15) | 298 ·⇉Clan 818 merges into clan 819 | 298 ·⇉Clan 820 merges into clan 217 | 298 ·!Red's army at (8, 13) goes hungry | 298 ·⌂Clan 293 settles at (5, 8): a fifth or more of its days on fields for 10 turns | 298 ·⌂Clan 682 settles at (3, 11): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 300 · Main game · Standing: Red 9.7%▲; Blue 3.9%; Gold 6.7%
+feed (10 new): 299 ·≡Clan 300 takes up fields at (-16, 18) | 299 ·≡Clan 153 takes up fields at (-10, -3) | 299 ·!Clan 826 is starving | 299 ·÷Clan 819 divides; clan 827 makes its home at (-7, 4) | 299 ·⇉Clan 808 merges into clan 614 | 299 ·⇉Clan 821 merges into clan 244 | 299 ·⇉Clan 823 merges into clan 153 | 299 ··Red's army forages at (8, 13) | 299 ·↻Red's army at (8, 13) is resupplied | 299 ·↺Clan 787 goes back to gathering at (-16, 17): under a tenth of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 301 · Main game · Standing: Red 9.7%▲; Blue 3.9%; Gold 6.7%
+feed (7 new): 300 ·≡Clan 769 takes up fields at (8, 7) | 300 ·≡Clan 170 takes up fields at (7, 8) | 300 ·!3 clans are starving (760, 767, 819) | 300 ·÷Clan 153 divides; clan 828 makes its home at (-10, -1) | 300 ·÷Clan 217 divides; clan 829 makes its home at (-8, -4) | 300 ·✕Red's warriors disband from hunger at (9, 11); they rejoin clan 252 | 300 ·⌂Clan 786 settles at (-8, -10): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 302 · Main game · Standing: Red 9.8%▲; Blue 3.9%; Gold 6.8%
+feed (4 new): 301 ·!6 clans are starving (217, 244, 634, 827, …) | 301 ·+Red raises more warriors for its army | 301 ·⌂Clan 788 settles at (-21, 18): a fifth or more of its days on fields for 10 turns | 301 ·⌂Clan 797 settles at (6, 7): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 303 · Main game · Standing: Red 9.8%▲; Blue 3.9%; Gold 6.8%
+feed (10 new): 302 ·≡Clan 342 takes up fields at (-17, 13) | 302 ·≡Clan 170 takes up fields at (7, 8) | 302 ·!2 clans are starving (135, 767) | 302 ·⇉Clan 826 merges into clan 714 | 302 ·⇉Clan 828 merges into clan 153 | 302 ·⇉Clan 829 merges into clan 217 | 302 ··Red's army forages at (8, 8) | 302 ·↻Red's army at (8, 8) is resupplied | 302 ·■A hearth is tamed at (-20, 18) | 302 ·⌂Clan 800 settles at (-9, -9): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 304 · Main game · Standing: Red 9.8%▲; Blue 3.9%; Gold 6.9%
+feed (8 new): 303 ·≡Clan 184 takes up fields at (7, 9) | 303 ·≡Clan 153 takes up fields at (-10, -3) | 303 ·!3 clans are starving (252, 291, 812) | 303 ·÷Clan 135 divides; clan 830 makes its home at (-10, -1) | 303 ·÷Clan 714 divides; clan 831 makes its home at (-19, 16) | 303 ·⇉Clan 827 merges into clan 819 | 303 ·⌂Clan 432 settles at (-9, -2): a fifth or more of its days on fields for 10 turns | 303 ·⌂Clan 802 settles at (7, 8): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 305 · Main game · Standing: Red 10.0%▲; Blue 3.8%; Gold 6.8%
+feed (10 new): 304 ·≡Clan 830 takes up fields at (-10, -1) | 304 ·≡Clan 170 takes up fields at (7, 8) | 304 ·!2 clans are starving (714, 825) | 304 ·÷Clan 217 divides; clan 832 makes its home at (-8, -4) | 304 ·÷Clan 282 divides; clan 833 makes its home at (-7, -9) | 304 ·÷Clan 734 divides; clan 834 makes its home at (-8, 4) | 304 ·÷Clan 786 divides; clan 835 makes its home at (-6, -12) | 304 ·÷Clan 819 divides; clan 836 makes its home at (-7, 5) | 304 ·⇉Clan 816 merges into clan 69 | 304 ·✂Red's army at (9, 12) is cut off from its capital
+ended 1 of 1: stopped for no reason: all done
+turn 306 · Main game · Standing: Red 10.2%▲; Blue 3.8%; Gold 6.9%
+feed (5 new): 305 ·≡Clan 96 takes up fields at (8, 9) | 305 ·≡Clan 769 takes up fields at (8, 7) | 305 ·!7 clans are starving (217, 734, 819, 830, …) | 305 ·⇉Clan 781 merges into clan 434 | 305 ·✚Clan 152 joins Red: won by Red's army standing on its home
+ended 1 of 1: stopped for no reason: all done
+turn 307 · Main game · Standing: Red 10.5%▲; Blue 3.8%; Gold 6.9%
+feed (8 new): 306 ·≡Clan 252 takes up fields at (8, 8) | 306 ·≡Clan 170 takes up fields at (7, 8) | 306 ·!6 clans are starving (69, 646, 825, 834, …) | 306 ·⇉Clan 819 merges into clan 834 | 306 ·⇉Clan 830 merges into clan 153 | 306 ··Red's army forages at (5, 15) | 306 ·↻Red's army at (5, 15) is resupplied | 306 ·⌂Clan 824 settles at (-19, 17): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 308 · Main game · Standing: Red 10.6%▲; Blue 3.8%; Gold 6.9%
+feed (10 new): 307 ·≡Clan 665 takes up fields at (0, 13) | 307 ·→Clan 760 moves on to (-5, -11) | 307 ·!Clan 152 is starving | 307 ·÷Clan 69 divides; clan 837 makes its home at (-5, -15) | 307 ·÷Clan 153 divides; clan 838 makes its home at (-10, -1) | 307 ·⇉Clan 734 merges into clan 834 | 307 ·⇉Clan 832 merges into clan 217 | 307 ·⇉Clan 833 merges into clan 69 | 307 ·⇢0.2 people leave Red's clans for others | 307 ·!Red's army at (9, 12) goes hungry
+ended 1 of 1: stopped for no reason: all done
+turn 309 · Main game · Standing: Red 10.7%▲; Blue 3.8%; Gold 6.9%
+feed (9 new): 308 ·≡Clan 170 takes up fields at (7, 8) | 308 ·!4 clans are starving (170, 825, 836, 838) | 308 ·÷Clan 109 divides; clan 839 makes its home at (-9, 4) | 308 ·÷Clan 342 divides; clan 840 makes its home at (-10, 4) | 308 ·÷Clan 665 divides; clan 841 makes its home at (0, 14) | 308 ·⇉Clan 836 merges into clan 834 | 308 ··Red's army forages at (9, 12) | 308 ·↻Red's army at (9, 12) is resupplied | 308 ·⌂Clan 468 settles at (-12, 14): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 310 · Main game · Standing: Red 10.7%▲; Blue 3.8%; Gold 7.0%
+feed (7 new): 309 ·≡Clan 69 takes up fields at (-9, -9) | 309 ·≡Clan 769 takes up fields at (8, 7) | 309 ·÷Clan 342 divides; clan 842 makes its home at (-7, 5) | 309 ·÷Clan 740 divides; clan 843 makes its home at (-11, 5) | 309 ·⇉Clan 760 merges into clan 126 | 309 ·⇉Clan 838 merges into clan 153 | 309 ·!Red's army at (9, 11) goes hungry
+ended 1 of 1: stopped for no reason: all done
+turn 311 · Main game · Standing: Red 10.8%▲; Blue 3.8%; Gold 7.0%
+feed (9 new): 310 ·→Clan 835 moves on to (-5, -11) | 310 ·!2 clans are starving (740, 825) | 310 ·÷Clan 153 divides; clan 844 makes its home at (-10, -1) | 310 ·÷Clan 217 divides; clan 845 makes its home at (-8, -4) | 310 ·÷Clan 282 divides; clan 846 makes its home at (-7, -9) | 310 ·⇉Clan 835 merges into clan 126 | 310 ··Red's army forages at (9, 11) | 310 ·↻Red's army at (9, 11) is resupplied | 310 ·⌂Clan 656 settles at (4, 13): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 312 · Main game · Standing: Red 10.7%▲; Blue 3.8%; Gold 7.0%
+feed (6 new): 311 ·≡Clan 342 takes up fields at (-17, 13) | 311 ·!8 clans are starving (22, 152, 217, 839, …) | 311 ·÷Clan 22 divides; clan 847 makes its home at (7, 7) | 311 ·÷Clan 153 divides; clan 848 makes its home at (-6, -12) | 311 ·⇉Clan 844 merges into clan 153 | 311 ·!Red's army at (8, 10) goes hungry
+ended 1 of 1: stopped for no reason: all done
+turn 313 · Main game · Standing: Red 10.8%▲; Blue 3.8%; Gold 7.0%
+feed (8 new): 312 ·≡Clan 847 takes up fields at (7, 7) | 312 ·!4 clans are starving (126, 825, 834, 846) | 312 ·÷Clan 126 divides; clan 849 makes its home at (-10, -1) | 312 ·⇉Clan 170 merges into clan 199 | 312 ·⇉Clan 842 merges into clan 780 | 312 ··Red's army forages at (8, 8) | 312 ·↻Red's army at (8, 8) is resupplied | 312 ·⌂Clan 614 settles at (-16, 13): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 314 · Main game · Standing: Red 10.8%▲; Blue 3.8%; Gold 7.0%
+feed (7 new): 313 ·≡Clan 849 takes up fields at (-10, -1) | 313 ·!4 clans are starving (252, 545, 646, 848) | 313 ·÷Clan 780 divides; clan 850 makes its home at (-10, 6) | 313 ·⇉Clan 840 merges into clan 843 | 313 ·⇉Clan 845 merges into clan 217 | 313 ·⇉Clan 846 merges into clan 282 | 313 ·↺Clan 812 goes back to gathering at (-20, 18): under a tenth of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 315 · Main game · Standing: Red 10.8%▲; Blue 3.8%; Gold 7.0%
+feed (6 new): 314 ·≡Clan 342 takes up fields at (-17, 13) | 314 ·≡Clan 769 takes up fields at (8, 7) | 314 ·!2 clans are starving (825, 849) | 314 ·÷Clan 199 divides; clan 851 makes its home at (5, 8) | 314 ·÷Clan 780 divides; clan 852 makes its home at (-7, 5) | 314 ·✂Red's army at (9, 12) is cut off from its capital
+ended 1 of 1: stopped for no reason: all done
+turn 316 · Main game · Standing: Red 10.7%▲; Blue 3.8%; Gold 7.0%
+feed (3 new): 315 ·!3 clans are starving (433, 767, 780) | 315 ·÷Clan 282 divides; clan 853 makes its home at (-9, -8) | 315 ·⇉Clan 849 merges into clan 153
+ended 1 of 1: stopped for no reason: all done
+turn 317 · Main game · Standing: Red 10.8%▲; Blue 3.8%; Gold 7.1%
+feed (8 new): 316 ·→Clan 848 moves on to (-5, -11) | 316 ·≡Clan 252 takes up fields at (8, 8) | 316 ·≡Clan 545 takes up fields at (10, -16) | 316 ·!2 clans are starving (825, 852) | 316 ·÷Clan 153 divides; clan 854 makes its home at (-10, -1) | 316 ·÷Clan 217 divides; clan 855 makes its home at (-8, -4) | 316 ··Red's army forages at (5, 15) | 316 ·↻Red's army at (5, 15) is resupplied
+ended 1 of 1: stopped for no reason: all done
+turn 318 · Main game · Standing: Red 11.2%▲; Blue 3.8%; Gold 7.1%
+feed (5 new): 317 ·!4 clans are starving (217, 853, 854, 855) | 317 ·⇉Clan 780 merges into clan 834 | 317 ·⇉Clan 848 merges into clan 126 | 317 ·✚Clan 847 joins Red: won by Red's gifts | 317 ·!Red's army at (9, 12) goes hungry
+ended 1 of 1: stopped for no reason: all done
+turn 319 · Main game · Standing: Red 11.2%▲; Blue 3.8%; Gold 7.1%
+feed (10 new): 318 ·≡Clan 545 takes up fields at (10, -16) | 318 ·→Clan 839 moves on to (-8, 5) | 318 ·≡Clan 769 takes up fields at (8, 7) | 318 ·!3 clans are starving (126, 152, 825) | 318 ·÷Clan 153 divides; clan 856 makes its home at (-6, -12) | 318 ·⇉Clan 854 merges into clan 153 | 318 ·⇉Clan 855 merges into clan 217 | 318 ·⇢0.5 people leave Red's clans for others | 318 ··Red's army forages at (9, 12) | 318 ·↻Red's army at (9, 12) is resupplied
+ended 1 of 1: stopped for no reason: all done
+turn 320 · Main game · Standing: Red 11.2%▲; Blue 3.7%; Gold 7.1%
+feed (3 new): 319 ·!Clan 839 is starving | 319 ·÷Clan 126 divides; clan 857 makes its home at (-10, -1) | 319 ·!Red's army at (9, 11) goes hungry
+ended 1 of 1: stopped for no reason: all done
+turn 321 · Main game · Standing: Red 11.2%▲; Blue 3.7%; Gold 7.0%
+feed (6 new): 320 ·≡Clan 857 takes up fields at (-10, -1) | 320 ·!2 clans are starving (481, 856) | 320 ·⇉Clan 839 merges into clan 834 | 320 ·⇢1.0 people leave Gold's clans for others | 320 ··Red's army forages at (8, 8) | 320 ·↻Red's army at (8, 8) is resupplied
+ended 1 of 1: stopped for no reason: all done
+turn 322 · Main game · Standing: Red 11.1%▲; Blue 3.7%; Gold 7.0%
+feed (4 new): 321 ·!5 clans are starving (199, 252, 291, 646, …) | 321 ·÷Clan 217 divides; clan 858 makes its home at (-8, -4) | 321 ·÷Clan 834 divides; clan 859 makes its home at (-8, 5) | 321 ·⌂Clan 14 settles at (-4, -17): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 323 · Main game · Standing: Red 11.1%▲; Blue 3.7%; Gold 7.0%
+feed (4 new): 322 ·≡Clan 769 takes up fields at (8, 7) | 322 ·!2 clans are starving (217, 834) | 322 ·⇉Clan 857 merges into clan 153 | 322 ·✂Red's army at (9, 12) is cut off from its capital
+ended 1 of 1: stopped for no reason: all done
+turn 324 · Main game · Standing: Red 11.0%▲; Blue 3.8%; Gold 7.0%
+feed (5 new): 323 ·≡Clan 342 takes up fields at (-17, 13) | 323 ·→Clan 856 moves on to (-5, -11) | 323 ·!Clan 859 is starving | 323 ·÷Clan 153 divides; clan 860 makes its home at (-10, -1) | 323 ·⇉Clan 834 merges into clan 859
+ended 1 of 1: stopped for no reason: all done
+turn 325 · Main game · Standing: Red 11.3%▲; Blue 3.7%; Gold 7.0%
+feed (10 new): 324 ·→Clan 853 moves on to (-6, -12) | 324 ·→Clan 852 moves on to (-7, 4) | 324 ·≡Clan 199 takes up fields at (7, 8) | 324 ·!2 clans are starving (858, 860) | 324 ·÷Clan 282 divides; clan 861 makes its home at (-7, -9) | 324 ·÷Clan 342 divides; clan 862 makes its home at (-7, 5) | 324 ·÷Clan 850 divides; clan 863 makes its home at (-9, 4) | 324 ·⇉Clan 856 merges into clan 126 | 324 ·!Red's army at (0, 17) goes hungry | 324 ·✚Clan 34 joins Red: won by Red's army standing on its home
+ended 1 of 1: stopped for no reason: all done
+turn 326 · Main game · Standing: Red 11.2%▲; Blue 3.7%; Gold 7.0%
+feed (7 new): 325 ·→Clan 825 moves on to (8, 2) | 325 ·≡Clan 853 takes up fields at (-6, -12) | 325 ·!5 clans are starving (850, 852, 853, 861, …) | 325 ·⇉Clan 860 merges into clan 153 | 325 ··Red's army forages at (0, 17) | 325 ·↻Red's army at (0, 17) is resupplied | 325 ·⌂Clan 450 settles at (-10, -4): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 327 · Main game · Standing: Red 11.1%▲; Blue 3.8%; Gold 7.1%
+feed (7 new): 326 ·≡Clan 769 takes up fields at (8, 7) | 326 ·≡Clan 199 takes up fields at (7, 8) | 326 ·÷Clan 153 divides; clan 864 makes its home at (-10, -1) | 326 ·⇉Clan 152 merges into clan 271 | 326 ·⇉Clan 852 merges into clan 859 | 326 ·⇢1.0 people leave Red's clans for others | 326 ·!Red's army at (4, 15) goes hungry
+ended 1 of 1: stopped for no reason: all done
+turn 328 · Main game · Standing: Red 11.1%▲; Blue 3.8%; Gold 7.1%
+feed (9 new): 327 ·≡Clan 853 takes up fields at (-6, -12) | 327 ·!Clan 864 is starving | 327 ·÷Clan 96 divides; clan 865 makes its home at (4, 16) | 327 ·÷Clan 184 divides; clan 866 makes its home at (4, 15) | 327 ·⌂Red founds a settlement at (4, 16): clan 865 settled at the signpost | 327 ·⇉Clan 861 merges into clan 69 | 327 ·⇉Clan 862 merges into clan 859 | 327 ··Red's army forages at (4, 15) | 327 ·⌂Clan 69 settles at (-9, -9): a fifth or more of its days on fields for 10 turns
+ended 1 of 1: stopped for no reason: all done
+turn 329 · Main game · Standing: Red 11.1%▲; Blue 3.7%; Gold 7.0%
+feed (7 new): 328 ·→Clan 850 moves on to (-7, 5) | 328 ·≡Clan 342 takes up fields at (-17, 13) | 328 ·!3 clans are starving (69, 825, 866) | 328 ·÷Clan 342 divides; clan 869 makes its home at (-10, 7) | 328 ·⇉Clan 825 merges into clan 148 | 328 ·⇉Clan 864 merges into clan 153 | 328 ·!Red's army at (8, 13) goes hungry
+ended 1 of 1: stopped for no reason: all done
+turn 330 · Main game · Standing: Red 11.0%▲; Blue 3.7%; Gold 7.0%
+feed (6 new): 329 ·≡Clan 853 takes up fields at (-6, -12) | 329 ·→Clan 858 moves on to (-10, -1) | 329 ·!2 clans are starving (850, 865) | 329 ·⇉Clan 866 merges into clan 865 | 329 ··Red's army forages at (8, 13) | 329 ·↻Red's army at (8, 13) is resupplied

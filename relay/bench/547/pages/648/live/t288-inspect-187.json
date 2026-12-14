@@ -1,0 +1,272 @@
+{
+  "at": {
+    "q": -13,
+    "r": 10,
+    "terrain": "coast",
+    "tile": 67
+  },
+  "events": [
+    {
+      "alert": true,
+      "civ": 453,
+      "clan": 187,
+      "kind": "clanFreed",
+      "market": null,
+      "other": 455,
+      "text": "Clan 187 is freed from Gold by Red's army: one more turn makes it Red's",
+      "tile": 67,
+      "turn": 287,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 479,
+      "kind": "clanMerged",
+      "market": null,
+      "other": 187,
+      "text": "Clan 479 merges into clan 187",
+      "tile": 128,
+      "turn": 287,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 187,
+      "kind": "clanDivided",
+      "market": null,
+      "other": 485,
+      "text": "Clan 187 divides; clan 485 makes its home at (-8, 12)",
+      "tile": 184,
+      "turn": 286,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 187,
+      "kind": "clanStarving",
+      "market": null,
+      "other": null,
+      "text": "Clan 187 is starving",
+      "tile": 67,
+      "turn": 286,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 187,
+      "kind": "clanDivided",
+      "market": null,
+      "other": 480,
+      "text": "Clan 187 divides; clan 480 makes its home at (-14, 11)",
+      "tile": 48,
+      "turn": 285,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 67,
+      "kind": "clanMerged",
+      "market": null,
+      "other": 187,
+      "text": "Clan 67 merges into clan 187",
+      "tile": 107,
+      "turn": 284,
+      "unit": null
+    },
+    {
+      "alert": false,
+      "civ": null,
+      "clan": 46,
+      "kind": "clanDivided",
+      "market": null,
+      "other": 187,
+      "text": "Clan 46 divides; clan 187 makes its home at (-14, 10)",
+      "tile": 47,
+      "turn": 65,
+      "unit": null
+    }
+  ],
+  "id": 187,
+  "kind": "clan",
+  "land": null,
+  "notes": [
+    {
+      "text": "freed from Gold by Red's army: one more turn makes it Red's",
+      "turn": 287
+    },
+    {
+      "text": "took in clan 479: 1.6 people",
+      "turn": 287
+    },
+    {
+      "text": "paid a levy to Gold",
+      "turn": 287
+    },
+    {
+      "text": "sent clan 485 to (-8, 12) with 3 people: it is starving",
+      "turn": 286
+    },
+    {
+      "text": "began starving: fed 77% of its need, short of game",
+      "turn": 286
+    },
+    {
+      "text": "took in people at its festival",
+      "turn": 285
+    },
+    {
+      "text": "divided at 8 people (it splits at 8); clan 480 took the far 4 tiles",
+      "turn": 285
+    },
+    {
+      "text": "moved its home to the middle of its land",
+      "turn": 285
+    }
+  ],
+  "phase": "main",
+  "state": {
+    "basket": [
+      0.07827467157976159,
+      0.2622650644073286,
+      0.09066640105059001,
+      1.4670017481310769,
+      0.7302135692169357,
+      0.00447354037426255,
+      0.0260305977338622
+    ],
+    "civ": null,
+    "drawn": 0,
+    "fed": false,
+    "fed_ratio": 0.8286555320496448,
+    "fields": 0,
+    "freed": 453,
+    "gifts": {},
+    "harvest": [
+      0.05798557235273641,
+      0,
+      0,
+      1.9209781472152099,
+      0.9847619449835238,
+      0,
+      0
+    ],
+    "home": 67,
+    "hungry": 0,
+    "id": 187,
+    "leaning": {},
+    "lots": [
+      {
+        "good": 5,
+        "markets": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "share": 0.5829050494277546,
+        "source": 29
+      },
+      {
+        "good": 5,
+        "markets": [],
+        "share": 0.3694970003779418,
+        "source": 29
+      },
+      {
+        "good": 5,
+        "markets": [
+          36
+        ],
+        "share": 0.024680134071688724,
+        "source": 29
+      },
+      {
+        "good": 5,
+        "markets": [
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "share": 0.022917816122614895,
+        "source": 29
+      },
+      {
+        "good": 6,
+        "markets": [
+          36
+        ],
+        "share": 0.9987227977508478,
+        "source": 228
+      },
+      {
+        "good": 6,
+        "markets": [
+          36,
+          36
+        ],
+        "share": 0.001277202220425846,
+        "source": 228
+      },
+      {
+        "good": 6,
+        "markets": [
+          36
+        ],
+        "share": 1.958084844750393e-11,
+        "source": 284
+      },
+      {
+        "good": 6,
+        "markets": [
+          34,
+          36
+        ],
+        "share": 9.145658707733811e-12,
+        "source": 167
+      }
+    ],
+    "market": 452,
+    "market_turns": 223,
+    "parent": 46,
+    "people": 4.491876964418568,
+    "routes": [
+      {
+        "cost": 8,
+        "path": [
+          68,
+          69
+        ],
+        "to": 69
+      }
+    ],
+    "since": 288,
+    "sown": [],
+    "starving": false,
+    "store": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.00447354037426255,
+      0.026030597734006903
+    ],
+    "territory": [
+      66,
+      67,
+      87
+    ],
+    "walk": 0.8,
+    "walkers": 1
+  },
+  "turn": 288
+}

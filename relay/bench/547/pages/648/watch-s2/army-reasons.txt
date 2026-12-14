@@ -1,0 +1,360 @@
+== army 466
+281 marches on Gold's capital at (-13, 12): it outweighs it
+281 raised at (-8, -6) with 1 warriors from its clans
+281 marches on Gold's capital at (-13, 12): it outweighs it
+281 raised at (-8, -6) with 1 warriors from its clans
+281 marches on Gold's capital at (-13, 12): it outweighs it
+281 raised at (-8, -6) with 1 warriors from its clans
+281 marches on Gold's capital at (-13, 12): it outweighs it
+281 raised at (-8, -6) with 1 warriors from its clans
+281 marches on Gold's capital at (-13, 12): it outweighs it
+281 raised at (-8, -6) with 1 warriors from its clans
+282 raised 1 more warriors: 2 in its army
+282 raised 1 more warriors: 2 in its army
+282 raised 1 more warriors: 2 in its army
+282 raised 1 more warriors: 2 in its army
+282 raised 1 more warriors: 2 in its army
+292 arrived at (-8, -6)
+292 raised 1 more warriors: 3 in its army
+292 arrived at (-8, -6)
+292 raised 1 more warriors: 3 in its army
+292 arrived at (-8, -6)
+292 raised 1 more warriors: 3 in its army
+292 arrived at (-8, -6)
+292 raised 1 more warriors: 3 in its army
+292 arrived at (-8, -6)
+293 marches on Gold's capital at (-13, 12): it outweighs it
+293 raised 1 more warriors: 4 in its army
+293 marches on Gold's capital at (-13, 12): it outweighs it
+293 raised 1 more warriors: 4 in its army
+293 marches on Gold's capital at (-13, 12): it outweighs it
+293 raised 1 more warriors: 4 in its army
+293 marches on Gold's capital at (-13, 12): it outweighs it
+293 raised 1 more warriors: 4 in its army
+293 marches on Gold's capital at (-13, 12): it outweighs it
+297 marches on Gold's capital at (-13, 12): it outweighs it
+297 marches on Gold's capital at (-13, 12): it outweighs it
+299 hungry: it marches home
+299 hungry: it marches home
+299 hungry: it marches home
+299 hungry: it marches home
+302 arrived at (-8, -6)
+302 raised 1 more warriors: 2 in its army
+302 arrived at (-8, -6)
+302 raised 1 more warriors: 2 in its army
+302 arrived at (-8, -6)
+302 raised 1 more warriors: 2 in its army
+302 arrived at (-8, -6)
+302 raised 1 more warriors: 2 in its army
+303 marches on Gold's capital at (-13, 12): it outweighs it
+303 raised 1 more warriors: 3 in its army
+303 marches on Gold's capital at (-13, 12): it outweighs it
+303 raised 1 more warriors: 3 in its army
+303 marches on Gold's capital at (-13, 12): it outweighs it
+303 raised 1 more warriors: 3 in its army
+303 marches on Gold's capital at (-13, 12): it outweighs it
+303 raised 1 more warriors: 3 in its army
+304 raised 1 more warriors: 4 in its army
+304 raised 1 more warriors: 4 in its army
+304 raised 1 more warriors: 4 in its army
+304 raised 1 more warriors: 4 in its army
+307 marches on Gold's capital at (-13, 12): it outweighs it
+307 marches on Gold's capital at (-13, 12): it outweighs it
+307 marches on Gold's capital at (-13, 12): it outweighs it
+309 hungry: it marches home
+309 hungry: it marches home
+309 hungry: it marches home
+309 hungry: it marches home
+312 arrived at (-8, -6)
+312 raised 1 more warriors: 3 in its army
+312 arrived at (-8, -6)
+312 raised 1 more warriors: 3 in its army
+312 arrived at (-8, -6)
+312 raised 1 more warriors: 3 in its army
+312 arrived at (-8, -6)
+312 raised 1 more warriors: 3 in its army
+312 arrived at (-8, -6)
+312 raised 1 more warriors: 3 in its army
+313 marches on Gold's capital at (-13, 12): it outweighs it
+313 raised 1 more warriors: 4 in its army
+313 marches on Gold's capital at (-13, 12): it outweighs it
+313 raised 1 more warriors: 4 in its army
+313 marches on Gold's capital at (-13, 12): it outweighs it
+313 raised 1 more warriors: 4 in its army
+313 marches on Gold's capital at (-13, 12): it outweighs it
+313 raised 1 more warriors: 4 in its army
+313 marches on Gold's capital at (-13, 12): it outweighs it
+313 raised 1 more warriors: 4 in its army
+318 hungry: it marches home
+318 hungry: it marches home
+318 hungry: it marches home
+318 hungry: it marches home
+322 raised 1 more warriors: 4 in its army
+323 arrived at (-8, -6)
+323 arrived at (-8, -6)
+323 arrived at (-8, -6)
+323 arrived at (-8, -6)
+323 arrived at (-8, -6)
+324 marches on Gold's capital at (-13, 12): it outweighs it
+324 marches on Gold's capital at (-13, 12): it outweighs it
+324 marches on Gold's capital at (-13, 12): it outweighs it
+324 marches on Gold's capital at (-13, 12): it outweighs it
+324 marches on Gold's capital at (-13, 12): it outweighs it
+329 hungry: it marches home
+329 hungry: it marches home
+== army 467
+281 marches on Gold's capital at (-13, 12): it outweighs it
+281 raised at (3, 2) with 1 warriors from its clans
+281 marches on Gold's capital at (-13, 12): it outweighs it
+281 raised at (3, 2) with 1 warriors from its clans
+281 marches on Gold's capital at (-13, 12): it outweighs it
+281 raised at (3, 2) with 1 warriors from its clans
+281 marches on Gold's capital at (-13, 12): it outweighs it
+281 raised at (3, 2) with 1 warriors from its clans
+281 marches on Gold's capital at (-13, 12): it outweighs it
+281 raised at (3, 2) with 1 warriors from its clans
+282 raised 1 more warriors: 2 in its army
+282 raised 1 more warriors: 2 in its army
+282 raised 1 more warriors: 2 in its army
+282 raised 1 more warriors: 2 in its army
+282 raised 1 more warriors: 2 in its army
+285 fought Gold's army at (-12, 11): strength 2.2 against 3.0, entrenched ×1.1; lost 0.60, killed 0.44; fights on
+285 fought Gold's army at (-12, 11): strength 2.2 against 3.0, entrenched ×1.1; lost 0.60, killed 0.44; fights on
+286 fought Gold's army at (-12, 11): strength 1.4 against 3.9; lost 0.78, killed 0.28; retreats to (-11, 10)
+== army 468
+281 raised at (-13, 12) with 1 warriors from its clans
+281 raised at (-13, 12) with 1 warriors from its clans
+281 raised at (-13, 12) with 1 warriors from its clans
+282 marches on Blue's capital at (3, 2): it outweighs it
+282 raised 1 more warriors: 2 in its army
+282 marches on Blue's capital at (3, 2): it outweighs it
+282 raised 1 more warriors: 2 in its army
+282 marches on Blue's capital at (3, 2): it outweighs it
+283 raised 1 more warriors: 3 in its army
+283 raised 1 more warriors: 3 in its army
+283 raised 1 more warriors: 3 in its army
+284 stopped at (-8, 7): a rival's people are there
+284 a rival army it can't beat is on its land: it stands on its capital
+284 stopped at (-8, 7): a rival's people are there
+284 a rival army it can't beat is on its land: it stands on its capital
+284 stopped at (-8, 7): a rival's people are there
+285 fought Blue's army at (-12, 11): strength 3.0 against 2.2; lost 0.44, killed 0.60; holds it
+285 stopped at (-12, 11): a rival's people are there
+285 fought Blue's army at (-12, 11): strength 3.0 against 2.2; lost 0.44, killed 0.60; holds it
+285 stopped at (-12, 11): a rival's people are there
+286 fought Blue's army at (-12, 11): strength 3.9 against 1.4, entrenched ×1.1; lost 0.28, killed 0.78; holds it
+286 marches on the rival army at (-12, 11): it outweighs it
+286 raised 1 more warriors: 4 in its army
+286 fought Blue's army at (-12, 11): strength 3.9 against 1.4, entrenched ×1.1; lost 0.28, killed 0.78; holds it
+286 marches on the rival army at (-12, 11): it outweighs it
+286 raised 1 more warriors: 4 in its army
+287 fought Blue's army at (-11, 10): strength 3.3 against 0.7; lost 0.14, killed 0.62; holds it
+287 arrived at (-11, 10)
+287 marches on the rival army at (-11, 10): it outweighs it
+287 fought Blue's army at (-11, 10): strength 3.3 against 0.7; lost 0.14, killed 0.62; holds it
+287 arrived at (-11, 10)
+287 marches on the rival army at (-11, 10): it outweighs it
+287 fought Blue's army at (-11, 10): strength 3.3 against 0.7; lost 0.14, killed 0.62; holds it
+287 arrived at (-11, 10)
+287 marches on the rival army at (-11, 10): it outweighs it
+287 fought Blue's army at (-11, 10): strength 3.3 against 0.7; lost 0.14, killed 0.62; holds it
+287 arrived at (-11, 10)
+288 marches on Blue's capital at (3, 2): it outweighs it
+288 marches on Blue's capital at (3, 2): it outweighs it
+288 marches on Blue's capital at (3, 2): it outweighs it
+288 marches on Blue's capital at (3, 2): it outweighs it
+289 fought Blue's army at (-4, 4): strength 3.1 against 2.0; lost 0.40, killed 0.63; holds it
+290 stopped at (-3, 4): a rival's people are there
+291 fought Blue's army at (-3, 4): strength 3.0 against 1.4, entrenched ×1.1; lost 0.27, killed 0.60; holds it
+291 fought Blue's army at (-3, 4): strength 3.0 against 1.4, entrenched ×1.1; lost 0.27, killed 0.60; holds it
+291 fought Blue's army at (-3, 4): strength 3.0 against 1.4, entrenched ×1.1; lost 0.27, killed 0.60; holds it
+292 marches on Blue's capital at (3, 2): it outweighs it
+292 marches on Blue's capital at (3, 2): it outweighs it
+292 marches on Blue's capital at (3, 2): it outweighs it
+292 marches on Blue's capital at (3, 2): it outweighs it
+296 its capital paid it 0.10 obsidian to buy food at the festival at (-9, 8)
+296 its capital paid it 0.10 obsidian to buy food at the festival at (-9, 8)
+297 bought 0.3 food at the festival at (-9, 8) with obsidian
+297 bought 0.3 food at the festival at (-9, 8) with obsidian
+298 arrived at (-13, 12)
+298 raised 1 more warriors: 3 in its army
+298 arrived at (-13, 12)
+298 raised 1 more warriors: 3 in its army
+298 arrived at (-13, 12)
+298 raised 1 more warriors: 3 in its army
+298 arrived at (-13, 12)
+298 raised 1 more warriors: 3 in its army
+299 marches on Blue's capital at (3, 2): it outweighs it
+299 marches on Blue's capital at (3, 2): it outweighs it
+299 marches on Blue's capital at (3, 2): it outweighs it
+299 marches on Blue's capital at (3, 2): it outweighs it
+299 marches on Blue's capital at (3, 2): it outweighs it
+300 stopped at (-8, 7): a rival's people are there
+301 stopped at (-5, 4): a rival's people are there
+301 stopped at (-5, 4): a rival's people are there
+301 stopped at (-5, 4): a rival's people are there
+301 stopped at (-5, 4): a rival's people are there
+305 marches on Blue's capital at (3, 2): it outweighs it
+305 marches on Blue's capital at (3, 2): it outweighs it
+305 marches on Blue's capital at (3, 2): it outweighs it
+308 arrived at (-13, 12)
+308 arrived at (-13, 12)
+308 arrived at (-13, 12)
+309 marches on the rival army at (-14, 6): it outweighs it
+309 marches on the rival army at (-14, 6): it outweighs it
+309 marches on the rival army at (-14, 6): it outweighs it
+309 marches on the rival army at (-14, 6): it outweighs it
+310 fills its pack at its capital before it sets out
+310 fills its pack at its capital before it sets out
+310 fills its pack at its capital before it sets out
+310 fills its pack at its capital before it sets out
+310 fills its pack at its capital before it sets out
+311 arrived at (-13, 12)
+311 arrived at (-13, 12)
+311 arrived at (-13, 12)
+311 arrived at (-13, 12)
+311 arrived at (-13, 12)
+312 marches on Blue's capital at (3, 2): it outweighs it
+312 marches on Blue's capital at (3, 2): it outweighs it
+312 marches on Blue's capital at (3, 2): it outweighs it
+312 marches on Blue's capital at (3, 2): it outweighs it
+312 marches on Blue's capital at (3, 2): it outweighs it
+312 marches on Blue's capital at (3, 2): it outweighs it
+318 arrived at (-13, 12)
+318 arrived at (-13, 12)
+318 arrived at (-13, 12)
+318 arrived at (-13, 12)
+319 marches on Blue's capital at (3, 2): it outweighs it
+319 marches on Blue's capital at (3, 2): it outweighs it
+319 marches on Blue's capital at (3, 2): it outweighs it
+319 marches on Blue's capital at (3, 2): it outweighs it
+325 arrived at (-13, 12)
+325 arrived at (-13, 12)
+325 arrived at (-13, 12)
+325 arrived at (-13, 12)
+326 marches on Blue's capital at (3, 2): it outweighs it
+326 marches on Blue's capital at (3, 2): it outweighs it
+326 marches on Blue's capital at (3, 2): it outweighs it
+326 marches on Blue's capital at (3, 2): it outweighs it
+326 marches on Blue's capital at (3, 2): it outweighs it
+328 marches on the rival army at (-14, 6): it outweighs it
+328 marches on the rival army at (-14, 6): it outweighs it
+328 marches on the rival army at (-14, 6): it outweighs it
+330 hungry: it marches home
+== army 493
+288 marches on Gold's capital at (-13, 12): it outweighs it
+288 raised at (3, 2) with 1 warriors from its clans
+288 marches on Gold's capital at (-13, 12): it outweighs it
+288 raised at (3, 2) with 1 warriors from its clans
+288 marches on Gold's capital at (-13, 12): it outweighs it
+289 fought Gold's army at (-4, 4): strength 2.0 against 3.1; lost 0.63, killed 0.40; retreats to (-3, 4)
+289 raised 1 more warriors: 2 in its army
+289 fought Gold's army at (-4, 4): strength 2.0 against 3.1; lost 0.63, killed 0.40; retreats to (-3, 4)
+289 raised 1 more warriors: 2 in its army
+290 stopped at (-4, 4): a rival's people are there
+290 marches on Gold's capital at (-13, 12): it outweighs it
+290 stopped at (-4, 4): a rival's people are there
+290 marches on Gold's capital at (-13, 12): it outweighs it
+290 stopped at (-4, 4): a rival's people are there
+290 marches on Gold's capital at (-13, 12): it outweighs it
+291 fought Gold's army at (-3, 4): strength 1.4 against 3.0; lost 0.60, killed 0.27; retreats to (-2, 4)
+291 stopped at (-3, 4): a rival's people are there
+291 a rival army it can't beat is on its land: it stands on its capital
+291 fought Gold's army at (-3, 4): strength 1.4 against 3.0; lost 0.60, killed 0.27; retreats to (-2, 4)
+291 stopped at (-3, 4): a rival's people are there
+291 fought Gold's army at (-3, 4): strength 1.4 against 3.0; lost 0.60, killed 0.27; retreats to (-2, 4)
+291 stopped at (-3, 4): a rival's people are there
+291 fought Gold's army at (-3, 4): strength 1.4 against 3.0; lost 0.60, killed 0.27; retreats to (-2, 4)
+291 stopped at (-3, 4): a rival's people are there
+291 fought Gold's army at (-3, 4): strength 1.4 against 3.0; lost 0.60, killed 0.27; retreats to (-2, 4)
+291 stopped at (-3, 4): a rival's people are there
+291 fought Gold's army at (-3, 4): strength 1.4 against 3.0; lost 0.60, killed 0.27; retreats to (-2, 4)
+292 a rival army it can't beat is on its land: it stands on its capital
+292 a rival army it can't beat is on its land: it stands on its capital
+292 a rival army it can't beat is on its land: it stands on its capital
+292 a rival army it can't beat is on its land: it stands on its capital
+292 a rival army it can't beat is on its land: it stands on its capital
+292 a rival army it can't beat is on its land: it stands on its capital
+292 a rival army it can't beat is on its land: it stands on its capital
+293 arrived at (3, 2)
+293 raised 1 more warriors: 2 in its army
+293 arrived at (3, 2)
+293 raised 1 more warriors: 2 in its army
+293 arrived at (3, 2)
+293 raised 1 more warriors: 2 in its army
+293 arrived at (3, 2)
+293 raised 1 more warriors: 2 in its army
+293 arrived at (3, 2)
+293 raised 1 more warriors: 2 in its army
+293 arrived at (3, 2)
+293 raised 1 more warriors: 2 in its army
+293 arrived at (3, 2)
+296 marches on Gold's capital at (-13, 12): it outweighs it
+296 marches on Gold's capital at (-13, 12): it outweighs it
+296 marches on Gold's capital at (-13, 12): it outweighs it
+296 marches on Gold's capital at (-13, 12): it outweighs it
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+303 arrived at (3, 2)
+303 raised 1 more warriors: 2 in its army
+326 marches on Red's capital at (-8, -6): it outweighs it
+326 marches on Red's capital at (-8, -6): it outweighs it
+326 marches on Red's capital at (-8, -6): it outweighs it
+326 marches on Red's capital at (-8, -6): it outweighs it
+326 marches on Red's capital at (-8, -6): it outweighs it
+327 fills its pack at its capital before it sets out
+327 fills its pack at its capital before it sets out
+327 fills its pack at its capital before it sets out
+327 fills its pack at its capital before it sets out
+328 arrived at (3, 2)
+328 raised 1 more warriors: 3 in its army
+328 arrived at (3, 2)
+328 raised 1 more warriors: 3 in its army
+328 arrived at (3, 2)
+328 raised 1 more warriors: 3 in its army

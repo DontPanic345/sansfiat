@@ -1,0 +1,55 @@
+Tests screen lists: scout-crosses-a-pass, scout-slips-a-fresh-zone, ring-starves-an-army, zones-meet-and-skirmish, zone-blocks-a-march, entrenched-camp-holds, ringed-army-breaks-out, siege-and-fall, army-takes-and-cuts-a-claim, settlement-founded-and-fed, line-finds-another-store, army-wins-a-clan, nobody-wins-a-shared-home
+
+== army-wins-a-clan: turn 8 of 8, passed true
+result line: Passed
+holds:
+  every turn: the clan at (-3, 0) is unalignedheld at turn 8
+  on turn 1: (Red's army is at (-1, 0) and the clan at (-1, 0) is Red's and the clan at (1, 0) is Blue's)held at turn 1
+  on turn 2: (Red's army is at (1, 0) and the clan at (1, 0) is unaligned and the clan at (1, 0) is unaligned, freed by Red's army and the clan at (-1, 0) is Red's)held at turn 2
+  on turn 3: (Red's army is not at (1, 0) and the clan at (1, 0) is unaligned and the clan at (1, 0) is unaligned, freed by Red's army)held at turn 3
+  on turn 4: (Red's army is at (1, 0) and the clan at (1, 0) is Red's and not (the clan at (1, 0) is unaligned, freed by Red's army))held at turn 4
+  on turn 5: (Red's army is at (-2, 0) and the clan at (1, 0) is Red's)held at turn 5
+  on the last turn: (Red's army is at (-2, 0) and the clan at (1, 0) is Red's and the clan at (-1, 0) is Red's and the clan at (-3, 0) is unaligned and there are exactly 1 clanFreed events)held at turn 8
+
+== nobody-wins-a-shared-home: turn 6 of 6, passed true
+result line: Passed
+holds:
+  every turn: the clan at (-3, 0) is unalignedheld at turn 6
+  on turn 1: ((Red's army is at (0, 0) and Blue's army is at (0, 0) and the clan at (0, 0) is unaligned) and Red's scout is at (-3, 0))held at turn 1
+  on turn 2: (Red's army is at (0, 0) and Blue's army is at (0, 0) and the clan at (0, 0) is unaligned)held at turn 2
+  on turn 3: (Red's army is at (0, 0) and Blue's army is at (0, 0) and the clan at (0, 0) is unaligned)held at turn 3
+  on turn 4: (Red's army is at (0, 0) and Blue's army is at (0, 0) and the clan at (0, 0) is unaligned)held at turn 4
+  on turn 5: (Red's army is at (0, 0) and Blue's army is not at (0, 0) and the clan at (0, 0) is Red's and Blue's army is alive)held at turn 5
+  on the last turn: (the clan at (0, 0) is Red's and the clan at (-3, 0) is unaligned)held at turn 6
+  by turn 4: (0, 0) is fought overheld at turn 1
+
+== army-wins-a-clan-scout-copy: turn 8 of 8, passed false
+result line: Failed: on turn 1: (Red's army is at (-1, 0) and the clan at (-1, 0) is Red's and the clan at (1, 0) is Blue's) at turn 1
+holds:
+  every turn: the clan at (-3, 0) is unalignedheld at turn 8
+  on turn 1: (Red's army is at (-1, 0) and the clan at (-1, 0) is Red's and the clan at (1, 0) is Blue's)failed at turn 1: it does not hold
+  on turn 2: (Red's army is at (1, 0) and the clan at (1, 0) is unaligned and the clan at (1, 0) is unaligned, freed by Red's army and the clan at (-1, 0) is Red's)failed at turn 2: it does not hold
+  on turn 3: (Red's army is not at (1, 0) and the clan at (1, 0) is unaligned and the clan at (1, 0) is unaligned, freed by Red's army)failed at turn 3: it does not hold
+  on turn 4: (Red's army is at (1, 0) and the clan at (1, 0) is Red's and not (the clan at (1, 0) is unaligned, freed by Red's army))failed at turn 4: it does not hold
+  on turn 5: (Red's army is at (-2, 0) and the clan at (1, 0) is Red's)failed at turn 5: it does not hold
+  on the last turn: (Red's army is at (-2, 0) and the clan at (1, 0) is Red's and the clan at (-1, 0) is Red's and the clan at (-3, 0) is unaligned and there are exactly 1 clanFreed events)failed at turn 8: it does not hold
+== scout copy, scout facts: turn 8 of 8, passed false
+result line: Failed: on turn 1: (Red's scout is at (-1, 0) and the clan at (-1, 0) is Red's and the clan at (1, 0) is Blue's) at turn 1
+holds:
+  every turn: the clan at (-3, 0) is unalignedheld at turn 8
+  on turn 1: (Red's scout is at (-1, 0) and the clan at (-1, 0) is Red's and the clan at (1, 0) is Blue's)failed at turn 1: it does not hold
+  on turn 2: (Red's scout is at (1, 0) and the clan at (1, 0) is unaligned and the clan at (1, 0) is unaligned, freed by Red's army and the clan at (-1, 0) is Red's)failed at turn 2: it does not hold
+  on turn 3: (Red's scout is not at (1, 0) and the clan at (1, 0) is unaligned and the clan at (1, 0) is unaligned, freed by Red's army)failed at turn 3: it does not hold
+  on turn 4: (Red's scout is at (1, 0) and the clan at (1, 0) is Red's and not (the clan at (1, 0) is unaligned, freed by Red's army))failed at turn 4: it does not hold
+  on turn 5: (Red's scout is at (-2, 0) and the clan at (1, 0) is Red's)failed at turn 5: it does not hold
+  on the last turn: (Red's scout is at (-2, 0) and the clan at (1, 0) is Red's and the clan at (-1, 0) is Red's and the clan at (-3, 0) is unaligned and there are exactly 1 clanFreed events)failed at turn 8: it does not hold
+== scout copy, clan facts only: turn 8 of 8, passed false
+result line: Failed: on turn 1: (the clan at (-1, 0) is Red's and the clan at (1, 0) is Blue's) at turn 1
+holds:
+  every turn: the clan at (-3, 0) is unalignedheld at turn 8
+  on turn 1: (the clan at (-1, 0) is Red's and the clan at (1, 0) is Blue's)failed at turn 1: it does not hold
+  on turn 2: (the clan at (1, 0) is unaligned and the clan at (1, 0) is unaligned, freed by Red's army and the clan at (-1, 0) is Red's)failed at turn 2: it does not hold
+  on turn 3: (the clan at (1, 0) is unaligned and the clan at (1, 0) is unaligned, freed by Red's army)failed at turn 3: it does not hold
+  on turn 4: (the clan at (1, 0) is Red's and not (the clan at (1, 0) is unaligned, freed by Red's army))failed at turn 4: it does not hold
+  on turn 5: (the clan at (1, 0) is Red's)failed at turn 5: it does not hold
+  on the last turn: (the clan at (1, 0) is Red's and the clan at (-1, 0) is Red's and the clan at (-3, 0) is unaligned and there are exactly 1 clanFreed events)failed at turn 8: it does not hold

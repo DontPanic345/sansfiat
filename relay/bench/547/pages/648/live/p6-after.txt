@@ -1,0 +1,6 @@
+turn 315 · Main game · Standing: Red 30.8%you▲; Blue 27.8%; Gold 6.2%
+civ 453: people 301.52 (clans 289.52) share 30.83%
+civ 454: people 271.38 (clans 268.16) share 27.75%
+civ 455: people 60.24 (clans 54.60) share 6.16%
+civ none: people 344.74 (clans 344.74) share 35.25%
+total 977.89

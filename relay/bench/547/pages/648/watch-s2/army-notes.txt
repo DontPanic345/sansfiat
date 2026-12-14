@@ -1,0 +1,36 @@
+== army 466
+281 marching to (-13, 12), 20 steps away
+293 marching to (-13, 12), 20 steps away
+303 marching to (-13, 12), 20 steps away
+307 marching to (-13, 12), 10 steps away
+309 marching to (-8, -6), 13 steps away
+313 marching to (-13, 12), 20 steps away
+322 raised 1 more warriors: 4 in its army
+324 marching to (-13, 12), 20 steps away
+== army 467
+281 marching to (-13, 12), 16 steps away
+286 fought Gold's army at (-12, 11): strength 1.4 against 3.9; lost 0.78, killed 0.28; retreats to (-11, 10)
+== army 468
+282 marching to (3, 2), 16 steps away
+285 fought Blue's army at (-12, 11): strength 3.0 against 2.2; lost 0.44, killed 0.60; holds it
+287 fought Blue's army at (-11, 10): strength 3.3 against 0.7; lost 0.14, killed 0.62; holds it
+289 fought Blue's army at (-4, 4): strength 3.1 against 2.0; lost 0.40, killed 0.63; holds it
+290 stopped at (-3, 4): a rival's people are there
+299 marching to (3, 2), 16 steps away
+300 stopped at (-8, 7): a rival's people are there
+305 marching to (3, 2), 15 steps away
+309 marching to (-14, 6), 7 steps away
+310 marching to (-13, 12), 3 steps away
+312 marching to (3, 2), 16 steps away
+319 marching to (3, 2), 16 steps away
+326 marching to (3, 2), 16 steps away
+328 marching to (-14, 6), 11 steps away
+330 marching to (-13, 12), 4 steps away
+== army 493
+288 marching to (-13, 12), 16 steps away
+290 stopped at (-4, 4): a rival's people are there
+291 fought Gold's army at (-3, 4): strength 1.4 against 3.0; lost 0.60, killed 0.27; retreats to (-2, 4)
+292 marching to (3, 2), 5 steps away
+296 marching to (-13, 12), 16 steps away
+326 marching to (-8, -6), 21 steps away
+327 marching to (3, 2), 4 steps away

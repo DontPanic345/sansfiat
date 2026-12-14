@@ -1,0 +1,95 @@
+== army 755
+280 marches on Gold's capital at (-16, 16): it outweighs it
+280 raised at (8, 8) with 1 warriors from its clans
+280 marches on Gold's capital at (-16, 16): it outweighs it
+280 raised at (8, 8) with 1 warriors from its clans
+280 marches on Gold's capital at (-16, 16): it outweighs it
+280 raised at (8, 8) with 1 warriors from its clans
+280 marches on Gold's capital at (-16, 16): it outweighs it
+280 raised at (8, 8) with 1 warriors from its clans
+280 marches on Gold's capital at (-16, 16): it outweighs it
+280 raised at (8, 8) with 1 warriors from its clans
+285 marches on Gold's capital at (-16, 16): it outweighs it
+285 marches on Gold's capital at (-16, 16): it outweighs it
+293 arrived at (8, 8)
+293 arrived at (8, 8)
+293 arrived at (8, 8)
+293 arrived at (8, 8)
+294 marches on Gold's capital at (-16, 16): it outweighs it
+294 marches on Gold's capital at (-16, 16): it outweighs it
+294 marches on Gold's capital at (-16, 16): it outweighs it
+294 marches on Gold's capital at (-16, 16): it outweighs it
+300 hungry: it marches home
+300 hungry: it marches home
+300 hungry: it marches home
+302 arrived at (8, 8)
+302 arrived at (8, 8)
+302 arrived at (8, 8)
+302 arrived at (8, 8)
+303 marches on Gold's capital at (-16, 16): it outweighs it
+303 marches on Gold's capital at (-16, 16): it outweighs it
+303 marches on Gold's capital at (-16, 16): it outweighs it
+303 marches on Gold's capital at (-16, 16): it outweighs it
+312 arrived at (8, 8)
+312 arrived at (8, 8)
+312 arrived at (8, 8)
+312 arrived at (8, 8)
+313 marches on Gold's capital at (-16, 16): it outweighs it
+313 marches on Gold's capital at (-16, 16): it outweighs it
+313 marches on Gold's capital at (-16, 16): it outweighs it
+313 marches on Gold's capital at (-16, 16): it outweighs it
+320 arrived at (8, 8)
+320 arrived at (8, 8)
+320 arrived at (8, 8)
+320 arrived at (8, 8)
+320 arrived at (8, 8)
+321 marches on Gold's capital at (-16, 16): it outweighs it
+321 marches on Gold's capital at (-16, 16): it outweighs it
+321 marches on Gold's capital at (-16, 16): it outweighs it
+321 marches on Gold's capital at (-16, 16): it outweighs it
+321 marches on Gold's capital at (-16, 16): it outweighs it
+== army 756
+280 marches on Red's capital at (8, 8): it outweighs it
+280 0.7 of its 1 new warriors took obsidian blades from the store
+280 raised at (-16, 2) with 1 warriors from its clans
+280 marches on Red's capital at (8, 8): it outweighs it
+280 0.7 of its 1 new warriors took obsidian blades from the store
+280 raised at (-16, 2) with 1 warriors from its clans
+280 marches on Red's capital at (8, 8): it outweighs it
+280 0.7 of its 1 new warriors took obsidian blades from the store
+280 raised at (-16, 2) with 1 warriors from its clans
+280 marches on Red's capital at (8, 8): it outweighs it
+280 0.7 of its 1 new warriors took obsidian blades from the store
+280 raised at (-16, 2) with 1 warriors from its clans
+280 marches on Red's capital at (8, 8): it outweighs it
+280 0.7 of its 1 new warriors took obsidian blades from the store
+284 marches on Red's capital at (8, 8): it outweighs it
+284 marches on Red's capital at (8, 8): it outweighs it
+284 marches on Red's capital at (8, 8): it outweighs it
+284 marches on Red's capital at (8, 8): it outweighs it
+286 marches on Red's capital at (8, 8): it outweighs it
+286 marches on Red's capital at (8, 8): it outweighs it
+286 marches on Red's capital at (8, 8): it outweighs it
+== army 757
+280 raised at (-16, 16) with 1 warriors from its clans
+280 raised at (-16, 16) with 1 warriors from its clans
+280 raised at (-16, 16) with 1 warriors from its clans
+280 raised at (-16, 16) with 1 warriors from its clans
+280 raised at (-16, 16) with 1 warriors from its clans
+281 marches on Red's capital at (8, 8): it outweighs it
+281 marches on Red's capital at (8, 8): it outweighs it
+281 marches on Red's capital at (8, 8): it outweighs it
+281 marches on Red's capital at (8, 8): it outweighs it
+== army 791
+288 marches on Red's capital at (8, 8): it outweighs it
+288 0.0 of its 1 new warriors took obsidian blades from the store
+288 raised at (-16, 16) with 1 warriors from its clans
+288 marches on Red's capital at (8, 8): it outweighs it
+288 0.0 of its 1 new warriors took obsidian blades from the store
+288 raised at (-16, 16) with 1 warriors from its clans
+288 marches on Red's capital at (8, 8): it outweighs it
+288 0.0 of its 1 new warriors took obsidian blades from the store
+288 raised at (-16, 16) with 1 warriors from its clans
+288 marches on Red's capital at (8, 8): it outweighs it
+288 0.0 of its 1 new warriors took obsidian blades from the store
+288 raised at (-16, 16) with 1 warriors from its clans

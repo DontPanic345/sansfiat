@@ -1,0 +1,22 @@
+small 2 civ 453 AI(unled) 0.353 #1 | auto 0.373 #1 | idle 0.287 #1 | reach 0.471 #1
+small 2 civ 454 AI(unled) 0.262 #2 | auto 0.000 #3 | idle 0.000 #3 | reach 0.291 #2
+small 2 civ 455 AI(unled) 0.065 #3 | auto 0.071 #3 | idle 0.047 #3 | reach 0.149 #3
+small 3 civ 174 AI(unled) 0.137 #1 | auto 0.000 #3 | idle 0.000 #3 | reach 0.493 #1
+small 3 civ 175 AI(unled) 0.09 #2 | auto 0.110 #2 | idle 0.056 #2 | reach 0.160 #1
+small 3 civ 176 AI(unled) 0 #3 | auto 0.000 #3 | idle 0.000 #3 | reach 0.000 #3
+small 6 civ 410 AI(unled) 0.234 #1 | auto 0.000 #3 | idle 0.000 #3 | reach 0.293 #1
+small 6 civ 411 AI(unled) 0 #3 | auto 0.185 #1 | idle 0.000 #3 | reach 0.409 #1
+small 6 civ 412 AI(unled) 0.147 #2 | auto 0.113 #2 | idle 0.097 #2 | reach 0.322 #1
+small 9 civ 347 AI(unled) 0 #3 | auto 0.000 #3 | idle 0.000 #3 | reach 0.314 #1
+small 9 civ 348 AI(unled) 0.093 #2 | auto 0.110 #2 | idle 0.093 #2 | reach 0.183 #2
+small 9 civ 349 AI(unled) 0.172 #1 | auto 0.220 #1 | idle 0.000 #3 | reach 0.498 #1
+medium 8 civ 744 AI(unled) 0.121 #1 | auto 0.115 #1 | idle 0.098 #1 | reach 0.222 #1
+medium 8 civ 745 AI(unled) 0.036 #3 | auto 0.035 #3 | idle 0.032 #3 | reach 0.071 #3
+medium 8 civ 746 AI(unled) 0.073 #2 | auto 0.073 #2 | idle 0.069 #2 | reach 0.072 #2
+medium 9 civ 590 AI(unled) 0.068 #2 | auto 0.062 #2 | idle 0.054 #2 | reach 0.066 #2
+medium 9 civ 591 AI(unled) 0.143 #1 | auto 0.124 #1 | idle 0.125 #1 | reach 0.151 #1
+medium 9 civ 592 AI(unled) 0.034 #3 | auto 0.042 #3 | idle 0.033 #3 | reach 0.041 #3
+large 8 civ 1599 AI(unled) 0.053 #2 | auto 0.043 #2 | idle 0.041 #2 | reach 0.035 #2
+large 8 civ 1600 AI(unled) 0.088 #1 | auto 0.000 #3 | idle 0.057 #1 | reach 0.000 #3
+large 8 civ 1601 AI(unled) 0 #3 | auto 0.000 #3 | idle 0.000 #3 | reach 0.000 #2
+led rows 21 with reach standing+rank 21 seconds 83.7894135 panics 0
