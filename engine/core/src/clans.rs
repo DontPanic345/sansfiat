@@ -59,6 +59,9 @@ pub struct Clan {
     /// and above its own civ's); 0 otherwise. At `LEANING.leave_run` it leaves (`leaning.rs`).
     #[serde(default)]
     pub drawn: u32,
+    /// The civ whose army freed it, while it is unaligned from that (`won.rs`); cleared when it joins a civ.
+    #[serde(default)]
+    pub freed: Option<u32>,
     /// The clan it divided from or sent out as a daughter; its daughters leave with it.
     #[serde(default)]
     pub parent: Option<u32>,
@@ -160,6 +163,7 @@ pub fn new_clan(id: u32, home: usize, people: f64) -> Clan {
         gifts: BTreeMap::new(),
         market_turns: 0,
         drawn: 0,
+        freed: None,
         parent: None,
         fields: 0.0,
         sown: Vec::new(),
