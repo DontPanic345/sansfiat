@@ -1,6 +1,7 @@
 // The armies, on the page (build-4): a staged game on a forested plains map of radius 8. The led civ (A, west) holds
-// forest, and its store holds 400 grain, so its Raise… allows warriors at once. The rival (B, east) has an army of three
-// warriors at E, one step from the led civ's path. The page raises warriors as a new army through the civ's panel,
+// forest, and its store holds 400 grain, so its Raise… allows warriors at once. The rival (B, east) has an army of two
+// warriors at E, one step from the led civ's path, held there with the planner off (the AI would take it home to
+// hold B's capital) and as strong as the led army, so the two stand and fight. The page raises warriors as a new army through the civ's panel,
 // raises archers into it through the army's panel, sees its number on the map, marches it onto E by Move to…, and
 // reads the fight in the feed and the army's reasons. Grain lies on every tile, so the armies do not starve on the march.
 // Exits non-zero when any of these is missing; writes army-*.png to --out.   node www/play/army.mjs [--out DIR]
@@ -30,8 +31,10 @@ const SPEC = {
   civs: [{ mark: 'A' }, { mark: 'B' }],
   people: 40,
   lead: 0,
-  armies: [{ civ: 1, at: { mark: 'E' }, people: 3 }],
+  armies: [{ civ: 1, at: { mark: 'E' }, people: 2 }],
   stores: [{ civ: 0, food: 400 }],
+  // The planner off: B's army stays at E to be met (the AI would take it home to hold B's capital).
+  ai: false,
   // Grain on every tile, so a camp that marches off its line still finds food.
   food: Array.from({ length: 3 * R * (R + 1) + 1 }, (_, tile) => ({ at: { tile }, good: 1, amount: 200 })),
 };
@@ -166,15 +169,17 @@ try {
   const dest = await page.eval(`game.view().units[${army.id}].dest`);
   need(dest === target, `the army marches to (${target}) by Move to…`);
 
-  // End turns until the army stands on a contested tile with a skirmish in the feed, the army in it.
+  // End turns until the army stands on a contested tile with a skirmish in the feed, the army in it (the feed
+  // names the tile's holder first: here B, whose army holds E).
   const marched = await page.eval('game.view().turn');
   let skirmish = null;
   for (let k = 0; k < 60 && !skirmish; k++) {
     const before = await page.eval(`game.view().units[${army.id}]?.tile ?? null`);
     await page.button('End turn');
-    // A fight the army is in: on its tile when the turn began, or where it stands now.
+    // A fight the army is in: on its tile when the turn began, the tile it marched to (it may retreat from it the
+    // turn it arrives), or where it stands now.
     skirmish = await page.eval(`(() => { const v = game.view(), u = v.units[${army.id}];
-      return game.feed.items.findLast((it) => it.kind === 'skirmish' && it.civ === ${me} && it.turn >= ${marched} && (it.tile === ${before} || (u && it.tile === u.tile))) ?? null; })()`);
+      return game.feed.items.findLast((it) => it.kind === 'skirmish' && (it.civ === ${me} || it.other === ${me}) && it.turn >= ${marched} && (it.tile === ${before} || it.tile === ${target} || (u && it.tile === u.tile))) ?? null; })()`);
   }
   need(skirmish != null && skirmish.turn >= marched, `a skirmish with the army is in the feed (${skirmish ? `turn ${skirmish.turn}: ${skirmish.text}` : 'none'})`);
   if (skirmish) {

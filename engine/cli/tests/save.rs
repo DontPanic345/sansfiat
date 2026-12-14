@@ -38,14 +38,14 @@ fn the_save_version_pins_the_rules() {
     assert_eq!(SAVE_VERSION, VERSION, "bump SAVE_VERSION and these digests together");
     // Seeds 1-3 watched to turns 290, 279, 308, and seed 2 led by the scripted game of `digest --lead`
     // to turn 300, past its pick at 287: the turns are fixed, whatever the picks.
-    assert_eq!(digest("1", "290", false), "209dd2aaf95d0a39");
+    assert_eq!(digest("1", "290", false), "38942d61174964f9");
     assert_eq!(digest("2", "279", false), "307307248c6ed6ca");
-    assert_eq!(digest("3", "308", false), "b724d8f25ca749ec");
-    assert_eq!(digest("2", "300", true), "82be13b72271c02c");
+    assert_eq!(digest("3", "308", false), "fde926da7d7fba14");
+    assert_eq!(digest("2", "300", true), "42f7ed76e2f394d3");
 }
 
 #[test]
 fn the_led_game_state_digest_is_its_baseline() {
     // The led game's world without its log: the rules' fingerprint, which the log's shape does not move.
-    assert_eq!(digest_with("2", "300", true, true), "9e7084eb9318651b");
+    assert_eq!(digest_with("2", "300", true, true), "3764a4212311c679");
 }

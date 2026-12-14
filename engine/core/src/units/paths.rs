@@ -10,12 +10,13 @@ use crate::data::*;
 use crate::land::{cost_map, step_cost};
 use crate::world::World;
 
-/// The planner's caches for one turn: the paths it has found by their ends, and the tiles
-/// reachable by land from each start.
+/// The planner's caches for one turn: the paths it has found by their ends, the tiles
+/// reachable by land from each start, and those a party's walk reaches from each start.
 #[derive(Default)]
 pub(super) struct Paths {
     paths: BTreeMap<(usize, usize), Option<Vec<usize>>>,
     reach: BTreeMap<usize, Vec<bool>>,
+    walk: BTreeMap<usize, BTreeMap<usize, f64>>,
 }
 
 impl Paths {
@@ -33,6 +34,20 @@ pub(super) fn path_cached(w: &World, paths: &mut Paths, from: usize, to: usize) 
 /// `path_between` takes (a flood fill from `from`, found once in `paths`).
 pub(super) fn reaches(w: &World, paths: &mut Paths, from: usize, to: usize) -> bool {
     to == from || paths.reach.entry(from).or_insert_with(|| flood(w, from))[to]
+}
+
+/// Whether a walk of `PLAN.walk` turns from `from` can reach `to`, by the bound `within_march` keeps
+/// (a flood from `from`, found once in `paths`).
+pub(super) fn in_walk(w: &World, paths: &mut Paths, from: usize, to: usize) -> bool {
+    to == from
+        || paths
+            .walk
+            .entry(from)
+            .or_insert_with(|| {
+                let bound = (PLAN.walk as f64 * UNIT.labour) * 1.001 + 1e-6;
+                cost_map(w, &[from], bound, |i| walkable(w, i))
+            })
+            .contains_key(&to)
 }
 
 /// The tiles a march of `PLAN.march` turns from `from` can reach, with their cost. `turns` walks at

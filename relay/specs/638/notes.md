@@ -77,3 +77,34 @@ For the builds:
 - Clan motion is `judge_clans` (core/src/judge_clans.rs): `Scores.clans.civs[]` with `won freed lost gift trade` per civ, read from the events after the pick. `judge FILE` prints a `clan motion civ N (game / control / idle)` line per civ, with the led one marked `(led)`.
 - The sweep: `LedGame` has `auto`, `idle`, `reach` (each a `LedRun` with the led civ's `clans`) and `unled` (Standing and rank at the end of the map's all-AI run, and its clans). `TotalLed` adds `reach_*`, `unled_standing`, `reach_over_auto`, `reach_ahead_of_auto` and `clans_{reach,auto,idle,unled}` sums. The led part of the sweep now plays three games per civ, not two, so it takes about half as long again.
 - Reading for build-4: `relay/specs/638/reach.md` (Reach 46.9% vs AI-led 32.9% on small 2 civ 1).
+
+## From build-4 (the AI)
+
+- The clan part of the planner is `core/src/units/ai_clans.rs`. It has:
+  - `targets`: a clan home per aim (Win, Back, Hold, Free, Defend);
+  - `assign`: a party to each home, best first;
+  - `party_store`: where the next party is raised;
+  - `send`: each party's turn;
+  - `idle`: a party with no target disbands at home;
+  - `feed` and `go`, which `direct` also uses.
+
+  `ai.rs` keeps the first army (`units::camp`, the lowest id). Its new step 2 holds the capital
+  while a rival army is within `PLAN.watch`. The numbers are `PLAN.guard … keep` in
+  `data/units.rs`.
+- `units::camp(w, civ)` is "the first army". Code that reads "the civ's army" through it now reads
+  only that one, while a civ may have up to three parties beside it.
+- `Paths` caches a bounded cost flood per start tile for the turn (`paths::in_walk`, `PLAN.walk`
+  turns of `UNIT.labour`).
+- `sansfiat story auto` plays the led civ by `script::Auto` (the AI-led civ) and leaves its gift
+  as it is. With `judge FILE` it gives AI-led against all-AI and idle; `story reach` gives the
+  Reach player.
+- `relay/specs/638/canvas-read.py` counts clan motion per civ from `replay F --events-json` or
+  `run --events-json`: won (and won back), freed, lost, answered, taken by the freer.
+- Bench (`bench --size large 8 --after 50`): the base is 36.5 ms a turn and build-4 is about
+  40.3. The planner itself adds about 1 to 1.5 ms (timed by part: targets 12 ms, parties 37 ms
+  over 50 turns). The rest is the game running more armies.
+- A civ whose levy can't fill a pack raises no party. Blue on small 3 and on medium 8 is like that.
+  Its first army then sits on its capital (the watch), and it wins next to nothing all game.
+- Page scripts that stage a rival army and expect it to stay put need `ai: false`. `army.mjs`
+  needed it: the AI's first army now goes home to hold its capital while a rival army is within
+  8 steps.
