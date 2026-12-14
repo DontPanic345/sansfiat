@@ -31,3 +31,11 @@ For the builds:
 - `won::whose`, `won::joined`, `won::freed_turn` word a clan's civ and reason from the events; the text view and the page view (`freed_turn`, `why {by, turn}` on a clan row) use them.
 - `www/play/won.mjs`: the stage keeps one camp per civ, so Red raises six one-warrior armies as a capital guard (else Blue's AI walks in); Blue's army leaves its clan on its own, so the contested step is checked only if Blue is still there (it was not in the last run), the stage test holds the rule. `inspect` of a clan puts the civ under `.state`.
 - New sound name: `clanFreed` in `sounds.json` (file name only, as the others).
+
+## build-5 (readings)
+
+- `readings.md` has the verdicts; `readings.py` reproduces its tables; `page-small2.mjs` writes `page.md` (needs `engine/build-web.sh` first).
+- Finding: on small 2, small 6 and medium 8 no army's notes ever say `goes to win/free clan`, `defends clan` or `keeps its capital`
+  (0 in every 4th turn over 200 turns): `direct()` in `units/ai.rs` takes the older steps (march on a capital or a rival army,
+  forage, home) before `ai_clans::goal`. Clans change hands by army anyway (87 joins on the seven maps), by armies passing and standing.
+- Page march: one army, even ten warriors with Keep 45 and a store of 50, arrives 13 steps off at 1.0 people; Blue's army beats it off a freed clan.
