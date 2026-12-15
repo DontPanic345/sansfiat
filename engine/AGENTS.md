@@ -10,7 +10,6 @@ cargo run -p sansfiat -- sweep --judge [--json] [--floor] [--solo]   # the retro
 cargo run -p sansfiat -- play --game g.json [--seed N --size NAME [--civ K]]   # a line at a time; g.lines.jsonl records it
 cargo run -p sansfiat -- judge g.json [--json]   # a played game beside the same map on the AI
 cargo run -p sansfiat -- judge --compare a.json b.json [--all]   # two sweep reports: each change against its noise floor
-cargo run -p sansfiat -- reach --seed 2 --size small --civ 1 --turns 60 --trace   # the judge's Reach player leads; its orders as play lines
 cargo run -p sansfiat -- inspect g.json '#ID'|Q,R [--turn N] [--diff M]   # one thing as JSON
 cargo run -p sansfiat -- bench --size large 8 --after 50   # ms a turn past the pick
 node www/play.mjs "?size=small&seed=2&run=1" --shot pick.png   # the page in headless Chrome
