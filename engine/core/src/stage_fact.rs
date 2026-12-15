@@ -2,6 +2,8 @@
 //! reads the world through the engine's own queries (`units::cut_off`, `units::store_of`,
 //! `claim::tile_civ`, `w.contested`, `Civ.besieged`), never a copy of them.
 
+mod clans;
+
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
@@ -207,6 +209,24 @@ pub enum Fact {
     },
     Besieged {
         civ: usize,
+    },
+    /// Exactly `n` of the clans with people on the tile are the civ's (null: unaligned).
+    Residents {
+        at: TileRef,
+        civ: Option<usize>,
+        n: usize,
+    },
+    /// An unaligned clan with people on the tile carries this civ's freed marker, for the turn just
+    /// completed; null: none of the tile's clans carries one.
+    FreedBy {
+        at: TileRef,
+        civ: Option<usize>,
+    },
+    /// The civ's Standing (`stats::standing`), a share.
+    Standing {
+        civ: usize,
+        #[serde(flatten)]
+        cmp: Cmp,
     },
     /// The clan whose home is the tile is the civ's; with `civ` null, it is unaligned.
     ClanCiv {
@@ -468,6 +488,9 @@ impl Reader<'_> {
                 Some(k) => cmp.holds(k.people)?,
                 None => false,
             },
+            Fact::Residents { .. } | Fact::FreedBy { .. } | Fact::Standing { .. } => {
+                self.eval_clans(f, w)?.unwrap_or(false)
+            }
             Fact::ClanHarvested { at } => self.clan(at, w)?.is_some_and(|k| total(&k.harvest) > 1e-9),
             Fact::Events { kind, civ, other, at, clan, amount, this_turn, cmp } => {
                 let civ = self.opt_civ(*civ)?;
@@ -573,6 +596,9 @@ impl Reader<'_> {
             Fact::ClanCiv { at: t, civ: None } => format!("the clan at {} is unaligned", at(t)),
             Fact::ClanPeople { at: t, cmp } => format!("the clan at {} has {} people", at(t), cmp.words()),
             Fact::ClanHarvested { at: t } => format!("the clan at {} harvested", at(t)),
+            Fact::Residents { .. } | Fact::FreedBy { .. } | Fact::Standing { .. } => {
+                self.words_clans(f, w).unwrap_or_default()
+            }
             Fact::Events { kind, civ, other, at: t, clan, amount, this_turn, cmp } => {
                 let name = serde_json::to_value(kind).ok().and_then(|v| v.as_str().map(String::from));
                 let mut s = format!("{} {} events", cmp.words(), name.unwrap_or_default());

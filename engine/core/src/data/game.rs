@@ -161,3 +161,17 @@ pub struct JudgeRules {
 }
 
 pub const JUDGE: JudgeRules = JudgeRules { lead_margin: 0.005, sample: 10, flip_window: 10, solo_above: 0.005 };
+
+/// The judge's Reach player (`sweep --judge`): the guard it keeps at its capital.
+pub struct ReachRules {
+    /// Warriors at the capital below which it raises one more a turn.
+    pub guard: f64,
+    pub note: &'static str,
+}
+
+pub const REACH: ReachRules = ReachRules {
+    guard: 4.0,
+    note: "The historical claim-and-guard policy of the m5 retro (relay/retro/m5/game/reach.py): a rival \
+           army that ends its turn on a capital takes it, so the player keeps four warriors there and \
+           claims toward the nearest clan home in reach each turn.",
+};

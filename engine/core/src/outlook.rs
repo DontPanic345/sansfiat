@@ -2,9 +2,9 @@
 //! clan or a rival's land (the reach line), and who could take its capital (the capital line).
 //! Derived from the world each time it is read, never saved.
 //!
-//! In reach is any of (a) its gift reaches a clan (`civs::gift_reach`), (b) a claim joins the home of
-//! a clan not its own (`claim::check` accepts it, and `leaning::land` brings the clan at once), and
-//! (c) a rival's tile lies inside the civ's ring (`units::ring`: an army's line feeds it there,
+//! In reach is any of (a) its gift reaches a clan (`civs::gift_reach`), (b) an army of its own
+//! stands alone on a clan's home (a hold to finish) or can march to one (`allegiance.rs` wins or
+//! frees the clan at the end), and (c) a rival's tile lies inside the civ's ring (`units::ring`: an army's line feeds it there,
 //! whatever its size), so an army that ends its turn on it takes it.
 
 use std::collections::VecDeque;
@@ -16,7 +16,18 @@ use crate::land::{neighbours, steps};
 use crate::units::{self, UnitKind};
 use crate::world::World;
 
-/// The fewest new claim tiles that join a clan's home (b).
+/// An army's order to a clan's home (b): the clan not the civ's whose home an army of the civ holds
+/// alone now (`hold`: staying another end finishes it) or can march to, the nearest first.
+#[derive(Clone, Debug, PartialEq)]
+pub struct HomeTo {
+    pub clan: u32,
+    pub home: usize,
+    pub hold: bool,
+    /// The army that holds or would march.
+    pub army: u32,
+}
+
+/// The fewest new claim tiles that join a clan's home; no longer offered, kept as a pure tile path.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ClaimTo {
     /// The clan whose home the claim ends on, and that home.
@@ -43,7 +54,7 @@ pub struct ArmyTo {
 /// What a civ can order now that brings a clan or a rival's land, and the nearest of each kind.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Reach {
-    pub claim: Option<ClaimTo>,
+    pub home: Option<HomeTo>,
     /// The clans its gift reaches (a).
     pub gift: usize,
     pub army: Option<ArmyTo>,
@@ -56,14 +67,14 @@ pub struct Reach {
 impl Reach {
     /// Whether anything the civ can order now brings a clan or a rival's land.
     pub fn any(&self) -> bool {
-        self.claim.is_some() || self.gift > 0 || self.army.is_some()
+        self.home.is_some() || self.gift > 0 || self.army.is_some()
     }
 }
 
 /// `civ`'s reach now.
 pub fn reach(w: &World, civ: u32) -> Reach {
     let Some(c) = w.civs.get(&civ).filter(|c| !c.is_out()) else {
-        return Reach { claim: None, gift: 0, army: None, near_clan: None, near_rival: None };
+        return Reach { home: None, gift: 0, army: None, near_clan: None, near_rival: None };
     };
     let cap = c.capital;
     let near_clan = w
@@ -73,7 +84,7 @@ pub fn reach(w: &World, civ: u32) -> Reach {
         .min_by_key(|k| (steps(w, cap, k.home), k.home, k.id))
         .map(|k| (k.id, k.home));
     let near_rival = rival_tiles(w, civ).into_iter().min_by_key(|&(t, _)| (steps(w, cap, t), t));
-    Reach { claim: claim_to(w, civ), gift: civs::gift_reach(w, civ), army: army_to(w, civ), near_clan, near_rival }
+    Reach { home: home_to(w, civ), gift: civs::gift_reach(w, civ), army: army_to(w, civ), near_clan, near_rival }
 }
 
 /// Every tile of a standing rival's land, its capital among them, with that rival.
@@ -150,6 +161,54 @@ pub fn claim_to(w: &World, civ: u32) -> Option<ClaimTo> {
     })
 }
 
+/// The claim a civ sends to join the home `claim_to` finds: its land and the new tiles, sorted. None
+/// when no home is in reach. The Reach judge player sends it; the panel's orders may read it too.
+pub fn reach_claim(w: &World, civ: u32) -> Option<Vec<usize>> {
+    let to = claim_to(w, civ)?;
+    let mut all = w.civs.get(&civ)?.claim.clone();
+    all.extend(&to.tiles);
+    all.sort_unstable();
+    all.dedup();
+    Some(all)
+}
+
+/// The clan home an army of `civ`'s holds alone (first) or can march to inside its ring: a clan
+/// not `civ`'s, the nearest by steps from the army, then the bigger clan. Scouts and zones don't count.
+pub fn home_to(w: &World, civ: u32) -> Option<HomeTo> {
+    let armies: Vec<&units::Unit> =
+        w.units.values().filter(|u| u.civ == civ && u.kind() == UnitKind::Camp && u.people > 0.0).collect();
+    if armies.is_empty() {
+        return None;
+    }
+    let alone = |tile: usize| {
+        !w.units.values().any(|u| {
+            u.civ != civ
+                && u.kind() == UnitKind::Camp
+                && u.people > 0.0
+                && u.home == tile
+                && w.civs.get(&u.civ).is_some_and(|o| !o.is_out())
+        })
+    };
+    let ring = units::ring(w, civ);
+    let mut best: Option<(bool, i32, f64, u32, u32, usize)> = None;
+    for k in w.clans.values().filter(|k| k.civ != Some(civ) && k.people > 0.0) {
+        let holder = armies.iter().find(|u| u.home == k.home);
+        let hold = holder.is_some() && alone(k.home);
+        if holder.is_some() && !hold {
+            continue;
+        }
+        if !hold && !ring.get(&k.home).is_some_and(|&s| s < 1.0) {
+            continue;
+        }
+        let Some(u) = armies.iter().min_by_key(|u| (steps(w, u.home, k.home), u.id)) else { continue };
+        let key = (!hold, steps(w, u.home, k.home), -k.people, k.id, u.id, k.home);
+        if best.is_none_or(|b| (b.0, b.1, b.2, b.3) > (key.0, key.1, key.2, key.3)) {
+            best = Some(key);
+        }
+    }
+    best.map(|(nh, _, _, clan, army, home)| HomeTo { clan, home, hold: !nh, army })
+}
+
 /// The rival tile an army of `civ`'s could take (c): inside its ring, a rival capital first, else
 /// the tile whose line is cheapest (then the lower tile).
 pub fn army_to(w: &World, civ: u32) -> Option<ArmyTo> {
@@ -184,8 +243,7 @@ pub fn reach_line(w: &World, civ: u32) -> String {
             Some((id, home)) => {
                 let why = match claim::tile_civ(w, home) {
                     Some(o) if o != civ => format!("its home is {}'s land, which an army ending its turn there takes", name(o)),
-                    _ => "no claim joins its home (water or a rival's land is between): a signpost toward it may draw a settlement a claim can join"
-                        .to_string(),
+                    _ => "no army of yours has it in reach: raise one and march it onto its home, or a gift at your market".to_string(),
                 };
                 format!(
                     "the nearest clan not yours is clan {id} of {:.1} at {}, {} steps off: {why}",
@@ -206,17 +264,20 @@ pub fn reach_line(w: &World, civ: u32) -> String {
         return format!("nothing you can order now brings a clan or a rival's land; {clan}; {rival}");
     }
     let mut parts = Vec::new();
-    if let Some(k) = &r.claim {
-        let more = if k.clans > 1 { format!(" and {} more", k.clans - 1) } else { String::new() };
-        let over: Vec<String> = k.tiles.iter().map(|&t| w.at(t)).collect();
-        parts.push(format!(
-            "claim {} to {} ({}): brings clan {}{more}, {:.1} people",
-            plural(k.tiles.len(), "tile"),
-            w.at(k.home),
-            over.join(", "),
-            k.clan,
-            k.people
-        ));
+    if let Some(h) = &r.home {
+        let who = match w.clans.get(&h.clan).and_then(|k| k.civ) {
+            Some(o) => format!("{}'s clan {}", name(o), h.clan),
+            None => format!("unaligned clan {}", h.clan),
+        };
+        parts.push(if h.hold {
+            format!("army {} holds {who} at {}: stay alone there another end to win it", h.army, w.at(h.home))
+        } else {
+            format!(
+                "army {} can march to {who} at {}: alone on its home at an end, it wins or frees it",
+                h.army,
+                w.at(h.home)
+            )
+        });
     }
     if r.gift > 0 {
         parts.push(format!("the gift reaches {} at your market", plural(r.gift, "clan")));

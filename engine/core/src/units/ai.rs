@@ -17,6 +17,8 @@ use crate::orders::Order;
 use crate::settle;
 use crate::world::World;
 
+mod clans;
+
 /// What the planner gives: an order to a unit or the claim, or the civ's gift a turn.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Decision {
@@ -464,6 +466,14 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         return go(w, give, capital, "a rival army it can't beat is on its land: it stands on its capital".to_string());
     }
 
+    // 2b. Keep a home it is winning, and stand on a friendly home a rival is closing on.
+    if let Some(step) = clans::hold(w, civ, id).or_else(|| clans::defend(w, civ, id, packed || !home_ground, paths)) {
+        return match step {
+            clans::Step::Stay(why) => w.note(id, why),
+            clans::Step::Go(t, why) => go(w, give, t, why),
+        };
+    }
+
     // 3. Take a capital it outweighs.
     let prize = civs::alive(w)
         .filter(|o| o.id != civ)
@@ -488,6 +498,16 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     let on_capital = civs::alive(w).any(|o| o.id != civ && (o.capital == here || Some(o.capital) == dest));
     if on_capital {
         return go(w, give, home, "it no longer outweighs the capital: it pulls back".to_string());
+    }
+
+    // 3b. Win the clans on a home worth the walk.
+    {
+        if let Some(clans::Step::Go(t, why)) = clans::win(w, civ, id, strength, party, paths) {
+            if !packed && home_ground && dest != Some(t) {
+                return fill(w, give);
+            }
+            return go(w, give, t, why);
+        }
     }
 
     // 4. Hurt the nearest rival.

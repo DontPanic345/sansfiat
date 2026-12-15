@@ -29,13 +29,12 @@ fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_bring
     assert_eq!((to.clan, to.home), (id, home));
     assert_eq!(to.tiles.len(), 2, "two new tiles: {:?}", to.tiles);
     assert_eq!(to.tiles.last(), Some(&home), "the path ends on the home");
-    let line = outlook::reach_line(&w, red);
-    assert!(line.starts_with("in reach: claim 2 tiles to (-5, 3) ((-5, 2), (-5, 3)): brings clan 9000"), "{line}");
+    assert!(!outlook::reach_line(&w, red).contains("claim"), "a claim is no longer offered as a way to a clan");
     // Pressing it: the claim the line names brings the clan.
     let mut tiles = w.civs[&red].claim.clone();
     tiles.extend(&to.tiles);
     w.order(red, Order::Claim { tiles }).expect("the named claim is accepted");
-    assert_eq!(w.clans[&id].civ, Some(red), "the clan joins at once");
+    assert_eq!(w.clans[&id].civ, None, "the claim alone brings no clan: an army on its home does");
 }
 
 #[test]

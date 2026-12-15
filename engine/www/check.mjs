@@ -203,12 +203,11 @@ for (const c of civs) {
   assert.equal(sim.tile_civ(c.capital), c.id, 'a capital belongs to its civ');
   assert.equal(v.clans[Object.keys(v.clans).find((id) => v.clan_civ.some(([k, k2]) => k === Number(id) && k2 === c.id))].civ, c.id);
 }
-// Standing: each in [0, 1], the sum at most 1, and the parts add up.
+// Standing: each in [0, 1], the sum at most 1.
 {
   let sum = 0;
   for (const c of civs) {
-    for (const key of ['standing', 'standing_clans', 'standing_land']) assert.ok(c[key] >= 0 && c[key] <= 1, `${key} is in [0, 1]`);
-    assert.ok(Math.abs(c.standing - (c.standing_clans + c.standing_land)) < 1e-12, 'the parts add up');
+    assert.ok(c.standing >= 0 && c.standing <= 1, 'standing is in [0, 1]');
     sum += c.standing;
   }
   assert.ok(sum <= 1 + 1e-9, 'the Standings sum to at most 1');
@@ -487,7 +486,7 @@ for (const e of JSON.parse(sim.events(0))) assert.ok(e.text.length > 0 && KINDS.
 
 // A save carries its version, and one without it is refused with a reason that names the version.
 const save = JSON.parse(sim.save());
-assert.equal(save.version, 34, 'a save carries its version');
+assert.equal(save.version, 36, 'a save carries its version');
 assert.doesNotThrow(() => Sim.load(JSON.stringify(save)), 'a save of this build loads');
 const { version, ...unversioned } = save;
 assert.throws(() => Sim.load(JSON.stringify(unversioned)), /version/, 'a save without a version fails, naming it');
@@ -528,7 +527,7 @@ await import('./check-stage.mjs');
 // The stage door: a test built from its file and stepped to the end passes; a copy whose surrender hold
 // with its surrender hold by turn 8 fails there, at turn 8, with the hold's words (the verdict is core's).
 const TESTS = JSON.parse(Sim.tests());
-assert.deepEqual(TESTS.map((t) => t.name), ['scout-crosses-a-pass', 'scout-slips-a-fresh-zone', 'ring-starves-an-army', 'zones-meet-and-skirmish', 'zone-blocks-a-march', 'entrenched-camp-holds', 'ringed-army-breaks-out', 'siege-and-fall', 'army-takes-and-cuts-a-claim', 'settlement-founded-and-fed', 'line-finds-another-store'], 'the list in order');
+assert.deepEqual(TESTS.map((t) => t.name), ['scout-crosses-a-pass', 'scout-slips-a-fresh-zone', 'ring-starves-an-army', 'zones-meet-and-skirmish', 'zone-blocks-a-march', 'entrenched-camp-holds', 'ringed-army-breaks-out', 'siege-and-fall', 'army-takes-and-cuts-a-claim', 'settlement-founded-and-fed', 'line-finds-another-store', 'army-wins-clans-on-its-home', 'only-an-army-alone-on-a-home-wins-it'], 'the list in order');
 const playTest = (json) => {
   const t = Sim.stage_test(json);
   assert.equal(t.staged(), true, 'a test is a staged game');

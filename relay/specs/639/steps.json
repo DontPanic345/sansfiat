@@ -1,0 +1,22 @@
+[
+  {
+    "id": "build-1", "title": "Resolve occupation and count aligned people", "part": "easel", "model": "haiku", "effort": "high", "points": 4,
+    "why": "Open 0, New 1, Miss 1, Reach 2. The transition table and turn slot settle the rule. Adapt membership and stats, with regression tests for gaps, sources and pins. About 24 files and 560 changed lines including judge consumers, replay and engine/AGENTS.md."
+  },
+  {
+    "id": "build-2", "title": "Show clan allegiance and stage both outcomes", "part": "easel", "model": "haiku", "effort": "medium", "points": 3,
+    "why": "Open 0, New 1, Miss 1, Reach 1. Existing selection, text and Tests screen carry specified states. Register and exercise the two fixtures and the retro-page script. About 20 files and 580 lines including extracted clan rendering counted both ways, data and pins."
+  },
+  {
+    "id": "build-3", "title": "Run the two-rule Reach control and read the front", "part": "easel", "model": "haiku", "effort": "medium", "points": 2,
+    "why": "Open 0, New 0, Miss 1, Reach 1. Port the existing script into led runs. One independent replay catches controller or horizon mixups. This assistant owns the sweep and pre-canvas readings. About 9 files and 255 lines including tests, report changes and evidence."
+  },
+  {
+    "id": "build-4", "title": "Play for clans worth winning and defending", "part": "canvas", "model": "opus", "effort": "low", "points": 10,
+    "why": "Open 4, New 1, Miss 3, Reach 2. Extend the existing planner, choosing targets and opportunity costs by actual attack and defence forks. Core and view work have been cut to the easels. About 9 files and 410 lines including planner extraction counted twice, tests, pins and a page script."
+  },
+  {
+    "id": "review", "title": "Review the piece", "model": "opus", "effort": "medium",
+    "why": "Play the two real-map forks, verify both stage verdicts and all owner lines, and compare the final field readings and four-way judge with the benchmark base."
+  }
+]
