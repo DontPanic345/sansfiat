@@ -161,3 +161,16 @@ pub struct JudgeRules {
 }
 
 pub const JUDGE: JudgeRules = JudgeRules { lead_margin: 0.005, sample: 10, flip_window: 10, solo_above: 0.005 };
+
+/// The judge's Reach player (`sweep --judge`'s fourth control): the warriors it keeps at its capital.
+pub struct ReachRules {
+    /// Below this many warriors in the armies on its capital it raises one more each turn.
+    pub guard: f64,
+    pub note: &'static str,
+}
+
+pub const REACH: ReachRules = ReachRules {
+    guard: 4.0,
+    note: "The retro's hand-played control (relay/retro/m5/game/reach.py): hold four warriors on the capital, \
+           which no neighbour army was seen to take in the retro games, and claim toward the nearest clan.",
+};
