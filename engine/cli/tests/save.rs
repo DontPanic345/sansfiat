@@ -6,7 +6,7 @@ use std::process::Command;
 use engine::world::SAVE_VERSION;
 
 /// The version these digests are for.
-const VERSION: u32 = 35;
+const VERSION: u32 = 36;
 
 /// `sansfiat digest` for `seed` on the small map, from turn 0 to `turn`, and the digest it prints
 /// for that turn (the last line).
@@ -40,12 +40,12 @@ fn the_save_version_pins_the_rules() {
     // to turn 300, past its pick at 287: the turns are fixed, whatever the picks.
     assert_eq!(digest("1", "290", false), "e6978c3a4aa6d9da");
     assert_eq!(digest("2", "279", false), "b42e7c11b5f724e3");
-    assert_eq!(digest("3", "308", false), "eab43bc99feaed09");
-    assert_eq!(digest("2", "300", true), "bfe31e0b6616c758");
+    assert_eq!(digest("3", "308", false), "c78ff5c4adf1b8cd");
+    assert_eq!(digest("2", "300", true), "55187f7ec2fd6424");
 }
 
 #[test]
 fn the_led_game_state_digest_is_its_baseline() {
     // The led game's world without its log: the rules' fingerprint, which the log's shape does not move.
-    assert_eq!(digest_with("2", "300", true, true), "adbea7210b178d25");
+    assert_eq!(digest_with("2", "300", true, true), "c4445b706761a489");
 }

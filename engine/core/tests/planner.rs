@@ -326,3 +326,72 @@ fn a_place_changes_only_past_the_margin() {
     assert_eq!(rank_changes(&game, 1), 2, "and one change for the turn it passes both");
     assert_eq!(rank_changes(&game, 2), 1);
 }
+
+/// The tile army `unit` is ordered to in `seen`.
+fn moved_to(seen: &[Decision], unit: u32) -> Option<usize> {
+    orders(seen).into_iter().find_map(|o| match o {
+        Order::Move { unit: u, to } if *u == unit => Some(*to),
+        _ => None,
+    })
+}
+
+/// A neutral clan of `pop` at `tile`, and Blue and Gold's capitals garrisoned so none is a prize.
+fn neutral(w: &mut World, ids: &[u32; 3], tile: usize, pop: f64) -> u32 {
+    for civ in [ids[1], ids[2]] {
+        let cap = w.civs[&civ].capital;
+        stand(w, civ, cap, 12.0);
+    }
+    let k = put(w, &[tile], pop);
+    w.clans.get_mut(&k).unwrap().civ = None;
+    k
+}
+
+#[test]
+fn an_army_walks_to_the_home_worth_the_walk_and_declines_a_small_one() {
+    let (mut w, ids, _) = watched();
+    let red = ids[0];
+    let army = stand(&mut w, red, at_big(-4, 0), 2.0);
+    let small = neutral(&mut w, &ids, at_big(-8, 4), PLAN.worth - 2.0);
+    let big = put(&mut w, &[at_big(-1, 4)], PLAN.worth + 2.0);
+    w.clans.get_mut(&big).unwrap().civ = None;
+    let seen = planned(&mut w, red);
+    assert_eq!(moved_to(&seen, army), Some(at_big(-1, 4)), "the larger home, not clan {small}: {seen:?}");
+}
+
+#[test]
+fn an_army_does_not_walk_to_a_home_another_army_of_its_civ_is_bound_for() {
+    let (mut w, ids, _) = watched();
+    let red = ids[0];
+    let home = at_big(-1, 4);
+    let k = neutral(&mut w, &ids, home, PLAN.worth + 2.0);
+    let other = stand(&mut w, red, at_big(-2, 3), 2.0);
+    let (a, b) = (units::camp(&w, red).unwrap().id, other);
+    camp_mut(&mut w, b).camp_mut().unwrap().dest = Some(home);
+    let seen = planned(&mut w, red);
+    assert_ne!(moved_to(&seen, a), Some(home), "clan {k} has an army bound for it: {seen:?}");
+}
+
+#[test]
+fn an_army_stands_through_the_second_end_on_a_rivals_freed_home() {
+    let (mut w, ids, _) = watched();
+    let (red, blue) = (ids[0], ids[1]);
+    let home = at_big(-1, 4);
+    let k = neutral(&mut w, &ids, home, PLAN.worth + 2.0);
+    w.clans.get_mut(&k).unwrap().civ = Some(blue);
+    let army = stand(&mut w, red, home, 3.0);
+    let seen = planned(&mut w, red);
+    assert_eq!(moved_to(&seen, army), None, "it stays on clan {k}'s home to win it: {seen:?}");
+}
+
+#[test]
+fn an_army_stands_on_a_friendly_home_a_rival_closes_on() {
+    let (mut w, ids, _) = watched();
+    let (red, blue) = (ids[0], ids[1]);
+    let home = at_big(-3, 5);
+    let k = put(&mut w, &[home], PLAN.worth + 3.0);
+    w.clans.get_mut(&k).unwrap().civ = Some(red);
+    let army = stand(&mut w, red, at_big(-4, 2), 3.0);
+    stand(&mut w, blue, at_big(1, 5), 1.0);
+    let seen = planned(&mut w, red);
+    assert_eq!(moved_to(&seen, army), Some(home), "it guards clan {k}: {seen:?}");
+}
