@@ -5,8 +5,10 @@
 //! them; the automatic player's (`script::Auto`) is `World::act`, logged as a player's are. The
 //! planner has no order the player lacks.
 
-use super::line::{line_by, path_between, ring, store_of, turns};
-use super::paths::{path_cached, reaches, within_march, Paths};
+mod clans;
+
+use super::line::{line_by, path_between, store_of, turns};
+use super::paths::{path_cached, within_march, Paths};
 use super::{camp, cut_off, givers_at, pack_cap, room, zone_cap, zone_of, zone_ok, UnitKind, EPS};
 use crate::civs;
 use crate::claim;
@@ -464,6 +466,11 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         return go(w, give, capital, "a rival army it can't beat is on its land: it stands on its capital".to_string());
     }
 
+    // Win a clan's home, or defend one.
+    if clans::direct(w, civ, id, packed, paths, give) {
+        return;
+    }
+
     // 3. Take a capital it outweighs.
     let prize = civs::alive(w)
         .filter(|o| o.id != civ)
@@ -512,7 +519,7 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
             }
             return;
         }
-        if let Some(t) = raid(w, civ, id, strength, party, paths) {
+        if let Some(t) = clans::raid(w, civ, id, strength, party, paths) {
             if !packed && home_ground && dest != Some(t) {
                 return fill(w, give);
             }
@@ -522,43 +529,6 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
 
     // 5. Its post.
     stand(w, civ, id, paths, give)
-}
-
-/// The rival land army `id` would take: a tile of a rival's land, not a capital and not the
-/// tile it stands on, whose defenders it outweighs by `PLAN.edge`; inside `civ`'s ring where its
-/// line takes no more than `PLAN.reach` of its days, or anywhere it can walk when it is a `party`,
-/// small enough to live off the land. The nearest, a rival clan's home counting two steps nearer
-/// than its ground and that two nearer than bare land.
-fn raid(w: &World, civ: u32, id: u32, strength: f64, party: bool, paths: &mut Paths) -> Option<usize> {
-    let from = w.units[&id].home;
-    let grounds: Vec<(usize, bool)> = w
-        .clans
-        .values()
-        .filter(|k| k.civ.is_some_and(|c| c != civ))
-        .flat_map(|k| k.territory.iter().map(move |&t| (t, t == k.home)))
-        .collect();
-    let ring = ring(w, civ);
-    let mut tiles: Vec<(i32, usize)> = civs::alive(w)
-        .filter(|o| o.id != civ)
-        .flat_map(|o| claim::held(w, o.id).into_iter().filter(move |&t| t != o.capital))
-        .filter(|&t| t != from && TERRAIN[w.tiles[t].terrain].land && w.tiles[t].fallow == 0)
-        .filter(|&t| civs::tile_civ(w, t).is_some_and(|c| c != civ))
-        .filter(|t| party || ring.get(t).is_some_and(|&share| share <= PLAN.reach))
-        .map(|t| {
-            let kind = match (grounds.iter().any(|&(g, home)| g == t && home), grounds.iter().any(|&(g, _)| g == t)) {
-                (true, _) => 0,
-                (false, true) => 2,
-                _ => 4,
-            };
-            (steps(w, from, t) + kind, t)
-        })
-        .collect();
-    tiles.sort_unstable();
-    tiles
-        .into_iter()
-        .take(PLAN.looks)
-        .find(|&(_, t)| strength > PLAN.edge * defence_at(w, civ, t) && reaches(w, paths, from, t))
-        .map(|(_, t)| t)
 }
 
 /// The tile where army `id` would stand across rival army `foe`'s line: the first tile of that line
@@ -599,11 +569,17 @@ fn cut(w: &mut World, civ: u32, id: u32, foe: u32, give: Give) {
 /// An idle army goes to its post (`post`), and there paints its zone along its line home.
 fn stand(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     let u = &w.units[&id];
-    if u.camp().is_some_and(|c| c.dest.is_some()) {
-        return;
-    }
     let here = u.home;
     let at = post_by(w, civ, paths);
+    // A march on land nobody holds that no rule wants now (a clan's home that moved) ends at its post.
+    if u.dest().is_some_and(|d| d != at && civs::tile_civ(w, d).is_none() && !civs::alive(w).any(|c| c.capital == d)) {
+        w.note(id, format!("no rule wants its march any more: it returns to its post at {}", w.at(at)));
+        let _ = give(w, civ, Decision::Order(Order::Move { unit: id, to: at }));
+        return;
+    }
+    if u.dest().is_some() {
+        return;
+    }
     if at != here {
         let text = format!("posted at {}, on the way to its nearest rival or its farthest clan", w.at(at));
         w.note(id, text);

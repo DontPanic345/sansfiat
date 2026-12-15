@@ -90,6 +90,23 @@ pub const PLAN: PlanRules = PlanRules {
            at 30 the claims cover the map and one capital falls where two did.",
 };
 
+/// What the planner weighs when it picks a clan's home to win or to defend (`units/ai/clans.rs`).
+pub struct ClanPlanRules {
+    /// People a turn of walk and hold: the least a home's worth, over the turns to reach it and to win it.
+    pub worth: f64,
+    /// A share: the target an army is already marching to counts this much more than a rival one.
+    pub stick: f64,
+    pub note: &'static str,
+}
+
+pub const CLAN_PLAN: ClanPlanRules = ClanPlanRules {
+    worth: 0.5,
+    stick: 1.5,
+    note: "A home is worth its people over the turns it takes to walk there and win it (one end for an \
+           unaligned clan, two for a rival's, one to defend). stick keeps an army on the home it is \
+           marching to against a near tie, so it does not turn on every end.",
+};
+
 pub struct UnitRules {
     /// Days a person a turn: one person's work: what a camp spends on its steps, its foraging and its line (`CLAN.work`).
     pub labour: f64,
