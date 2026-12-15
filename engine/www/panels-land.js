@@ -2,6 +2,7 @@
 // reads these through `describe`.
 
 import { civName, civOrder, f2, foodOf, heldGoods, hex, reasonsOf, tileKind } from './panels.js';
+import { residentRows } from './panels-clan.js';
 import { wareRows } from './panels-goods.js';
 
 /** A festival's panel (spec item 16, Festival): its age, traders and activity, its prices in the tooltip, the
@@ -73,10 +74,8 @@ export function tileShape(ctx, sel) {
     }
   }
   for (const u of model.holders(i)) numbers.push({ label: 'Held by', value: `${civName(ctx, u.civ)}'s army`, tip: 'An army whose zone holds the tile' });
-  const living = Object.values(v.clans).filter((k) => k.home === i).sort((a, b) => a.id - b.id);
-  const list = living.length
-    ? [{ label: 'Clans living here', rows: living.map((k) => ({ select: { kind: 'clan', id: k.id }, label: `Clan ${k.id}`, text: `${f2(k.people)} people` })) }]
-    : [];
+  const living = residentRows(ctx, i);
+  const list = living.length ? [{ label: 'Clans living here', rows: living }] : [];
   const buttons = [];
   const post = (v.signposts ?? []).find((p) => p.tile === i);
   let reasons = [];

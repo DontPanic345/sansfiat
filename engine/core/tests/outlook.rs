@@ -10,7 +10,7 @@ use engine::outlook;
 use engine::Order;
 
 #[test]
-fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_aligns_nobody() {
+fn the_pure_claim_search_names_the_fewest_new_tiles_to_a_home_and_pressing_it_aligns_nobody() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     // An unaligned clan three steps south of Red's capital: its first claim is the ring one step out.
@@ -30,10 +30,7 @@ fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_align
     assert_eq!(to.tiles.len(), 2, "two new tiles: {:?}", to.tiles);
     assert_eq!(to.tiles.last(), Some(&home), "the path ends on the home");
     let line = outlook::reach_line(&w, red);
-    assert!(
-        line.starts_with("in reach: claim 2 tiles to (-5, 3) ((-5, 2), (-5, 3)): covers the home of clan 9000"),
-        "{line}"
-    );
+    assert!(!line.contains("claim"), "a paint is no offer of people: {line}");
     // Pressing it: the claim the line names covers the home, and aligns nobody.
     let mut tiles = w.civs[&red].claim.clone();
     tiles.extend(&to.tiles);
@@ -124,4 +121,37 @@ fn the_capital_line_names_its_guard_and_the_nearest_rival_army() {
         line.starts_with("no army of yours on it: a rival army that ends its turn there takes it, and the game"),
         "{line}"
     );
+}
+
+#[test]
+fn a_home_in_the_ring_is_an_army_order_and_a_freed_clan_is_a_hold_to_finish() {
+    let (mut w, ids, _) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    let home = at_big(-3, 0);
+    let a = put(&mut w, &[home], 4.0);
+    let b = put(&mut w, &[home], 3.0);
+    w.clans.get_mut(&b).unwrap().civ = Some(blue);
+    // An unaligned clan comes before a rival's at the same home; the order is the nearest army's.
+    let h = outlook::home_to(&w, red).expect("a home in the ring");
+    assert_eq!((h.clan, h.home, h.owner, h.clans), (a, home, None, 2));
+    assert_eq!(h.army, Some(camp_id(&w, red)));
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains("can march to (-3, 0)") && line.contains("wins it"), "{line}");
+    assert!(!line.contains("claim"), "{line}");
+    // A rival's army on the home puts it out of reach; Red's own army alone there is a finish, not an order.
+    put_camp(&mut w, blue, home);
+    assert_eq!(outlook::home_to(&w, red), None, "a home another civ's army holds is not offered");
+    w.units.retain(|_, u| !(u.civ == blue && u.kind() == engine::units::UnitKind::Camp));
+    put_camp(&mut w, red, home);
+    assert_eq!(outlook::home_to(&w, red).map(|h| h.home), None);
+    engine::allegiance::step(&mut w);
+    w.turn += 1;
+    let f = outlook::finish(&w, red);
+    assert_eq!(f.len(), 1, "{f:?}");
+    assert_eq!((f[0].clan, f[0].from), (b, Some(blue)));
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains(&format!("stay another end to win clan {b}, freed from Blue last turn")), "{line}");
+    // Gone when the army leaves.
+    put_camp(&mut w, red, home + 1);
+    assert!(outlook::finish(&w, red).is_empty());
 }
