@@ -1,6 +1,6 @@
 {
   "name": "siege-and-fall",
-  "claim": "An army holding every way into a capital stops its levy and harvest, and standing on it with none of its own there, takes it.",
+  "claim": "An army holding every way into a capital stops its levy and harvest, and standing on it with none of its own there, takes it; the capital's clan is freed by the fall, and the army alone on its home wins it the same turn.",
   "map": [
     "       ~ ~ ~ ~ ~ ~ ~ ~",
     "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
@@ -339,7 +339,7 @@
               "at": {
                 "mark": "B"
               },
-              "civ": null
+              "civ": 0
             }
           },
           {

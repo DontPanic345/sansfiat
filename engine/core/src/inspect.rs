@@ -64,7 +64,12 @@ fn subject(w: &World, id: u32) -> Option<Value> {
         let civ = w.civs.get(&u.civ).map(|c| c.name.clone());
         (u.kind().name(), u.actor.home, json!(u), json!({ "civ": u.civ, "civName": civ }))
     } else if let Some(c) = w.clans.get(&id) {
-        ("clan", c.actor.home, json!(c), json!({ "civ": civs::tile_civ(w, c.actor.home) }))
+        (
+            "clan",
+            c.actor.home,
+            json!(c),
+            json!({ "civ": c.civ, "freedBy": crate::allegiance::freed(w, id).map(|f| f.by) }),
+        )
     } else if let Some(c) = w.civs.get(&id) {
         let units: Vec<u32> = w.units.values().filter(|u| u.civ == id).map(|u| u.id).collect();
         ("civ", c.capital, json!(c), json!({ "name": c.name, "units": units }))

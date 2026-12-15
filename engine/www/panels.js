@@ -369,13 +369,15 @@ function scoutShape(ctx, u) {
   };
 }
 
-/** Why clan `k` is `civ`'s, or of no civ: where its home is. */
+/** Why clan `k` is `civ`'s, or of no civ: whose army stood on its home, or whom it leans to. */
 function whose(ctx, k, civ) {
-  const land = k.land != null ? ctx.v.civs[k.land] : null;
-  if (!civ) return 'Its home is on nobody’s land: it joins the civ it leans to most, or the civ whose claim covers its home';
-  if (land && land.id === civ.id) return `Its home is on ${civ.name}’s land, so it is ${civ.name}’s`;
+  if (!civ) {
+    const by = k.freed_by != null ? ctx.v.civs[k.freed_by] : null;
+    const freed = by ? `${by.name}’s army freed it this turn: it is theirs if the army stays alone on its home another turn. ` : '';
+    return `${freed}Unaligned: it joins the civ it leans to most, or the civ whose army alone stays on its home`;
+  }
   if (civ.clan === k.id) return `${civ.name}’s own clan`;
-  return `Its home is off ${civ.name}’s land: it stays ${civ.name}’s until it leans to a rival, or a rival’s claim covers its home`;
+  return `It stays ${civ.name}’s until a rival’s army stands alone on its home (it is freed, then won a turn after), or it leans to a rival, or ${civ.name} falls`;
 }
 
 /** The unaligned clans leaning towards civ `id`, strongest first, up to ten: rows that select their clan. */
@@ -418,7 +420,7 @@ function civShape(ctx, c) {
   const doing = `${mine ? `You lead ${c.name}: ` : ''}Standing ${pct(s.total)}, ${ORD(s.rank)} of ${civs}${posture}`;
   const stored = heldGoods(ctx, c.store);
   const numbers = [
-    { label: 'Standing', value: pct(s.total), tip: 'The people of its clans and units, as a share of everyone. A clan whose home is on its land is its clan' },
+    { label: 'Standing', value: pct(s.total), tip: 'The people of its aligned clans and units, as a share of everyone. Land counts for nothing' },
     { label: 'People', value: f2(c.people), tip: 'The people in its clans' },
     {
       label: 'Living',
