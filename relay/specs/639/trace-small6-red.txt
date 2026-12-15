@@ -1,0 +1,287 @@
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 0.01s
+[1m[92m     Running[0m unittests src/main.rs (target/release/build/sansfiat/a6905d79ce1f3126/out/sansfiat-a6905d79ce1f3126)
++0 order {"type":"raise","n":1,"kind":"camp"} ok=true
++0 order {"type":"claim","tiles":[345,346,372,373,374,377,378,404,405,406,407,408,409,410,437,438,4… ok=true
++1 claim 42 clans 7 people 41.2 armies [416@472:1.0] rival-noncapital-homes 18 own-homes-under-rival-army 0 cap 472
++1 order {"type":"raise","n":1,"kind":"camp","into":416} ok=true
++1 order {"type":"claim","tiles":[345,346,372,373,374,377,378,404,405,406,407,408,409,410,437,438,4… ok=true
++2 claim 43 clans 7 people 40.0 armies [416@472:2.0] rival-noncapital-homes 19 own-homes-under-rival-army 0 cap 472
++2 order {"type":"raise","n":1,"kind":"camp","into":416} ok=true
++2 order {"type":"claim","tiles":[314,345,346,372,373,374,377,378,404,405,406,407,408,409,410,437,4… ok=true
++3 claim 43 clans 7 people 39.7 armies [416@472:3.0] rival-noncapital-homes 18 own-homes-under-rival-army 0 cap 472
++3 order {"type":"raise","n":1,"kind":"camp","into":416} ok=true
++3 order {"type":"claim","tiles":[285,314,345,346,372,373,374,377,378,404,405,406,407,408,409,410,4… ok=true
++4 claim 43 clans 7 people 40.5 armies [416@472:4.0] rival-noncapital-homes 19 own-homes-under-rival-army 0 cap 472
++4 order {"type":"claim","tiles":[285,314,316,345,346,372,373,374,378,404,405,406,407,408,409,410,4… ok=true
++5 claim 42 clans 6 people 33.5 armies [416@472:4.0] rival-noncapital-homes 22 own-homes-under-rival-army 0 cap 472
++5 order {"type":"claim","tiles":[316,345,346,372,373,374,377,378,404,405,406,407,408,409,410,437,4… ok=true
++6 claim 43 clans 6 people 35.8 armies [416@472:4.0] rival-noncapital-homes 22 own-homes-under-rival-army 0 cap 472
++6 order {"type":"claim","tiles":[314,316,345,346,372,373,374,377,378,404,405,406,407,408,409,410,4… ok=true
++7 claim 44 clans 6 people 36.2 armies [416@472:4.0] rival-noncapital-homes 22 own-homes-under-rival-army 0 cap 472
++7 order {"type":"claim","tiles":[285,314,316,345,346,372,373,374,377,378,404,405,406,407,408,409,4… ok=true
++8 claim 45 clans 6 people 36.2 armies [416@472:4.0] rival-noncapital-homes 22 own-homes-under-rival-army 0 cap 472
++8 order {"type":"claim","tiles":[285,287,314,316,345,346,372,373,374,377,378,404,405,406,407,408,4… ok=true
++9 claim 46 clans 6 people 36.4 armies [416@472:4.0] rival-noncapital-homes 23 own-homes-under-rival-army 0 cap 472
++9 order {"type":"claim","tiles":[285,287,314,316,345,346,347,372,373,374,377,378,404,405,406,407,4… ok=true
++10 claim 47 clans 6 people 36.4 armies [416@472:4.0] rival-noncapital-homes 22 own-homes-under-rival-army 0 cap 472
++10 order {"type":"claim","tiles":[259,285,287,314,316,345,346,347,372,373,374,377,378,404,405,406,4… ok=true
++11 claim 48 clans 6 people 36.4 armies [416@472:4.0] rival-noncapital-homes 23 own-homes-under-rival-army 0 cap 472
++11 order {"type":"claim","tiles":[259,260,285,287,314,316,345,346,347,372,373,374,377,378,404,405,4… ok=true
++12 claim 49 clans 6 people 36.4 armies [416@472:4.0] rival-noncapital-homes 23 own-homes-under-rival-army 0 cap 472
++12 order {"type":"claim","tiles":[233,259,260,285,287,314,316,345,346,347,372,373,374,377,378,404,4… ok=true
++13 claim 50 clans 6 people 36.4 armies [416@472:4.0] rival-noncapital-homes 23 own-homes-under-rival-army 0 cap 472
++13 order {"type":"claim","tiles":[206,233,259,260,285,287,314,316,345,346,347,372,373,374,377,378,4… ok=true
++14 claim 51 clans 6 people 36.4 armies [416@472:4.0] rival-noncapital-homes 23 own-homes-under-rival-army 0 cap 472
++14 order {"type":"claim","tiles":[206,233,259,260,285,287,314,315,316,345,346,347,372,373,374,377,3… ok=true
++15 claim 52 clans 6 people 36.5 armies [416@472:4.0] rival-noncapital-homes 24 own-homes-under-rival-army 0 cap 472
++15 order {"type":"claim","tiles":[206,233,259,260,285,287,314,315,316,345,346,347,372,373,374,377,3… ok=true
++16 claim 53 clans 6 people 36.5 armies [416@472:4.0] rival-noncapital-homes 24 own-homes-under-rival-army 0 cap 472
++16 order {"type":"claim","tiles":[206,229,233,257,259,260,285,287,314,315,316,345,346,347,372,373,3… ok=true
++17 claim 55 clans 6 people 36.5 armies [416@472:4.0] rival-noncapital-homes 24 own-homes-under-rival-army 0 cap 472
++17 order {"type":"claim","tiles":[206,207,229,233,257,259,260,285,287,314,315,316,345,346,347,372,3… ok=true
++18 claim 56 clans 6 people 36.5 armies [416@472:4.0] rival-noncapital-homes 24 own-homes-under-rival-army 0 cap 472
++18 order {"type":"claim","tiles":[206,207,229,233,257,259,260,285,287,314,315,316,339,345,346,347,3… ok=true
++19 claim 58 clans 6 people 36.5 armies [416@472:4.0] rival-noncapital-homes 23 own-homes-under-rival-army 0 cap 472
++19 order {"type":"claim","tiles":[206,207,229,232,233,257,259,260,285,287,314,315,316,339,345,346,3… ok=true
++20 claim 59 clans 6 people 36.5 armies [416@472:4.0] rival-noncapital-homes 25 own-homes-under-rival-army 0 cap 472
++20 order {"type":"claim","tiles":[205,206,207,229,232,233,257,259,260,285,287,314,315,316,339,345,3… ok=true
++21 claim 60 clans 7 people 41.2 armies [416@472:4.0] rival-noncapital-homes 28 own-homes-under-rival-army 0 cap 472
++21 order {"type":"claim","tiles":[205,206,207,208,229,232,233,257,259,260,285,287,314,315,316,339,3… ok=true
++22 claim 61 clans 8 people 40.3 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++22 order {"type":"claim","tiles":[179,205,206,207,208,229,232,233,257,259,260,285,287,314,315,316,3… ok=true
++23 claim 62 clans 8 people 39.7 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++23 order {"type":"claim","tiles":[179,205,206,207,208,229,232,233,257,259,260,285,287,314,315,316,3… ok=true
++24 claim 63 clans 8 people 39.4 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++24 order {"type":"claim","tiles":[179,205,206,207,208,229,232,233,257,259,260,285,287,314,315,316,3… ok=true
++25 claim 64 clans 7 people 39.6 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++25 order {"type":"claim","tiles":[179,205,206,207,208,229,232,233,234,257,259,260,285,287,314,315,3… ok=true
++26 claim 65 clans 7 people 40.4 armies [416@472:4.0] rival-noncapital-homes 25 own-homes-under-rival-army 0 cap 472
++26 order {"type":"claim","tiles":[179,205,206,207,208,229,232,233,234,257,259,260,285,287,314,315,3… ok=true
++27 claim 66 clans 7 people 41.2 armies [416@472:4.0] rival-noncapital-homes 25 own-homes-under-rival-army 0 cap 472
++27 order {"type":"claim","tiles":[179,205,206,207,208,229,232,233,234,235,257,259,260,285,287,314,3… ok=true
++28 claim 67 clans 7 people 42.1 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++28 order {"type":"claim","tiles":[179,205,206,207,208,229,232,233,234,235,257,259,260,285,287,308,3… ok=true
++29 claim 68 clans 7 people 43.1 armies [416@472:4.0] rival-noncapital-homes 29 own-homes-under-rival-army 0 cap 472
++29 order {"type":"claim","tiles":[179,205,206,207,208,229,232,233,234,235,257,259,260,285,287,288,3… ok=true
++30 claim 69 clans 8 people 44.6 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++30 order {"type":"claim","tiles":[179,202,205,206,207,208,229,232,233,234,235,257,259,260,285,287,2… ok=true
++31 claim 70 clans 8 people 44.6 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++31 order {"type":"claim","tiles":[179,202,205,206,207,208,229,232,233,234,235,257,259,260,285,287,2… ok=true
++32 claim 72 clans 8 people 44.6 armies [416@472:4.0] rival-noncapital-homes 28 own-homes-under-rival-army 0 cap 472
++32 order {"type":"claim","tiles":[179,202,205,206,207,208,229,232,233,234,235,257,259,260,285,287,2… ok=true
++33 claim 74 clans 8 people 45.3 armies [416@472:4.0] rival-noncapital-homes 28 own-homes-under-rival-army 0 cap 472
++33 order {"type":"claim","tiles":[179,202,205,206,207,208,229,232,233,234,235,257,259,260,285,287,2… ok=true
++34 claim 76 clans 8 people 44.7 armies [416@472:4.0] rival-noncapital-homes 25 own-homes-under-rival-army 0 cap 472
++34 order {"type":"claim","tiles":[176,179,202,205,206,207,208,229,232,233,234,235,257,259,260,285,2… ok=true
++35 claim 77 clans 8 people 44.7 armies [416@472:4.0] rival-noncapital-homes 24 own-homes-under-rival-army 0 cap 472
++35 order {"type":"claim","tiles":[176,179,202,205,206,207,208,229,232,233,234,235,257,259,260,285,2… ok=true
++36 claim 79 clans 8 people 44.8 armies [416@472:4.0] rival-noncapital-homes 24 own-homes-under-rival-army 0 cap 472
++36 order {"type":"claim","tiles":[176,179,202,205,206,207,208,229,232,233,234,235,257,259,260,285,2… ok=true
++37 claim 80 clans 8 people 44.8 armies [416@472:4.0] rival-noncapital-homes 24 own-homes-under-rival-army 0 cap 472
++37 order {"type":"claim","tiles":[176,179,202,205,206,207,208,229,232,233,234,235,257,259,260,261,2… ok=true
++38 claim 82 clans 8 people 43.9 armies [416@472:4.0] rival-noncapital-homes 24 own-homes-under-rival-army 0 cap 472
++38 order {"type":"claim","tiles":[176,179,202,205,206,207,208,229,232,233,234,235,257,259,260,261,2… ok=true
++39 claim 84 clans 8 people 43.0 armies [416@472:4.0] rival-noncapital-homes 24 own-homes-under-rival-army 0 cap 472
++39 order {"type":"claim","tiles":[176,179,202,205,206,207,208,229,232,233,234,235,257,259,260,261,2… ok=true
++40 claim 85 clans 8 people 41.6 armies [416@472:4.0] rival-noncapital-homes 24 own-homes-under-rival-army 0 cap 472
++40 order {"type":"claim","tiles":[176,179,202,205,206,207,208,229,232,233,234,235,257,259,260,261,2… ok=true
++41 claim 86 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++41 order {"type":"claim","tiles":[176,179,202,205,206,207,208,229,232,233,234,235,257,259,260,261,2… ok=true
++42 claim 87 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 25 own-homes-under-rival-army 0 cap 472
++42 order {"type":"claim","tiles":[176,179,202,205,206,207,208,229,232,233,234,235,257,259,260,261,2… ok=true
++43 claim 88 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 28 own-homes-under-rival-army 0 cap 472
++43 order {"type":"claim","tiles":[176,179,202,205,206,207,208,229,232,233,234,235,257,259,260,261,2… ok=true
++44 claim 89 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++44 order {"type":"claim","tiles":[176,179,202,205,206,207,208,229,232,233,234,235,257,259,260,261,2… ok=true
++45 claim 90 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++45 order {"type":"claim","tiles":[176,179,202,205,206,207,208,229,232,233,234,235,257,259,260,261,2… ok=true
++46 claim 91 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++46 order {"type":"claim","tiles":[176,179,202,205,206,207,208,229,232,233,234,235,249,257,259,260,2… ok=true
++47 claim 93 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++47 order {"type":"claim","tiles":[176,179,194,202,205,206,207,208,221,229,232,233,234,235,249,257,2… ok=true
++48 claim 95 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++48 order {"type":"claim","tiles":[143,168,176,179,194,202,205,206,207,208,221,229,232,233,234,235,2… ok=true
++49 claim 97 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++49 order {"type":"claim","tiles":[143,166,167,168,176,179,194,202,205,206,207,208,221,229,232,233,2… ok=true
++50 claim 99 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++50 order {"type":"claim","tiles":[143,166,167,168,176,179,194,202,205,206,207,208,221,229,232,233,2… ok=true
++51 claim 101 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++51 order {"type":"claim","tiles":[143,166,167,168,176,179,194,202,205,206,207,208,221,229,232,233,2… ok=true
++52 claim 103 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 25 own-homes-under-rival-army 0 cap 472
++52 order {"type":"claim","tiles":[143,166,167,168,176,179,194,202,205,206,207,208,221,229,232,233,2… ok=true
++53 claim 105 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 25 own-homes-under-rival-army 0 cap 472
++53 order {"type":"claim","tiles":[143,166,167,168,176,179,194,202,205,206,207,208,221,229,232,233,2… ok=true
++54 claim 106 clans 8 people 41.6 armies [416@472:4.0] rival-noncapital-homes 24 own-homes-under-rival-army 0 cap 472
++54 order {"type":"claim","tiles":[143,166,167,168,176,179,194,202,205,206,207,208,221,229,232,233,2… ok=true
++55 claim 108 clans 8 people 41.4 armies [416@472:4.0] rival-noncapital-homes 25 own-homes-under-rival-army 0 cap 472
++55 order {"type":"claim","tiles":[143,166,167,168,176,179,194,202,205,206,207,208,221,229,232,233,2… ok=true
++56 claim 109 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 24 own-homes-under-rival-army 0 cap 472
++56 order {"type":"claim","tiles":[143,166,167,168,176,179,191,194,202,205,206,207,208,221,229,232,2… ok=true
++57 claim 110 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 24 own-homes-under-rival-army 0 cap 472
++57 order {"type":"claim","tiles":[143,166,167,168,176,179,191,194,202,205,206,207,208,218,221,229,2… ok=true
++58 claim 111 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 24 own-homes-under-rival-army 0 cap 472
++58 order {"type":"claim","tiles":[143,166,167,168,176,179,191,194,202,205,206,207,208,218,221,229,2… ok=true
++59 claim 112 clans 8 people 41.6 armies [416@472:4.0] rival-noncapital-homes 25 own-homes-under-rival-army 0 cap 472
++59 order {"type":"claim","tiles":[142,143,166,167,168,176,179,191,194,202,205,206,207,208,218,221,2… ok=true
++60 claim 113 clans 8 people 41.5 armies [416@472:4.0] rival-noncapital-homes 25 own-homes-under-rival-army 0 cap 472
++60 order {"type":"claim","tiles":[142,143,166,167,168,176,179,191,194,202,205,206,207,208,218,221,2… ok=true
++61 claim 115 clans 8 people 41.4 armies [416@472:4.0] rival-noncapital-homes 25 own-homes-under-rival-army 0 cap 472
++61 order {"type":"claim","tiles":[142,143,166,167,168,176,179,191,194,202,205,206,207,208,218,221,2… ok=true
++62 claim 116 clans 8 people 41.4 armies [416@472:4.0] rival-noncapital-homes 25 own-homes-under-rival-army 0 cap 472
++62 order {"type":"claim","tiles":[141,142,143,166,167,168,176,179,191,194,202,205,206,207,208,218,2… ok=true
++63 claim 117 clans 8 people 41.3 armies [416@472:4.0] rival-noncapital-homes 25 own-homes-under-rival-army 0 cap 472
++63 order {"type":"claim","tiles":[98,99,100,120,141,142,143,166,167,168,176,179,191,194,202,205,206… ok=true
++64 claim 121 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++64 order {"type":"claim","tiles":[59,79,98,99,100,120,141,142,143,166,167,168,176,179,191,194,202,2… ok=true
++65 claim 123 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++65 order {"type":"claim","tiles":[59,60,79,98,99,100,120,141,142,143,166,167,168,176,179,191,194,20… ok=true
++66 claim 124 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++66 order {"type":"claim","tiles":[55,59,60,76,79,98,99,100,120,141,142,143,166,167,168,176,179,191,… ok=true
++67 claim 126 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++67 order {"type":"claim","tiles":[55,59,60,76,79,98,99,100,120,141,142,143,166,167,168,176,179,191,… ok=true
++68 claim 130 clans 7 people 39.2 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++68 order {"type":"claim","tiles":[55,59,60,76,79,98,99,100,120,141,142,143,166,167,168,176,179,191,… ok=true
++69 claim 133 clans 8 people 45.5 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++69 order {"type":"claim","tiles":[55,59,60,76,79,98,99,100,120,141,142,143,166,167,168,176,179,191,… ok=true
++70 claim 135 clans 8 people 45.5 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++70 order {"type":"claim","tiles":[55,59,60,76,79,98,99,100,118,120,141,142,143,166,167,168,176,179,… ok=true
++71 claim 136 clans 8 people 45.5 armies [416@472:4.0] rival-noncapital-homes 25 own-homes-under-rival-army 0 cap 472
++71 order {"type":"claim","tiles":[55,59,60,76,79,98,99,100,118,120,141,142,143,166,167,168,176,179,… ok=true
++72 claim 138 clans 8 people 45.5 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++72 order {"type":"claim","tiles":[55,59,60,75,76,79,98,99,100,118,120,141,142,143,166,167,168,176,1… ok=true
++73 claim 139 clans 9 people 52.9 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++73 order {"type":"claim","tiles":[55,59,60,75,76,79,98,99,100,118,120,141,142,143,166,167,168,176,1… ok=true
++74 claim 144 clans 9 people 52.8 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++74 order {"type":"claim","tiles":[55,59,60,75,76,79,98,99,100,118,120,141,142,143,166,167,168,176,1… ok=true
++75 claim 146 clans 9 people 52.7 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++76 claim 146 clans 9 people 52.6 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++77 claim 146 clans 9 people 52.6 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++78 claim 146 clans 9 people 52.7 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++79 claim 146 clans 9 people 52.6 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++79 order {"type":"claim","tiles":[55,59,60,75,76,79,98,99,100,118,120,141,142,143,166,167,168,176,1… ok=true
++80 claim 147 clans 9 people 52.6 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++81 claim 147 clans 9 people 52.6 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++82 claim 147 clans 9 people 52.6 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++83 claim 147 clans 9 people 52.6 armies [416@472:4.0] rival-noncapital-homes 27 own-homes-under-rival-army 0 cap 472
++84 claim 147 clans 9 people 52.6 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++85 claim 147 clans 10 people 61.7 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++86 claim 147 clans 11 people 70.6 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++87 claim 147 clans 11 people 70.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++88 claim 147 clans 11 people 69.9 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++89 claim 147 clans 11 people 69.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++90 claim 147 clans 11 people 67.6 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++91 claim 147 clans 11 people 66.8 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++92 claim 147 clans 11 people 68.3 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++93 claim 147 clans 11 people 68.3 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++94 claim 147 clans 11 people 68.3 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++95 claim 147 clans 11 people 69.6 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++96 claim 147 clans 11 people 69.6 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++97 claim 147 clans 11 people 69.6 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++98 claim 147 clans 11 people 69.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++99 claim 147 clans 11 people 69.6 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++100 claim 147 clans 11 people 69.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++101 claim 147 clans 11 people 69.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++102 claim 147 clans 11 people 70.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++103 claim 147 clans 11 people 70.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++104 claim 147 clans 12 people 71.3 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++105 claim 147 clans 12 people 71.8 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++106 claim 147 clans 12 people 71.7 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++107 claim 147 clans 12 people 71.6 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++108 claim 147 clans 12 people 71.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++109 claim 147 clans 12 people 70.7 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++110 claim 147 clans 12 people 70.4 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++111 claim 147 clans 12 people 70.3 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++112 claim 147 clans 12 people 70.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++113 claim 147 clans 12 people 70.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++114 claim 147 clans 12 people 70.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++115 claim 147 clans 12 people 70.6 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++116 claim 147 clans 12 people 70.6 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++117 claim 147 clans 12 people 70.6 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++118 claim 147 clans 12 people 70.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++119 claim 147 clans 12 people 70.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++120 claim 147 clans 12 people 70.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++121 claim 147 clans 12 people 70.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++122 claim 147 clans 12 people 70.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++123 claim 147 clans 12 people 70.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++124 claim 147 clans 12 people 70.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++125 claim 147 clans 12 people 70.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++126 claim 147 clans 12 people 70.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++127 claim 147 clans 12 people 70.5 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++128 claim 147 clans 12 people 70.4 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++129 claim 147 clans 12 people 70.4 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++130 claim 147 clans 12 people 70.4 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++131 claim 147 clans 12 people 70.4 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++132 claim 147 clans 12 people 70.4 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++133 claim 147 clans 12 people 70.4 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++134 claim 147 clans 13 people 70.4 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++135 claim 147 clans 13 people 71.4 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++136 claim 147 clans 13 people 71.8 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++137 claim 147 clans 13 people 72.3 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++138 claim 147 clans 13 people 72.3 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++139 claim 147 clans 13 people 72.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++140 claim 147 clans 13 people 72.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++141 claim 147 clans 13 people 72.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++142 claim 147 clans 13 people 72.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++143 claim 147 clans 13 people 72.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++144 claim 147 clans 13 people 72.2 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++145 claim 147 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++146 claim 147 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++147 claim 147 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++148 claim 147 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++149 claim 147 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++150 claim 147 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++151 claim 147 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++152 claim 147 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++153 claim 147 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++154 claim 147 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++155 claim 147 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++156 claim 147 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++157 claim 147 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++158 claim 147 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++159 claim 147 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++160 claim 147 clans 13 people 71.9 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++161 claim 147 clans 13 people 71.9 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++162 claim 147 clans 13 people 71.9 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++163 claim 147 clans 13 people 71.9 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++164 claim 147 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++164 order {"type":"claim","tiles":[55,59,60,75,76,79,98,99,100,118,120,141,142,143,166,167,168,176,1… ok=true
++165 claim 148 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++166 claim 148 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++167 claim 148 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++168 claim 148 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++169 claim 148 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++169 order {"type":"claim","tiles":[55,59,60,75,76,79,98,99,100,118,120,141,142,143,166,167,168,176,1… ok=true
++170 claim 149 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++171 claim 149 clans 13 people 71.9 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++172 claim 149 clans 13 people 71.9 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++173 claim 149 clans 13 people 71.9 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++174 claim 149 clans 13 people 71.9 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++175 claim 149 clans 13 people 71.9 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++176 claim 149 clans 13 people 71.9 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++177 claim 149 clans 13 people 71.9 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++178 claim 149 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++179 claim 149 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++180 claim 149 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++181 claim 149 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++182 claim 149 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++183 claim 149 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++183 order {"type":"claim","tiles":[55,59,60,75,76,79,98,99,100,118,120,141,142,143,166,167,168,176,1… ok=true
++184 claim 150 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++185 claim 150 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++186 claim 150 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++187 claim 150 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++188 claim 150 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++188 order {"type":"claim","tiles":[55,59,60,75,76,79,98,99,100,118,120,141,142,143,166,167,168,176,1… ok=true
++189 claim 151 clans 13 people 71.9 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++190 claim 151 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++191 claim 151 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++192 claim 151 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++193 claim 151 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++194 claim 151 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++195 claim 151 clans 13 people 72.1 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++196 claim 151 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++197 claim 151 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++197 order {"type":"claim","tiles":[55,59,60,75,76,79,98,99,100,118,120,141,142,143,166,167,168,176,1… ok=true
++198 claim 152 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++199 claim 152 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472
++200 claim 152 clans 13 people 72.0 armies [416@472:4.0] rival-noncapital-homes 26 own-homes-under-rival-army 0 cap 472

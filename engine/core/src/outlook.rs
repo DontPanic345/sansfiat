@@ -161,6 +161,17 @@ pub fn claim_to(w: &World, civ: u32) -> Option<ClaimTo> {
     })
 }
 
+/// The claim a civ sends to join the home `claim_to` finds: its land and the new tiles, sorted. None
+/// when no home is in reach. The Reach judge player sends it; the panel's orders may read it too.
+pub fn reach_claim(w: &World, civ: u32) -> Option<Vec<usize>> {
+    let to = claim_to(w, civ)?;
+    let mut all = w.civs.get(&civ)?.claim.clone();
+    all.extend(&to.tiles);
+    all.sort_unstable();
+    all.dedup();
+    Some(all)
+}
+
 /// The clan home an army of `civ`'s holds alone (first) or can march to inside its ring: a clan
 /// not `civ`'s, the nearest by steps from the army, then the bigger clan. Scouts and zones don't count.
 pub fn home_to(w: &World, civ: u32) -> Option<HomeTo> {

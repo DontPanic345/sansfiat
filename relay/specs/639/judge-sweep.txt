@@ -1,0 +1,200 @@
+small  seed   2 pick 281  standing +200 top 0.228 aligned 0.301  lead changes 0  spread +100 0.230 +200 0.228 swings 0  orders/100 68.50 levers 4.0  motion: clans changed 46 people 290.2 land 101  armies: camps kept 2/3 starved 12 lost 1 people vs control 0.92  land: markets 20/19 trading 0.90/0.91 homes 0.79/0.84 worked 0.30/0.27 route 1.00/1.00 changes 0.99 flips 0.18  fight (control): fallen 6.08 (0.00) taken 0 (0) surrendered 0 (0)  health: centres 1 digests differ 0
+        end: limit +200, winner Red; no fight: limit +200; capitals fallen 1 (0)
+        claims: per civ at +200 claimed 37.0; no claims: lead changes 2, spread +200 0.237
+small  seed   3 pick 179  standing +200 top 0.196 aligned 0.259  lead changes 0  spread +100 0.198 +200 0.196 swings 0  orders/100 55.67 levers 4.0  motion: clans changed 19 people 94.5 land 105  armies: camps kept 3/3 starved 26 lost 0 people vs control 0.98  land: markets 18/15 trading 0.85/0.85 homes 0.90/0.84 worked 0.29/0.30 route 1.00/1.00 changes 0.56 flips 0.01  fight (control): fallen 2.04 (0.00) taken 2 (0) surrendered 1 (0)  health: centres 1 digests differ 0
+        end: limit +200, winner Red; no fight: limit +200; capitals fallen 1 (0)
+        claims: per civ at +200 claimed 37.0; no claims: lead changes 0, spread +200 0.173
+small  seed   6 pick 250  standing +200 top 0.167 aligned 0.260  lead changes 1  spread +100 0.159 +200 0.167 swings 4  orders/100 47.83 levers 4.0  motion: clans changed 31 people 141.6 land 85  armies: camps kept 2/3 starved 3 lost 1 people vs control 0.94  land: markets 18/19 trading 0.93/0.92 homes 0.90/0.88 worked 0.29/0.32 route 1.00/1.00 changes 0.79 flips 0.11  fight (control): fallen 0.00 (0.00) taken 0 (0) surrendered 0 (0)  health: centres 1 digests differ 0
+        end: limit +200, winner Red; no fight: limit +200; capitals fallen 1 (0)
+        claims: per civ at +200 claimed 40.0; no claims: lead changes 2, spread +200 0.135
+small  seed   9 pick 249  standing +200 top 0.145 aligned 0.361  lead changes 2  spread +100 0.013 +200 0.045 swings 4  orders/100 91.83 levers 5.3  motion: clans changed 31 people 158.1 land 136  armies: camps kept 3/3 starved 72 lost 0 people vs control 0.92  land: markets 19/18 trading 0.88/0.89 homes 0.83/0.85 worked 0.31/0.32 route 0.96/1.00 changes 1.00 flips 0.11  fight (control): fallen 9.02 (0.00) taken 5 (0) surrendered 0 (0)  health: centres 1 digests differ 0
+        end: limit +200, winner Gold; no fight: limit +200; capitals fallen 0 (0)
+        claims: per civ at +200 claimed 51.3; no claims: lead changes 2, spread +200 0.186
+medium seed   8 pick 280  standing +200 top 0.104 aligned 0.165  lead changes 0  spread +100 0.071 +200 0.073 swings 2  orders/100 56.27 levers 3.7  motion: clans changed 21 people 109.3 land 38  armies: camps kept 1/3 starved 63 lost 21 people vs control 0.98  land: markets 32/32 trading 0.90/0.92 homes 0.78/0.77 worked 0.33/0.35 route 0.97/1.00 changes 0.46 flips 0.15  fight (control): fallen 0.00 (0.00) taken 0 (0) surrendered 0 (0)  health: centres 1 digests differ 0
+        end: limit +250, winner Red; no fight: limit +250; capitals fallen 0 (0)
+        claims: per civ at +200 claimed 41.3; no claims: lead changes 0, spread +200 0.079
+medium seed   9 pick 294  standing +200 top 0.122 aligned 0.195  lead changes 1  spread +100 0.076 +200 0.087 swings 1  orders/100 50.53 levers 5.3  motion: clans changed 16 people 71.7 land 54  armies: camps kept 2/3 starved 7 lost 1 people vs control 1.05  land: markets 36/33 trading 0.85/0.90 homes 0.89/0.88 worked 0.28/0.32 route 0.99/0.99 changes 1.52 flips 0.14  fight (control): fallen 0.63 (0.00) taken 0 (0) surrendered 0 (0)  health: centres 1 digests differ 0
+        end: limit +250, winner Blue; no fight: limit +250; capitals fallen 0 (0)
+        claims: per civ at +200 claimed 56.7; no claims: lead changes 1, spread +200 0.077
+large  seed   8 pick 309  standing +200 top 0.076 aligned 0.113  lead changes 0  spread +100 0.070 +200 0.076 swings 2  orders/100 67.67 levers 4.7  motion: clans changed 74 people 382.4 land 104  armies: camps kept 2/3 starved 36 lost 1 people vs control 1.01  land: markets 65/66 trading 0.88/0.89 homes 0.81/0.81 worked 0.29/0.30 route 0.99/1.00 changes 0.76 flips 0.08  fight (control): fallen 8.78 (0.00) taken 3 (0) surrendered 0 (0)  health: centres 1 digests differ 0
+        end: limit +300, winner Blue; no fight: limit +300; capitals fallen 1 (0)
+        claims: per civ at +200 claimed 39.0; no claims: lead changes 0, spread +200 0.086
+total standing: top at +200 0.148, aligned at +200 0.236
+total doubt: lead changes 4 on 3 maps, spread +100 0.117 +200 0.125, swings 13; no claims: lead changes 7 on 4 maps
+total decisions: AI orders per 100 turns 62.61 (claim 8.80, disband 0.28, forage 8.82, move 35.77, pillage 0.04, raise 6.81, setGift 1.75, signpost 0.26, unpost 0.09), levers repeated 4.43
+total motion: clans changed 238, people 1247.7, land tiles 623; clans left 2, joined 170, 79 on a civ's land after 24.3 turns there; claimed tiles taken 78
+total land: markets 208 at the pick, 202 at +200; trading 0.88/0.90; homes trailed 0.84/0.84; worked trailed 0.30/0.31; route trailed 0.99/1.00 (pick/+200); festival changes 0.82 and flips 0.11 per 100 clan-turns; per civ at +200 claimed 43.19
+total economy: store mean 30.17, store max 55.30, at pack 390.0 civ-turns a map, levy per turn 8.66, largest army 4.5
+total supply: ring tiles 662 at the pick (532 held), 618 at +200 (520 held); army-turns inside 2044 (278 hungry), outside 1615 (591 hungry), outside the capital's ring 1792 (621 hungry); scout-turns inside 3948 (9 hungry), outside 0 (0 hungry); clan territory 3.22 at the pick, 2.92 at +200
+total armies: camps kept 15 of 21, warriors starved 219, camps lost 25, people vs control 0.986
+total fight (control, fighting off): people fallen 26.54 (0.00), tiles taken 10 (0), armies surrendered 1 (0)
+total end: games ended before the limit 0 of 7 (no fight 0 of 7), turns to the end 228.6 (228.6), capitals fallen 4 (0)
+total health: pre-games by centres 7 of 7, panics 0, digest mismatches 0
+fields (against the no-fields control):
+  small  seed   2  civs (share, gain, store turns at a pack): Red 0.10 +0.053 198/200; Blue 0.00 -0.156 6/17; Gold 0.03 -0.003 192/200
+  small  seed   3  civs (share, gain, store turns at a pack): Red 0.08 +0.053 200/200; Blue 0.00 -0.038 26/200; Gold 0.00 +0.000 0/2
+  small  seed   6  civs (share, gain, store turns at a pack): Red 0.13 -0.042 198/200; Blue 0.00 +0.000 1/3; Gold 0.18 +0.013 197/200
+  small  seed   9  civs (share, gain, store turns at a pack): Red 0.00 -0.002 198/200; Blue 0.14 +0.003 198/200; Gold 0.09 +0.022 22/200
+  medium seed   8  civs (share, gain, store turns at a pack): Red 0.12 -0.012 250/250; Blue 0.07 -0.006 0/250; Gold 0.16 +0.003 0/250
+  medium seed   9  civs (share, gain, store turns at a pack): Red 0.00 -0.016 12/250; Blue 0.17 +0.092 248/250; Gold 0.00 -0.011 245/250
+  large  seed   8  civs (share, gain, store turns at a pack): Red 0.11 +0.014 218/300; Blue 0.12 +0.018 294/300; Gold 0.00 +0.000 27/27
+  standing: farming civs 9 of 21, gain +0.0158 (7 gaining), others -0.0131, over others +0.0289
+  aligned at +200 0.2362 vs 0.2383, gain -0.0021
+  store: top farmer at a pack on half its turns on 6 of 7 maps; civs never at a pack 3 (control 6)
+  motion: home moves per 100 settled 0.537 gatherers 0.297; moves on settled 0.002 gatherers 0.063
+  changed hands: clans 238 vs 191, people 1247.7 vs 912.4, land 623 vs 443; joined 170 vs 149
+  AI orders per 100 62.61 vs 64.38; lead changes 4 vs 9, spread +200 0.125 vs 0.093
+towns (against the no-towns control, Config.towns off):
+  small  seed   2  towns at +200 1 (clans 3, farmers 0, fields 1), capital towns 0 of 2, formed 1, most homes 3; walk 0.000 vs farmers 0.196; traded 0.1977 town, 0.1694 outside, 0.0519 farmers outside
+  small  seed   3  towns at +200 0 (clans 0, farmers 0, fields 0), capital towns 0 of 2, formed 0, most homes 2; walk 0.000 vs farmers 0.130; traded 0.0000 town, 0.1348 outside, 0.0922 farmers outside
+  small  seed   6  towns at +200 2 (clans 6, farmers 5, fields 2), capital towns 1 of 2, formed 3, most homes 3; walk 0.000 vs farmers 0.197; traded 0.1545 town, 0.2481 outside, 0.0952 farmers outside
+  small  seed   9  towns at +200 3 (clans 15, farmers 10, fields 3), capital towns 0 of 3, formed 5, most homes 8; walk 0.000 vs farmers 0.182; traded 0.2182 town, 0.1851 outside, 0.0685 farmers outside
+  medium seed   8  towns at +200 1 (clans 3, farmers 0, fields 1), capital towns 0 of 3, formed 1, most homes 3; walk 0.000 vs farmers 0.251; traded 0.3748 town, 0.1598 outside, 0.0829 farmers outside
+  medium seed   9  towns at +200 3 (clans 22, farmers 19, fields 3), capital towns 1 of 3, formed 4, most homes 10; walk 0.000 vs farmers 0.204; traded 0.2516 town, 0.1373 outside, 0.0895 farmers outside
+  large  seed   8  towns at +200 8 (clans 40, farmers 29, fields 8), capital towns 0 of 2, formed 20, most homes 7; walk 0.000 vs farmers 0.183; traded 0.2248 town, 0.1955 outside, 0.0773 farmers outside
+  towns form: 18 towns at +200 over the seven, on 6 of 7 maps
+  farmers meet the festival: town clans at +200 89, of them farmers 63, towns working fields 18 of 18
+  town clans walk less: walk per turn 0.000 vs farmers outside 0.197
+  town clans trade more: traded per person a turn 0.2314 in a town, 0.1812 outside a town, 0.0795 farmers outside
+  capitals become towns: 2 of 17 capitals at +200, 1 of 9 on the small maps
+  traded over all clans: 0.1836 vs the control's 0.1777, less the floor 0.0000
+  clans change hands: 238.0 vs 255.0, less the floor 0.0
+  people change hands: 1247.7 vs 1383.2, less the floor 0.0
+  land changes hands: 623.0 vs 721.0, less the floor 0.0
+  settled farmers stay: settled home moves less town steps 0.079 per 100 (town steps 0.458); town clans' moves off 0.071; gatherers 0.297
+  the store: maps with the top farmer at a pack 6 vs control 6; civs never at a pack 3 vs 3
+settling (settled clans of all clans; the control is main's sweep):
+  small  seed   2  civs +100 3/34 clans (53/293 people), +200 3/34 clans (54/298 people), settles 3 back 3, born a person a turn settled 0.0125 gathering 0.0077; unaligned +100 12/122 clans (114/702 people), +200 13/121 clans (155/717 people), settles 14 back 2, born a person a turn settled 0.0063 gathering 0.0046; towns at +200 1, capital towns 0 of 2; changes 0.070 per 100 clan-turns, clans changed 22 (twice or more 0)
+  small  seed   3  civs +100 5/24 clans (34/127 people), +200 5/23 clans (34/127 people), settles 3 back 3, born a person a turn settled 0.0098 gathering 0.0034; unaligned +100 7/77 clans (37/391 people), +200 7/78 clans (38/398 people), settles 7 back 0, born a person a turn settled 0.0022 gathering 0.0030; towns at +200 0, capital towns 0 of 2; changes 0.064 per 100 clan-turns, clans changed 13 (twice or more 0)
+  small  seed   6  civs +100 13/32 clans (77/161 people), +200 13/32 clans (87/169 people), settles 11 back 5, born a person a turn settled 0.0053 gathering 0.0065; unaligned +100 14/96 clans (98/516 people), +200 15/94 clans (107/516 people), settles 17 back 0, born a person a turn settled 0.0049 gathering 0.0030; towns at +200 2, capital towns 1 of 2; changes 0.130 per 100 clan-turns, clans changed 33 (twice or more 0)
+  small  seed   9  civs +100 10/49 clans (65/268 people), +200 13/56 clans (83/315 people), settles 11 back 4, born a person a turn settled 0.0104 gathering 0.0060; unaligned +100 23/98 clans (168/606 people), +200 20/90 clans (154/578 people), settles 35 back 1, born a person a turn settled 0.0095 gathering 0.0066; towns at +200 3, capital towns 0 of 3; changes 0.175 per 100 clan-turns, clans changed 51 (twice or more 0)
+  medium seed   8  civs +100 12/42 clans (91/269 people), +200 12/42 clans (95/276 people), settles 6 back 3, born a person a turn settled 0.0027 gathering 0.0028; unaligned +100 27/256 clans (220/1428 people), +200 29/259 clans (229/1446 people), settles 34 back 0, born a person a turn settled 0.0058 gathering 0.0017; towns at +200 1, capital towns 0 of 3; changes 0.058 per 100 clan-turns, clans changed 43 (twice or more 0)
+  medium seed   9  civs +100 9/36 clans (68/206 people), +200 10/37 clans (76/231 people), settles 8 back 5, born a person a turn settled 0.0166 gathering 0.0065; unaligned +100 31/190 clans (191/997 people), +200 33/189 clans (215/1020 people), settles 70 back 3, born a person a turn settled 0.0161 gathering 0.0078; towns at +200 3, capital towns 1 of 3; changes 0.155 per 100 clan-turns, clans changed 85 (twice or more 1)
+  large  seed   8  civs +100 30/65 clans (184/474 people), +200 26/63 clans (189/507 people), settles 71 back 7, born a person a turn settled 0.0096 gathering 0.0112; unaligned +100 108/697 clans (835/4007 people), +200 107/691 clans (838/4076 people), settles 144 back 10, born a person a turn settled 0.0078 gathering 0.0040; towns at +200 8, capital towns 0 of 2; changes 0.102 per 100 clan-turns, clans changed 226 (twice or more 6)
+total settling: civs +100 82/282 clans (571/1798 people), +200 82/287 clans (617/1922 people), settles 113 back 30, born a person a turn settled 0.0090 gathering 0.0074; unaligned +100 222/1536 clans (1664/8646 people), +200 224/1522 clans (1735/8751 people), settles 321 back 16, born a person a turn settled 0.0082 gathering 0.0041; towns at +200 18, capital towns 2 of 17; changes 0.103 per 100 clan-turns, clans changed 473 (twice or more 7)
+settlements (control: the same map with no signposts)
+  small 2: founded 1, taken 0, first at +21, people 1015 (1024)
+    Red: posted 1, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 23.0% (23.2%), +200 22.8% (23.3%)
+    Blue: posted 0, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 0.0% (0.0%), +200 0.0% (0.0%)
+    Gold: posted 1, settlements +100 1 +200 1 (1 clans, 4 people, store 0); Standing +100 7.2% (7.9%), +200 7.3% (8.6%)
+  small 3: founded 0, taken 0, first at +-, people 525 (525)
+    Red: posted 0, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 19.8% (19.8%), +200 19.6% (19.6%)
+    Blue: posted 0, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 6.3% (6.3%), +200 6.2% (6.2%)
+    Gold: posted 0, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 0.0% (0.0%), +200 0.0% (0.0%)
+  small 6: founded 1, taken 0, first at +20, people 685 (693)
+    Red: posted 1, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 15.9% (15.3%), +200 16.7% (15.3%)
+    Blue: posted 0, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 0.0% (0.0%), +200 0.0% (0.0%)
+    Gold: posted 1, settlements +100 1 +200 1 (1 clans, 4 people, store 0); Standing +100 9.2% (9.8%), +200 9.3% (9.8%)
+  small 9: founded 1, taken 0, first at +15, people 893 (938)
+    Red: posted 2, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 10.5% (0.0%), +200 11.7% (0.0%)
+    Blue: posted 1, settlements +100 1 +200 1 (1 clans, 7 people, store 16); Standing +100 9.9% (9.6%), +200 10.0% (9.3%)
+    Gold: posted 1, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 11.2% (12.5%), +200 14.5% (16.0%)
+  medium 8: founded 0, taken 0, first at +-, people 1747 (1747)
+    Red: posted 0, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 10.2% (10.2%), +200 10.4% (10.4%)
+    Blue: posted 0, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 3.1% (3.1%), +200 3.1% (3.1%)
+    Gold: posted 0, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 3.1% (3.1%), +200 3.1% (3.1%)
+  medium 9: founded 0, taken 0, first at +-, people 1264 (1264)
+    Red: posted 0, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 3.5% (3.5%), +200 3.8% (3.8%)
+    Blue: posted 0, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 11.1% (11.1%), +200 12.2% (12.2%)
+    Gold: posted 2, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 3.6% (3.6%), +200 3.5% (3.5%)
+  large 8: founded 1, taken 0, first at +13, people 4758 (4693)
+    Red: posted 0, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 3.8% (3.6%), +200 3.7% (3.4%)
+    Blue: posted 1, settlements +100 1 +200 1 (0 clans, 0 people, store 27); Standing +100 7.0% (6.7%), +200 7.6% (7.3%)
+    Gold: posted 1, settlements +100 0 +200 0 (0 clans, 0 people, store 0); Standing +100 0.0% (0.0%), +200 0.0% (0.0%)
+total settle: posted 12, founded 4, taken 0, standing +100 4 +200 4; civs with one at +200 4 of 21, maps 4 of 7
+total settle Standing +200 (control): all civs 7.9% (7.4%), civs with a settlement 8.5% (8.7%); civs up 5 down 4; people over control 1.000
+goods (control: the same map with no sources)
+  small 2: festivals with salt or obsidian traded 1579 of 3397 (46.5%; control 0), armies armed 0, people 1015 (1075)
+    salt: sources 12 (12 held at +200), traded at 984 festival-turns; at +200 held 318.3 in 51 stores, 44 of them away from any source, mean 2.4 steps from a source, furthest 6; civ stores holding it 0, most a civ store held 22.7
+    obsidian: sources 5 (5 held at +200), traded at 599 festival-turns; at +200 held 7.0 in 28 stores, 23 of them away from any source, mean 2.2 steps from a source, furthest 7; civ stores holding it 0, most a civ store held 0.0
+  small 3: festivals with salt or obsidian traded 1182 of 2795 (42.3%; control 0), armies armed 0, people 525 (513)
+    salt: sources 12 (9 held at +200), traded at 608 festival-turns; at +200 held 206.5 in 27 stores, 19 of them away from any source, mean 2.5 steps from a source, furthest 7; civ stores holding it 1, most a civ store held 2.7
+    obsidian: sources 5 (5 held at +200), traded at 614 festival-turns; at +200 held 5.3 in 18 stores, 14 of them away from any source, mean 2.9 steps from a source, furthest 5; civ stores holding it 0, most a civ store held 0.0
+  small 6: festivals with salt or obsidian traded 1015 of 2946 (34.5%; control 0), armies armed 2, people 685 (717)
+    salt: sources 12 (11 held at +200), traded at 630 festival-turns; at +200 held 267.7 in 26 stores, 20 of them away from any source, mean 2.5 steps from a source, furthest 7; civ stores holding it 0, most a civ store held 30.9
+    obsidian: sources 5 (5 held at +200), traded at 465 festival-turns; at +200 held 9.7 in 34 stores, 30 of them away from any source, mean 4.0 steps from a source, furthest 8; civ stores holding it 1, most a civ store held 4.8
+  small 9: festivals with salt or obsidian traded 1498 of 3010 (49.8%; control 0), armies armed 0, people 893 (966)
+    salt: sources 12 (12 held at +200), traded at 889 festival-turns; at +200 held 210.0 in 45 stores, 39 of them away from any source, mean 3.5 steps from a source, furthest 7; civ stores holding it 1, most a civ store held 28.0
+    obsidian: sources 5 (5 held at +200), traded at 673 festival-turns; at +200 held 57.4 in 29 stores, 23 of them away from any source, mean 2.0 steps from a source, furthest 5; civ stores holding it 0, most a civ store held 0.0
+  medium 8: festivals with salt or obsidian traded 2176 of 6170 (35.3%; control 0), armies armed 2, people 1747 (1663)
+    salt: sources 24 (24 held at +200), traded at 1487 festival-turns; at +200 held 467.2 in 69 stores, 53 of them away from any source, mean 2.6 steps from a source, furthest 7; civ stores holding it 0, most a civ store held 0.0
+    obsidian: sources 10 (8 held at +200), traded at 774 festival-turns; at +200 held 55.0 in 58 stores, 49 of them away from any source, mean 3.1 steps from a source, furthest 8; civ stores holding it 1, most a civ store held 40.0
+  medium 9: festivals with salt or obsidian traded 1392 of 6447 (21.6%; control 0), armies armed 1, people 1264 (1265)
+    salt: sources 24 (22 held at +200), traded at 412 festival-turns; at +200 held 297.6 in 54 stores, 35 of them away from any source, mean 2.7 steps from a source, furthest 10; civ stores holding it 0, most a civ store held 8.8
+    obsidian: sources 10 (10 held at +200), traded at 1019 festival-turns; at +200 held 27.7 in 39 stores, 30 of them away from any source, mean 3.1 steps from a source, furthest 9; civ stores holding it 0, most a civ store held 0.1
+  large 8: festivals with salt or obsidian traded 6100 of 12375 (49.3%; control 0), armies armed 0, people 4758 (4463)
+    salt: sources 49 (47 held at +200), traded at 4744 festival-turns; at +200 held 1251.4 in 266 stores, 235 of them away from any source, mean 4.4 steps from a source, furthest 13; civ stores holding it 0, most a civ store held 2.6
+    obsidian: sources 21 (18 held at +200), traded at 2306 festival-turns; at +200 held 44.9 in 161 stores, 145 of them away from any source, mean 3.8 steps from a source, furthest 9; civ stores holding it 0, most a civ store held 0.0
+total goods: festivals with salt or obsidian traded 14942 of 37140 (40.2%; control 0.0%), armies armed 5, people over control 1.021
+total salt: sources 145 (137 held at +200), traded at 9754 festival-turns; at +200 held 3018.7 in 538 stores, 445 away from any source, mean 3.5 steps from a source, furthest 13; civ stores 2; maps where it left its source 7 of 7
+total obsidian: sources 61 (56 held at +200), traded at 6450 festival-turns; at +200 held 207.0 in 367 stores, 314 away from any source, mean 3.3 steps from a source, furthest 9; civ stores 2; maps where it left its source 7 of 7
+trade (control: the same map with exchange off)
+  small 2: army-turns with their line at a market 0, fed at a foreign market 6 (food 0.3 of 20.6 needed), at its own 0, unit-turns trading 6; trades 28725 (140 at +200); control: foreign 0, own 0; largest count share at +200 game 18.7%, by worth grain 34.9%
+    game: count 18.7% at +200 (18.7% over the watch), worth 8.6% (12.2%)
+    grain: count 18.1% at +200 (17.8% over the watch), worth 34.9% (31.2%)
+    fruit: count 17.7% at +200 (17.6% over the watch), worth 17.3% (15.5%)
+    fish: count 18.5% at +200 (18.5% over the watch), worth 20.6% (22.9%)
+    shellfish: count 18.5% at +200 (18.5% over the watch), worth 16.0% (15.4%)
+    salt: count 5.0% at +200 (5.4% over the watch), worth 1.7% (2.0%)
+    obsidian: count 3.6% at +200 (3.6% over the watch), worth 1.0% (0.8%)
+  small 3: army-turns with their line at a market 0, fed at a foreign market 11 (food 15.8 of 33.0 needed), at its own 0, unit-turns trading 11; trades 16914 (86 at +200); control: foreign 0, own 0; largest count share at +200 fish 18.9%, by worth grain 35.8%
+    game: count 18.6% at +200 (18.5% over the watch), worth 7.1% (6.5%)
+    grain: count 18.9% at +200 (18.5% over the watch), worth 35.8% (33.7%)
+    fruit: count 18.2% at +200 (18.0% over the watch), worth 18.2% (18.3%)
+    fish: count 18.9% at +200 (18.5% over the watch), worth 22.3% (21.9%)
+    shellfish: count 18.2% at +200 (17.8% over the watch), worth 14.0% (14.7%)
+    salt: count 3.3% at +200 (4.6% over the watch), worth 1.7% (3.2%)
+    obsidian: count 3.9% at +200 (4.1% over the watch), worth 0.9% (1.6%)
+  small 6: army-turns with their line at a market 0, fed at a foreign market 1 (food 0.1 of 3.0 needed), at its own 0, unit-turns trading 1; trades 22793 (113 at +200); control: foreign 0, own 0; largest count share at +200 shellfish 18.5%, by worth grain 32.7%
+    game: count 18.5% at +200 (18.8% over the watch), worth 7.5% (7.4%)
+    grain: count 17.0% at +200 (17.2% over the watch), worth 32.7% (32.2%)
+    fruit: count 18.2% at +200 (18.5% over the watch), worth 18.2% (18.0%)
+    fish: count 18.5% at +200 (18.8% over the watch), worth 19.6% (21.1%)
+    shellfish: count 18.5% at +200 (18.8% over the watch), worth 16.4% (16.9%)
+    salt: count 3.8% at +200 (3.9% over the watch), worth 4.1% (2.2%)
+    obsidian: count 5.4% at +200 (4.2% over the watch), worth 1.6% (2.2%)
+  small 9: army-turns with their line at a market 0, fed at a foreign market 6 (food 3.0 of 14.9 needed), at its own 0, unit-turns trading 6; trades 26463 (131 at +200); control: foreign 0, own 0; largest count share at +200 fish 18.1%, by worth grain 34.5%
+    game: count 18.1% at +200 (18.3% over the watch), worth 8.1% (8.5%)
+    grain: count 17.0% at +200 (17.2% over the watch), worth 34.5% (21.9%)
+    fruit: count 18.1% at +200 (18.3% over the watch), worth 16.6% (27.7%)
+    fish: count 18.1% at +200 (18.3% over the watch), worth 19.1% (21.9%)
+    shellfish: count 17.6% at +200 (18.2% over the watch), worth 16.3% (18.1%)
+    salt: count 7.6% at +200 (6.2% over the watch), worth 3.7% (1.1%)
+    obsidian: count 3.3% at +200 (3.4% over the watch), worth 1.7% (0.9%)
+  medium 8: army-turns with their line at a market 0, fed at a foreign market 0 (food 0.0 of 0.0 needed), at its own 0, unit-turns trading 0; trades 54602 (275 at +200); control: foreign 0, own 0; largest count share at +200 fish 19.0%, by worth grain 34.3%
+    game: count 19.0% at +200 (18.9% over the watch), worth 7.4% (6.9%)
+    grain: count 18.8% at +200 (18.8% over the watch), worth 34.3% (35.0%)
+    fruit: count 17.9% at +200 (17.7% over the watch), worth 17.5% (16.5%)
+    fish: count 19.0% at +200 (18.9% over the watch), worth 21.7% (22.0%)
+    shellfish: count 17.9% at +200 (17.9% over the watch), worth 16.1% (16.6%)
+    salt: count 4.1% at +200 (4.5% over the watch), worth 2.2% (2.2%)
+    obsidian: count 3.3% at +200 (3.2% over the watch), worth 0.8% (0.7%)
+  medium 9: army-turns with their line at a market 0, fed at a foreign market 0 (food 0.0 of 0.0 needed), at its own 0, unit-turns trading 0; trades 39165 (198 at +200); control: foreign 0, own 0; largest count share at +200 fish 20.9%, by worth grain 35.2%
+    game: count 20.9% at +200 (20.9% over the watch), worth 8.7% (8.9%)
+    grain: count 18.1% at +200 (17.4% over the watch), worth 35.2% (30.0%)
+    fruit: count 20.3% at +200 (20.3% over the watch), worth 21.3% (23.6%)
+    fish: count 20.9% at +200 (20.9% over the watch), worth 22.0% (22.6%)
+    shellfish: count 16.1% at +200 (16.4% over the watch), worth 11.7% (12.9%)
+    salt: count 0.9% at +200 (0.8% over the watch), worth 0.3% (0.8%)
+    obsidian: count 2.7% at +200 (3.2% over the watch), worth 0.8% (1.2%)
+  large 8: army-turns with their line at a market 0, fed at a foreign market 0 (food 0.0 of 0.0 needed), at its own 0, unit-turns trading 0; trades 134738 (672 at +200); control: foreign 0, own 0; largest count share at +200 fish 18.7%, by worth grain 34.8%
+    game: count 18.7% at +200 (18.4% over the watch), worth 9.3% (8.8%)
+    grain: count 18.7% at +200 (18.3% over the watch), worth 34.8% (34.7%)
+    fruit: count 17.4% at +200 (17.1% over the watch), worth 14.7% (16.9%)
+    fish: count 18.7% at +200 (18.4% over the watch), worth 21.5% (21.3%)
+    shellfish: count 17.6% at +200 (17.3% over the watch), worth 15.7% (15.0%)
+    salt: count 4.7% at +200 (6.6% over the watch), worth 3.0% (2.3%)
+    obsidian: count 4.1% at +200 (3.9% over the watch), worth 1.2% (0.9%)
+total trade: army-turns with their line at a market 0, fed at a foreign market 24 (control 0), at its own 0 (control 0), food 19.3 of 71.6 needed, unit-turns trading 24; trades 323400 (1615 at +200); largest count share at +200 fish (medium) 20.9%, by worth grain (small) 35.8%
+led games (each civ led by the planner, beside the same civ led and idle):
+  small  seed   2  Red AI 0.228 #1 moves 0 limit +200 | idle 0.169 #2 moves 1 limit +200 | piece 0.188 #2 moves 3 limit +200 | Reach 0.158 #2 moves 1 limit +200; Blue AI 0.000 #3 moves 1 limit +200 | idle 0.000 #3 moves 1 fell +6 | piece 0.209 #1 moves 3 limit +200 | Reach 0.195 #2 moves 4 limit +200; Gold AI 0.073 #2 moves 1 limit +200 | idle 0.000 #3 moves 0 fell +49 | piece 0.000 #3 moves 0 fell +28 | Reach 0.050 #3 moves 0 limit +200
+  small  seed   3  Red AI 0.196 #1 moves 0 limit +200 | idle 0.000 #3 moves 1 fell +3 | piece 0.173 #1 moves 8 limit +200 | Reach 0.094 #2 moves 3 limit +200; Blue AI 0.062 #2 moves 0 limit +200 | idle 0.065 #2 moves 0 limit +200 | piece 0.133 #1 moves 5 limit +200 | Reach 0.060 #2 moves 0 limit +200; Gold AI 0.000 #3 moves 0 limit +200 | idle 0.000 #3 moves 0 fell +3 | piece 0.000 #3 moves 0 fell +4 | Reach 0.000 #3 moves 0 fell +13
+  small  seed   6  Red AI 0.167 #1 moves 1 limit +200 | idle 0.000 #3 moves 1 fell +4 | piece 0.000 #3 moves 1 fell +10 | Reach 0.110 #2 moves 2 limit +200; Blue AI 0.000 #3 moves 2 limit +200 | idle 0.000 #3 moves 2 fell +4 | piece 0.169 #1 moves 8 limit +200 | Reach 0.105 #3 moves 2 limit +200; Gold AI 0.093 #2 moves 1 limit +200 | idle 0.090 #2 moves 1 limit +200 | piece 0.111 #2 moves 1 limit +200 | Reach 0.091 #2 moves 1 limit +200
+  small  seed   9  Red AI 0.117 #2 moves 5 limit +200 | idle 0.000 #3 moves 1 fell +5 | piece 0.000 #3 moves 3 fell +69 | Reach 0.094 #3 moves 6 limit +200; Blue AI 0.100 #3 moves 4 limit +200 | idle 0.108 #2 moves 3 limit +200 | piece 0.114 #1 moves 2 limit +200 | Reach 0.099 #2 moves 1 limit +200; Gold AI 0.145 #1 moves 2 limit +200 | idle 0.000 #3 moves 6 fell +94 | piece 0.164 #1 moves 2 limit +200 | Reach 0.000 #3 moves 5 fell +162
+  medium seed   8  Red AI 0.102 #1 moves 0 limit +250 | idle 0.097 #1 moves 0 limit +250 | piece 0.097 #1 moves 0 limit +250 | Reach 0.089 #1 moves 0 limit +250; Blue AI 0.030 #3 moves 0 limit +250 | idle 0.023 #2 moves 0 limit +250 | piece 0.027 #2 moves 0 limit +250 | Reach 0.023 #3 moves 1 limit +250; Gold AI 0.032 #2 moves 0 limit +250 | idle 0.013 #3 moves 0 limit +250 | piece 0.028 #3 moves 0 limit +250 | Reach 0.010 #3 moves 0 limit +250
+  medium seed   9  Red AI 0.038 #2 moves 1 limit +250 | idle 0.025 #3 moves 1 limit +250 | piece 0.032 #2 moves 2 limit +250 | Reach 0.025 #3 moves 1 limit +250; Blue AI 0.127 #1 moves 2 limit +250 | idle 0.108 #1 moves 2 limit +250 | piece 0.122 #1 moves 2 limit +250 | Reach 0.104 #1 moves 2 limit +250; Gold AI 0.035 #3 moves 1 limit +250 | idle 0.029 #3 moves 2 limit +250 | piece 0.037 #2 moves 1 limit +250 | Reach 0.031 #3 moves 2 limit +250
+  large  seed   8  Red AI 0.040 #2 moves 1 limit +300 | idle 0.042 #2 moves 1 limit +300 | piece 0.033 #2 moves 1 limit +300 | Reach 0.037 #2 moves 1 limit +300; Blue AI 0.083 #1 moves 0 limit +300 | idle 0.000 #3 moves 1 fell +15 | piece 0.000 #3 moves 1 fell +10 | Reach 0.072 #1 moves 0 limit +300; Gold AI 0.000 #3 moves 1 limit +300 | idle 0.000 #3 moves 1 fell +4 | piece 0.000 #3 moves 1 fell +4 | Reach 0.000 #3 moves 1 fell +65
+  doubt: the led civ's place changed in 16 of 21 games (44 changes; idle 15 games, 25); lead changes 36 (idle 11)
+  ends: before the limit 6 of 21 (6 by the led civ's fall); idle 10 (10 by its fall); won 8 (idle 2)
+  leading: Standing at the end 0.0780 against idle 0.0366, gain +0.0414; ahead of its idle self in 13 of 21
+seconds 122.6
