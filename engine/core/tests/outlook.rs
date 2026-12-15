@@ -30,12 +30,16 @@ fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_bring
     assert_eq!(to.tiles.len(), 2, "two new tiles: {:?}", to.tiles);
     assert_eq!(to.tiles.last(), Some(&home), "the path ends on the home");
     let line = outlook::reach_line(&w, red);
-    assert!(line.starts_with("in reach: claim 2 tiles to (-5, 3) ((-5, 2), (-5, 3)): brings clan 9000"), "{line}");
+    assert!(
+        line.starts_with("in reach: claim 2 tiles to (-5, 3) ((-5, 2), (-5, 3)): the border reaches clan 9000"),
+        "{line}"
+    );
     // Pressing it: the claim the line names brings the clan.
     let mut tiles = w.civs[&red].claim.clone();
     tiles.extend(&to.tiles);
     w.order(red, Order::Claim { tiles }).expect("the named claim is accepted");
-    assert_eq!(w.clans[&id].civ, Some(red), "the clan joins at once");
+    assert_eq!(w.clans[&id].civ, None, "the border moves and the clan is no one's");
+    assert!(w.civs[&red].claim.contains(&home));
 }
 
 #[test]
@@ -102,7 +106,7 @@ fn nothing_in_reach_says_so_and_names_the_nearest_of_each() {
     assert!(!r.any(), "{r:?}");
     assert!(r.near_clan.is_some() && r.near_rival.is_some());
     let line = outlook::reach_line(&w, red);
-    assert!(line.starts_with("nothing you can order now brings a clan or a rival's land"), "{line}");
+    assert!(line.starts_with("nothing you can order now reaches a clan or a rival's land"), "{line}");
     assert!(line.contains("the nearest clan not yours is clan"), "{line}");
     assert!(line.contains("past every store's reach"), "{line}");
 }

@@ -75,7 +75,7 @@ pub(crate) fn settle_lines(w: &World, me: u32) -> String {
 }
 
 /// The claim order as the legal list offers it: the current claim's tiles, ready to copy, with what the
-/// order does to the land; and, when the reach holds a claim, the whole order that brings a clan.
+/// order does to the land; and, when the reach holds a claim, the whole order that reaches a clan's home.
 pub(crate) fn claim_orders(w: &World, me: u32) -> String {
     let c = &w.civs[&me];
     let ids = |list: &[usize]| list.iter().map(|t| t.to_string()).collect::<Vec<_>>().join(",");
@@ -98,7 +98,7 @@ pub(crate) fn claim_orders(w: &World, me: u32) -> String {
         let (n, unit) = if to.tiles.len() == 1 { (1, "tile") } else { (to.tiles.len(), "tiles") };
         let more = if to.clans > 1 { format!(" and {} more", to.clans - 1) } else { String::new() };
         out += &format!(
-            "  {{\"type\":\"claim\",\"tiles\":[{}]}}  the claim in reach: adds {n} {unit}, {}, and brings clan {}{more}\n",
+            "  {{\"type\":\"claim\",\"tiles\":[{}]}}  the claim in reach: adds {n} {unit}, {}, and reaches clan {}{more}'s home, which only an army alone on it or the market wins\n",
             ids(&all),
             tiles(w, &to.tiles),
             to.clan

@@ -9,6 +9,7 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
+use crate::allegiance;
 use crate::civs::{self, Civ};
 use crate::claim;
 use crate::clans::{self, Clan};
@@ -170,6 +171,7 @@ pub const TURN: &[Step] = &[
     Step { name: "ai", run: units::ai },
     Step { name: "units", run: units::step },
     Step { name: "claim", run: claim::step },
+    Step { name: "allegiance", run: allegiance::step },
     Step { name: "hold", run: land::tend },
     Step { name: "settling", run: crate::settling::step },
     Step { name: "markets", run: markets::form_and_fade },
@@ -180,7 +182,7 @@ pub const TURN: &[Step] = &[
 /// The save format's version. Any change that moves a world's digest bumps it with the constants
 /// of `the_save_version_pins_the_rules`, so a save from before the change is refused, not replayed
 /// into a different world.
-pub const SAVE_VERSION: u32 = 34;
+pub const SAVE_VERSION: u32 = 35;
 
 /// What a save holds: enough to replay the world. A save without `version` reads as 0.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -375,7 +377,7 @@ impl World {
             | EventKind::PeopleLeft => e.civ == Some(me),
             EventKind::ScoutKilled => e.civ == Some(me) || e.other == Some(me),
             EventKind::ClanJoined => e.civ.is_some_and(|c| c != me),
-            EventKind::ClanLeft | EventKind::ClaimTaken | EventKind::SettlementTaken => {
+            EventKind::ClanLeft | EventKind::ClanFreed | EventKind::ClaimTaken | EventKind::SettlementTaken => {
                 e.civ == Some(me) || e.other == Some(me)
             }
             // A skirmish on the led civ's land or by its army, its army's retreat, a tile it lost, a

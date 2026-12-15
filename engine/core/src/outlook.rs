@@ -3,7 +3,8 @@
 //! Derived from the world each time it is read, never saved.
 //!
 //! In reach is any of (a) its gift reaches a clan (`civs::gift_reach`), (b) a claim joins the home of
-//! a clan not its own (`claim::check` accepts it, and `leaning::land` brings the clan at once), and
+//! a clan not its own (`claim::check` accepts it; the claim moves the border and wins no one: an army
+//! alone on the home or the market does), and
 //! (c) a rival's tile lies inside the civ's ring (`units::ring`: an army's line feeds it there,
 //! whatever its size), so an army that ends its turn on it takes it.
 
@@ -184,7 +185,7 @@ pub fn reach_line(w: &World, civ: u32) -> String {
             Some((id, home)) => {
                 let why = match claim::tile_civ(w, home) {
                     Some(o) if o != civ => format!("its home is {}'s land, which an army ending its turn there takes", name(o)),
-                    _ => "no claim joins its home (water or a rival's land is between): a signpost toward it may draw a settlement a claim can join"
+                    _ => "no claim reaches its home (water or a rival's land is between): a signpost toward it may draw a settlement a claim can join"
                         .to_string(),
                 };
                 format!(
@@ -203,14 +204,14 @@ pub fn reach_line(w: &World, civ: u32) -> String {
                 w.at(t)
             ),
         };
-        return format!("nothing you can order now brings a clan or a rival's land; {clan}; {rival}");
+        return format!("nothing you can order now reaches a clan or a rival's land; {clan}; {rival}");
     }
     let mut parts = Vec::new();
     if let Some(k) = &r.claim {
         let more = if k.clans > 1 { format!(" and {} more", k.clans - 1) } else { String::new() };
         let over: Vec<String> = k.tiles.iter().map(|&t| w.at(t)).collect();
         parts.push(format!(
-            "claim {} to {} ({}): brings clan {}{more}, {:.1} people",
+            "claim {} to {} ({}): the border reaches clan {}{more}, {:.1} people, whom an army alone on the home or the market wins",
             plural(k.tiles.len(), "tile"),
             w.at(k.home),
             over.join(", "),

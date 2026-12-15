@@ -102,54 +102,51 @@ fn a_first_claim_takes_in_the_ring_of_a_clan_near_the_capital() {
 }
 
 #[test]
-fn a_clan_on_the_civs_land_is_its_own_and_pays_the_levy_at_its_market_and_one_off_it_does_not() {
+fn an_aligned_clan_pays_the_levy_at_its_market_wherever_its_home_and_an_unaligned_one_on_the_land_does_not() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     let mid = w.civs[&red].market;
     hold_land(&mut w, red, &[at_big(-4, 0)]);
     let on = put(&mut w, &[at_big(-4, 0)], 4.0);
     let off = put(&mut w, &[at_big(-9, -3)], 4.0);
+    w.clans.get_mut(&off).unwrap().civ = Some(red);
     for k in [on, off] {
         let c = w.clans.get_mut(&k).unwrap();
         c.market = Some(mid);
         c.basket = [1.0; N];
     }
     w.civs.get_mut(&red).unwrap().store = [0.0; N];
-    engine::leaning::land(&mut w, false);
-    assert_eq!((w.clans[&on].civ, w.clans[&off].civ), (Some(red), None));
+    assert_eq!((w.clans[&on].civ, w.clans[&off].civ), (None, Some(red)), "land makes no clan anyone's");
     levy(&mut w, mid);
-    assert!((total(&w.civs[&red].store) - CIV.levy * 5.0).abs() < 1e-9, "the land's clan paid");
-    assert!((w.levied[&on] - CIV.levy * 5.0).abs() < 1e-9, "and what it paid is kept for the views");
-    assert_eq!(w.clans[&off].basket, [1.0; N], "the stranger off the land paid nothing");
+    assert!((total(&w.civs[&red].store) - CIV.levy * 5.0).abs() < 1e-9, "the aligned clan paid");
+    assert!((w.levied[&off] - CIV.levy * 5.0).abs() < 1e-9, "and what it paid is kept for the views");
+    assert_eq!(w.clans[&on].basket, [1.0; N], "the stranger on the land paid nothing");
 }
 
 #[test]
-fn raising_an_army_leaves_standing_as_it_was_and_an_unaligned_clan_on_the_land_counts_toward_it() {
+fn raising_an_army_leaves_standing_as_it_was_and_land_counts_for_nothing_in_it() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     let before = standing(&w)[&red];
     w.order(red, Order::Raise { n: 1, kind: UnitKind::Camp, fighter: Default::default(), into: None, at: None })
         .unwrap();
     assert!((standing(&w)[&red] - before).abs() < 1e-12, "raising moves nobody between civs");
-    // An unaligned clan on Red's land: its people count for Red.
+    // An unaligned clan on Red's land adds to nobody's people but the world's.
+    let sum = |w: &World, civ: u32| {
+        let all: f64 =
+            w.clans.values().map(|c| c.people).sum::<f64>() + w.units.values().map(|u| u.people).sum::<f64>();
+        let mine: f64 = w.clans.values().filter(|c| c.civ == Some(civ)).map(|c| c.people).sum::<f64>()
+            + w.units.values().filter(|u| u.civ == civ).map(|u| u.people).sum::<f64>();
+        mine / all
+    };
     hold_land(&mut w, red, &[at_big(-4, 0)]);
     let k = put(&mut w, &[at_big(-4, 0)], 4.0);
-    let on_land = standing(&w)[&red];
-    let (mut mine, mut all) = (0.0, 0.0);
-    for c in w.clans.values() {
-        all += c.people;
-        if c.civ == Some(red) || (c.civ.is_none() && claim::tile_civ(&w, c.home) == Some(red)) {
-            mine += c.people;
-        }
-    }
-    for u in w.units.values() {
-        all += u.people;
-        if u.civ == red {
-            mine += u.people;
-        }
-    }
-    assert!((on_land - mine / all).abs() < 1e-12, "the unaligned clan counts: {on_land} vs {}", mine / all);
+    assert!((standing(&w)[&red] - sum(&w, red)).abs() < 1e-12, "the unaligned clan on the land counts for no one");
     assert!(w.clans[&k].civ.is_none());
+    // An aligned clan off the land counts for its civ.
+    let far = put(&mut w, &[at_big(-9, -3)], 4.0);
+    w.clans.get_mut(&far).unwrap().civ = Some(red);
+    assert!((standing(&w)[&red] - sum(&w, red)).abs() < 1e-12, "the aligned clan off the land counts");
 }
 
 #[test]
