@@ -8,12 +8,13 @@ use engine::over::{self, Why};
 use engine::units::{self, Unit, UnitKind};
 use engine::{civs, claim, fields, markets, settle, stats, towns, Action, Clan, Event, Order, Phase, World, GOODS};
 
+use crate::view_clans::{freed_lines, roster};
 use crate::view_land::{claim_lines, claim_orders, settle_lines};
 
 /// The largest clans the view names.
 const CLANS_NAMED: usize = 5;
 /// The unaligned clans in reach it names, the strongest leaning first.
-const REACH_NAMED: usize = 8;
+const REACH_NAMED: usize = 3;
 /// The events about the led civ the feed shows, the newest first.
 const FEED_SHOWN: usize = 12;
 
@@ -144,11 +145,10 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     let mut clans: Vec<&Clan> = w.clans.values().filter(|k| k.civ == Some(me)).collect();
     clans.sort_by(|a, b| b.people.total_cmp(&a.people).then(a.id.cmp(&b.id)));
     let people: f64 = clans.iter().map(|k| k.people).sum();
-    let on_land = clans.iter().filter(|k| claim::tile_civ(w, k.home) == Some(me)).count();
     let levy = clans.iter().filter_map(|k| w.levied.get(&k.id)).fold(0.0, |a, p| a + p);
     let l = engine::settling::living(w, me);
     out += &format!(
-        "clans: {} with {people:.1} people, {on_land} with their home on your land (a home on your land makes a clan yours); they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
+        "clans: {} with {people:.1} people; they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
         clans.len(),
         l.gathering,
         l.farming,
@@ -174,7 +174,9 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     }
 
     out += &town_lines(w, me);
-    out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}, or at once when your claim covers their home; a gift reaches only those that trade there):\n", LEANING.join);
+    out += &freed_lines(w, me);
+    out += &roster(w, me);
+    out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}, or when your army stands alone on their home; a gift reaches only those that trade there):\n", LEANING.join);
     let reach = w.markets.get(&c.market).map(|m| markets::in_reach(w, m.tile).0).unwrap_or_default();
     let mut loose: Vec<(f64, u32)> = reach
         .iter()

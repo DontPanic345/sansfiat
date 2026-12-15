@@ -326,3 +326,76 @@ fn a_place_changes_only_past_the_margin() {
     assert_eq!(rank_changes(&game, 1), 2, "and one change for the turn it passes both");
     assert_eq!(rank_changes(&game, 2), 1);
 }
+
+/// Whether `seen` orders `army` to `to`.
+fn moves(seen: &[Decision], army: u32, to: usize) -> bool {
+    orders(seen).iter().any(|o| matches!(o, Order::Move { unit, to: t } if *unit == army && *t == to))
+}
+
+#[test]
+fn an_army_walks_to_an_unaligned_home_it_can_win() {
+    let (mut w, ids, _) = watched();
+    let red = ids[0];
+    rich(&mut w, red);
+    let home = at_big(-2, 0);
+    put(&mut w, &[home], 8.0);
+    let army = army_of(&w, red);
+    let seen = planned(&mut w, red);
+    assert!(moves(&seen, army, home), "{seen:?}");
+}
+
+#[test]
+fn an_army_declines_a_home_a_rival_army_holds_stronger() {
+    let (mut w, ids, _) = watched();
+    let (red, blue) = (ids[0], ids[1]);
+    rich(&mut w, red);
+    let home = at_big(-2, 0);
+    put(&mut w, &[home], 8.0);
+    let army = army_of(&w, red);
+    let foe = army_of(&w, blue);
+    stand(&mut w, blue, home, 6.0);
+    let seen = planned(&mut w, red);
+    assert!(!moves(&seen, army, home), "stronger rival there: {seen:?}");
+    // Gone, it walks.
+    let _ = foe;
+    stand(&mut w, blue, at_big(5, 0), 3.0);
+    let seen = planned(&mut w, red);
+    assert!(moves(&seen, army, home), "{seen:?}");
+}
+
+#[test]
+fn an_army_stays_on_a_home_until_its_clans_are_won() {
+    let (mut w, ids, _) = watched();
+    let (red, blue) = (ids[0], ids[1]);
+    rich(&mut w, red);
+    let home = at_big(-2, 0);
+    let k = put(&mut w, &[home], 8.0);
+    w.clans.get_mut(&k).unwrap().civ = Some(blue);
+    let army = stand(&mut w, red, home, 3.0);
+    let seen = planned(&mut w, red);
+    assert!(
+        !orders(&seen).iter().any(|o| matches!(o, Order::Move { unit, .. } if *unit == army)),
+        "it holds the home through the second end: {seen:?}"
+    );
+}
+
+#[test]
+fn an_army_defends_a_clan_it_reaches_before_a_rival_and_not_after() {
+    let (mut w, ids, _) = watched();
+    let (red, blue) = (ids[0], ids[1]);
+    rich(&mut w, red);
+    let home = at_big(-3, 3);
+    let k = put(&mut w, &[home], 8.0);
+    w.clans.get_mut(&k).unwrap().civ = Some(red);
+    let army = army_of(&w, red);
+    // The rival is far: it arrives later than the army would.
+    let foe = stand(&mut w, blue, at_big(3, 3), 3.0);
+    camp_mut(&mut w, foe).camp_mut().unwrap().dest = Some(home);
+    let seen = planned(&mut w, red);
+    assert!(moves(&seen, army, home), "it stands on the home before the rival: {seen:?}");
+    // The rival is on the next tile: the home is lost before the army could be there.
+    stand(&mut w, blue, at_big(-3, 4), 3.0);
+    camp_mut(&mut w, foe).camp_mut().unwrap().dest = Some(home);
+    let seen = planned(&mut w, red);
+    assert!(!moves(&seen, army, home), "too late to arrive first: {seen:?}");
+}

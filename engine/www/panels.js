@@ -7,6 +7,7 @@
 // goods, rules, sim, view (MapView), routing, outcome, painting}.
 
 import { festivalShape, settlementShape, tileShape } from './panels-land.js';
+import { homeRow, leaningRows, ownerWords, residentRows, whose } from './panels-clan.js';
 import { wareRows } from './panels-goods.js';
 
 export const f2 = (x) => (Math.round(x * 100) / 100).toString();
@@ -369,31 +370,6 @@ function scoutShape(ctx, u) {
   };
 }
 
-/** Why clan `k` is `civ`'s, or of no civ: where its home is. */
-function whose(ctx, k, civ) {
-  const land = k.land != null ? ctx.v.civs[k.land] : null;
-  if (!civ) return 'Its home is on nobody’s land: it joins the civ it leans to most, or the civ whose claim covers its home';
-  if (land && land.id === civ.id) return `Its home is on ${civ.name}’s land, so it is ${civ.name}’s`;
-  if (civ.clan === k.id) return `${civ.name}’s own clan`;
-  return `Its home is off ${civ.name}’s land: it stays ${civ.name}’s until it leans to a rival, or a rival’s claim covers its home`;
-}
-
-/** The unaligned clans leaning towards civ `id`, strongest first, up to ten: rows that select their clan. */
-function leaningRows(ctx, id) {
-  const { v, rules } = ctx;
-  return Object.values(v.clans)
-    .filter((k) => k.civ == null && (k.leaning[id] ?? 0) > 0)
-    .sort((a, b) => b.leaning[id] - a.leaning[id] || a.id - b.id)
-    .slice(0, 10)
-    .map((k) => {
-      const [top, lean] = Object.entries(k.leaning).sort(([, a], [, b]) => b - a)[0];
-      const leads = lean > k.leaning[id] ? ` · ${civName(ctx, +top)} leads` : '';
-      const starving = k.starving ? ' · starving' : '';
-      const share = Math.round((100 * k.leaning[id]) / rules.join);
-      return { select: { kind: 'clan', id: k.id }, label: `Clan ${k.id}`, text: `${f2(k.people)} people${starving} · leaning ${share}%${leads}` };
-    });
-}
-
 /** A civ's panel (spec item 16, Civ): its Standing with the parts in the tooltip, its store, its gifts and
  *  keep, its claim, the leaning clans and its units. Only the player's civ has buttons. Raise… makes a new army
  *  at the capital (warriors or archers) or a scout (build-4). A fallen civ has no buttons. */
@@ -418,7 +394,7 @@ function civShape(ctx, c) {
   const doing = `${mine ? `You lead ${c.name}: ` : ''}Standing ${pct(s.total)}, ${ORD(s.rank)} of ${civs}${posture}`;
   const stored = heldGoods(ctx, c.store);
   const numbers = [
-    { label: 'Standing', value: pct(s.total), tip: 'The people of its clans and units, as a share of everyone. A clan whose home is on its land is its clan' },
+    { label: 'Standing', value: pct(s.total), tip: 'The people of its aligned clans and units, as a share of everyone. Land counts for nothing' },
     { label: 'People', value: f2(c.people), tip: 'The people in its clans' },
     {
       label: 'Living',
@@ -441,7 +417,7 @@ function civShape(ctx, c) {
     { label: 'Joined', value: c.joined, tip: 'Clans joined since founding' },
     ...claimNumbers(ctx, c.id),
     giftRow(c),
-    ...(c.reach_line ? [{ label: 'Reach', value: c.reach_line, tip: 'What you can order now that brings a clan or a rival’s land: a claim that joins a clan’s home, the gift, an army that ends its turn on a rival’s tile' }] : []),
+    ...(c.reach_line ? [{ label: 'Reach', value: c.reach_line, tip: 'What you can order now that brings a clan or a rival’s land: an army that ends its turn alone on a clan’s home (it wins an unaligned clan and frees a rival’s, and staying another turn wins it), the gift, an army that ends its turn on a rival’s land. A claim aligns no clan' }] : []),
     ...(c.capital_line ? [{ label: 'Capital', value: c.capital_line, tip: 'A rival army that ends its turn on your capital with no army of yours there takes it, and you lose' }] : []),
     {
       label: 'Keep',
@@ -520,7 +496,8 @@ function clanShape(ctx, k) {
     .sort(([, a], [, b]) => b - a)
     .map(([civ, x]) => `${civName(ctx, +civ)} ${Math.round((100 * x) / rules.join)}%`);
   const numbers = [
-    { label: 'Civ', value: civ ? civ.name : 'None', tip: whose(ctx, k, civ) },
+    { label: 'Civ', value: ownerWords(ctx, k), tip: whose(ctx, k, civ) },
+    homeRow(ctx, k),
     { label: 'People', value: f2(k.people), tip: 'The people in the clan' },
     { label: 'Fed', value: `${Math.round(100 * k.fed_ratio)}%`, tip: 'The share of its food need the clan met last turn' },
     { label: 'Territory', value: `${k.territory.length} tiles`, tip: 'Tiles of the clan’s territory' },
@@ -558,11 +535,13 @@ function clanShape(ctx, k) {
   numbers.push(...wareRows(ctx, k.store ?? [], false, 'its store'));
   if (k.market != null) numbers.push({ label: 'Route', value: `${f2(cost)} days a turn`, tip: `Days a turn to walk to festival ${k.market}` });
   numbers.push({ label: 'Leanings', value: leans.length ? leans.join(', ') : 'none', tip: `Shares of the joining line (${rules.join}) for each civ` });
+  const others = residentRows(ctx, k.home, k.id);
   return {
     name: `Clan ${k.id}`,
     swatch: civ?.color,
     doing,
     numbers,
+    list: others.length ? [{ label: 'Also living on its home', rows: others }] : [],
     reasons: reasonsOf(ctx, k.id),
     buttons: [],
   };

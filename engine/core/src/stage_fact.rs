@@ -6,6 +6,8 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
+pub mod clans;
+
 use crate::market::total;
 use crate::stage::TileRef;
 use crate::units::{self, Doing, Unit};
@@ -218,6 +220,12 @@ pub enum Fact {
         #[serde(flatten)]
         cmp: Cmp,
     },
+    /// How many living clans at a home are of a civ, unaligned or freed (see `clans::Residents`).
+    Residents(clans::Residents),
+    /// A civ's Standing (see `clans::Standing`).
+    Standing(clans::Standing),
+    /// A civ's Standing is its people over everyone's, land counting for nothing (see `clans::StandingSum`).
+    StandingSum(clans::StandingSum),
     /// The clan whose home is the tile harvested anything this turn.
     ClanHarvested {
         at: TileRef,
@@ -468,6 +476,9 @@ impl Reader<'_> {
                 Some(k) => cmp.holds(k.people)?,
                 None => false,
             },
+            Fact::Residents(r) => self.residents(r, w)?,
+            Fact::Standing(s) => self.standing(s, w)?,
+            Fact::StandingSum(s) => self.standing_sum(s, w)?,
             Fact::ClanHarvested { at } => self.clan(at, w)?.is_some_and(|k| total(&k.harvest) > 1e-9),
             Fact::Events { kind, civ, other, at, clan, amount, this_turn, cmp } => {
                 let civ = self.opt_civ(*civ)?;
@@ -573,6 +584,9 @@ impl Reader<'_> {
             Fact::ClanCiv { at: t, civ: None } => format!("the clan at {} is unaligned", at(t)),
             Fact::ClanPeople { at: t, cmp } => format!("the clan at {} has {} people", at(t), cmp.words()),
             Fact::ClanHarvested { at: t } => format!("the clan at {} harvested", at(t)),
+            Fact::Residents(r) => self.residents_words(r, w),
+            Fact::Standing(s) => self.standing_words(s, w),
+            Fact::StandingSum(s) => self.standing_sum_words(s, w),
             Fact::Events { kind, civ, other, at: t, clan, amount, this_turn, cmp } => {
                 let name = serde_json::to_value(kind).ok().and_then(|v| v.as_str().map(String::from));
                 let mut s = format!("{} {} events", cmp.words(), name.unwrap_or_default());

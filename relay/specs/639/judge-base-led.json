@@ -1,0 +1,1031 @@
+[
+ {
+  "size": "small",
+  "seed": 2,
+  "led": [
+   {
+    "civ": 453,
+    "ai": {
+     "standing": 0.36964935557756046,
+     "rank": 1,
+     "rank_changes": 2,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": true
+    },
+    "auto": {
+     "standing": 0.3418013757127182,
+     "rank": 1,
+     "rank_changes": 2,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": true
+    },
+    "idle": {
+     "standing": 0.2874760164999422,
+     "rank": 2,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.9092394001498231,
+     "rank": 1,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   },
+   {
+    "civ": 454,
+    "ai": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 3,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "auto": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 4,
+     "lead_changes": 4,
+     "why": "fell",
+     "turn": 155,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 2,
+     "lead_changes": 2,
+     "why": "fell",
+     "turn": 6,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.5880130068576178,
+     "rank": 1,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   },
+   {
+    "civ": 455,
+    "ai": {
+     "standing": 0.07790049977125824,
+     "rank": 2,
+     "rank_changes": 1,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "auto": {
+     "standing": 0.10644046139900856,
+     "rank": 3,
+     "rank_changes": 0,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 0,
+     "lead_changes": 2,
+     "why": "fell",
+     "turn": 51,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.21629469822672406,
+     "rank": 3,
+     "rank_changes": 0,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    }
+   }
+  ]
+ },
+ {
+  "size": "small",
+  "seed": 3,
+  "led": [
+   {
+    "civ": 174,
+    "ai": {
+     "standing": 0.54508241494384,
+     "rank": 1,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": true
+    },
+    "auto": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "fell",
+     "turn": 20,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "fell",
+     "turn": 3,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.23365481712003947,
+     "rank": 2,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    }
+   },
+   {
+    "civ": 175,
+    "ai": {
+     "standing": 0.18631677176851996,
+     "rank": 2,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "auto": {
+     "standing": 0.27935674072231487,
+     "rank": 2,
+     "rank_changes": 2,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.05582324626345149,
+     "rank": 2,
+     "rank_changes": 2,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.5410910398892659,
+     "rank": 1,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   },
+   {
+    "civ": 176,
+    "ai": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "auto": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "fell",
+     "turn": 4,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "fell",
+     "turn": 3,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 2,
+     "lead_changes": 0,
+     "why": "fell",
+     "turn": 13,
+     "early": true,
+     "fell": true,
+     "won": false
+    }
+   }
+  ]
+ },
+ {
+  "size": "small",
+  "seed": 6,
+  "led": [
+   {
+    "civ": 410,
+    "ai": {
+     "standing": 0.2373613054451057,
+     "rank": 1,
+     "rank_changes": 2,
+     "lead_changes": 2,
+     "why": "conquest",
+     "turn": 35,
+     "early": true,
+     "fell": false,
+     "won": true
+    },
+    "auto": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 2,
+     "lead_changes": 1,
+     "why": "fell",
+     "turn": 10,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "fell",
+     "turn": 4,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.5754608272276976,
+     "rank": 1,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   },
+   {
+    "civ": 411,
+    "ai": {
+     "standing": 0.0,
+     "rank": 2,
+     "rank_changes": 0,
+     "lead_changes": 2,
+     "why": "conquest",
+     "turn": 35,
+     "early": true,
+     "fell": false,
+     "won": false
+    },
+    "auto": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 0,
+     "lead_changes": 4,
+     "why": "fell",
+     "turn": 24,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "fell",
+     "turn": 4,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.30589784382392204,
+     "rank": 2,
+     "rank_changes": 6,
+     "lead_changes": 5,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    }
+   },
+   {
+    "civ": 412,
+    "ai": {
+     "standing": 0.0,
+     "rank": 2,
+     "rank_changes": 2,
+     "lead_changes": 2,
+     "why": "conquest",
+     "turn": 35,
+     "early": true,
+     "fell": false,
+     "won": false
+    },
+    "auto": {
+     "standing": 0.0,
+     "rank": 2,
+     "rank_changes": 8,
+     "lead_changes": 8,
+     "why": "fell",
+     "turn": 76,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.08875925802749385,
+     "rank": 2,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.37838640971671034,
+     "rank": 1,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   }
+  ]
+ },
+ {
+  "size": "small",
+  "seed": 9,
+  "led": [
+   {
+    "civ": 347,
+    "ai": {
+     "standing": 0.19798766640422222,
+     "rank": 1,
+     "rank_changes": 2,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": true
+    },
+    "auto": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 1,
+     "lead_changes": 3,
+     "why": "fell",
+     "turn": 51,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 1,
+     "lead_changes": 0,
+     "why": "fell",
+     "turn": 5,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.17827905407617853,
+     "rank": 2,
+     "rank_changes": 2,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    }
+   },
+   {
+    "civ": 348,
+    "ai": {
+     "standing": 0.16956876261466802,
+     "rank": 2,
+     "rank_changes": 7,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "auto": {
+     "standing": 0.16288489930385622,
+     "rank": 3,
+     "rank_changes": 6,
+     "lead_changes": 6,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.10332147876643928,
+     "rank": 2,
+     "rank_changes": 1,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.3535167085663695,
+     "rank": 1,
+     "rank_changes": 2,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   },
+   {
+    "civ": 349,
+    "ai": {
+     "standing": 0.16918985723885094,
+     "rank": 3,
+     "rank_changes": 6,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "auto": {
+     "standing": 0.34987865168118676,
+     "rank": 1,
+     "rank_changes": 2,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": true
+    },
+    "idle": {
+     "standing": 0.1639065103556851,
+     "rank": 2,
+     "rank_changes": 3,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 200,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "fell",
+     "turn": 67,
+     "early": true,
+     "fell": true,
+     "won": false
+    }
+   }
+  ]
+ },
+ {
+  "size": "medium",
+  "seed": 8,
+  "led": [
+   {
+    "civ": 744,
+    "ai": {
+     "standing": 0.1553269517764702,
+     "rank": 1,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": true
+    },
+    "auto": {
+     "standing": 0.15539209585516162,
+     "rank": 1,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": true
+    },
+    "idle": {
+     "standing": 0.09768023265700232,
+     "rank": 1,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": true
+    },
+    "reach": {
+     "standing": 0.5541980535347086,
+     "rank": 1,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   },
+   {
+    "civ": 745,
+    "ai": {
+     "standing": 0.031969488702700055,
+     "rank": 3,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "auto": {
+     "standing": 0.0351124427277603,
+     "rank": 3,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.03168564886856917,
+     "rank": 3,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.3597173296931473,
+     "rank": 1,
+     "rank_changes": 2,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   },
+   {
+    "civ": 746,
+    "ai": {
+     "standing": 0.08736626115150703,
+     "rank": 2,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "auto": {
+     "standing": 0.07484232337818181,
+     "rank": 2,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.06942085300253613,
+     "rank": 2,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.31786559284190735,
+     "rank": 1,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   }
+  ]
+ },
+ {
+  "size": "medium",
+  "seed": 9,
+  "led": [
+   {
+    "civ": 590,
+    "ai": {
+     "standing": 0.0783504882213768,
+     "rank": 3,
+     "rank_changes": 2,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "auto": {
+     "standing": 0.0856475439014064,
+     "rank": 3,
+     "rank_changes": 2,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.055147387060149516,
+     "rank": 3,
+     "rank_changes": 2,
+     "lead_changes": 6,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.19892592557625055,
+     "rank": 1,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   },
+   {
+    "civ": 591,
+    "ai": {
+     "standing": 0.15690595848652739,
+     "rank": 2,
+     "rank_changes": 3,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "auto": {
+     "standing": 0.14185069928889613,
+     "rank": 2,
+     "rank_changes": 3,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.12041400973490524,
+     "rank": 2,
+     "rank_changes": 5,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.6030027525052046,
+     "rank": 1,
+     "rank_changes": 4,
+     "lead_changes": 3,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   },
+   {
+    "civ": 592,
+    "ai": {
+     "standing": 0.20061841965954424,
+     "rank": 1,
+     "rank_changes": 3,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": true
+    },
+    "auto": {
+     "standing": 0.1917083208776049,
+     "rank": 1,
+     "rank_changes": 3,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": true
+    },
+    "idle": {
+     "standing": 0.04830768225701323,
+     "rank": 3,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.2933532578195806,
+     "rank": 1,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 250,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   }
+  ]
+ },
+ {
+  "size": "large",
+  "seed": 8,
+  "led": [
+   {
+    "civ": 1599,
+    "ai": {
+     "standing": 0.08348693927505538,
+     "rank": 2,
+     "rank_changes": 2,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 300,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "auto": {
+     "standing": 0.08288461627846815,
+     "rank": 1,
+     "rank_changes": 2,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 300,
+     "early": false,
+     "fell": false,
+     "won": true
+    },
+    "idle": {
+     "standing": 0.04193383981343963,
+     "rank": 2,
+     "rank_changes": 1,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 300,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.48633228231063813,
+     "rank": 1,
+     "rank_changes": 2,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 300,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   },
+   {
+    "civ": 1600,
+    "ai": {
+     "standing": 0.08472682383277023,
+     "rank": 1,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 300,
+     "early": false,
+     "fell": false,
+     "won": true
+    },
+    "auto": {
+     "standing": 0.08324893969161201,
+     "rank": 1,
+     "rank_changes": 3,
+     "lead_changes": 2,
+     "why": "limit",
+     "turn": 300,
+     "early": false,
+     "fell": false,
+     "won": true
+    },
+    "idle": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 2,
+     "lead_changes": 1,
+     "why": "fell",
+     "turn": 121,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.1365210735725058,
+     "rank": 1,
+     "rank_changes": 0,
+     "lead_changes": 0,
+     "why": "limit",
+     "turn": 300,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   },
+   {
+    "civ": 1601,
+    "ai": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 300,
+     "early": false,
+     "fell": false,
+     "won": false
+    },
+    "auto": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 1,
+     "lead_changes": 0,
+     "why": "fell",
+     "turn": 4,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "idle": {
+     "standing": 0.0,
+     "rank": 3,
+     "rank_changes": 1,
+     "lead_changes": 0,
+     "why": "fell",
+     "turn": 4,
+     "early": true,
+     "fell": true,
+     "won": false
+    },
+    "reach": {
+     "standing": 0.49800140671919824,
+     "rank": 1,
+     "rank_changes": 1,
+     "lead_changes": 1,
+     "why": "limit",
+     "turn": 300,
+     "early": false,
+     "fell": false,
+     "won": true
+    }
+   }
+  ]
+ }
+]

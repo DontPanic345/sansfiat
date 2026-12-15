@@ -101,12 +101,13 @@ impl Lead {
         if n == 45 {
             if let Some((id, home, people)) = units::camp(w, me).map(|u| (u.id, u.home, u.people)) {
                 let _ = w.act(order(Order::Move { unit: id, to: home }));
-                if let Some((path, _, _)) = units::line(w, id) {
-                    let capital = w.civs[&me].capital;
-                    let k = (people as usize).saturating_sub(1);
-                    let tiles: Vec<usize> = path.into_iter().filter(|&t| t != capital).take(k).collect();
-                    let _ = w.act(order(Order::Zone { unit: id, tiles }));
-                }
+                // A camp a rival's ground cuts off has no line to zone: it undeploys.
+                let capital = w.civs[&me].capital;
+                let k = (people as usize).saturating_sub(1);
+                let tiles: Vec<usize> = units::line(w, id)
+                    .map(|(path, _, _)| path.into_iter().filter(|&t| t != capital).take(k).collect())
+                    .unwrap_or_default();
+                let _ = w.act(order(Order::Zone { unit: id, tiles }));
             }
         }
         if let (60, Some(unit)) = (n, camp(w)) {

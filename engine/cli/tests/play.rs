@@ -194,7 +194,7 @@ fn the_view_at_the_pick_lists_the_claim_and_its_new_legal_orders() {
     let made = sansfiat(&["play", "--game", &game, "--seed", "2", "--size", "small", "--civ", "1"], RAISE);
     assert!(made.lines().any(|l| l.starts_with("land: ") && l.contains(" tiles, your claim:")), "{made}");
     assert!(made.contains("nobody stands on it:"), "{made}");
-    assert!(made.lines().any(|l| l.starts_with("clans: ") && l.contains("with their home on your land")), "{made}");
+    assert!(made.lines().any(|l| l.starts_with("clans: ") && !l.contains("on your land")), "{made}");
     assert!(made.contains(r#"  {"type":"claim","tiles":"#), "{made}");
     assert!(made.lines().count() < 90, "{} lines", made.lines().count());
     let map = sansfiat(&["play", "--game", &game], "map\n");
@@ -242,36 +242,33 @@ fn standing(view: &str) -> f64 {
 }
 
 #[test]
-fn the_claim_order_names_every_tile_of_the_land_and_the_reach_order_is_accepted() {
+fn the_claim_order_names_every_tile_of_the_land_and_a_paint_moves_the_border_alone() {
     let (_dir, game) = game_in("claim-order");
     let made = sansfiat(&["play", "--game", &game, "--seed", "2", "--size", "small", "--civ", "1"], RAISE);
-    let claim = made.lines().find(|l| l.contains(r#"{"type":"claim","tiles":["#) && !l.contains("the claim in reach"));
+    assert!(!made.contains("the claim in reach"), "a paint is offered for no clan:\n{made}");
+    let claim = made.lines().find(|l| l.contains(r#"{"type":"claim","tiles":["#));
     let claim = claim.unwrap_or_else(|| panic!("no claim order in:\n{made}"));
     assert!(claim.contains("a tile you leave out is dropped"), "{claim}");
     let mine = order_ids(claim);
     let land = land_ids(&made);
     assert_eq!(land.len(), mine.len(), "the order lists the land's tiles: {claim}\n{made}");
     assert!(land.iter().all(|t| mine.contains(t)), "every id of the land line is in the claim line");
-
-    let reach =
-        made.lines().find(|l| l.contains("the claim in reach")).unwrap_or_else(|| panic!("no reach order:\n{made}"));
-    let adds = reach.split(": adds ").nth(1).unwrap();
-    let new_tiles: Vec<usize> = order_ids(reach).into_iter().filter(|t| !land.contains(t)).collect();
-    assert!(adds.starts_with("1 tile,"), "{reach}");
-    assert_eq!(new_tiles.len(), 1, "{reach}");
-    let clan: u32 =
-        reach.split("brings clan ").nth(1).and_then(|r| r.split_whitespace().next()).unwrap().parse().unwrap();
+    // Clan 429 is unaligned and lives on hills tile 307, beside the claim: the roster says so.
+    let roster = |view: &str| view.lines().rev().find(|l| l.starts_with("clan roster")).unwrap().to_string();
+    assert!(roster(&made).contains(" 429:"), "{}", roster(&made));
 
     let before = standing(&made);
-    let order = reach.split("}  ").next().unwrap().trim_start().to_string() + "}";
+    let mut grown = land.clone();
+    grown.push(307);
+    grown.sort_unstable();
+    let ids: Vec<String> = grown.iter().map(|t| t.to_string()).collect();
+    let order = format!(r#"{{"type":"claim","tiles":[{}]}}"#, ids.join(","));
     let out = sansfiat(&["play", "--game", &game], &format!("{order}\n"));
     assert!(out.contains("clan ") && !out.contains("refused"), "the order is accepted:\n{out}");
-    assert!(out.to_lowercase().contains(&format!("clan {clan} joins")), "the clan joins the civ:\n{out}");
-    let mut grown = land.clone();
-    grown.extend(&new_tiles);
-    grown.sort_unstable();
+    assert!(!out.to_lowercase().contains("clan 429 joins"), "land alone aligns nobody:\n{out}");
+    assert!(roster(&out).contains(" 429:"), "clan 429 stays unaligned: {}", roster(&out));
     let mut after = land_ids(&out);
     after.sort_unstable();
-    assert_eq!(after, grown, "the land grows by exactly the reach's tiles");
-    assert!(standing(&out) > before, "Standing grows with the clan: {before} to {}", standing(&out));
+    assert_eq!(after, grown, "the land grows by exactly the painted tile");
+    assert_eq!(standing(&out), before, "Standing stays put with the border");
 }
