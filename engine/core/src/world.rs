@@ -170,6 +170,7 @@ pub const TURN: &[Step] = &[
     Step { name: "ai", run: units::ai },
     Step { name: "units", run: units::step },
     Step { name: "claim", run: claim::step },
+    Step { name: "stand", run: leaning::stand },
     Step { name: "hold", run: land::tend },
     Step { name: "settling", run: crate::settling::step },
     Step { name: "markets", run: markets::form_and_fade },
@@ -375,7 +376,7 @@ impl World {
             | EventKind::PeopleLeft => e.civ == Some(me),
             EventKind::ScoutKilled => e.civ == Some(me) || e.other == Some(me),
             EventKind::ClanJoined => e.civ.is_some_and(|c| c != me),
-            EventKind::ClanLeft | EventKind::ClaimTaken | EventKind::SettlementTaken => {
+            EventKind::ClanLeft | EventKind::ClanFreed | EventKind::ClaimTaken | EventKind::SettlementTaken => {
                 e.civ == Some(me) || e.other == Some(me)
             }
             // A skirmish on the led civ's land or by its army, its army's retreat, a tile it lost, a
