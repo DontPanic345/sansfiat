@@ -230,6 +230,17 @@ pub fn claim_to(w: &World, civ: u32) -> Option<ClaimTo> {
     })
 }
 
+/// The claim order that carries `claim_to`: the civ's current tiles with the path's new ones, sorted,
+/// each once. The historical Reach control sends it (`sweep_reach.rs`).
+pub fn claim_order(w: &World, civ: u32) -> Option<(ClaimTo, Vec<usize>)> {
+    let to = claim_to(w, civ)?;
+    let mut all = w.civs.get(&civ)?.claim.clone();
+    all.extend(&to.tiles);
+    all.sort_unstable();
+    all.dedup();
+    Some((to, all))
+}
+
 /// The rival tile an army of `civ`'s could take (c): inside its ring, a rival capital first, else
 /// the tile whose line is cheapest (then the lower tile).
 pub fn army_to(w: &World, civ: u32) -> Option<ArmyTo> {
@@ -331,17 +342,18 @@ pub fn home_words(w: &World, h: &HomeTo) -> String {
     }
 }
 
+/// The people of `civ`'s armies on its capital.
+pub fn guard(w: &World, civ: u32) -> f64 {
+    let Some(cap) = w.civs.get(&civ).map(|c| c.capital) else { return 0.0 };
+    w.units.values().filter(|u| u.civ == civ && u.kind() == UnitKind::Camp && u.home == cap).map(|u| u.people).sum()
+}
+
 /// The capital line in words: the civ's army on its capital, if any, what happens without one, and
 /// the rival army nearest it by steps.
 pub fn capital_line(w: &World, civ: u32) -> String {
     let Some(c) = w.civs.get(&civ).filter(|c| !c.is_out()) else { return String::new() };
     let cap = c.capital;
-    let guard: f64 = w
-        .units
-        .values()
-        .filter(|u| u.civ == civ && u.kind() == UnitKind::Camp && u.home == cap)
-        .map(|u| u.people)
-        .sum();
+    let guard = guard(w, civ);
     let held = if guard > 0.0 {
         format!("held by your army, {guard:.1} warriors")
     } else {

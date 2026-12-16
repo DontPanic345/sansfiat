@@ -16,6 +16,7 @@ mod sweep_fields;
 mod sweep_goods;
 mod sweep_judge;
 mod sweep_led;
+mod sweep_reach;
 mod sweep_settle;
 mod sweep_settling;
 mod sweep_text;
@@ -56,6 +57,8 @@ sansfiat judge --compare A.json B.json [--all]   (two sweep --judge --json repor
 sansfiat story skirmish|stack|surrender|conquest [--seed N --size NAME --civ K] [--no-fight] [--turns N] --save FILE   (a scripted story of war on a retro map: the led civ K (1-based, id order) gives its orders through the engine's door and the AI plays the rest, until the game ends or N turns pass (0: to the end); the save is a normal save that `judge FILE` scores and `play --game FILE` resumes; --no-fight is the control; --trace prints a line a turn)
 sansfiat sweep [seed ...] [--turns N] [--radius N | --size small|medium|large|all] [--every N]   (seeds default 1..=10, size small; a series line every N turns, default 50)
 sansfiat sweep --judge [--json] [--floor [--nulls N]] [--solo]   (the retro maps, every civ on the AI: the army run twice, the --no-army, no-claims, no-fight and no-fields controls, scored by the judge over 200 turns past the pick; --solo adds each civ claiming alone; --floor adds each metric's noise floor: the sweep N more times (default 1), each with one harmless extra roll at the pick, the largest change a metric took; a report, with no verdict)
+sansfiat sweep --four-ways FILE.json   (the four-way rows of a saved sweep --judge --json report as the sweep prints them: each civ of each retro map's Standing and place watched on the AI, idle, led by the planner and led by the Reach player, each at its own end)
+sansfiat sweep --trace-reach [--size NAME] [--seed N] [--civ K] [--control reach|piece|idle] [--turns N] [--sample N] [--save-at T,..] [--out FILE]   (one civ of one retro map led by a control for N turns past the pick: a JSON line a turn of its orders, armies, reasons, wins, frees, losses, people, Standing and place, and every N turns the homes it competes for and defends; --save-at writes FILE.tT.json saves; the last line checks the save replays to the same digest)
 sansfiat sweep --after N [--maps retro | seed ... [--size NAME]] [--no-army] [--no-gifts] [--no-zone] [--no-claims] [--lever G]   (the camps and the clans: run to the pick, all on the AI, N turns on; per civ its camp, the clans that joined and the totals; --no-army, --no-gifts, --no-zone (AI camps paint no zone) and --no-claims (no civ claims land) are the controls; --lever G leads the lowest civ with gift G, its camp posted where the AI would; --maps retro is the seven maps)
 sansfiat bench [seed ...] [--turns N | --after N] [--radius N | --size NAME]   (--after N runs each seed to the pick, picks no civ and times N turns past it)
 sansfiat digest [--seed N] [--radius N | --size NAME] [--turns N] [--lead] [--state] | --game FILE   (prints turn and digest, from turn 0; --game replays a save and prints its turn and digest; --lead plays the scripted game: picks the first civ and gives orders; --state hashes the world without its log; --no-exchange turns exchange off, the control)
