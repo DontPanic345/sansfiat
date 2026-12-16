@@ -1,0 +1,763 @@
+{
+  "name": "army-wins-and-frees-homes",
+  "claim": "An army alone on a home wins its unaligned clans at once and frees a rival's, wins that clan on a later turn it is still alone there, and keeps what it won after it leaves.",
+  "map": [
+    "          ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "         ~ . . . . . . . . . . ~",
+    "        ~ . . . . . . . . . . . ~",
+    "       ~ . . . . . . . . . . . . ~",
+    "      ~ . . . . . . . . . . . . . ~",
+    "     ~ . . . . . . . . . . . . . . ~",
+    "    ~ . . . . . . . . . . . . . . . ~",
+    "   ~ . . . . . . . . . . . . . . . . ~",
+    "  ~ . . . . . . . . . . . . . . . . . ~",
+    " ~ . . . . . . . . . . . . . . . . . . ~",
+    "~ . . . . . . . . . . . . . . . . . . . ~",
+    " ~ . . . . . . . . . . . . . . . . . . ~",
+    "  ~ . . . . . . . . . . . . . . . . . ~",
+    "   ~ . . . . . . . . . . . . . . . . ~",
+    "    ~ . . . . . . . . . . . . . . . ~",
+    "     ~ . . . . . . . . . . . . . . ~",
+    "      ~ . . . . . . . . . . . . . ~",
+    "       ~ . . . . . . . . . . . . ~",
+    "        ~ . . . . . . . . . . . ~",
+    "         ~ . . . . . . . . . . ~",
+    "          ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "          . . . . . . . . . . .",
+    "         . . . . . . . . . . . .",
+    "        . . . . . . . . . . . . .",
+    "       . . . . . . . . . . . . . .",
+    "      . . . . . . . . . . . . . . .",
+    "     . . . . . . . . . . . . . . . .",
+    "    . . . . . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . . . . . . . .",
+    "  . . . . . . . . . c . . . . . . . . .",
+    " . . . . . . . . . k b . . . . . . . . .",
+    ". . A . . . . . . r h . . . . . . . B . .",
+    " . . . . . . . . . . a . . . . . . . . .",
+    "  . . . . . . . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . . . . . . . .",
+    "    . . . . . . . . . . . . . . . . .",
+    "     . . . . . . . . . . . . . . . .",
+    "      . . . . . . . . . . . . . . .",
+    "       . . . . . . . . . . . . . .",
+    "        . . . . . . . . . . . . .",
+    "         . . . . . . . . . . . .",
+    "          . . . . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    },
+    {
+      "mark": "B"
+    }
+  ],
+  "people": 12,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "h"
+      },
+      "good": 0,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "h"
+      },
+      "good": 1,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "h"
+      },
+      "good": 2,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "h"
+      },
+      "good": 3,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "h"
+      },
+      "good": 4,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "k"
+      },
+      "good": 0,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "k"
+      },
+      "good": 1,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "k"
+      },
+      "good": 2,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "k"
+      },
+      "good": 3,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "k"
+      },
+      "good": 4,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "a"
+      },
+      "good": 0,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "a"
+      },
+      "good": 1,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "a"
+      },
+      "good": 2,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "a"
+      },
+      "good": 3,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "a"
+      },
+      "good": 4,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "b"
+      },
+      "good": 0,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "b"
+      },
+      "good": 1,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "b"
+      },
+      "good": 2,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "b"
+      },
+      "good": 3,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "b"
+      },
+      "good": 4,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 0,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 1,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 2,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 3,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 4,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 4,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 0,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 1,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 2,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 3,
+      "amount": 1000
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 4,
+      "amount": 1000
+    }
+  ],
+  "armies": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "r"
+      },
+      "people": 6,
+      "pack": 40
+    }
+  ],
+  "clans": [
+    {
+      "home": {
+        "mark": "h"
+      },
+      "tiles": [
+        {
+          "mark": "h"
+        },
+        {
+          "mark": "a"
+        }
+      ],
+      "people": 4
+    },
+    {
+      "home": {
+        "mark": "h"
+      },
+      "tiles": [
+        {
+          "mark": "h"
+        },
+        {
+          "mark": "b"
+        }
+      ],
+      "people": 4,
+      "civ": 1
+    },
+    {
+      "home": {
+        "mark": "k"
+      },
+      "tiles": [
+        {
+          "mark": "k"
+        },
+        {
+          "mark": "c"
+        }
+      ],
+      "people": 4,
+      "civ": 1
+    }
+  ],
+  "stores": [
+    {
+      "civ": 0,
+      "food": 80,
+      "everyTurn": true
+    },
+    {
+      "civ": 1,
+      "food": 80,
+      "everyTurn": true
+    }
+  ],
+  "orders": [
+    {
+      "turn": 0,
+      "civ": 0,
+      "order": {
+        "type": "switches",
+        "unit": {
+          "camp": 0
+        },
+        "forage": false,
+        "supply": true
+      }
+    },
+    {
+      "turn": 0,
+      "civ": 0,
+      "order": {
+        "type": "move",
+        "unit": {
+          "camp": 0
+        },
+        "to": {
+          "mark": "h"
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "civ": 0,
+      "order": {
+        "type": "move",
+        "unit": {
+          "camp": 0
+        },
+        "to": {
+          "mark": "k"
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "civ": 0,
+      "order": {
+        "type": "move",
+        "unit": {
+          "camp": 0
+        },
+        "to": {
+          "mark": "h"
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "civ": 0,
+      "order": {
+        "type": "move",
+        "unit": {
+          "camp": 0
+        },
+        "to": {
+          "mark": "k"
+        }
+      }
+    }
+  ],
+  "turns": 6,
+  "holds": [
+    {
+      "at": 1,
+      "fact": {
+        "all": [
+          {
+            "armyAt": {
+              "civ": 0,
+              "at": {
+                "mark": "h"
+              }
+            }
+          },
+          {
+            "residents": {
+              "at": {
+                "mark": "h"
+              },
+              "civ": 0,
+              "eq": 1
+            }
+          },
+          {
+            "residents": {
+              "at": {
+                "mark": "h"
+              },
+              "civ": 1,
+              "eq": 0
+            }
+          },
+          {
+            "residents": {
+              "at": {
+                "mark": "h"
+              },
+              "civ": null,
+              "eq": 1
+            }
+          },
+          {
+            "residentsFreedBy": {
+              "at": {
+                "mark": "h"
+              },
+              "civ": 0,
+              "eq": 1
+            }
+          },
+          {
+            "events": {
+              "kind": "clanJoined",
+              "civ": 0,
+              "at": {
+                "mark": "h"
+              },
+              "thisTurn": true,
+              "eq": 1
+            }
+          },
+          {
+            "events": {
+              "kind": "clanFreed",
+              "civ": 1,
+              "other": 0,
+              "at": {
+                "mark": "h"
+              },
+              "thisTurn": true,
+              "eq": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 2,
+      "fact": {
+        "all": [
+          {
+            "residents": {
+              "at": {
+                "mark": "h"
+              },
+              "civ": 0,
+              "eq": 2
+            }
+          },
+          {
+            "residents": {
+              "at": {
+                "mark": "h"
+              },
+              "civ": null,
+              "eq": 0
+            }
+          },
+          {
+            "residentsFreedBy": {
+              "at": {
+                "mark": "h"
+              },
+              "civ": 0,
+              "eq": 0
+            }
+          },
+          {
+            "events": {
+              "kind": "clanJoined",
+              "civ": 0,
+              "at": {
+                "mark": "h"
+              },
+              "thisTurn": true,
+              "eq": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 3,
+      "fact": {
+        "all": [
+          {
+            "armyAt": {
+              "civ": 0,
+              "at": {
+                "mark": "k"
+              }
+            }
+          },
+          {
+            "residents": {
+              "at": {
+                "mark": "k"
+              },
+              "civ": null,
+              "eq": 1
+            }
+          },
+          {
+            "residents": {
+              "at": {
+                "mark": "k"
+              },
+              "civ": 1,
+              "eq": 0
+            }
+          },
+          {
+            "residentsFreedBy": {
+              "at": {
+                "mark": "k"
+              },
+              "civ": 0,
+              "eq": 1
+            }
+          },
+          {
+            "residents": {
+              "at": {
+                "mark": "h"
+              },
+              "civ": 0,
+              "eq": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 4,
+      "fact": {
+        "all": [
+          {
+            "armyAt": {
+              "civ": 0,
+              "at": {
+                "mark": "h"
+              }
+            }
+          },
+          {
+            "residents": {
+              "at": {
+                "mark": "k"
+              },
+              "civ": null,
+              "eq": 1
+            }
+          },
+          {
+            "residentsFreedBy": {
+              "at": {
+                "mark": "k"
+              },
+              "civ": 0,
+              "eq": 0
+            }
+          },
+          {
+            "residents": {
+              "at": {
+                "mark": "h"
+              },
+              "civ": 0,
+              "eq": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 5,
+      "fact": {
+        "all": [
+          {
+            "armyAt": {
+              "civ": 0,
+              "at": {
+                "mark": "k"
+              }
+            }
+          },
+          {
+            "residents": {
+              "at": {
+                "mark": "k"
+              },
+              "civ": 0,
+              "eq": 1
+            }
+          },
+          {
+            "residents": {
+              "at": {
+                "mark": "k"
+              },
+              "civ": null,
+              "eq": 0
+            }
+          },
+          {
+            "events": {
+              "kind": "clanJoined",
+              "civ": 0,
+              "at": {
+                "mark": "k"
+              },
+              "eq": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "every": {
+        "all": [
+          {
+            "household": {
+              "at": {
+                "mark": "h"
+              },
+              "eq": 2
+            }
+          },
+          {
+            "household": {
+              "at": {
+                "mark": "k"
+              },
+              "eq": 1
+            }
+          },
+          {
+            "armyAlive": {
+              "civ": 0
+            }
+          },
+          {
+            "not": {
+              "armyHungry": {
+                "civ": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "end": {
+        "all": [
+          {
+            "residents": {
+              "at": {
+                "mark": "h"
+              },
+              "civ": 0,
+              "eq": 2
+            }
+          },
+          {
+            "residents": {
+              "at": {
+                "mark": "k"
+              },
+              "civ": 0,
+              "eq": 1
+            }
+          },
+          {
+            "events": {
+              "kind": "clanFreed",
+              "eq": 2
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

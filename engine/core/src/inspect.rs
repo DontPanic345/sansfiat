@@ -64,7 +64,7 @@ fn subject(w: &World, id: u32) -> Option<Value> {
         let civ = w.civs.get(&u.civ).map(|c| c.name.clone());
         (u.kind().name(), u.actor.home, json!(u), json!({ "civ": u.civ, "civName": civ }))
     } else if let Some(c) = w.clans.get(&id) {
-        ("clan", c.actor.home, json!(c), json!({ "civ": civs::tile_civ(w, c.actor.home) }))
+        ("clan", c.actor.home, json!(c), json!({ "civ": c.civ, "freedBy": crate::allegiance::freed_by(w, c.id) }))
     } else if let Some(c) = w.civs.get(&id) {
         let units: Vec<u32> = w.units.values().filter(|u| u.civ == id).map(|u| u.id).collect();
         ("civ", c.capital, json!(c), json!({ "name": c.name, "units": units }))
@@ -130,7 +130,9 @@ pub fn list(w: &World, kind: &str) -> Result<Value, String> {
         "clans" => w
             .clans
             .values()
-            .map(|c| row(c.id, c.actor.home, json!({ "people": c.actor.people, "market": c.actor.market })))
+            .map(|c| {
+                row(c.id, c.actor.home, json!({ "people": c.actor.people, "market": c.actor.market, "civ": c.civ }))
+            })
             .collect(),
         "civs" => w.civs.values().map(|c| row(c.id, c.capital, json!({ "name": c.name }))).collect(),
         "markets" => w.markets.values().map(|m| row(m.id, m.tile, json!({}))).collect(),

@@ -9,7 +9,7 @@ use serde_json::{json, Map, Value};
 
 use crate::data::N;
 use crate::stage::{Stage, StageSpec, TileRef};
-use crate::stage_fact::{store_food, Reader};
+use crate::stage_fact::{snapshot, store_food, Ordered, Reader};
 pub use crate::stage_fact::{Cmp, Fact};
 use crate::units;
 use crate::{Action, Order, World};
@@ -27,6 +27,8 @@ pub const LIST: &[(&str, &str)] = &[
     ("army-takes-and-cuts-a-claim", include_str!("../stage/army-takes-and-cuts-a-claim.json")),
     ("settlement-founded-and-fed", include_str!("../stage/settlement-founded-and-fed.json")),
     ("line-finds-another-store", include_str!("../stage/line-finds-another-store.json")),
+    ("army-wins-and-frees-homes", include_str!("../stage/army-wins-and-frees-homes.json")),
+    ("contested-homes-change-nothing", include_str!("../stage/contested-homes-change-nothing.json")),
 ];
 
 /// A stage test. Its stage is `StageSpec`'s fields beside its own; `orders` are given before the
@@ -134,6 +136,8 @@ pub struct Run {
     counts: Vec<u32>,
     /// Each store's food before the turn, for `storeRose`.
     before: BTreeMap<(u32, usize), f64>,
+    /// Each civ's Standing before the turn's orders and after them, for `standingKept`.
+    ordered: Ordered,
 }
 
 impl Run {
@@ -163,6 +167,7 @@ impl Run {
             prev: vec![false; n],
             counts: vec![0; n],
             before: BTreeMap::new(),
+            ordered: Ordered::new(),
         };
         for (i, h) in test.holds.iter().enumerate() {
             for f in h.facts() {
@@ -210,6 +215,7 @@ impl Run {
             c.actor.store = [0.0; N];
             c.actor.store[1] = st.food;
         }
+        let standing = snapshot(w);
         for o in self.test.orders.iter().filter(|o| o.turn == self.turn) {
             let id = self.civ(o.civ)?;
             let order: Order = serde_json::from_value(self.resolve(&o.order, w)?)
@@ -221,6 +227,8 @@ impl Run {
             }
         }
         self.before = store_food(w);
+        self.ordered =
+            snapshot(w).into_iter().map(|(c, now)| (c, (standing.get(&c).copied().unwrap_or(now), now))).collect();
         w.act(Action::EndTurn)?;
         self.turn += 1;
         self.update(w)
@@ -385,7 +393,7 @@ impl Run {
     }
 
     fn reader(&self) -> Reader<'_> {
-        Reader { civs: &self.civs, marks: &self.marks, turn: self.turn, before: &self.before }
+        Reader { civs: &self.civs, marks: &self.marks, turn: self.turn, before: &self.before, ordered: &self.ordered }
     }
 
     fn civ(&self, k: usize) -> Result<u32, String> {

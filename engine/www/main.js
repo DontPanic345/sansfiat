@@ -49,7 +49,7 @@ window.game = {
   model: () => play.state().model,
   layout: () => play.state().layout,
   get map() {
-    return play.map();
+    return app.screen === 'tests' ? tests.map() : play.map();
   },
   get feed() {
     return play.feedList();
@@ -81,6 +81,8 @@ window.game = {
   testState: () => tests.state(),
   /** The open test's view (`Sim.view()`), or null on the list: where its units stand. */
   testView: () => tests.v(),
+  /** The open test's layout (`q`, `r` of each tile), or null on the list. */
+  testLayout: () => tests.grid(),
 };
 
 const params = new URLSearchParams(location.search);

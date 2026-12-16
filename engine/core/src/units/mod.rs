@@ -33,7 +33,7 @@ use crate::data::*;
 use crate::exchange::{Stall, UnitTrade};
 use crate::world::World;
 
-pub use ai::{ai, claim_plan, outweighs, plan, post, signpost_plan, signpost_sites, Decision, Give};
+pub use ai::{ai, claim_plan, outweighs, plan, plan_by, post, signpost_plan, signpost_sites, Control, Decision, Give};
 pub use camp::{zone_cap, CampState};
 pub(crate) use camp::{zone_of, zone_ok};
 pub use line::{

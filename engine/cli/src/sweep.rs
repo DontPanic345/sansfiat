@@ -138,6 +138,12 @@ pub(crate) fn sweep_run(seed: u32, radius: i32, turns: u32, every: u32) -> Run {
 /// Runs seeds to their end (or `turns`) on each size asked for, one line each, then a summary per
 /// size. Seeds run in parallel; the lines come out in seed order.
 pub(crate) fn sweep(args: &[String]) -> Result<(), String> {
+    if let Some(k) = args.iter().position(|a| a == "--four-ways") {
+        return crate::sweep_led::print_saved(args.get(k + 1).ok_or("--four-ways needs a file")?);
+    }
+    if args.iter().any(|a| a == "--trace-reach") {
+        return crate::sweep_reach::trace(args);
+    }
     let mut turns = PREGAME.max_turns;
     let mut every = 50u32;
     let mut seeds: Vec<u32> = Vec::new();

@@ -10,10 +10,10 @@ use engine::outlook;
 use engine::Order;
 
 #[test]
-fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_brings_the_clan() {
+fn the_reach_names_the_army_walk_to_a_home_and_a_claim_to_it_is_no_longer_offered() {
     let (mut w, ids, _) = led();
     let red = ids[0];
-    // An unaligned clan three steps south of Red's capital: its first claim is the ring one step out.
+    // An unaligned clan three steps south of Red's capital.
     let home = at_big(-5, 3);
     let id = 9_000;
     let mut k = w.clans.values().next().unwrap().clone();
@@ -25,17 +25,56 @@ fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_bring
     k.actor.people = 7.0;
     k.leaning.clear();
     w.clans.insert(id, k);
+    // The pure claim path stays for the historical control.
     let to = outlook::claim_to(&w, red).expect("a claim reaches the clan");
     assert_eq!((to.clan, to.home), (id, home));
-    assert_eq!(to.tiles.len(), 2, "two new tiles: {:?}", to.tiles);
     assert_eq!(to.tiles.last(), Some(&home), "the path ends on the home");
+    // The public line offers the army walk, and says a free clan is won in one end alone there.
+    let h = outlook::reach(&w, red).home.expect("an army can walk to a clan");
+    assert_eq!((h.clan, h.kind, h.army), (id, outlook::HomeKind::Win, Some(camp_id(&w, red))));
     let line = outlook::reach_line(&w, red);
-    assert!(line.starts_with("in reach: claim 2 tiles to (-5, 3) ((-5, 2), (-5, 3)): brings clan 9000"), "{line}");
-    // Pressing it: the claim the line names brings the clan.
+    assert!(line.contains(&format!("army {} can walk to clan {id}", camp_id(&w, red))), "{line}");
+    assert!(line.contains("an end alone there wins it"), "{line}");
+    assert!(!line.contains("claim "), "a connected paint advertises no clan: {line}");
+    // Pressing the claim to the home moves the border and wins no one.
     let mut tiles = w.civs[&red].claim.clone();
     tiles.extend(&to.tiles);
     w.order(red, Order::Claim { tiles }).expect("the named claim is accepted");
-    assert_eq!(w.clans[&id].civ, Some(red), "the clan joins at once");
+    assert_eq!(w.clans[&id].civ, None, "the border moves and the clan is no one's");
+    assert!(w.civs[&red].claim.contains(&home));
+}
+
+#[test]
+fn a_rival_clan_takes_two_ends_and_a_clan_the_army_freed_is_finished_by_staying() {
+    let (mut w, ids, _) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    let home = at_big(-5, 3);
+    let id = 9_001;
+    let mut k = w.clans.values().next().unwrap().clone();
+    k.id = id;
+    k.civ = Some(blue);
+    k.actor.home = home;
+    k.actor.territory = vec![home];
+    k.actor.market = None;
+    k.actor.people = 7.0;
+    k.leaning.clear();
+    w.clans.insert(id, k);
+    w.clans.retain(|_, c| c.id == id || c.civ.is_some_and(|o| o == red || o == blue) && c.home != home);
+    // The nearest not-Red clan by steps is named; a rival's clan is freed first, won second.
+    let h = outlook::home_to(&w, red).expect("a home");
+    assert_eq!(h.kind, outlook::HomeKind::Free, "{h:?}");
+    assert!(outlook::reach_line(&w, red).contains("frees it and a second wins it"));
+    // Red's army alone on the home frees it; the line then says to stay.
+    put_camp(&mut w, red, home);
+    engine::allegiance::step(&mut w);
+    w.turn += 1;
+    let h = outlook::home_to(&w, red).expect("a home");
+    assert_eq!((h.clan, h.kind), (id, outlook::HomeKind::Finish), "{h:?}");
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains("freed this turn: staying alone one more end wins"), "{line}");
+    // A turn later the marker is gone: the clan is an ordinary free one.
+    w.turn += 1;
+    assert_ne!(outlook::home_to(&w, red).map(|h| h.kind), Some(outlook::HomeKind::Finish));
 }
 
 #[test]
@@ -102,7 +141,7 @@ fn nothing_in_reach_says_so_and_names_the_nearest_of_each() {
     assert!(!r.any(), "{r:?}");
     assert!(r.near_clan.is_some() && r.near_rival.is_some());
     let line = outlook::reach_line(&w, red);
-    assert!(line.starts_with("nothing you can order now brings a clan or a rival's land"), "{line}");
+    assert!(line.starts_with("nothing you can order now reaches a clan or a rival's land"), "{line}");
     assert!(line.contains("the nearest clan not yours is clan"), "{line}");
     assert!(line.contains("past every store's reach"), "{line}");
 }

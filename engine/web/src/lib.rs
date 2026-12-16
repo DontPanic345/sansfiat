@@ -129,7 +129,7 @@ impl Sim {
     /// clan in `clans` carries `leaning` (civ id to leaning; empty for a clan with a civ), `routes`
     /// (its festival route: `[{to, path, cost}]`, the path from home, so its walk is home then the path),
     /// `levied` (the food it paid in levy this turn, null when it paid none), `land` (the civ whose land
-    /// its home is on, or null), `fields` (its share of its days on fields) and `plots` (`[[tile, days, grain]]`, its field tiles
+    /// its home is on, or null), `freedBy` (the civ whose army freed it at the turn's end, else null), `fields` (its share of its days on fields) and `plots` (`[[tile, days, grain]]`, its field tiles
     /// this turn, from `fields::plots`).
     /// `markets` is `{id: market}`, each market with `clans` (the clans whose festival it is).
     /// `rules()` gives `join`, the leaning a clan joins a civ at, for the tints. `units` is the camps,
@@ -168,12 +168,12 @@ impl Sim {
             .filter(|(_, t)| t.wear.iter().any(|&x| x > 0.0))
             .map(|(i, t)| (i, t.wear, t.unworn))
             .collect();
-        let parts = stats::standing_parts(w);
+        let (people, all) = stats::standing_people(w);
         let civ_rows: BTreeMap<u32, serde_json::Value> = w
             .civs
             .values()
             .map(|c| {
-                let part = parts.get(&c.id).copied().unwrap_or_default();
+                let aligned = people.get(&c.id).copied().unwrap_or(0.0);
                 let mine = w.clans.values().filter(|k| k.civ == Some(c.id));
                 let l = engine::settling::living(w, c.id);
                 let row = serde_json::json!({
@@ -200,9 +200,8 @@ impl Sim {
                     "given": c.given,
                     "joined": c.joined,
                     "gifted": c.gifted,
-                    "standing": part.clans + part.land,
-                    "standing_clans": part.clans,
-                    "standing_land": part.land,
+                    "standing": if all > 0.0 { aligned / all } else { 0.0 },
+                    "standing_people": aligned,
                     "pressed": c.pressed,
                     "besieged": c.besieged,
                     "fallen": c.fallen,
@@ -309,6 +308,7 @@ impl Sim {
                 row["plots"] = serde_json::to_value(fields::plots(w, k)).unwrap();
                 row["levied"] = w.levied.get(&k.id).copied().into();
                 row["land"] = engine::claim::tile_civ(w, k.home).into();
+                row["freedBy"] = engine::allegiance::freed_by(w, k.id).into();
                 (k.id, row)
             })
             .collect();

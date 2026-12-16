@@ -1,4 +1,4 @@
-// A civ in the page (touch point 20): the bar's chip selects it; its panel has Standing with its parts in the
+// A civ in the page (touch point 20): the bar's chip selects it; its panel has Standing with its meaning in the
 // tooltip, its store and its claim's count; Raise… raises warriors and a scout; Gift + and −, and Keep, move
 // their numbers; P paints the claim and U unpaints it, and the border and counts show; an unaligned clan
 // leans to the civ within 30 turns of a raised gift. A staged game on a plains map: the led civ's store holds 50
@@ -56,7 +56,7 @@ try {
 
   // Standing with who it counts in the tooltip, and the claim's counts.
   const standing = p.numbers.find((n) => n.label === 'Standing');
-  need(standing && /clans and units/i.test(standing.tip) && /home is on its land/.test(standing.tip), 'Standing says whose people it counts in its tooltip');
+  need(standing && /clans and units/i.test(standing.tip) && /land counts for nothing/i.test(standing.tip), 'Standing says whose people it counts in its tooltip');
   const claimedRow = p.numbers.find((n) => n.label === 'Claimed');
   need(claimedRow && /nobody standing on it/.test(claimedRow.tip) && /rival army/.test(claimedRow.tip), 'the panel shows Claimed, and its tooltip says what a claim is');
 

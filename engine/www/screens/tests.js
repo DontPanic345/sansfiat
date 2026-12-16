@@ -5,6 +5,7 @@
 import { MapView } from '../map/view.js';
 import { build } from '../model.js';
 import { app } from '../app.js';
+import { homeReading } from '../panels-clan.js';
 import { holdItems, listRows, resultLine } from '../tests-view.js';
 
 const $ = (id) => document.getElementById(id);
@@ -17,6 +18,7 @@ let json = null; // the chosen test's file text: Again builds it afresh
 let layout = null;
 let model = null; // the view model of the test's Sim
 let current = null; // test_state() as last read
+let picked = null; // the tile read below the controls
 let timer = null;
 let pace = PACE;
 
@@ -27,7 +29,10 @@ export function init() {
     terrain: app.data.TERRAIN,
     rules: app.data.RULES,
     atlas: app.atlas,
-    onPick: () => {},
+    onPick: (i) => {
+      picked = i;
+      reading();
+    },
     onHover: () => {},
     onHoverEnd: () => {},
   });
@@ -59,6 +64,12 @@ export function hide() {
 
 /** The chosen test's state as `test_state()` gave it (`{turn, turns, done, passed, holds}`), or null. */
 export const state = () => current;
+
+/** The Tests screen's map, for scripts (`game.map` is this one while the screen is open). */
+export const map = () => mapView;
+
+/** The open test's layout (`Sim.layout()`), or null on the list. */
+export const grid = () => layout;
 
 /** The chosen test's view (`Sim.view()`, as the play screen reads it), or null on the list. */
 export const v = () => model?.v ?? null;
@@ -100,6 +111,7 @@ function start(text) {
   }
   sim = next;
   json = text;
+  picked = null;
   const t = JSON.parse(text);
   const listed = tests().find((x) => x.name === t.name);
   $('tests-list').hidden = true;
@@ -136,12 +148,28 @@ function paint(s) {
   model = build(sim, layout, app.data.RULES);
   mapView.setModel(model);
   mapView.drawNow();
+  reading();
   $('tests-turn').textContent = `${s.turn} of ${s.turns}`;
   $('tests-result').textContent = resultLine(s);
   holdItems($('tests-holds'), s);
   document.body.dataset.testTurn = s.turn;
   document.body.dataset.testDone = s.done;
   paintButtons();
+}
+
+/** The picked tile's armies and clans in words, from the test's own view: whose each clan is and what one end does. */
+function reading() {
+  const el = $('tests-reading');
+  el.replaceChildren();
+  if (picked == null || !model) return;
+  const lines = homeReading({ v: model.v }, picked);
+  const at = `(${layout.q[picked]}, ${layout.r[picked]})`;
+  for (const text of [`Tile ${at}${lines.length ? '' : ': nothing lives or stands here'}`, ...lines]) {
+    const li = document.createElement('li');
+    li.textContent = text;
+    el.append(li);
+  }
+  document.body.dataset.testPicked = picked;
 }
 
 function paintButtons() {

@@ -40,3 +40,55 @@ fn not_all_and_any_read_the_world_as_they_say() {
     let f: Fact = serde_json::from_value(json!({"events": {"kind": "scoutKilled", "eq": 1}})).unwrap();
     assert!(matches!(f, Fact::Events { .. }));
 }
+
+/// A listed test by name.
+fn listed(name: &str) -> StageTest {
+    list().into_iter().find(|t| t.name == name).unwrap()
+}
+
+#[test]
+fn the_two_clan_cases_hold_and_fail_when_their_scene_is_wrong() {
+    // Case one with no march: the army never reaches the home, so its first hold (the join and the freeing) fails.
+    let mut t = listed("army-wins-and-frees-homes");
+    t.orders.retain(|o| o.order.get("type").and_then(|x| x.as_str()) != Some("move"));
+    let why = Run::run_all(&t).unwrap_err();
+    assert!(why.contains("failed on turn 1"), "{why}");
+    // Case two with Red's army kept on the contested home: Blue is never alone there, so its last hold fails.
+    let mut t = listed("contested-homes-change-nothing");
+    t.orders.retain(|o| o.order.get("type").and_then(|x| x.as_str()) != Some("move"));
+    let why = Run::run_all(&t).unwrap_err();
+    assert!(why.contains("failed on turn 3"), "{why}");
+    // The Standing hold reads a claim that Red's Raise and Claim really made: the neutral clan on its land counts.
+    let mut t = listed("contested-homes-change-nothing");
+    t.orders.retain(|o| o.order.get("type").and_then(|x| x.as_str()) != Some("claim"));
+    let why = Run::run_all(&t).unwrap_err();
+    assert!(why.contains("failed on turn 1"), "{why}");
+}
+
+#[test]
+fn the_clan_facts_read_every_resident_and_the_turn_that_ended() {
+    let held = |fact: serde_json::Value, turns: u32| {
+        let mut t = listed("army-wins-and-frees-homes");
+        t.turns = turns;
+        t.holds = serde_json::from_value::<Vec<Hold>>(json!([{ "end": fact }])).unwrap();
+        Run::run_all(&t)
+    };
+    let h = json!({"mark": "h"});
+    // After turn 1: two clans live at h, one Red's, one unaligned and freed by Red this turn.
+    assert!(held(json!({"household": {"at": h, "eq": 2}}), 1).is_ok());
+    assert!(held(json!({"residents": {"at": h, "civ": 0, "eq": 1}}), 1).is_ok());
+    assert!(held(json!({"residents": {"at": h, "eq": 1}}), 1).is_ok());
+    assert!(held(json!({"residentsFreedBy": {"at": h, "civ": 0, "eq": 1}}), 1).is_ok());
+    assert!(held(json!({"residentsFreedBy": {"at": h, "civ": 1, "eq": 1}}), 1).is_err());
+    // After turn 2 the hint is gone and both are Red's.
+    assert!(held(json!({"residentsFreedBy": {"at": h, "civ": 0, "eq": 0}}), 2).is_ok());
+    assert!(held(json!({"residents": {"at": h, "civ": 0, "eq": 2}}), 2).is_ok());
+    // `thisTurn` is the turn that has just ended.
+    assert!(held(json!({"events": {"kind": "clanFreed", "thisTurn": true, "eq": 1}}), 1).is_ok());
+    assert!(held(json!({"events": {"kind": "clanFreed", "thisTurn": true, "eq": 0}}), 2).is_ok());
+    // Standing is a share of one, and a civ with no unaligned people on its land reads zero of them.
+    assert!(held(json!({"standing": {"civ": 0, "gt": 0.1, "lt": 0.9}}), 1).is_ok());
+    assert!(held(json!({"neutralOnLand": {"civ": 0, "eq": 0}}), 1).is_ok());
+    // A clan fact on an unknown civ is a mistake, not false.
+    assert!(held(json!({"residents": {"at": h, "civ": 7, "eq": 0}}), 1).is_err());
+}

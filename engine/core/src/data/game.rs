@@ -70,6 +70,16 @@ pub struct Config {
     /// and left out of `stats::digest` as `exchange` is.
     #[serde(default = "yes", skip_serializing_if = "is_true")]
     pub ai: bool,
+    /// Whether the planner chooses clan homes to win, finish and defend (`units::ai`, `clans`): off is the
+    /// easel's planner, which wins a clan only where its other orders happen to stand an army on one.
+    /// Written only when off, after `ai`, and left out of `stats::digest`.
+    #[serde(default = "yes", skip_serializing_if = "is_true")]
+    pub clans: bool,
+    /// Whether the planner stands an army on an own clan's home a rival is going to: off leaves it to the
+    /// rival (the cost of yielding the defence is read against it). Written only when off, after `clans`, and
+    /// left out of `stats::digest`.
+    #[serde(default = "yes", skip_serializing_if = "is_true")]
+    pub defend: bool,
 }
 
 fn is_true(b: &bool) -> bool {
@@ -98,6 +108,8 @@ impl Default for Config {
             goods: true,
             exchange: true,
             ai: true,
+            clans: true,
+            defend: true,
         }
     }
 }
@@ -161,3 +173,17 @@ pub struct JudgeRules {
 }
 
 pub const JUDGE: JudgeRules = JudgeRules { lead_margin: 0.005, sample: 10, flip_window: 10, solo_above: 0.005 };
+
+/// The historical Reach player the judge runs as a fourth control (`sweep --judge`, `sweep_reach.rs`):
+/// each turn it raises a warrior while its capital's army is under `guard`, then sends the connected claim.
+pub struct ReachRules {
+    /// The people at the capital below which Reach raises one warrior a turn.
+    pub guard: f64,
+    pub note: &'static str,
+}
+
+pub const REACH: ReachRules = ReachRules {
+    guard: 4.0,
+    note: "The M5 player of relay/retro/m5/game/reach.py, kept as it was: a capital army of four holds the capital \
+           against the first raids, and the claims past it are what that player tried to win clans with.",
+};

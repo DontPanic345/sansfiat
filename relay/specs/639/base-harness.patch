@@ -1,0 +1,464 @@
+diff --git a/engine/cli/src/main.rs b/engine/cli/src/main.rs
+index 54bc7e1..86bd168 100644
+--- a/engine/cli/src/main.rs
++++ b/engine/cli/src/main.rs
+@@ -16,6 +16,7 @@ mod sweep_fields;
+ mod sweep_goods;
+ mod sweep_judge;
+ mod sweep_led;
++mod sweep_reach;
+ mod sweep_settle;
+ mod sweep_settling;
+ mod sweep_text;
+diff --git a/engine/cli/src/sweep.rs b/engine/cli/src/sweep.rs
+index 4573024..112063e 100644
+--- a/engine/cli/src/sweep.rs
++++ b/engine/cli/src/sweep.rs
+@@ -138,6 +138,13 @@ pub(crate) fn sweep_run(seed: u32, radius: i32, turns: u32, every: u32) -> Run {
+ /// Runs seeds to their end (or `turns`) on each size asked for, one line each, then a summary per
+ /// size. Seeds run in parallel; the lines come out in seed order.
+ pub(crate) fn sweep(args: &[String]) -> Result<(), String> {
++    if args.iter().any(|a| a == "--scratch-lines") {
++        crate::sweep_reach::scratch_lines();
++        return Ok(());
++    }
++    if let Some(k) = args.iter().position(|a| a == "--four-ways") {
++        return crate::sweep_led::print_saved(args.get(k + 1).ok_or("--four-ways needs a file")?);
++    }
+     let mut turns = PREGAME.max_turns;
+     let mut every = 50u32;
+     let mut seeds: Vec<u32> = Vec::new();
+diff --git a/engine/cli/src/sweep_judge.rs b/engine/cli/src/sweep_judge.rs
+index 0a35e39..0ebc3db 100644
+--- a/engine/cli/src/sweep_judge.rs
++++ b/engine/cli/src/sweep_judge.rs
+@@ -226,7 +226,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
+         goods_vs_control,
+         no_exchange,
+         trade_vs_control,
+-        led: map_led(base, &civs, draws),
++        led: map_led(base, &civs, draws, &w),
+         size: name.to_string(),
+         seed,
+         pick: watch.pick(),
+diff --git a/engine/cli/src/sweep_led.rs b/engine/cli/src/sweep_led.rs
+index c553b2a..e4b2292 100644
+--- a/engine/cli/src/sweep_led.rs
++++ b/engine/cli/src/sweep_led.rs
+@@ -1,19 +1,21 @@
+ //! The sweep's led games: each civ of each retro map led by the automatic player (`script::Auto`,
+-//! the planner through `act`) beside the idle control (the same civ led and given no order), each
+-//! played to its end. Doubt is read here: whether the led civ's place in Standing changes after the
+-//! pick, whether games end before the limit, and what leading is worth over idling.
++//! the planner through `act`), by the historical Reach player (`sweep_reach.rs`) and idle (given no
++//! order), each played to its own end, beside the watched all-AI game of the same map read at its
++//! recorded end. Doubt is read here: whether the led civ's place in Standing changes after the pick,
++//! whether games end before the limit, and what leading is worth over idling.
+ 
+ use engine::data::END;
+ use engine::judge::{rank_changes, rank_of};
+ use engine::script::Auto;
+-use engine::{rng, Action, Config, Phase, Why};
+-use serde::Serialize;
++use engine::{rng, Action, Config, Phase, Why, World};
++use serde::{Deserialize, Serialize};
+ 
+ use crate::retro::to_pick;
+ use crate::sweep_judge::{mean, MapJudged};
++use crate::sweep_reach;
+ 
+ /// One led run, read at its end.
+-#[derive(Clone, Debug, Serialize)]
++#[derive(Clone, Debug, Serialize, Deserialize)]
+ pub(crate) struct LedRun {
+     /// The led civ's Standing and place at the end.
+     pub(crate) standing: f64,
+@@ -31,12 +33,37 @@ pub(crate) struct LedRun {
+     pub(crate) won: bool,
+ }
+ 
+-/// One civ led on one map: by the automatic player, and idle.
+-#[derive(Clone, Debug, Serialize)]
++/// One civ in the watched all-AI game of the map, read at that game's recorded end: the turn its `Over`
++/// came (the frozen end, not the +200 sample, which can fall after the result or before the limit).
++#[derive(Clone, Debug, Serialize, Deserialize)]
++pub(crate) struct AiRun {
++    pub(crate) standing: f64,
++    pub(crate) rank: usize,
++    /// How the watched game ended and the turns after the pick it did.
++    pub(crate) why: String,
++    pub(crate) turn: u32,
++    pub(crate) won: bool,
++}
++
++/// One civ on one map, four ways, each at its own end: watched on the AI (`ai`), led by the automatic
++/// player (`auto`, the piece's), led idle (`idle`) and led by the Reach player (`reach`).
++#[derive(Clone, Debug, Serialize, Deserialize)]
+ pub(crate) struct LedGame {
+     pub(crate) civ: u32,
++    /// The civ's name, so the rows read without the map.
++    pub(crate) name: String,
++    pub(crate) ai: AiRun,
+     pub(crate) auto: LedRun,
+     pub(crate) idle: LedRun,
++    pub(crate) reach: LedRun,
++}
++
++/// Who gives a led civ's orders.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(crate) enum Control {
++    Idle,
++    Auto,
++    Reach,
+ }
+ 
+ /// The led games over the maps.
+@@ -64,6 +91,15 @@ pub(crate) struct TotalLed {
+     pub(crate) idle_standing: f64,
+     pub(crate) over_idle: f64,
+     pub(crate) ahead_of_idle: u32,
++    /// The watched all-AI game's mean Standing at its end, and the Reach player's counts and means.
++    pub(crate) ai_standing: f64,
++    pub(crate) reach_standing: f64,
++    pub(crate) reach_over_idle: f64,
++    pub(crate) reach_ahead_of_idle: u32,
++    pub(crate) reach_rank_changed: u32,
++    pub(crate) reach_early: u32,
++    pub(crate) reach_fell: u32,
++    pub(crate) reach_won: u32,
+ }
+ 
+ /// The lead's changes over `standing`, as `judge::Watch` counts them: the first place changes hands
+@@ -88,14 +124,15 @@ fn lead_changes(standing: &[std::collections::BTreeMap<u32, f64>]) -> u32 {
+     changes
+ }
+ 
+-/// One led run of `config` with civ `led`: `auto` plays it with the planner, else it gives no order.
+-/// `draws` extra rolls of the world's rng are taken after the pick (the null's difference).
+-fn led_run(config: Config, led: u32, auto: bool, draws: u32) -> LedRun {
++/// One led run of `config` with civ `led`, given orders by `control`. `draws` extra rolls of the
++/// world's rng are taken after the pick (the null's difference).
++pub(crate) fn led_run(config: Config, led: u32, control: Control, draws: u32) -> LedRun {
+     let mut w = to_pick(config);
+     w.act(Action::ChooseCiv { civ: Some(led) }).expect("a civ can be led at the pick");
+     for _ in 0..draws {
+         rng::rand(&mut w.rng);
+     }
++    let mut reach = sweep_reach::Reach::default();
+     let backstop = END.limit.iter().map(|l| l.1).max().unwrap_or(0) + 10;
+     let mut turns = 0;
+     let over = loop {
+@@ -103,8 +140,12 @@ fn led_run(config: Config, led: u32, auto: bool, draws: u32) -> LedRun {
+             break o;
+         }
+         assert!(turns < backstop, "a led game never ended");
+-        if auto {
+-            Auto::orders(&mut w);
++        match control {
++            Control::Idle => {}
++            Control::Auto => Auto::orders(&mut w),
++            Control::Reach => {
++                reach.orders(&mut w);
++            }
+         }
+         w.act(Action::EndTurn).expect("ending a turn is allowed");
+         turns += 1;
+@@ -129,29 +170,51 @@ fn led_run(config: Config, led: u32, auto: bool, draws: u32) -> LedRun {
+     }
+ }
+ 
+-/// The led games of one map: each civ in id order, played and idle, all at once.
+-pub(crate) fn map_led(config: Config, civs: &[u32], draws: u32) -> Vec<LedGame> {
+-    let runs: Vec<(LedRun, LedRun)> = std::thread::scope(|scope| {
++/// The watched game's end for `civ`: its Standing and place at the frozen end (`Over.turn`), where the
++/// world's Standing history holds the turn the game was decided, however far the watch ran on.
++fn ai_run(watched: &World, civ: u32) -> AiRun {
++    let Phase::Over(over) = watched.phase else { panic!("the watched game was never over") };
++    let at = over.turn as usize;
++    assert!(at < watched.standing.len(), "the watched game's Standing stops before its end");
++    let last = &watched.standing[at];
++    AiRun {
++        standing: last.get(&civ).copied().unwrap_or(0.0),
++        rank: rank_of(last, civ),
++        why: match over.why {
++            Why::Conquest => "conquest",
++            Why::Limit => "limit",
++            Why::Fell { .. } => "fell",
++        }
++        .to_string(),
++        turn: over.turn,
++        won: over.winner == civ,
++    }
++}
++
++/// The led games of one map: each civ in id order, led by the planner, by Reach and idle, all at once,
++/// and read in the `watched` all-AI game of the same map.
++pub(crate) fn map_led(config: Config, civs: &[u32], draws: u32, watched: &World) -> Vec<LedGame> {
++    let runs: Vec<[LedRun; 3]> = std::thread::scope(|scope| {
+         let handles: Vec<_> = civs
+             .iter()
+             .map(|&c| {
+-                (
+-                    scope.spawn(move || led_run(config, c, true, draws)),
+-                    scope.spawn(move || led_run(config, c, false, draws)),
+-                )
++                [Control::Auto, Control::Idle, Control::Reach]
++                    .map(|k| scope.spawn(move || led_run(config, c, k, draws)))
+             })
+             .collect();
+-        handles
+-            .into_iter()
+-            .map(|(a, i)| {
+-                let join = |h: std::thread::ScopedJoinHandle<LedRun>| {
+-                    h.join().unwrap_or_else(|e| std::panic::resume_unwind(e))
+-                };
+-                (join(a), join(i))
+-            })
+-            .collect()
++        handles.into_iter().map(|hs| hs.map(|h| h.join().unwrap_or_else(|e| std::panic::resume_unwind(e)))).collect()
+     });
+-    civs.iter().zip(runs).map(|(&civ, (auto, idle))| LedGame { civ, auto, idle }).collect()
++    civs.iter()
++        .zip(runs)
++        .map(|(&civ, [auto, idle, reach])| LedGame {
++            civ,
++            name: watched.civs[&civ].name.clone(),
++            ai: ai_run(watched, civ),
++            auto,
++            idle,
++            reach,
++        })
++        .collect()
+ }
+ 
+ /// The led games over `maps`.
+@@ -178,6 +241,14 @@ pub(crate) fn total_led(maps: &[MapJudged]) -> TotalLed {
+         idle_standing: avg(|g| g.idle.standing),
+         over_idle: avg(|g| g.auto.standing - g.idle.standing),
+         ahead_of_idle: count(|g| g.auto.standing > g.idle.standing),
++        ai_standing: avg(|g| g.ai.standing),
++        reach_standing: avg(|g| g.reach.standing),
++        reach_over_idle: avg(|g| g.reach.standing - g.idle.standing),
++        reach_ahead_of_idle: count(|g| g.reach.standing > g.idle.standing),
++        reach_rank_changed: count(|g| g.reach.rank_changes > 0),
++        reach_early: count(|g| g.reach.early),
++        reach_fell: count(|g| g.reach.fell),
++        reach_won: count(|g| g.reach.won),
+     }
+ }
+ 
+@@ -198,6 +269,7 @@ pub(crate) fn print_led(maps: &[MapJudged], t: &TotalLed, floor: Option<f64>) {
+             .collect();
+         println!("  {:<6} seed {:>3}  {}", m.size, m.seed, games.join("; "));
+     }
++    print_four_ways(maps);
+     println!(
+         "  doubt: the led civ's place changed in {} of {} games ({} changes; idle {} games, {}); lead changes {} (idle {})",
+         t.rank_changed, t.games, t.rank_changes, t.idle_rank_changed, t.idle_rank_changes, t.lead_changes, t.idle_lead_changes
+@@ -210,8 +282,72 @@ pub(crate) fn print_led(maps: &[MapJudged], t: &TotalLed, floor: Option<f64>) {
+         Some(f) => format!(", less the floor {f:.4} reads {:+.4}", t.over_idle - f),
+         None => String::new(),
+     };
++    println!(
++        "  reach: Standing at the end {:.4} (AI {:.4}), gain over idle {:+.4}; ahead of idle in {} of {}; place changed in {}; before the limit {} ({} by its fall); won {}",
++        t.reach_standing, t.ai_standing, t.reach_over_idle, t.reach_ahead_of_idle, t.games, t.reach_rank_changed, t.reach_early, t.reach_fell, t.reach_won
++    );
+     println!(
+         "  leading: Standing at the end {:.4} against idle {:.4}, gain {:+.4}{read}; ahead of its idle self in {} of {}",
+         t.standing, t.idle_standing, t.over_idle, t.ahead_of_idle, t.games
+     );
+ }
++
++/// One map's led games, as a saved sweep's JSON holds them (`maps[]`).
++#[derive(Debug, Deserialize)]
++pub(crate) struct MapRows {
++    pub(crate) size: String,
++    pub(crate) seed: u32,
++    pub(crate) led: Vec<LedGame>,
++}
++
++/// Every civ of every map in id order, four ways: Standing and place at each source's own end, with the
++/// horizon beside it (`+turns` after the pick and how it ended).
++pub(crate) fn four_ways(maps: &[MapRows]) -> Vec<String> {
++    let mut out = vec![
++        "four ways (Standing #place at each game's own end, +turns and how it ended; AI is the watched all-AI game):"
++            .to_string(),
++    ];
++    for m in maps {
++        for g in &m.led {
++            let led = |r: &LedRun| format!("{:.3} #{} +{} {}", r.standing, r.rank, r.turn, r.why);
++            out.push(format!(
++                "  {:<6} seed {:>3} civ {} {:<8} AI {:.3} #{} +{} {} | idle {} | piece {} | Reach {}",
++                m.size,
++                m.seed,
++                g.civ,
++                g.name,
++                g.ai.standing,
++                g.ai.rank,
++                g.ai.turn,
++                g.ai.why,
++                led(&g.idle),
++                led(&g.auto),
++                led(&g.reach),
++            ));
++        }
++    }
++    out
++}
++
++fn print_four_ways(maps: &[MapJudged]) {
++    let rows: Vec<MapRows> =
++        maps.iter().map(|m| MapRows { size: m.size.clone(), seed: m.seed, led: m.led.clone() }).collect();
++    for line in four_ways(&rows) {
++        println!("{line}");
++    }
++}
++
++/// `sweep --four-ways FILE`: the four-way rows of a saved `sweep --judge --json` report, in the text the
++/// sweep prints them in.
++pub(crate) fn print_saved(path: &str) -> Result<(), String> {
++    #[derive(Deserialize)]
++    struct Saved {
++        maps: Vec<MapRows>,
++    }
++    let text = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
++    let saved: Saved = serde_json::from_str(&text).map_err(|e| format!("{path}: {e}"))?;
++    for line in four_ways(&saved.maps) {
++        println!("{line}");
++    }
++    Ok(())
++}
+diff --git a/engine/cli/src/sweep_reach.rs b/engine/cli/src/sweep_reach.rs
+new file mode 100644
+index 0000000..fd8d055
+--- /dev/null
++++ b/engine/cli/src/sweep_reach.rs
+@@ -0,0 +1,128 @@
++//! The historical Reach player (`relay/retro/m5/game/reach.py`) as a native judge control: a led civ
++//! that raises a warrior while its capital's army is small and sends the connected claim. It reads the
++//! position once a turn, before its orders, as the text script read the text view; it gives no march,
++//! no gift and reads nothing a player cannot.
++
++/// The historical guard target (scratch harness for the base: the base has no `REACH`).
++struct ReachRules { guard: f64 }
++const REACH: ReachRules = ReachRules { guard: 4.0 };
++use engine::outlook;
++use engine::units::{self, UnitKind};
++use engine::{Action, Order, World};
++
++/// The people of the civ's armies on its capital (the base's `capital_line` sum).
++fn guard(w: &World, civ: u32) -> f64 {
++    let cap = w.civs[&civ].capital;
++    w.units.values().filter(|u| u.civ == civ && u.kind() == UnitKind::Camp && u.home == cap).map(|u| u.people).sum()
++}
++
++/// The base's `reach.claim` with the current claim, sorted and deduplicated.
++fn claim_order(w: &World, civ: u32) -> Option<((), Vec<usize>)> {
++    let to = outlook::reach(w, civ).claim?;
++    let mut all = w.civs.get(&civ)?.claim.clone();
++    all.extend(&to.tiles);
++    all.sort_unstable();
++    all.dedup();
++    Some(((), all))
++}
++
++/// One order Reach sent: what it was, and whether the engine accepted it.
++#[derive(Clone, Debug)]
++pub(crate) struct Sent {
++    pub(crate) action: Action,
++    pub(crate) accepted: bool,
++}
++
++/// What one view of the text front end offered the Reach script: the people at the capital when an army
++/// is on it (the view prints `held by your army, N warriors` only then), the legal warrior raise into an
++/// army (the capital's first, else another's), the legal warrior raise into a new army at the capital,
++/// and the connected claim (offered only while the current claim is itself legal).
++#[derive(Clone, Debug)]
++struct View {
++    guard: Option<f64>,
++    into: Option<Action>,
++    new: Option<Action>,
++    claim: Option<Action>,
++}
++
++impl View {
++    fn read(w: &World, me: u32) -> View {
++        let capital = w.civs[&me].capital;
++        let raise = |into: Option<u32>| Action::Order {
++            civ: me,
++            order: Order::Raise { n: 1, kind: UnitKind::Camp, fighter: Default::default(), into, at: None },
++        };
++        let legal = |a: Action| w.validate(&a).is_ok().then_some(a);
++        let camps: Vec<&units::Unit> = w.units.values().filter(|u| u.civ == me && u.kind() == UnitKind::Camp).collect();
++        let (home, away): (Vec<_>, Vec<_>) = camps.into_iter().partition(|u| u.home == capital);
++        let current = Action::Order { civ: me, order: Order::Claim { tiles: w.civs[&me].claim.clone() } };
++        let claim = w.validate(&current).ok().and_then(|()| {
++            let (_, tiles) = claim_order(w, me)?;
++            Some(Action::Order { civ: me, order: Order::Claim { tiles } })
++        });
++        View {
++            // The view prints the guard to one decimal, and the script reads that number.
++            guard: (guard(w, me) > 0.0)
++                .then(|| format!("{:.1}", guard(w, me)).parse().unwrap_or(0.0)),
++            into: home.into_iter().chain(away).find_map(|u| legal(raise(Some(u.id)))),
++            new: legal(raise(None)),
++            claim,
++        }
++    }
++}
++
++/// The Reach player. The text script searched its previous call's whole output for each fact and took
++/// the first view that held it: the views of the previous turn (its start, and after each accepted
++/// order) and the one the end of the turn printed. Each turn so reads its facts from `views`, the
++/// previous turn's views followed by this turn's starting position (the first turn's alone), then gives
++/// the raise, if the people at the capital it first found are under the guard, and the claim.
++#[derive(Default)]
++pub(crate) struct Reach {
++    /// The views the last turn printed before its end: its start and one after each order accepted.
++    views: Vec<View>,
++}
++
++impl Reach {
++    /// Gives the led civ's Reach orders for this turn, the raise first and the claim second, and leaves
++    /// the turn to the caller. Nothing before the pick, when watching, or after the end. The engine
++    /// refuses an order the world no longer allows, as the text front end did.
++    pub(crate) fn orders(&mut self, w: &mut World) -> Vec<Sent> {
++        let (engine::Phase::Main, Some(me)) = (w.phase, w.player) else { return Vec::new() };
++        let now = View::read(w, me);
++        let mut seen = std::mem::take(&mut self.views);
++        seen.push(now.clone());
++        let first = |f: &dyn Fn(&View) -> Option<Action>| seen.iter().find_map(f);
++        let guard = seen.iter().find_map(|v| v.guard).unwrap_or(0.0);
++        let raise = (guard < REACH.guard).then(|| first(&|v| v.into.clone()).or_else(|| first(&|v| v.new.clone())));
++        let plan: Vec<Action> = raise.flatten().into_iter().chain(first(&|v| v.claim.clone())).collect();
++        self.views = vec![now];
++        plan.into_iter()
++            .map(|action| {
++                let accepted = w.act(action.clone()).is_ok();
++                if accepted {
++                    self.views.push(View::read(w, me));
++                }
++                Sent { action, accepted }
++            })
++            .collect()
++    }
++}
++
++
++/// Scratch: the Reach lines of small seed 2 civ 1, as `play` lines, to the end.
++pub(crate) fn scratch_lines() {
++    let mut w = crate::retro::to_pick(engine::Config { seed: 2, radius: crate::size("small").unwrap(), ..engine::Config::default() });
++    let me = *w.civs.keys().next().unwrap();
++    w.act(Action::ChooseCiv { civ: Some(me) }).unwrap();
++    let mut r = Reach::default();
++    while !matches!(w.phase, engine::Phase::Over(_)) {
++        for s in r.orders(&mut w) {
++            if let Action::Order { order, .. } = &s.action {
++                println!("{} {}", s.accepted, serde_json::to_string(order).unwrap());
++            }
++        }
++        println!("end");
++        w.act(Action::EndTurn).unwrap();
++    }
++    println!("final {:?}", engine::stats::standing(&w).get(&me));
++}

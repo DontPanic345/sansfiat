@@ -133,8 +133,13 @@ impl Auto {
     /// Gives the led civ's orders for the current turn, then leaves the turn to the caller. Nothing
     /// before the pick, when watching, or after the end.
     pub fn orders(w: &mut World) {
+        Self::orders_by(w, &units::Control::default());
+    }
+
+    /// `orders`, played as `ctl` says (a fork of the planner's clan play).
+    pub fn orders_by(w: &mut World, ctl: &units::Control) {
         let (Phase::Main, Some(me)) = (w.phase, w.player) else { return };
-        units::plan(w, me, &mut |w, civ, d| match d {
+        units::plan_by(w, me, ctl, &mut |w, civ, d| match d {
             units::Decision::Order(order) => w.act(Action::Order { civ, order }),
             units::Decision::Gift(food) => w.act(Action::SetGift { food }),
         });

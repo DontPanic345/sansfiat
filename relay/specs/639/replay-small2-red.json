@@ -1,0 +1,53 @@
+{
+ "dir": "/tmp/reach-replay-6xas09lc",
+ "size": "small",
+ "seed": "2",
+ "civ": "1",
+ "turnsPlayed": 200,
+ "traceDigest": "b67f40991b2407bb",
+ "replayedGameDigest": "b67f40991b2407bb",
+ "traceFinalStanding": 0.1617789182132648,
+ "traceFinalRank": 2,
+ "finalPeople": {
+  "aligned": 171.52444952264347,
+  "all": 1060.2398100878115
+ },
+ "over": {
+  "turn": 200,
+  "why": "limit",
+  "winner": 454
+ },
+ "sweepReachRow": {
+  "standing": 0.1617789182132648,
+  "rank": 2,
+  "rank_changes": 1,
+  "lead_changes": 1,
+  "why": "limit",
+  "turn": 200,
+  "early": false,
+  "fell": false,
+  "won": false
+ },
+ "ordersSent": 139,
+ "refusedLines": 0,
+ "judgeStanding": {
+  "game": 0.1617789182132648,
+  "game_rank": 2,
+  "control": 0.2281931028451809,
+  "control_rank": 1,
+  "idle": 0.16926659069786748,
+  "idle_rank": 2,
+  "game_end": {
+   "how": "limit +200",
+   "rank": 2
+  },
+  "control_end": {
+   "how": "limit +200",
+   "rank": 1
+  },
+  "idle_end": {
+   "how": "limit +200",
+   "rank": 2
+  }
+ }
+}

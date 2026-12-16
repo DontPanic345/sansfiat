@@ -367,7 +367,6 @@ pub fn found(w: &mut World) {
         let claim = if claim::may_claim(w, id) { claim::first(w, id) } else { vec![w.civs[&id].capital] };
         w.civs.get_mut(&id).unwrap().claim = claim;
     }
-    crate::leaning::land(w, true);
     for id in ids {
         units::raise_scout_at_founding(w, id);
     }
@@ -444,12 +443,12 @@ pub fn is_civ_clan(w: &World, id: u32) -> bool {
     w.clans.get(&id).and_then(|c| c.civ).and_then(|civ| w.civs.get(&civ)).is_some_and(|c| c.clan == id)
 }
 
-/// A civ whose own clan is gone (merged, died) passes it to its biggest clan (ties to the lower
-/// id); the capital stays.
+/// A civ whose own clan is gone (merged, died) or no longer its (freed by an army) passes it to its
+/// biggest clan (ties to the lower id); the capital stays.
 fn repair(w: &mut World) {
     let ids: Vec<u32> = alive(w).map(|c| c.id).collect();
     for id in ids {
-        if w.clans.contains_key(&w.civs[&id].clan) {
+        if w.clans.get(&w.civs[&id].clan).is_some_and(|c| c.civ == Some(id)) {
             continue;
         }
         let best = w

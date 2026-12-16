@@ -60,6 +60,15 @@ pub struct PlanRules {
     pub party: f64,
     /// How many of the nearest rival tiles an army weighs when it picks one to pillage.
     pub looks: usize,
+    /// A share kept a turn: what a person won or kept is worth after each turn of the walk and the
+    /// ends it takes (`clans`).
+    pub discount: f64,
+    /// People worth the walk: the least a clan target is worth, discounted, for an army to go.
+    pub worth: f64,
+    /// A weight: a person kept at a home about to be freed against one won.
+    pub keep: f64,
+    /// A weight: a person of a rival's clan freed (won only by a second end) against one won.
+    pub freed: f64,
     pub note: &'static str,
 }
 
@@ -82,12 +91,22 @@ pub const PLAN: PlanRules = PlanRules {
     low: 1.0,
     party: 4.0,
     looks: 12,
+    discount: 0.85,
+    worth: 1.0,
+    keep: 1.5,
+    freed: 0.7,
     note: "Tuned on the seven retro maps against the judge's led games (relay/specs/157/canvas.md): feed 1.5 fills \
            a pack past spoilage where 1.25 never did; march 3 or 4 and a party of 4 keep an army where its pack \
            and the land feed it (a stack of 14 sent 16 steps starved every time); low 1 turns a party back \
            before it starves and still reaches a rival (2 kept every warrior fed but took 5 tiles against 17). hold 15 (relay/specs/336/scores.md): at 6 a party of 4 never widens the claim it is \
            founded with and 8 tiles change hands on the retro maps; at 15, 36 do and the lead changes 13 times; \
-           at 30 the claims cover the map and one capital falls where two did.",
+           at 30 the claims cover the map and one capital falls where two did. The clan homes (relay/specs/639/planner.md; the people aligned at +120 of 18 \
+           led civs on small 1, 2, 3, 4, 6 and 9, 2616 at the first values): a home is worth its people times \
+           discount 0.85 to the turns it takes (0.75 and 0.92 gave 2690 and 2663: the same within the maps' \
+           noise); worth 1 where 2 gave 2616, 3.5 gave 2568 and 0.5 to 1.5 all 2750 to 2770, so under a person \
+           a turn is the place to stop; freed 0.7 for the people of a rival's clan won only by a second end (0.4 and \
+           1 gave 2641 and 2551); keep 1.5 for a person kept at a home a rival is going to (1 and 2.5 gave 2655 \
+           and 2616: it moves a fork, not these maps).",
 };
 
 pub struct UnitRules {

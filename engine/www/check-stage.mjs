@@ -143,7 +143,7 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   assert.ok(plain.doing && !plain.doing.startsWith('Farms'), 'a clan with no share does not farm');
   // Whose the clan is and what it pays: its civ by name, and the levy it paid.
   const civName = view.civs[led].name;
-  assert.equal(plain.numbers.find((n) => n.label === 'Civ')?.value, civName, 'the clan panel names the clan\'s civ');
+  assert.equal(plain.numbers.find((n) => n.label === 'Civ')?.value, `${civName} (yours)`, 'the clan panel names the clan\'s civ, and says yours for the led civ\'s');
   const paid = JSON.parse(JSON.stringify(view));
   paid.clans[clan.id].levied = 0.42;
   paid.clans[clan.id].market = view.civs[led].market;
@@ -154,8 +154,19 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   loose.clans[clan.id].civ = null;
   loose.clans[clan.id].leaning = {};
   const none = describe(ctxOf(sim)(loose), sel);
-  assert.equal(none.numbers.find((n) => n.label === 'Civ')?.value, 'None', 'a clan of no civ says so');
+  assert.equal(none.numbers.find((n) => n.label === 'Civ')?.value, 'Unaligned', 'a clan of no civ says so');
   assert.ok(!none.numbers.some((n) => n.label === 'Levy'), 'and has no Levy row');
+  // A clan freed this turn: the panel says whose army freed it and that staying alone another turn wins it; the
+  // led civ's own freeing says so in the second person. A clan nobody freed has no Next end row.
+  const rival = Object.values(view.civs).find((c) => c.id !== led);
+  assert.ok(!none.numbers.some((n) => n.label === 'Next end'), 'a clan nobody freed has no Next end row');
+  loose.clans[clan.id].freedBy = rival.id;
+  const theirs = describe(ctxOf(sim)(loose), sel).numbers.find((n) => n.label === 'Next end');
+  assert.equal(theirs?.value, `${rival.name} wins it if its army stays alone on its home another turn`, 'a rival\'s freeing names its civ');
+  loose.clans[clan.id].freedBy = led;
+  const mine = describe(ctxOf(sim)(loose), sel).numbers.find((n) => n.label === 'Next end');
+  assert.equal(mine?.value, 'You win it if your army stays alone on its home another turn', 'the led civ\'s own freeing says you');
+  loose.clans[clan.id].freedBy = null;
   const farmed = JSON.parse(JSON.stringify(view));
   farmed.clans[clan.id].fields = 0.2;
   farmed.clans[clan.id].plots = [[clan.home, 4, 2.6], [clan.territory.find((t) => t !== clan.home) ?? clan.home, 5.4, 3.5]];
