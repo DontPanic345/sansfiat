@@ -3,7 +3,7 @@
 
 import { GH_REPO, log } from "./base.mjs";
 import { pace, SESSION_STOP } from "./pace.mjs";
-import { SESSION_TIMEOUT_MS, capOf, stopOf, holdReason, pieceAction, readyWork } from "./steps.mjs";
+import { capOf, stopOf, holdReason, pieceAction, readyWork } from "./steps.mjs";
 import { VENDORS } from "./vendors/index.mjs";
 import { readings, walk, windowsLine, verdictsLine, stopUntil, HOUR_MS } from "./balance.mjs";
 import { LOG_TITLE, logTitle, github, comment, allPages, loadPieces, saveMeta } from "./github.mjs";
@@ -19,9 +19,9 @@ const WORKFLOW = "relay.yml";
 
 const STARTED = Date.now();
 
-// The job is killed at 355 minutes. No step starts after the deadline, and none runs past
-// its timeout, so the crew always gets to record the last one.
-const DEADLINE_MS = Number(process.env.RELAY_DEADLINE_MIN ?? 250) * 60_000;
+// The job is killed at 355 minutes. A step starts only when its whole cap fits before 340, so
+// every session has its full time and the crew always gets to record the last one.
+const JOB_MS = Number(process.env.RELAY_JOB_MIN ?? 340) * 60_000;
 
 // Starts a crew run, as if from Actions → relay → Run workflow.
 export const dispatchRun = () =>
@@ -115,7 +115,6 @@ const runSteps = async (ran) => {
     let known = await readings();
     const tried = Object.fromEntries(Object.keys(VENDORS).map((n) => [n, Date.now()]));
     for (;;) {
-        if (Date.now() - STARTED > DEADLINE_MS) return "deadline: no time for another step in this job";
         git("fetch", "-q", "origin", "main");
         if (crewCode("origin/main") !== code) {
             await dispatchRun();
@@ -139,9 +138,9 @@ const runSteps = async (ran) => {
         const { piece, step, pick } = go;
         ran.milestone = piece.milestone ?? ran.milestone;
         const cap = capOf(step.meta.id);
-        if (Date.now() - STARTED + cap > DEADLINE_MS + SESSION_TIMEOUT_MS) {
+        if (Date.now() - STARTED + cap > JOB_MS) {
             await dispatchRun().catch((e) => log(`couldn't start a run: ${e.message}`));
-            return `deadline: #${piece.number} ${step.meta.id} needs ${cap / 60_000} minutes, so it runs in a job of its own`;
+            return `deadline: #${piece.number} ${step.meta.id} gets ${cap / 60_000} minutes, so it runs in a job of its own`;
         }
         log(`#${piece.number} ${step.meta.id} runs on ${pick.vendor}: ${pick.why}`);
         let done;
