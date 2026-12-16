@@ -144,7 +144,8 @@ impl Auto {
 /// The Reach player: the two rules the M5 retro's player won by, read off the view as a player would.
 /// It keeps `JUDGE.reach_guard` warriors on its capital, raising one a turn into the army there (its
 /// lowest), and sends the order the Reach line names: a second army, raised at the capital when it
-/// has none, marches to the clan home the line names (`outlook::clan_to`) and stands there. The
+/// has none, marches to the clan home the line names (`outlook::clan_to`) and stands there; while the
+/// store can't raise one, the army on the capital goes. The
 /// judge leads each civ with it as a control.
 pub struct Reach;
 
@@ -179,19 +180,21 @@ impl Reach {
                 }
             }
             Some(_) => {}
-            None if guard.is_some() => {
-                let _ = order(
-                    w,
-                    Order::Raise {
-                        n: 1,
-                        kind: units::UnitKind::Camp,
-                        fighter: Default::default(),
-                        into: None,
-                        at: None,
-                    },
-                );
+            // No second army: raise one, and while the store can't, the army on the capital goes.
+            None => {
+                let new = Order::Raise {
+                    n: 1,
+                    kind: units::UnitKind::Camp,
+                    fighter: Default::default(),
+                    into: None,
+                    at: None,
+                };
+                if let (Err(_), Some((id, _, _)), false) = (order(w, new), guard, to.here) {
+                    if w.units.get(&id).and_then(|u| u.dest()) != Some(to.home) {
+                        let _ = order(w, Order::Move { unit: id, to: to.home });
+                    }
+                }
             }
-            None => {}
         }
     }
 }

@@ -127,9 +127,8 @@ fn the_claim_widens_toward_a_clan_while_its_armies_can_hold_it() {
     assert_eq!(new, vec![at_big(-3, 0)], "the tile toward the clan's home");
     let seen = planned(&mut w, red);
     assert!(orders(&seen).iter().any(|o| matches!(o, Order::Claim { tiles } if *tiles == want)), "{seen:?}");
-    // Its army gone: the claim stays, and it widens no further.
-    let army = army_of(&w, red);
-    w.units.remove(&army);
+    // Its armies gone (the band it raised for the clan too): the claim stays, and it widens no further.
+    w.units.retain(|_, u| u.civ != red || u.camp().is_none());
     rich(&mut w, red);
     assert_eq!(units::claim_plan(&w, red), w.civs[&red].claim);
 }
