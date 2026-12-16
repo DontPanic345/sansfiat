@@ -1,0 +1,4 @@
+[
+  { "id": "build-1", "title": "The readings on the retro maps: the page on small 2, and the sweep with the Reach control", "part": "ford", "model": "opus", "effort": "medium", "points": 3, "why": "Open 1, New 0, Miss 1, Reach 0 by the ladder (haiku medium), but the piece's Build line is opus medium only, so it runs there. No rule changes: two readings the whole step had no window left for, a live.mjs session on small 2 against its control and one sweep --judge (with the base's), into page.md and sweep.md. About 2 files, 150 lines of readings; the sweep is the long wait." },
+  { "id": "review", "title": "Review the piece", "model": "opus", "effort": "medium", "why": "The merge verdict, each owner line's verdict, the PR description from checks.md, page.md and sweep.md." }
+]
