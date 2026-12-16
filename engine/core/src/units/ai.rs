@@ -5,6 +5,8 @@
 //! them; the automatic player's (`script::Auto`) is `World::act`, logged as a player's are. The
 //! planner has no order the player lacks.
 
+mod clans;
+
 use super::line::{line_by, path_between, ring, store_of, turns};
 use super::paths::{path_cached, reaches, within_march, Paths};
 use super::{camp, cut_off, givers_at, pack_cap, room, zone_cap, zone_of, zone_ok, UnitKind, EPS};
@@ -22,6 +24,23 @@ use crate::world::World;
 pub enum Decision {
     Order(Order),
     Gift(f64),
+}
+
+/// How the planner plays its clans (`clans`). The default is the planner's own play; a fork of a game
+/// changes one lever to read what it was worth: `clans` off is the planner without the clan strategy
+/// (the easel's), `defend` off leaves an own home to the rival, and each clan in `skip` is no target
+/// (the army takes the next).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Control {
+    pub clans: bool,
+    pub defend: bool,
+    pub skip: Vec<u32>,
+}
+
+impl Default for Control {
+    fn default() -> Self {
+        Control { clans: true, defend: true, skip: Vec::new() }
+    }
 }
 
 /// Where the planner's decisions go: `Err` when the world refuses one, which the planner ignores.
@@ -89,7 +108,7 @@ pub fn ai(w: &mut World) {
     let ids: Vec<u32> = civs::alive(w).map(|c| c.id).filter(|&c| Some(c) != w.player).collect();
     let mut paths = Paths::new();
     for civ in ids {
-        plan_with(w, civ, &mut paths, &mut |w, civ, d| match d {
+        plan_with(w, civ, &mut paths, &Control::default(), &mut |w, civ, d| match d {
             Decision::Order(order) => w.order(civ, order),
             Decision::Gift(food) => w.set_gift(civ, food),
         });
@@ -100,11 +119,16 @@ pub fn ai(w: &mut World) {
 /// the world the last one left. In order: its gift, its claim, its army's size, and each
 /// army's orders. It finds its own paths; `ai` shares one set over the turn.
 pub fn plan(w: &mut World, civ: u32, give: Give) {
-    plan_with(w, civ, &mut Paths::new(), give);
+    plan_by(w, civ, &Control::default(), give);
+}
+
+/// `plan`, played as `ctl` says.
+pub fn plan_by(w: &mut World, civ: u32, ctl: &Control, give: Give) {
+    plan_with(w, civ, &mut Paths::new(), ctl, give);
 }
 
 /// `plan`, with the turn's `paths`.
-fn plan_with(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
+fn plan_with(w: &mut World, civ: u32, paths: &mut Paths, ctl: &Control, give: Give) {
     if w.civs.get(&civ).is_none_or(|c| c.is_out()) {
         return;
     }
@@ -119,7 +143,7 @@ fn plan_with(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
     muster(w, civ, paths, give);
     let armies: Vec<u32> = w.units.values().filter(|u| u.civ == civ && u.camp().is_some()).map(|u| u.id).collect();
     for id in armies {
-        direct(w, civ, id, paths, give);
+        direct(w, civ, id, paths, ctl, give);
     }
 }
 
@@ -391,7 +415,7 @@ fn defence_at(w: &World, civ: u32, tile: usize) -> f64 {
 ///    (`PLAN.reach`) whose defenders it outweighs, a clan's home or ground first: it marches there,
 ///    takes the tile by standing on it and pillages it; and a rival army abroad whose line it can stand across.
 /// 5. Else it stands at its post with a zone along its line home.
-fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
+fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, ctl: &Control, give: Give) {
     let Some(u) = w.units.get(&id) else { return };
     let (here, dest, people) = (u.home, u.dest(), u.people);
     let capital = w.civs[&civ].capital;
@@ -416,6 +440,23 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     let ground = civs::tile_civ(w, here);
     let home_ground = ground == Some(civ);
     let low = total(&u.store) < PLAN.low * people * UNIT.food;
+    // The clans: one more end to win what it freed, or an own home to stand on before a rival. It keeps
+    // them past a low pack, and a march to defend only while it isn't hungry.
+    let party = people <= PLAN.party + EPS;
+    let clans = clans::assess(w, civ, id, paths, ctl);
+    if let Some(h) = clans.best.as_ref().filter(|h| w.config.fight || h.kind != clans::Kind::Defend) {
+        let stay = h.kind == clans::Kind::Finish && u.hungry + 1 < UNIT.hungry_turns;
+        let defend = h.kind == clans::Kind::Defend && u.hungry == 0 && (!low || home_ground);
+        if stay || defend {
+            let why = clans::reason(w, h, &clans.passed);
+            if h.tile == here && dest.is_none() {
+                // It stays where it stands: the reason is all it says.
+                w.note(id, why);
+                return;
+            }
+            return go(w, give, h.tile, why);
+        }
+    }
     if low && !home_ground && w.tiles[here].fallow == 0 && total(&w.tiles[here].stock) > EPS {
         if dest.is_some() {
             w.note(id, "its pack is low: it halts to live off the land".to_string());
@@ -435,7 +476,6 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     }
     // An army sets out with its pack full: on its own land it waits for it.
     let packed = total(&u.store) + EPS >= PLAN.packed * pack_cap(people);
-    let party = people <= PLAN.party + EPS;
     if !w.config.fight {
         return stand(w, civ, id, paths, give);
     }
@@ -469,21 +509,31 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         .filter(|o| o.id != civ)
         .filter_map(|o| {
             let p = path_cached(w, paths, here, o.capital)?;
-            (party || turns(w, &p, here, 0.0) <= PLAN.march || here == o.capital).then_some((p.len(), o.id, o.capital))
+            let n = turns(w, &p, here, 0.0);
+            (party || n <= PLAN.march || here == o.capital).then_some((p.len(), o.id, o.capital, n))
         })
-        .filter(|&(_, o, _)| outweighs(w, id, o))
+        .filter(|&(_, o, _, _)| outweighs(w, id, o))
         .min()
-        .map(|(_, o, t)| (o, t));
+        .map(|(_, o, t, n)| (o, t, n));
     let fill = |w: &mut World, give: Give| {
         let name = settle::store_name(w, civ, home);
         go(w, give, home, format!("fills its pack at {name} before it sets out"));
     };
-    if let Some((rival, t)) = prize {
+    // A clan home nearer than the capital comes first: its people are won before the march is.
+    let clan = clans.best.as_ref().filter(|h| matches!(h.kind, clans::Kind::Win | clans::Kind::Free));
+    let clan = clan.filter(|h| prize.is_none_or(|(_, _, n)| h.ends <= n));
+    if let (None, Some((rival, t, _))) = (clan, prize) {
         if !packed && home_ground && dest != Some(t) {
             return fill(w, give);
         }
         let name = w.civs[&rival].name.clone();
         return go(w, give, t, format!("marches on {name}'s capital at {}: it outweighs it", w.at(t)));
+    }
+    if let Some(h) = clan {
+        if !packed && home_ground && dest.is_none() {
+            return fill(w, give);
+        }
+        return go(w, give, h.tile, clans::reason(w, h, &clans.passed));
     }
     let on_capital = civs::alive(w).any(|o| o.id != civ && (o.capital == here || Some(o.capital) == dest));
     if on_capital {

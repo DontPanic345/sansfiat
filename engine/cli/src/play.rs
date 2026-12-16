@@ -63,11 +63,15 @@ fn append(path: &Path, entry: &Entry) -> Result<(), String> {
 
 pub(crate) fn play(args: &[String]) -> Result<(), String> {
     let (mut game, mut seed, mut radius, mut civ) = (None, None, None, None);
-    let mut fight = true;
+    let (mut fight, mut clans) = (true, true);
     let mut it = args.iter();
     while let Some(flag) = it.next() {
         if flag == "--no-fight" {
             fight = false;
+            continue;
+        }
+        if flag == "--easel" {
+            clans = false;
             continue;
         }
         let value = it.next().ok_or(format!("{flag} needs a value\n{USAGE}"))?;
@@ -109,7 +113,7 @@ pub(crate) fn play(args: &[String]) -> Result<(), String> {
     } else {
         let seed = seed.ok_or(format!("a new game needs --seed\n{USAGE}"))?;
         let radius = radius.ok_or(format!("a new game needs --size\n{USAGE}"))?;
-        let mut w = World::new(Config { seed, radius, fight, ..Config::default() });
+        let mut w = World::new(Config { seed, radius, fight, clans, ..Config::default() });
         while w.phase == Phase::Pregame {
             w.act(Action::EndTurn)?;
         }

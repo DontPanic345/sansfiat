@@ -70,6 +70,16 @@ pub struct Config {
     /// and left out of `stats::digest` as `exchange` is.
     #[serde(default = "yes", skip_serializing_if = "is_true")]
     pub ai: bool,
+    /// Whether the planner chooses clan homes to win, finish and defend (`units::ai`, `clans`): off is the
+    /// easel's planner, which wins a clan only where its other orders happen to stand an army on one.
+    /// Written only when off, after `ai`, and left out of `stats::digest`.
+    #[serde(default = "yes", skip_serializing_if = "is_true")]
+    pub clans: bool,
+    /// Whether the planner stands an army on an own clan's home a rival is going to: off leaves it to the
+    /// rival (the cost of yielding the defence is read against it). Written only when off, after `clans`, and
+    /// left out of `stats::digest`.
+    #[serde(default = "yes", skip_serializing_if = "is_true")]
+    pub defend: bool,
 }
 
 fn is_true(b: &bool) -> bool {
@@ -98,6 +108,8 @@ impl Default for Config {
             goods: true,
             exchange: true,
             ai: true,
+            clans: true,
+            defend: true,
         }
     }
 }
