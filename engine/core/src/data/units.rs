@@ -62,6 +62,8 @@ pub struct PlanRules {
     pub looks: usize,
     /// Armies a civ keeps beside its first, each of `band` warriors, to win clans while clans are in reach.
     pub bands: usize,
+    /// Turns' walk from a store within which an army goes to win a clan (`units::clan_reach`).
+    pub clan_march: u32,
     pub band: u32,
     /// A share: what a rival's clan is worth to win beside an unaligned one, for taking two turns.
     pub rival_clan: f64,
@@ -91,6 +93,7 @@ pub const PLAN: PlanRules = PlanRules {
     party: 4.0,
     looks: 12,
     bands: 2,
+    clan_march: 2,
     band: 1,
     rival_clan: 0.5,
     defend: 2.0,
@@ -99,10 +102,10 @@ pub const PLAN: PlanRules = PlanRules {
            and the land feed it (a stack of 14 sent 16 steps starved every time); low 1 turns a party back \
            before it starves and still reaches a rival (2 kept every warrior fed but took 5 tiles against 17). hold 15 (relay/specs/336/scores.md): at 6 a party of 4 never widens the claim it is \
            founded with and 8 tiles change hands on the retro maps; at 15, 36 do and the lead changes 13 times; \
-           at 30 the claims cover the map and one capital falls where two did. bands 2 of 1 warrior \
-           (relay/specs/700/ai.md): on the seven maps 200 turns on, the civs hold 2985 people in clans against 2877 \
-           with 1 band, 3107 with 3 but 68 warriors starved against 52; rival_clan 0.5 for its two turns; defend 2 \
-           wins back a clan before a new one.",
+           at 30 the claims cover the map and one capital falls where two did. Clans (relay/specs/700/ai.md), on the \
+           seven maps 200 turns on: clan_march 2 holds 3608 people in civs' clans against 2985 inside the ring \
+           alone and 3645 at 3; bands 2 of 1 warrior against 1 and 3 (2877 and 3107 inside the ring, 3 starving \
+           more warriors); rival_clan 0.5 for its two turns; defend 2 wins back a clan before a new one.",
 };
 
 pub struct UnitRules {

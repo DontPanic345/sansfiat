@@ -7,7 +7,7 @@
 
 use std::collections::BTreeMap;
 
-use super::line::ring;
+use super::paths::clan_reach;
 use super::paths::{reaches, Paths};
 use super::{UnitKind, EPS};
 use crate::civs;
@@ -44,9 +44,8 @@ fn defence(w: &World, civ: u32, tile: usize) -> f64 {
         .sum()
 }
 
-/// The clan home army `id` of `civ` would go to stand on, of `strength` in attack: inside its ring
-/// where its line takes no more than `PLAN.reach` of its days (anywhere it can walk when it is a
-/// `party`), weighed by worth over the steps there plus one; `None` when no home is worth it. Its
+/// The clan home army `id` of `civ` would go to stand on, of `strength` in attack: within
+/// `PLAN.clan_march` turns' walk of a store (`clan_reach`; anywhere it can walk when it is a `party`), weighed by worth over the steps there plus one; `None` when no home is worth it. Its
 /// own tile counts while it still acts on a clan there, so the army stays.
 pub(super) fn clan_home(w: &World, civ: u32, id: u32, strength: f64, party: bool, paths: &mut Paths) -> Option<ClanHome> {
     let from = w.units.get(&id)?.home;
@@ -80,12 +79,12 @@ pub(super) fn clan_home(w: &World, civ: u32, id: u32, strength: f64, party: bool
         }
         e.0 += worth;
     }
-    let ring = ring(w, civ);
+    let reach = clan_reach(w, civ);
     let mut best: Vec<(f64, usize, String)> = homes
         .into_iter()
         .filter(|&(t, _)| t == from || !taken.contains(&t))
         .filter(|&(t, _)| TERRAIN[w.tiles[t].terrain].land && !civs::alive(w).any(|o| o.id != civ && o.capital == t))
-        .filter(|(t, _)| t == &from || party || ring.get(t).is_some_and(|&share| share <= PLAN.reach))
+        .filter(|(t, _)| t == &from || party || reach.contains_key(t))
         .map(|(t, (worth, why))| (worth / (1 + steps(w, from, t)) as f64, t, why))
         .collect();
     best.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
@@ -95,10 +94,10 @@ pub(super) fn clan_home(w: &World, civ: u32, id: u32, strength: f64, party: bool
         .map(|(worth, tile, why)| ClanHome { tile, worth, why })
 }
 
-/// Whether `civ` has a clan home worth a band: one inside its ring, not its own, that no army of its
+/// Whether `civ` has a clan home worth a band: one within its `clan_reach`, not its own, that no army of its
 /// own stands on or marches to, and no rival's army defends.
 pub(super) fn wants_band(w: &World, civ: u32) -> bool {
-    let ring = ring(w, civ);
+    let reach = clan_reach(w, civ);
     let taken: Vec<usize> = w
         .units
         .values()
@@ -108,7 +107,7 @@ pub(super) fn wants_band(w: &World, civ: u32) -> bool {
     w.clans.values().any(|k| {
         k.civ != Some(civ)
             && !taken.contains(&k.home)
-            && ring.get(&k.home).is_some_and(|&share| share <= PLAN.reach)
+            && reach.contains_key(&k.home)
             && defence(w, civ, k.home) <= EPS
     })
 }

@@ -3,7 +3,7 @@
 //! Derived from the world each time it is read, never saved.
 //!
 //! In reach is any of (a) its gift reaches a clan (`civs::gift_reach`), (b) the home of a clan not
-//! its own lies inside the civ's ring (`units::ring`), so an army that ends its turn alone there wins
+//! its own lies within `PLAN.clan_march` turns' walk of a store (`units::clan_reach`), so an army that ends its turn alone there wins
 //! it (`leaning::stand`: an unaligned clan at once, a rival's in two turns), and (c) a rival's tile
 //! lies inside the ring, so an army that ends its turn on it takes it.
 
@@ -93,7 +93,8 @@ fn armies_on(w: &World, tile: usize) -> Vec<u32> {
 }
 
 /// The clan home an army of `civ`'s could win (b): a home of clans not its own that its army stands
-/// on alone, else one inside its ring whose line is cheapest (then more people, then the lower tile).
+/// on alone, else one within `units::clan_reach` nearest a store by its walk (then more people, then
+/// the lower tile).
 /// A home a rival's army stands on is passed over: the armies there would fight, and nobody wins it.
 pub fn clan_to(w: &World, civ: u32) -> Option<ClanTo> {
     let mut homes: std::collections::BTreeMap<usize, (usize, f64, u32, f64)> = Default::default();
@@ -105,13 +106,13 @@ pub fn clan_to(w: &World, civ: u32) -> Option<ClanTo> {
             (e.2, e.3) = (k.id, k.people);
         }
     }
-    let ring = units::ring(w, civ);
+    let reach = units::clan_reach(w, civ);
     let (home, (clans, people, clan, _), here) = homes
         .into_iter()
         .filter(|(t, _)| armies_on(w, *t).iter().all(|&c| c == civ))
         .filter_map(|(t, v)| {
             let here = armies_on(w, t) == [civ];
-            let share = if here { 0.0 } else { *ring.get(&t).filter(|&&s| s < 1.0)? };
+            let share = if here { 0.0 } else { *reach.get(&t)? };
             Some((t, v, here, share))
         })
         .min_by(|a, b| b.2.cmp(&a.2).then(a.3.total_cmp(&b.3)).then(b.1 .1.total_cmp(&a.1 .1)).then(a.0.cmp(&b.0)))

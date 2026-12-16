@@ -9,7 +9,7 @@ use engine::World;
 use crate::view::tile;
 
 /// How many clans in reach the view names.
-const NAMED: usize = 10;
+const NAMED: usize = 6;
 
 /// The civs whose armies stand on `t`.
 fn armies_on(w: &World, t: usize) -> Vec<u32> {
@@ -48,10 +48,10 @@ pub(crate) fn whose(w: &World, me: u32, id: u32) -> String {
     out
 }
 
-/// The clans the led civ's armies can reach, the ones they stand on first, then by the line's share of
-/// an army's days; then its own clans a rival army stands on.
+/// The clans the led civ's armies can reach (`units::clan_reach`), the ones they stand on first, then by
+/// the walk from its nearest store; then its own clans a rival army stands on.
 pub(crate) fn clan_lines(w: &World, me: u32) -> String {
-    let ring = units::ring(w, me);
+    let reach = units::clan_reach(w, me);
     let mine_on = |t: usize| armies_on(w, t).contains(&me);
     let mut near: Vec<(bool, f64, u32)> = w
         .clans
@@ -59,7 +59,7 @@ pub(crate) fn clan_lines(w: &World, me: u32) -> String {
         .filter(|k| k.civ != Some(me))
         .filter_map(|k| {
             let here = mine_on(k.home);
-            let share = if here { 0.0 } else { *ring.get(&k.home).filter(|&&s| s < 1.0)? };
+            let share = if here { 0.0 } else { *reach.get(&k.home)? };
             Some((!here, share, k.id))
         })
         .collect();
@@ -73,10 +73,10 @@ pub(crate) fn clan_lines(w: &World, me: u32) -> String {
     for &(_, share, id) in near.iter().take(NAMED) {
         let k = &w.clans[&id];
         out += &format!(
-            "  clan {id} at {}, {:.1} people, a line there takes {:.0}% of an army's days: {}\n",
+            "  clan {id} at {}, {:.1} people, {:.1} days' walk from your nearest store: {}\n",
             tile(w, k.home),
             k.people,
-            share * 100.0,
+            share,
             whose(w, me, id)
         );
     }
