@@ -158,6 +158,8 @@ pub struct JudgeRules {
     /// A civ's Standing gain from claiming alone (`sweep --judge --solo`) counts as a gain above this.
     /// It is the lead margin's size: a gain of less is noise in the Standing the judge reads.
     pub solo_above: f64,
+    /// Warriors the Reach player (`script::Reach`) keeps on its capital: the M5 retro's rule.
+    pub reach_guard: f64,
 }
 
-pub const JUDGE: JudgeRules = JudgeRules { lead_margin: 0.005, sample: 10, flip_window: 10, solo_above: 0.005 };
+pub const JUDGE: JudgeRules = JudgeRules { lead_margin: 0.005, sample: 10, flip_window: 10, solo_above: 0.005, reach_guard: 4.0 };

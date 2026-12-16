@@ -148,7 +148,7 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     let levy = clans.iter().filter_map(|k| w.levied.get(&k.id)).fold(0.0, |a, p| a + p);
     let l = engine::settling::living(w, me);
     out += &format!(
-        "clans: {} with {people:.1} people, {on_land} with their home on your land (a home on your land makes a clan yours); they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
+        "clans: {} with {people:.1} people, {on_land} with their home on your land (land makes no clan yours: an army of yours that ends its turn alone on a clan's home does); they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
         clans.len(),
         l.gathering,
         l.farming,
@@ -174,7 +174,8 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     }
 
     out += &town_lines(w, me);
-    out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}, or at once when your claim covers their home; a gift reaches only those that trade there):\n", LEANING.join);
+    out += &crate::view_clans::clan_lines(w, me);
+    out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}, or at once when an army of yours ends its turn alone on their home; a gift reaches only those that trade there):\n", LEANING.join);
     let reach = w.markets.get(&c.market).map(|m| markets::in_reach(w, m.tile).0).unwrap_or_default();
     let mut loose: Vec<(f64, u32)> = reach
         .iter()
@@ -198,11 +199,12 @@ pub(crate) fn text(w: &World, since: usize) -> String {
             None => "trades at no market, so your gift doesn't reach it".to_string(),
         };
         out += &format!(
-            "  clan {id} at {}, {:.1} people{}: {}; {trades}\n",
+            "  clan {id} at {}, {:.1} people{}: {}; {trades}; {}\n",
             tile(w, k.home),
             k.people,
             fields_text(w, k),
-            legs.join(", ")
+            legs.join(", "),
+            crate::view_clans::whose(w, me, id)
         );
     }
     if loose.len() > REACH_NAMED {
@@ -471,6 +473,19 @@ fn legal(w: &World, me: u32) -> String {
                 let places: Vec<usize> = to.into_iter().filter(|&t| ok(Order::Move { unit: id, to: t })).collect();
                 if !places.is_empty() {
                     out += &format!("  {{\"type\":\"move\",\"unit\":{id},\"to\":<tile>}}  to: {}\n", tiles(w, &places));
+                }
+                if let Some(k) = engine::outlook::clan_to(w, me).filter(|k| k.army == Some(id) && !k.here) {
+                    if ok(Order::Move { unit: id, to: k.home }) {
+                        let what = match k.rival {
+                            Some(o) => format!("frees {}'s clan {} there, and a second turn makes it yours", w.civs[&o].name, k.clan),
+                            None => format!("makes clan {} yours", k.clan),
+                        };
+                        out += &format!(
+                            "  {{\"type\":\"move\",\"unit\":{id},\"to\":{}}}  the clan in reach: a turn ended on {} {what}\n",
+                            k.home,
+                            tile(w, k.home)
+                        );
+                    }
                 }
                 let zone: Vec<usize> =
                     near.iter().copied().filter(|&t| ok(Order::Zone { unit: id, tiles: vec![t] })).collect();
