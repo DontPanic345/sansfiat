@@ -242,7 +242,7 @@ fn standing(view: &str) -> f64 {
 }
 
 #[test]
-fn the_claim_order_names_every_tile_of_the_land_and_the_reach_order_is_accepted() {
+fn the_claim_order_names_every_tile_of_the_land_and_a_border_alone_wins_no_clan() {
     let (_dir, game) = game_in("claim-order");
     let made = sansfiat(&["play", "--game", &game, "--seed", "2", "--size", "small", "--civ", "1"], RAISE);
     let claim = made.lines().find(|l| l.contains(r#"{"type":"claim","tiles":["#) && !l.contains("the claim in reach"));
@@ -253,22 +253,15 @@ fn the_claim_order_names_every_tile_of_the_land_and_the_reach_order_is_accepted(
     assert_eq!(land.len(), mine.len(), "the order lists the land's tiles: {claim}\n{made}");
     assert!(land.iter().all(|t| mine.contains(t)), "every id of the land line is in the claim line");
 
-    let reach =
-        made.lines().find(|l| l.contains("the claim in reach")).unwrap_or_else(|| panic!("no reach order:\n{made}"));
-    let adds = reach.split(": adds ").nth(1).unwrap();
-    let new_tiles: Vec<usize> = order_ids(reach).into_iter().filter(|t| !land.contains(t)).collect();
-    assert!(adds.starts_with("1 tile,"), "{reach}");
-    assert_eq!(new_tiles.len(), 1, "{reach}");
-    let clan: u32 = reach
-        .split("reaches clan ")
-        .nth(1)
-        .map(|r| r.chars().take_while(char::is_ascii_digit).collect::<String>())
-        .unwrap()
-        .parse()
-        .unwrap();
-
+    // The claim path the reach used to offer (small 2: tile 307 joins clan 429's home to the border) is
+    // gone from the guidance, and the order still works: the border moves and wins no clan.
+    assert!(!made.contains("the claim in reach"), "no clan-winning claim is offered:\n{made}");
+    let new_tiles = vec![307usize];
+    assert!(!land.contains(&307));
+    let clan = 429u32;
     let before = standing(&made);
-    let order = reach.split("}  ").next().unwrap().trim_start().to_string() + "}";
+    let ids: Vec<String> = mine.iter().chain(&new_tiles).map(ToString::to_string).collect();
+    let order = format!("{{\"type\":\"claim\",\"tiles\":[{}]}}", ids.join(","));
     let out = sansfiat(&["play", "--game", &game], &format!("{order}\n"));
     assert!(out.contains("clan ") && !out.contains("refused"), "the order is accepted:\n{out}");
     assert!(!out.to_lowercase().contains(&format!("clan {clan} joins")), "the border brings no clan:\n{out}");

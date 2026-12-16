@@ -1,4 +1,4 @@
-// A civ in the page (touch point 20): the bar's chip selects it; its panel has Standing with its parts in the
+// A civ in the page (touch point 20): the bar's chip selects it; its panel has Standing with its meaning in the
 // tooltip, its store and its claim's count; Raise… raises warriors and a scout; Gift + and −, and Keep, move
 // their numbers; P paints the claim and U unpaints it, and the border and counts show; an unaligned clan
 // leans to the civ within 30 turns of a raised gift. A staged game on a plains map: the led civ's store holds 50

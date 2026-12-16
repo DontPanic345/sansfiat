@@ -8,12 +8,13 @@ use engine::over::{self, Why};
 use engine::units::{self, Unit, UnitKind};
 use engine::{civs, claim, fields, markets, settle, stats, towns, Action, Clan, Event, Order, Phase, World, GOODS};
 
+use crate::view_clans;
 use crate::view_land::{claim_lines, claim_orders, settle_lines};
 
 /// The largest clans the view names.
 const CLANS_NAMED: usize = 5;
 /// The unaligned clans in reach it names, the strongest leaning first.
-const REACH_NAMED: usize = 8;
+const REACH_NAMED: usize = 5;
 /// The events about the led civ the feed shows, the newest first.
 const FEED_SHOWN: usize = 12;
 
@@ -62,6 +63,7 @@ fn levy_text(w: &World, k: &Clan) -> String {
 /// Whether event `e` is about civ `me`: its civ, one of its units, or one of its clans.
 fn about(w: &World, me: u32, e: &Event) -> bool {
     e.civ == Some(me)
+        || (e.kind == engine::EventKind::ClanFreed && e.other == Some(me))
         || e.unit.is_some_and(|u| w.units.get(&u).is_some_and(|x| x.civ == me))
         || e.clan.is_some_and(|k| w.clans.get(&k).is_some_and(|c| c.civ == Some(me)))
 }
@@ -197,8 +199,10 @@ pub(crate) fn text(w: &World, since: usize) -> String {
             Some(m) => format!("trades at market {m}, so your gift doesn't reach it"),
             None => "trades at no market, so your gift doesn't reach it".to_string(),
         };
+        let freed = view_clans::freed_note(w, me, k);
+        let freed = if freed.is_empty() { freed } else { format!("; {freed}") };
         out += &format!(
-            "  clan {id} at {}, {:.1} people{}: {}; {trades}\n",
+            "  clan {id} at {}, {:.1} people{}: {}; {trades}{freed}\n",
             tile(w, k.home),
             k.people,
             fields_text(w, k),
@@ -208,6 +212,8 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     if loose.len() > REACH_NAMED {
         out += &format!("  and {} more\n", loose.len() - REACH_NAMED);
     }
+
+    out += &view_clans::roster(w, me);
 
     let capitals: Vec<String> = w.civs.values().map(|c| format!("civ {} {}", c.id, tile(w, c.capital))).collect();
     out += &format!("places: capitals {}\n", capitals.join(", "));

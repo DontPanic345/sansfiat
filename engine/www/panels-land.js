@@ -2,13 +2,14 @@
 // reads these through `describe`.
 
 import { civName, civOrder, f2, foodOf, heldGoods, hex, reasonsOf, tileKind } from './panels.js';
+import { clanRow } from './panels-clan.js';
 import { wareRows } from './panels-goods.js';
 
 /** A festival's panel (spec item 16, Festival): its age, traders and activity, its prices in the tooltip, the
  *  clans going, and its walkers drawn on the map (by the view's focus). */
 export function festivalShape(ctx, m) {
   const { v, goods } = ctx;
-  const going = m.clans.map((id) => ({ select: { kind: 'clan', id }, label: `Clan ${id}`, text: `${f2(v.clans[id]?.people ?? 0)} people` }));
+  const going = m.clans.filter((id) => v.clans[id]).map((id) => clanRow(ctx, v.clans[id]));
   const prices = goods.map((g, f) => `${g} ${f2(m.prices[f])}`);
   const lo = Math.min(...m.prices), hi = Math.max(...m.prices);
   const centre = v.end && v.end.centres.includes(m.id);
@@ -75,7 +76,7 @@ export function tileShape(ctx, sel) {
   for (const u of model.holders(i)) numbers.push({ label: 'Held by', value: `${civName(ctx, u.civ)}'s army`, tip: 'An army whose zone holds the tile' });
   const living = Object.values(v.clans).filter((k) => k.home === i).sort((a, b) => a.id - b.id);
   const list = living.length
-    ? [{ label: 'Clans living here', rows: living.map((k) => ({ select: { kind: 'clan', id: k.id }, label: `Clan ${k.id}`, text: `${f2(k.people)} people` })) }]
+    ? [{ label: 'Clans living here', rows: living.map((k) => clanRow(ctx, k)) }]
     : [];
   const buttons = [];
   const post = (v.signposts ?? []).find((p) => p.tile === i);
@@ -98,7 +99,7 @@ export function tileShape(ctx, sel) {
  *  come to its market, its land (drawn on the map while it is selected), and its reasons. */
 export function settlementShape(ctx, s) {
   const { v } = ctx;
-  const clanRows = (ids) => ids.map((id) => ({ select: { kind: 'clan', id }, label: `Clan ${id}`, text: `${f2(v.clans[id]?.people ?? 0)} people` }));
+  const clanRows = (ids) => ids.filter((id) => v.clans[id]).map((id) => clanRow(ctx, v.clans[id]));
   const total = foodOf(ctx, s.store);
   const stored = heldGoods(ctx, s.store);
   const people = s.clans.reduce((a, id) => a + (v.clans[id]?.people ?? 0), 0);

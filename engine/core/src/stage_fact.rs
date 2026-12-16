@@ -11,6 +11,9 @@ use crate::stage::TileRef;
 use crate::units::{self, Doing, Unit};
 use crate::{claim, settle, EventKind, World};
 
+mod clans;
+pub use clans::{snapshot, Ordered};
+
 /// A comparison with a number: every bound given must hold (`{"gt": 2, "lt": 8}` is a band). `eq`
 /// holds within 1e-6. A comparison needs at least one bound.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -222,7 +225,46 @@ pub enum Fact {
     ClanHarvested {
         at: TileRef,
     },
-    /// The count of events of the kind, so far or this turn, that match each filter given: the
+    /// The count of living clans (people above none) whose home is the tile, of the civ; with `civ`
+    /// null, unaligned. Every resident counts, not the first one found.
+    Residents {
+        at: TileRef,
+        #[serde(default)]
+        civ: Option<usize>,
+        #[serde(flatten)]
+        cmp: Cmp,
+    },
+    /// The count of living clans whose home is the tile, whoever's they are.
+    Household {
+        at: TileRef,
+        #[serde(flatten)]
+        cmp: Cmp,
+    },
+    /// The count of living clans at the tile that civ `civ`'s army freed on the turn that just ended
+    /// (`allegiance::freed_by`).
+    ResidentsFreedBy {
+        at: TileRef,
+        civ: usize,
+        #[serde(flatten)]
+        cmp: Cmp,
+    },
+    /// The people of unaligned clans whose home is on the civ's land.
+    NeutralOnLand {
+        civ: usize,
+        #[serde(flatten)]
+        cmp: Cmp,
+    },
+    /// The civ's Standing (`stats::standing`), a share of one.
+    Standing {
+        civ: usize,
+        #[serde(flatten)]
+        cmp: Cmp,
+    },
+    /// The civ's Standing was the same before the turn's orders as after them, before the turn ended.
+    StandingKept {
+        civ: usize,
+    },
+    /// The count of events of the kind, so far or in the turn that has just ended (`thisTurn`), that match each filter given: the
     /// event's civ and other civ, its tile, the clan whose home is `clan` now, and its amount.
     Events {
         kind: EventKind,
@@ -265,6 +307,8 @@ pub struct Reader<'a> {
     pub marks: &'a BTreeMap<char, usize>,
     pub turn: u32,
     pub before: &'a BTreeMap<(u32, usize), f64>,
+    /// Each civ's Standing before the turn's orders and after them: for `standingKept`.
+    pub ordered: &'a Ordered,
 }
 
 /// Every store's food, by civ id and tile: what `storeRose` compares with after the turn.
@@ -326,6 +370,9 @@ impl Reader<'_> {
 
     /// Reads `f` in `w`. `Err` is a fact that names no civ or mark, or is malformed.
     pub fn eval(&self, f: &Fact, w: &World) -> Result<bool, String> {
+        if let Some(r) = self.clan_eval(f, w) {
+            return r;
+        }
         Ok(match f {
             Fact::Not(inner) => !self.eval(inner, w)?,
             Fact::All(fs) => {
@@ -469,6 +516,12 @@ impl Reader<'_> {
                 None => false,
             },
             Fact::ClanHarvested { at } => self.clan(at, w)?.is_some_and(|k| total(&k.harvest) > 1e-9),
+            Fact::Residents { .. }
+            | Fact::Household { .. }
+            | Fact::ResidentsFreedBy { .. }
+            | Fact::NeutralOnLand { .. }
+            | Fact::Standing { .. }
+            | Fact::StandingKept { .. } => unreachable!("read by clan_eval"),
             Fact::Events { kind, civ, other, at, clan, amount, this_turn, cmp } => {
                 let civ = self.opt_civ(*civ)?;
                 let other = self.opt_civ(*other)?;
@@ -479,7 +532,7 @@ impl Reader<'_> {
                 };
                 let mut n = 0;
                 for e in w.events.iter().filter(|e| e.kind == *kind) {
-                    let ok = (!this_turn || e.turn == w.turn)
+                    let ok = (!this_turn || e.turn + 1 == w.turn)
                         && civ.is_none_or(|c| e.civ == Some(c))
                         && other.is_none_or(|c| e.other == Some(c))
                         && at.is_none_or(|t| e.tile == t)
@@ -506,6 +559,9 @@ impl Reader<'_> {
             None => "nobody's".to_string(),
         };
         let list = |fs: &[Fact], join: &str| fs.iter().map(|f| self.words(f, w)).collect::<Vec<_>>().join(join);
+        if let Some(s) = self.clan_words(f, w) {
+            return s;
+        }
         match f {
             Fact::Not(inner) => match &**inner {
                 Fact::ScoutHungry { civ } => format!("{} is not hungry", scout(civ)),
@@ -573,6 +629,12 @@ impl Reader<'_> {
             Fact::ClanCiv { at: t, civ: None } => format!("the clan at {} is unaligned", at(t)),
             Fact::ClanPeople { at: t, cmp } => format!("the clan at {} has {} people", at(t), cmp.words()),
             Fact::ClanHarvested { at: t } => format!("the clan at {} harvested", at(t)),
+            Fact::Residents { .. }
+            | Fact::Household { .. }
+            | Fact::ResidentsFreedBy { .. }
+            | Fact::NeutralOnLand { .. }
+            | Fact::Standing { .. }
+            | Fact::StandingKept { .. } => unreachable!("worded by clan_words"),
             Fact::Events { kind, civ, other, at: t, clan, amount, this_turn, cmp } => {
                 let name = serde_json::to_value(kind).ok().and_then(|v| v.as_str().map(String::from));
                 let mut s = format!("{} {} events", cmp.words(), name.unwrap_or_default());

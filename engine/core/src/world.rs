@@ -377,7 +377,9 @@ impl World {
             | EventKind::PeopleLeft => e.civ == Some(me),
             EventKind::ScoutKilled => e.civ == Some(me) || e.other == Some(me),
             EventKind::ClanJoined => e.civ.is_some_and(|c| c != me),
-            EventKind::ClanLeft | EventKind::ClanFreed | EventKind::ClaimTaken | EventKind::SettlementTaken => {
+            // A clan lost to an army's freeing is trouble; one the led civ's army freed is its own doing.
+            EventKind::ClanFreed => e.civ == Some(me),
+            EventKind::ClanLeft | EventKind::ClaimTaken | EventKind::SettlementTaken => {
                 e.civ == Some(me) || e.other == Some(me)
             }
             // A skirmish on the led civ's land or by its army, its army's retreat, a tile it lost, a
