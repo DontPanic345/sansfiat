@@ -29,14 +29,18 @@ fn a_clan_home_in_the_ring_is_in_reach_and_marching_the_named_army_there_wins_it
     assert_eq!(to.army, Some(camp_id(&w, red)), "the army named is Red's");
     let line = outlook::reach_line(&w, red);
     assert!(
-        line.starts_with(&format!("in reach: army {} can win clan 9000 (7.0 people) at (-5, 3): march it there", camp_id(&w, red))),
+        line.starts_with(&format!(
+            "in reach: army {} can win clan 9000 (7.0 people) at (-5, 3): march it there",
+            camp_id(&w, red)
+        )),
         "{line}"
     );
     // Standing there: the line says ending the turn makes it Red's, and the step does.
     put_camp(&mut w, red, home);
     let to = outlook::clan_to(&w, red).expect("still in reach");
     assert!(to.here);
-    assert!(outlook::reach_line(&w, red).contains("stands on clan 9000 (7.0 people) at (-5, 3): ending the turn makes it yours"));
+    assert!(outlook::reach_line(&w, red)
+        .contains("stands on clan 9000 (7.0 people) at (-5, 3): ending the turn makes it yours"));
     engine::leaning::stand(&mut w);
     assert_eq!(w.clans[&id].civ, Some(red), "the clan is Red's");
 }

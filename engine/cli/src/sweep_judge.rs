@@ -199,8 +199,9 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         let configs: Vec<Config> = (0..civs.len() as u32).map(|k| Config { claims: Claims::Only(k), ..base }).collect();
         civs.iter()
             .zip(played_all(&configs, draws))
-            .map(|(&civ, (sw, swatch))| {
-                SoloGain { civ, gain: at_200(&swatch.scores(&sw, &civs), civ) - at_200(&no_claims, civ) }
+            .map(|(&civ, (sw, swatch))| SoloGain {
+                civ,
+                gain: at_200(&swatch.scores(&sw, &civs), civ) - at_200(&no_claims, civ),
             })
             .collect()
     });

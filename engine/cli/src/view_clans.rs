@@ -13,8 +13,12 @@ const NAMED: usize = 6;
 
 /// The civs whose armies stand on `t`.
 fn armies_on(w: &World, t: usize) -> Vec<u32> {
-    let mut civs: Vec<u32> =
-        w.units.values().filter(|u| u.kind() == UnitKind::Camp && u.people > 0.0 && u.home == t).map(|u| u.civ).collect();
+    let mut civs: Vec<u32> = w
+        .units
+        .values()
+        .filter(|u| u.kind() == UnitKind::Camp && u.people > 0.0 && u.home == t)
+        .map(|u| u.civ)
+        .collect();
     civs.sort_unstable();
     civs.dedup();
     civs
@@ -39,7 +43,10 @@ pub(crate) fn whose(w: &World, me: u32, id: u32) -> String {
         (None, true, _) => "; your army stands on it: one more turn makes it yours".to_string(),
         (Some(c), true, _) if c != me => "; your army stands on it: ending the turn frees it".to_string(),
         (Some(c), _, Some(&o)) if c == me => {
-            format!("; {}'s army stands on it: ending the turn frees it unless an army of yours stands there too", name(o))
+            format!(
+                "; {}'s army stands on it: ending the turn frees it unless an army of yours stands there too",
+                name(o)
+            )
         }
         _ if on.len() > 1 => "; two civs' armies stand on it: nobody wins it".to_string(),
         _ => String::new(),

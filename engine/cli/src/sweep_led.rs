@@ -7,7 +7,7 @@
 use engine::data::END;
 use engine::judge::{rank_changes, rank_of};
 use engine::script::{Auto, Reach};
-use engine::{rng, Action, Config, Over, Phase, World, Why};
+use engine::{rng, Action, Config, Over, Phase, Why, World};
 use serde::Serialize;
 
 use crate::retro::to_pick;
@@ -232,13 +232,7 @@ pub(crate) fn print_led(maps: &[MapJudged], t: &TotalLed, floor: Option<f64>) {
                     format!("{:.3} #{} moves {} {} +{}", r.standing, r.rank, r.rank_changes, r.why, r.turn)
                 };
                 let short = |r: &LedRun| format!("{:.3} #{}", r.standing, r.rank);
-                format!(
-                    "{name} {} (AI {}, idle {}, reach {})",
-                    run(&g.auto),
-                    short(&g.ai),
-                    run(&g.idle),
-                    run(&g.reach)
-                )
+                format!("{name} {} (AI {}, idle {}, reach {})", run(&g.auto), short(&g.ai), run(&g.idle), run(&g.reach))
             })
             .collect();
         println!("  {:<6} seed {:>3}  {}", m.size, m.seed, games.join("; "));

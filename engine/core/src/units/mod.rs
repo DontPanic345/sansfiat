@@ -36,12 +36,12 @@ use crate::world::World;
 
 pub use ai::{ai, claim_plan, outweighs, plan, post, signpost_plan, signpost_sites, Decision, Give};
 pub use camp::{zone_cap, CampState};
-pub use paths::clan_reach;
 pub(crate) use camp::{zone_of, zone_ok};
 pub use line::{
     cut_at, cut_by_rival, cut_off, line, line_from, past_reach, path_between, ring, ring_capital, route, store_choice,
     store_line, store_of, turns,
 };
+pub use paths::clan_reach;
 pub use scout::{doing_text, pack_turns, shut, store_walk, Doing, ScoutState};
 pub use search::{route_plan, search_view, Plan, SearchView};
 

@@ -162,4 +162,5 @@ pub struct JudgeRules {
     pub reach_guard: f64,
 }
 
-pub const JUDGE: JudgeRules = JudgeRules { lead_margin: 0.005, sample: 10, flip_window: 10, solo_above: 0.005, reach_guard: 4.0 };
+pub const JUDGE: JudgeRules =
+    JudgeRules { lead_margin: 0.005, sample: 10, flip_window: 10, solo_above: 0.005, reach_guard: 4.0 };

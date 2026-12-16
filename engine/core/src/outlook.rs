@@ -85,8 +85,12 @@ fn rival_tiles(w: &World, civ: u32) -> Vec<(usize, u32)> {
 
 /// The camps of each civ standing on `tile`, as civ ids.
 fn armies_on(w: &World, tile: usize) -> Vec<u32> {
-    let mut civs: Vec<u32> =
-        w.units.values().filter(|u| u.kind() == UnitKind::Camp && u.people > 0.0 && u.home == tile).map(|u| u.civ).collect();
+    let mut civs: Vec<u32> = w
+        .units
+        .values()
+        .filter(|u| u.kind() == UnitKind::Camp && u.people > 0.0 && u.home == tile)
+        .map(|u| u.civ)
+        .collect();
     civs.sort_unstable();
     civs.dedup();
     civs
@@ -187,7 +191,9 @@ pub fn reach_line(w: &World, civ: u32) -> String {
         };
         parts.push(match (k.army, k.here, k.rival) {
             (Some(id), true, None) => format!("army {id} stands on {what}: ending the turn makes it yours"),
-            (Some(id), true, Some(_)) => format!("army {id} stands on {what}: ending the turn frees it, and one more makes it yours"),
+            (Some(id), true, Some(_)) => {
+                format!("army {id} stands on {what}: ending the turn frees it, and one more makes it yours")
+            }
             (Some(id), false, None) => format!("army {id} can win {what}: march it there and end a turn on it"),
             (Some(id), false, Some(_)) => {
                 format!("army {id} can win {what}: march it there; a turn on it frees it, and a second makes it yours")

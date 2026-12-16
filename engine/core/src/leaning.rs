@@ -9,9 +9,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use crate::civs;
 use crate::claim;
+use crate::clans::Freed;
 use crate::data::*;
 use crate::events::{By, Event, EventKind};
-use crate::clans::Freed;
 use crate::market::{take, Basket};
 use crate::units::UnitKind;
 use crate::world::World;
@@ -145,7 +145,12 @@ fn free(w: &mut World, id: u32, from: u32, by: u32) {
     w.emit(Event::new(EventKind::ClanFreed, home).civ(from).other(by).clan(id));
     let (old, new) = (w.civs[&from].name.clone(), w.civs[&by].name.clone());
     let at = w.at(home);
-    w.note(id, format!("{new}'s army stands on its home: it leaves {old} and is unaligned; another turn there makes it {new}'s"));
+    w.note(
+        id,
+        format!(
+            "{new}'s army stands on its home: it leaves {old} and is unaligned; another turn there makes it {new}'s"
+        ),
+    );
     w.note(from, format!("clan {id} at {at} left it: {new}'s army stands on its home"));
     w.note(by, format!("its army freed clan {id} of {old} at {at}: another turn there makes it its own"));
 }

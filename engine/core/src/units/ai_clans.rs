@@ -47,7 +47,14 @@ fn defence(w: &World, civ: u32, tile: usize) -> f64 {
 /// The clan home army `id` of `civ` would go to stand on, of `strength` in attack: within
 /// `PLAN.clan_march` turns' walk of a store (`clan_reach`; anywhere it can walk when it is a `party`), weighed by worth over the steps there plus one; `None` when no home is worth it. Its
 /// own tile counts while it still acts on a clan there, so the army stays.
-pub(super) fn clan_home(w: &World, civ: u32, id: u32, strength: f64, party: bool, paths: &mut Paths) -> Option<ClanHome> {
+pub(super) fn clan_home(
+    w: &World,
+    civ: u32,
+    id: u32,
+    strength: f64,
+    party: bool,
+    paths: &mut Paths,
+) -> Option<ClanHome> {
     let from = w.units.get(&id)?.home;
     let at = standing(w);
     // Where its other armies stand or march: those homes are seen to.
@@ -105,9 +112,6 @@ pub(super) fn wants_band(w: &World, civ: u32) -> bool {
         .flat_map(|u| std::iter::once(u.home).chain(u.dest()))
         .collect();
     w.clans.values().any(|k| {
-        k.civ != Some(civ)
-            && !taken.contains(&k.home)
-            && reach.contains_key(&k.home)
-            && defence(w, civ, k.home) <= EPS
+        k.civ != Some(civ) && !taken.contains(&k.home) && reach.contains_key(&k.home) && defence(w, civ, k.home) <= EPS
     })
 }

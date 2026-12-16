@@ -81,18 +81,12 @@ pub(crate) fn print_text(r: &Report) {
             m.no_claims.doubt.spread_200.unwrap_or(0.0),
         );
         if let Some(gains) = &m.solo {
-            let parts: Vec<String> = gains
-                .iter()
-                .map(|g| format!("civ {} {:+.4}", g.civ, g.gain))
-                .collect();
+            let parts: Vec<String> = gains.iter().map(|g| format!("civ {} {:+.4}", g.civ, g.gain)).collect();
             println!("        solo: {}", parts.join("; "));
         }
     }
     let t = &r.total;
-    println!(
-        "total standing: top at +200 {:.3}, aligned at +200 {:.3}",
-        t.standing.top_200, t.standing.aligned_200
-    );
+    println!("total standing: top at +200 {:.3}, aligned at +200 {:.3}", t.standing.top_200, t.standing.aligned_200);
     println!(
         "total doubt: lead changes {} on {} maps, spread +100 {:.3} +200 {:.3}, swings {}; no claims: lead changes {} on {} maps",
         t.doubt.lead_changes,

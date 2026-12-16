@@ -212,7 +212,10 @@ impl Event {
             }
             EventKind::ClanFreed => {
                 let by = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());
-                format!("Clan {clan} leaves {}: {by}'s army stands on its home, and another turn there makes it {by}'s", self.civ_name(w))
+                format!(
+                    "Clan {clan} leaves {}: {by}'s army stands on its home, and another turn there makes it {by}'s",
+                    self.civ_name(w)
+                )
             }
             EventKind::ClaimTaken => format!(
                 "{}'s land at {at} is taken by {}'s army: {:.0} tile(s) lost",

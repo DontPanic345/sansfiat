@@ -164,7 +164,10 @@ impl Reach {
         let order = |w: &mut World, order: Order| w.act(Action::Order { civ: me, order });
         if guard.is_none_or(|g| g.2 < crate::data::JUDGE.reach_guard) {
             let into = guard.map(|g| g.0);
-            let _ = order(w, Order::Raise { n: 1, kind: units::UnitKind::Camp, fighter: Default::default(), into, at: None });
+            let _ = order(
+                w,
+                Order::Raise { n: 1, kind: units::UnitKind::Camp, fighter: Default::default(), into, at: None },
+            );
         }
         let runner = camps.iter().find(|c| Some(c.0) != guard.map(|g| g.0)).copied();
         let Some(to) = crate::outlook::clan_to(w, me) else { return };
@@ -177,7 +180,16 @@ impl Reach {
             }
             Some(_) => {}
             None if guard.is_some() => {
-                let _ = order(w, Order::Raise { n: 1, kind: units::UnitKind::Camp, fighter: Default::default(), into: None, at: None });
+                let _ = order(
+                    w,
+                    Order::Raise {
+                        n: 1,
+                        kind: units::UnitKind::Camp,
+                        fighter: Default::default(),
+                        into: None,
+                        at: None,
+                    },
+                );
             }
             None => {}
         }

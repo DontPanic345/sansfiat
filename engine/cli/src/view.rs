@@ -477,7 +477,10 @@ fn legal(w: &World, me: u32) -> String {
                 if let Some(k) = engine::outlook::clan_to(w, me).filter(|k| k.army == Some(id) && !k.here) {
                     if ok(Order::Move { unit: id, to: k.home }) {
                         let what = match k.rival {
-                            Some(o) => format!("frees {}'s clan {} there, and a second turn makes it yours", w.civs[&o].name, k.clan),
+                            Some(o) => format!(
+                                "frees {}'s clan {} there, and a second turn makes it yours",
+                                w.civs[&o].name, k.clan
+                            ),
                             None => format!("makes clan {} yours", k.clan),
                         };
                         out += &format!(
