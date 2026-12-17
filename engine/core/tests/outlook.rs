@@ -7,7 +7,6 @@ mod common;
 use common::*;
 use engine::data::*;
 use engine::outlook;
-use engine::Order;
 
 #[test]
 fn a_clan_in_the_ring_is_the_army_reach_and_a_rivals_takes_two_turns() {

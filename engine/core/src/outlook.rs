@@ -7,7 +7,6 @@
 //! (c) a rival's tile lies inside the civ's ring (`units::ring`: an army's line feeds it there,
 //! whatever its size), so an army that ends its turn on it takes it.
 
-
 use crate::civs;
 use crate::claim;
 use crate::land::steps;
@@ -24,6 +23,8 @@ pub struct ClanTo {
     pub people: f64,
     /// The civ's army nearest the home by steps; `None` when it has no army.
     pub army: Option<u32>,
+    /// Its home is inside the civ's ring: the line feeds an army there; else a party lives off the land.
+    pub fed: bool,
 }
 
 /// The rival tile an army could take (c): a rival capital when one is in reach, else the tile whose
@@ -78,24 +79,35 @@ fn rival_tiles(w: &World, civ: u32) -> Vec<(usize, u32)> {
     civs::alive(w).filter(|o| o.id != civ).flat_map(|o| o.claim.iter().map(move |&t| (t, o.id))).collect()
 }
 
-/// The clan not `civ`'s (b) whose home is inside its ring (`units::ring`, share under one) and that is
-/// no civ's own clan: the smallest share, then the bigger clan, then the lower home.
+/// The clan not `civ`'s (b) an army would win: of the clans no civ's own clan, within `NEAR` steps of
+/// the capital and walkable to, the ones inside its ring (`units::ring`, share under one: its line feeds
+/// an army there) first, then the rest, a party living off the land; each by steps, then the bigger
+/// clan, then the lower home.
 pub fn clan_to(w: &World, civ: u32) -> Option<ClanTo> {
+    const NEAR: i32 = 6;
+    let cap = w.civs.get(&civ)?.capital;
     let ring = units::ring(w, civ);
     let k = w
         .clans
         .values()
         .filter(|k| k.civ != Some(civ) && !civs::is_civ_clan(w, k.id))
-        .filter_map(|k| ring.get(&k.home).filter(|&&s| s < 1.0).map(|&s| (k, s)))
-        .min_by(|a, b| a.1.total_cmp(&b.1).then(b.0.people.total_cmp(&a.0.people)).then(a.0.home.cmp(&b.0.home)))
-        .map(|(k, _)| k)?;
+        .filter(|k| steps(w, cap, k.home) <= NEAR && units::path_between(w, cap, k.home).is_some())
+        .min_by(|a, b| {
+            let line = |k: &crate::clans::Clan| ring.get(&k.home).is_none_or(|&s| s >= 1.0);
+            line(a)
+                .cmp(&line(b))
+                .then(steps(w, cap, a.home).cmp(&steps(w, cap, b.home)))
+                .then(b.people.total_cmp(&a.people))
+                .then(a.home.cmp(&b.home))
+        })?;
     let army = w
         .units
         .values()
         .filter(|u| u.civ == civ && u.kind() == UnitKind::Camp && u.people > 0.0)
         .min_by_key(|u| (steps(w, u.home, k.home), u.id))
         .map(|u| u.id);
-    Some(ClanTo { clan: k.id, home: k.home, rival: k.civ, people: k.people, army })
+    let fed = ring.get(&k.home).is_some_and(|&s| s < 1.0);
+    Some(ClanTo { clan: k.id, home: k.home, rival: k.civ, people: k.people, army, fed })
 }
 
 /// The rival tile an army of `civ`'s could take (c): inside its ring, a rival capital first, else
@@ -156,6 +168,8 @@ pub fn reach_line(w: &World, civ: u32) -> String {
     let mut parts = Vec::new();
     if let Some(k) = &r.clan {
         let turns = if k.rival.is_some() { "two turns there: unaligned, then yours" } else { "one turn there" };
+        let turns =
+            if k.fed { turns.to_string() } else { format!("{turns}; past its line: a small party lives off the land") };
         let whose = k.rival.map_or("an unaligned clan".to_string(), |o| format!("{}'s clan", name(o)));
         parts.push(match k.army {
             Some(id) => format!(

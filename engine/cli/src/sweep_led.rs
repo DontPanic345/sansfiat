@@ -204,17 +204,11 @@ pub(crate) fn print_led(maps: &[MapJudged], t: &TotalLed, floor: Option<f64>) {
                 let run = |r: &LedRun| {
                     format!("{:.3} #{} moves {} {} +{}", r.standing, r.rank, r.rank_changes, r.why, r.turn)
                 };
-                let ai = m
-                    .scores
-                    .standing
-                    .civs
-                    .iter()
-                    .find(|c| c.id == g.civ)
-                    .map_or("-".to_string(), |c| {
-                        let at = |o: &engine::judge::CivStanding| o.at_200.unwrap_or(0.0);
-                        let place = 1 + m.scores.standing.civs.iter().filter(|o| at(o) > at(c)).count();
-                        format!("{:.3} #{place}", at(c))
-                    });
+                let ai = m.scores.standing.civs.iter().find(|c| c.id == g.civ).map_or("-".to_string(), |c| {
+                    let at = |o: &engine::judge::CivStanding| o.at_200.unwrap_or(0.0);
+                    let place = 1 + m.scores.standing.civs.iter().filter(|o| at(o) > at(c)).count();
+                    format!("{:.3} #{place}", at(c))
+                });
                 format!("{name} {} (ai {ai}; idle {}; reach {})", run(&g.auto), run(&g.idle), run(&g.reach))
             })
             .collect();

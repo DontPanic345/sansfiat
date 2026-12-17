@@ -2,7 +2,7 @@
 //! and settlements, and the rivals' settlements. Every number is read off the world.
 
 use engine::market::total;
-use engine::{claim, settle, World};
+use engine::{settle, World};
 
 use crate::view::{tile, tiles};
 
@@ -79,12 +79,7 @@ pub(crate) fn settle_lines(w: &World, me: u32) -> String {
 pub(crate) fn claim_orders(w: &World, me: u32) -> String {
     let c = &w.civs[&me];
     let ids = |list: &[usize]| list.iter().map(|t| t.to_string()).collect::<Vec<_>>().join(",");
-    let homes_held = w.clans.values().any(|k| k.civ == Some(me) && claim::tile_civ(w, k.home) == Some(me));
-    let clans = if homes_held {
-        "; a tile you leave out is dropped, and a clan whose home is on it is no longer yours"
-    } else {
-        "; a tile you leave out is dropped"
-    };
+    let clans = "; a tile you leave out is dropped (land alone makes no clan yours: an army alone on its home does)";
     let out = format!(
         "  {{\"type\":\"claim\",\"tiles\":[{}]}}  sets your land to exactly the tiles you list, with your capital and settlements: these are your {} tiles{clans}\n",
         ids(&c.claim),

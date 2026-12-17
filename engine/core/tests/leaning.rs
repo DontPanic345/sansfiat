@@ -6,7 +6,7 @@ use engine::data::*;
 use engine::events::By;
 use engine::leaning::{align, gift_leaning, lean};
 use engine::markets::trade;
-use engine::{civs, claim, stats, units, Action, Basket, Config, End, EventKind, Order, Phase, World};
+use engine::{civs, stats, units, Action, Basket, Config, End, EventKind, Order, Phase, World};
 
 /// Three civs founded by hand on the big world, in `Phase::Main`; the first civ's id and market.
 /// No clans, so no camp; the first civ's store holds the endowment (20 of good 1).

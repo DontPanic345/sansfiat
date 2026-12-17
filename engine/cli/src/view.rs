@@ -12,6 +12,8 @@ use crate::view_land::{claim_lines, claim_orders, settle_lines};
 
 /// The largest clans the view names.
 const CLANS_NAMED: usize = 5;
+/// The clans not yours it names, nearest first.
+const OTHERS_NAMED: usize = 5;
 /// The unaligned clans in reach it names, the strongest leaning first.
 const REACH_NAMED: usize = 8;
 /// The events about the led civ the feed shows, the newest first.
@@ -144,11 +146,10 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     let mut clans: Vec<&Clan> = w.clans.values().filter(|k| k.civ == Some(me)).collect();
     clans.sort_by(|a, b| b.people.total_cmp(&a.people).then(a.id.cmp(&b.id)));
     let people: f64 = clans.iter().map(|k| k.people).sum();
-    let on_land = clans.iter().filter(|k| claim::tile_civ(w, k.home) == Some(me)).count();
     let levy = clans.iter().filter_map(|k| w.levied.get(&k.id)).fold(0.0, |a, p| a + p);
     let l = engine::settling::living(w, me);
     out += &format!(
-        "clans: {} with {people:.1} people, {on_land} with their home on your land (a home on your land makes a clan yours); they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
+        "clans: {} with {people:.1} people (an army of yours alone on a clan's home makes it yours; a clan stays yours after it leaves); they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
         clans.len(),
         l.gathering,
         l.farming,
@@ -174,7 +175,8 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     }
 
     out += &town_lines(w, me);
-    out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}, or at once when your claim covers their home; a gift reaches only those that trade there):\n", LEANING.join);
+    out += &others_lines(w, me);
+    out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}; a gift reaches only those that trade there):\n", LEANING.join);
     let reach = w.markets.get(&c.market).map(|m| markets::in_reach(w, m.tile).0).unwrap_or_default();
     let mut loose: Vec<(f64, u32)> = reach
         .iter()
@@ -249,6 +251,31 @@ fn draws_on(w: &World, u: &Unit) -> String {
         }
         None => "draws on no store".to_string(),
     }
+}
+
+/// The clans not yours, nearest your capital first: each one's civ, or unaligned. A rival's clan your army made
+/// unaligned this turn says that one more turn there makes it yours.
+fn others_lines(w: &World, me: u32) -> String {
+    let cap = w.civs[&me].capital;
+    let mut others: Vec<&Clan> = w.clans.values().filter(|k| k.civ != Some(me)).collect();
+    others.sort_by_key(|k| (engine::land::steps(w, cap, k.home), k.id));
+    let mut out = format!("clans not yours, nearest your capital first ({} in all):\n", others.len());
+    for k in others.iter().take(OTHERS_NAMED) {
+        let whose = match (k.civ, k.freed) {
+            (Some(c), _) => {
+                format!("civ {c}'s: an army of yours alone on its home makes it unaligned, and the next turn yours")
+            }
+            (None, Some((by, turn))) if turn + 1 >= w.turn && by == me => {
+                "unaligned, made so by your army: one more turn there makes it yours".to_string()
+            }
+            (None, Some((by, turn))) if turn + 1 >= w.turn => {
+                format!("unaligned, made so by civ {by}'s army this turn")
+            }
+            (None, _) => "unaligned: an army of yours alone on its home makes it yours".to_string(),
+        };
+        out += &format!("  clan {} at {}: {:.1} people, {whose}\n", k.id, tile(w, k.home), k.people);
+    }
+    out
 }
 
 /// The map's sources of salt and obsidian, good by good: each source's tile and who gathers it, and

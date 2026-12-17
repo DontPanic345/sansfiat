@@ -1,0 +1,9 @@
+[
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "A cold read of the whole piece: checks.md line by line against the code, align.mjs and the stage tests rerun, and the sweep's led rows read once. Opus medium, the ladder's review rung."
+  }
+]

@@ -67,3 +67,4 @@ player has, shows what changed and why, and stays out of the map's way.
 6. Close in, a clan is drawn as it lives: a tent while it gathers, a hearth once settled, walkers the turn it comes to its home, its cloth in its civ's colour (pale for a clan of no civ) and an unaligned clan's leaning a disc on the ground under it; zoomed out to where the tents would crowd, it keeps its circle. The model's states are what the map tells apart, and no more. (#444)
 
 ---
+7. A clan's panel names its civ and why (an army won it, or no civ's); a rival's clan that a warrior of the led civ made unaligned this turn says that one more turn makes it yours, and `game.inspect` gives its civ and the civ that freed it. The text view lists the clans not yours with the same words. (#702)
