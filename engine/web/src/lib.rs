@@ -200,9 +200,8 @@ impl Sim {
                     "given": c.given,
                     "joined": c.joined,
                     "gifted": c.gifted,
-                    "standing": part.clans + part.land,
+                    "standing": part.clans,
                     "standing_clans": part.clans,
-                    "standing_land": part.land,
                     "pressed": c.pressed,
                     "besieged": c.besieged,
                     "fallen": c.fallen,
@@ -309,6 +308,8 @@ impl Sim {
                 row["plots"] = serde_json::to_value(fields::plots(w, k)).unwrap();
                 row["levied"] = w.levied.get(&k.id).copied().into();
                 row["land"] = engine::claim::tile_civ(w, k.home).into();
+                row["freed_by"] = k.freed.filter(|_| k.civ.is_none()).map(|f| f.0).into();
+                row["freed_now"] = k.freed.is_some_and(|f| k.civ.is_none() && f.1 + 1 >= w.turn).into();
                 (k.id, row)
             })
             .collect();

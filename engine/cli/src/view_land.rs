@@ -90,19 +90,5 @@ pub(crate) fn claim_orders(w: &World, me: u32) -> String {
         ids(&c.claim),
         c.claim.len()
     );
-    if let Some(to) = outlook::reach(w, me).claim {
-        let mut all = c.claim.clone();
-        all.extend(&to.tiles);
-        all.sort_unstable();
-        all.dedup();
-        let (n, unit) = if to.tiles.len() == 1 { (1, "tile") } else { (to.tiles.len(), "tiles") };
-        let more = if to.clans > 1 { format!(" and {} more", to.clans - 1) } else { String::new() };
-        out += &format!(
-            "  {{\"type\":\"claim\",\"tiles\":[{}]}}  the claim in reach: adds {n} {unit}, {}, and brings clan {}{more}\n",
-            ids(&all),
-            tiles(w, &to.tiles),
-            to.clan
-        );
-    }
     out
 }

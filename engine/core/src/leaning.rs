@@ -1,5 +1,5 @@
-//! Whose a clan is. A clan whose home is on a civ's land is that civ's (`land`). A clan whose home
-//! is on nobody's land leans: a civ gives food to the clans at its market and trades there, each
+//! Whose a clan is. An army alone on a clan's home makes it the army's civ's, or a rival's unaligned
+//! (`align`). An unaligned clan leans: a civ gives food to the clans at its market and trades there, each
 //! clan leans towards the civ for it (`give`, and `markets::trade` for trade), and the `lean` step
 //! fades every leaning and joins a clan to the civ it leans to most once that reaches
 //! `LEANING.join`.
@@ -7,7 +7,6 @@
 use std::collections::BTreeMap;
 
 use crate::civs;
-use crate::claim;
 use crate::data::*;
 use crate::events::{By, Event, EventKind};
 use crate::market::{take, Basket};
@@ -79,6 +78,7 @@ fn come(w: &mut World, id: u32, to: u32, by: By, quiet: bool) {
     c.leaning = BTreeMap::from([(to, LEANING.join)]);
     c.gifts.clear();
     c.drawn = 0;
+    c.freed = None;
     let new = w.civs[&to].name.clone();
     let why = by.words(&new);
     if quiet {
@@ -102,29 +102,54 @@ fn come(w: &mut World, id: u32, to: u32, by: By, quiet: bool) {
     }
 }
 
-/// Every clan whose home is on a civ's land is that civ's: an unaligned one joins it and a rival's
-/// leaves for it (`come`, by land), all but a civ's own clan. A clan already the civ's keeps its
-/// leaning to it at `LEANING.join` or above and is drawn nowhere. Run by the `lean` step and
-/// wherever a claim changes, so a clan changes civ with its tile.
-pub fn land(w: &mut World, quiet: bool) {
+/// The `align` step, after `claim`. A civ's army on a clan's home tile, with no army of another civ
+/// there, acts on every clan living there at the end of the turn: an unaligned clan becomes the
+/// civ's (`come`, by army), a rival's becomes unaligned (`freed` says who and when), and the civ's
+/// own stay as they are. A civ's own clan (the capital's) is never acted on: its fall is the
+/// capital's. Only the army's own tile counts, and a scout aligns nobody. Nothing before `Phase::Main`.
+pub fn align(w: &mut World) {
+    if !w.phase.playing() {
+        return;
+    }
+    // The one civ whose armies stand on each tile, the tiles two civs stand on left out.
+    let mut alone: BTreeMap<usize, Option<u32>> = BTreeMap::new();
+    for u in w.units.values().filter(|u| u.camp().is_some()) {
+        let e = alone.entry(u.tile()).or_insert(Some(u.civ));
+        if *e != Some(u.civ) {
+            *e = None;
+        }
+    }
     let ids: Vec<u32> = w.clans.keys().copied().collect();
     for id in ids {
-        let Some(civ) = claim::tile_civ(w, w.clans[&id].home) else { continue };
-        if w.clans[&id].civ == Some(civ) {
-            let c = w.clans.get_mut(&id).unwrap();
-            let l = c.leaning.entry(civ).or_insert(0.0);
-            *l = l.max(LEANING.join);
-            c.drawn = 0;
-        } else if !civs::is_civ_clan(w, id) {
-            come(w, id, civ, By::Land, quiet);
+        let (home, own) = (w.clans[&id].home, w.clans[&id].civ);
+        let Some(&Some(civ)) = alone.get(&home) else { continue };
+        if own == Some(civ) || civs::is_civ_clan(w, id) || w.civs.get(&civ).is_none_or(|c| c.is_out()) {
+            continue;
+        }
+        match own {
+            None => come(w, id, civ, By::Army, false),
+            Some(from) => {
+                let turn = w.turn;
+                let c = w.clans.get_mut(&id).unwrap();
+                c.civ = None;
+                c.leaning.clear();
+                c.gifts.clear();
+                c.drawn = 0;
+                c.freed = Some((civ, turn));
+                let (old, new) = (w.civs[&from].name.clone(), w.civs[&civ].name.clone());
+                w.emit(Event::new(EventKind::ClanFreed, home).civ(from).other(civ).clan(id));
+                w.note(id, format!("{new}'s army stood on its home: it left {old} and is unaligned"));
+                w.note(from, format!("clan {id} was made unaligned by {new}'s army"));
+                w.note(civ, format!("its army made clan {id} of {old} unaligned: one more turn there wins it"));
+            }
         }
     }
 }
 
 /// The `lean` step, after `people`. Every clan's leanings fade by `LEANING.fade` and any under
-/// `LEANING.floor` go. Clans on a civ's land are that civ's (`land`). Then, in id order, an
+/// `LEANING.floor` go. Then, in id order, an
 /// unaligned clan whose strongest leaning (ties to the lower civ) is at least `LEANING.join` joins
-/// that civ. Then a civ's clan whose home is off its civ's land, drawn to a rival for `leave_run`
+/// that civ. Then a civ's clan drawn to a rival for `leave_run`
 /// turns, leaves for it (`leave`). Nothing before `Phase::Main`.
 pub fn lean(w: &mut World) {
     if !w.phase.playing() {
@@ -140,7 +165,6 @@ pub fn lean(w: &mut World) {
         let leaning = &c.leaning;
         c.gifts.retain(|k, _| leaning.contains_key(k));
     }
-    land(w, false);
     for &id in &ids {
         let c = &w.clans[&id];
         if c.civ.is_some() {
@@ -156,7 +180,7 @@ pub fn lean(w: &mut World) {
     }
     for &id in &ids {
         let Some(own) = w.clans[&id].civ else { continue };
-        if civs::is_civ_clan(w, id) || claim::tile_civ(w, w.clans[&id].home) == Some(own) {
+        if civs::is_civ_clan(w, id) {
             continue;
         }
         let c = &w.clans[&id];
@@ -179,14 +203,14 @@ pub fn lean(w: &mut World) {
 }
 
 /// Clan `id` leaves its civ for `to`, which it leans to, and so does each living daughter still of
-/// its old civ whose home is off that civ's land (`come`).
+/// its old civ (`come`).
 fn leave(w: &mut World, id: u32, to: u32) {
     let from = w.clans[&id].civ.expect("a clan that leaves belongs to a civ");
     let by = won_by(w, id, to);
     let daughters: Vec<u32> = w
         .clans
         .values()
-        .filter(|d| d.parent == Some(id) && d.civ == Some(from) && claim::tile_civ(w, d.home) != Some(from))
+        .filter(|d| d.parent == Some(id) && d.civ == Some(from))
         .map(|d| d.id)
         .collect();
     for clan in std::iter::once(id).chain(daughters) {

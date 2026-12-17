@@ -76,8 +76,7 @@ pub(crate) fn print_text(r: &Report) {
         );
         let claimed = civ_means(&l.civs_200);
         println!(
-            "        claims: on land at +200 {:.3}; per civ at +200 claimed {claimed:.1}; no claims: lead changes {}, spread +200 {:.3}",
-            s.standing.on_land_200.unwrap_or(0.0),
+            "        claims: per civ at +200 claimed {claimed:.1}; no claims: lead changes {}, spread +200 {:.3}",
             m.no_claims.doubt.lead_changes,
             m.no_claims.doubt.spread_200.unwrap_or(0.0),
         );
@@ -91,8 +90,8 @@ pub(crate) fn print_text(r: &Report) {
     }
     let t = &r.total;
     println!(
-        "total standing: top at +200 {:.3}, aligned at +200 {:.3}, on land at +200 {:.3}",
-        t.standing.top_200, t.standing.aligned_200, t.standing.on_land_200
+        "total standing: top at +200 {:.3}, aligned at +200 {:.3}",
+        t.standing.top_200, t.standing.aligned_200
     );
     println!(
         "total doubt: lead changes {} on {} maps, spread +100 {:.3} +200 {:.3}, swings {}; no claims: lead changes {} on {} maps",

@@ -401,14 +401,12 @@ impl Watch {
                                 at_100: at(100).and_then(|m| m.get(&id).copied()),
                                 at_200: at(200).and_then(|m| m.get(&id).copied()),
                                 clans_200: parts.and_then(|p| p.get(&id)).map(|p| p.clans),
-                                land_200: parts.and_then(|p| p.get(&id)).map(|p| p.land),
                             })
                             .collect()
                     })
                     .unwrap_or_default(),
                 top_200: top(200),
                 aligned_200: share(200),
-                on_land_200: parts.map(|p| p.values().map(|p| p.land).sum()),
             },
             doubt: DoubtScores {
                 lead_changes: self.lead_changes,
