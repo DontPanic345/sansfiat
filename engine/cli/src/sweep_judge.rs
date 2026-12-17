@@ -154,7 +154,7 @@ fn at_200(s: &Scores, civ: u32) -> (f64, f64, f64) {
         .civs
         .iter()
         .find(|c| c.id == civ)
-        .map_or((0.0, 0.0, 0.0), |c| (c.at_200.unwrap_or(0.0), c.clans_200.unwrap_or(0.0), c.land_200.unwrap_or(0.0)))
+        .map_or((0.0, 0.0, 0.0), |c| (c.at_200.unwrap_or(0.0), c.clans_200.unwrap_or(0.0), 0.0))
 }
 
 /// Judges one map: the army run twice (their digests must agree), the `--no-army` control, the
@@ -292,7 +292,6 @@ fn total(maps: &[MapJudged], panics: usize) -> Total {
         standing: TotalStanding {
             top_200: mean(&at(|m| m.scores.standing.top_200)),
             aligned_200: mean(&at(|m| m.scores.standing.aligned_200)),
-            on_land_200: mean(&at(|m| m.scores.standing.on_land_200)),
         },
         doubt: TotalDoubt {
             lead_changes: maps.iter().map(|m| m.scores.doubt.lead_changes).sum(),

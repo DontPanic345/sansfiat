@@ -124,6 +124,35 @@ impl Lead {
     }
 }
 
+/// The Reach player: a led civ that does what its reach line says and nothing else. Each turn it
+/// marches its army to the home of the nearest clan not its own that the line names (a rival's takes
+/// two turns standing there), and raises its first army when it has none. The judge leads each civ
+/// with it as a control beside the planner and idle.
+pub struct Reach;
+
+impl Reach {
+    /// Gives the led civ's orders for the current turn, then leaves the turn to the caller. Nothing
+    /// before the pick, when watching, or after the end.
+    pub fn orders(w: &mut World) {
+        let (Phase::Main, Some(me)) = (w.phase, w.player) else { return };
+        let order = |order: Order| Action::Order { civ: me, order };
+        let Some(army) = units::camp(w, me).map(|u| (u.id, u.home, u.dest())) else {
+            let _ = w.act(order(Order::Raise {
+                n: UNIT.first,
+                kind: units::UnitKind::Camp,
+                fighter: Fighter::Warriors,
+                into: None,
+                at: None,
+            }));
+            return;
+        };
+        let Some(to) = crate::outlook::clan_to(w, me) else { return };
+        if army.1 != to.home && army.2 != Some(to.home) {
+            let _ = w.act(order(Order::Move { unit: army.0, to: to.home }));
+        }
+    }
+}
+
 /// The automatic player: a led civ played by the planner (`units::plan`), every decision given
 /// through `World::act` as a player's is, so it is logged and a save of its game replays. The judge
 /// leads each civ with it beside the idle control.

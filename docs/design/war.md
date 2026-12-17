@@ -91,3 +91,4 @@ There's no need. The army eats its pack, goes hungry, and surrenders.
 ---
 
 14. A scout on a tile a rival's zone took this turn walks out if a turn's walk over that turn's tiles clears the zone; otherwise it stays until the zone lifts or the army leaves, and a scout off the zone can't walk into it. This replaces 13's "can't leave" for a scout the zone caught, so a zone painted over a passing scout doesn't trap it. (#546)
+15. Standing counts the people of a civ's aligned clans and of its units; an unaligned clan counts for nobody, on a civ's land or off it. This replaces 4. A civ whose army stands alone on a clan's home wins it (`clans.md` 7). (#702)

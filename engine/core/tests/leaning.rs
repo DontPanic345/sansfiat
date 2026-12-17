@@ -4,9 +4,9 @@ use common::*;
 use engine::clans::eat;
 use engine::data::*;
 use engine::events::By;
-use engine::leaning::{gift_leaning, lean};
+use engine::leaning::{align, gift_leaning, lean};
 use engine::markets::trade;
-use engine::{civs, claim, stats, units, Action, Basket, Config, End, EventKind, Order, Phase, World};
+use engine::{civs, stats, units, Action, Basket, Config, End, EventKind, Order, Phase, World};
 
 /// Three civs founded by hand on the big world, in `Phase::Main`; the first civ's id and market.
 /// No clans, so no camp; the first civ's store holds the endowment (20 of good 1).
@@ -385,104 +385,94 @@ fn a_small_seed_runs_a_hundred_turns_past_the_pick_with_leanings_rising_and_a_fo
 }
 
 #[test]
-fn a_home_on_a_civs_land_makes_the_clan_that_civs_the_same_turn() {
-    let (mut w, civ, _) = scene();
-    let (on, off) = (at_big(-5, 1), at_big(-4, 2));
-    hold_land(&mut w, civ, &[on]);
-    let a = put(&mut w, &[on], 6.0);
-    let b = put(&mut w, &[off], 6.0);
-    lean(&mut w);
-    assert_eq!(w.clans[&a].civ, Some(civ), "on its land: the civ's, with no leaning to wait for");
-    assert_eq!(w.clans[&a].leaning.get(&civ), Some(&LEANING.join));
-    assert_eq!(w.clans[&b].civ, None, "off its land: unaligned, and leaning to nobody");
-    assert!(w.clans[&b].leaning.is_empty());
-    let joined: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClanJoined).collect();
-    assert_eq!(joined.len(), 1);
-    assert_eq!((joined[0].clan, joined[0].civ, joined[0].by), (Some(a), Some(civ), Some(By::Land)));
-    let name = w.civs[&civ].name.clone();
-    assert_eq!(joined[0].text(&w), format!("Clan {a} joins {name}: its home is on {name}'s land"));
-    assert_eq!(w.civs[&civ].joined, 1);
-}
-
-#[test]
-fn a_claim_order_over_a_clans_home_makes_it_the_civs_at_once_and_it_pays_the_levy() {
+fn an_army_alone_on_an_unaligned_clans_home_makes_it_the_armys_civs_and_it_stays_after_the_army_leaves() {
     let (mut w, ids, _) = led();
     let red = ids[0];
-    let (cap, mid) = (w.civs[&red].capital, w.civs[&red].market);
-    let home = at_big(-3, 0);
-    let k = visitor(&mut w, mid, home, 6.0, [4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]);
-    let before = stats::standing(&w)[&red];
-    w.civs.get_mut(&red).unwrap().store = [0.0; N];
-    civs::levy(&mut w, mid);
-    assert_eq!(w.clans[&k].basket[0], 4.0, "an unaligned clan off the land pays nothing");
-    w.act(led_order(&w, Order::Claim { tiles: vec![cap, at_big(-4, 0), home] })).unwrap();
-    assert_eq!(w.clans[&k].civ, Some(red), "the order alone makes it Red's");
-    assert!(
-        stats::standing(&w)[&red] > before,
-        "and it counts to Red's Standing: {} from {before}, claim {:?}",
-        stats::standing(&w)[&red],
-        w.civs[&red].claim
-    );
-    civs::levy(&mut w, mid);
-    assert!((w.clans[&k].basket[0] - 4.0 * (1.0 - CIV.levy)).abs() < 1e-9, "it pays the levy");
-    assert!(units::givers(&w, red).contains(&k), "and Red can raise from it");
-}
-
-#[test]
-fn a_clan_whose_home_tile_is_taken_changes_civ_with_the_tile() {
-    let (mut w, ids, _) = led();
-    let (red, blue) = (ids[0], ids[1]);
-    hold_land(&mut w, blue, &(-2..=4).map(|q| at_big(q, 0)).collect::<Vec<_>>());
-    w.order(red, Order::Claim { tiles: vec![at_big(-4, 0), at_big(-3, 0)] }).unwrap();
-    let k = put(&mut w, &[at_big(-3, 0)], 6.0);
-    lean(&mut w);
-    assert_eq!(w.clans[&k].civ, Some(red));
-    put_camp(&mut w, blue, at_big(-3, 0));
-    w.events.clear();
-    claim::step(&mut w);
-    assert_eq!(claim::tile_civ(&w, at_big(-3, 0)), Some(blue), "the tile joins Blue's land");
-    assert_eq!(w.clans[&k].civ, Some(blue), "and the clan is Blue's with it");
-    let left: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClanLeft).collect();
-    assert_eq!(left.len(), 1);
-    assert_eq!((left[0].civ, left[0].other, left[0].by), (Some(red), Some(blue), Some(By::Land)));
-    let (old, new) = (w.civs[&red].name.clone(), w.civs[&blue].name.clone());
-    assert_eq!(left[0].text(&w), format!("Clan {k} leaves {old} for {new}: its home is on {new}'s land"));
-}
-
-#[test]
-fn a_clan_on_its_civs_land_never_leaves_and_one_whose_tile_is_nobodys_stays_until_it_leans_elsewhere() {
-    let (mut w, ids, _) = led();
-    let (red, blue) = (ids[0], ids[1]);
-    let cap = w.civs[&red].capital;
     let home = at_big(-4, 0);
-    w.order(red, Order::Claim { tiles: vec![home] }).unwrap();
     let k = put(&mut w, &[home], 6.0);
+    // Claiming the land alone makes it nobody's.
+    hold_land(&mut w, red, &[home]);
     lean(&mut w);
-    assert_eq!(w.clans[&k].civ, Some(red));
-    // Drawn hard to Blue, on Red's land: it stays.
-    for _ in 0..(LEANING.leave_run * 2) {
-        w.clans.get_mut(&k).unwrap().leaning.insert(blue, 5.0);
-        lean(&mut w);
-    }
-    assert_eq!((w.clans[&k].civ, w.clans[&k].drawn), (Some(red), 0), "its home is on Red's land");
-    // Red drops the tile: the clan is still Red's.
-    w.clans.get_mut(&k).unwrap().leaning.remove(&blue);
-    w.order(red, Order::Claim { tiles: vec![cap] }).unwrap();
-    lean(&mut w);
-    assert_eq!(w.clans[&k].civ, Some(red), "off the land it stays until it leans elsewhere");
-    // Blue's gifts draw it: after `leave_run` turns it leaves, won by gifts.
+    align(&mut w);
+    assert_eq!(w.clans[&k].civ, None, "land alone makes a clan nobody's");
+    put_camp(&mut w, red, home);
     w.events.clear();
-    for _ in 0..LEANING.leave_run {
-        let c = w.clans.get_mut(&k).unwrap();
-        c.leaning.insert(blue, 5.0);
-        c.gifts.insert(blue, 4.0);
-        lean(&mut w);
+    align(&mut w);
+    assert_eq!(w.clans[&k].civ, Some(red), "the army's civ wins it");
+    let joined: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClanJoined).collect();
+    assert_eq!((joined[0].clan, joined[0].civ, joined[0].by), (Some(k), Some(red), Some(By::Army)));
+    assert_eq!(w.civs[&red].joined, 1);
+    let cap_red = w.civs[&red].capital;
+    put_camp(&mut w, red, cap_red);
+    w.order(red, Order::Claim { tiles: vec![w.civs[&red].capital] }).unwrap();
+    align(&mut w);
+    lean(&mut w);
+    assert_eq!(w.clans[&k].civ, Some(red), "it stays Red's after the army and the land are gone");
+}
+
+#[test]
+fn an_army_alone_on_a_rivals_clan_makes_it_unaligned_and_the_second_turn_its_own() {
+    let (mut w, ids, _) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    let home = at_big(-4, 0);
+    let k = put(&mut w, &[home], 6.0);
+    w.clans.get_mut(&k).unwrap().civ = Some(blue);
+    put_camp(&mut w, red, home);
+    w.turn = 5;
+    w.events.clear();
+    align(&mut w);
+    assert_eq!(w.clans[&k].civ, None, "the first turn: unaligned");
+    assert_eq!(w.clans[&k].freed, Some((red, 5)));
+    assert!(w.events.iter().any(|e| e.kind == EventKind::ClanFreed && e.clan == Some(k)));
+    align(&mut w);
+    assert_eq!(w.clans[&k].civ, Some(red), "the second turn: Red's");
+    assert_eq!(w.clans[&k].freed, None);
+    // An army of the clan's own civ leaves it as it is.
+    put_camp(&mut w, blue, home);
+    let cap_red = w.civs[&red].capital;
+    put_camp(&mut w, red, cap_red);
+    align(&mut w);
+    assert_eq!(w.clans[&k].civ, None, "Blue's army on Red's clan frees it");
+}
+
+#[test]
+fn a_tile_two_civs_armies_stand_on_and_a_scout_align_nobody_and_a_civs_own_clan_is_never_acted_on() {
+    let (mut w, ids, _) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    let home = at_big(-4, 0);
+    let k = put(&mut w, &[home], 6.0);
+    put_camp(&mut w, red, home);
+    put_camp(&mut w, blue, home);
+    align(&mut w);
+    assert_eq!(w.clans[&k].civ, None, "two civs' armies align nobody");
+    let cap_blue = w.civs[&blue].capital;
+    put_camp(&mut w, blue, cap_blue);
+    let cap_red = w.civs[&red].capital;
+    put_camp(&mut w, red, cap_red);
+    if let Some(sc) = units::scout(&w, red).map(|u| u.id) {
+        w.units.get_mut(&sc).unwrap().actor.home = home;
+        align(&mut w);
+        assert_eq!(w.clans[&k].civ, None, "a scout aligns nobody");
     }
-    assert_eq!(w.clans[&k].civ, Some(blue));
-    let left: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClanLeft).collect();
-    assert_eq!(left[0].by, Some(By::Gift));
-    let (old, new) = (w.civs[&red].name.clone(), w.civs[&blue].name.clone());
-    assert_eq!(left[0].text(&w), format!("Clan {k} leaves {old} for {new}: won by {new}'s gifts"));
+    let own = w.civs[&blue].clan;
+    let at = w.clans[&own].home;
+    put_camp(&mut w, red, at);
+    align(&mut w);
+    assert_eq!(w.clans[&own].civ, Some(blue), "a capital's clan falls only with the capital");
+}
+
+#[test]
+fn standing_counts_aligned_clans_and_units_not_land() {
+    let (mut w, ids, _) = led();
+    let red = ids[0];
+    let home = at_big(-4, 0);
+    let k = put(&mut w, &[home], 6.0);
+    hold_land(&mut w, red, &[home]);
+    let before = stats::standing(&w)[&red];
+    w.clans.get_mut(&k).unwrap().civ = Some(red);
+    assert!(stats::standing(&w)[&red] > before, "an aligned clan counts");
+    w.clans.get_mut(&k).unwrap().civ = None;
+    assert!((stats::standing(&w)[&red] - before).abs() < 1e-12, "an unaligned clan on the land counts for nobody");
 }
 
 #[test]

@@ -40,6 +40,8 @@ const NAMES = [
   'siege-and-fall',
   'army-takes-and-cuts-a-claim',
   'settlement-founded-and-fed',
+  'army-wins-a-clan',
+  'land-and-company-align-nobody',
   'line-finds-another-store',
 ];
 const TEST = 'ring-starves-an-army';
@@ -51,7 +53,7 @@ try {
   // Start's Tests button opens the list.
   await page.button('Tests');
   await page.until("document.body.dataset.screen === 'tests'");
-  need((await page.eval('game.tests().map((t) => t.name)')).join() === NAMES.join(), 'the list holds the eleven tests in order');
+  need((await page.eval('game.tests().map((t) => t.name)')).join() === NAMES.join(), 'the list holds the thirteen tests in order');
 
   // ?tests&pace: the list, and the pace a played turn takes (20 ms, so a whole test plays in seconds).
   await page.goto('?tests&pace=20');

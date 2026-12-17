@@ -83,3 +83,4 @@ domestication.
 6. How many starve is a consequence of growth, not a score. A world where everyone is fed is not this game: hunger is what makes land, stores and walks matter. No test bounds it and no rule is tuned to lower it; health asks only that no clan starves for a reason the rules don't intend. (#156, M4 retro)
 
 ---
+7. Standing has no land part: it is the people of a civ's aligned clans and units over everyone's; an unaligned clan on its land counts for nobody. (#702)

@@ -137,3 +137,4 @@ kept unless this file changes them.
 6. Crowding kills: each turn a clan loses a share of its people that rises with the square of the people on its home tile past one clan's size. A lone clan loses none. A death from crowding is not starving, and the judge counts it on its own. (#426)
 
 ---
+7. An army that ends its turn alone on a clan's home (no army of another civ there; a scout never) acts on every clan living there: an unaligned clan becomes its civ's, a rival's becomes unaligned and, with the army still there a turn later, its civ's. A clan stays aligned after the army leaves; its civ's own clan is never acted on (its fall is the capital's). This replaces 2 and war.md Decided 4: land no longer makes a clan anyone's, and a civ's clan no longer leaves by leaning only when off its land. (#702)

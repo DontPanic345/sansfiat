@@ -442,8 +442,12 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
 
     // 2. Hold the land: the nearest rival army on the claim, beside it or beside the capital.
     let claim = &w.civs[&civ].claim;
-    let on_land =
-        |t: usize| claim.binary_search(&t).is_ok() || neighbours(w, t).any(|n| claim.binary_search(&n).is_ok());
+    let mine: Vec<usize> = w.clans.values().filter(|k| k.civ == Some(civ)).map(|k| k.home).collect();
+    let on_land = |t: usize| {
+        claim.binary_search(&t).is_ok()
+            || neighbours(w, t).any(|n| claim.binary_search(&n).is_ok())
+            || mine.contains(&t)
+    };
     let threat = w
         .units
         .values()
@@ -490,6 +494,21 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         return go(w, give, home, "it no longer outweighs the capital: it pulls back".to_string());
     }
 
+    // 3b. Win a clan: stand on its home.
+    if let Some((t, rival)) = clan_target(w, civ, id, strength, party, paths) {
+        if !packed && home_ground && dest != Some(t) && here != t {
+            return fill(w, give);
+        }
+        let why = match rival {
+            Some(o) => format!("marches to {} to win clan of {}: two turns there", w.at(t), w.civs[&o].name),
+            None => format!("marches to {} to win an unaligned clan", w.at(t)),
+        };
+        return go(w, give, t, why);
+    }
+    if let Some(t) = standing_on_clan(w, civ, here, dest) {
+        return go(w, give, t, "stands on the clan it is winning".to_string());
+    }
+
     // 4. Hurt the nearest rival.
     if people + EPS >= PLAN.raid {
         let abroad: Vec<u32> = w
@@ -522,6 +541,57 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
 
     // 5. Its post.
     stand(w, civ, id, paths, give)
+}
+
+/// The home of a clan not `civ`'s that army `id` would win by standing on it, and the rival whose it
+/// is (`None` when unaligned). A clan not a civ's own clan, whose home no army of `civ`'s other than
+/// `id` stands on or marches to and that `id` outweighs by `PLAN.edge`, inside its ring (`PLAN.reach`)
+/// or anywhere it can walk when it is a `party`. Worth: its people, half as much again when a rival's
+/// (it costs the rival the same people, and takes two turns), over its steps off and two; a rival
+/// army already near it halves it. The best of the `PLAN.looks` nearest.
+fn clan_target(
+    w: &World,
+    civ: u32,
+    id: u32,
+    strength: f64,
+    party: bool,
+    paths: &mut Paths,
+) -> Option<(usize, Option<u32>)> {
+    let from = w.units[&id].home;
+    let taken: Vec<usize> = w
+        .units
+        .values()
+        .filter(|o| o.civ == civ && o.id != id && o.camp().is_some())
+        .flat_map(|o| [o.home].into_iter().chain(o.dest()))
+        .collect();
+    let ring = ring(w, civ);
+    let mut homes: Vec<(f64, usize, Option<u32>)> = w
+        .clans
+        .values()
+        .filter(|k| k.civ != Some(civ) && !civs::is_civ_clan(w, k.id) && !taken.contains(&k.home))
+        .filter(|k| TERRAIN[w.tiles[k.home].terrain].land && civs::alive(w).all(|o| o.capital != k.home))
+        .filter(|k| party || ring.get(&k.home).is_some_and(|&share| share <= PLAN.reach))
+        .map(|k| {
+            let swing = if k.civ.is_some() { 1.5 } else { 1.0 };
+            let rival_near =
+                w.units.values().any(|o| o.civ != civ && o.camp().is_some() && steps(w, o.home, k.home) <= 1);
+            let worth = k.people * swing / (steps(w, from, k.home) as f64 + 2.0) / if rival_near { 2.0 } else { 1.0 };
+            (worth, k.home, k.civ)
+        })
+        .collect();
+    homes.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+    homes
+        .into_iter()
+        .take(PLAN.looks)
+        .find(|&(_, t, _)| strength > PLAN.edge * defence_at(w, civ, t) && (t == from || reaches(w, paths, from, t)))
+        .map(|(_, t, o)| (t, o))
+}
+
+/// The tile army `id` stands on or marches to, when it is the home of a clan not `civ`'s: it stays
+/// there, so the clan is won (a rival's clan takes the second turn).
+fn standing_on_clan(w: &World, civ: u32, here: usize, dest: Option<usize>) -> Option<usize> {
+    let t = dest.unwrap_or(here);
+    w.clans.values().any(|k| k.home == t && k.civ != Some(civ) && !civs::is_civ_clan(w, k.id)).then_some(t)
 }
 
 /// The rival land army `id` would take: a tile of a rival's land, not a capital and not the

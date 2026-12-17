@@ -102,7 +102,7 @@ fn a_first_claim_takes_in_the_ring_of_a_clan_near_the_capital() {
 }
 
 #[test]
-fn a_clan_on_the_civs_land_is_its_own_and_pays_the_levy_at_its_market_and_one_off_it_does_not() {
+fn an_aligned_clan_pays_the_levy_at_its_market_and_an_unaligned_one_does_not() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     let mid = w.civs[&red].market;
@@ -115,7 +115,7 @@ fn a_clan_on_the_civs_land_is_its_own_and_pays_the_levy_at_its_market_and_one_of
         c.basket = [1.0; N];
     }
     w.civs.get_mut(&red).unwrap().store = [0.0; N];
-    engine::leaning::land(&mut w, false);
+    w.clans.get_mut(&on).unwrap().civ = Some(red);
     assert_eq!((w.clans[&on].civ, w.clans[&off].civ), (Some(red), None));
     levy(&mut w, mid);
     assert!((total(&w.civs[&red].store) - CIV.levy * 5.0).abs() < 1e-9, "the land's clan paid");
@@ -124,7 +124,7 @@ fn a_clan_on_the_civs_land_is_its_own_and_pays_the_levy_at_its_market_and_one_of
 }
 
 #[test]
-fn raising_an_army_leaves_standing_as_it_was_and_an_unaligned_clan_on_the_land_counts_toward_it() {
+fn raising_an_army_leaves_standing_as_it_was_and_an_unaligned_clan_on_the_land_counts_for_nobody() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     let before = standing(&w)[&red];
@@ -138,7 +138,7 @@ fn raising_an_army_leaves_standing_as_it_was_and_an_unaligned_clan_on_the_land_c
     let (mut mine, mut all) = (0.0, 0.0);
     for c in w.clans.values() {
         all += c.people;
-        if c.civ == Some(red) || (c.civ.is_none() && claim::tile_civ(&w, c.home) == Some(red)) {
+        if c.civ == Some(red) {
             mine += c.people;
         }
     }
@@ -148,7 +148,7 @@ fn raising_an_army_leaves_standing_as_it_was_and_an_unaligned_clan_on_the_land_c
             mine += u.people;
         }
     }
-    assert!((on_land - mine / all).abs() < 1e-12, "the unaligned clan counts: {on_land} vs {}", mine / all);
+    assert!((on_land - mine / all).abs() < 1e-12, "the unaligned clan counts for nobody: {on_land} vs {}", mine / all);
     assert!(w.clans[&k].civ.is_none());
 }
 

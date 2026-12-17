@@ -93,7 +93,6 @@ pub(crate) struct TotalLand {
 pub(crate) struct TotalStanding {
     pub(crate) top_200: f64,
     pub(crate) aligned_200: f64,
-    pub(crate) on_land_200: f64,
 }
 
 #[derive(Clone, Debug, Serialize)]
