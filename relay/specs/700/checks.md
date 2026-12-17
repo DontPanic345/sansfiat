@@ -27,6 +27,9 @@ mine. The AI wins and defends clans the same way.
   3240 on the base, where claims brought clans); `core/tests/planner.rs`.
 - **Met:** the clan's civ changes on the turn the army ends on its home, and the panel and view say
   so; **not met:** the clan stays unaligned, or the panel shows no Next turn line.
+- **build-1:** `page.md`. On small 2, Red's army won unaligned clan 10 on the page (feed, Civ Red,
+  `state.civ` 453; Standing 12.9% → 14.0%). No rival clan came into Red's reach in 34 turns, so the
+  freed state is read on `stand.mjs` (all ok). Control: 17.7% played against 15.7% with no order at 315.
 
 ## AC1
 
@@ -139,6 +142,8 @@ The page and the text view show each clan's civ. A rival's clan that a warrior m
 - **Step:** whole. **Page:** `stand.mjs` (Civ, "None · freed by Red", Next turn; `game.inspect`
   `state.civ` and `state.freed`). **Support:** the text view's "clans your armies can reach" and
   the unaligned list's `whose` words; `sansfiat inspect` prints the same `freed`.
+- **build-1:** `page.md` (clan 10's panel and inspect on small 2, `shots/clan-10-red.png`; the freed
+  panel from `stand.mjs`, `shots/stand-freed.png`).
 
 ## D8
 
@@ -147,3 +152,5 @@ The page and the text view show each clan's civ. A rival's clan that a warrior m
 - **Step:** whole (`script::Reach`, `cli/src/sweep_led.rs`), build-1 runs it. **Support:** the led
   games' rows read `Red 0.xxx #r … (AI 0.xxx #r, idle …, reach …)` and a `controls:` total line;
   build-1's `sweep.md`.
+- **build-1:** `sweep.md`. Every led row reads planner, AI, idle and reach, followed by the `controls:` line
+  (AI 0.1403, Reach 0.1110; the planner above them in 12 and 16 of 21). Health: panics 0, mismatches 0.
