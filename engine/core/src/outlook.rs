@@ -7,12 +7,10 @@
 //! (c) a rival's tile lies inside the civ's ring (`units::ring`: an army's line feeds it there,
 //! whatever its size), so an army that ends its turn on it takes it.
 
-use std::collections::VecDeque;
 
 use crate::civs;
 use crate::claim;
-use crate::data::*;
-use crate::land::{neighbours, steps};
+use crate::land::steps;
 use crate::units::{self, UnitKind};
 use crate::world::World;
 

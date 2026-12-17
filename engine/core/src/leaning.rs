@@ -207,12 +207,8 @@ pub fn lean(w: &mut World) {
 fn leave(w: &mut World, id: u32, to: u32) {
     let from = w.clans[&id].civ.expect("a clan that leaves belongs to a civ");
     let by = won_by(w, id, to);
-    let daughters: Vec<u32> = w
-        .clans
-        .values()
-        .filter(|d| d.parent == Some(id) && d.civ == Some(from))
-        .map(|d| d.id)
-        .collect();
+    let daughters: Vec<u32> =
+        w.clans.values().filter(|d| d.parent == Some(id) && d.civ == Some(from)).map(|d| d.id).collect();
     for clan in std::iter::once(id).chain(daughters) {
         come(w, clan, to, by, false);
     }

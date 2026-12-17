@@ -89,10 +89,7 @@ pub(crate) fn print_text(r: &Report) {
         }
     }
     let t = &r.total;
-    println!(
-        "total standing: top at +200 {:.3}, aligned at +200 {:.3}",
-        t.standing.top_200, t.standing.aligned_200
-    );
+    println!("total standing: top at +200 {:.3}, aligned at +200 {:.3}", t.standing.top_200, t.standing.aligned_200);
     println!(
         "total doubt: lead changes {} on {} maps, spread +100 {:.3} +200 {:.3}, swings {}; no claims: lead changes {} on {} maps",
         t.doubt.lead_changes,

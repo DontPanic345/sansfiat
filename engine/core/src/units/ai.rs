@@ -573,7 +573,8 @@ fn clan_target(
         .filter(|k| party || ring.get(&k.home).is_some_and(|&share| share <= PLAN.reach))
         .map(|k| {
             let swing = if k.civ.is_some() { 1.5 } else { 1.0 };
-            let rival_near = w.units.values().any(|o| o.civ != civ && o.camp().is_some() && steps(w, o.home, k.home) <= 1);
+            let rival_near =
+                w.units.values().any(|o| o.civ != civ && o.camp().is_some() && steps(w, o.home, k.home) <= 1);
             let worth = k.people * swing / (steps(w, from, k.home) as f64 + 2.0) / if rival_near { 2.0 } else { 1.0 };
             (worth, k.home, k.civ)
         })

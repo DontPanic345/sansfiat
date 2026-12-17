@@ -369,13 +369,21 @@ function scoutShape(ctx, u) {
   };
 }
 
-/** Why clan `k` is `civ`'s, or of no civ: where its home is. */
+/** Why clan `k` is `civ`'s, or of no civ: an army alone on its home decides it. When a warrior of the led civ
+ *  made it unaligned this turn, one more turn there makes it theirs. */
 function whose(ctx, k, civ) {
-  const land = k.land != null ? ctx.v.civs[k.land] : null;
-  if (!civ) return 'Its home is on nobody’s land: it joins the civ it leans to most, or the civ whose claim covers its home';
-  if (land && land.id === civ.id) return `Its home is on ${civ.name}’s land, so it is ${civ.name}’s`;
+  const me = ctx.v.player;
+  const by = k.freed_by != null ? ctx.v.civs[k.freed_by] : null;
+  if (!civ) {
+    if (by && k.freed_now) {
+      return by.id === me
+        ? `${by.name}’s army made it unaligned this turn: one more turn there makes it yours`
+        : `${by.name}’s army made it unaligned this turn: one more turn there makes it ${by.name}’s`;
+    }
+    return 'No civ’s: an army alone on its home makes it that army’s civ’s, or it joins the civ it leans to most';
+  }
   if (civ.clan === k.id) return `${civ.name}’s own clan`;
-  return `Its home is off ${civ.name}’s land: it stays ${civ.name}’s until it leans to a rival, or a rival’s claim covers its home`;
+  return `${civ.name}’s: it stays so after an army leaves, until a rival’s army stands alone on its home or it leans to a rival`;
 }
 
 /** The unaligned clans leaning towards civ `id`, strongest first, up to ten: rows that select their clan. */
@@ -418,7 +426,7 @@ function civShape(ctx, c) {
   const doing = `${mine ? `You lead ${c.name}: ` : ''}Standing ${pct(s.total)}, ${ORD(s.rank)} of ${civs}${posture}`;
   const stored = heldGoods(ctx, c.store);
   const numbers = [
-    { label: 'Standing', value: pct(s.total), tip: 'The people of its clans and units, as a share of everyone. A clan whose home is on its land is its clan' },
+    { label: 'Standing', value: pct(s.total), tip: 'The people of its aligned clans and units, as a share of everyone. A clan is its civ’s once an army alone on its home has won it; land alone counts for nothing' },
     { label: 'People', value: f2(c.people), tip: 'The people in its clans' },
     {
       label: 'Living',
@@ -441,7 +449,7 @@ function civShape(ctx, c) {
     { label: 'Joined', value: c.joined, tip: 'Clans joined since founding' },
     ...claimNumbers(ctx, c.id),
     giftRow(c),
-    ...(c.reach_line ? [{ label: 'Reach', value: c.reach_line, tip: 'What you can order now that brings a clan or a rival’s land: a claim that joins a clan’s home, the gift, an army that ends its turn on a rival’s tile' }] : []),
+    ...(c.reach_line ? [{ label: 'Reach', value: c.reach_line, tip: 'What you can order now that brings a clan or a rival’s land: an army that ends its turn alone on a clan’s home, the gift, an army that ends its turn on a rival’s tile' }] : []),
     ...(c.capital_line ? [{ label: 'Capital', value: c.capital_line, tip: 'A rival army that ends its turn on your capital with no army of yours there takes it, and you lose' }] : []),
     {
       label: 'Keep',
@@ -515,7 +523,9 @@ function clanShape(ctx, k) {
       ? `Walks to festival ${k.market}`
       : 'No festival in reach';
   const farmer = k.fields >= rules.field.farmer - 1e-9;
-  const doing = farmer ? `Farms ${shareWords(k.fields)} of its days; ${now.charAt(0).toLowerCase()}${now.slice(1)}` : now;
+  const base = farmer ? `Farms ${shareWords(k.fields)} of its days; ${now.charAt(0).toLowerCase()}${now.slice(1)}` : now;
+  const freed = k.civ == null && k.freed_now && k.freed_by != null ? v.civs[k.freed_by] : null;
+  const doing = freed ? `${base}. ${freed.name}’s army made it unaligned: ${freed.id === v.player ? 'one more turn makes it yours' : `one more turn makes it ${freed.name}’s`}` : base;
   const leans = Object.entries(k.leaning)
     .sort(([, a], [, b]) => b - a)
     .map(([civ, x]) => `${civName(ctx, +civ)} ${Math.round((100 * x) / rules.join)}%`);

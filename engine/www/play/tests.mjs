@@ -40,6 +40,8 @@ const NAMES = [
   'siege-and-fall',
   'army-takes-and-cuts-a-claim',
   'settlement-founded-and-fed',
+  'army-wins-a-clan',
+  'land-and-company-align-nobody',
   'line-finds-another-store',
 ];
 const TEST = 'ring-starves-an-army';

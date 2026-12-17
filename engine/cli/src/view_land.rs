@@ -2,7 +2,7 @@
 //! and settlements, and the rivals' settlements. Every number is read off the world.
 
 use engine::market::total;
-use engine::{claim, outlook, settle, World};
+use engine::{claim, settle, World};
 
 use crate::view::{tile, tiles};
 
@@ -85,7 +85,7 @@ pub(crate) fn claim_orders(w: &World, me: u32) -> String {
     } else {
         "; a tile you leave out is dropped"
     };
-    let mut out = format!(
+    let out = format!(
         "  {{\"type\":\"claim\",\"tiles\":[{}]}}  sets your land to exactly the tiles you list, with your capital and settlements: these are your {} tiles{clans}\n",
         ids(&c.claim),
         c.claim.len()
