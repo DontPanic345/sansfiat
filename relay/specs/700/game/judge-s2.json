@@ -1,0 +1,2050 @@
+{
+  "pick": 281,
+  "turns": 200,
+  "led": 453,
+  "game": {
+    "standing": {
+      "civs": [
+        {
+          "id": 453,
+          "at_100": 0.30830575872837684,
+          "at_200": 0.3007634853163201
+        },
+        {
+          "id": 454,
+          "at_100": 0.22504947530259362,
+          "at_200": 0.2800704103226127
+        },
+        {
+          "id": 455,
+          "at_100": 0.06359927861403286,
+          "at_200": 0.04388436886607741
+        }
+      ],
+      "top_200": 0.3007634853163201,
+      "aligned_200": 0.6247182645050101
+    },
+    "doubt": {
+      "lead_changes": 2,
+      "spread_100": 0.24470648011434398,
+      "spread_200": 0.25687911645024264,
+      "spread_min": 0.06048333253738267,
+      "spread_max": 0.26756696440447775,
+      "swings": 5
+    },
+    "decisions": {
+      "orders_per_100": 60.5,
+      "by_kind": {
+        "move": 37.0,
+        "raise": 23.5
+      },
+      "levers_repeated": 2.0
+    },
+    "motion": {
+      "clans_changed": 53,
+      "people_changed": 307.21731118800705,
+      "land_changed": 172,
+      "clans_left": 0,
+      "clans_joined": 45,
+      "land_joins": 29,
+      "land_wait": 639,
+      "claim_taken": 26
+    },
+    "land": {
+      "at_pick": {
+        "homes_trailed": 0.794392523364486,
+        "worked_trailed": 0.296,
+        "route_trailed": 1.0,
+        "markets": 20,
+        "trading": 0.896551724137931
+      },
+      "at_200": {
+        "homes_trailed": 0.8211382113821138,
+        "worked_trailed": 0.27615062761506276,
+        "route_trailed": 1.0,
+        "markets": 20,
+        "trading": 0.9012345679012346
+      },
+      "clan_turns": 32207,
+      "festival_changes": 506,
+      "flips": 71,
+      "festival_changes_per_100": 1.5710870307697085,
+      "flips_per_100": 0.22044897072065078,
+      "civs_200": [
+        {
+          "id": 453,
+          "claimed": 45
+        },
+        {
+          "id": 454,
+          "claimed": 156
+        },
+        {
+          "id": 455,
+          "claimed": 60
+        }
+      ]
+    },
+    "fight": {
+      "civs": {
+        "453": {
+          "fallen": 2.0460886927490645,
+          "taken": 0,
+          "surrendered": 4
+        },
+        "454": {
+          "fallen": 1.4000000000000001,
+          "taken": 1,
+          "surrendered": 1
+        },
+        "455": {
+          "fallen": 1.764105632634308,
+          "taken": 0,
+          "surrendered": 0
+        }
+      },
+      "fallen": 5.210194325383373,
+      "taken": 1,
+      "surrendered": 5
+    },
+    "economy": {
+      "store_mean": 20.64551721661932,
+      "store_max": 55.80671703653691,
+      "turns_at_pack": 324,
+      "levy_per_turn": 10.138145383078996,
+      "largest_army": 10.0
+    },
+    "supply": {
+      "civs": {
+        "453": {
+          "ring_pick": 16,
+          "held_ring_pick": 16,
+          "ring_200": 18,
+          "held_ring_200": 18,
+          "army_inside": 185,
+          "army_outside": 127,
+          "army_inside_hungry": 0,
+          "army_outside_hungry": 61,
+          "army_far": 127,
+          "army_far_hungry": 61,
+          "scout_inside": 200,
+          "scout_outside": 0,
+          "scout_inside_hungry": 0,
+          "scout_outside_hungry": 0
+        },
+        "454": {
+          "ring_pick": 20,
+          "held_ring_pick": 20,
+          "ring_200": 44,
+          "held_ring_200": 40,
+          "army_inside": 419,
+          "army_outside": 163,
+          "army_inside_hungry": 35,
+          "army_outside_hungry": 38,
+          "army_far": 317,
+          "army_far_hungry": 59,
+          "scout_inside": 200,
+          "scout_outside": 0,
+          "scout_inside_hungry": 0,
+          "scout_outside_hungry": 0
+        },
+        "455": {
+          "ring_pick": 33,
+          "held_ring_pick": 30,
+          "ring_200": 49,
+          "held_ring_200": 43,
+          "army_inside": 210,
+          "army_outside": 4,
+          "army_inside_hungry": 6,
+          "army_outside_hungry": 0,
+          "army_far": 5,
+          "army_far_hungry": 0,
+          "scout_inside": 200,
+          "scout_outside": 0,
+          "scout_inside_hungry": 0,
+          "scout_outside_hungry": 0
+        }
+      },
+      "total": {
+        "ring_pick": 69,
+        "held_ring_pick": 66,
+        "ring_200": 111,
+        "held_ring_200": 101,
+        "army_inside": 814,
+        "army_outside": 294,
+        "army_inside_hungry": 41,
+        "army_outside_hungry": 99,
+        "army_far": 449,
+        "army_far_hungry": 120,
+        "scout_inside": 600,
+        "scout_outside": 0,
+        "scout_inside_hungry": 0,
+        "scout_outside_hungry": 0
+      },
+      "clan_territory_pick": 2.7241379310344827,
+      "clan_territory_200": 2.5
+    },
+    "fields": {
+      "civs": {
+        "453": {
+          "field_tiles_100": 17,
+          "field_tiles_200": 17,
+          "field_days_200": 98.02498075620029,
+          "people_200": 313.4938468789036,
+          "farming_people_200": 28.762785258994153,
+          "farming_share_200": 0.09174912217688484,
+          "farmers_200": 3,
+          "store_turns_at_pack": 175,
+          "turns": 200,
+          "settled_turns": 538,
+          "settled_home_moves": 1,
+          "settled_moved_on": 0,
+          "gatherer_turns": 3048,
+          "gatherer_home_moves": 12,
+          "gatherer_moved_on": 4,
+          "clan_turns": 6310
+        },
+        "454": {
+          "field_tiles_100": 14,
+          "field_tiles_200": 15,
+          "field_days_200": 79.98608498109608,
+          "people_200": 286.84328711260787,
+          "farming_people_200": 27.41256122990036,
+          "farming_share_200": 0.09556633347022982,
+          "farmers_200": 6,
+          "store_turns_at_pack": 149,
+          "turns": 200,
+          "settled_turns": 1270,
+          "settled_home_moves": 4,
+          "settled_moved_on": 0,
+          "gatherer_turns": 2630,
+          "gatherer_home_moves": 18,
+          "gatherer_moved_on": 11,
+          "clan_turns": 6513
+        },
+        "455": {
+          "field_tiles_100": 0,
+          "field_tiles_200": 0,
+          "field_days_200": 0.0,
+          "people_200": 42.52732950254588,
+          "farming_people_200": 0.0,
+          "farming_share_200": 0.0,
+          "farmers_200": 0,
+          "store_turns_at_pack": 0,
+          "turns": 200,
+          "settled_turns": 0,
+          "settled_home_moves": 0,
+          "settled_moved_on": 0,
+          "gatherer_turns": 1981,
+          "gatherer_home_moves": 34,
+          "gatherer_moved_on": 5,
+          "clan_turns": 1986
+        }
+      },
+      "total": {
+        "field_tiles_100": 39,
+        "field_tiles_200": 40,
+        "field_days_200": 202.41182453242493,
+        "people_200": 1042.7650263754983,
+        "farming_people_200": 65.0907888794235,
+        "farming_share_200": 0.06242133868419978,
+        "farmers_200": 12,
+        "store_turns_at_pack": 324,
+        "turns": 600,
+        "settled_turns": 2187,
+        "settled_home_moves": 5,
+        "settled_moved_on": 0,
+        "gatherer_turns": 23083,
+        "gatherer_home_moves": 160,
+        "gatherer_moved_on": 36,
+        "clan_turns": 32207
+      },
+      "civs_never_at_pack": 1
+    },
+    "towns": {
+      "civs": {
+        "453": {
+          "towns_100": 0,
+          "towns_200": 0,
+          "town_clans_200": 0,
+          "town_farmers_200": 0,
+          "towns_fields_200": 0,
+          "capital_towns_100": 0,
+          "capital_towns_200": 0,
+          "town": {
+            "clan_turns": 0,
+            "walk": 0.0,
+            "walk_per_turn": 0.0,
+            "traded": 0.0,
+            "traded_per_turn": 0.0
+          },
+          "farmers_outside": {
+            "clan_turns": 334,
+            "walk": 53.9152829900075,
+            "walk_per_turn": 0.16142300296409431,
+            "traded": 17.539082045576265,
+            "traded_per_turn": 0.05251222169334211
+          },
+          "outside": {
+            "clan_turns": 3507,
+            "walk": 737.2274249210114,
+            "walk_per_turn": 0.21021597516994908,
+            "traded": 453.3857041730582,
+            "traded_per_turn": 0.1292802121964808
+          },
+          "all": {
+            "clan_turns": 3507,
+            "walk": 737.2274249210114,
+            "walk_per_turn": 0.21021597516994908,
+            "traded": 453.3857041730582,
+            "traded_per_turn": 0.1292802121964808
+          }
+        },
+        "454": {
+          "towns_100": 1,
+          "towns_200": 1,
+          "town_clans_200": 3,
+          "town_farmers_200": 1,
+          "towns_fields_200": 1,
+          "capital_towns_100": 0,
+          "capital_towns_200": 0,
+          "town": {
+            "clan_turns": 437,
+            "walk": 0.0,
+            "walk_per_turn": 0.0,
+            "traded": 90.06170622793643,
+            "traded_per_turn": 0.20609086093349296
+          },
+          "farmers_outside": {
+            "clan_turns": 530,
+            "walk": 104.96938847696444,
+            "walk_per_turn": 0.19805544995653668,
+            "traded": 30.507650165530567,
+            "traded_per_turn": 0.05756160408590673
+          },
+          "outside": {
+            "clan_turns": 3121,
+            "walk": 754.1061549015184,
+            "walk_per_turn": 0.24162324732506196,
+            "traded": 452.06637851201805,
+            "traded_per_turn": 0.14484664482922718
+          },
+          "all": {
+            "clan_turns": 3558,
+            "walk": 754.1061549015184,
+            "walk_per_turn": 0.211946642749162,
+            "traded": 542.1280847399546,
+            "traded_per_turn": 0.15236877030352855
+          }
+        },
+        "455": {
+          "towns_100": 0,
+          "towns_200": 0,
+          "town_clans_200": 0,
+          "town_farmers_200": 0,
+          "towns_fields_200": 0,
+          "capital_towns_100": 0,
+          "capital_towns_200": 0,
+          "town": {
+            "clan_turns": 0,
+            "walk": 0.0,
+            "walk_per_turn": 0.0,
+            "traded": 0.0,
+            "traded_per_turn": 0.0
+          },
+          "farmers_outside": {
+            "clan_turns": 0,
+            "walk": 0.0,
+            "walk_per_turn": 0.0,
+            "traded": 0.0,
+            "traded_per_turn": 0.0
+          },
+          "outside": {
+            "clan_turns": 1046,
+            "walk": 355.3254148798553,
+            "walk_per_turn": 0.3396992494071275,
+            "traded": 196.8514990516853,
+            "traded_per_turn": 0.18819454976260544
+          },
+          "all": {
+            "clan_turns": 1046,
+            "walk": 355.3254148798553,
+            "walk_per_turn": 0.3396992494071275,
+            "traded": 196.8514990516853,
+            "traded_per_turn": 0.18819454976260544
+          }
+        }
+      },
+      "total": {
+        "towns_100": 1,
+        "towns_200": 1,
+        "town_clans_200": 3,
+        "town_farmers_200": 1,
+        "towns_fields_200": 1,
+        "capital_towns_100": 0,
+        "capital_towns_200": 0,
+        "town": {
+          "clan_turns": 437,
+          "walk": 0.0,
+          "walk_per_turn": 0.0,
+          "traded": 90.06170622793643,
+          "traded_per_turn": 0.20609086093349296
+        },
+        "farmers_outside": {
+          "clan_turns": 1065,
+          "walk": 163.71382048891712,
+          "walk_per_turn": 0.15372189717269213,
+          "traded": 64.02400294972138,
+          "traded_per_turn": 0.06011643469457406
+        },
+        "outside": {
+          "clan_turns": 15880,
+          "walk": 3688.140708645634,
+          "walk_per_turn": 0.23225067434796182,
+          "traded": 2571.0094625912557,
+          "traded_per_turn": 0.1619023591052428
+        },
+        "all": {
+          "clan_turns": 16317,
+          "walk": 3688.140708645634,
+          "walk_per_turn": 0.22603056374613187,
+          "traded": 2661.0711688191923,
+          "traded_per_turn": 0.16308581043201523
+        }
+      },
+      "moves": {
+        "settled_turns": 2187,
+        "settled_town_steps": 4,
+        "settled_other_moves": 1,
+        "town_turns": 860,
+        "town_moves_off": 0
+      },
+      "most_homes_200": 3,
+      "first_town": 12,
+      "formed": 1,
+      "capitals_200": 3
+    },
+    "settle": {
+      "civs": [
+        {
+          "id": 453,
+          "posted": 0,
+          "at_100": 0,
+          "at_200": 0,
+          "clans_200": 0,
+          "people_200": 0.0,
+          "store_200": 0.0
+        },
+        {
+          "id": 454,
+          "posted": 5,
+          "at_100": 0,
+          "at_200": 1,
+          "clans_200": 1,
+          "people_200": 5.704062599673292,
+          "store_200": 27.000000000000007
+        },
+        {
+          "id": 455,
+          "posted": 1,
+          "at_100": 1,
+          "at_200": 1,
+          "clans_200": 0,
+          "people_200": 0.0,
+          "store_200": 17.74994614869706
+        }
+      ],
+      "founded": 2,
+      "taken": 0,
+      "first": 21,
+      "at_100": 1,
+      "at_200": 2
+    },
+    "settling": {
+      "civs": {
+        "453": {
+          "settled_100": 4,
+          "settled_people_100": 65.16049585590017,
+          "clans_100": 35,
+          "people_100": 309.5269973630409,
+          "settled_200": 4,
+          "settled_people_200": 65.76689490194684,
+          "clans_200": 34,
+          "people_200": 313.4938468789036,
+          "settles": 2,
+          "goes_back": 0,
+          "clan_turns": 6338,
+          "settled_born": 65.00216937984801,
+          "settled_person_turns": 11205.07290282595,
+          "gathering_born": 269.12016209683213,
+          "gathering_person_turns": 43671.334812837405
+        },
+        "454": {
+          "settled_100": 11,
+          "settled_people_100": 87.69478209653573,
+          "clans_100": 35,
+          "people_100": 223.0506134217768,
+          "settled_200": 9,
+          "settled_people_200": 74.2598695805059,
+          "clans_200": 36,
+          "people_200": 286.84328711260787,
+          "settles": 10,
+          "goes_back": 5,
+          "clan_turns": 6637,
+          "settled_born": 241.947841132001,
+          "settled_person_turns": 15379.032945646553,
+          "gathering_born": 385.661605702665,
+          "gathering_person_turns": 29883.520485936446
+        },
+        "455": {
+          "settled_100": 0,
+          "settled_people_100": 0.0,
+          "clans_100": 12,
+          "people_100": 59.2952081634355,
+          "settled_200": 0,
+          "settled_people_200": 0.0,
+          "clans_200": 10,
+          "people_200": 42.52732950254588,
+          "settles": 0,
+          "goes_back": 1,
+          "clan_turns": 2039,
+          "settled_born": 0.6641516128646728,
+          "settled_person_turns": 43.265893336022074,
+          "gathering_born": 124.28328017860406,
+          "gathering_person_turns": 8872.730368783357
+        }
+      },
+      "unaligned": {
+        "settled_100": 2,
+        "settled_people_100": 18.575209138476684,
+        "clans_100": 86,
+        "people_100": 413.79304246339586,
+        "settled_200": 2,
+        "settled_people_200": 16.693078822255266,
+        "clans_200": 82,
+        "people_200": 399.900562881441,
+        "settles": 5,
+        "goes_back": 1,
+        "clan_turns": 17548,
+        "settled_born": 18.239057166807925,
+        "settled_person_turns": 3595.2302392557617,
+        "gathering_born": 440.9238589987254,
+        "gathering_person_turns": 82039.34319987091
+      },
+      "total": {
+        "settled_100": 17,
+        "settled_people_100": 171.43048709091258,
+        "clans_100": 168,
+        "people_100": 1005.6658614116491,
+        "settled_200": 15,
+        "settled_people_200": 156.71984330470804,
+        "clans_200": 162,
+        "people_200": 1042.7650263754983,
+        "settles": 17,
+        "goes_back": 7,
+        "clan_turns": 32562,
+        "settled_born": 325.8532192915216,
+        "settled_person_turns": 30222.601981064287,
+        "gathering_born": 1219.9889069768265,
+        "gathering_person_turns": 164466.9288674281
+      },
+      "clans_changed": 24,
+      "clans_changed_twice": 0
+    },
+    "goods": {
+      "goods": [
+        {
+          "good": "salt",
+          "sources": 12,
+          "sources_held_200": 12,
+          "festivals": 979,
+          "held_200": 295.85395658093785,
+          "stores_200": 54,
+          "stores_away_200": 44,
+          "mean_steps_200": 2.814814814814815,
+          "max_steps_200": 9,
+          "civ_stores_200": 1,
+          "civ_most": 23.440013039084135
+        },
+        {
+          "good": "obsidian",
+          "sources": 5,
+          "sources_held_200": 5,
+          "festivals": 461,
+          "held_200": 8.522064692258724,
+          "stores_200": 36,
+          "stores_away_200": 30,
+          "mean_steps_200": 2.7222222222222223,
+          "max_steps_200": 7,
+          "civ_stores_200": 1,
+          "civ_most": 1.4090093077161496
+        }
+      ],
+      "festivals": 3702,
+      "festivals_wares": 1393,
+      "armies_armed": 2
+    },
+    "trade": {
+      "goods": [
+        {
+          "good": "game",
+          "count_200": 0.19240837696335078,
+          "worth_200": 0.09421206552944533,
+          "count_watch": 0.18994666462512122,
+          "worth_watch": 0.08780829791791882
+        },
+        {
+          "good": "grain",
+          "count_200": 0.18717277486910994,
+          "worth_200": 0.3404138768513003,
+          "count_watch": 0.18182514163221558,
+          "worth_watch": 0.3268195478696915
+        },
+        {
+          "good": "fruit",
+          "count_200": 0.1793193717277487,
+          "worth_200": 0.16854472507719337,
+          "count_watch": 0.1762300311335681,
+          "worth_watch": 0.17275162426315618
+        },
+        {
+          "good": "fish",
+          "count_200": 0.18979057591623036,
+          "worth_200": 0.2076096151769578,
+          "count_watch": 0.1874585311080488,
+          "worth_watch": 0.22219789283349478
+        },
+        {
+          "good": "shellfish",
+          "count_200": 0.18979057591623036,
+          "worth_200": 0.1619410649718406,
+          "count_watch": 0.1874457714489869,
+          "worth_watch": 0.16555158711812137
+        },
+        {
+          "good": "salt",
+          "count_200": 0.032722513089005235,
+          "worth_200": 0.019029146177595234,
+          "count_watch": 0.04613892716786607,
+          "worth_watch": 0.016902258525309414
+        },
+        {
+          "good": "obsidian",
+          "count_200": 0.028795811518324606,
+          "worth_200": 0.008249506215667347,
+          "count_watch": 0.030954932884193334,
+          "worth_watch": 0.00796879147230795
+        }
+      ],
+      "trades": 29787,
+      "trades_200": 147,
+      "largest_count_200": 0.19240837696335078,
+      "largest_count_good": "game",
+      "largest_worth_200": 0.3404138768513003,
+      "largest_worth_good": "grain",
+      "army_turns_foreign": 3,
+      "food_foreign": 2.190027015164242,
+      "need_foreign": 12.0,
+      "army_turns_own": 0,
+      "unit_turns": 3,
+      "line_at_market": 0
+    },
+    "end": {
+      "over": {
+        "why": "limit",
+        "winner": 453,
+        "turn": 200
+      },
+      "early": false,
+      "capitals_fallen": 0,
+      "ranks": {
+        "453": 1,
+        "454": 2,
+        "455": 3
+      },
+      "led_rank": 1
+    }
+  },
+  "control": {
+    "standing": {
+      "civs": [
+        {
+          "id": 453,
+          "at_100": 0.2871152533045861,
+          "at_200": 0.3539161727052958
+        },
+        {
+          "id": 454,
+          "at_100": 0.23624542511580698,
+          "at_200": 0.257138547256562
+        },
+        {
+          "id": 455,
+          "at_100": 0.05486099220653463,
+          "at_200": 0.058089302407191866
+        }
+      ],
+      "top_200": 0.3539161727052958,
+      "aligned_200": 0.6691440223690497
+    },
+    "doubt": {
+      "lead_changes": 4,
+      "spread_100": 0.23225426109805147,
+      "spread_200": 0.29582687029810395,
+      "spread_min": 0.06048333253738267,
+      "spread_max": 0.299290306058217,
+      "swings": 2
+    },
+    "decisions": {
+      "orders_per_100": 217.5,
+      "by_kind": {
+        "claim": 23.5,
+        "move": 189.5,
+        "raise": 4.0,
+        "setGift": 0.5
+      },
+      "levers_repeated": 3.0
+    },
+    "motion": {
+      "clans_changed": 34,
+      "people_changed": 236.11420344803068,
+      "land_changed": 129,
+      "clans_left": 0,
+      "clans_joined": 33,
+      "land_joins": 30,
+      "land_wait": 1751,
+      "claim_taken": 9
+    },
+    "land": {
+      "at_pick": {
+        "homes_trailed": 0.794392523364486,
+        "worked_trailed": 0.296,
+        "route_trailed": 1.0,
+        "markets": 20,
+        "trading": 0.896551724137931
+      },
+      "at_200": {
+        "homes_trailed": 0.864406779661017,
+        "worked_trailed": 0.2875,
+        "route_trailed": 1.0,
+        "markets": 21,
+        "trading": 0.930379746835443
+      },
+      "clan_turns": 32094,
+      "festival_changes": 334,
+      "flips": 81,
+      "festival_changes_per_100": 1.040692964417025,
+      "flips_per_100": 0.2523836231071228,
+      "civs_200": [
+        {
+          "id": 453,
+          "claimed": 90
+        },
+        {
+          "id": 454,
+          "claimed": 90
+        },
+        {
+          "id": 455,
+          "claimed": 65
+        }
+      ]
+    },
+    "fight": {
+      "civs": {
+        "453": {
+          "fallen": 0.0,
+          "taken": 0,
+          "surrendered": 0
+        },
+        "454": {
+          "fallen": 0.0,
+          "taken": 0,
+          "surrendered": 0
+        },
+        "455": {
+          "fallen": 0.0,
+          "taken": 0,
+          "surrendered": 0
+        }
+      },
+      "fallen": 0.0,
+      "taken": 0,
+      "surrendered": 0
+    },
+    "economy": {
+      "store_mean": 13.75716552712484,
+      "store_max": 51.99431640127727,
+      "turns_at_pack": 248,
+      "levy_per_turn": 10.559989448641875,
+      "largest_army": 4.0
+    },
+    "supply": {
+      "civs": {
+        "453": {
+          "ring_pick": 16,
+          "held_ring_pick": 16,
+          "ring_200": 18,
+          "held_ring_200": 18,
+          "army_inside": 487,
+          "army_outside": 110,
+          "army_inside_hungry": 9,
+          "army_outside_hungry": 9,
+          "army_far": 110,
+          "army_far_hungry": 9,
+          "scout_inside": 200,
+          "scout_outside": 0,
+          "scout_inside_hungry": 0,
+          "scout_outside_hungry": 0
+        },
+        "454": {
+          "ring_pick": 20,
+          "held_ring_pick": 20,
+          "ring_200": 20,
+          "held_ring_200": 20,
+          "army_inside": 457,
+          "army_outside": 134,
+          "army_inside_hungry": 15,
+          "army_outside_hungry": 19,
+          "army_far": 134,
+          "army_far_hungry": 19,
+          "scout_inside": 200,
+          "scout_outside": 0,
+          "scout_inside_hungry": 0,
+          "scout_outside_hungry": 0
+        },
+        "455": {
+          "ring_pick": 33,
+          "held_ring_pick": 30,
+          "ring_200": 72,
+          "held_ring_200": 48,
+          "army_inside": 227,
+          "army_outside": 4,
+          "army_inside_hungry": 5,
+          "army_outside_hungry": 0,
+          "army_far": 4,
+          "army_far_hungry": 0,
+          "scout_inside": 200,
+          "scout_outside": 0,
+          "scout_inside_hungry": 0,
+          "scout_outside_hungry": 0
+        }
+      },
+      "total": {
+        "ring_pick": 69,
+        "held_ring_pick": 66,
+        "ring_200": 110,
+        "held_ring_200": 86,
+        "army_inside": 1171,
+        "army_outside": 248,
+        "army_inside_hungry": 29,
+        "army_outside_hungry": 28,
+        "army_far": 248,
+        "army_far_hungry": 28,
+        "scout_inside": 600,
+        "scout_outside": 0,
+        "scout_inside_hungry": 0,
+        "scout_outside_hungry": 0
+      },
+      "clan_territory_pick": 2.7241379310344827,
+      "clan_territory_200": 2.5443037974683542
+    },
+    "fields": {
+      "civs": {
+        "453": {
+          "field_tiles_100": 18,
+          "field_tiles_200": 23,
+          "field_days_200": 129.70740032166418,
+          "people_200": 372.23587798056093,
+          "farming_people_200": 40.60185540210615,
+          "farming_share_200": 0.10907560985893595,
+          "farmers_200": 6,
+          "store_turns_at_pack": 182,
+          "turns": 200,
+          "settled_turns": 900,
+          "settled_home_moves": 1,
+          "settled_moved_on": 0,
+          "gatherer_turns": 1958,
+          "gatherer_home_moves": 3,
+          "gatherer_moved_on": 1,
+          "clan_turns": 5746
+        },
+        "454": {
+          "field_tiles_100": 14,
+          "field_tiles_200": 15,
+          "field_days_200": 79.15713852996078,
+          "people_200": 268.26118504666397,
+          "farming_people_200": 34.671778485483046,
+          "farming_share_200": 0.12924634803000626,
+          "farmers_200": 9,
+          "store_turns_at_pack": 66,
+          "turns": 200,
+          "settled_turns": 1672,
+          "settled_home_moves": 4,
+          "settled_moved_on": 0,
+          "gatherer_turns": 2127,
+          "gatherer_home_moves": 10,
+          "gatherer_moved_on": 4,
+          "clan_turns": 6094
+        },
+        "455": {
+          "field_tiles_100": 0,
+          "field_tiles_200": 0,
+          "field_days_200": 0.0,
+          "people_200": 56.409233048723024,
+          "farming_people_200": 0.0,
+          "farming_share_200": 0.0,
+          "farmers_200": 0,
+          "store_turns_at_pack": 0,
+          "turns": 200,
+          "settled_turns": 0,
+          "settled_home_moves": 0,
+          "settled_moved_on": 0,
+          "gatherer_turns": 2307,
+          "gatherer_home_moves": 23,
+          "gatherer_moved_on": 3,
+          "clan_turns": 2312
+        }
+      },
+      "total": {
+        "field_tiles_100": 39,
+        "field_tiles_200": 41,
+        "field_days_200": 212.61453885162496,
+        "people_200": 1052.3670600698476,
+        "farming_people_200": 78.19252891492596,
+        "farming_share_200": 0.07430157392966687,
+        "farmers_200": 16,
+        "store_turns_at_pack": 248,
+        "turns": 600,
+        "settled_turns": 2844,
+        "settled_home_moves": 5,
+        "settled_moved_on": 0,
+        "gatherer_turns": 22843,
+        "gatherer_home_moves": 71,
+        "gatherer_moved_on": 15,
+        "clan_turns": 32094
+      },
+      "civs_never_at_pack": 1
+    },
+    "towns": {
+      "civs": {
+        "453": {
+          "towns_100": 0,
+          "towns_200": 0,
+          "town_clans_200": 0,
+          "town_farmers_200": 0,
+          "towns_fields_200": 0,
+          "capital_towns_100": 0,
+          "capital_towns_200": 0,
+          "town": {
+            "clan_turns": 0,
+            "walk": 0.0,
+            "walk_per_turn": 0.0,
+            "traded": 0.0,
+            "traded_per_turn": 0.0
+          },
+          "farmers_outside": {
+            "clan_turns": 636,
+            "walk": 70.96960591044055,
+            "walk_per_turn": 0.11158743067679332,
+            "traded": 35.8131226654808,
+            "traded_per_turn": 0.056309941297925784
+          },
+          "outside": {
+            "clan_turns": 3570,
+            "walk": 679.4476152504363,
+            "walk_per_turn": 0.19032146085446397,
+            "traded": 358.4732329187028,
+            "traded_per_turn": 0.10041267028535093
+          },
+          "all": {
+            "clan_turns": 3570,
+            "walk": 679.4476152504363,
+            "walk_per_turn": 0.19032146085446397,
+            "traded": 358.4732329187028,
+            "traded_per_turn": 0.10041267028535093
+          }
+        },
+        "454": {
+          "towns_100": 1,
+          "towns_200": 1,
+          "town_clans_200": 3,
+          "town_farmers_200": 1,
+          "towns_fields_200": 1,
+          "capital_towns_100": 0,
+          "capital_towns_200": 0,
+          "town": {
+            "clan_turns": 432,
+            "walk": 0.0,
+            "walk_per_turn": 0.0,
+            "traded": 99.13545658360978,
+            "traded_per_turn": 0.2294802235731708
+          },
+          "farmers_outside": {
+            "clan_turns": 821,
+            "walk": 169.983206802536,
+            "walk_per_turn": 0.20704410085570765,
+            "traded": 34.32384865502143,
+            "traded_per_turn": 0.04180736742389943
+          },
+          "outside": {
+            "clan_turns": 2906,
+            "walk": 862.0103785539059,
+            "walk_per_turn": 0.29663123831861865,
+            "traded": 369.5332852547436,
+            "traded_per_turn": 0.12716217661897578
+          },
+          "all": {
+            "clan_turns": 3338,
+            "walk": 862.0103785539059,
+            "walk_per_turn": 0.25824157536066683,
+            "traded": 468.6687418383534,
+            "traded_per_turn": 0.1404040568718854
+          }
+        },
+        "455": {
+          "towns_100": 0,
+          "towns_200": 0,
+          "town_clans_200": 0,
+          "town_farmers_200": 0,
+          "towns_fields_200": 0,
+          "capital_towns_100": 0,
+          "capital_towns_200": 0,
+          "town": {
+            "clan_turns": 0,
+            "walk": 0.0,
+            "walk_per_turn": 0.0,
+            "traded": 0.0,
+            "traded_per_turn": 0.0
+          },
+          "farmers_outside": {
+            "clan_turns": 0,
+            "walk": 0.0,
+            "walk_per_turn": 0.0,
+            "traded": 0.0,
+            "traded_per_turn": 0.0
+          },
+          "outside": {
+            "clan_turns": 1158,
+            "walk": 299.05053211055764,
+            "walk_per_turn": 0.25824743705574926,
+            "traded": 119.00474857920015,
+            "traded_per_turn": 0.10276748581968925
+          },
+          "all": {
+            "clan_turns": 1158,
+            "walk": 299.05053211055764,
+            "walk_per_turn": 0.25824743705574926,
+            "traded": 119.00474857920015,
+            "traded_per_turn": 0.10276748581968925
+          }
+        }
+      },
+      "total": {
+        "towns_100": 1,
+        "towns_200": 1,
+        "town_clans_200": 3,
+        "town_farmers_200": 1,
+        "towns_fields_200": 1,
+        "capital_towns_100": 0,
+        "capital_towns_200": 0,
+        "town": {
+          "clan_turns": 432,
+          "walk": 0.0,
+          "walk_per_turn": 0.0,
+          "traded": 99.13545658360978,
+          "traded_per_turn": 0.2294802235731708
+        },
+        "farmers_outside": {
+          "clan_turns": 1566,
+          "walk": 240.95281271297654,
+          "walk_per_turn": 0.15386514221773726,
+          "traded": 71.04439012651295,
+          "traded_per_turn": 0.04536678807567877
+        },
+        "outside": {
+          "clan_turns": 15683,
+          "walk": 3677.2350677948884,
+          "walk_per_turn": 0.23447268174423824,
+          "traded": 2224.578072307544,
+          "traded_per_turn": 0.14184646255866507
+        },
+        "all": {
+          "clan_turns": 16115,
+          "walk": 3677.2350677948884,
+          "walk_per_turn": 0.22818709697765363,
+          "traded": 2323.713528891154,
+          "traded_per_turn": 0.14419568904071697
+        }
+      },
+      "moves": {
+        "settled_turns": 2844,
+        "settled_town_steps": 4,
+        "settled_other_moves": 1,
+        "town_turns": 855,
+        "town_moves_off": 0
+      },
+      "most_homes_200": 3,
+      "first_town": 12,
+      "formed": 1,
+      "capitals_200": 3
+    },
+    "settle": {
+      "civs": [
+        {
+          "id": 453,
+          "posted": 0,
+          "at_100": 0,
+          "at_200": 0,
+          "clans_200": 0,
+          "people_200": 0.0,
+          "store_200": 0.0
+        },
+        {
+          "id": 454,
+          "posted": 0,
+          "at_100": 0,
+          "at_200": 0,
+          "clans_200": 0,
+          "people_200": 0.0,
+          "store_200": 0.0
+        },
+        {
+          "id": 455,
+          "posted": 4,
+          "at_100": 1,
+          "at_200": 2,
+          "clans_200": 1,
+          "people_200": 3.2294386759766893,
+          "store_200": 36.92209293914445
+        }
+      ],
+      "founded": 2,
+      "taken": 0,
+      "first": 21,
+      "at_100": 1,
+      "at_200": 2
+    },
+    "settling": {
+      "civs": {
+        "453": {
+          "settled_100": 5,
+          "settled_people_100": 69.14613506771883,
+          "clans_100": 30,
+          "people_100": 288.6482533214858,
+          "settled_200": 7,
+          "settled_people_200": 110.71942557881177,
+          "clans_200": 37,
+          "people_200": 372.23587798056093,
+          "settles": 3,
+          "goes_back": 0,
+          "clan_turns": 5769,
+          "settled_born": 95.42712495162596,
+          "settled_person_turns": 16008.147340995032,
+          "gathering_born": 215.1451960200554,
+          "gathering_person_turns": 39389.00927677137
+        },
+        "454": {
+          "settled_100": 14,
+          "settled_people_100": 116.03338799533128,
+          "clans_100": 32,
+          "people_100": 237.08940977249222,
+          "settled_200": 11,
+          "settled_people_200": 112.05162583448637,
+          "clans_200": 31,
+          "people_200": 268.26118504666397,
+          "settles": 12,
+          "goes_back": 0,
+          "clan_turns": 6180,
+          "settled_born": 137.14479180877015,
+          "settled_person_turns": 18800.755548353074,
+          "gathering_born": 325.0123731592815,
+          "gathering_person_turns": 28112.772559645862
+        },
+        "455": {
+          "settled_100": 0,
+          "settled_people_100": 0.0,
+          "clans_100": 11,
+          "people_100": 50.68252496598443,
+          "settled_200": 0,
+          "settled_people_200": 0.0,
+          "clans_200": 12,
+          "people_200": 56.409233048723024,
+          "settles": 0,
+          "goes_back": 1,
+          "clan_turns": 2352,
+          "settled_born": 0.6641516128646728,
+          "settled_person_turns": 43.265893336022074,
+          "gathering_born": 87.60152407705331,
+          "gathering_person_turns": 10991.448597455417
+        }
+      },
+      "unaligned": {
+        "settled_100": 2,
+        "settled_people_100": 12.859026389846102,
+        "clans_100": 92,
+        "people_100": 435.78250635344347,
+        "settled_200": 1,
+        "settled_people_200": 5.55410013548712,
+        "clans_200": 78,
+        "people_200": 355.4607639938997,
+        "settles": 5,
+        "goes_back": 1,
+        "clan_turns": 18007,
+        "settled_born": 6.6584937249847975,
+        "settled_person_turns": 1747.9393256221915,
+        "gathering_born": 226.68759599993987,
+        "gathering_person_turns": 84132.96865182847
+      },
+      "total": {
+        "settled_100": 21,
+        "settled_people_100": 198.03854945289623,
+        "clans_100": 165,
+        "people_100": 1012.2026944134059,
+        "settled_200": 19,
+        "settled_people_200": 228.32515154878524,
+        "clans_200": 158,
+        "people_200": 1052.3670600698476,
+        "settles": 20,
+        "goes_back": 2,
+        "clan_turns": 32308,
+        "settled_born": 239.8945620982456,
+        "settled_person_turns": 36600.10810830632,
+        "gathering_born": 854.4466892563302,
+        "gathering_person_turns": 162626.1990857011
+      },
+      "clans_changed": 22,
+      "clans_changed_twice": 0
+    },
+    "goods": {
+      "goods": [
+        {
+          "good": "salt",
+          "sources": 12,
+          "sources_held_200": 12,
+          "festivals": 747,
+          "held_200": 373.76100430818144,
+          "stores_200": 56,
+          "stores_away_200": 46,
+          "mean_steps_200": 2.4285714285714284,
+          "max_steps_200": 6,
+          "civ_stores_200": 1,
+          "civ_most": 23.356775369789887
+        },
+        {
+          "good": "obsidian",
+          "sources": 5,
+          "sources_held_200": 5,
+          "festivals": 610,
+          "held_200": 8.16892067944272,
+          "stores_200": 30,
+          "stores_away_200": 24,
+          "mean_steps_200": 2.3666666666666667,
+          "max_steps_200": 7,
+          "civ_stores_200": 0,
+          "civ_most": 0.0
+        }
+      ],
+      "festivals": 3576,
+      "festivals_wares": 1285,
+      "armies_armed": 0
+    },
+    "trade": {
+      "goods": [
+        {
+          "good": "game",
+          "count_200": 0.19210526315789472,
+          "worth_200": 0.0902154175468766,
+          "count_watch": 0.1895764092956409,
+          "worth_watch": 0.08465505377206213
+        },
+        {
+          "good": "grain",
+          "count_200": 0.1723684210526316,
+          "worth_200": 0.3358370616427676,
+          "count_watch": 0.1767698802756355,
+          "worth_watch": 0.33654067591135056
+        },
+        {
+          "good": "fruit",
+          "count_200": 0.1763157894736842,
+          "worth_200": 0.1671393863514882,
+          "count_watch": 0.17444083717229786,
+          "worth_watch": 0.1593241703402926
+        },
+        {
+          "good": "fish",
+          "count_200": 0.18947368421052632,
+          "worth_200": 0.22053643655924396,
+          "count_watch": 0.18704846719449755,
+          "worth_watch": 0.22316080781298744
+        },
+        {
+          "good": "shellfish",
+          "count_200": 0.18947368421052632,
+          "worth_200": 0.16138355282018554,
+          "count_watch": 0.1868880647769123,
+          "worth_watch": 0.1638991457182019
+        },
+        {
+          "good": "salt",
+          "count_200": 0.042105263157894736,
+          "worth_200": 0.01272260456269214,
+          "count_watch": 0.046869586418406495,
+          "worth_watch": 0.02006843531515269
+        },
+        {
+          "good": "obsidian",
+          "count_200": 0.038157894736842106,
+          "worth_200": 0.012165540516745935,
+          "count_watch": 0.03840675486660935,
+          "worth_watch": 0.012351711129952703
+        }
+      ],
+      "trades": 29556,
+      "trades_200": 146,
+      "largest_count_200": 0.19210526315789472,
+      "largest_count_good": "game",
+      "largest_worth_200": 0.3358370616427676,
+      "largest_worth_good": "grain",
+      "army_turns_foreign": 2,
+      "food_foreign": 1.8649355739453828,
+      "need_foreign": 2.0,
+      "army_turns_own": 0,
+      "unit_turns": 2,
+      "line_at_market": 4
+    },
+    "end": {
+      "over": {
+        "why": "limit",
+        "winner": 453,
+        "turn": 200
+      },
+      "early": false,
+      "capitals_fallen": 0,
+      "ranks": {
+        "453": 1,
+        "454": 2,
+        "455": 3
+      },
+      "led_rank": null
+    }
+  },
+  "idle": {
+    "standing": {
+      "civs": [
+        {
+          "id": 453,
+          "at_100": 0.16088710291581643,
+          "at_200": 0.16446918990800014
+        },
+        {
+          "id": 454,
+          "at_100": 0.24291356272314332,
+          "at_200": 0.25205226143474097
+        },
+        {
+          "id": 455,
+          "at_100": 0.054745851866041924,
+          "at_200": 0.05174687973102435
+        }
+      ],
+      "top_200": 0.25205226143474097,
+      "aligned_200": 0.4682683310737654
+    },
+    "doubt": {
+      "lead_changes": 1,
+      "spread_100": 0.1881677108571014,
+      "spread_200": 0.20030538170371662,
+      "spread_min": 0.06048333253738267,
+      "spread_max": 0.20030538170371662,
+      "swings": 2
+    },
+    "decisions": {
+      "orders_per_100": -0.0,
+      "by_kind": {},
+      "levers_repeated": 0.0
+    },
+    "motion": {
+      "clans_changed": 16,
+      "people_changed": 104.11899499520594,
+      "land_changed": 72,
+      "clans_left": 0,
+      "clans_joined": 15,
+      "land_joins": 9,
+      "land_wait": 173,
+      "claim_taken": 0
+    },
+    "land": {
+      "at_pick": {
+        "homes_trailed": 0.794392523364486,
+        "worked_trailed": 0.296,
+        "route_trailed": 1.0,
+        "markets": 20,
+        "trading": 0.896551724137931
+      },
+      "at_200": {
+        "homes_trailed": 0.8360655737704918,
+        "worked_trailed": 0.2821576763485477,
+        "route_trailed": 1.0,
+        "markets": 20,
+        "trading": 0.8963414634146342
+      },
+      "clan_turns": 32503,
+      "festival_changes": 327,
+      "flips": 87,
+      "festival_changes_per_100": 1.006060978986555,
+      "flips_per_100": 0.2676675999138541,
+      "civs_200": [
+        {
+          "id": 453,
+          "claimed": 43
+        },
+        {
+          "id": 454,
+          "claimed": 90
+        },
+        {
+          "id": 455,
+          "claimed": 73
+        }
+      ]
+    },
+    "fight": {
+      "civs": {
+        "453": {
+          "fallen": 0.0,
+          "taken": 0,
+          "surrendered": 0
+        },
+        "454": {
+          "fallen": 0.0,
+          "taken": 0,
+          "surrendered": 0
+        },
+        "455": {
+          "fallen": 0.0,
+          "taken": 0,
+          "surrendered": 0
+        }
+      },
+      "fallen": 0.0,
+      "taken": 0,
+      "surrendered": 0
+    },
+    "economy": {
+      "store_mean": 24.13497073210118,
+      "store_max": 52.237784852323884,
+      "turns_at_pack": 318,
+      "levy_per_turn": 9.040529682107085,
+      "largest_army": 4.0
+    },
+    "supply": {
+      "civs": {
+        "453": {
+          "ring_pick": 16,
+          "held_ring_pick": 16,
+          "ring_200": 18,
+          "held_ring_200": 18,
+          "army_inside": 0,
+          "army_outside": 0,
+          "army_inside_hungry": 0,
+          "army_outside_hungry": 0,
+          "army_far": 0,
+          "army_far_hungry": 0,
+          "scout_inside": 200,
+          "scout_outside": 0,
+          "scout_inside_hungry": 0,
+          "scout_outside_hungry": 0
+        },
+        "454": {
+          "ring_pick": 20,
+          "held_ring_pick": 20,
+          "ring_200": 20,
+          "held_ring_200": 20,
+          "army_inside": 374,
+          "army_outside": 209,
+          "army_inside_hungry": 33,
+          "army_outside_hungry": 55,
+          "army_far": 209,
+          "army_far_hungry": 55,
+          "scout_inside": 200,
+          "scout_outside": 0,
+          "scout_inside_hungry": 0,
+          "scout_outside_hungry": 0
+        },
+        "455": {
+          "ring_pick": 33,
+          "held_ring_pick": 30,
+          "ring_200": 49,
+          "held_ring_200": 44,
+          "army_inside": 227,
+          "army_outside": 4,
+          "army_inside_hungry": 5,
+          "army_outside_hungry": 0,
+          "army_far": 4,
+          "army_far_hungry": 0,
+          "scout_inside": 200,
+          "scout_outside": 0,
+          "scout_inside_hungry": 0,
+          "scout_outside_hungry": 0
+        }
+      },
+      "total": {
+        "ring_pick": 69,
+        "held_ring_pick": 66,
+        "ring_200": 87,
+        "held_ring_200": 82,
+        "army_inside": 601,
+        "army_outside": 213,
+        "army_inside_hungry": 38,
+        "army_outside_hungry": 55,
+        "army_far": 213,
+        "army_far_hungry": 55,
+        "scout_inside": 600,
+        "scout_outside": 0,
+        "scout_inside_hungry": 0,
+        "scout_outside_hungry": 0
+      },
+      "clan_territory_pick": 2.7241379310344827,
+      "clan_territory_200": 2.5
+    },
+    "fields": {
+      "civs": {
+        "453": {
+          "field_tiles_100": 11,
+          "field_tiles_200": 12,
+          "field_days_200": 75.1682818134059,
+          "people_200": 179.7868909323248,
+          "farming_people_200": 17.760657602213325,
+          "farming_share_200": 0.09878727814976662,
+          "farmers_200": 1,
+          "store_turns_at_pack": 200,
+          "turns": 200,
+          "settled_turns": 186,
+          "settled_home_moves": 1,
+          "settled_moved_on": 0,
+          "gatherer_turns": 1058,
+          "gatherer_home_moves": 0,
+          "gatherer_moved_on": 0,
+          "clan_turns": 3197
+        },
+        "454": {
+          "field_tiles_100": 14,
+          "field_tiles_200": 13,
+          "field_days_200": 76.94505109537093,
+          "people_200": 270.5919781347102,
+          "farming_people_200": 30.452911018614767,
+          "farming_share_200": 0.11254181010293748,
+          "farmers_200": 9,
+          "store_turns_at_pack": 118,
+          "turns": 200,
+          "settled_turns": 1742,
+          "settled_home_moves": 3,
+          "settled_moved_on": 0,
+          "gatherer_turns": 2302,
+          "gatherer_home_moves": 14,
+          "gatherer_moved_on": 4,
+          "clan_turns": 6163
+        },
+        "455": {
+          "field_tiles_100": 0,
+          "field_tiles_200": 0,
+          "field_days_200": 0.0,
+          "people_200": 51.19554152977731,
+          "farming_people_200": 0.0,
+          "farming_share_200": 0.0,
+          "farmers_200": 0,
+          "store_turns_at_pack": 0,
+          "turns": 200,
+          "settled_turns": 0,
+          "settled_home_moves": 0,
+          "settled_moved_on": 0,
+          "gatherer_turns": 2248,
+          "gatherer_home_moves": 20,
+          "gatherer_moved_on": 3,
+          "clan_turns": 2253
+        }
+      },
+      "total": {
+        "field_tiles_100": 38,
+        "field_tiles_200": 40,
+        "field_days_200": 216.33274743721714,
+        "people_200": 1089.2944994379295,
+        "farming_people_200": 75.50868439397944,
+        "farming_share_200": 0.06931888890739973,
+        "farmers_200": 16,
+        "store_turns_at_pack": 318,
+        "turns": 600,
+        "settled_turns": 2867,
+        "settled_home_moves": 4,
+        "settled_moved_on": 0,
+        "gatherer_turns": 23467,
+        "gatherer_home_moves": 81,
+        "gatherer_moved_on": 19,
+        "clan_turns": 32503
+      },
+      "civs_never_at_pack": 1
+    },
+    "towns": {
+      "civs": {
+        "453": {
+          "towns_100": 0,
+          "towns_200": 0,
+          "town_clans_200": 0,
+          "town_farmers_200": 0,
+          "towns_fields_200": 0,
+          "capital_towns_100": 0,
+          "capital_towns_200": 0,
+          "town": {
+            "clan_turns": 0,
+            "walk": 0.0,
+            "walk_per_turn": 0.0,
+            "traded": 0.0,
+            "traded_per_turn": 0.0
+          },
+          "farmers_outside": {
+            "clan_turns": 136,
+            "walk": 28.362533472938043,
+            "walk_per_turn": 0.2085480402421915,
+            "traded": 11.689182240164362,
+            "traded_per_turn": 0.08594986941297325
+          },
+          "outside": {
+            "clan_turns": 1600,
+            "walk": 292.4692030497799,
+            "walk_per_turn": 0.18279325190611243,
+            "traded": 182.53701249082675,
+            "traded_per_turn": 0.11408563280676672
+          },
+          "all": {
+            "clan_turns": 1600,
+            "walk": 292.4692030497799,
+            "walk_per_turn": 0.18279325190611243,
+            "traded": 182.53701249082675,
+            "traded_per_turn": 0.11408563280676672
+          }
+        },
+        "454": {
+          "towns_100": 1,
+          "towns_200": 1,
+          "town_clans_200": 3,
+          "town_farmers_200": 1,
+          "towns_fields_200": 1,
+          "capital_towns_100": 0,
+          "capital_towns_200": 0,
+          "town": {
+            "clan_turns": 524,
+            "walk": 0.0,
+            "walk_per_turn": 0.0,
+            "traded": 141.64088737836207,
+            "traded_per_turn": 0.270307036981607
+          },
+          "farmers_outside": {
+            "clan_turns": 751,
+            "walk": 155.17662971792637,
+            "walk_per_turn": 0.2066266707295957,
+            "traded": 33.077638143371,
+            "traded_per_turn": 0.04404479113631291
+          },
+          "outside": {
+            "clan_turns": 2847,
+            "walk": 827.4509851457403,
+            "walk_per_turn": 0.29063961543580624,
+            "traded": 335.1241448582442,
+            "traded_per_turn": 0.1177113259073566
+          },
+          "all": {
+            "clan_turns": 3371,
+            "walk": 827.4509851457403,
+            "walk_per_turn": 0.24546157969318907,
+            "traded": 476.76503223660666,
+            "traded_per_turn": 0.14143133557893997
+          }
+        },
+        "455": {
+          "towns_100": 0,
+          "towns_200": 0,
+          "town_clans_200": 0,
+          "town_farmers_200": 0,
+          "towns_fields_200": 0,
+          "capital_towns_100": 0,
+          "capital_towns_200": 0,
+          "town": {
+            "clan_turns": 0,
+            "walk": 0.0,
+            "walk_per_turn": 0.0,
+            "traded": 0.0,
+            "traded_per_turn": 0.0
+          },
+          "farmers_outside": {
+            "clan_turns": 0,
+            "walk": 0.0,
+            "walk_per_turn": 0.0,
+            "traded": 0.0,
+            "traded_per_turn": 0.0
+          },
+          "outside": {
+            "clan_turns": 1100,
+            "walk": 282.291359624613,
+            "walk_per_turn": 0.25662850874964815,
+            "traded": 118.53078049897289,
+            "traded_per_turn": 0.10775525499906626
+          },
+          "all": {
+            "clan_turns": 1100,
+            "walk": 282.291359624613,
+            "walk_per_turn": 0.25662850874964815,
+            "traded": 118.53078049897289,
+            "traded_per_turn": 0.10775525499906626
+          }
+        }
+      },
+      "total": {
+        "towns_100": 1,
+        "towns_200": 1,
+        "town_clans_200": 3,
+        "town_farmers_200": 1,
+        "towns_fields_200": 1,
+        "capital_towns_100": 0,
+        "capital_towns_200": 0,
+        "town": {
+          "clan_turns": 524,
+          "walk": 0.0,
+          "walk_per_turn": 0.0,
+          "traded": 141.64088737836207,
+          "traded_per_turn": 0.270307036981607
+        },
+        "farmers_outside": {
+          "clan_turns": 1487,
+          "walk": 226.7118053806994,
+          "walk_per_turn": 0.15246254564942796,
+          "traded": 70.61064439701636,
+          "traded_per_turn": 0.04748530221722687
+        },
+        "outside": {
+          "clan_turns": 16016,
+          "walk": 3734.8780275395934,
+          "walk_per_turn": 0.2331966800411834,
+          "traded": 2245.997271361649,
+          "traded_per_turn": 0.14023459486523782
+        },
+        "all": {
+          "clan_turns": 16540,
+          "walk": 3734.8780275395934,
+          "walk_per_turn": 0.22580882875088232,
+          "traded": 2387.6381587400115,
+          "traded_per_turn": 0.14435539049214097
+        }
+      },
+      "moves": {
+        "settled_turns": 2867,
+        "settled_town_steps": 3,
+        "settled_other_moves": 1,
+        "town_turns": 950,
+        "town_moves_off": 0
+      },
+      "most_homes_200": 3,
+      "first_town": 12,
+      "formed": 1,
+      "capitals_200": 3
+    },
+    "settle": {
+      "civs": [
+        {
+          "id": 453,
+          "posted": 0,
+          "at_100": 0,
+          "at_200": 0,
+          "clans_200": 0,
+          "people_200": 0.0,
+          "store_200": 0.0
+        },
+        {
+          "id": 454,
+          "posted": 0,
+          "at_100": 0,
+          "at_200": 0,
+          "clans_200": 0,
+          "people_200": 0.0,
+          "store_200": 0.0
+        },
+        {
+          "id": 455,
+          "posted": 1,
+          "at_100": 1,
+          "at_200": 1,
+          "clans_200": 1,
+          "people_200": 3.2294386759766893,
+          "store_200": 24.610548441755277
+        }
+      ],
+      "founded": 1,
+      "taken": 0,
+      "first": 21,
+      "at_100": 1,
+      "at_200": 1
+    },
+    "settling": {
+      "civs": {
+        "453": {
+          "settled_100": 2,
+          "settled_people_100": 27.14350541796602,
+          "clans_100": 16,
+          "people_100": 165.6995121862824,
+          "settled_200": 2,
+          "settled_people_200": 28.534696388897984,
+          "clans_200": 16,
+          "people_200": 179.7868909323248,
+          "settles": 1,
+          "goes_back": 0,
+          "clan_turns": 3199,
+          "settled_born": 14.065802918491558,
+          "settled_person_turns": 5268.1631939848685,
+          "gathering_born": 135.54780265585646,
+          "gathering_person_turns": 27101.576148907454
+        },
+        "454": {
+          "settled_100": 12,
+          "settled_people_100": 110.07748360219675,
+          "clans_100": 33,
+          "people_100": 245.19920138917698,
+          "settled_200": 10,
+          "settled_people_200": 102.91372870899353,
+          "clans_200": 33,
+          "people_200": 270.5919781347102,
+          "settles": 10,
+          "goes_back": 0,
+          "clan_turns": 6236,
+          "settled_born": 132.0334530464587,
+          "settled_person_turns": 17961.405625871794,
+          "gathering_born": 262.8165208662585,
+          "gathering_person_turns": 27684.545259631177
+        },
+        "455": {
+          "settled_100": 0,
+          "settled_people_100": 0.0,
+          "clans_100": 11,
+          "people_100": 51.06394413082045,
+          "settled_200": 0,
+          "settled_people_200": 0.0,
+          "clans_200": 11,
+          "people_200": 51.19554152977731,
+          "settles": 0,
+          "goes_back": 1,
+          "clan_turns": 2291,
+          "settled_born": 0.6641516128646728,
+          "settled_person_turns": 43.265893336022074,
+          "gathering_born": 84.27596765853578,
+          "gathering_person_turns": 10724.435459964649
+        }
+      },
+      "unaligned": {
+        "settled_100": 5,
+        "settled_people_100": 54.808687805341066,
+        "clans_100": 107,
+        "people_100": 564.3801351403945,
+        "settled_200": 6,
+        "settled_people_200": 86.97651007051151,
+        "clans_200": 104,
+        "people_200": 587.7200888411172,
+        "settles": 7,
+        "goes_back": 1,
+        "clan_turns": 20977,
+        "settled_born": 55.72038873144119,
+        "settled_person_turns": 12132.693142926011,
+        "gathering_born": 370.7277644529489,
+        "gathering_person_turns": 100094.27252875062
+      },
+      "total": {
+        "settled_100": 19,
+        "settled_people_100": 192.02967682550383,
+        "clans_100": 167,
+        "people_100": 1026.3427928466742,
+        "settled_200": 18,
+        "settled_people_200": 218.424935168403,
+        "clans_200": 164,
+        "people_200": 1089.2944994379295,
+        "settles": 18,
+        "goes_back": 2,
+        "clan_turns": 32703,
+        "settled_born": 202.48379630925612,
+        "settled_person_turns": 35405.5278561187,
+        "gathering_born": 853.3680556335996,
+        "gathering_person_turns": 165604.8293972539
+      },
+      "clans_changed": 20,
+      "clans_changed_twice": 0
+    },
+    "goods": {
+      "goods": [
+        {
+          "good": "salt",
+          "sources": 12,
+          "sources_held_200": 12,
+          "festivals": 783,
+          "held_200": 374.4125080428454,
+          "stores_200": 56,
+          "stores_away_200": 46,
+          "mean_steps_200": 2.232142857142857,
+          "max_steps_200": 5,
+          "civ_stores_200": 1,
+          "civ_most": 23.356775369789887
+        },
+        {
+          "good": "obsidian",
+          "sources": 5,
+          "sources_held_200": 5,
+          "festivals": 672,
+          "held_200": 8.81465131079431,
+          "stores_200": 35,
+          "stores_away_200": 29,
+          "mean_steps_200": 2.657142857142857,
+          "max_steps_200": 7,
+          "civ_stores_200": 0,
+          "civ_most": 0.0
+        }
+      ],
+      "festivals": 3581,
+      "festivals_wares": 1392,
+      "armies_armed": 0
+    },
+    "trade": {
+      "goods": [
+        {
+          "good": "game",
+          "count_200": 0.196,
+          "worth_200": 0.08880542498975066,
+          "count_watch": 0.18890751819532828,
+          "worth_watch": 0.08584640759122569
+        },
+        {
+          "good": "grain",
+          "count_200": 0.176,
+          "worth_200": 0.3278185635885434,
+          "count_watch": 0.1759643841532345,
+          "worth_watch": 0.3288041115255119
+        },
+        {
+          "good": "fruit",
+          "count_200": 0.18,
+          "worth_200": 0.17382766253542078,
+          "count_watch": 0.1735891475822124,
+          "worth_watch": 0.16620997409445176
+        },
+        {
+          "good": "fish",
+          "count_200": 0.19333333333333333,
+          "worth_200": 0.21790214094366492,
+          "count_watch": 0.18640526362585577,
+          "worth_watch": 0.2208780721181406
+        },
+        {
+          "good": "shellfish",
+          "count_200": 0.19333333333333333,
+          "worth_200": 0.1665601237752341,
+          "count_watch": 0.18634810552655312,
+          "worth_watch": 0.16435185757936877
+        },
+        {
+          "good": "salt",
+          "count_200": 0.016,
+          "worth_200": 0.01303579991819698,
+          "count_watch": 0.048463717308742646,
+          "worth_watch": 0.02060748838789747
+        },
+        {
+          "good": "obsidian",
+          "count_200": 0.04533333333333334,
+          "worth_200": 0.01205028424918903,
+          "count_watch": 0.040321863608073265,
+          "worth_watch": 0.013302088703403759
+        }
+      ],
+      "trades": 29754,
+      "trades_200": 147,
+      "largest_count_200": 0.196,
+      "largest_count_good": "game",
+      "largest_worth_200": 0.3278185635885434,
+      "largest_worth_good": "grain",
+      "army_turns_foreign": 0,
+      "food_foreign": 0.0,
+      "need_foreign": 0.0,
+      "army_turns_own": 0,
+      "unit_turns": 0,
+      "line_at_market": 0
+    },
+    "end": {
+      "over": {
+        "why": "limit",
+        "winner": 454,
+        "turn": 200
+      },
+      "early": false,
+      "capitals_fallen": 0,
+      "ranks": {
+        "453": 2,
+        "454": 1,
+        "455": 3
+      },
+      "led_rank": 2
+    }
+  },
+  "standing": {
+    "game": 0.3007634853163201,
+    "game_rank": 1,
+    "control": 0.3539161727052958,
+    "control_rank": 1,
+    "idle": 0.16446918990800014,
+    "idle_rank": 2,
+    "game_end": {
+      "how": "limit +200",
+      "rank": 1
+    },
+    "control_end": {
+      "how": "limit +200",
+      "rank": 1
+    },
+    "idle_end": {
+      "how": "limit +200",
+      "rank": 2
+    }
+  },
+  "land": {
+    "game": {
+      "id": 453,
+      "claimed": 45
+    },
+    "control": {
+      "id": 453,
+      "claimed": 90
+    }
+  },
+  "player": {
+    "orders_by_kind": {
+      "move": 74,
+      "raise": 47
+    },
+    "orders_per_100": 60.5,
+    "idle_turns": 108,
+    "longest_idle": 38,
+    "refused": [
+      {
+        "turn": 283,
+        "line": "{\"type\":\"raise\",\"n\":1,\"into\":459}",
+        "result": "refused: its line is cut: raise at a store"
+      },
+      {
+        "turn": 290,
+        "line": "{\"type\":\"move\",\"unit\":459,\"to\":170}",
+        "result": "refused: 459 is not a unit"
+      },
+      {
+        "turn": 316,
+        "line": "{\"type\":\"move\",\"unit\":504,\"to\":148}",
+        "result": "refused: 504 is not a unit"
+      }
+    ],
+    "noted": 0
+  }
+}

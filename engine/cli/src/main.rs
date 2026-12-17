@@ -23,6 +23,7 @@ mod sweep_total;
 mod sweep_towns;
 mod sweep_trade;
 mod view;
+mod view_clans;
 mod view_goods;
 mod view_land;
 

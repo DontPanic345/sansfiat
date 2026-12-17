@@ -117,6 +117,7 @@ fn plan_with(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
         return;
     }
     muster(w, civ, paths, give);
+    band(w, civ, give);
     let armies: Vec<u32> = w.units.values().filter(|u| u.civ == civ && u.camp().is_some()).map(|u| u.id).collect();
     for id in armies {
         direct(w, civ, id, paths, give);
@@ -329,6 +330,22 @@ fn muster(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
     let _ = give(w, civ, Decision::Order(order));
 }
 
+/// A band: while `civ` has an army and fewer than `PLAN.bands` more, and a clan home in its ring
+/// that none of its armies sees to (`ai_clans::wants_band`), it raises a new army of `PLAN.band`
+/// warriors at its capital, when it can feed them (`feeds_one_more`).
+fn band(w: &mut World, civ: u32, give: Give) {
+    let armies = w.units.values().filter(|u| u.civ == civ && u.camp().is_some()).count();
+    if armies == 0 || armies > PLAN.bands || !super::ai_clans::wants_band(w, civ) {
+        return;
+    }
+    let capital = w.civs[&civ].capital;
+    if !feeds_one_more(w, civ, pack_cap(f64::from(PLAN.band)), capital) {
+        return;
+    }
+    let order = Order::Raise { n: PLAN.band, kind: UnitKind::Camp, fighter: Fighter::Warriors, into: None, at: None };
+    let _ = give(w, civ, Decision::Order(order));
+}
+
 /// Whether army `id` outweighs `rival`'s capital: the fight there played forward by the fight's own
 /// rule, its people attacking the armies standing on it. A capital no army stands on falls to
 /// whoever walks onto it. It outweighs a held capital when the armies there are gone or beaten off
@@ -386,11 +403,14 @@ fn defence_at(w: &World, civ: u32, tile: usize) -> f64 {
 ///    when it outweighs it by `PLAN.edge`, else it stands across that army's line where its own line
 ///    feeds it, else it stands on its capital.
 /// 3. **Take a capital.** A rival's capital it outweighs (`outweighs`), no more than `PLAN.march`
-///    turns' walk away: it marches on it, and off again the turn it no longer outweighs it.
-/// 4. **Hurt the nearest rival.** Of `PLAN.raid` people or more: a rival's land inside its ring
+///    turns' walk away, or farther for a party with no clan to win: it marches on it, and off again
+///    the turn it no longer outweighs it.
+/// 4. **Win clans.** The clan home it weighs best (`ai_clans::clan_home`): it marches there and
+///    stands on it until the clans there are its civ's.
+/// 5. **Hurt the nearest rival.** Of `PLAN.raid` people or more: a rival's land inside its ring
 ///    (`PLAN.reach`) whose defenders it outweighs, a clan's home or ground first: it marches there,
 ///    takes the tile by standing on it and pillages it; and a rival army abroad whose line it can stand across.
-/// 5. Else it stands at its post with a zone along its line home.
+/// 6. Else it stands at its post with a zone along its line home.
 fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     let Some(u) = w.units.get(&id) else { return };
     let (here, dest, people) = (u.home, u.dest(), u.people);
@@ -465,20 +485,23 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     }
 
     // 3. Take a capital it outweighs.
+    // A capital within `PLAN.march` turns comes first; a party's farther one after the clans.
     let prize = civs::alive(w)
         .filter(|o| o.id != civ)
         .filter_map(|o| {
             let p = path_cached(w, paths, here, o.capital)?;
-            (party || turns(w, &p, here, 0.0) <= PLAN.march || here == o.capital).then_some((p.len(), o.id, o.capital))
+            let near = turns(w, &p, here, 0.0) <= PLAN.march || here == o.capital;
+            (party || near).then_some((!near, p.len(), o.id, o.capital))
         })
-        .filter(|&(_, o, _)| outweighs(w, id, o))
+        .filter(|&(_, _, o, _)| outweighs(w, id, o))
         .min()
-        .map(|(_, o, t)| (o, t));
+        .map(|(far, _, o, t)| (o, t, far));
     let fill = |w: &mut World, give: Give| {
         let name = settle::store_name(w, civ, home);
         go(w, give, home, format!("fills its pack at {name} before it sets out"));
     };
-    if let Some((rival, t)) = prize {
+    let clans = super::ai_clans::clan_home(w, civ, id, strength, party, paths);
+    if let Some((rival, t, _)) = prize.filter(|p| !p.2 || clans.is_none()) {
         if !packed && home_ground && dest != Some(t) {
             return fill(w, give);
         }
@@ -486,11 +509,26 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         return go(w, give, t, format!("marches on {name}'s capital at {}: it outweighs it", w.at(t)));
     }
     let on_capital = civs::alive(w).any(|o| o.id != civ && (o.capital == here || Some(o.capital) == dest));
-    if on_capital {
+    if on_capital && clans.is_none() {
         return go(w, give, home, "it no longer outweighs the capital: it pulls back".to_string());
     }
 
-    // 4. Hurt the nearest rival.
+    // 4. Win clans.
+    if let Some(h) = clans {
+        if h.tile == here {
+            if dest.is_some() {
+                w.note(id, format!("stands on the clans' home at {}: it {}", w.at(here), h.why));
+                let _ = give(w, civ, Decision::Order(Order::Move { unit: id, to: here }));
+            }
+            return;
+        }
+        if !packed && home_ground && dest != Some(h.tile) {
+            return fill(w, give);
+        }
+        return go(w, give, h.tile, format!("marches to {}: it {}", w.at(h.tile), h.why));
+    }
+
+    // 5. Hurt the nearest rival.
     if people + EPS >= PLAN.raid {
         let abroad: Vec<u32> = w
             .units
@@ -520,7 +558,7 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         }
     }
 
-    // 5. Its post.
+    // 6. Its post.
     stand(w, civ, id, paths, give)
 }
 

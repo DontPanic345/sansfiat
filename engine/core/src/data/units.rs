@@ -60,6 +60,16 @@ pub struct PlanRules {
     pub party: f64,
     /// How many of the nearest rival tiles an army weighs when it picks one to pillage.
     pub looks: usize,
+    /// Armies a civ keeps beside its first, each of `band` warriors, to win clans while clans are in reach.
+    pub bands: usize,
+    /// Turns' walk from a store within which an army goes to win a clan (`units::clan_reach`).
+    pub clan_march: u32,
+    pub band: u32,
+    /// A share: what a rival's clan is worth to win beside an unaligned one, for taking two turns.
+    pub rival_clan: f64,
+    /// A share: what a clan of its own a rival army stands on is worth to win back beside an
+    /// unaligned one.
+    pub defend: f64,
     pub note: &'static str,
 }
 
@@ -82,12 +92,20 @@ pub const PLAN: PlanRules = PlanRules {
     low: 1.0,
     party: 4.0,
     looks: 12,
+    bands: 2,
+    clan_march: 2,
+    band: 1,
+    rival_clan: 0.5,
+    defend: 2.0,
     note: "Tuned on the seven retro maps against the judge's led games (relay/specs/157/canvas.md): feed 1.5 fills \
            a pack past spoilage where 1.25 never did; march 3 or 4 and a party of 4 keep an army where its pack \
            and the land feed it (a stack of 14 sent 16 steps starved every time); low 1 turns a party back \
            before it starves and still reaches a rival (2 kept every warrior fed but took 5 tiles against 17). hold 15 (relay/specs/336/scores.md): at 6 a party of 4 never widens the claim it is \
            founded with and 8 tiles change hands on the retro maps; at 15, 36 do and the lead changes 13 times; \
-           at 30 the claims cover the map and one capital falls where two did.",
+           at 30 the claims cover the map and one capital falls where two did. Clans (relay/specs/700/ai.md), on the \
+           seven maps 200 turns on: clan_march 2 holds 3608 people in civs' clans against 2985 inside the ring \
+           alone and 3645 at 3; bands 2 of 1 warrior against 1 and 3 (2877 and 3107 inside the ring, 3 starving \
+           more warriors); rival_clan 0.5 for its two turns; defend 2 wins back a clan before a new one.",
 };
 
 pub struct UnitRules {

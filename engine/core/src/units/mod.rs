@@ -13,6 +13,7 @@
 //! the queries and the `units` step are here.
 
 mod ai;
+mod ai_clans;
 mod camp;
 pub mod fight;
 mod forage;
@@ -40,6 +41,7 @@ pub use line::{
     cut_at, cut_by_rival, cut_off, line, line_from, past_reach, path_between, ring, ring_capital, route, store_choice,
     store_line, store_of, turns,
 };
+pub use paths::clan_reach;
 pub use scout::{doing_text, pack_turns, shut, store_walk, Doing, ScoutState};
 pub use search::{route_plan, search_view, Plan, SearchView};
 

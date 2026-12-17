@@ -43,6 +43,17 @@ pub(super) fn within_march(w: &World, from: usize) -> BTreeMap<usize, f64> {
     cost_map(w, &[from], bound, |i| walkable(w, i))
 }
 
+/// The clan homes `civ`'s armies reach: every walkable tile within `PLAN.clan_march` turns' walk of
+/// one of its stores (its capital and settlements), with the walk's cost. An army sets out with a full
+/// pack, stands a turn or two on a clan's home and comes back on it.
+pub fn clan_reach(w: &World, civ: u32) -> BTreeMap<usize, f64> {
+    if w.civs.get(&civ).is_none_or(|c| c.is_out()) {
+        return BTreeMap::new();
+    }
+    let bound = (PLAN.clan_march as f64 * UNIT.labour) * 1.001 + 1e-6;
+    cost_map(w, &crate::settle::roots(w, civ), bound, |i| walkable(w, i))
+}
+
 /// The tiles reachable from `from` over the steps `path_between` takes: from `i` into a neighbour
 /// `j` when `step_cost(i, j)` is a step and `j` is walkable. `path_by` has no cost cap, so the flood
 /// reaches what the search does.

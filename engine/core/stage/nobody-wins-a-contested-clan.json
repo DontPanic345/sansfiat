@@ -1,0 +1,370 @@
+{
+  "name": "nobody-wins-a-contested-clan",
+  "claim": "Armies of two civs on one clan's home, a scout on another's, and a claim over a third's: none of the three clans is anyone's.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ . . . . . . . . . ~ ~ ~",
+    " ~ ~ . . . . . . . . . ~ ~ ~",
+    "~ ~ ~ . . . . . . . . . ~ ~ ~",
+    " ~ ~ ~ . . . . . . . . . ~ ~",
+    "  ~ ~ ~ . . . . . . . . . ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . . . . . . . . .",
+    ". . . . A e . c . . . B . . .",
+    " . . . . . . d . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    },
+    {
+      "mark": "B"
+    }
+  ],
+  "people": 12,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "d"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "d"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "d"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "d"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "d"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "e"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "e"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "e"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "e"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "e"
+      },
+      "good": 4,
+      "amount": 40
+    }
+  ],
+  "armies": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "c"
+      },
+      "people": 6
+    },
+    {
+      "civ": 1,
+      "at": {
+        "mark": "c"
+      },
+      "people": 6
+    }
+  ],
+  "stores": [
+    {
+      "civ": 0,
+      "food": 60
+    },
+    {
+      "civ": 1,
+      "food": 60
+    }
+  ],
+  "orders": [
+    {
+      "turn": 0,
+      "civ": 0,
+      "order": {
+        "type": "claim",
+        "tiles": [
+          {
+            "mark": "e"
+          }
+        ]
+      }
+    }
+  ],
+  "turns": 3,
+  "holds": [
+    {
+      "at": 1,
+      "fact": {
+        "all": [
+          {
+            "landOf": {
+              "at": {
+                "mark": "e"
+              },
+              "civ": 0
+            }
+          },
+          {
+            "fought": {
+              "at": {
+                "mark": "c"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "every": {
+        "all": [
+          {
+            "clanCiv": {
+              "at": {
+                "mark": "c"
+              },
+              "civ": null
+            }
+          },
+          {
+            "clanCiv": {
+              "at": {
+                "mark": "d"
+              },
+              "civ": null
+            }
+          },
+          {
+            "clanCiv": {
+              "at": {
+                "mark": "e"
+              },
+              "civ": null
+            }
+          },
+          {
+            "events": {
+              "kind": "clanJoined",
+              "eq": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "clans": [
+    {
+      "home": {
+        "mark": "c"
+      },
+      "tiles": [
+        {
+          "mark": "c"
+        }
+      ],
+      "people": 6
+    },
+    {
+      "home": {
+        "mark": "d"
+      },
+      "tiles": [
+        {
+          "mark": "d"
+        }
+      ],
+      "people": 6
+    },
+    {
+      "home": {
+        "mark": "e"
+      },
+      "tiles": [
+        {
+          "mark": "e"
+        }
+      ],
+      "people": 6
+    }
+  ],
+  "scouts": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "d"
+      },
+      "pack": 10
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+turn 281 (+0): civ 453 12.9%, civ 454 12.5%, civ 455 6.9%; leader civ 453
+turn 291 (+10): civ 453 16.9%, civ 454 17.8%, civ 455 5.6%; leader civ 454
+turn 301 (+20): civ 453 20.7%, civ 454 19.2%, civ 455 6.5%; leader civ 453
+turn 311 (+30): civ 453 23.1%, civ 454 21.3%, civ 455 5.5%; leader civ 453
+turn 321 (+40): civ 453 25.9%, civ 454 21.9%, civ 455 4.3%; leader civ 453
+turn 331 (+50): civ 453 28.3%, civ 454 21.9%, civ 455 4.0%; leader civ 453
+turn 341 (+60): civ 453 29.3%, civ 454 21.9%, civ 455 4.8%; leader civ 453
+turn 351 (+70): civ 453 30.3%, civ 454 23.2%, civ 455 5.4%; leader civ 453
+turn 361 (+80): civ 453 30.4%, civ 454 23.1%, civ 455 5.5%; leader civ 453
+turn 371 (+90): civ 453 29.1%, civ 454 23.6%, civ 455 5.4%; leader civ 453
+turn 381 (+100): civ 453 30.8%, civ 454 22.5%, civ 455 6.4%; leader civ 453
+turn 391 (+110): civ 453 31.2%, civ 454 22.9%, civ 455 6.0%; leader civ 453
+turn 401 (+120): civ 453 31.3%, civ 454 23.8%, civ 455 4.6%; leader civ 453
+turn 411 (+130): civ 453 30.7%, civ 454 24.3%, civ 455 4.7%; leader civ 453
+turn 421 (+140): civ 453 30.0%, civ 454 25.1%, civ 455 4.5%; leader civ 453
+turn 431 (+150): civ 453 29.8%, civ 454 26.6%, civ 455 4.8%; leader civ 453
+turn 441 (+160): civ 453 29.4%, civ 454 27.1%, civ 455 4.5%; leader civ 453
+turn 451 (+170): civ 453 29.5%, civ 454 27.5%, civ 455 4.5%; leader civ 453
+turn 461 (+180): civ 453 30.8%, civ 454 27.5%, civ 455 4.8%; leader civ 453
+turn 471 (+190): civ 453 30.8%, civ 454 27.7%, civ 455 4.2%; leader civ 453
+turn 481 (+200): civ 453 30.1%, civ 454 28.0%, civ 455 4.4%; leader civ 453
+led civ 453: Standing at +200 30.1% (rank 1) in the game, 35.4% (rank 1) with every civ on the AI, 16.4% (rank 2) idle led civ
+end (game / control / idle): limit +200 rank 1 / limit +200 rank 1 / limit +200 rank 2
+land (game / control): 45 / 90 tiles claimed
+doubt (game / control): lead changes 2 / 4, spread +200 0.257 / 0.296, swings 5 / 2
+motion (game / control): clans changed 53 / 34, people 307.2 / 236.1, land tiles 172 / 129, clans left 0 / 0, claimed tiles taken 26 / 9
+fight (game / control): people fallen 5.21 / 0.00, tiles taken 1 / 0, armies surrendered 5 / 0
+fight by civ (game): 453: fallen 2.05 taken 0 surrendered 4; 454: fallen 1.40 taken 1 surrendered 1; 455: fallen 1.76 taken 0 surrendered 0
+fields (game / control): farming share at +200 0.092 / 0.109, field tiles at +200 17 / 23, store turns at a pack 175 / 182 of 200
+trade (game): army-turns fed at a foreign market 3 (food 2.2 of 12.0 needed), at its own 0, unit-turns trading 3; trades 29787, largest count share at +200 game 19.2%, by worth grain 34.0%
+settling, led civ (game / control): settled at +100 4/35 clans (65/310 people) / 5/30 clans (69/289 people), at +200 4/34 clans (66/313 people) / 7/37 clans (111/372 people), settles 2 / 3, back to gathering 0 / 0; towns at +200 1 / 1, capital towns 0 / 0
+player orders: 121 (move 74, raise 47), 60.50 per 100 turns; turns with none 108 of 200, longest run 38
+player lines: 3 refused, 0 noted
+  refused at turn 283: {"type":"raise","n":1,"into":459} (refused: its line is cut: raise at a store)
+  refused at turn 290: {"type":"move","unit":459,"to":170} (refused: 459 is not a unit)
+  refused at turn 316: {"type":"move","unit":504,"to":148} (refused: 504 is not a unit)

@@ -145,8 +145,6 @@ pub struct Watch {
     claim_taken: u32,
     /// Capitals taken after the pick (`CapitalFell`).
     capitals_fallen: u32,
-    /// Each civ's Standing in its parts at +200.
-    parts_200: Option<BTreeMap<u32, stats::Parts>>,
     /// Each civ's land at +200.
     civs_200: Vec<CivLand>,
     economy: Economy,
@@ -195,7 +193,6 @@ impl Watch {
             land_wait: 0,
             claim_taken: 0,
             capitals_fallen: 0,
-            parts_200: None,
             civs_200: Vec::new(),
             economy: Economy::default(),
             supply: Supply::pick(w),
@@ -305,7 +302,6 @@ impl Watch {
         self.festival = festival;
         if now == 200 {
             self.trails_200 = Some(stats::trails(w));
-            self.parts_200 = Some(stats::standing_parts(w));
             self.civs_200 = civ_lands(w);
             self.supply.at_200(w);
         }
@@ -390,7 +386,6 @@ impl Watch {
         let share = |offset: u32| at(offset).map(|s| s.values().sum::<f64>());
         let top = |offset: u32| at(offset).map(|s| s.values().copied().fold(0.0, f64::max));
         let (lowest, highest) = self.spread_range();
-        let parts = self.parts_200.as_ref();
         Scores {
             standing: StandingScores {
                 civs: at(0)
@@ -400,15 +395,12 @@ impl Watch {
                                 id,
                                 at_100: at(100).and_then(|m| m.get(&id).copied()),
                                 at_200: at(200).and_then(|m| m.get(&id).copied()),
-                                clans_200: parts.and_then(|p| p.get(&id)).map(|p| p.clans),
-                                land_200: parts.and_then(|p| p.get(&id)).map(|p| p.land),
                             })
                             .collect()
                     })
                     .unwrap_or_default(),
                 top_200: top(200),
                 aligned_200: share(200),
-                on_land_200: parts.map(|p| p.values().map(|p| p.land).sum()),
             },
             doubt: DoubtScores {
                 lead_changes: self.lead_changes,

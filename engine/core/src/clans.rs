@@ -59,6 +59,10 @@ pub struct Clan {
     /// and above its own civ's); 0 otherwise. At `LEANING.leave_run` it leaves (`leaning.rs`).
     #[serde(default)]
     pub drawn: u32,
+    /// The civ whose army made it unaligned, and the civ it was, while it stays unaligned
+    /// (`leaning::stand`); `None` once it joins a civ.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub freed: Option<Freed>,
     /// The clan it divided from or sent out as a daughter; its daughters leave with it.
     #[serde(default)]
     pub parent: Option<u32>,
@@ -84,6 +88,15 @@ pub struct Clan {
     pub born: f64,
     #[serde(skip)]
     pub crowded: f64,
+}
+
+/// Who made a clan unaligned: the civ whose army stood on its home (`by`), the civ it was (`from`),
+/// and the turn.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Freed {
+    pub by: u32,
+    pub from: u32,
+    pub turn: u32,
 }
 
 impl Deref for Clan {
@@ -160,6 +173,7 @@ pub fn new_clan(id: u32, home: usize, people: f64) -> Clan {
         gifts: BTreeMap::new(),
         market_turns: 0,
         drawn: 0,
+        freed: None,
         parent: None,
         fields: 0.0,
         sown: Vec::new(),

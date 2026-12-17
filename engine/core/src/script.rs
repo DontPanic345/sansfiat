@@ -140,3 +140,61 @@ impl Auto {
         });
     }
 }
+
+/// The Reach player: the two rules the M5 retro's player won by, read off the view as a player would.
+/// It keeps `JUDGE.reach_guard` warriors on its capital, raising one a turn into the army there (its
+/// lowest), and sends the order the Reach line names: a second army, raised at the capital when it
+/// has none, marches to the clan home the line names (`outlook::clan_to`) and stands there; while the
+/// store can't raise one, the army on the capital goes. The
+/// judge leads each civ with it as a control.
+pub struct Reach;
+
+impl Reach {
+    /// Gives the led civ's orders for the current turn. Nothing before the pick, when watching, or
+    /// after the end.
+    pub fn orders(w: &mut World) {
+        let (Phase::Main, Some(me)) = (w.phase, w.player) else { return };
+        let capital = w.civs[&me].capital;
+        let camps: Vec<(u32, usize, f64)> = w
+            .units
+            .values()
+            .filter(|u| u.civ == me && u.kind() == units::UnitKind::Camp)
+            .map(|u| (u.id, u.home, u.people))
+            .collect();
+        let guard = camps.iter().find(|c| c.1 == capital).copied();
+        let order = |w: &mut World, order: Order| w.act(Action::Order { civ: me, order });
+        if guard.is_none_or(|g| g.2 < crate::data::JUDGE.reach_guard) {
+            let into = guard.map(|g| g.0);
+            let _ = order(
+                w,
+                Order::Raise { n: 1, kind: units::UnitKind::Camp, fighter: Default::default(), into, at: None },
+            );
+        }
+        let runner = camps.iter().find(|c| Some(c.0) != guard.map(|g| g.0)).copied();
+        let Some(to) = crate::outlook::clan_to(w, me) else { return };
+        match runner {
+            Some((id, home, _)) if home != to.home => {
+                let dest = w.units.get(&id).and_then(|u| u.dest());
+                if dest != Some(to.home) {
+                    let _ = order(w, Order::Move { unit: id, to: to.home });
+                }
+            }
+            Some(_) => {}
+            // No second army: raise one, and while the store can't, the army on the capital goes.
+            None => {
+                let new = Order::Raise {
+                    n: 1,
+                    kind: units::UnitKind::Camp,
+                    fighter: Default::default(),
+                    into: None,
+                    at: None,
+                };
+                if let (Err(_), Some((id, _, _)), false) = (order(w, new), guard, to.here) {
+                    if w.units.get(&id).and_then(|u| u.dest()) != Some(to.home) {
+                        let _ = order(w, Order::Move { unit: id, to: to.home });
+                    }
+                }
+            }
+        }
+    }
+}
