@@ -87,10 +87,19 @@ at (-3, -5) is the home used for the claim check.
 | AC4, words and Reach | Met. The page paints over clan 429's home and ends the turn. Its inspect civ stays null and the feed has no join. Small 2's CLI print and legal orders give the raise for clan 2. The old claim-to-clan wording is gone. |
 | AC5, page | Met. The staged scout wins nobody and both armies are still on the contested home when its clan reads null civ. |
 | D1, page | Met. The two clans sharing Blue's home finish the same turn Red and unaligned, respectively. A clan on a painted zone tile beyond the army's home remains unaligned. |
-| D4, page | Not met. The page shows Red's loss alert and the clan freed by Blue at Red's market. In the gift trial a subsequent turn gave the clan to Blue's stationed army before a Red gift could secure the join. Build-1's native gift case supplies the rule evidence. |
+| D4, page | Met. Blue frees a Red clan at Red’s market and Red receives an alert. Raising Red’s gift produces a join by Red’s gifts on the next turn. Blue’s army, still on the home, then frees it again. The native gift rejoin test also passes. |
 | D7 | Met. The freed line appears in the panel, the feed describes the freeing, and inspect reads the civ and freer. The CLI test checks both directions of freeing. |
 | D8, freed cloth | Met. The map's clan colour probe reads the freed clan as nearest the pale cloth. |
 
 The page stages can turn AI planning off through `StageSpec.ai`. On the contested
 fixture this keeps Blue on the shared home, as the native test does. The regular
 small 2 claim check uses the seed's usual AI.
+
+The single foreground `engine/check.sh` run passed formatting, Clippy, and the core
+suite, then caught the CLI's existing 90-line bound. The text view now names the
+nearest clan per rival and the two-view small 2 transcript is 85 lines. The rerun
+passed formatting, Clippy, the CLI and web Rust suites, the wasm build, all five
+cross-build digest comparisons, the Node data and map checks, and the atlas check.
+`all.mjs` discovered `won.mjs` and passed all scripts except `art.mjs`, which found
+the new feed kind missing its sound entry. After mapping it to the existing clan-loss
+cue, both `art.mjs` and `won.mjs` passed directly.

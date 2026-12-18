@@ -91,13 +91,28 @@ try {
 
   const loss = WON(fixture('army-wins-a-clan'));
   loss.armies = [{ civ: 1, at: { mark: '2' }, people: 4 }];
-  loss.clans = [{ ...loss.clans[1], civ: 0, market: 0 }];
+  loss.people = 5;
+  loss.food = loss.food.filter((food) => food.at.mark !== '2');
+  loss.stores[0].food = 160;
+  loss.clans = [{ ...loss.clans[1], civ: 0, market: 0, people: 2.4 }];
   await stage(page, loss);
   const [lost] = await clansAt(2, 0);
   await end();
   assert.ok((await page.eval("document.querySelector('#alerts').textContent")).includes(`Clan ${lost.id} is freed from Red by Blue's army`));
   assert.equal(await alignment(lost), "Freed by Blue: one more turn with an army on its home makes it Blue's");
   console.log('Losing a Red clan to Blue raises an alert and shows Blue’s freed line.');
+
+  const led = (await view()).player;
+  await page.press(`button.chip[data-civ="${led}"]`);
+  await page.eval(`(() => {
+    for (let n = 0; n < 58; n++) {
+      [...document.querySelectorAll('button')].find((button) => button.textContent.trim() === 'Gift +1').click();
+    }
+  })()`);
+  await end();
+  assert.ok((await feed()).includes(`Clan ${lost.id} joins Red: won by Red's gifts`));
+  assert.equal((await inspect(lost)).civ, null, 'the Blue army can free the clan again after it joins by gift');
+  console.log('Red’s gift wins the freed clan before the Blue army frees it again.');
 
   await lead(page, { civ: 'Red' });
   const pick = await view();

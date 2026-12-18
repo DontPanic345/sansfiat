@@ -204,8 +204,15 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     out += &town_lines(w, me);
     let freed: std::collections::BTreeMap<_, _> =
         w.events.iter().filter(|e| e.kind == EventKind::ClanFreed).filter_map(|e| e.clan.map(|id| (id, e))).collect();
-    for k in w.clans.values().filter(|k| k.civ.is_some_and(|c| c != me)) {
-        out += &format!("  clan {} at {}: {}\n", k.id, tile(w, k.home), clan_whose(w, k, me));
+    for rival in civs::alive(w).filter(|rival| rival.id != me) {
+        if let Some(k) = w
+            .clans
+            .values()
+            .filter(|k| k.civ == Some(rival.id))
+            .min_by_key(|k| (engine::land::steps(w, c.capital, k.home), k.home, k.id))
+        {
+            out += &format!("  clan {} at {}: {}\n", k.id, tile(w, k.home), clan_whose(w, k, me));
+        }
     }
     out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}; a gift reaches only those that trade there):\n", LEANING.join);
     let reach = w.markets.get(&c.market).map(|m| markets::in_reach(w, m.tile).0).unwrap_or_default();
