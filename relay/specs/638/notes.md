@@ -69,3 +69,28 @@ digest comparisons, the Node data and map checks, the atlas check and every Chro
 script passed. A wasm inspect probe on turn 3 read `state.civ: null`, `state.freed: 8`
 and `land: null` on Clan 13, with the feed naming Blue and Red as the former civ and freer.
 The source search finds no `By::Land`, `leaning::land` or Standing land fields.
+
+## Build-2 on relay/651
+
+The next Reach player reads `outlook::reach(w, civ).army_clan` and uses its `order`.
+It is a Move from a non-guard army when one can reach an unoccupied-by-rivals home,
+or a Raise for the nearest clan otherwise. Small 2 as Red gives
+`raise a warrior to win clan 2 at (-13, 0)` in the CLI and page. Clan 2 comes first
+by the settled key, checked independently from the page's map coordinates. Clan 429
+at (-3, -5) is the home used for the claim check.
+
+| Line | Build-2 reading |
+|---|---|
+| Goal, views | Met. `won.mjs` gives Move to… through the page. The first clan reads Yours, won by your army, and the Blue clan reads Freed by you for one turn, then Yours. The CLI prints the instructions for a clan freed by Red and a clan freed from Red. |
+| AC1, page | Met. The first clan's inspect civ becomes Red on arrival and the feed names Red's army standing on its home. |
+| AC2, page | Met. Inspect gives null civ and Red as freer after one turn on the Blue home, then Red civ and null freer after another turn. |
+| AC4, words and Reach | Met. The page paints over clan 429's home and ends the turn. Its inspect civ stays null and the feed has no join. Small 2's CLI print and legal orders give the raise for clan 2. The old claim-to-clan wording is gone. |
+| AC5, page | Met. The staged scout wins nobody and both armies are still on the contested home when its clan reads null civ. |
+| D1, page | Met. The two clans sharing Blue's home finish the same turn Red and unaligned, respectively. A clan on a painted zone tile beyond the army's home remains unaligned. |
+| D4, page | Not met. The page shows Red's loss alert and the clan freed by Blue at Red's market. In the gift trial a subsequent turn gave the clan to Blue's stationed army before a Red gift could secure the join. Build-1's native gift case supplies the rule evidence. |
+| D7 | Met. The freed line appears in the panel, the feed describes the freeing, and inspect reads the civ and freer. The CLI test checks both directions of freeing. |
+| D8, freed cloth | Met. The map's clan colour probe reads the freed clan as nearest the pale cloth. |
+
+The page stages can turn AI planning off through `StageSpec.ai`. On the contested
+fixture this keeps Blue on the shared home, as the native test does. The regular
+small 2 claim check uses the seed's usual AI.

@@ -147,3 +147,15 @@ export const PLACE_STATES = `(() => {
   m.drawNow();
   return 'set';
 })()`;
+
+/** The march omits the native stage's scripted orders so the player gives them on the page. */
+export const WON = (spec) => ({
+  ...spec,
+  ai: false,
+  armies: [{ ...spec.armies[0], at: { mark: 'x' } }],
+  clans: [
+    ...spec.clans,
+    { ...spec.clans[1], civ: null, tiles: [] },
+    { ...spec.clans[0], home: { mark: '4' }, tiles: [{ mark: '4' }] },
+  ],
+});

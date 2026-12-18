@@ -6,6 +6,7 @@
 // {kind: 'tile', tile}. `ctx` is what the page knows: {v (Sim.view), model (model.js), layout, terrain,
 // goods, rules, sim, view (MapView), routing, outcome, painting}.
 
+import { clanAlignment } from './model.js';
 import { festivalShape, settlementShape, tileShape } from './panels-land.js';
 import { wareRows } from './panels-goods.js';
 
@@ -369,12 +370,6 @@ function scoutShape(ctx, u) {
   };
 }
 
-/** The clan's current alignment. */
-function whose(civ) {
-  if (!civ) return 'Unaligned: it can join by leaning or when an army ends a turn alone on its home';
-  return `Aligned with ${civ.name}`;
-}
-
 /** The unaligned clans leaning towards civ `id`, strongest first, up to ten: rows that select their clan. */
 function leaningRows(ctx, id) {
   const { v, rules } = ctx;
@@ -438,7 +433,7 @@ function civShape(ctx, c) {
     { label: 'Joined', value: c.joined, tip: 'Clans joined since founding' },
     ...claimNumbers(ctx, c.id),
     giftRow(c),
-    ...(c.reach_line ? [{ label: 'Reach', value: c.reach_line, tip: 'What you can order now that brings a clan or a rival’s land: the gift or an army that ends its turn on a rival’s tile' }] : []),
+    ...(c.reach_line ? [{ label: 'Reach', value: c.reach_line, tip: 'What you can order now that brings a clan or a rival’s land: the gift, an army that ends its turn on a clan’s home, or an army that ends its turn on a rival’s tile' }] : []),
     ...(c.capital_line ? [{ label: 'Capital', value: c.capital_line, tip: 'A rival army that ends its turn on your capital with no army of yours there takes it, and you lose' }] : []),
     {
       label: 'Keep',
@@ -516,8 +511,9 @@ function clanShape(ctx, k) {
   const leans = Object.entries(k.leaning)
     .sort(([, a], [, b]) => b - a)
     .map(([civ, x]) => `${civName(ctx, +civ)} ${Math.round((100 * x) / rules.join)}%`);
+  const tip = 'An army ending a turn alone on a clan’s home frees a rival’s clan or wins an unaligned clan.';
   const numbers = [
-    { label: 'Civ', value: civ ? civ.name : 'None', tip: whose(civ) },
+    { label: 'Civ', value: clanAlignment(v, k), tip },
     { label: 'People', value: f2(k.people), tip: 'The people in the clan' },
     { label: 'Fed', value: `${Math.round(100 * k.fed_ratio)}%`, tip: 'The share of its food need the clan met last turn' },
     { label: 'Territory', value: `${k.territory.length} tiles`, tip: 'Tiles of the clan’s territory' },
