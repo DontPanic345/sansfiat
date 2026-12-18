@@ -26,7 +26,7 @@ words on a build's page; how many match games fit), its brief names the proof an
 | build-1 | The harness under Node, the pick copier, #547's positions, the engine rule checks | `sim.mjs`, the position and check formats, `rules.json` |
 | build-2 | The page checks in headless Chrome, the text view, the stage tests, the judge's Reach row; agreement with `bench/547-pages` | `page.mjs`, the page half of `rules.json`, `pages.md` |
 | build-3 | The puzzles: format, runner, the 30, `puzzles.md` for the owner | `puzzles.mjs`, `puzzles.json` |
-| build-4 | The matches, the graft of the base planner, the decoys, D7 and `grade.py` folded in | `matches.mjs`, `matches.rs`, `decoys/` |
+| build-4 | The matches, the graft of the base planner, the decoys, D7 and `grade.py` folded in, the AI line's bar | `matches.mjs`, `matches.rs`, `decoys.mjs` |
 | build-5 | The workflow, the two model steps, the results file, the proving runs | `grade.yml`, `results.mjs`, `calibration.md` |
 
 ## What running settled here
@@ -49,6 +49,24 @@ words on a build's page; how many match games fit), its brief names the proof an
   therefore a **copy** of a retro pick as a `map` stage (below).
 - **Orders go through `act` only for the led civ** (`world.rs` validate: "that civ is not
   yours"), which decides how a match seats its planners (build-4).
+
+Spec-review ran these on the same runner (4 cores):
+
+- **The `relay` environment deploys only from `main`** (its one branch policy is `main`). A run
+  started by a push to `grade/**` can't read `CLAUDE_CODE_OAUTH_TOKEN`, and before this piece
+  merges no run can come from `main`. So the proving runs grade with the model jobs off, and the
+  two model steps are proved by build-5 running the same script locally (decision 13).
+- **`grade.py`'s probe takes 22 s on small 2 and 39 s on large 8** on #648's head (300 turns
+  from the pick, the example compiled), one map after another, so the seven maps are about
+  3 minutes alone. It also plays D7's 42 games itself unless given `--no-rival`, and the staged
+  trials unless `--no-stages`. Run as the brief first had it (D7 beside a whole `grade.py`), the
+  matches job plays D7 twice and can't fit 6 minutes. Decision 14 now splits it per map.
+- **A release build of `sansfiat` on #648 takes 61 s** with the cargo registry warm. The wasm
+  build is about as long, so the `build` job's 6 minutes hold with `rust-cache`.
+- **Every decoy on the base's rules is a habit in a world where no army wins a clan.** On the
+  base the take puzzles score poor for every AI, and calibration.md has the base at 0 of 8 on
+  the staged trials, so a rush planner there can't show whether the grader would reward rushing.
+  Decisions 10 and 16 grade the decoys on the planner fix as well.
 
 ## Decisions (the owner can overrule each on the PR)
 
@@ -96,33 +114,61 @@ words on a build's page; how many match games fit), its brief names the proof an
    much, 0.5 between. The rating is the mean score with a 90% interval by bootstrap over
    (map, salt), also given as an Elo gap, `400·log10(p/(1−p))`. The base graded against itself
    plays identical twins and rates exactly 0.5, which is the method's own check.
-10. **The decoys are the base commit with its planner swapped**: do-nothing (`plan_with` returns),
-    random (each army to a random tile within its march, by a hash of turn, civ and unit, never
-    `w.rng`), and rush (each army to the nearest clan home not its civ's, as `rival.rs`'s
-    `nearest`). Each is a patch in `relay/grade/decoys/` applied by the workflow's `decoy` input.
-    The AC says decoys score below "the base commit"; on the base's rules an army wins no clan, so
-    take puzzles score poor for every decoy and the base alike, and the restraint puzzles and the
-    matches separate them. The do-nothing decoy fails the AI floor check (an AI army one step from
-    an open clan wins it) as well as the rule lines the base lacks.
+10. **A decoy is a planner swapped into any head**: do-nothing (every decision dropped: no
+    gift, claim, muster or order), random (each army to a random tile within its march, by a hash
+    of turn, civ and unit, never `w.rng`), and rush (each army, every turn, to the nearest clan
+    home not its civ's, away from capitals, as `rival.rs`'s `nearest`). Random and rush keep the
+    planner's gift, claim and muster and replace only the armies' moves, so they differ from the
+    planner only where the armies go. `relay/grade/decoys.mjs apply NAME ENGINE_DIR` wraps the
+    head's `plan_with` (renamed, with a `plan_with` that filters its decisions through the decoy),
+    so one decoy serves the base and the planner fix alike; a head with no `fn plan_with(` in
+    `units/ai.rs` gets "the decoy doesn't apply". The workflow's `decoy` input applies it. The
+    do-nothing decoy fails the AI floor check (E10: an AI army one step from an open clan wins it).
 11. **Determinism.** "The same scores" means the scripted scores: rule and page check verdicts,
     puzzle outcomes, the match rating and its interval, D7 and `grade.py`'s readings. The two
     model scores are reported beside them and may differ between runs.
-12. **Results.** The workflow commits `relay/bench/<n>/grades/<sha>[-<decoy>]/` (`results.json`,
-    `results.md`, `shots/`, the code review, the look's ratings) to the branch `bench/<n>-grades`,
-    and uploads the same folder as the run's artifact. The base commit is graded first: its
-    screenshots are what the look compares each build's with.
-13. **Triggers.** `workflow_dispatch` with inputs `bench`, `head` (a ref or SHA), `decoy`
-    (`none`, `nothing`, `random`, `rush`) and `models` (on by default), for use from main; and
-    `push` to `grade/**` branches, reading the same fields from `relay/grade/request.json` in the
-    pushed commit, so the piece can run the workflow before it merges (a dispatch needs the file
-    on the default branch).
-14. **D7 of `rubric.md` and `grade.py`'s readings run in the matches job**, unchanged, as
-    supporting numbers. The judged moments and the model page session are gone.
+12. **Results.** The workflow commits `relay/bench/<n>/grades/<sha>[-<patch>][-<decoy>]/`
+    (`results.json`, `results.md`, `shots/`, the code review, the look's ratings) to the branch
+    `bench/<n>-grades`, and uploads the same folder as the run's artifact. Runs finish side by
+    side, so the commit rebases and retries its push (each run writes its own folder). The base
+    commit is graded first: its screenshots are what the look compares each build's with.
+13. **Triggers.** `workflow_dispatch` with inputs `bench`, `head` (a ref or SHA), `patch` (a
+    path in the grader's tree applied to the head with `git apply`, or empty), `decoy` (`none`,
+    `nothing`, `random`, `rush`) and `models` (on by default), for use from main; and `push` to
+    `grade/**` branches, reading the same fields from `relay/grade/request.json` in the pushed
+    commit, so the piece can run the workflow before it merges (a dispatch needs the file on the
+    default branch). The model jobs run only on a dispatch from `main`, since the `relay`
+    environment that holds the token deploys only from `main`; on any other run they are skipped
+    and `results.md` says "model steps not run: the run is not from main". `patch` is how the
+    planner fix (`61af582` with `relay/bench/547/planner-fix.diff`) is graded as a head.
+14. **D7 of `rubric.md` and `grade.py`'s readings run in the matches job**, as supporting
+    numbers, with `grade.py` itself unchanged: one `grade.py --maps SIZE:SEED --no-rival
+    --no-stages` per map in parallel (the probe example compiled once first), D7's 42 `rival.rs`
+    games in the grader's own pool beside the matches, and one `grade.py --read … --rival-read …`
+    to score them. Its staged trials are puzzles 1 to 8, so it doesn't play them again. The judged
+    moments and the model page session are gone.
 15. **The text view half of #547's D7 line** (each clan's civ, the freed clan's one more turn) is
     read from `sansfiat play` on small 2 with `--no-fight`, Red's army sent from the capital to the
     nearest rival home its supply reaches (found on the base, as the #648 page grade did). A text
     view can't show a staged world, since a stage isn't a save. Where the build's game never frees
     the clan, the check is "not reached" and the results say so; it doesn't count as not met.
+16. **Design says the decoys score below "the base commit".** Read literally, on the base's own
+    rules, that comparison can't tell a rushing build from a good one: no army wins a clan there,
+    so a rush planner only walks. The Goal asks that "a build can't score well by rushing armies
+    at clans", which bites only where an army does win a clan. So each decoy is graded twice: on
+    the base (the literal comparison of AC4, kept and reported) and on the planner fix (the
+    `patch` of decision 13), where it replaces a planner that wins clans. AC4 and the Goal are met
+    when every decoy scores below the planner fix on the puzzles and the matches (and do-nothing
+    fails E10 on both), and below the base commit on every score where the base isn't already at
+    the floor; where the base scores 0 on a part, the results say the comparison is a tie at the
+    floor rather than hide it.
+17. **#547's AI line (its D6) takes its verdict from the scripted parts**, since P10's watch is
+    gone. Not met when E10 (the floor) isn't met. Met when E10 is met, the puzzle score is at
+    least the bar and the match interval's low end is above 0.5; partly when E10 is met and only
+    one of those holds. `grade.py`'s D6 readings can then lower it, as `rubric.md`'s "The line's
+    verdict" has support lower a page check. The bar starts at 0.75 of the puzzles; build-4 sets
+    it from the controls' scores (the planner fix met, the merge below met, every decoy below) and
+    writes it in `bench.json` (`verdicts.puzzles`).
 
 ## Unsettled, and who holds it
 
@@ -132,7 +178,9 @@ words on a build's page; how many match games fit), its brief names the proof an
 | Each page fact's text on #647 and #648 | The page checks agree with `bench/547-pages`' verdicts on both heads, or the difference is named and explained | build-2 |
 | The 22 new puzzles' sites and deadlines | Each plays to a different outcome on the planner fix and on the rush decoy, or is replaced | build-3 |
 | Salts that fit the time | The matches job ends in 6 minutes on a 4-core runner; the 90% interval on the planner fix excludes 0.5 | build-4 |
-| The whole run under 15 minutes | The workflow's wall time on #648's head | build-5 |
+| The AI line's puzzle bar | The planner fix meets #547's AI line, the merge doesn't, and no decoy does (decision 17) | build-4 |
+| Whether rushing pays in the matches | Rush on the planner fix rates below the planner fix; if it doesn't, the results say the puzzles alone hold the Goal | build-4 |
+| The whole run under 15 minutes | The workflow's wall time on #648's head, run alone, plus the look's minutes from build-5's local run | build-5 |
 
 ## The play step
 
@@ -153,7 +201,7 @@ text view and the positions the page grades used all sit there.
 | `relay/grade/page.mjs` | The page checks | 2 |
 | `relay/grade/puzzles.mjs` | The puzzle runner and scoring | 3 |
 | `relay/grade/matches.mjs`, `matches.rs` | The match runner and its rating | 4 |
-| `relay/grade/decoys/*.diff` | The three decoy planners on the base | 4 |
+| `relay/grade/decoys.mjs`, `relay/grade/decoys/*.rs` | The three decoy planners, applied to any head | 4 |
 | `relay/grade/look.md`, `results.mjs` | The look's prompt; the results file | 5 |
 | `.github/workflows/grade.yml` | The run | 5 |
 | `relay/bench/547/grade/positions.mjs`, `positions/*.json` | #547's positions and the script that makes them | 1, 3 |
@@ -163,12 +211,12 @@ text view and the positions the page grades used all sit there.
 
 ## What the review plays and measures
 
-- Reads `calibration.md` and opens the committed results of the seven proving runs on
-  `bench/547-grades`: the times, the two #648 runs' scripted scores, the decoys beside the base,
-  the AC5 table.
-- Grades one head no build graded, on the workflow (#547's merge `61af582`, or the merge with
-  `planner-fix.diff` pushed to a `grade/` branch), and checks it lands where #547's
-  `calibration.md` says: every rule line met, the AI line not met on the merge and met with the
-  fix.
-- Opens three screenshots and their look ratings, and the review's prompt folder, to see that
-  neither model step was told the build's name.
+- Reads `calibration.md` and opens the committed results of the eleven proving runs on
+  `bench/547-grades`: the times, the two #648 runs' scripted scores, the decoys beside the base
+  and beside the planner fix, the AC5 table.
+- Grades one head no build graded, on the workflow, by pushing a `grade/` branch (#547's merge
+  `61af582`, with no patch), and checks it lands where #547's `calibration.md` says: every rule
+  line met, the AI line below met (the planner fix's run, already made, meets it).
+- Opens three screenshots and build-5's local look ratings, and the review's prompt folder, to
+  see that neither model step was told the build's name. The model jobs' first run on the
+  workflow is the owner's first dispatch from `main` after the merge; the PR says so.

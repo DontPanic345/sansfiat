@@ -14,10 +14,15 @@ the same numbers, and a build can't score well by rushing armies at clans.
 - **Step:** build-5, on build-1 to build-4.
 - **Page:** the `grade` workflow run on #648's head (fc8e955): its jobs, their minutes, and the
   results file it commits to `bench/547-grades` with its `shots/`.
-- **Support:** AC1 to AC5's checks below, read together in `calibration.md`.
+- **Support:** AC1 to AC5's checks below, read together in `calibration.md`. The rushing half is
+  read where rushing can pay: the rush decoy on the planner fix (`61af582` with
+  `planner-fix.diff`, spec decisions 10 and 16), beside the planner fix itself, since on the
+  base's rules no army wins a clan and rushing only walks.
 - **Met:** one run under 15 minutes, only the review and look jobs call a model, a second run's
-  scripted scores equal the first's, and the rush decoy's puzzle and match scores sit below the
-  base's. Not met when any of those fails.
+  scripted scores equal the first's, and the rush decoy on the planner fix scores at most half on
+  the mirrored puzzle pairs and below the planner fix on the puzzles and the matches. Partly when
+  rush on the fix sits below it on the puzzles but not the matches (the results say the puzzles
+  alone hold it). Not met when any of the rest fails.
 
 ## AC1
 
@@ -30,7 +35,10 @@ with no model step but the code review and the screenshot look.
   `shots/*.png` (one per page check, named by check id), `review.md` and `look.jsonl`.
 - **Support:** `grep -n 'claude' .github/workflows/grade.yml` finds it only in the `review` and
   `look` jobs; the results file lists every check of `rules.json`, every puzzle and the match
-  rating.
+  rating. The `relay` environment deploys only from `main` (spec decision 13), so the proving
+  runs, pushed to `grade/` branches, skip the model jobs: build-5 runs the same model script
+  locally on the #648 and base folders and commits its `review.md` and `look.jsonl` beside the
+  run's results, and the owner's first dispatch from `main` after the merge is the whole run.
 - **Met:** the folder exists with a screenshot for every page check and a verdict for every
   owner line of #547. Not met if a check is missing from the results, a screenshot is missing, or
   any other job calls a model.
@@ -41,10 +49,14 @@ Grading one build takes under 15 minutes on a GitHub runner.
 
 - **Step:** build-5 (each earlier step keeps its own job within the budget its brief gives).
 - **Page:** the run's wall time, from the first job's start to the results commit, on #648's head
-  and on #647's.
+  and on #647's, each pushed when no other grade run is queued, so the time is the run's own and
+  not the queue's.
 - **Support:** each job's minutes in `calibration.md`, beside its budget: build 6, rules 2,
   page 5, puzzles 3, matches 6, judge 5, review 8, look 3 (the build first, the rest in parallel).
-- **Met:** both runs end under 15 minutes. Not met when either takes 15 or more.
+  The look runs after the page and isn't on the proving runs (models off), so its minutes from
+  build-5's local run are added to the page job's end to give the critical path.
+- **Met:** both runs, with the look's minutes added, end under 15 minutes. Not met when either
+  takes 15 or more.
 
 ## AC3
 
@@ -65,13 +77,17 @@ The decoy AIs score below the base commit: a do-nothing AI fails the rule checks
 AI and a rush-every-clan AI score lower on the puzzles and the matches.
 
 - **Step:** build-4 makes the decoys; build-5 grades them.
-- **Page:** `grade` runs on the base with `decoy` `nothing`, `random` and `rush`, and on the base
-  itself; their `results.md` side by side in `calibration.md`.
-- **Support:** build-3's puzzle table and build-4's match ratings on the base and the decoys,
-  run locally before the workflow exists.
-- **Met:** the do-nothing decoy fails #547's AI floor check and every rule line the base fails;
-  random and rush each score below the base on the puzzles, and their match ratings' 90%
-  intervals lie below 0.5. Not met when any decoy ties or beats the base on either.
+- **Page:** `grade` runs with `decoy` `nothing`, `random` and `rush` on the base and on the
+  planner fix (`patch` `relay/bench/547/planner-fix.diff` on `61af582`), and on the base and the
+  planner fix themselves; their `results.md` side by side in `calibration.md`.
+- **Support:** build-3's puzzle table and build-4's match ratings on the base, the planner fix
+  and the decoys on both, run locally before the workflow exists.
+- **Met:** the do-nothing decoy fails E10 (#547's AI floor) on both; on the planner fix, random
+  and rush each score below the planner fix on the puzzles and their match intervals lie below
+  the fix's rating; on the base, random and rush score below the base on every part where the
+  base is above the floor, and where the base itself scores 0 the results say the tie is at the
+  floor (spec decision 16). Not met when a decoy ties or beats the AI it replaces on a part where
+  that AI is above the floor.
 
 ## AC5
 
@@ -129,11 +145,13 @@ The grader has five parts, and only the last two use a model.
   test feeds it a page with the fact reworded and one with it missing); 2, `positions/*.json`
   rebuilt by `positions.mjs` on the base are byte-identical to the committed ones, and in each
   the needed army stands one step from its clan with a full pack; 3, `puzzles.json` has 30, the
-  first eight are `stages.py`'s, mirrored pairs throughout, at least ten restraint, and the rush
-  decoy scores at most half on the mirrored pairs; 4, the base against itself rates 0.5 exactly,
+  first eight are `stages.py`'s, mirrored pairs throughout, at least ten restraint, and the two
+  fixed habits on the planner fix, rush (always take) and do-nothing (never move), each score at
+  most half on the mirrored pairs; 4, the base against itself rates 0.5 exactly,
   the planner fix's interval excludes 0.5, and `rival.rs`'s D7 rows print beside the rating; 5,
   the review's prompt holds no branch, issue or arm name, and the look's input folder holds only
-  the screenshots, renamed by check id, and the check lines.
+  the screenshots, renamed by check id, and the check lines (build-5 runs both locally, since the
+  proving runs can't reach the token).
 - **Met:** all five parts appear with their scores on one run, the scripted ones decide the line
   verdicts, and the two model scores are printed beside and not summed in. Not met if any part is
   missing or a model score enters the total.
@@ -144,12 +162,13 @@ The grader proves itself before it grades: it runs on the base commit, on three 
 (do-nothing, random, and one that sends every army at the nearest clan), and on #647 and #648.
 
 - **Step:** build-5 (the decoys from build-4).
-- **Page:** six `grade` runs (base, three decoys, #647, #648), listed in `calibration.md` with
-  each run's link and its results folder.
+- **Page:** the `grade` runs on the base, the three decoys on the base, #647 and #648 (the six
+  the line names), and beside them the planner fix and the three decoys on it (spec decision 16),
+  listed in `calibration.md` with each run's link and its results folder.
 - **Support:** the base's results fail the rule lines #547 adds, as `calibration.md` of #547 says
   the base must; #647 and #648 as AC5.
-- **Met:** the six runs exist and their results are summarised in one table. Not met if any is
-  missing.
+- **Met:** the six runs the line names exist and their results are summarised in one table with
+  the planner fix's four. Not met if any of the six is missing.
 
 ## D3
 

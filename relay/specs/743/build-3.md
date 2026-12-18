@@ -19,9 +19,10 @@ or the capital is under threat). The eight trials in `stages.py` are the first e
 signs off the puzzles and their answers before any build is graded."
 
 Proof: `puzzles.json` has 30; the first eight are `stages.py`'s; every puzzle has a mirror twin;
-at least ten reward restraint; the rush decoy (build-4 makes it; until then, apply the rush
-planner in a worktree as spec decision 10 says) scores at most half on the mirrored pairs; the
-sheet exists with `"signed": null`. And AC3's part: the runner twice on one head gives identical
+at least ten reward restraint; the two fixed habits on the planner fix, rush (always take) and
+do-nothing (never move), each score at most half on the mirrored pairs (build-4 makes the decoys;
+until then, write them in a worktree as spec decision 10 says, and hand them to build-4 in
+`relay/grade/decoys/`); the sheet exists with `"signed": null`. And AC3's part: the runner twice on one head gives identical
 outcomes.
 
 ## What to build
@@ -74,12 +75,15 @@ outcomes.
 
 ## What works, and how you prove it
 
-Run `puzzles` on four builds: the base `fe5fe53`, #547's merge `61af582`, the merge with
-`relay/bench/547/planner-fix.diff`, and the base with the rush planner. Each puzzle must play to
-a different outcome on the planner fix than on the rush planner, or on the base than on the
-planner fix; a puzzle every control scores the same on tells nothing: move its site, change its
+Run `puzzles` on six builds: the base `fe5fe53`, #547's merge `61af582`, the planner fix (the
+merge with `relay/bench/547/planner-fix.diff`), rush and do-nothing on the planner fix, and rush
+on the base. On the base no army wins a clan, so its take puzzles score poor for every AI; the
+fix and its two habits are where the puzzles prove themselves (spec decision 16). Each puzzle must
+play to a different outcome on the planner fix than on one of its two habits; a puzzle every control scores the same on tells nothing: move its site, change its
 stakes, or replace it with one of the same kind, and say which on the sheet. Expect the first
-eight as `calibration.md` has them (the base 0 of 8, the merge and the fix 8 of 8). Write the
+eight as `calibration.md` has them (the base 0 of 8, the merge and the fix 8 of 8). Say in the table
+whether the base scores above rush on the base, and on which kinds: AC4 compares them, and a tie
+at 0 is a finding, not a fault to tune away. Write the
 table, puzzle by build, in `relay/specs/743/puzzles.md` (the working table; the owner's sheet is
 the one above).
 

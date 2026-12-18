@@ -23,8 +23,8 @@
     "part": "ford",
     "model": "haiku",
     "effort": "high",
-    "points": 5,
-    "why": "Open 2 (the spec fixes the catalogue, kinds and outcomes; the build finds each site and deadline), New 1 (stages.py and stages.rs), Miss 2 (only runs on four controls show a puzzle separates them, which its brief makes its done), Reach 0. About 4 files and 800 lines plus positions, 30 screenshots and the sheet. Pinned to Sol medium; the judgement in the puzzles is the spec's and the owner's sign-off, not the build's."
+    "points": 6,
+    "why": "Open 2 (the spec fixes the catalogue, kinds and outcomes; the build finds each site and deadline), New 1 (stages.py and stages.rs), Miss 3 (only runs on the six controls show a puzzle separates them, which its brief makes its done), Reach 0. About 4 files and 800 lines plus positions, 30 screenshots and the sheet. The ladder says sonnet medium and a ford at Open 2 with Miss 3 holds unsettled work; the piece's Build line pins every build to Sol medium (this rung), and the judgement in the puzzles is the spec's catalogue and the owner's sign-off, so spec-review kept the cut and re-scored it (the brief's Miss 2 isn't on the scale)."
   },
   {
     "id": "build-4",
@@ -33,7 +33,7 @@
     "model": "haiku",
     "effort": "high",
     "points": 4,
-    "why": "Open 2 (the salts that fit the time), New 1 (rival.rs and grade.py), Miss 1 (the base against itself must rate exactly 0.5), Reach 0. About 6 files and 600 lines: matches.mjs, matches.rs, three decoy diffs, bench.json's salts, matches.md. The graft was proved to compile on both heads in the spec. Pinned to Sol medium."
+    "why": "Open 2 (the salts that fit the time, and the AI line's puzzle bar), New 1 (rival.rs and grade.py), Miss 1 (the base against itself must rate exactly 0.5), Reach 0. About 7 files and 700 lines: matches.mjs, matches.rs, decoys.mjs and three decoy files that apply to the base and the planner fix, bench.json's salts and bar, matches.md. The graft was proved to compile on both heads in the spec; spec-review timed grade.py's probe (22-39 s a map) and split it per map so D7 isn't played twice. Pinned to Sol medium."
   },
   {
     "id": "build-5",
@@ -41,14 +41,14 @@
     "part": "ford",
     "model": "haiku",
     "effort": "high",
-    "points": 5,
-    "why": "Open 2 (the run's wall time), New 1 (ci.yml and relay.yml), Miss 2 (only the workflow's real runs catch a mistake, and seven of them are its done), Reach 0. About 5 files and 600 lines plus the bench docs and calibration.md; most of its time is waiting on seven runs started together. Pinned to Sol medium."
+    "points": 6,
+    "why": "Open 2 (the run's wall time), New 1 (ci.yml and relay.yml), Miss 3 (only the workflow's real runs catch a mistake, and eleven of them are its done), Reach 0. About 6 files and 700 lines plus the bench docs and calibration.md; most of its time is waiting on the runs, started in three groups. The ladder says sonnet medium; pinned to Sol medium by the Build line, and spec-review re-scored it (the brief's Miss 2 isn't on the scale). The relay environment deploys only from main, so the proving runs skip the model jobs and this step runs models.mjs locally once."
   },
   {
     "id": "review",
     "title": "Review the piece",
     "model": "opus",
     "effort": "medium",
-    "why": "Reads the grader against the piece's lines, reruns one grade on a head none of the builds graded (#547's merge 61af582 with the planner fix, or another #547 arm), and checks the calibration table's claims against the committed results."
+    "why": "Reads the grader against the piece's lines, pushes one grade on a head none of the builds graded (#547's merge 61af582, models off since the relay environment deploys only from main), checks the calibration table's claims against the committed results, including the decoys beside the planner fix, and says in the PR that the model jobs' first workflow run is the owner's first dispatch from main."
   }
 ]

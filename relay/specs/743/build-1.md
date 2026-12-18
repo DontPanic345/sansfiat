@@ -103,7 +103,8 @@ Each on small 2 unless named. The ids are the grader's; the line is #547's (`iss
 | E11 | AC7 | `Sim.tests()` against the base's list: the new tests. Play each; play a copy with its armies moved to `scouts` | one or two new tests win a clan with an army and pass; the copy's clan stays as it was |
 | E12 | D7 (inspect) | After E3's first end, inspect R | its civ is null and some other field holds Red's id, the civ that freed it |
 
-E10 is the AI floor: the do-nothing decoy must fail it (AC4). E9 passes on the base, which
+E10 is the AI floor: the do-nothing decoy must fail it (AC4), on the base and on the planner fix
+(spec decision 16), and it is the floor of #547's AI line (decision 17). E9 passes on the base, which
 keeps leaning; where staging it can't make a clan lean, say so in `rules.md`, and the check falls
 back to `grade.py`'s D4 reading (build-4 runs it).
 
@@ -116,8 +117,13 @@ back to `grade.py`'s D4 reading (build-4 runs it).
   `StageSpec` can't carry it, say so there.
 - **The checks on four heads.** Build the wasm (`engine/build-web.sh`) in worktrees of the base
   `fe5fe53`, #547's merge `61af582`, #647 `e702fe6` and #648 `fc8e955`, and run `rules` on each.
-  Expected: the base fails E1 to E7, E10 to E12 and passes E8 (its own standing rule may differ:
-  say what it reads) and E9; the merge and #647 pass E1 to E9 and E11 to E12. Record every verdict
+  Expected: the base fails E1 to E6 and E10 to E12 (no army wins a clan there, and land makes L
+  Blue's); E7 it likely passes, since nothing aligns S or T by an army on the base (unless a site
+  sits on a civ's land, which then aligns it: pick sites off every civ's land so E7 tests the
+  scout and the shared tile, not land); E8 and E9 as it reads (its standing counts land: say what
+  it reads). The merge, #647 and #648 pass E1 to E9 and E11 to E12; E10 on each as it plays (the
+  merge's planner marches on capitals, so it may miss the floor). Where a head lands elsewhere,
+  read why before changing the check. Record every verdict
   in `rules.md` beside the page grades' P1 to P9 and P11 for #647 and #648
   (`git show origin/bench/547-pages:relay/bench/547/pages/<n>/page.md`).
 
