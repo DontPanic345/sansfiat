@@ -293,9 +293,13 @@ session or probe the crew writes it to Codex's home. Codex refreshes its token a
 after every Codex session or probe, crashed ones too, the crew compares the file with the one it
 started from. When it changed, the crew seals it with the environment's public key and writes it
 back with `gh secret set CODEX_AUTH_JSON --env relay`, which needs the App's **Environments:
-write**; a failed write-back is logged. When Codex can't sign in, whether the secret is missing or
-the sign-in is refused, the run logs "Codex sign-in: make a new one for `CODEX_AUTH_JSON`", routes
-everything to Claude, and the next run tries again. A Codex session's environment has no
+write**. Codex's refresh uses up the stored copy's refresh token, so a refresh that isn't saved is
+lost when the job ends and every run after it is signed out. Before its first Codex session or
+probe, a run checks that the App holds Environments: write, and a ⚠️ comment on the Relay log
+issue says so when it doesn't; a failed write-back gets one too. When Codex can't sign in, whether
+the secret is missing or the sign-in is refused, the run logs "Codex sign-in: make a new one for
+`CODEX_AUTH_JSON`", says so in a ⚠️ comment, routes everything it can to Claude (a step held
+`only` to Codex waits), and the next run tries again. Each warning comes once a run. A Codex session's environment has no
 `CODEX_AUTH_JSON`; it reads its `auth.json`.
 
 **Two tokens.** A session gets an installation token narrowed to what a step does: contents,
