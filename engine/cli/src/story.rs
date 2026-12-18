@@ -5,7 +5,7 @@
 //! functions are written the way `core/src/script.rs`'s `Lead` is: what each does on which turn is
 //! in its doc comment.
 //!
-//! Every story sets gift 0: with every store at 10 grain at the pick (the endowment less the scout's
+//! The war stories set gift 0: with every store at 10 grain at the pick (the endowment less the scout's
 //! pack, on small 2 for every civ) and the levy bringing about three or four food a turn, a store
 //! fills one warrior's pack at the pick, not three (`relay/specs/104/spec-review.md`).
 
@@ -46,12 +46,12 @@ struct Story {
     refused: Vec<(u32, String, String)>,
     /// What the led civ's armies did: the most warriors in one army, the most steps from its own capital
     /// any army got, and the most warriors it had on a rival's capital at a turn's end.
-    reach: Reach,
+    reach: ArmyReach,
 }
 
 /// The led civ's armies' best: see `Story::reach`.
 #[derive(Default)]
-struct Reach {
+struct ArmyReach {
     largest: f64,
     farthest: i32,
     /// The turn since the pick the farthest was first reached.
@@ -261,7 +261,8 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
         "stack" => (&STACK, stack),
         "surrender" => (&SURRENDER, surrender),
         "conquest" => (&CONQUEST, conquest),
-        _ => return Err(format!("unknown story {name}: skirmish, stack, surrender or conquest\n{USAGE}")),
+        "reach" => (&CONQUEST, |s| engine::script::Reach::orders(&mut s.w)),
+        _ => return Err(format!("unknown story {name}: skirmish, stack, surrender, conquest or reach\n{USAGE}")),
     };
     let (mut seed, mut radius, mut civ, mut turns, mut save) =
         (plan.seed, size(plan.size)?, plan.civ, plan.turns, None);
@@ -290,7 +291,9 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
     let mut w = to_pick(Config { seed, radius, fight, ..Config::default() });
     let me = civ_id(&w, civ)?;
     w.act(Action::ChooseCiv { civ: Some(me) })?;
-    w.act(Action::SetGift { food: 0.0 })?;
+    if name != "reach" {
+        w.act(Action::SetGift { food: 0.0 })?;
+    }
     let cap = w.civs[&me].capital;
     let rival = civs::alive(&w)
         .filter(|c| c.id != me)
@@ -298,7 +301,7 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
         .map(|c| c.id)
         .ok_or("there is no rival to fight")?;
     let pick = w.turn;
-    let mut s = Story { w, me, rival, pick, trace, refused: Vec::new(), reach: Reach::default() };
+    let mut s = Story { w, me, rival, pick, trace, refused: Vec::new(), reach: ArmyReach::default() };
     // `turns` is a cap: 0 plays to the end, which the limit always brings.
     while (turns == 0 || s.n() < turns) && !matches!(s.w.phase, Phase::Over(_)) {
         script(&mut s);

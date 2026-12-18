@@ -55,3 +55,17 @@ fn conquest_plays_to_the_end_and_judge_prints_the_end() {
     assert_eq!(line.trim(), format!("{} {}", w.turn, stats::digest(&w)));
     assert!(run(&["judge", file]).contains("end (game / control / idle)"), "judge prints the end line");
 }
+
+#[test]
+fn reach_writes_a_save_the_judge_reads() {
+    let dir = std::env::temp_dir().join("sansfiat-story");
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("reach.json");
+    let file = file.to_str().unwrap();
+    let story =
+        run(&["story", "reach", "--seed", "2", "--size", "small", "--civ", "1", "--turns", "12", "--save", file]);
+    assert!(story.contains("12 turns past the pick"), "{story}");
+    let judge = run(&["judge", file]);
+    assert!(judge.contains("Standing at +12"), "{judge}");
+    assert!(judge.contains("(game / control): won by army"), "{judge}");
+}

@@ -254,3 +254,6 @@ pub const FIGHT: FightRules = FightRules {
            and a party of 2-3 still lasts its contested turns; a beaten stack retreats a step and starves \
            or surrenders at surrender 3 (the stack's and surrender story's armies both do).",
 };
+
+/// Warriors the Reach player wants at its capital before it stops reinforcing the guard.
+pub const REACH_GUARD: f64 = 4.0;

@@ -120,3 +120,48 @@ fn the_capital_line_names_its_guard_and_the_nearest_rival_army() {
         "{line}"
     );
 }
+
+#[test]
+fn reach_player_reinforces_the_capital_and_marches_the_second_army() {
+    use engine::script::Reach;
+    use engine::{Action, UnitKind};
+
+    let (mut w, ids, _) = led();
+    let red = ids[0];
+    let cap = w.civs[&red].capital;
+    let guard = camp_id(&w, red);
+    let home = at_big(-5, 2);
+    let target = 9_000;
+    let mut clan = w.clans.values().next().unwrap().clone();
+    clan.id = target;
+    clan.civ = None;
+    clan.actor.home = home;
+    clan.actor.territory = vec![home];
+    clan.actor.market = None;
+    clan.leaning.clear();
+    w.clans.insert(target, clan);
+
+    // Stage a guard one warrior short and give the store enough to raise both warriors.
+    let unit = w.units.get_mut(&guard).unwrap();
+    unit.people = 3.0;
+    unit.camp_mut().unwrap().stack = [3.0, 0.0];
+    w.civs.get_mut(&red).unwrap().store[GRAIN] = 100.0;
+
+    Reach::orders(&mut w);
+    assert_eq!(w.units[&guard].people, 4.0);
+    let army = w.units.values().find(|u| u.civ == red && u.kind() == UnitKind::Camp && u.id != guard).unwrap().id;
+    let named = outlook::reach(&w, red).army_clan.unwrap();
+    assert_eq!(named.clan, target);
+    assert_eq!(named.order, Order::Move { unit: army, to: home });
+
+    for _ in 0..4 {
+        Reach::orders(&mut w);
+        w.act(Action::EndTurn).unwrap();
+        assert_eq!((w.units[&guard].home, w.units[&guard].people), (cap, 4.0));
+        if w.units[&army].home == home {
+            break;
+        }
+    }
+    assert_eq!(w.units[&army].home, home);
+    assert_eq!(w.clans[&target].civ, Some(red));
+}

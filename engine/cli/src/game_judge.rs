@@ -284,6 +284,12 @@ fn print_game(j: &GameJudged, game: &Watch, control: &Watch) {
         gm.claim_taken,
         cm.claim_taken
     );
+    for (&id, &motion) in &gm.clans_by_civ {
+        let control = cm.clans_by_civ.get(&id).copied().unwrap_or_default();
+        let idle = j.idle.motion.clans_by_civ.get(&id).copied().unwrap_or_default();
+        println!("clan motion civ {id} (game / control): {}", crate::sweep_text::clan_motion(motion, control));
+        println!("clan motion civ {id} (game / idle): {}", crate::sweep_text::clan_motion(motion, idle));
+    }
     let (gf, cf) = (&j.game.fight, &j.control.fight);
     let civs: Vec<String> = gf
         .civs

@@ -62,13 +62,19 @@ pub fn reach(w: &World, civ: u32) -> Reach {
     Reach { army_clan: army_clan(w, civ, c.capital), gift: civs::gift_reach(w, civ), army: army_to(w, civ), near_rival }
 }
 
+/// The largest army on the capital, with ties going to the lowest id.
+pub(crate) fn capital_guard(w: &World, civ: u32) -> Option<&crate::Unit> {
+    let capital = w.civs[&civ].capital;
+    w.units
+        .values()
+        .filter(|u| u.civ == civ && u.home == capital && u.camp().is_some() && u.people > units::EPS)
+        .max_by(|a, b| a.people.total_cmp(&b.people).then(b.id.cmp(&a.id)))
+}
+
 fn army_clan(w: &World, civ: u32, capital: usize) -> Option<ArmyClan> {
     let armies = || w.units.values().filter(|u| u.camp().is_some() && u.people > units::EPS);
     let own = || armies().filter(|u| u.civ == civ);
-    let guard = own()
-        .filter(|u| u.home == capital)
-        .max_by(|a, b| a.people.total_cmp(&b.people).then(b.id.cmp(&a.id)))
-        .map(|u| u.id);
+    let guard = capital_guard(w, civ).map(|u| u.id);
     let blocked: std::collections::BTreeSet<_> = armies().filter(|u| u.civ != civ).map(|u| u.home).collect();
     let clans = || w.clans.values().filter(|k| k.civ != Some(civ));
     let key = |from, k: &crate::Clan| (steps(w, from, k.home) + i32::from(k.civ.is_some()), k.home, k.id);

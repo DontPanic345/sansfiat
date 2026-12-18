@@ -115,6 +115,8 @@ pub(crate) struct TotalDecisions {
 
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct TotalMotion {
+    pub(crate) clans: engine::judge::ClanMotion,
+    pub(crate) no_army_clans: engine::judge::ClanMotion,
     pub(crate) clans_changed: u32,
     pub(crate) people_changed: f64,
     pub(crate) land_changed: u32,

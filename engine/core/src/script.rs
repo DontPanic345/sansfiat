@@ -140,3 +140,29 @@ impl Auto {
         });
     }
 }
+
+/// The Reach player gives one reinforcement to an undersized capital guard, then follows
+/// the army order in the Reach line.
+pub struct Reach;
+
+impl Reach {
+    pub fn orders(w: &mut World) {
+        let (Phase::Main, Some(me)) = (w.phase, w.player) else { return };
+        let guard = crate::outlook::capital_guard(w, me);
+        if guard.is_none_or(|u| u.camp().unwrap().stack[Fighter::Warriors.index()] < crate::data::REACH_GUARD) {
+            let _ = w.act(Action::Order {
+                civ: me,
+                order: Order::Raise {
+                    n: 1,
+                    kind: units::UnitKind::Camp,
+                    fighter: Fighter::Warriors,
+                    into: guard.map(|u| u.id),
+                    at: None,
+                },
+            });
+        }
+        if let Some(target) = crate::outlook::reach(w, me).army_clan {
+            let _ = w.act(Action::Order { civ: me, order: target.order });
+        }
+    }
+}

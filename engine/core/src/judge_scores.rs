@@ -200,6 +200,7 @@ impl DecisionScores {
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct MotionScores {
+    pub clans_by_civ: BTreeMap<u32, crate::judge_clans::ClanMotion>,
     pub clans_changed: u32,
     pub people_changed: f64,
     pub land_changed: u32,

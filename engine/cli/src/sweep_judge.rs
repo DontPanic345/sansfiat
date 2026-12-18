@@ -70,6 +70,7 @@ pub(crate) struct MapJudged {
     pub(crate) pick: u32,
     #[serde(flatten)]
     pub(crate) scores: Scores,
+    pub(crate) no_army_clans: BTreeMap<u32, engine::judge::ClanMotion>,
     /// The same map with no civ claiming: the control the claims are read against.
     pub(crate) no_claims: Scores,
     /// The same map with `Config.fight` off: the control the fight group is read against.
@@ -89,7 +90,7 @@ pub(crate) struct MapJudged {
     /// The same map with `Config.exchange` off, and the run's trade read against it (`sweep_trade`).
     pub(crate) no_exchange: Scores,
     pub(crate) trade_vs_control: crate::sweep_trade::MapTrade,
-    /// Each civ led by the planner and led idle, to the game's end (`sweep_led`).
+    /// Each civ led by Reach, the planner and idle, beside the unled game (`sweep_led`).
     pub(crate) led: Vec<LedGame>,
     /// Each civ's name, for the text (the ids are not the names' places in `CIVS`).
     #[serde(skip)]
@@ -129,7 +130,7 @@ fn played(config: Config, draws: u32) -> (World, Watch) {
     for _ in 0..draws {
         rng::rand(&mut w.rng);
     }
-    let mut watch = Watch::new(&w);
+    let mut watch = Watch::new(&w).with_clan_motion_limit(AFTER);
     let backstop = END.limit.iter().map(|l| l.1).max().unwrap_or(0) + BACKSTOP;
     while watch.turns() < AFTER || !matches!(w.phase, Phase::Over(_)) {
         assert!(watch.turns() < backstop, "a game never ended: not over by {backstop} turns past the pick");
@@ -176,7 +177,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
     let mut runs = played_all(&configs, draws).into_iter();
     let (w, watch) = runs.next().expect("the army run");
     let (again, _) = runs.next().expect("the army run again");
-    let (control, _) = runs.next().expect("the control with no armies");
+    let (control, control_watch) = runs.next().expect("the control with no armies");
     let (none, none_watch) = runs.next().expect("the control with no claims");
     let (calm, calm_watch) = runs.next().expect("the control with no fighting");
     let (bare, bare_watch) = runs.next().expect("the control with no fields");
@@ -225,7 +226,15 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         goods_vs_control,
         no_exchange,
         trade_vs_control,
-        led: map_led(base, &civs, draws),
+        led: map_led(
+            base,
+            &civs,
+            draws,
+            watch
+                .standing_at(scores.end.over.as_ref().expect("the unled game ended").turn)
+                .expect("Standing at the end"),
+        ),
+        no_army_clans: control_watch.scores(&control, &civs).motion.clans_by_civ,
         size: name.to_string(),
         seed,
         pick: watch.pick(),
@@ -275,6 +284,14 @@ pub(crate) fn civ_means(civs: &[CivLand]) -> f64 {
 }
 
 /// The totals over the maps that judged (panicked maps are not in them).
+fn sum_clan_motion<'a>(counts: impl Iterator<Item = &'a engine::judge::ClanMotion>) -> engine::judge::ClanMotion {
+    let mut total = engine::judge::ClanMotion::default();
+    for &count in counts {
+        total.add(count);
+    }
+    total
+}
+
 fn total(maps: &[MapJudged], panics: usize) -> Total {
     let n = maps.len().max(1) as f64;
     let sum = |f: fn(&MapJudged) -> u32| maps.iter().map(f).sum::<u32>();
@@ -307,6 +324,8 @@ fn total(maps: &[MapJudged], panics: usize) -> Total {
             levers_repeated: mean(&maps.iter().map(|m| m.scores.decisions.levers_repeated).collect::<Vec<_>>()),
         },
         motion: TotalMotion {
+            clans: sum_clan_motion(maps.iter().flat_map(|m| m.scores.motion.clans_by_civ.values())),
+            no_army_clans: sum_clan_motion(maps.iter().flat_map(|m| m.no_army_clans.values())),
             clans_changed: maps.iter().map(|m| m.scores.motion.clans_changed).sum(),
             people_changed: maps.iter().map(|m| m.scores.motion.people_changed).sum(),
             land_changed: maps.iter().map(|m| m.scores.motion.land_changed).sum(),
