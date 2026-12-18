@@ -13,6 +13,7 @@
 //! the queries and the `units` step are here.
 
 mod ai;
+mod ai_clans;
 mod camp;
 pub mod fight;
 mod forage;
