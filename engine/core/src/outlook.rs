@@ -3,7 +3,7 @@
 //! Derived from the world each time it is read, never saved.
 //!
 //! In reach is any of (a) its gift reaches a clan (`civs::gift_reach`), (b) a claim joins the home of
-//! a clan not its own (`claim::check` accepts it, and `leaning::land` brings the clan at once), and
+//! a clan not its own (`claim::check` accepts it), and
 //! (c) a rival's tile lies inside the civ's ring (`units::ring`: an army's line feeds it there,
 //! whatever its size), so an army that ends its turn on it takes it.
 
@@ -207,16 +207,8 @@ pub fn reach_line(w: &World, civ: u32) -> String {
     }
     let mut parts = Vec::new();
     if let Some(k) = &r.claim {
-        let more = if k.clans > 1 { format!(" and {} more", k.clans - 1) } else { String::new() };
         let over: Vec<String> = k.tiles.iter().map(|&t| w.at(t)).collect();
-        parts.push(format!(
-            "claim {} to {} ({}): brings clan {}{more}, {:.1} people",
-            plural(k.tiles.len(), "tile"),
-            w.at(k.home),
-            over.join(", "),
-            k.clan,
-            k.people
-        ));
+        parts.push(format!("claim {} to {} ({})", plural(k.tiles.len(), "tile"), w.at(k.home), over.join(", ")));
     }
     if r.gift > 0 {
         parts.push(format!("the gift reaches {} at your market", plural(r.gift, "clan")));

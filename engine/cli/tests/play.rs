@@ -259,19 +259,16 @@ fn the_claim_order_names_every_tile_of_the_land_and_the_reach_order_is_accepted(
     let new_tiles: Vec<usize> = order_ids(reach).into_iter().filter(|t| !land.contains(t)).collect();
     assert!(adds.starts_with("1 tile,"), "{reach}");
     assert_eq!(new_tiles.len(), 1, "{reach}");
-    let clan: u32 =
-        reach.split("brings clan ").nth(1).and_then(|r| r.split_whitespace().next()).unwrap().parse().unwrap();
-
     let before = standing(&made);
     let order = reach.split("}  ").next().unwrap().trim_start().to_string() + "}";
     let out = sansfiat(&["play", "--game", &game], &format!("{order}\n"));
     assert!(out.contains("clan ") && !out.contains("refused"), "the order is accepted:\n{out}");
-    assert!(out.to_lowercase().contains(&format!("clan {clan} joins")), "the clan joins the civ:\n{out}");
+    assert!(!out.lines().any(|l| l.contains(" joins ")), "the claim triggers no join:\n{out}");
     let mut grown = land.clone();
     grown.extend(&new_tiles);
     grown.sort_unstable();
     let mut after = land_ids(&out);
     after.sort_unstable();
     assert_eq!(after, grown, "the land grows by exactly the reach's tiles");
-    assert!(standing(&out) > before, "Standing grows with the clan: {before} to {}", standing(&out));
+    assert_eq!(standing(&out), before, "claiming land does not move Standing");
 }

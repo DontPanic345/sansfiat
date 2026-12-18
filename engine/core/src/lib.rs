@@ -47,6 +47,7 @@ pub mod stage_test;
 pub mod stats;
 pub mod towns;
 pub mod units;
+mod won;
 pub mod world;
 
 pub use actors::{Actor, Route};
