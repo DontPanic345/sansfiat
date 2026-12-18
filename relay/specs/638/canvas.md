@@ -10,7 +10,6 @@ The planner remembers the former owner from the latest recent freeing event. A f
 
 Each game runs with all civs on the AI through pick +200 using `sansfiat run --seed N --size S --turns PICK+200 --events-json`. W counts army joins, F counts freeings by that civ, and R counts army joins that restore the clan to its former civ following a freeing. R is part of W. L counts freeings suffered. The claim motion column comes from [base.md](base.md) on `origin/relay/638-base` and adds the land joins and leaves.
 
-
 A dagger marks a civ eliminated by +200. Each civ cell gives its ID and W / F / R / L / R≤5,
 where R≤5 is the subset of recoveries within five turns of the freeing, with no intervening join.
 Interceptions that prevent a freeing do not appear in those columns.
@@ -29,7 +28,15 @@ Every surviving civ wins at least one clan by army. The universal freeing and re
 target is unmet. Medium 8 has no freeings, medium 9 has two and neither clan is
 recovered by its former civ, and small 9 Blue neither frees nor loses a clan. On the
 small maps army motion ranges from 82 to 189 changes, compared with 32 to 57 claim
-changes on the base. Repeated action at the same home contributes to that turnover.
+changes on the base. Large 8 records 124 versus 43. The medium maps
+are close to base at 25 versus 19 and 46 versus 35. Repeated action at the same home contributes to that turnover.
+
+Medium 8 Red accounts for 40 of 41 sampled armies. Blue appears once and Gold
+never appears in those samples. Red raises 55 camps and records 52 starvation
+events. On medium 9, Gold targets clan 263 after Blue frees it at turn 444. Army
+1036 has the recovery order at +160 but is hungry and marching home by +180.
+Blue wins the clan on turn 470. The recovery order alone does not get an army
+to the home with enough food.
 
 ## Army reasons every 20 turns
 
@@ -77,3 +84,27 @@ its capital and wins at +200. The watched Red survives that map and reaches 34.2
 The watched result and the AI-led result come from different order timings:
 the player script issues its orders before `EndTurn`, and the watched planner
 runs in the turn's AI step.
+
+## Turn cost
+
+Release binaries, `sansfiat bench --size large 8 --after 50`, pinned to the same
+core. The follow-up pair was 36.388 ms/turn on `origin/relay/638-base` and
+37.398 ms/turn on the canvas (+2.8%, about 1 ms/turn). Earlier reads during
+parallel builds varied from 74.306 to 123.863 ms/turn on the base and 80.776 to
+83.215 ms/turn on the canvas. The comparison times the entire turn and includes
+the work of the additional armies.
+
+## Owner lines
+
+- **D6 · Not met.** The planner uses the army rule, and the staged tests exercise
+  distinct clan targets, the occupation hold and a return to a freed clan. Watched
+  armies win on every map, but the universal freeing and recovery target,
+  the latest-note target and both small 6 led comparisons miss.
+- **Goal (AI) · Met.** Every surviving civ wins by standing an army on the clan
+  home, and former owners recover clans by the same rule. Chrome shows the clan
+  colours and feed changing with the army wins and the two-turn takeover.
+
+The order-log test uses small seed 4. Against the clan planner, seed 2 no longer
+produces a legal Zone order in the scripted game. Seed 4 exercises every existing
+order assertion. The determinism test and the cross-build led comparison still
+use seed 2.

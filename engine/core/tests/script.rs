@@ -5,8 +5,8 @@ use engine::script::Lead;
 use engine::{Action, Config, Order, Phase, World};
 
 /// The small map at its pick: the pre-game ended, no civ chosen yet.
-fn small() -> World {
-    let mut w = World::new(Config { seed: 2, radius: 16, ..Config::default() });
+fn small(seed: u32) -> World {
+    let mut w = World::new(Config { seed, radius: 16, ..Config::default() });
     while w.phase != Phase::Choose {
         w.act(Action::EndTurn).unwrap();
     }
@@ -15,7 +15,7 @@ fn small() -> World {
 
 #[test]
 fn two_leads_on_equal_worlds_end_equal() {
-    let (mut a, mut b) = (small(), small());
+    let (mut a, mut b) = (small(2), small(2));
     let (mut la, mut lb) = (Lead::default(), Lead::default());
     for _ in 0..80 {
         la.orders(&mut a);
@@ -29,7 +29,7 @@ fn two_leads_on_equal_worlds_end_equal() {
 
 #[test]
 fn the_script_logs_the_orders_it_gives() {
-    let mut w = small();
+    let mut w = small(4);
     let mut lead = Lead::default();
     for _ in 0..80 {
         lead.orders(&mut w);

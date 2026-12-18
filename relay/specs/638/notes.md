@@ -103,3 +103,13 @@ cross-build digest comparisons, the Node data and map checks, and the atlas chec
 `all.mjs` discovered `won.mjs` and passed all scripts except `art.mjs`, which found
 the new feed kind missing its sound entry. After mapping it to the existing clan-loss
 cue, both `art.mjs` and `won.mjs` passed directly.
+
+## Build-4 · Clan planner
+
+[canvas.md](canvas.md) has the watched games, the led controls, the page reading
+and the timing against `origin/relay/638-base`. Every surviving civ wins clans
+by army. The recovery table counts army joins by the former owner before any
+intervening join, with a five-turn subset. It does not count contests or decide
+whether a march is feasible. Small 6 Red falls at +76 when led by Auto, and the
+medium maps have two freeings between them. The Reach line and its script still
+use the same order. The native digest pins move at save version 35.
