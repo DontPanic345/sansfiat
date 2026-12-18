@@ -61,3 +61,11 @@ led world without the log, in `cli/tests/save.rs` order.
 - `www/check.mjs` checks the aligned Standing share, the expanded stage list, version 35 and the valid event kinds including `clanFreed`.
   `www/play/civ.mjs` checks the updated tooltip. `www/play/tests.mjs` plays both new
   stages through the Tests screen.
+
+The full `engine/check.sh` invocation passed formatting and Clippy and stopped at a
+remaining version 34 assertion in the native save envelope test. After the pin
+correction, formatting, the complete Rust suite, the wasm build, all five native/wasm
+digest comparisons, the Node data and map checks, the atlas check and every Chrome
+script passed. A wasm inspect probe on turn 3 read `state.civ: null`, `state.freed: 8`
+and `land: null` on Clan 13, with the feed naming Blue and Red as the former civ and freer.
+The source search finds no `By::Land`, `leaning::land` or Standing land fields.
