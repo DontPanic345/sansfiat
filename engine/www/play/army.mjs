@@ -1,5 +1,5 @@
 // The armies, on the page (build-4): a staged game on a forested plains map of radius 8. The led civ (A, west) holds
-// forest, and its store holds 400 grain, so its Raise… allows warriors at once. The rival (B, east) has an army of three
+// forest, and its store holds 400 grain, so its Raise… allows warriors at once. The rival (B, east) has an army of two
 // warriors at E, one step from the led civ's path. The page raises warriors as a new army through the civ's panel,
 // raises archers into it through the army's panel, sees its number on the map, marches it onto E by Move to…, and
 // reads the fight in the feed and the army's reasons. Grain lies on every tile, so the armies do not starve on the march.
@@ -30,7 +30,8 @@ const SPEC = {
   civs: [{ mark: 'A' }, { mark: 'B' }],
   people: 40,
   lead: 0,
-  armies: [{ civ: 1, at: { mark: 'E' }, people: 3 }],
+  ai: false, // Keep the staged rival at E for the player's march.
+  armies: [{ civ: 1, at: { mark: 'E' }, people: 2 }],
   stores: [{ civ: 0, food: 400 }],
   // Grain on every tile, so a camp that marches off its line still finds food.
   food: Array.from({ length: 3 * R * (R + 1) + 1 }, (_, tile) => ({ at: { tile }, good: 1, amount: 200 })),
@@ -174,7 +175,7 @@ try {
     await page.button('End turn');
     // A fight the army is in: on its tile when the turn began, or where it stands now.
     skirmish = await page.eval(`(() => { const v = game.view(), u = v.units[${army.id}];
-      return game.feed.items.findLast((it) => it.kind === 'skirmish' && it.civ === ${me} && it.turn >= ${marched} && (it.tile === ${before} || (u && it.tile === u.tile))) ?? null; })()`);
+      return game.feed.items.findLast((it) => it.kind === 'skirmish' && (it.civ === ${me} || it.other === ${me}) && it.turn >= ${marched} && (it.tile === ${before} || (u && it.tile === u.tile))) ?? null; })()`);
   }
   need(skirmish != null && skirmish.turn >= marched, `a skirmish with the army is in the feed (${skirmish ? `turn ${skirmish.turn}: ${skirmish.text}` : 'none'})`);
   if (skirmish) {

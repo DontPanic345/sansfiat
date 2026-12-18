@@ -59,7 +59,7 @@ below match the march destinations in the sampled state.
 
 ## Small 2 in Chrome
 
-The first build-4 session opened `www/play/live.mjs start '?size=small&seed=2&run=1'`, pressed **Watch all three** at the pick, and ended six batches of ten turns. The [pick](canvas-small2-pick.png) and [+60](canvas-small2-plus60.png) show the pale sites gaining Red cloth across the western ridges and the northern corridor, Blue cloth around the eastern basin, and Gold cloth on both sides of the southern strait. The feed identifies Blue's army winning clan 330 on turn 290 and Red's winning clan 56 on turn 310. Gold's army frees clan 529 from Red at (-10, 0) on 319 and wins it on 320. Red's selected army 585 at turn 341 says “marches to free an exposed rival clan 282 at (0, 2)” in its reasons. Its pack held only 0.21 food and its line carried 0.53 a turn, showing how tenuous the longer walks can be. The staged `node www/play/won.mjs` page proof also passes on this build.
+Both build-4 sessions opened `www/play/live.mjs start '?size=small&seed=2&run=1'`, pressed **Watch all three** at the pick, and ended six batches of ten turns. The [pick](canvas-small2-pick.png) and [+60](canvas-small2-plus60.png) show the pale sites gaining Red cloth across the western ridges and the northern corridor, Blue cloth around the eastern basin, and Gold cloth on both sides of the southern strait. The feed identifies Blue's army winning clan 330 on turn 290 and Red's winning clan 56 on turn 310. Gold's army frees clan 529 from Red at (-10, 0) on 319 and wins it on 320. In the replay, Red's selected army 585 at turn 341 says “marches to free an exposed rival clan 282 at (0, 2)” in its reasons. Its pack held only 0.21 food and its line carried 0.53 a turn, showing how tenuous the longer walks can be. The staged `node www/play/won.mjs` page proof also passes on this build.
 
 The event log for those same 60 turns records army wins for Red, Blue and Gold (16, 4 and 14)
 and freeings for Blue and Gold (1 and 6). Red's planned march at +60 precedes its first
@@ -108,3 +108,8 @@ The order-log test uses small seed 4. Against the clan planner, seed 2 no longer
 produces a legal Zone order in the scripted game. Seed 4 exercises every existing
 order assertion. The determinism test and the cross-build led comparison still
 use seed 2.
+
+The army page fixture holds a two-warrior rival at E with its planner off.
+The skirmish feed can list the holder first, so the script checks both civ
+fields and still requires the marching army on the fight tile, the feed click
+and the army's fighting panel and reasons.
