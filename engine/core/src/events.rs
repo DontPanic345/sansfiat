@@ -86,6 +86,7 @@ impl By {
 /// zone's size (`Deployed`, `Held`), the civ whose army cut a line (`LineCut`), the civ a clan left
 /// for (`ClanLeft`, whose `civ` is the one it left) or the civ whose unit took a tile (`ClaimTaken`,
 /// whose `civ` is the one that lost it) or fought it (`Skirmish`, `Retreated`); `unit` is for units, and `amount` is the tiles lost.
+/// A `ClanFreed` names the freer in `civ`, the former civ in `other` and the freed clan in `clan`.
 /// An `ArmySurrendered` is the army's civ (`civ`), the rival it joins (`other`), the army (`unit`), the
 /// clan it joined (`clan`) and the people (`amount`); a `CapitalFell` is the fallen civ and its taker;
 /// a `GameOver` is the winner (`civ`) and, for a fall, the civ that took the led civ's capital (`other`).
