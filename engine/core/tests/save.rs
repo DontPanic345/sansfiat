@@ -11,7 +11,7 @@ fn a_save_carries_its_version_and_round_trips() {
     let save = w.save();
     assert_eq!(save.version, SAVE_VERSION);
     let json = serde_json::to_string(&save).unwrap();
-    assert!(json.starts_with("{\"version\":34,"), "the version comes first: {json}");
+    assert!(json.starts_with("{\"version\":35,"), "the version comes first: {json}");
     let back: Save = serde_json::from_str(&json).unwrap();
     assert_eq!(World::replay(&back).unwrap(), w);
 }
