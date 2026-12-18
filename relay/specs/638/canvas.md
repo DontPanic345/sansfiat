@@ -113,3 +113,12 @@ The army page fixture holds a two-warrior rival at E with its planner off.
 The skirmish feed can list the holder first, so the script checks both civ
 fields and still requires the marching army on the fight tile, the feed click
 and the army's fighting panel and reasons.
+
+## Verification
+
+The single foreground `engine/check.sh` run stopped at the seed-2 order-log
+fixture. The replacement fixture passes both script tests. Formatting, Clippy
+and the remaining native tests pass. The Wasm build and all five native/Wasm
+digest comparisons pass, as do the Node data, map and atlas checks. The Chrome
+suite passed 32 of 33 scripts and identified the army fixture above. The updated
+army script passes separately, with the skirmish at turn 2.
