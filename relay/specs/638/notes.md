@@ -29,7 +29,7 @@ The old land coincidence counters in the judge are separate from Standing.
 | AC4 | Met for the rule. The claimed home remains Red's land and its clan stays unaligned through turn 8. The claim order and tile-taking tests check enlistment, levy and alignment. |
 | AC5 | Met. Both armies stand on the same home through turn 2, with the clan unaligned. The scout's clan stays unaligned through turn 3. Blue retreats on turn 3 and Red wins the contested home's clan that turn. |
 | AC6 | Met. The Standing test checks the numerator and denominator and the effect of raising one warrior. Small 2 at the pick reads Red 21.5%, Blue 21.2%, Gold 8.4%, matching the base. |
-| AC7 | Both fixtures in the stage list hold in the native engine. |
+| AC7 | Met. Both fixtures are listed and every hold passes in the native engine and on the Tests screen in Chrome. |
 | D1 | Both stages cover arrival, a gap, a scout and the fight. The engine visits every clan in id order and indexes armies by home alone. |
 | D2 | The first stage holds alignment after a march away. Runtime alignment writes are in winning, leaning and capital fall. |
 | D3 | The fixture tests the order and the core test isolates the land-taking step from the subsequent win step. The pick keeps the founding join. |
@@ -58,6 +58,6 @@ led world without the log, in `cli/tests/save.rs` order.
 - `core/tests/save.rs` and `cli/tests/save.rs` follow version 35 and the new digests.
 - `cli/tests/judge.rs` checks that the removed Standing and solo land fields are absent.
   The schema test stays ignored as a sweep report.
-- `www/check.mjs` checks the aligned Standing share and the expanded stage list.
+- `www/check.mjs` checks the aligned Standing share, the expanded stage list, version 35 and the valid event kinds including `clanFreed`.
   `www/play/civ.mjs` checks the updated tooltip. `www/play/tests.mjs` plays both new
   stages through the Tests screen.
