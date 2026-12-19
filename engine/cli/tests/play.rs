@@ -242,7 +242,7 @@ fn standing(view: &str) -> f64 {
 }
 
 #[test]
-fn the_claim_order_names_every_tile_of_the_land_and_the_reach_order_is_accepted() {
+fn the_claim_order_names_every_tile_and_the_reach_order_expands_land_without_aligning_a_clan() {
     let (_dir, game) = game_in("claim-order");
     let made = sansfiat(&["play", "--game", &game, "--seed", "2", "--size", "small", "--civ", "1"], RAISE);
     let claim = made.lines().find(|l| l.contains(r#"{"type":"claim","tiles":["#) && !l.contains("the claim in reach"));
@@ -259,19 +259,33 @@ fn the_claim_order_names_every_tile_of_the_land_and_the_reach_order_is_accepted(
     let new_tiles: Vec<usize> = order_ids(reach).into_iter().filter(|t| !land.contains(t)).collect();
     assert!(adds.starts_with("1 tile,"), "{reach}");
     assert_eq!(new_tiles.len(), 1, "{reach}");
-    let clan: u32 =
-        reach.split("brings clan ").nth(1).and_then(|r| r.split_whitespace().next()).unwrap().parse().unwrap();
+    let clan: u32 = reach
+        .split("covers the home of clan ")
+        .nth(1)
+        .and_then(|r| r.split_whitespace().next())
+        .unwrap()
+        .parse()
+        .unwrap();
+    let inspect = || -> serde_json::Value {
+        serde_json::from_str(&sansfiat(&["inspect", &game, &format!("#{clan}")], "")).unwrap()
+    };
+    let clan_before = inspect();
+    assert_eq!(clan_before["at"]["tile"], new_tiles[0]);
+    assert_eq!(clan_before["land"], serde_json::Value::Null);
 
     let before = standing(&made);
     let order = reach.split("}  ").next().unwrap().trim_start().to_string() + "}";
     let out = sansfiat(&["play", "--game", &game], &format!("{order}\n"));
     assert!(out.contains("clan ") && !out.contains("refused"), "the order is accepted:\n{out}");
-    assert!(out.to_lowercase().contains(&format!("clan {clan} joins")), "the clan joins the civ:\n{out}");
+    assert!(!out.to_lowercase().contains(&format!("clan {clan} joins")), "the claim causes no join:\n{out}");
+    let clan_after = inspect();
+    assert_eq!(clan_after["civ"], clan_before["civ"], "the clan keeps its alignment");
+    assert_eq!(clan_after["land"], 453, "the home is now Red's land");
     let mut grown = land.clone();
     grown.extend(&new_tiles);
     grown.sort_unstable();
     let mut after = land_ids(&out);
     after.sort_unstable();
     assert_eq!(after, grown, "the land grows by exactly the reach's tiles");
-    assert!(standing(&out) > before, "Standing grows with the clan: {before} to {}", standing(&out));
+    assert_eq!(standing(&out), before, "the claim leaves Standing unchanged");
 }

@@ -75,3 +75,6 @@ pick reading. No sweep ran.
 - The existing `units.rs` founding join and `alerts.rs` leaning-join tests pass as written.
 - `core/tests/save.rs`: the round-trip and both refusal cases pin the save header and current
   version in error messages to 35. The first full-check attempt stopped on their old 34 literals.
+- `cli/tests/play.rs`: the Reach claim still lists the exact added tile and is accepted. Inspect
+  confirms the clan's alignment stays the same while its home becomes Red land, no join appears
+  in the feed, and Standing is unchanged.
