@@ -113,3 +113,13 @@ intervening join, with a five-turn subset. It does not count contests or decide
 whether a march is feasible. Small 6 Red falls at +76 when led by Auto, and the
 medium maps have two freeings between them. The Reach line and its script still
 use the same order. The native digest pins move at save version 35.
+
+## Build 5 reading — ClanFreed cause
+
+`ClanFreed` describes the army in its text and carries the freer and former owner IDs.
+Its structured JSON has no `by` field. D2's support expects `by: army` for this event.
+Reproduce on `relay/651` with
+`sansfiat run --size small --seed 2 --turns 341 --events-json`: inspect the
+`clanFreed` for clan 529 on turn 319. `core/src/won.rs` builds that event without a
+`by` value. The readings count these freeings by event kind. The engine stays outside
+this step's edits.
