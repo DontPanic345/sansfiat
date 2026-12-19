@@ -632,4 +632,3 @@ unaligned clan 343 at 446 (1, 5): freed by you on turn 292: an army of yours end
 | medium 8 | 200 | 744 | 978 | 479 | hungry: it marches home |
 | medium 8 | 200 | 744 | 986 | 479 | its line brings food from its capital, 31.3 days: the least labour of the stores that hold a turn of its food |
 | medium 8 | 200 | 744 | 987 | 479 | went hungry: its pack covered 84% of its need |
-
