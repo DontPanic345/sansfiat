@@ -83,3 +83,40 @@ The complete `timeout 600 engine/check.sh` run passed at engine commit `4de5c1b`
 scripts passed, including `tests.mjs` and `civ.mjs`, and native and wasm agreed on all five digest
 traces. The earlier attempts stopped at the core save pins and the CLI claim expectation before
 reaching the browser suite. The fixes above cover both.
+
+## Build-2
+
+Build-3 can take `outlook::reach(w, civ).army_clan` and give its `order` directly. Its
+`army` is absent on the raise order. Its `rival` is the current owner, so a freed clan is
+an unaligned target. The rank is hex steps plus one for a rival's clan, then the home tile
+and clan id. A tie for the same target goes to the lower army id. The capital guard is the
+largest camp on the capital, with ties to the lower id. Land reach uses the planner's flood
+fill. The gift and rival-land parts still use their own rules.
+
+The spec now accounts for direct transfers by leaning. The engine records them as
+`ClanLeft` with the receiving civ in `other`. Both views use that event to explain an
+arrival by gifts or trade, as they use `ClanJoined` for an arrival from unaligned. The
+page's `freed_turn` and `joined_turn` are the event turn. The main turn counter advances
+after those events. The text view always includes clans freed by or from the player, even
+outside market reach.
+
+### Readings
+
+| Line | Build-2 verdict and reading |
+| --- | --- |
+| D7 | Met. In `won.mjs`, Red's arrival at the Blue clan produces the freed panel line, the feed says Red freed it from Blue, and inspect returns `civ: null, freed: 8`. The clan cloth probe returns pale (`nearest: "none"`). The next end turn gives `civ: 8, freed: null` and the panel names the army win. With Blue led, the loss appears in Alerts and the panel says “Freed by Red”. The CLI test checks both freed lines at event turn 0 and Red's subsequent army-join line at event turn 1. |
+| Goal (views) | Met. The player selects the army and presses Move to… through the page. The unaligned clan joins Red, the panel gives the army and turn as its reason, the feed says “won by Red's army standing on its home”, and inspect and cloth agree. The next march shows the one-turn intermediate state. The capital guard and the concrete move and raise actions are covered by the outlook tests. AI play and the small 2 march are later readings. |
+| AC4 (words and Reach) | Met. Small 2 led as Red at turn 281 shows “raise a warrior to win clan 2 at (-13, 0)” and the legal raise order names tile 57. The capital at (-8, -6) is six hex steps from both clan 2's home and clan 429's home. Both are unaligned and tile 57 wins the tie over tile 307. The CLI test claims tile 307 independently and reads unchanged clan civ and Standing, Red land, and no join in the feed. No claim-joins-clan wording remains in the engine views. |
+| AC1, AC2, AC5 and D1 (staged page) | Met. The script wins the unaligned clan and frees the Blue clan sharing its home. Blue's other clan keeps its civ when covered by the army's zone, then takes two turns under the army. The scout and both rival armies are still on their respective homes when the script confirms both clans stay unaligned. |
+
+`www/play/all.mjs` discovers `won.mjs` alongside the other scripts. The script stages the
+two build-1 fixtures through `play-stage.mjs` and makes the march, zone and end-turn inputs
+through the browser. No sweep ran.
+
+The first full run passed the Rust, digest, data, map and atlas checks. Of the 33 browser
+scripts, only `art.mjs` failed because the new feed kind had no sound manifest entry. The
+entry now reuses the sound for a clan leaving its civ, and the focused `art.mjs` run passes.
+
+The final `timeout 600 engine/check.sh` passed at `e7df612` in about 5 minutes 30 seconds,
+with all 33 browser scripts passing. `won.mjs` took 4.7 seconds and all five native and
+Wasm digest traces agreed.
