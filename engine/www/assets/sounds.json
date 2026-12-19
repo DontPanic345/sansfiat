@@ -32,6 +32,7 @@
   "scoutStarved": "scout-starved.ogg",
   "scoutKilled": "scout-starved.ogg",
   "clanJoined": "clan-joined.ogg",
+  "clanFreed": "clan-left.ogg",
   "deployed": "deployed.ogg",
   "held": "held.ogg",
   "lineCut": "line-cut.ogg",
