@@ -73,3 +73,5 @@ pick reading. No sweep ran.
   aligned clans and units. `www/play/tests.mjs` lists both stages and plays each until all holds
   are held, preserving the existing ring and failed-copy checks.
 - The existing `units.rs` founding join and `alerts.rs` leaning-join tests pass as written.
+- `core/tests/save.rs`: the round-trip and both refusal cases pin the save header and current
+  version in error messages to 35. The first full-check attempt stopped on their old 34 literals.
