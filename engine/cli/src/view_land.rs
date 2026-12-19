@@ -2,12 +2,11 @@
 //! and settlements, and the rivals' settlements. Every number is read off the world.
 
 use engine::market::total;
-use engine::{claim, outlook, settle, World};
+use engine::{settle, World};
 
 use crate::view::{tile, tiles};
 
-/// The led civ's land: its claim's size and tiles, what holds it, its posture, and what it does to
-/// the clans whose homes are on it.
+/// The led civ's land: its claim's size and tiles, what holds it, and its posture.
 pub(crate) fn claim_lines(w: &World, me: u32) -> String {
     let c = &w.civs[&me];
     let posture = [(c.pressed, "pressed"), (c.besieged, "besieged")]
@@ -75,34 +74,13 @@ pub(crate) fn settle_lines(w: &World, me: u32) -> String {
 }
 
 /// The claim order as the legal list offers it: the current claim's tiles, ready to copy, with what the
-/// order does to the land; and, when the reach holds a claim, the whole order that brings a clan.
+/// order does to the land.
 pub(crate) fn claim_orders(w: &World, me: u32) -> String {
     let c = &w.civs[&me];
     let ids = |list: &[usize]| list.iter().map(|t| t.to_string()).collect::<Vec<_>>().join(",");
-    let homes_held = w.clans.values().any(|k| k.civ == Some(me) && claim::tile_civ(w, k.home) == Some(me));
-    let clans = if homes_held {
-        "; a tile you leave out is dropped, and a clan whose home is on it is no longer yours"
-    } else {
-        "; a tile you leave out is dropped"
-    };
-    let mut out = format!(
-        "  {{\"type\":\"claim\",\"tiles\":[{}]}}  sets your land to exactly the tiles you list, with your capital and settlements: these are your {} tiles{clans}\n",
+    format!(
+        "  {{\"type\":\"claim\",\"tiles\":[{}]}}  sets your land to exactly the tiles you list, with your capital and settlements: these are your {} tiles; a tile you leave out is dropped\n",
         ids(&c.claim),
         c.claim.len()
-    );
-    if let Some(to) = outlook::reach(w, me).claim {
-        let mut all = c.claim.clone();
-        all.extend(&to.tiles);
-        all.sort_unstable();
-        all.dedup();
-        let (n, unit) = if to.tiles.len() == 1 { (1, "tile") } else { (to.tiles.len(), "tiles") };
-        let more = if to.clans > 1 { format!(" and {} more", to.clans - 1) } else { String::new() };
-        out += &format!(
-            "  {{\"type\":\"claim\",\"tiles\":[{}]}}  the claim in reach: adds {n} {unit}, {}, and brings clan {}{more}\n",
-            ids(&all),
-            tiles(w, &to.tiles),
-            to.clan
-        );
-    }
-    out
+    )
 }

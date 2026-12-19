@@ -326,3 +326,46 @@ fn a_place_changes_only_past_the_margin() {
     assert_eq!(rank_changes(&game, 1), 2, "and one change for the turn it passes both");
     assert_eq!(rank_changes(&game, 2), 1);
 }
+
+#[test]
+fn clan_parties_take_distinct_homes_and_finish_an_occupation() {
+    let (mut w, ids, _) = watched();
+    w.config.fight = false;
+    let red = ids[0];
+    let home = w.civs[&red].capital;
+    let army = stand(&mut w, red, home, 4.0);
+    let party = garrison(&mut w, red, 1.0);
+    let first = at_big(-4, 0);
+    let second = at_big(-5, 1);
+    let clan = put(&mut w, &[first], 8.0);
+    put(&mut w, &[second], 6.0);
+    planned(&mut w, red);
+    assert_eq!(w.units[&army].dest(), Some(first));
+    assert_eq!(w.units[&party].dest(), Some(second));
+
+    stand(&mut w, red, first, 4.0);
+    w.clans.get_mut(&clan).unwrap().freed = Some(red);
+    put(&mut w, &[at_big(-3, 0)], 20.0);
+    planned(&mut w, red);
+    assert_eq!(w.units[&army].dest(), None);
+    assert!(w.notes[&army].last().unwrap().text.contains(&format!("holds one more turn to win freed clan {clan}")));
+}
+
+#[test]
+fn it_sends_a_party_back_for_its_freed_clan_when_the_rival_leaves() {
+    use engine::events::{Event, EventKind};
+
+    let (mut w, ids, _) = watched();
+    let (red, blue) = (ids[0], ids[1]);
+    let home = w.civs[&red].capital;
+    let army = stand(&mut w, red, home, 4.0);
+    let lost = at_big(-4, 0);
+    let clan = put(&mut w, &[lost], 3.0);
+    put(&mut w, &[at_big(-5, 1)], 25.0);
+    w.clans.get_mut(&clan).unwrap().freed = Some(blue);
+    w.emit(Event::new(EventKind::ClanFreed, lost).civ(blue).other(red).clan(clan));
+
+    planned(&mut w, red);
+    assert_eq!(w.units[&army].dest(), Some(lost));
+    assert!(w.notes[&army].last().unwrap().text.contains(&format!("wins back its freed clan {clan}")));
+}

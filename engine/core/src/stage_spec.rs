@@ -190,6 +190,9 @@ pub struct StageSpec {
     pub people: Option<f64>,
     #[serde(default)]
     pub lead: Option<usize>,
+    /// Override AI planning for a controlled stage.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ai: Option<bool>,
     #[serde(default)]
     pub armies: Vec<ArmySpec>,
     /// Clans living on a home, placed after the civs: a home may be shared (`towns`).
@@ -284,6 +287,9 @@ impl Stage {
             let people = spec.people.ok_or("civs need people")?;
             let tiles = spec.civs.iter().map(|r| stage.tile(r)).collect::<Result<Vec<_>, _>>()?;
             ids = stage.civs(&tiles, people);
+        }
+        if let Some(ai) = spec.ai {
+            stage.world.config.ai = ai;
         }
         if let Some(k) = spec.lead {
             let civ = *ids.get(k).ok_or(format!("lead: there is no civ {k}"))?;

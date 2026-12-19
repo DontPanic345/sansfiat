@@ -131,6 +131,7 @@ impl Sim {
     /// `levied` (the food it paid in levy this turn, null when it paid none), `land` (the civ whose land
     /// its home is on, or null), `fields` (its share of its days on fields) and `plots` (`[[tile, days, grain]]`, its field tiles
     /// this turn, from `fields::plots`).
+    /// `freed` is the freeing civ or null, with `freed_turn`. `civ_reason` and `joined_turn` describe alignment.
     /// `markets` is `{id: market}`, each market with `clans` (the clans whose festival it is).
     /// `rules()` gives `join`, the leaning a clan joins a civ at, for the tints. `units` is the camps,
     /// `{id: camp}`, a camp being its engine fields (`kind`, `people` (warriors), `home`, `store` (the
@@ -200,9 +201,8 @@ impl Sim {
                     "given": c.given,
                     "joined": c.joined,
                     "gifted": c.gifted,
-                    "standing": part.clans + part.land,
+                    "standing": part.clans,
                     "standing_clans": part.clans,
-                    "standing_land": part.land,
                     "pressed": c.pressed,
                     "besieged": c.besieged,
                     "fallen": c.fallen,
@@ -300,11 +300,35 @@ impl Sim {
         let standing: Vec<(u32, &BTreeMap<u32, f64>)> =
             w.standing.iter().enumerate().map(|(k, s)| (picked + k as u32, s)).collect();
         let clan_civ: Vec<(u32, u32)> = w.clans.values().filter_map(|c| c.civ.map(|civ| (c.id, civ))).collect();
+        let mut joined = BTreeMap::new();
+        let mut freed = BTreeMap::new();
+        for e in &w.events {
+            if let Some(id) = e.clan {
+                match e.kind {
+                    engine::EventKind::ClanJoined => {
+                        joined.insert((id, e.civ), e);
+                    }
+                    engine::EventKind::ClanFreed => {
+                        freed.insert(id, e.turn);
+                    }
+                    _ => {}
+                }
+            }
+        }
         let clans: BTreeMap<u32, serde_json::Value> = w
             .clans
             .values()
             .map(|k| {
                 let mut row = serde_json::to_value(k).unwrap();
+                let join = joined.get(&(k.id, k.civ));
+                row["freed"] = k.freed.into();
+                row["freed_turn"] = k.freed.and_then(|_| freed.get(&k.id).copied()).into();
+                row["civ_reason"] = match (k.civ, join.and_then(|e| e.by)) {
+                    (None, _) => serde_json::Value::Null,
+                    (_, Some(by)) => serde_json::to_value(by).unwrap(),
+                    _ => "founding".into(),
+                };
+                row["joined_turn"] = join.map(|e| e.turn).into();
                 row["fields"] = k.fields.into();
                 row["plots"] = serde_json::to_value(fields::plots(w, k)).unwrap();
                 row["levied"] = w.levied.get(&k.id).copied().into();

@@ -9,6 +9,7 @@ use serde::Serialize;
 use crate::civs::{alive, tile_civ};
 use crate::data::{JUDGE, TERRAIN, UNIT};
 use crate::events::EventKind;
+pub use crate::judge_clans::ClanMotion;
 use crate::judge_fields::Fields;
 use crate::judge_ring::Supply;
 pub use crate::judge_scores::*;
@@ -134,6 +135,8 @@ pub struct Watch {
     flips: u32,
     /// The index of the first event not yet scored.
     event_mark: usize,
+    clan_motion: BTreeMap<u32, ClanMotion>,
+    clan_motion_limit: Option<u32>,
     clans_left: u32,
     clans_joined: u32,
     /// Each clan whose home is on the land of a civ it isn't of: that civ, and the turn it came to be so.
@@ -188,6 +191,8 @@ impl Watch {
             festival_changes: 0,
             flips: 0,
             event_mark: w.events.len(),
+            clan_motion: w.civs.keys().map(|&id| (id, ClanMotion::default())).collect(),
+            clan_motion_limit: None,
             clans_left: 0,
             clans_joined: 0,
             on_land: BTreeMap::new(),
@@ -206,6 +211,12 @@ impl Watch {
             goods: crate::judge_goods::Goods::pick(w),
             trade: crate::judge_trade::Trade::pick(w),
         }
+    }
+
+    /// Counts clan motion through this many turns after the pick.
+    pub fn with_clan_motion_limit(mut self, turns: u32) -> Self {
+        self.clan_motion_limit = Some(turns);
+        self
     }
 
     /// Scores the turn that has just ended.
@@ -252,7 +263,11 @@ impl Watch {
         self.land_changed += self.land.iter().zip(&land).filter(|(a, b)| a != b).count() as u32;
         self.land = land;
 
+        let count_clans = self.clan_motion_limit.is_none_or(|limit| self.turns() <= limit);
         for e in &w.events[self.event_mark..] {
+            if count_clans {
+                crate::judge_clans::count(&mut self.clan_motion, e);
+            }
             match e.kind {
                 EventKind::ClanLeft => self.clans_left += 1,
                 EventKind::ClanJoined => self.clans_joined += 1,
@@ -401,14 +416,12 @@ impl Watch {
                                 at_100: at(100).and_then(|m| m.get(&id).copied()),
                                 at_200: at(200).and_then(|m| m.get(&id).copied()),
                                 clans_200: parts.and_then(|p| p.get(&id)).map(|p| p.clans),
-                                land_200: parts.and_then(|p| p.get(&id)).map(|p| p.land),
                             })
                             .collect()
                     })
                     .unwrap_or_default(),
                 top_200: top(200),
                 aligned_200: share(200),
-                on_land_200: parts.map(|p| p.values().map(|p| p.land).sum()),
             },
             doubt: DoubtScores {
                 lead_changes: self.lead_changes,
@@ -420,6 +433,7 @@ impl Watch {
             },
             decisions: DecisionScores::of(w, civs, self.turns()),
             motion: MotionScores {
+                clans_by_civ: self.clan_motion.clone(),
                 clans_changed: self.clans_changed,
                 people_changed: self.people_changed,
                 land_changed: self.land_changed,

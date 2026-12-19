@@ -7,6 +7,26 @@ function claimCounts(c) {
   return { claimed: c.claim.length };
 }
 
+/** The clan's alignment and how it came to belong to this civ. */
+export function clanAlignment(v, clan) {
+  if (clan.freed != null) {
+    const mine = clan.freed === v.player;
+    const name = v.civs[clan.freed].name;
+    return `Freed by ${mine ? 'you' : name}: one more turn with an army on its home makes it ${mine ? 'yours' : `${name}'s`}`;
+  }
+  if (clan.civ == null) return 'Unaligned';
+  const mine = clan.civ === v.player;
+  const name = v.civs[clan.civ].name;
+  const whose = mine ? 'Yours' : `${name}'s`;
+  const why = {
+    army: `: won by ${mine ? 'your army' : `${name}'s army`} on turn ${clan.joined_turn}`,
+    gift: ': won by gifts',
+    trade: ': won by trade',
+    founding: ' since founding',
+  }[clan.civ_reason] ?? '';
+  return whose + why;
+}
+
 /**
  * @param sim the wasm `Sim`; @param layout `Sim.layout()` parsed; @param rules `rules()` parsed.
  */
@@ -37,7 +57,7 @@ export function build(sim, layout, rules) {
 
   const ranked = [...civs].sort((a, b) => b.standing - a.standing || a.id - b.id);
   const standing = new Map(
-    ranked.map((c, k) => [c.id, { total: c.standing, clans: c.standing_clans, land: c.standing_land, rank: k + 1 }]),
+    ranked.map((c, k) => [c.id, { total: c.standing, clans: c.standing_clans, rank: k + 1 }]),
   );
   const leader = ranked.length && ranked[0].standing > 0 ? ranked[0].id : null;
 

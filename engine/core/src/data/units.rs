@@ -60,6 +60,16 @@ pub struct PlanRules {
     pub party: f64,
     /// How many of the nearest rival tiles an army weighs when it picks one to pillage.
     pub looks: usize,
+    /// Camps per civ, including its main army.
+    pub clan_armies: usize,
+    /// Hex steps from a store within which to look for clan homes.
+    pub clan_range: i32,
+    /// Turns to remember which civ a still-unaligned clan belonged to.
+    pub clan_memory: u32,
+    /// Hex steps within which a stronger enemy can contest the two occupation turns.
+    pub clan_answer: i32,
+    /// Homes shortlisted by hex distance for exact route and supply checks.
+    pub clan_paths: usize,
     pub note: &'static str,
 }
 
@@ -82,12 +92,17 @@ pub const PLAN: PlanRules = PlanRules {
     low: 1.0,
     party: 4.0,
     looks: 12,
+    clan_armies: 4,
+    clan_range: 18,
+    clan_memory: 12,
+    clan_answer: 2,
+    clan_paths: 3,
     note: "Tuned on the seven retro maps against the judge's led games (relay/specs/157/canvas.md): feed 1.5 fills \
            a pack past spoilage where 1.25 never did; march 3 or 4 and a party of 4 keep an army where its pack \
            and the land feed it (a stack of 14 sent 16 steps starved every time); low 1 turns a party back \
            before it starves and still reaches a rival (2 kept every warrior fed but took 5 tiles against 17). hold 15 (relay/specs/336/scores.md): at 6 a party of 4 never widens the claim it is \
            founded with and 8 tiles change hands on the retro maps; at 15, 36 do and the lead changes 13 times; \
-           at 30 the claims cover the map and one capital falls where two did.",
+           at 30 the claims cover the map and one capital falls where two did. Four camps let the main army build strength while three parties spread out.            A store radius of 18 bounds the search while reaching clans between capitals. Twelve turns            remember a loss through a return march. Two hexes screen rivals that could contest the occupation. Three route checks compare alternatives without searching to every clan.",
 };
 
 pub struct UnitRules {
@@ -254,3 +269,6 @@ pub const FIGHT: FightRules = FightRules {
            and a party of 2-3 still lasts its contested turns; a beaten stack retreats a step and starves \
            or surrenders at surrender 3 (the stack's and surrender story's armies both do).",
 };
+
+/// Warriors the Reach player wants at its capital before it stops reinforcing the guard.
+pub const REACH_GUARD: f64 = 4.0;
