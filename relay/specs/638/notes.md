@@ -78,3 +78,8 @@ pick reading. No sweep ran.
 - `cli/tests/play.rs`: the Reach claim still lists the exact added tile and is accepted. Inspect
   confirms the clan's alignment stays the same while its home becomes Red land, no join appears
   in the feed, and Standing is unchanged.
+
+The complete `timeout 600 engine/check.sh` run passed at engine commit `4de5c1b`. All 32 browser
+scripts passed, including `tests.mjs` and `civ.mjs`, and native and wasm agreed on all five digest
+traces. The earlier attempts stopped at the core save pins and the CLI claim expectation before
+reaching the browser suite. The fixes above cover both.
