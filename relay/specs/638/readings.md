@@ -630,3 +630,12 @@ unaligned clan 343 at 446 (1, 5): freed by you on turn 292: an army of yours end
 | medium 8 | 200 | 744 | 978 | 479 | hungry: it marches home |
 | medium 8 | 200 | 744 | 986 | 479 | its line brings food from its capital, 31.3 days: the least labour of the stores that hold a turn of its food |
 | medium 8 | 200 | 744 | 987 | 479 | went hungry: its pack covered 84% of its need |
+
+## Verification
+
+`node relay/specs/638/page-small2.mjs` and `python3 -I relay/specs/638/readings.py`
+pass. The single `engine/check.sh` call reaches the ten-minute limit during the CLI
+bench tests. Formatting and Clippy pass, as do the native tests completed before
+the limit. The remaining native tests and doctests pass when run separately.
+The Wasm build, all five native/Wasm digest comparisons, the Node data and map
+checks, the atlas check and all 33 existing Chrome scripts pass in the resumed stages.
