@@ -9,7 +9,7 @@
 | AC4 | **Met.** Red claims the home of clan 429 with no join. Reach names warrior and clan 2. There are zero land joins on each of the seven maps. |
 | AC6 | **Met.** The page’s people sum, 270.775 / 962.586, gives the displayed 28.1%. Standing at the pick agrees with the base to its displayed precision for all 21 civs. |
 | D2 | **Not met for the event field.** Zero post-pick joins or leaves by land. All 190 freeings are army actions, and all 190 lack the required structured `by` value. See the repro in [notes.md](notes.md). |
-| D3 | **Met.** There are nine direct claim targets with unchanged alignment, including Blue clan 598 under a Gold taking. Of the other 149 readings, 146 have an independent alignment event and three clans merge. |
+| D3 | **Met.** Eight direct clan-home readings preserve alignment. In each, the clan already belongs to the taker. The other 148 have separate alignment events. The staged claim test covers a clan staying with its former tile owner. |
 | D4 | **Met.** 12 gift joins and 13 trade joins, versus 7 and 9 on the base. The staged Chrome check in build-2 records a freed clan rejoining Red by gift before Blue frees it again. |
 | D6 | **Not met.** Every surviving civ wins by army, 101 of 190 reachable freeings are answered, and AI-led beats idle on 16 of 21 rows. Red on small 6 ties idle at 0%, with a 42.2-point Reach lead versus 25.0 points in m5. The watched small 2 page records freeings for two of three civs. 47 of 111 latest notes lack a clan, rival army, capital or post. |
 | D8 | **Met.** 21 rows with Standing and place for all four controls. The benchmark base has three controls. |
@@ -157,16 +157,14 @@ unaligned clan 343 at 446 (1, 5): freed by you on turn 292: an army of yours end
 
 ### D3 · ClaimTaken at a clan home
 
-149 alignment differences in 158 readings. The before and after states bracket the turn that emits ClaimTaken. The tile is the event’s explicit target. Secondary tiles cut off from the claim are only represented by a count.
+148 alignment differences in 156 readings. The before state is immediately before the claim step. The after state is the next turn. The tile is the event’s explicit target. Secondary tiles cut off from the claim are only represented by a count.
 
 | Map | Event turn | Tile | Owner | Taker | Clan | Before | Turn after | Alignment events in the same turn |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | small 2 | 283 | 346 | 454 | 455 | 461 | unaligned | 455 | clanFarming/None, clanJoined/army |
 | small 2 | 284 | 475 | 454 | 455 | 330 | 454 | unaligned | clanFreed/None |
 | small 2 | 319 | 123 | 453 | 455 | 529 | 453 | unaligned | clanFreed/None |
-| small 2 | 347 | 227 | 455 | 453 | 604 | 453 | gone | clanMerged/None |
 | small 2 | 360 | 102 | 453 | 455 | 89 | unaligned | 455 | clanJoined/army |
-| small 2 | 380 | 378 | 454 | 455 | 598 | 454 | 454 | — |
 | small 2 | 381 | 346 | 454 | 455 | 636 | 454 | unaligned | clanFreed/None |
 | small 2 | 384 | 476 | 454 | 455 | 474 | 454 | unaligned | clanFreed/None |
 | small 2 | 388 | 286 | 453 | 455 | 625 | unaligned | 455 | clanJoined/army |
@@ -174,7 +172,6 @@ unaligned clan 343 at 446 (1, 5): freed by you on turn 292: an army of yours end
 | small 2 | 392 | 475 | 454 | 455 | 603 | 454 | unaligned | clanFreed/None |
 | small 2 | 392 | 475 | 454 | 455 | 667 | 454 | unaligned | clanFreed/None |
 | small 2 | 393 | 443 | 454 | 455 | 493 | 454 | unaligned | clanFreed/None |
-| small 2 | 393 | 443 | 454 | 455 | 583 | 454 | gone | clanMerged/None |
 | small 2 | 395 | 503 | 454 | 455 | 423 | 454 | unaligned | clanFreed/None |
 | small 2 | 395 | 503 | 454 | 455 | 661 | 454 | unaligned | clanFreed/None |
 | small 2 | 406 | 38 | 453 | 455 | 39 | unaligned | 455 | clanJoined/army |
@@ -186,7 +183,6 @@ unaligned clan 343 at 446 (1, 5): freed by you on turn 292: an army of yours end
 | small 2 | 427 | 38 | 453 | 455 | 56 | 453 | unaligned | clanFreed/None |
 | small 3 | 192 | 307 | 174 | 175 | 166 | 175 | 175 | — |
 | small 3 | 192 | 128 | 174 | 176 | 54 | 174 | unaligned | clanFreed/None |
-| small 3 | 194 | 106 | 174 | 176 | 201 | 174 | gone | clanMerged/None |
 | small 3 | 198 | 278 | 174 | 175 | 19 | 174 | unaligned | clanDivided/None, clanFreed/None, clanSettled/None |
 | small 3 | 198 | 173 | 174 | 176 | 3 | 174 | unaligned | clanFreed/None |
 | small 3 | 200 | 103 | 174 | 176 | 44 | 174 | unaligned | clanFreed/None |
@@ -210,6 +206,8 @@ unaligned clan 343 at 446 (1, 5): freed by you on turn 292: an army of yours end
 | small 3 | 238 | 307 | 175 | 176 | 208 | unaligned | 176 | clanJoined/army |
 | small 6 | 267 | 505 | 410 | 411 | 222 | 410 | unaligned | clanFreed/None |
 | small 6 | 272 | 505 | 410 | 411 | 222 | 410 | unaligned | clanFreed/None |
+| small 6 | 282 | 564 | 411 | 410 | 506 | 410 | 410 | — |
+| small 6 | 288 | 669 | 411 | 410 | 517 | unaligned | 410 | clanJoined/army |
 | small 6 | 293 | 593 | 411 | 410 | 487 | unaligned | 410 | clanJoined/army |
 | small 6 | 324 | 564 | 410 | 411 | 574 | 410 | unaligned | clanFreed/None |
 | small 6 | 327 | 285 | 412 | 410 | 518 | unaligned | 410 | clanJoined/army |
@@ -233,9 +231,9 @@ unaligned clan 343 at 446 (1, 5): freed by you on turn 292: an army of yours end
 | small 6 | 380 | 230 | 410 | 412 | 676 | 410 | unaligned | clanDivided/None, clanFreed/None |
 | small 6 | 381 | 474 | 410 | 411 | 612 | 410 | unaligned | clanFreed/None |
 | small 6 | 381 | 259 | 410 | 412 | 429 | 410 | unaligned | clanFreed/None |
-| small 6 | 381 | 230 | 412 | 410 | 676 | unaligned | unaligned | — |
 | small 6 | 382 | 410 | 410 | 411 | 657 | 410 | unaligned | clanFreed/None |
 | small 6 | 384 | 474 | 410 | 411 | 612 | 410 | unaligned | clanFreed/None |
+| small 6 | 387 | 259 | 412 | 410 | 733 | 410 | 410 | — |
 | small 6 | 388 | 564 | 411 | 410 | 574 | 411 | unaligned | clanFreed/None |
 | small 6 | 389 | 594 | 411 | 410 | 609 | 411 | unaligned | clanFreed/None |
 | small 6 | 392 | 527 | 410 | 411 | 110 | 410 | unaligned | clanFreed/None |
@@ -264,6 +262,7 @@ unaligned clan 343 at 446 (1, 5): freed by you on turn 292: an army of yours end
 | small 6 | 434 | 474 | 411 | 410 | 612 | 411 | unaligned | clanFreed/None |
 | small 6 | 435 | 527 | 411 | 410 | 110 | unaligned | 410 | clanJoined/army |
 | small 6 | 442 | 178 | 412 | 410 | 750 | 412 | unaligned | clanFreed/None |
+| small 9 | 260 | 384 | 349 | 347 | 414 | 349 | unaligned | clanFreed/None |
 | small 9 | 311 | 291 | 349 | 347 | 81 | 349 | unaligned | clanFreed/None |
 | small 9 | 312 | 291 | 347 | 349 | 81 | unaligned | 349 | clanJoined/army |
 | small 9 | 319 | 353 | 347 | 349 | 86 | unaligned | 349 | clanJoined/army |
@@ -308,7 +307,6 @@ unaligned clan 343 at 446 (1, 5): freed by you on turn 292: an army of yours end
 | large 8 | 341 | 2730 | 1601 | 1600 | 1105 | 1601 | unaligned | clanFreed/None |
 | large 8 | 342 | 2779 | 1601 | 1600 | 1888 | 1601 | unaligned | clanFreed/None |
 | large 8 | 344 | 2730 | 1601 | 1600 | 1105 | 1601 | unaligned | clanFreed/None |
-| large 8 | 346 | 2730 | 1600 | 1601 | 1105 | 1600 | 1600 | — |
 | large 8 | 346 | 2630 | 1601 | 1600 | 783 | 1601 | unaligned | clanFreed/None |
 | large 8 | 347 | 2681 | 1601 | 1600 | 1937 | 1600 | 1600 | clanStarving/None |
 | large 8 | 348 | 2630 | 1601 | 1600 | 783 | 1601 | unaligned | clanFreed/None |

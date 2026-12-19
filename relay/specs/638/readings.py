@@ -22,7 +22,7 @@ MAPS = [
 # Use the engine's own path and pace for D6 and the same inspect code as the CLI.
 # The observer runs outside the workspace and makes no changes to the engine.
 OBSERVER = r"""
-use engine::{data::size_radius, inspect::{self, Target}, stats, units, Config, Phase, World};
+use engine::{data::size_radius, inspect::{self, Target}, stats, units, Action, Config, Phase, World};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
@@ -35,12 +35,24 @@ fn main() {
     while w.phase == Phase::Pregame { w.run(1); }
     let pick = w.turn;
     println!("{}", json!({"pick": pick, "offset": w.events.len(), "standing": stats::standing(&w)}));
+    w.act(Action::ChooseCiv { civ: None }).unwrap();
     for n in 0..=200 {
+        let before = (n > 0).then(|| w.clone());
         let start = w.events.len();
         if n > 0 { w.run(1); }
         let new = &w.events[start..];
         let armies: Vec<_> = w.units.values().filter(|u| u.kind() == units::UnitKind::Camp).collect();
         let clans: BTreeMap<_, _> = w.clans.iter().map(|(id, k)| (id, (k.home, k.civ))).collect();
+        let mut claim_homes = BTreeMap::new();
+        if new.iter().any(|e| e.kind == engine::events::EventKind::ClaimTaken) {
+            let mut at_claim = before.unwrap();
+            for step in engine::world::TURN.iter().take_while(|step| step.name != "claim") {
+                (step.run)(&mut at_claim);
+            }
+            for (&id, clan) in &at_claim.clans {
+                claim_homes.insert(id, (clan.home, clan.civ));
+            }
+        }
         let mut reach = Vec::new();
         for (index, event) in new.iter().enumerate() {
             if event.kind != engine::events::EventKind::ClanFreed { continue; }
@@ -61,7 +73,7 @@ fn main() {
         let sites: Vec<_> = armies.iter().map(|u| (u.civ, u.home)).collect();
         println!("{}", json!({
             "turn": w.turn, "clans": clans, "armies": sites, "reasons": reasons,
-            "reach": reach, "events": new.len()
+            "reach": reach, "events": new.len(), "claim_homes": claim_homes
         }));
     }
 }
@@ -135,7 +147,6 @@ def report(games):
         map_replies = collections.Counter()
         recoveries = collections.Counter()
         for i, state in enumerate(states[1:], 1):
-            previous = states[i - 1]
             reach = dict(state["reach"])
             stop = start + state["events"]
             for index in range(start, stop):
@@ -143,7 +154,7 @@ def report(games):
                 tile, turn = e["tile"], e["turn"]
                 assert turn + 1 == state["turn"] or e["kind"] not in {"claimTaken", "clanFreed"}, e
                 if e["kind"] == "claimTaken":
-                    for clan, (home, old) in previous["clans"].items():
+                    for clan, (home, old) in state["claim_homes"].items():
                         if home != tile:
                             continue
                         later = state["clans"].get(clan)
@@ -190,7 +201,8 @@ def report(games):
            "Base land joins / leaves / gift / trade / claim taken / capitals fell"], motion_rows)
     table(["Map", "Civ", "Won", "Freed", "Lost by freeing", "Recovered by army", "Answered ≤5"], civ_rows)
     print(f"### D3 · ClaimTaken at a clan home\n\n{changes} alignment differences in {len(claim_rows)} readings. "
-          "The before and after states bracket the turn that emits ClaimTaken. The tile is the event’s "
+          "The before state is immediately before the claim step. The after state is the next turn. "
+          "The tile is the event’s "
           "explicit target. Secondary tiles cut off from the claim are only represented by a count.\n")
     table(["Map", "Event turn", "Tile", "Owner", "Taker", "Clan", "Before", "Turn after",
            "Alignment events in the same turn"], claim_rows)
