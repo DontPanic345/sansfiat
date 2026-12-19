@@ -368,7 +368,7 @@ fn a_small_seed_runs_a_hundred_turns_past_the_pick_with_leanings_rising_and_a_fo
         w.run(1);
         civ_leaned |= w.clans.values().any(|c| c.civ.is_some() && !c.leaning.is_empty());
     }
-    // Every clan leans, a civ's own clans included: one on its civ's land leans to it (`lean`).
+    // A civ's clans have leanings too.
     assert!(civ_leaned, "a civ clan leans too");
     // No gift on this seed: a civ keeps its army's food back from gifts (`civs::keep`), and its store
     // is short, so there is seldom food over the keep to give. The rest of the check is the forced join.
@@ -385,68 +385,54 @@ fn a_small_seed_runs_a_hundred_turns_past_the_pick_with_leanings_rising_and_a_fo
 }
 
 #[test]
-fn a_home_on_a_civs_land_makes_the_clan_that_civs_the_same_turn() {
+fn a_home_on_claimed_land_does_not_align_a_clan_during_lean() {
     let (mut w, civ, _) = scene();
     let (on, off) = (at_big(-5, 1), at_big(-4, 2));
     hold_land(&mut w, civ, &[on]);
     let a = put(&mut w, &[on], 6.0);
     let b = put(&mut w, &[off], 6.0);
     lean(&mut w);
-    assert_eq!(w.clans[&a].civ, Some(civ), "on its land: the civ's, with no leaning to wait for");
-    assert_eq!(w.clans[&a].leaning.get(&civ), Some(&LEANING.join));
-    assert_eq!(w.clans[&b].civ, None, "off its land: unaligned, and leaning to nobody");
-    assert!(w.clans[&b].leaning.is_empty());
-    let joined: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClanJoined).collect();
-    assert_eq!(joined.len(), 1);
-    assert_eq!((joined[0].clan, joined[0].civ, joined[0].by), (Some(a), Some(civ), Some(By::Land)));
-    let name = w.civs[&civ].name.clone();
-    assert_eq!(joined[0].text(&w), format!("Clan {a} joins {name}: its home is on {name}'s land"));
-    assert_eq!(w.civs[&civ].joined, 1);
+    for id in [a, b] {
+        assert_eq!(w.clans[&id].civ, None);
+        assert!(w.clans[&id].leaning.is_empty());
+    }
+    assert!(!w.events.iter().any(|e| e.kind == EventKind::ClanJoined));
+    assert_eq!(w.civs[&civ].joined, 0);
 }
 
 #[test]
-fn a_claim_order_over_a_clans_home_makes_it_the_civs_at_once_and_it_pays_the_levy() {
+fn a_claim_order_over_a_clans_home_leaves_it_unaligned() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     let (cap, mid) = (w.civs[&red].capital, w.civs[&red].market);
     let home = at_big(-3, 0);
     let k = visitor(&mut w, mid, home, 6.0, [4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]);
     let before = stats::standing(&w)[&red];
-    w.civs.get_mut(&red).unwrap().store = [0.0; N];
-    civs::levy(&mut w, mid);
-    assert_eq!(w.clans[&k].basket[0], 4.0, "an unaligned clan off the land pays nothing");
     w.act(led_order(&w, Order::Claim { tiles: vec![cap, at_big(-4, 0), home] })).unwrap();
-    assert_eq!(w.clans[&k].civ, Some(red), "the order alone makes it Red's");
-    assert!(
-        stats::standing(&w)[&red] > before,
-        "and it counts to Red's Standing: {} from {before}, claim {:?}",
-        stats::standing(&w)[&red],
-        w.civs[&red].claim
-    );
+    assert_eq!(claim::tile_civ(&w, home), Some(red));
+    assert_eq!(w.clans[&k].civ, None);
+    assert_eq!(stats::standing(&w)[&red], before);
     civs::levy(&mut w, mid);
-    assert!((w.clans[&k].basket[0] - 4.0 * (1.0 - CIV.levy)).abs() < 1e-9, "it pays the levy");
-    assert!(units::givers(&w, red).contains(&k), "and Red can raise from it");
+    assert_eq!(w.clans[&k].basket[0], 4.0, "the unaligned clan pays no levy");
+    assert!(!units::givers(&w, red).contains(&k), "Red cannot muster from it");
 }
 
 #[test]
-fn a_clan_whose_home_tile_is_taken_changes_civ_with_the_tile() {
+fn a_clan_whose_home_tile_is_taken_stays_aligned() {
     let (mut w, ids, _) = led();
     let (red, blue) = (ids[0], ids[1]);
+    let home = at_big(-3, 0);
     hold_land(&mut w, blue, &(-2..=4).map(|q| at_big(q, 0)).collect::<Vec<_>>());
-    w.order(red, Order::Claim { tiles: vec![at_big(-4, 0), at_big(-3, 0)] }).unwrap();
-    let k = put(&mut w, &[at_big(-3, 0)], 6.0);
-    lean(&mut w);
-    assert_eq!(w.clans[&k].civ, Some(red));
-    put_camp(&mut w, blue, at_big(-3, 0));
+    w.order(red, Order::Claim { tiles: vec![at_big(-4, 0), home] }).unwrap();
+    let k = put(&mut w, &[home], 6.0);
+    w.clans.get_mut(&k).unwrap().civ = Some(red);
+    put_camp(&mut w, blue, home);
     w.events.clear();
     claim::step(&mut w);
-    assert_eq!(claim::tile_civ(&w, at_big(-3, 0)), Some(blue), "the tile joins Blue's land");
-    assert_eq!(w.clans[&k].civ, Some(blue), "and the clan is Blue's with it");
-    let left: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClanLeft).collect();
-    assert_eq!(left.len(), 1);
-    assert_eq!((left[0].civ, left[0].other, left[0].by), (Some(red), Some(blue), Some(By::Land)));
-    let (old, new) = (w.civs[&red].name.clone(), w.civs[&blue].name.clone());
-    assert_eq!(left[0].text(&w), format!("Clan {k} leaves {old} for {new}: its home is on {new}'s land"));
+    assert_eq!(claim::tile_civ(&w, home), Some(blue), "the tile joins Blue's land");
+    assert_eq!(w.clans[&k].civ, Some(red));
+    assert_eq!(w.clans[&k].freed, None);
+    assert!(!w.events.iter().any(|e| e.clan == Some(k)));
 }
 
 #[test]
@@ -457,7 +443,7 @@ fn a_clan_on_its_civs_land_never_leaves_and_one_whose_tile_is_nobodys_stays_unti
     let home = at_big(-4, 0);
     w.order(red, Order::Claim { tiles: vec![home] }).unwrap();
     let k = put(&mut w, &[home], 6.0);
-    lean(&mut w);
+    w.clans.get_mut(&k).unwrap().civ = Some(red);
     assert_eq!(w.clans[&k].civ, Some(red));
     // Drawn hard to Blue, on Red's land: it stays.
     for _ in 0..(LEANING.leave_run * 2) {
@@ -584,4 +570,51 @@ fn the_gift_reaches_the_clans_at_its_market_that_are_not_its_own() {
     let theirs = w.civs[&other].market;
     visitor(&mut w, theirs, at_big(-3, 2), 5.0, [0.0; N]);
     assert_eq!(civs::gift_reach(&w, civ), 1, "a clan at another market is not reached");
+}
+
+#[test]
+fn a_freed_clan_can_join_by_gifts_on_its_old_civs_land() {
+    let (mut w, ids, _) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    w.config.ai = false;
+    // Blue stands on a Red clan's home past the connected part of Blue's claim.
+    let home = at_big(-4, 0);
+    let k = put(&mut w, &[home], 6.0);
+    let clan = w.clans.get_mut(&k).unwrap();
+    clan.civ = Some(red);
+    clan.leaning.insert(red, LEANING.join * 2.0);
+    clan.gifts.insert(red, LEANING.join * 2.0);
+    assert_eq!(claim::tile_civ(&w, home), Some(red));
+    put_camp(&mut w, blue, home);
+    w.act(Action::EndTurn).unwrap();
+    let clan = &w.clans[&k];
+    assert_eq!((clan.civ, clan.freed, clan.drawn), (None, Some(blue), 0));
+    assert!(clan.leaning.is_empty() && clan.gifts.is_empty());
+    let event = w.events.iter().find(|e| e.kind == EventKind::ClanFreed && e.clan == Some(k)).unwrap();
+    assert_eq!((event.civ, event.other, event.tile, event.alert), (Some(blue), Some(red), home, true));
+    assert_eq!(event.text(&w), format!("Clan {k} is freed from Red by Blue's army: one more turn makes it Blue's"));
+    let read = engine::inspect::inspect(&w, engine::inspect::Target::Id(k)).unwrap();
+    assert!(read["civ"].is_null());
+    assert_eq!(read["freed"], blue);
+
+    let capital = w.civs[&blue].capital;
+    put_camp(&mut w, blue, capital);
+    lean(&mut w);
+    assert_eq!(w.clans[&k].civ, None, "the cleared leaning cannot win it straight back");
+    let mut kept = [[0.0; N]];
+    for _ in 0..100 {
+        w.civs.get_mut(&red).unwrap().store[GRAIN] = CIV.store_cap;
+        engine::leaning::give(&mut w, red, &[k], &mut kept, CIV.store_cap);
+        let after_fade = w.clans[&k].leaning[&red] * (1.0 - LEANING.fade);
+        lean(&mut w);
+        if after_fade >= LEANING.join {
+            assert_eq!((w.clans[&k].civ, w.clans[&k].freed), (Some(red), None));
+            assert!(w.events.iter().any(|e| {
+                e.kind == EventKind::ClanJoined && e.clan == Some(k) && e.civ == Some(red) && e.by == Some(By::Gift)
+            }));
+            return;
+        }
+        assert_eq!((w.clans[&k].civ, w.clans[&k].freed), (None, Some(blue)));
+    }
+    panic!("the gifts did not reach the join threshold");
 }

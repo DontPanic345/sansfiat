@@ -2,9 +2,8 @@
 //! clan or a rival's land (the reach line), and who could take its capital (the capital line).
 //! Derived from the world each time it is read, never saved.
 //!
-//! In reach is any of (a) its gift reaches a clan (`civs::gift_reach`), (b) a claim joins the home of
-//! a clan not its own (`claim::check` accepts it, and `leaning::land` brings the clan at once), and
-//! (c) a rival's tile lies inside the civ's ring (`units::ring`: an army's line feeds it there,
+//! In reach is any of (a) its gift reaches a clan (`civs::gift_reach`), (b) a claim can cover
+//! the home of a clan, or (c) a rival's tile lies inside the civ's ring (`units::ring`: an army's line feeds it there,
 //! whatever its size), so an army that ends its turn on it takes it.
 
 use std::collections::VecDeque;
@@ -210,7 +209,7 @@ pub fn reach_line(w: &World, civ: u32) -> String {
         let more = if k.clans > 1 { format!(" and {} more", k.clans - 1) } else { String::new() };
         let over: Vec<String> = k.tiles.iter().map(|&t| w.at(t)).collect();
         parts.push(format!(
-            "claim {} to {} ({}): brings clan {}{more}, {:.1} people",
+            "claim {} to {} ({}): covers the home of clan {}{more}, {:.1} people",
             plural(k.tiles.len(), "tile"),
             w.at(k.home),
             over.join(", "),
