@@ -2,7 +2,7 @@
 //! and settlements, and the rivals' settlements. Every number is read off the world.
 
 use engine::market::total;
-use engine::{outlook, settle, World};
+use engine::{settle, World};
 
 use crate::view::{tile, tiles};
 
@@ -73,29 +73,12 @@ pub(crate) fn settle_lines(w: &World, me: u32) -> String {
     out
 }
 
-/// The claim order as the legal list offers it: the current claim's tiles, ready to copy, with what the
-/// order does to the land, including an order covering a clan's home when it is in reach.
+/// The claim order with its current tiles, ready to copy and edit.
 pub(crate) fn claim_orders(w: &World, me: u32) -> String {
     let c = &w.civs[&me];
-    let ids = |list: &[usize]| list.iter().map(|t| t.to_string()).collect::<Vec<_>>().join(",");
-    let mut out = format!(
-        "  {{\"type\":\"claim\",\"tiles\":[{}]}}  sets your land to exactly the tiles you list, with your capital and settlements: these are your {} tiles; a tile you leave out is dropped\n",
-        ids(&c.claim),
+    let ids = c.claim.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
+    format!(
+        "  {{\"type\":\"claim\",\"tiles\":[{ids}]}}  sets your land to exactly the tiles you list, with your capital and settlements: these are your {} tiles; a tile you leave out is dropped\n",
         c.claim.len()
-    );
-    if let Some(to) = outlook::reach(w, me).claim {
-        let mut all = c.claim.clone();
-        all.extend(&to.tiles);
-        all.sort_unstable();
-        all.dedup();
-        let (n, unit) = if to.tiles.len() == 1 { (1, "tile") } else { (to.tiles.len(), "tiles") };
-        let more = if to.clans > 1 { format!(" and {} more", to.clans - 1) } else { String::new() };
-        out += &format!(
-            "  {{\"type\":\"claim\",\"tiles\":[{}]}}  the claim in reach: adds {n} {unit}, {}, and covers the home of clan {}{more}\n",
-            ids(&all),
-            tiles(w, &to.tiles),
-            to.clan
-        );
-    }
-    out
+    )
 }

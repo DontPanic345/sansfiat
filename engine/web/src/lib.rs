@@ -1,6 +1,7 @@
 use engine::data::{
     ARMS, CIV, FIELD, FIGHT, FIGHTERS, LEANING, NOTES, PREGAME, SETTLE, SETTLING, SIZES, TENDING, TRAIL, UNIT,
 };
+use engine::events::{self, EventKind};
 use engine::inspect;
 use engine::map::Tile;
 use engine::over::{self, Why};
@@ -130,7 +131,8 @@ impl Sim {
     /// (its festival route: `[{to, path, cost}]`, the path from home, so its walk is home then the path),
     /// `levied` (the food it paid in levy this turn, null when it paid none), `land` (the civ whose land
     /// its home is on, or null), `fields` (its share of its days on fields) and `plots` (`[[tile, days, grain]]`, its field tiles
-    /// this turn, from `fields::plots`).
+    /// this turn, from `fields::plots`). `freed` gives the freeing civ, `freed_turn` its turn, and
+    /// `joined_by` and `joined_turn` give the reason and turn of its current alignment.
     /// `markets` is `{id: market}`, each market with `clans` (the clans whose festival it is).
     /// `rules()` gives `join`, the leaning a clan joins a civ at, for the tints. `units` is the camps,
     /// `{id: camp}`, a camp being its engine fields (`kind`, `people` (warriors), `home`, `store` (the
@@ -299,6 +301,7 @@ impl Sim {
         let standing: Vec<(u32, &BTreeMap<u32, f64>)> =
             w.standing.iter().enumerate().map(|(k, s)| (picked + k as u32, s)).collect();
         let clan_civ: Vec<(u32, u32)> = w.clans.values().filter_map(|c| c.civ.map(|civ| (c.id, civ))).collect();
+        let alignments = events::clan_alignments(w);
         let clans: BTreeMap<u32, serde_json::Value> = w
             .clans
             .values()
@@ -308,6 +311,16 @@ impl Sim {
                 row["plots"] = serde_json::to_value(fields::plots(w, k)).unwrap();
                 row["levied"] = w.levied.get(&k.id).copied().into();
                 row["land"] = engine::claim::tile_civ(w, k.home).into();
+                let e = alignments.get(&k.id);
+                let freed = e.filter(|e| k.freed.is_some() && e.kind == EventKind::ClanFreed && e.civ == k.freed);
+                row["freed_turn"] = freed.map(|e| e.turn).into();
+                let joined = e.and_then(|e| Some((e.joined_by(k.civ?)?, e.turn)));
+                row["joined_turn"] = joined.map(|(_, turn)| turn).into();
+                row["joined_by"] = match joined {
+                    Some((by, _)) => serde_json::to_value(by).unwrap(),
+                    None if k.civ.is_some() => "founding".into(),
+                    None => serde_json::Value::Null,
+                };
                 (k.id, row)
             })
             .collect();

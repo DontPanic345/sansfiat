@@ -13,13 +13,13 @@ use crate::world::World;
 /// The planner's caches for one turn: the paths it has found by their ends, and the tiles
 /// reachable by land from each start.
 #[derive(Default)]
-pub(super) struct Paths {
+pub(crate) struct Paths {
     paths: BTreeMap<(usize, usize), Option<Vec<usize>>>,
     reach: BTreeMap<usize, Vec<bool>>,
 }
 
 impl Paths {
-    pub(super) fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self::default()
     }
 }
@@ -31,7 +31,7 @@ pub(super) fn path_cached(w: &World, paths: &mut Paths, from: usize, to: usize) 
 
 /// Whether `path_between(from, to)` finds a path: `to` is `from`, or reachable from it by the steps
 /// `path_between` takes (a flood fill from `from`, found once in `paths`).
-pub(super) fn reaches(w: &World, paths: &mut Paths, from: usize, to: usize) -> bool {
+pub(crate) fn reaches(w: &World, paths: &mut Paths, from: usize, to: usize) -> bool {
     to == from || paths.reach.entry(from).or_insert_with(|| flood(w, from))[to]
 }
 

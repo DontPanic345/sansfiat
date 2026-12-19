@@ -80,10 +80,13 @@ the finished AI.
   more turn makes it yours)" / "raise a warrior to win clan 429 at (-3, -5)".
 - **The text view**: each clan line says whose it is and why ("yours: won by your army on turn
   290", "yours since founding", "won by gifts"), the unaligned list says "freed by you on turn N:
-  an army of yours ending a turn on its home makes it yours" for a clan the led civ freed, and the
-  wording "a home on your land makes a clan yours" and "or at once when your claim covers their
-  home" goes, with the claim order's "a clan whose home is on it is no longer yours" and "brings
-  clan N". A clan's reason for its civ is read from the last `ClanJoined` for it, else founding.
+  an army of yours ending a turn on its home makes it yours" for a clan the led civ freed, or
+  "freed from you by Blue on turn N: your army there wins it back" for a clan Blue freed from the
+  led civ. These clans are listed even outside market reach. The wording "a home on your land makes
+  a clan yours" and "or at once when your claim covers their home" goes, with the claim order's
+  "a clan whose home is on it is no longer yours" and "brings clan N". A clan's reason for its civ
+  comes from its latest alignment event. A direct transfer by leaning records `ClanLeft` with the
+  joining civ in `other`, so it supplies the reason along with `ClanJoined`. The fallback is founding.
 - **The page**: the clan panel's `whose` line says the same as the text view, from the view's
   `freed` and the clan's latest join; a freed clan shows a line "Freed by you: one more turn with
   an army on its home makes it yours" (or "Freed by Blue: …makes it Blue's" for a rival). The

@@ -1,6 +1,8 @@
 //! What happened in a turn: the events, their wording, and how one is made. A rule makes an event
 //! with `Event::new(kind, tile)` and its subject's setters, and records it with `World::emit`.
 
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 use crate::over::Why;
@@ -353,6 +355,29 @@ impl Event {
     pub fn by(mut self, b: impl Into<Option<By>>) -> Event {
         self.by = b.into();
         self
+    }
+}
+
+/// The last changes of alignment, indexed by clan for the text and page views.
+pub fn clan_alignments(w: &World) -> BTreeMap<u32, &Event> {
+    w.events
+        .iter()
+        .filter_map(|e| match e.kind {
+            EventKind::ClanJoined | EventKind::ClanLeft | EventKind::ClanFreed => Some((e.clan?, e)),
+            _ => None,
+        })
+        .collect()
+}
+
+impl Event {
+    /// Why the clan is with `civ`, if this event brought it there.
+    pub fn joined_by(&self, civ: u32) -> Option<By> {
+        let to = match self.kind {
+            EventKind::ClanJoined => self.civ,
+            EventKind::ClanLeft => self.other,
+            _ => None,
+        };
+        self.by.filter(|_| to == Some(civ))
     }
 }
 

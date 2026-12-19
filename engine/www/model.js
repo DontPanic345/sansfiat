@@ -7,6 +7,31 @@ function claimCounts(c) {
   return { claimed: c.claim.length };
 }
 
+/** The current alignment and what brought it, or who freed this clan. */
+export function clanAlignment(v, k) {
+  if (k.freed != null) {
+    const mine = k.freed === v.player;
+    const name = v.civs[k.freed].name;
+    return {
+      owner: 'None',
+      freed: {
+        label: `Freed by ${mine ? 'you' : name}:`,
+        value: `one more turn with an army on its home makes it ${mine ? 'yours' : `${name}'s`}`,
+      },
+    };
+  }
+  if (k.civ == null) return { owner: 'None' };
+  const mine = k.civ === v.player;
+  const name = v.civs[k.civ].name;
+  const owner = mine ? 'Yours' : `${name}'s`;
+  switch (k.joined_by) {
+    case 'army': return { owner: `${owner}: won by ${mine ? 'your' : owner} army on turn ${k.joined_turn}` };
+    case 'gift': return { owner: `${owner}: won by gifts` };
+    case 'trade': return { owner: `${owner}: won by trade` };
+    default: return { owner: `${owner} since founding` };
+  }
+}
+
 /**
  * @param sim the wasm `Sim`; @param layout `Sim.layout()` parsed; @param rules `rules()` parsed.
  */
