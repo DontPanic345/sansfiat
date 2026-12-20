@@ -328,7 +328,7 @@ fn direct(w: &mut World, civ: u32, id: u32, clans: &mut Clans<'_>, give: Give) {
             || (dest.is_none() && home == to)
             || give(w, civ, Decision::Order(Order::Move { unit: id, to })).is_ok()
         {
-            w.note(id, why);
+            w.note_plan(id, why);
         }
     };
 
@@ -346,7 +346,7 @@ fn direct(w: &mut World, civ: u32, id: u32, clans: &mut Clans<'_>, give: Give) {
     let home_ground = ground == Some(civ);
     let low = total(&u.store) < PLAN.low * people * UNIT.food;
     if low && !home_ground && w.tiles[here].fallow == 0 && total(&w.tiles[here].stock) > EPS {
-        w.note(id, format!("its pack is low: it forages at its post at {}", w.at(here)));
+        w.note_plan(id, format!("its pack is low: it forages at its post at {}", w.at(here)));
         if dest.is_some() {
             let _ = give(w, civ, Decision::Order(Order::Move { unit: id, to: here }));
         }
@@ -433,7 +433,7 @@ fn direct(w: &mut World, civ: u32, id: u32, clans: &mut Clans<'_>, give: Give) {
             }
         }
         if ground.is_some_and(|c| c != civ) && dest.is_none() && w.tiles[here].fallow == 0 {
-            w.note(id, format!("pillages at its raiding post at {}", w.at(here)));
+            w.note_plan(id, format!("pillages at its raiding post at {}", w.at(here)));
             if room(&w.units[&id]) > EPS {
                 let _ = give(w, civ, Decision::Order(Order::Pillage { unit: id }));
             }
@@ -510,6 +510,7 @@ fn across(w: &World, civ: u32, id: u32, foe: u32, paths: &mut Paths) -> Option<u
 /// Army `id`, standing on rival army `foe`'s line, paints its zone across it: its own tile and the
 /// line's tiles beside it, as many as its people hold. It keeps the zone it has.
 fn cut(w: &mut World, civ: u32, id: u32, foe: u32, give: Give) {
+    w.note_plan(id, format!("stands across rival army {foe}'s line"));
     if !w.config.zone {
         return;
     }
@@ -518,7 +519,6 @@ fn cut(w: &mut World, civ: u32, id: u32, foe: u32, give: Give) {
     let beside: Vec<usize> = neighbours(w, u.home).filter(|t| line.contains(t)).collect();
     let tiles: Vec<usize> = beside.into_iter().take(zone_cap(u).saturating_sub(1)).collect();
     if zone_of(u.home, &tiles) != u.actor.territory && zone_ok(w, u, &tiles).is_ok() {
-        w.note(id, "stands across a rival army's line".to_string());
         let _ = give(w, civ, Decision::Order(Order::Zone { unit: id, tiles }));
     }
 }
@@ -529,7 +529,7 @@ fn stand(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     let here = u.home;
     let dest = u.dest();
     let at = post_by(w, civ, paths);
-    w.note(id, format!("posted at {}, between its store and the frontier", w.at(at)));
+    w.note_plan(id, format!("posted at {}, between its store and the frontier", w.at(at)));
     if dest == Some(at) {
         return;
     }

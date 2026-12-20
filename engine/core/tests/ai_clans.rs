@@ -24,6 +24,7 @@ fn an_army_intercepts_a_rival_and_returns_to_a_freed_clan_when_it_leaves() {
 
     plan(&mut w, red);
     assert_eq!(w.units[&ra].dest(), Some(home));
+    w.note(ra, "its line brings food from its capital".to_string());
     assert!(w.notes[&ra].last().unwrap().text.contains(&format!("defends clan {clan}")));
 
     let k = w.clans.get_mut(&clan).unwrap();
