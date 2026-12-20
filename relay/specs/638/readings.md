@@ -105,7 +105,7 @@ The base event counts come from [base.md](base.md), whose cutoff is the first fo
 | Map | Army wins / freeings | Base land joins / leaves | Gift / trade, piece | Gift / trade, base | ClaimTaken, piece / base | Capitals fell, piece / base |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | small 2 | 59 / 11 | 30 / 8 | 0 / 0 | 1 / 1 | 6 / 14 | 0 / 1 |
-| small 3 | 41 / 9 | 54 / 3 | 0 / 0 | 0 / 0 | 4 / 5 | 1 / 1 |
+| small 3 | 41 / 9 | 54 / 3 | 1 / 0 | 0 / 0 | 4 / 5 | 1 / 1 |
 | small 6 | 63 / 2 | 28 / 4 | 2 / 2 | 0 / 6 | 5 / 3 | 0 / 2 |
 | small 9 | 92 / 20 | 45 / 1 | 0 / 2 | 5 / 0 | 29 / 5 | 1 / 0 |
 | medium 8 | 33 / 0 | 19 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
@@ -120,8 +120,8 @@ credit the receiver on direct transfers. The event table reports those separatel
 under Leaves.
 
 The `ClaimTaken` table shows the civ before the turn and after the turn executes.
-There are 25 unchanged rows, 31 army alignment changes and 4 cases where the clan
-is gone by the next snapshot. A home on the occupied tile can change alignment in
+There are 25 unchanged rows, 31 army alignment changes for existing clans, one new
+clan joining by army and four clans gone by the next snapshot. A home on the occupied tile can change alignment in
 the later army-win step of that same turn. Detached land can lose its claim with
 its clans still aligned, as at small 9 +42. Detached homes are attributed to one
 taking when only one `ClaimTaken` from that owner occurs that turn.
@@ -323,6 +323,7 @@ Events carry the turn that executes them. Inspection at the following turn numbe
 | large 8 | +72 | 2782 | 2782 | 1896 | event tile | Blue | Gold | Gold | unaligned | Gold | clanJoined by army |
 | large 8 | +81 | 2873 | 2873 | 1630 | event tile | Gold | Blue | unaligned | Gold | unaligned | clanFreed by — |
 | large 8 | +82 | 2874 | 2874 | 389 | event tile | Gold | Blue | Blue | Blue | gone | — |
+| large 8 | +82 | 2874 | 2874 | 2168 | event tile | Gold | Blue | Blue | new clan | Blue | clanJoined by army |
 | large 8 | +83 | 2731 | 2731 | 1105 | event tile | Gold | Blue | unaligned | Gold | unaligned | clanFreed by — |
 | large 8 | +84 | 2871 | 2917 | 221 | event tile | Gold | Blue | unaligned | unaligned | Blue | clanJoined by army |
 | large 8 | +84 | 2871 | 2916 | 266 | detached land | Gold | Blue | unaligned | Gold | Gold | — |

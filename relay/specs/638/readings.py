@@ -34,7 +34,8 @@ fn main() {
         "names": w.civs.iter().map(|(&id, c)| (id, &c.name)).collect::<std::collections::BTreeMap<_, _>>(),
     }));
     while w.turn < pick + 200 {
-        let clans: Vec<_> = w.clans.values().map(|k| (k.id, k.home, k.civ, engine::claim::tile_civ(&w, k.home))).collect();
+        let clans: std::collections::BTreeMap<_, _> = w.clans.values()
+            .map(|k| (k.id, (k.home, k.civ, engine::claim::tile_civ(&w, k.home)))).collect();
         let start = w.events.len();
         w.run(1);
         let camps: Vec<_> = w.units.values().filter(|u| u.camp().is_some()).collect();
@@ -62,7 +63,7 @@ fn main() {
                     let sole = w.events[start..].iter().filter(|x| {
                         x.kind == EventKind::ClaimTaken && x.civ == e.civ
                     }).count() == 1;
-                    for &(id, home, civ, land) in &clans {
+                    for (&id, &(home, civ, land)) in &clans {
                         let after = w.clans.get(&id);
                         let on_tile = home == e.tile || after.is_some_and(|k| k.home == e.tile);
                         let detached = sole && land == e.civ && engine::claim::tile_civ(&w, home) != land;
@@ -70,11 +71,20 @@ fn main() {
                             println!("{}", json!({
                                 "kind": "claim", "turn": e.turn, "tile": e.tile, "home": home,
                                 "clan": id, "before": civ, "after": after.map(|k| k.civ),
-                                "exists": after.is_some(), "from": e.civ, "by": e.other,
+                                "existed": true, "exists": after.is_some(), "from": e.civ, "by": e.other,
                                 "land_after": engine::claim::tile_civ(&w, home),
                                 "cause": if on_tile { "event tile" } else { "detached land" },
                             }));
                         }
+                    }
+                    // A clan can split onto the taken tile earlier in the same turn.
+                    for k in w.clans.values().filter(|k| k.home == e.tile && !clans.contains_key(&k.id)) {
+                        println!("{}", json!({
+                            "kind": "claim", "turn": e.turn, "tile": e.tile, "home": k.home,
+                            "clan": k.id, "before": null, "after": k.civ,
+                            "existed": false, "exists": true, "from": e.civ, "by": e.other,
+                            "land_after": engine::claim::tile_civ(&w, k.home), "cause": "event tile",
+                        }));
                     }
                 }
                 _ => {}
@@ -205,7 +215,8 @@ def report(data):
                     if e["turn"] == q["turn"] and e["clan"] == q["clan"]]
             claims.append((label, stamp(q), q["tile"], q["home"], q["clan"], q["cause"],
                            name(q["from"]), name(q["by"]), name(q["land_after"]),
-                           name(q["before"]), name(q["after"]) if q["exists"] else "gone",
+                           name(q["before"]) if q["existed"] else "new clan",
+                           name(q["after"]) if q["exists"] else "gone",
                            ", ".join(same) or "—"))
         for q in observations.get("reason", []):
             note = q["note"]
