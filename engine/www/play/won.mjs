@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { open } from '../play.mjs';
-import { marks, stage } from '../play-stage.mjs';
+import { grid, marks, stage } from '../play-stage.mjs';
 
 function fixture(name) {
   const { orders, holds, ...spec } = JSON.parse(readFileSync(new URL(`../../core/stage/${name}.json`, import.meta.url)));
@@ -42,7 +42,6 @@ try {
   const march = fixture('army-wins-a-clan');
   march.clans.push({ home: { mark: 'x' }, tiles: [], people: 4, civ: 1 });
   march.marks = marks(6, { A: [-4, 0], B: [4, 0], r: [-3, -1], x: [-2, 0], y: [-1, 0], b: [-4, 1], z: [-4, 2] });
-  march.armies.push({ civ: 1, at: { mark: 'B' }, people: 1 });
   march.scouts = [{ civ: 0, at: { mark: 'z' }, pack: 20 }];
   await stage(page, march);
   const start = await view();
@@ -100,11 +99,12 @@ try {
   assert.equal((await inspect(rival)).civ, blue, 'the zone does not free the clan');
   console.log('won: a clan covered only by the army’s zone keeps Blue');
 
-  // The same loss from Blue's seat appears as an alert.
+  // Blue watches the loss from across a channel its army cannot cross in time.
   const lossHome = y;
   await stage(page, {
     ...march,
     lead: 1,
+    map: grid(6, (q, r) => Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) === 6 || q === 2 ? '~' : '.'),
     clans: [march.clans[1]],
     armies: [{ ...march.armies[0], at: { mark: 'y' } }, { civ: 1, at: { mark: 'B' }, people: 12 }],
   });

@@ -58,7 +58,19 @@ pub struct PlanRules {
     pub low: f64,
     /// People: the largest army that goes past its line's reach, living off the land.
     pub party: f64,
-    /// How many of the nearest rival tiles an army weighs when it picks one to pillage.
+    /// Concurrent armies the planner can feed and send on separate missions.
+    pub clan_armies: usize,
+    /// Turns an army will walk to a clan's home.
+    pub clan_march: u32,
+    /// Hex steps a turn for the cheap pass over potential clan missions.
+    pub clan_steps: f64,
+    /// Discount per hex from a friendly store when ranking clan homes.
+    pub clan_supply: f64,
+    /// Value of a clan that the army can win just ahead of an approaching rival.
+    pub clan_race: f64,
+    /// How many of the best-ranked clan homes get a path and rival check.
+    pub clan_looks: usize,
+    /// How many of the best-ranked pillage targets get a detailed reading.
     pub looks: usize,
     pub note: &'static str,
 }
@@ -82,12 +94,20 @@ pub const PLAN: PlanRules = PlanRules {
     low: 1.0,
     party: 4.0,
     looks: 12,
+    clan_armies: 3,
+    clan_march: 6,
+    clan_steps: 4.0,
+    clan_supply: 0.12,
+    clan_race: 1.35,
+    clan_looks: 5,
     note: "Tuned on the seven retro maps against the judge's led games (relay/specs/157/canvas.md): feed 1.5 fills \
            a pack past spoilage where 1.25 never did; march 3 or 4 and a party of 4 keep an army where its pack \
            and the land feed it (a stack of 14 sent 16 steps starved every time); low 1 turns a party back \
            before it starves and still reaches a rival (2 kept every warrior fed but took 5 tiles against 17). hold 15 (relay/specs/336/scores.md): at 6 a party of 4 never widens the claim it is \
            founded with and 8 tiles change hands on the retro maps; at 15, 36 do and the lead changes 13 times; \
-           at 30 the claims cover the map and one capital falls where two did.",
+           at 30 the claims cover the map and one capital falls where two did. Three armies leave room for independent clan \
+           missions; six turns let a party reach beyond the levy line. Four steps a turn ranks marches before finding paths; \
+           a 0.12 discount per hex favours nearer stores without ruling out a party's march, and 1.35 favours winning a close race. Five paths price the shortlist without searching for every home.",
 };
 
 pub struct UnitRules {

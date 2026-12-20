@@ -16,11 +16,21 @@ use crate::world::World;
 pub(crate) struct Paths {
     paths: BTreeMap<(usize, usize), Option<Vec<usize>>>,
     reach: BTreeMap<usize, Vec<bool>>,
+    march: BTreeMap<usize, BTreeMap<usize, f64>>,
 }
 
 impl Paths {
     pub(crate) fn new() -> Self {
         Self::default()
+    }
+
+    /// A capital path within the march's cost bound, before pricing its actual turns.
+    pub(super) fn march_path(&mut self, w: &World, from: usize, to: usize) -> Option<Vec<usize>> {
+        if self.march.entry(from).or_insert_with(|| within_march(w, from)).contains_key(&to) {
+            path_cached(w, self, from, to)
+        } else {
+            None
+        }
     }
 }
 
@@ -38,7 +48,7 @@ pub(crate) fn reaches(w: &World, paths: &mut Paths, from: usize, to: usize) -> b
 /// The tiles a march of `PLAN.march` turns from `from` can reach, with their cost. `turns` walks at
 /// most `UNIT.labour` of step cost a turn, so a tile past this bound is past the march. The slack
 /// keeps float rounding from dropping one at the edge.
-pub(super) fn within_march(w: &World, from: usize) -> BTreeMap<usize, f64> {
+fn within_march(w: &World, from: usize) -> BTreeMap<usize, f64> {
     let bound = (PLAN.march as f64 * UNIT.labour) * 1.001 + 1e-6;
     cost_map(w, &[from], bound, |i| walkable(w, i))
 }
