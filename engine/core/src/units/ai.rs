@@ -374,6 +374,10 @@ fn direct(w: &mut World, civ: u32, id: u32, clans: &mut Clans<'_>, give: Give) {
             .filter(|o| steps(w, o.home, capital) <= 1 || o.dest() == Some(capital))
             .min_by_key(|o| (steps(w, o.home, capital), o.id));
         if let Some(o) = threat {
+            let theirs = o.people * super::fight::might(o).1;
+            if o.dest().is_none() && strength > PLAN.edge * theirs {
+                return go(w, give, o.home, format!("marches on rival army {} to defend its capital", o.id));
+            }
             return go(w, give, capital, format!("defends its capital from rival army {}", o.id));
         }
     }

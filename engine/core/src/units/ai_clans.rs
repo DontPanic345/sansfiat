@@ -7,7 +7,7 @@ use super::ai::{front, Decision, Give};
 use super::line::{store_of, turns};
 use super::paths::{path_cached, Paths};
 use super::{cut_off, fight, givers_at, pack_cap, Unit, UnitKind, EPS};
-use crate::data::{Fighter, CIV, PLAN, TERRAIN, UNIT};
+use crate::data::{Fighter, CIV, FIGHT, PLAN, TERRAIN, UNIT};
 use crate::events::EventKind;
 use crate::land::steps;
 use crate::market::total;
@@ -83,7 +83,7 @@ impl<'a> Clans<'a> {
             homes.push((k, foe, steps(w, u.home, k.home)));
         }
         homes.sort_by(|(a, _, da), (b, _, db)| b.people.total_cmp(&a.people).then(da.cmp(db)).then(a.id.cmp(&b.id)));
-        let strength = u.people * fight::might(u).0;
+        let attack = fight::might(u).0;
         for (k, foe, _) in homes.into_iter().take(PLAN.clan_looks) {
             let Some(eta) = march(w, self.paths, u, k.home) else { continue };
             let why = if let Some(o) = foe {
@@ -97,7 +97,9 @@ impl<'a> Clans<'a> {
                 let Some(enemy_eta) = march(w, self.paths, o, k.home) else { continue };
                 // The arrival turn frees an aligned clan. An already freed clan can join that turn.
                 let deadline = enemy_eta.max(1) + u32::from(k.civ.is_some() && o.home != k.home);
-                if strength + EPS < defending || eta > deadline {
+                // Allow a fight it can endure without retreating in the first exchange.
+                let left = u.people - FIGHT.rate * defending;
+                if left <= EPS || left * attack + EPS < FIGHT.retreat * defending || eta > deadline {
                     continue;
                 }
                 format!("defends clan {} at {}: rival army {} threatens its home", k.id, w.at(k.home), o.id)
