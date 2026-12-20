@@ -2,8 +2,8 @@
 //! clan or a rival's land (the reach line), and who could take its capital (the capital line).
 //! Derived from the world each time it is read, never saved.
 //!
-//! In reach is any of (a) its gift reaches a clan (`civs::gift_reach`), (b) a claim joins the home of
-//! a clan not its own (`claim::check` accepts it, and `leaning::land` brings the clan at once), and
+//! In reach is any of (a) its gift reaches a clan (`civs::gift_reach`), (b) a claim reaches the home of
+//! a clan not its own, and
 //! (c) a rival's tile lies inside the civ's ring (`units::ring`: an army's line feeds it there,
 //! whatever its size), so an army that ends its turn on it takes it.
 
@@ -16,7 +16,7 @@ use crate::land::{neighbours, steps};
 use crate::units::{self, UnitKind};
 use crate::world::World;
 
-/// The fewest new claim tiles that join a clan's home (b).
+/// The fewest new claim tiles that reach a clan's home (b).
 #[derive(Clone, Debug, PartialEq)]
 pub struct ClaimTo {
     /// The clan whose home the claim ends on, and that home.
@@ -88,7 +88,7 @@ fn claimable(w: &World, civ: u32, i: usize) -> bool {
         && !civs::alive(w).any(|o| o.id != civ && o.capital == i)
 }
 
-/// The fewest new claim tiles that join the home of a clan not `civ`'s (b): a walk out from its land
+/// The fewest new claim tiles that reach the home of a clan not `civ`'s (b): a walk out from its land
 /// over claimable tiles, each new tile one. Ties go to the bigger clan, then the lower tile. A path
 /// `claim::check` refuses is passed over for the next.
 pub fn claim_to(w: &World, civ: u32) -> Option<ClaimTo> {
@@ -210,7 +210,7 @@ pub fn reach_line(w: &World, civ: u32) -> String {
         let more = if k.clans > 1 { format!(" and {} more", k.clans - 1) } else { String::new() };
         let over: Vec<String> = k.tiles.iter().map(|&t| w.at(t)).collect();
         parts.push(format!(
-            "claim {} to {} ({}): brings clan {}{more}, {:.1} people",
+            "claim {} to {} ({}): covers the home of clan {}{more}, {:.1} people",
             plural(k.tiles.len(), "tile"),
             w.at(k.home),
             over.join(", "),

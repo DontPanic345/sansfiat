@@ -121,28 +121,19 @@ pub fn summary(w: &World) -> Summary {
     }
 }
 
-/// One civ's Standing in two parts, each a share of the people of the world: its clans' and units'
-/// people (`clans`), and the unaligned people whose homes are on its held land (`land`).
-#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize)]
+/// The civ's clans and units as a share of the world's people.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Parts {
     pub clans: f64,
-    pub land: f64,
 }
 
-/// Each civ's Standing in its parts (`Parts`): the people of its clans (wherever they live) and of
-/// its units, and of the unaligned clans whose homes are on its land, over the people of every
-/// clan and every unit. Warriors and scouts are people the civ took from its clans, so raising
-/// one moves nobody between civs. Every civ is there, at 0 when the world has nobody.
+/// Each civ's share of the people of all clans and units. Every civ is present, at zero when the
+/// world has nobody.
 pub fn standing_parts(w: &World) -> BTreeMap<u32, Parts> {
     let mut mine: BTreeMap<u32, Parts> = w.civs.keys().map(|&c| (c, Parts::default())).collect();
     for k in w.clans.values() {
-        match k.civ {
-            Some(c) => mine.entry(c).or_default().clans += k.people,
-            None => {
-                if let Some(c) = crate::claim::tile_civ(w, k.home) {
-                    mine.entry(c).or_default().land += k.people;
-                }
-            }
+        if let Some(c) = k.civ {
+            mine.entry(c).or_default().clans += k.people;
         }
     }
     for u in w.units.values() {
@@ -152,15 +143,14 @@ pub fn standing_parts(w: &World) -> BTreeMap<u32, Parts> {
     if all > 0.0 {
         for p in mine.values_mut() {
             p.clans /= all;
-            p.land /= all;
         }
     }
     mine
 }
 
-/// Each civ's Standing: `standing_parts`, its two parts summed.
+/// Each civ's Standing: the share from `standing_parts`.
 pub fn standing(w: &World) -> BTreeMap<u32, f64> {
-    standing_parts(w).into_iter().map(|(c, p)| (c, p.clans + p.land)).collect()
+    standing_parts(w).into_iter().map(|(c, p)| (c, p.clans)).collect()
 }
 
 /// Hex steps from a centre's market within which fertility is compared.

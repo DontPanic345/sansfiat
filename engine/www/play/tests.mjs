@@ -1,5 +1,5 @@
 // The Tests screen (#546): the stage tests core lists, one of them watched on its map and held to its
-// holds. Start's Tests button opens the list; the list has the eleven tests by name, the first named
+// holds. Start's Tests button opens the list; the list has the thirteen tests by name, the first named
 // scout-crosses-a-pass with its claim. Choosing ring-starves-an-army draws its map (not blank), turn 0 of 9, every
 // hold pending; Step moves it a turn; Again and Play run it to the end: Passed, every hold held, and the page's state
 // says passed. A copy of it with its surrender hold moved from turn 9 to turn 8 fails at turn 8 and the result names
@@ -41,6 +41,8 @@ const NAMES = [
   'army-takes-and-cuts-a-claim',
   'settlement-founded-and-fed',
   'line-finds-another-store',
+  'army-wins-a-clan',
+  'nobody-wins-a-shared-home',
 ];
 const TEST = 'ring-starves-an-army';
 // The ring's surrender hold: by turn 9.
@@ -51,7 +53,7 @@ try {
   // Start's Tests button opens the list.
   await page.button('Tests');
   await page.until("document.body.dataset.screen === 'tests'");
-  need((await page.eval('game.tests().map((t) => t.name)')).join() === NAMES.join(), 'the list holds the eleven tests in order');
+  need((await page.eval('game.tests().map((t) => t.name)')).join() === NAMES.join(), 'the list holds the thirteen tests in order');
 
   // ?tests&pace: the list, and the pace a played turn takes (20 ms, so a whole test plays in seconds).
   await page.goto('?tests&pace=20');
@@ -107,6 +109,17 @@ try {
   need(result === `Failed: ${hold.words} at turn 8`, `the result reads the hold and its turn: "${result}"`);
   need((await page.eval(HOLDS))[SURRENDER] === 'failed', 'the failed hold is marked failed on the screen');
   await page.shot(join(out, 'tests-ring-failed.png'), 1);
+
+  for (const name of ['army-wins-a-clan', 'nobody-wins-a-shared-home']) {
+    await page.goto('?tests&pace=20');
+    await page.until("document.body.dataset.screen === 'tests'");
+    await page.eval(`document.querySelector('[data-test="${name}"]').click()`);
+    await page.button('Play');
+    await page.until("document.body.dataset.testDone === 'true'", 60_000);
+    const state = await page.eval('game.testState()');
+    need(state.passed && state.holds.every((h) => h.state === 'held'),
+      `${name}: ${state.passed ? 'Passed, every hold is held' : JSON.stringify(state.holds.filter((h) => h.state === 'failed'))}`);
+  }
 
   need(page.errors().length === 0, `the page has no errors${page.errors().length ? `: ${page.errors().join('; ')}` : ''}`);
 } finally {

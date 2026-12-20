@@ -140,11 +140,13 @@ A clan whose home is on a civ's land is no longer that civ's because of it, and 
   changes civ with its tile. This replaces clans.md Decided 2 (#352) and war.md Decided 4.
 
 - **Step:** build-1.
-- **Page:** as AC4; and S2 lets Blue's army take a Red tile with a Red clan on it (or `readings.md`
-  finds a `ClaimTaken` over a clan's home): the clan stays Red's.
-- **Support:** a core test: a rival takes a tile under a civ's clan, which stays the civ's;
-  `readings.md`: `ClaimTaken` over a clan's home and that clan's civ the turn after.
-- **Met:** the tile changes hands and the clan doesn't. Not met: it changes with the tile.
+- **Page:** as AC4; and S2 or `readings.md` shows a `ClaimTaken` that cuts off a tile with an
+  aligned clan on its home. Its land becomes nobody's and the clan keeps its civ while no rival
+  army stands on its home.
+- **Support:** a core test runs the claim step alone and confirms that a rival takes the tile
+  under an aligned clan while the clan keeps its civ. At the end of a full turn, the separate
+  win step frees any rival clan on the taker's own tile.
+- **Met:** allegiance survives a change of land alone. A clan under the taking army follows D1.
 
 ## D4
 
