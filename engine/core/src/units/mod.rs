@@ -384,6 +384,14 @@ pub fn camp(w: &World, civ: u32) -> Option<&Unit> {
     w.units.values().find(|u| u.civ == civ && u.kind() == UnitKind::Camp)
 }
 
+/// The largest army on the capital, with ties going to the lower id.
+pub(crate) fn capital_guard(w: &World, civ: u32, capital: usize) -> Option<&Unit> {
+    w.units
+        .values()
+        .filter(|u| u.civ == civ && u.home == capital && u.camp().is_some() && u.people > EPS)
+        .max_by(|a, b| a.people.total_cmp(&b.people).then(b.id.cmp(&a.id)))
+}
+
 /// `civ`'s scout, if it has one.
 pub fn scout(w: &World, civ: u32) -> Option<&Unit> {
     w.units.values().find(|u| u.civ == civ && u.kind() == UnitKind::Scout)

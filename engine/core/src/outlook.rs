@@ -74,10 +74,7 @@ fn rival_tiles(w: &World, civ: u32) -> Vec<(usize, u32)> {
 /// The army and clan with the fewest steps and a turn to free a rival's clan.
 fn army_clan(w: &World, civ: u32, cap: usize) -> Option<ArmyClan> {
     let camps = || w.units.values().filter(|u| u.kind() == UnitKind::Camp && u.people > units::EPS);
-    let guard = camps()
-        .filter(|u| u.civ == civ && u.home == cap)
-        .max_by(|a, b| a.people.total_cmp(&b.people).then(b.id.cmp(&a.id)))
-        .map(|u| u.id);
+    let guard = units::capital_guard(w, civ, cap).map(|u| u.id);
     let blocked: BTreeSet<_> = camps().filter(|u| u.civ != civ).map(|u| u.home).collect();
     let clans = || w.clans.values().filter(|k| k.civ != Some(civ));
     let key = |from, k: &crate::clans::Clan| (steps(w, from, k.home) + i32::from(k.civ.is_some()), k.home, k.id);

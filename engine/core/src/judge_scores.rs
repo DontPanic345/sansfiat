@@ -7,6 +7,7 @@ use serde::Serialize;
 
 use crate::judge::CivLand;
 use crate::judge_fields::FieldScores;
+use crate::judge_motion::ClanMotion;
 use crate::judge_ring::SupplyScores;
 use crate::judge_towns::TownScores;
 use crate::stats;
@@ -207,6 +208,7 @@ pub struct MotionScores {
     pub clans_left: u32,
     /// Unaligned clans that joined a civ (`ClanJoined`).
     pub clans_joined: u32,
+    pub clans: BTreeMap<u32, ClanMotion>,
     /// Clans that came to a civ while their home was on its land.
     pub land_joins: u32,
     /// The turns those clans' homes had been on that land before they came, summed.

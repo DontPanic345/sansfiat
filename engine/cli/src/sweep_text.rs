@@ -3,7 +3,9 @@
 
 use engine::data::JUDGE;
 
-use engine::judge::EndScores;
+use std::collections::BTreeMap;
+
+use engine::judge::{ClanMotion, EndScores};
 
 use crate::sweep_fields::print_fields;
 use crate::sweep_judge::{civ_means, Report};
@@ -12,6 +14,28 @@ use crate::sweep_towns::print_towns;
 /// An end as the text reads it: its why and turn, or "goes on".
 fn ended(e: &EndScores) -> String {
     e.over.as_ref().map_or("goes on".to_string(), |o| format!("{} +{}", o.why, o.turn))
+}
+
+pub(crate) const CLAN_MOTION_LABELS: &str = "army wins, freed, lost to army, gift joins, trade joins";
+
+pub(crate) fn clan_motion_pair(game: ClanMotion, control: ClanMotion) -> String {
+    let counts = |c: ClanMotion| {
+        format!("{},{},{},{},{}", c.won_by_army, c.freed, c.lost_to_army, c.joined_by_gift, c.joined_by_trade)
+    };
+    format!("[{}] / [{}]", counts(game), counts(control))
+}
+
+pub(crate) fn clan_motion_by_civ(
+    game: &BTreeMap<u32, ClanMotion>,
+    control: &BTreeMap<u32, ClanMotion>,
+    name: impl Fn(u32) -> String,
+) -> String {
+    game.iter()
+        .map(|(&id, &motion)| {
+            format!("{} {}", name(id), clan_motion_pair(motion, control.get(&id).copied().unwrap_or_default()))
+        })
+        .collect::<Vec<_>>()
+        .join("; ")
 }
 
 pub(crate) fn print_text(r: &Report) {
@@ -64,6 +88,10 @@ pub(crate) fn print_text(r: &Report) {
             h.pregame_by_centres,
             h.digest_mismatches,
         );
+        let motion = clan_motion_by_civ(&s.motion.clans, &m.no_army_clan_motion, |id| {
+            m.names.get(&id).cloned().unwrap_or_else(|| format!("civ {id}"))
+        });
+        println!("        clan motion (game / no armies; {CLAN_MOTION_LABELS}): {motion}");
         let winner = s.end.over.as_ref().map_or(String::new(), |o| {
             format!(", winner {}", m.names.get(&o.winner).cloned().unwrap_or_else(|| format!("civ {}", o.winner)))
         });
@@ -87,6 +115,10 @@ pub(crate) fn print_text(r: &Report) {
         }
     }
     let t = &r.total;
+    println!(
+        "total clan motion (game / no armies; {CLAN_MOTION_LABELS}): {}",
+        clan_motion_pair(t.motion.clans, t.motion.no_army_clans)
+    );
     println!("total standing: top at +200 {:.3}, aligned at +200 {:.3}", t.standing.top_200, t.standing.aligned_200);
     println!(
         "total doubt: lead changes {} on {} maps, spread +100 {:.3} +200 {:.3}, swings {}; no claims: lead changes {} on {} maps",

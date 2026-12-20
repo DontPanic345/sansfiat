@@ -254,3 +254,7 @@ pub const FIGHT: FightRules = FightRules {
            and a party of 2-3 still lasts its contested turns; a beaten stack retreats a step and starves \
            or surrenders at surrender 3 (the stack's and surrender story's armies both do).",
 };
+
+/// Reach's capital guard in warriors. The m5 retro's player holds four at home and sends
+/// a separate army out to improve Standing.
+pub const REACH_GUARD: f64 = 4.0;

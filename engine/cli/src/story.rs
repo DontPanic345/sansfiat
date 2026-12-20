@@ -1,11 +1,11 @@
-//! `story`: the three stories of war (`docs/design/war.md`) played as scripts on a retro map. A story
+//! `story`: the war stories (`docs/design/war.md`) and the Reach player on a retro map. A story
 //! runs a new game to the pick, leads one civ, and each turn gives that civ's orders through
 //! `World::act` (so the save is a normal save, and `judge` and `play --game` take it), reading the
 //! world for its units, its tiles and the nearest rival by path. The AI plays the rest. The story's
 //! functions are written the way `core/src/script.rs`'s `Lead` is: what each does on which turn is
 //! in its doc comment.
 //!
-//! Every story sets gift 0: with every store at 10 grain at the pick (the endowment less the scout's
+//! The war stories set gift 0: with every store at 10 grain at the pick (the endowment less the scout's
 //! pack, on small 2 for every civ) and the levy bringing about three or four food a turn, a store
 //! fills one warrior's pack at the pick, not three (`relay/specs/104/spec-review.md`).
 
@@ -33,6 +33,8 @@ const SKIRMISH: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 80 };
 const STACK: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 80 };
 const SURRENDER: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 60 };
 const CONQUEST: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 0 };
+
+const REACH: Plan = Plan { size: "small", seed: 2, civ: 1, turns: 0 };
 
 /// A story in progress: the world, the civ it leads and the nearest rival by path.
 struct Story {
@@ -261,7 +263,8 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
         "stack" => (&STACK, stack),
         "surrender" => (&SURRENDER, surrender),
         "conquest" => (&CONQUEST, conquest),
-        _ => return Err(format!("unknown story {name}: skirmish, stack, surrender or conquest\n{USAGE}")),
+        "reach" => (&REACH, |s| engine::script::Reach::orders(&mut s.w)),
+        _ => return Err(format!("unknown story {name}: skirmish, stack, surrender, conquest or reach\n{USAGE}")),
     };
     let (mut seed, mut radius, mut civ, mut turns, mut save) =
         (plan.seed, size(plan.size)?, plan.civ, plan.turns, None);
@@ -290,7 +293,9 @@ pub(crate) fn story(args: &[String]) -> Result<(), String> {
     let mut w = to_pick(Config { seed, radius, fight, ..Config::default() });
     let me = civ_id(&w, civ)?;
     w.act(Action::ChooseCiv { civ: Some(me) })?;
-    w.act(Action::SetGift { food: 0.0 })?;
+    if name != "reach" {
+        w.act(Action::SetGift { food: 0.0 })?;
+    }
     let cap = w.civs[&me].capital;
     let rival = civs::alive(&w)
         .filter(|c| c.id != me)

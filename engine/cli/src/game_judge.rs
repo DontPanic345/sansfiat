@@ -13,6 +13,7 @@ use serde::Serialize;
 
 use crate::play::{read_entries, Entry};
 use crate::retro::to_pick;
+use crate::sweep_text::{clan_motion_by_civ, CLAN_MOTION_LABELS};
 use crate::USAGE;
 
 /// A played game read back: the led civ's Standing beside the control's and the idle control's, the
@@ -284,6 +285,8 @@ fn print_game(j: &GameJudged, game: &Watch, control: &Watch) {
         gm.claim_taken,
         cm.claim_taken
     );
+    let clan_motion = clan_motion_by_civ(&gm.clans, &cm.clans, |id| format!("civ {id}"));
+    println!("clan motion (game / control; {CLAN_MOTION_LABELS}): {clan_motion}");
     let (gf, cf) = (&j.game.fight, &j.control.fight);
     let civs: Vec<String> = gf
         .civs

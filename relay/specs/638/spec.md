@@ -108,9 +108,11 @@ the finished AI.
   idle games. Each civ's row gives Standing and place at the end for Reach, the AI-led game, idle,
   and the unled game (every civ on the AI, the piece's own run). Totals add Reach's doubt, ends and
   Standing as the others have them. JSON carries the same.
-- **Clan motion**: the judge counts, per civ over the 200 turns, clans won by army, freed by its
-  armies, lost to a rival's army (freed from it), and joined by leaning; the sweep's text and the
-  game judge print them. This is the Motion score for the piece.
+- **Clan motion**: the judge counts, per civ through +200 or the last judged turn if earlier,
+  clans won by army, freed by its armies, freed from it by a rival, and joined by gift or trade.
+  Direct transfers by leaning count for the receiving civ. The sweep compares the all-AI game
+  to the no-army control, and the game judge compares the save to the same map on the AI.
+  This is the Motion score for the piece.
 
 ## The AI (unsettled: the canvas)
 

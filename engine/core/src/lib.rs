@@ -17,6 +17,7 @@ pub mod inspect;
 pub mod judge;
 pub mod judge_fields;
 pub mod judge_goods;
+mod judge_motion;
 pub mod judge_ring;
 pub mod judge_scores;
 pub mod judge_settle;
