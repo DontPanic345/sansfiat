@@ -184,7 +184,7 @@ pub fn reach_line(w: &World, civ: u32) -> String {
             Some((id, home)) => {
                 let why = match claim::tile_civ(w, home) {
                     Some(o) if o != civ => format!("its home is {}'s land, which an army ending its turn there takes", name(o)),
-                    _ => "no claim joins its home (water or a rival's land is between): a signpost toward it may draw a settlement a claim can join"
+                    _ => "no claim reaches its home (water or a rival's land is between): a signpost toward it may draw a settlement the claim can reach"
                         .to_string(),
                 };
                 format!(

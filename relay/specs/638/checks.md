@@ -12,7 +12,7 @@ As a player, I win a clan by sending a warrior to stand on its home, and I can s
 
 - **Step:** build-1 (the rule), build-2 (the views), build-4 (the AI).
 - **Page:** S2: lead Red, raise one warrior (Raise… with 1, Go), select it, Move to… the clan the
-  Reach line names, end turns until it stands there, end one more; the clan's panel says it is
+  Reach line names, and end turns until it stands there. The clan's panel says it is
   Red's, won by its army, and the feed says so. Then march to a Blue clan: after one turn the panel
   says "Freed by you: one more turn …" and `game.inspect('#clan')` gives `civ: null, freed: 453`;
   after the second it is Red's.
@@ -27,7 +27,7 @@ As a player, I win a clan by sending a warrior to stand on its home, and I can s
 An army that ends its turn alone on an unaligned clan's home makes the clan its civ's.
 
 - **Step:** build-1.
-- **Page:** S2's first march: the clan's circle takes Red's colour the turn after the army arrives;
+- **Page:** S2's first march: the clan's circle takes Red's colour at the end of the turn the army arrives;
   `game.inspect('#clan').civ` is 453; the feed has "Clan N joins Red: won by Red's army standing
   on its home". `won.mjs` does the same on its staged world.
 - **Support:** stage test `army-wins-a-clan` (build-1); `readings.md`: `ClanJoined` by army per civ
@@ -79,8 +79,8 @@ A tile two civs' armies stand on, and a scout, align nobody.
 - **Step:** build-1.
 - **Page:** `won.mjs`: a Red and a Blue army on an unaligned clan's home end the turn: it stays
   unaligned; Red's scout on another clan's home: it stays unaligned.
-- **Support:** stage test `nobody-wins-a-shared-home` (build-1): both cases over three turns, and
-  the case where one side is beaten off the tile in the fight and the other wins the clan that turn.
+- **Support:** stage test `nobody-wins-a-shared-home` (build-1): the scout for three turns and
+  the shared home for two. On turn three one side retreats and the other wins the clan that turn.
 - **Met:** no change while both armies stand, and none under a scout. Not met: either aligns it.
 
 ## AC6
@@ -130,8 +130,8 @@ A clan stays aligned after the army leaves. It changes only when a rival's army 
 - **Step:** build-1.
 - **Page:** as AC3.
 - **Support:** grep: nothing sets `Clan.civ` but `won.rs`, leaning's `come` and `leave`, a fall, a
-  daughter's birth and founding; `readings.md`: every `ClanJoined`/`ClanLeft`/`ClanFreed` after the
-  pick has `by` army, gift or trade.
+  daughter's birth and founding; `readings.md`: after the pick, `ClanJoined` has `by` army, gift or
+  trade, `ClanLeft` has `by` gift or trade, and `ClanFreed` names the civ whose army freed it.
 - **Met:** no other cause in 200 turns on any map. Not met: a change by land.
 
 ## D3
