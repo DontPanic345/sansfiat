@@ -1,0 +1,15 @@
+[
+  {"id": "T1", "line": "G1", "kind": "engine", "position": "p",
+   "do": [{"move": "a", "to": "H"}, {"end": 1}],
+   "expect": [{"clan": "H", "civ": "Red"}]},
+  {"id": "T2", "line": "G2", "kind": "engine", "position": "p",
+   "do": [{"move": "a", "to": "R"}, {"end": 1}],
+   "expect": [{"clan": "R", "civ": null}, {"clan": "R", "holds": {"civ": "Red"}}]},
+  {"id": "T3", "line": "G2", "kind": "engine", "position": "p",
+   "do": [{"move": "a", "to": "R"}, {"end": 2}],
+   "expect": [{"clan": "R", "civ": "Red"}]},
+  {"id": "T4", "line": "G1", "kind": "engine", "position": "p",
+   "do": [{"move": "a", "to": "H"}, {"end": 1, "each": [{"standing": "Red", "is": "clans+units"}]}],
+   "expect": []},
+  {"id": "T5", "line": "G1", "kind": "page", "position": "p", "do": [], "expect": []}
+]
