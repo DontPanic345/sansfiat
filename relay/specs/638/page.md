@@ -45,3 +45,8 @@ With the release CLI and web build in place, reproduce with `node relay/specs/63
 >   because 339 · wins clan 628 at (-12, 8): one more turn on its freed home
 
 > By +60, the live feed shows freeing by Gold. See readings.md for the full event log counts and D6 verdict.
+
+## Gifts after freeing, on the staged page
+
+> Blue leaves clan 12 unaligned at turn 1. Red's gift rises from 0 to 2. Clan 12 joins at turn 6, after Blue moves away.
+> Clan 12 joins Red: won by Red's gifts

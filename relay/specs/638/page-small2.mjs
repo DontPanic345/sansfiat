@@ -6,6 +6,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { open as openPage } from '../../../engine/www/play.mjs';
+import { stage } from '../../../engine/www/play-stage.mjs';
+
 const live = fileURLToPath(new URL('../../../engine/www/play/live.mjs', import.meta.url));
 const output = fileURLToPath(new URL('.', import.meta.url));
 const query = '?size=small&seed=2&run=1';
@@ -104,6 +107,56 @@ async function standing() {
   assert.match(tip, /aligned clans and units, as a share of everyone/);
   assert.doesNotMatch(tip, /\bland\b/);
   record(tip, `Red has ${clans.toFixed(3)} people in ${count} clans and ${peopleInUnits.toFixed(3)} in units. Their share of ${total.toFixed(3)} people is ${share}%, as on the bar.`);
+}
+
+async function gifts() {
+  const fixture = new URL('../../../engine/core/stage/army-wins-a-clan.json', import.meta.url);
+  const { map, marks, civs, food } = JSON.parse(readFileSync(fixture));
+  const page = await openPage('');
+  try {
+    await stage(page, {
+      map, marks, civs, food, people: 2, lead: 1,
+      clans: [{ home: { mark: 'x' }, tiles: [{ mark: 'x' }], civ: 0, market: 0, people: 2 }],
+      armies: [{ civ: 1, at: { mark: 'x' }, people: 2 }],
+      stores: [{ civ: 0, food: 60 }, { civ: 1, food: 60 }],
+    });
+    const view = await page.eval('game.view()');
+    const donor = Object.values(view.civs).find((c) => c.name === 'Red');
+    const home = await page.eval('game.map.at(-2, 0)');
+    const clan = Object.values(view.clans).find((c) => c.home === home);
+    const army = Object.values(view.units).find((u) => u.kind === 'camp' && u.civ === view.player);
+    const readClan = () => page.eval(`game.inspect('#${clan.id}')`);
+    await page.press('#end');
+    const freed = await readClan();
+    assert.equal(freed.civ, null);
+    assert.equal(freed.freed, view.player);
+    assert.deepEqual(freed.state.gifts, {});
+    const giftAtFreeing = await page.eval(`game.inspect('#${donor.id}').state.gift`);
+    for (let i = 0; i < 8 && (await page.data()).selected !== `unit:${army.id}`; i++) {
+      await page.click(home);
+    }
+    assert.equal((await page.data()).selected, `unit:${army.id}`);
+    await page.press('#detail [data-action="move-to"]');
+    await page.click(await page.eval('game.map.at(-1, 0)'));
+    let raisedGift = giftAtFreeing;
+    for (let i = 0; i < 8; i++) {
+      await page.press('#end');
+      raisedGift = Math.max(raisedGift, await page.eval(`game.inspect('#${donor.id}').state.gift`));
+      if ((await readClan()).civ !== null) break;
+    }
+    const joined = await readClan();
+    assert.equal(joined.civ, donor.id);
+    assert.equal(joined.freed, null);
+    assert.ok(raisedGift > giftAtFreeing);
+    const feedText = await page.eval("document.querySelector('#feed').textContent");
+    const win = `Clan ${clan.id} joins Red: won by Red's gifts`;
+    assert.ok(feedText.includes(win));
+    assert.deepEqual(page.errors(), []);
+    evidence.push('', '## Gifts after freeing, on the staged page');
+    record(`Blue leaves clan ${clan.id} unaligned at turn ${freed.turn}. Red's gift rises from ${giftAtFreeing} to ${raisedGift}. Clan ${clan.id} joins at turn ${joined.turn}, after Blue moves away.`, win);
+  } finally {
+    await page.close();
+  }
 }
 
 try {
@@ -238,7 +291,10 @@ try {
   record(...lines(why, /^panel:|because .*clan/));
   const freeing = [...examples.keys()].filter((k) => k.startsWith('free '));
   record(`By +60, the live feed shows freeing by ${freeing.map((k) => k.slice(5)).join(', ')}. See readings.md for the full event log counts and D6 verdict.`);
-  console.log('Small 2 player march, claim, Standing and watched army joins pass.');
+  await stop();
+  stop = undefined;
+  await gifts();
+  console.log('Small 2 marches, claim, Standing, watched army joins and staged gift recovery pass.');
 } catch (error) {
   evidence.push('', `Miss: ${error.message}`);
   throw error;

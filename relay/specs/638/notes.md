@@ -155,3 +155,30 @@ five best prospects, so the distant camps on medium 8 play for clans near home.
 
 The full engine check passes with all 33 browser scripts and five matching native/Wasm traces.
 Large 8 takes 29.592 to 30.862 ms/turn over the first 50 turns after the pick.
+
+## Build-5
+
+The small 2 page script raises one warrior, wins clan 2, returns to Red's capital for
+provisions, then frees and wins Blue's clan 233 at the end of turns 293 and 294. The
+turn-294 save shows the freed clan in the CLI's feed and unaligned list. Both screenshots
+and the post-win Standing calculation are in [page.md](page.md).
+
+D2 event evidence has a gap. `ClanFreed` records the attacking civ and previous owner
+and names the army in its text, but has no `by` key in the event JSON. Reproduce with:
+
+```sh
+engine/target/release/sansfiat run --size small --seed 2 --turns 341 --events-json |
+  jq '.events[] | select(.kind == "clanFreed") | {turn, clan, civ, other, by, has_by: has("by")}'
+```
+
+The returned events have `has_by: false`. The emitter is `free` in
+`engine/core/src/won.rs`. The rule still frees by army and none of the observed war
+or leaning transitions uses `by: land`. The build-5 brief leaves the emitter to
+review. The evidence script records the missing field explicitly.
+
+[Readings](readings.md) holds the 21 led rows, the sweep comparison, every observed
+freeing and the five-turn answers, the claim-taken cases and 124 sampled army reasons.
+The small 2 watched game shows all three civs joining clans by army, but only Gold
+freeing them by +60. The five-turn answer count is 15/78 using standing on the home
+or winning it back, versus 14/78 under build-4's narrower contest-or-win count.
+The staged page records a freed clan recovering by Red's gifts.
