@@ -142,8 +142,7 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   assert.ok(!plain.numbers.some((n) => n.label === 'Fields'), 'a clan with no share has no Fields row');
   assert.ok(plain.doing && !plain.doing.startsWith('Farms'), 'a clan with no share does not farm');
   // Whose the clan is and what it pays: its civ by name, and the levy it paid.
-  const civName = view.civs[led].name;
-  assert.equal(plain.numbers.find((n) => n.label === 'Civ')?.value, civName, 'the clan panel names the clan\'s civ');
+  assert.equal(plain.numbers.find((n) => n.label === 'Civ')?.value, 'Yours since founding', 'the clan panel gives the clan\'s alignment and reason');
   const paid = JSON.parse(JSON.stringify(view));
   paid.clans[clan.id].levied = 0.42;
   paid.clans[clan.id].market = view.civs[led].market;

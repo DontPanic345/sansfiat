@@ -111,7 +111,7 @@ fn the_gift_follows_who_comes_to_the_festival() {
 }
 
 #[test]
-fn the_claim_widens_toward_a_clan_while_its_armies_can_hold_it() {
+fn the_claim_widens_toward_an_aligned_clan_while_its_armies_can_hold_it() {
     let (mut w, ids, _) = watched();
     let red = ids[0];
     let before = w.civs[&red].claim.clone();
@@ -119,7 +119,9 @@ fn the_claim_widens_toward_a_clan_while_its_armies_can_hold_it() {
     // A clan three steps out, past the claim: with its army to hold one tile more, the claim
     // takes the tile next to it nearest that home.
     let home = at_big(-2, 0);
-    put(&mut w, &[home], 6.0);
+    let clan = put(&mut w, &[home], 6.0);
+    assert_eq!(units::claim_plan(&w, red), before, "an unaligned clan gives the claim no mission");
+    w.clans.get_mut(&clan).unwrap().civ = Some(red);
     rich(&mut w, red);
     let want = units::claim_plan(&w, red);
     assert_eq!(want.len(), before.len() + PLAN.widen, "one tile a turn");
@@ -127,9 +129,8 @@ fn the_claim_widens_toward_a_clan_while_its_armies_can_hold_it() {
     assert_eq!(new, vec![at_big(-3, 0)], "the tile toward the clan's home");
     let seen = planned(&mut w, red);
     assert!(orders(&seen).iter().any(|o| matches!(o, Order::Claim { tiles } if *tiles == want)), "{seen:?}");
-    // Its army gone: the claim stays, and it widens no further.
-    let army = army_of(&w, red);
-    w.units.remove(&army);
+    // Its armies gone: the claim stays, and it widens no further.
+    w.units.retain(|_, u| u.civ != red || u.camp().is_none());
     rich(&mut w, red);
     assert_eq!(units::claim_plan(&w, red), w.civs[&red].claim);
 }
@@ -144,12 +145,11 @@ fn it_raises_what_its_levy_feeds_and_sends_a_warrior_home_when_the_store_cannot(
     rich(&mut w, red);
     let seen = planned(&mut w, red);
     assert!(
-        orders(&seen)
-            .iter()
-            .any(|o| matches!(o, Order::Raise { n: 1, kind: units::UnitKind::Camp, into: Some(a), .. } if *a == army)),
+        orders(&seen).iter().any(|o| matches!(o, Order::Raise { n: 1, kind: units::UnitKind::Camp, into: None, .. })),
         "{seen:?}"
     );
-    assert_eq!(w.units[&army].people, 4.0);
+    assert_eq!(w.units[&army].people, 3.0);
+    assert!(w.units.values().any(|u| u.civ == red && u.id != army && u.camp().is_some() && u.people == 1.0));
     // A levy that doesn't: none.
     w.civs.get_mut(&red).unwrap().levied = 1.0;
     w.civs.get_mut(&red).unwrap().store = [0.0, 30.0, 0.0, 0.0, 0.0, 0.0, 0.0];
@@ -162,7 +162,7 @@ fn it_raises_what_its_levy_feeds_and_sends_a_warrior_home_when_the_store_cannot(
         orders(&seen).iter().any(|o| matches!(o, Order::Disband { unit, n: Some(1), .. } if *unit == army)),
         "{seen:?}"
     );
-    assert_eq!(w.units[&army].people, 3.0);
+    assert_eq!(w.units[&army].people, 2.0);
 }
 
 #[test]

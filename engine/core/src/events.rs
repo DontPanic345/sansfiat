@@ -1,6 +1,8 @@
 //! What happened in a turn: the events, their wording, and how one is made. A rule makes an event
 //! with `Event::new(kind, tile)` and its subject's setters, and records it with `World::emit`.
 
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 use crate::over::Why;
@@ -42,6 +44,7 @@ pub enum EventKind {
     ScoutKilled,
     ScoutRaised,
     ClanJoined,
+    ClanFreed,
     Deployed,
     Held,
     LineCut,
@@ -62,8 +65,8 @@ pub enum EventKind {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum By {
-    /// Its home is on the civ's land.
-    Land,
+    /// The civ's army stands on its home.
+    Army,
     /// Most of its leaning came from the civ's gifts.
     Gift,
     /// Most of its leaning came from trade at the civ's market.
@@ -74,7 +77,7 @@ impl By {
     /// The reason as the feed and a clan's notes word it, for the civ named `civ`.
     pub fn words(self, civ: &str) -> String {
         match self {
-            By::Land => format!("its home is on {civ}'s land"),
+            By::Army => format!("won by {civ}'s army standing on its home"),
             By::Gift => format!("won by {civ}'s gifts"),
             By::Trade => format!("won by trade at {civ}'s market"),
         }
@@ -189,6 +192,11 @@ impl Event {
             EventKind::ClanJoined => {
                 let civ = self.civ_name(w);
                 format!("Clan {clan} joins {civ}{}", self.by.map_or(String::new(), |b| format!(": {}", b.words(civ))))
+            }
+            EventKind::ClanFreed => {
+                let from = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());
+                let civ = self.civ_name(w);
+                format!("Clan {clan} is freed from {from} by {civ}'s army: one more turn makes it {civ}'s")
             }
             EventKind::PeopleLeft => {
                 format!("{:.1} people leave {}'s clans for others", self.amount.unwrap_or(0.0), self.civ_name(w))
@@ -347,6 +355,29 @@ impl Event {
     pub fn by(mut self, b: impl Into<Option<By>>) -> Event {
         self.by = b.into();
         self
+    }
+}
+
+/// The last changes of alignment, indexed by clan for the text and page views.
+pub fn clan_alignments(w: &World) -> BTreeMap<u32, &Event> {
+    w.events
+        .iter()
+        .filter_map(|e| match e.kind {
+            EventKind::ClanJoined | EventKind::ClanLeft | EventKind::ClanFreed => Some((e.clan?, e)),
+            _ => None,
+        })
+        .collect()
+}
+
+impl Event {
+    /// Why the clan is with `civ`, if this event brought it there.
+    pub fn joined_by(&self, civ: u32) -> Option<By> {
+        let to = match self.kind {
+            EventKind::ClanJoined => self.civ,
+            EventKind::ClanLeft => self.other,
+            _ => None,
+        };
+        self.by.filter(|_| to == Some(civ))
     }
 }
 

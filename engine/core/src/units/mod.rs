@@ -13,12 +13,13 @@
 //! the queries and the `units` step are here.
 
 mod ai;
+mod ai_clans;
 mod camp;
 pub mod fight;
 mod forage;
 pub(crate) mod line;
 mod muster;
-mod paths;
+pub(crate) mod paths;
 mod scout;
 mod search;
 
@@ -382,6 +383,14 @@ pub(crate) const EPS: f64 = 1e-9;
 /// `civ`'s first army by id, if it has one.
 pub fn camp(w: &World, civ: u32) -> Option<&Unit> {
     w.units.values().find(|u| u.civ == civ && u.kind() == UnitKind::Camp)
+}
+
+/// The largest army on the capital, with ties going to the lower id.
+pub(crate) fn capital_guard(w: &World, civ: u32, capital: usize) -> Option<&Unit> {
+    w.units
+        .values()
+        .filter(|u| u.civ == civ && u.home == capital && u.camp().is_some() && u.people > EPS)
+        .max_by(|a, b| a.people.total_cmp(&b.people).then(b.id.cmp(&a.id)))
 }
 
 /// `civ`'s scout, if it has one.

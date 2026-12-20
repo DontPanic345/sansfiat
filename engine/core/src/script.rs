@@ -140,3 +140,28 @@ impl Auto {
         });
     }
 }
+
+/// The Reach player keeps a capital guard and sends an army after the clan the outlook names.
+pub struct Reach;
+
+impl Reach {
+    /// Gives at most one raise for the guard, then the clan order on the current Reach line.
+    pub fn orders(w: &mut World) {
+        let (Phase::Main, Some(me)) = (w.phase, w.player) else { return };
+        let give = |order| Action::Order { civ: me, order };
+        let guard = units::capital_guard(w, me, w.civs[&me].capital);
+        let warriors = guard.and_then(|u| u.camp()).map_or(0.0, |c| c.stack[Fighter::Warriors.index()]);
+        if warriors < crate::data::REACH_GUARD {
+            let _ = w.act(give(Order::Raise {
+                n: 1,
+                kind: units::UnitKind::Camp,
+                fighter: Fighter::Warriors,
+                into: guard.map(|u| u.id),
+                at: None,
+            }));
+        }
+        if let Some(clan) = crate::outlook::reach(w, me).army_clan {
+            let _ = w.act(give(clan.order));
+        }
+    }
+}

@@ -7,9 +7,11 @@ use std::collections::BTreeMap;
 use serde::Serialize;
 
 use crate::civs::{alive, tile_civ};
-use crate::data::{JUDGE, TERRAIN, UNIT};
+use crate::data::{CLAN_MOTION_TURNS, JUDGE, TERRAIN, UNIT};
 use crate::events::EventKind;
 use crate::judge_fields::Fields;
+use crate::judge_motion;
+pub use crate::judge_motion::ClanMotion;
 use crate::judge_ring::Supply;
 pub use crate::judge_scores::*;
 use crate::judge_towns::Towns;
@@ -136,6 +138,7 @@ pub struct Watch {
     event_mark: usize,
     clans_left: u32,
     clans_joined: u32,
+    clan_motion: BTreeMap<u32, ClanMotion>,
     /// Each clan whose home is on the land of a civ it isn't of: that civ, and the turn it came to be so.
     on_land: BTreeMap<u32, (u32, u32)>,
     /// Clans that came to a civ with their home on its land, and the turns they had waited there.
@@ -190,6 +193,7 @@ impl Watch {
             event_mark: w.events.len(),
             clans_left: 0,
             clans_joined: 0,
+            clan_motion: w.civs.keys().map(|&id| (id, ClanMotion::default())).collect(),
             on_land: BTreeMap::new(),
             land_joins: 0,
             land_wait: 0,
@@ -252,7 +256,11 @@ impl Watch {
         self.land_changed += self.land.iter().zip(&land).filter(|(a, b)| a != b).count() as u32;
         self.land = land;
 
+        let count_clan_motion = self.turns() <= CLAN_MOTION_TURNS;
         for e in &w.events[self.event_mark..] {
+            if count_clan_motion {
+                judge_motion::record(&mut self.clan_motion, e);
+            }
             match e.kind {
                 EventKind::ClanLeft => self.clans_left += 1,
                 EventKind::ClanJoined => self.clans_joined += 1,
@@ -383,6 +391,11 @@ impl Watch {
         self.land_changed
     }
 
+    /// Clan alignment events per civ, through the judge's common turn window.
+    pub fn clan_motion(&self) -> &BTreeMap<u32, ClanMotion> {
+        &self.clan_motion
+    }
+
     /// The watch's scores for one game. `civs` are the civs whose orders are counted in
     /// `decisions`: every civ for a sweep, the led civ for a played game.
     pub fn scores(&self, w: &World, civs: &[u32]) -> Scores {
@@ -401,14 +414,12 @@ impl Watch {
                                 at_100: at(100).and_then(|m| m.get(&id).copied()),
                                 at_200: at(200).and_then(|m| m.get(&id).copied()),
                                 clans_200: parts.and_then(|p| p.get(&id)).map(|p| p.clans),
-                                land_200: parts.and_then(|p| p.get(&id)).map(|p| p.land),
                             })
                             .collect()
                     })
                     .unwrap_or_default(),
                 top_200: top(200),
                 aligned_200: share(200),
-                on_land_200: parts.map(|p| p.values().map(|p| p.land).sum()),
             },
             doubt: DoubtScores {
                 lead_changes: self.lead_changes,
@@ -425,6 +436,7 @@ impl Watch {
                 land_changed: self.land_changed,
                 clans_left: self.clans_left,
                 clans_joined: self.clans_joined,
+                clans: self.clan_motion.clone(),
                 land_joins: self.land_joins,
                 land_wait: self.land_wait,
                 claim_taken: self.claim_taken,

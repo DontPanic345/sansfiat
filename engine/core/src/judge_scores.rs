@@ -7,6 +7,7 @@ use serde::Serialize;
 
 use crate::judge::CivLand;
 use crate::judge_fields::FieldScores;
+use crate::judge_motion::ClanMotion;
 use crate::judge_ring::SupplyScores;
 use crate::judge_towns::TownScores;
 use crate::stats;
@@ -143,8 +144,6 @@ pub struct StandingScores {
     pub top_200: Option<f64>,
     /// The civs' Standing summed at +200: the share of the world in any civ.
     pub aligned_200: Option<f64>,
-    /// The share of the world in unaligned clans on some civ's held land at +200.
-    pub on_land_200: Option<f64>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -152,10 +151,8 @@ pub struct CivStanding {
     pub id: u32,
     pub at_100: Option<f64>,
     pub at_200: Option<f64>,
-    /// At +200, the part of `at_200` from the civ's clans and units, and from unaligned clans on its
-    /// held land.
+    /// The civ's clan and unit population share at +200.
     pub clans_200: Option<f64>,
-    pub land_200: Option<f64>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -211,6 +208,7 @@ pub struct MotionScores {
     pub clans_left: u32,
     /// Unaligned clans that joined a civ (`ClanJoined`).
     pub clans_joined: u32,
+    pub clans: BTreeMap<u32, ClanMotion>,
     /// Clans that came to a civ while their home was on its land.
     pub land_joins: u32,
     /// The turns those clans' homes had been on that land before they came, summed.

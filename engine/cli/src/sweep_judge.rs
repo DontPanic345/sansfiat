@@ -7,8 +7,8 @@ use std::collections::BTreeMap;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::time::Instant;
 
-use engine::data::{Claims, END};
-use engine::judge::{CivLand, Scores, Watch};
+use engine::data::{Claims, CLAN_MOTION_TURNS, END};
+use engine::judge::{CivLand, ClanMotion, Scores, Watch};
 use engine::rng;
 use engine::{stats, Action, Config, Phase, World};
 use serde::Serialize;
@@ -22,7 +22,7 @@ use crate::sweep_total::*;
 use crate::sweep_towns::{map_towns, settle, total_towns, MapTowns};
 
 /// The turns past the pick each map is run for, at least; a run goes on until it has ended.
-const AFTER: u32 = 200;
+const AFTER: u32 = CLAN_MOTION_TURNS;
 
 /// The turns past the largest limit a run may go before it has ended: a game that does not end is a
 /// failure, so the sweep panics (a `Panicked` map) rather than run on.
@@ -53,14 +53,12 @@ pub(crate) struct Armies {
 }
 
 /// One civ's gain from claiming alone on a map (`--solo`): its Standing at +200 when only it claims,
-/// less its Standing at +200 in the no-claims control. `clans` and `land` are the two parts of that
-/// gain: its clans' and units' people, and the unaligned people on its land.
+/// less its Standing at +200 in the no-claims control.
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct SoloGain {
     pub(crate) civ: u32,
     pub(crate) gain: f64,
     pub(crate) clans: f64,
-    pub(crate) land: f64,
 }
 
 /// One map that was judged.
@@ -73,6 +71,7 @@ pub(crate) struct MapJudged {
     pub(crate) scores: Scores,
     /// The same map with no civ claiming: the control the claims are read against.
     pub(crate) no_claims: Scores,
+    pub(crate) no_army_clan_motion: BTreeMap<u32, ClanMotion>,
     /// The same map with `Config.fight` off: the control the fight group is read against.
     pub(crate) no_fight: Scores,
     /// The same map with `Config.fields` off, and the run read against it (`sweep_fields`).
@@ -90,7 +89,7 @@ pub(crate) struct MapJudged {
     /// The same map with `Config.exchange` off, and the run's trade read against it (`sweep_trade`).
     pub(crate) no_exchange: Scores,
     pub(crate) trade_vs_control: crate::sweep_trade::MapTrade,
-    /// Each civ led by the planner and led idle, to the game's end (`sweep_led`).
+    /// Each civ led by Reach, the planner and idle, beside the unled game.
     pub(crate) led: Vec<LedGame>,
     /// Each civ's name, for the text (the ids are not the names' places in `CIVS`).
     #[serde(skip)]
@@ -148,13 +147,13 @@ fn played_all(configs: &[Config], draws: u32) -> Vec<(World, Watch)> {
     })
 }
 
-/// A civ's Standing at +200, and its clans' and its land's parts of it, from a run's scores.
-fn at_200(s: &Scores, civ: u32) -> (f64, f64, f64) {
+/// A civ's Standing at +200, and its clans and units part, from a run's scores.
+fn at_200(s: &Scores, civ: u32) -> (f64, f64) {
     s.standing
         .civs
         .iter()
         .find(|c| c.id == civ)
-        .map_or((0.0, 0.0, 0.0), |c| (c.at_200.unwrap_or(0.0), c.clans_200.unwrap_or(0.0), c.land_200.unwrap_or(0.0)))
+        .map_or((0.0, 0.0), |c| (c.at_200.unwrap_or(0.0), c.clans_200.unwrap_or(0.0)))
 }
 
 /// Judges one map: the army run twice (their digests must agree), the `--no-army` control, the
@@ -177,7 +176,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
     let mut runs = played_all(&configs, draws).into_iter();
     let (w, watch) = runs.next().expect("the army run");
     let (again, _) = runs.next().expect("the army run again");
-    let (control, _) = runs.next().expect("the control with no armies");
+    let (control, control_watch) = runs.next().expect("the control with no armies");
     let (none, none_watch) = runs.next().expect("the control with no claims");
     let (calm, calm_watch) = runs.next().expect("the control with no fighting");
     let (bare, bare_watch) = runs.next().expect("the control with no fields");
@@ -206,9 +205,9 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         civs.iter()
             .zip(played_all(&configs, draws))
             .map(|(&civ, (sw, swatch))| {
-                let (g, cl, la) = at_200(&swatch.scores(&sw, &civs), civ);
-                let (n, ncl, nla) = at_200(&no_claims, civ);
-                SoloGain { civ, gain: g - n, clans: cl - ncl, land: la - nla }
+                let (g, cl) = at_200(&swatch.scores(&sw, &civs), civ);
+                let (n, ncl) = at_200(&no_claims, civ);
+                SoloGain { civ, gain: g - n, clans: cl - ncl }
             })
             .collect()
     });
@@ -226,13 +225,19 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         goods_vs_control,
         no_exchange,
         trade_vs_control,
-        led: map_led(base, &civs, draws),
+        led: map_led(
+            base,
+            &civs,
+            draws,
+            &w.standing[scores.end.over.as_ref().expect("the unled game ended").turn as usize],
+        ),
         size: name.to_string(),
         seed,
         pick: watch.pick(),
         fields_vs_control: map_fields(&scores, &no_fields),
         scores,
         no_claims,
+        no_army_clan_motion: control_watch.clan_motion().clone(),
         no_fight: calm_watch.scores(&calm, &civs),
         no_fields,
         no_towns,
@@ -288,11 +293,20 @@ fn total(maps: &[MapJudged], panics: usize) -> Total {
     }
     let people: f64 = maps.iter().map(|m| m.armies.people_at_200).sum();
     let control: f64 = maps.iter().map(|m| m.armies.control_people_at_200).sum();
+    let mut clans = ClanMotion::default();
+    let mut no_army_clans = ClanMotion::default();
+    for map in maps {
+        for &civ in map.scores.motion.clans.values() {
+            clans.add(civ);
+        }
+        for &civ in map.no_army_clan_motion.values() {
+            no_army_clans.add(civ);
+        }
+    }
     Total {
         standing: TotalStanding {
             top_200: mean(&at(|m| m.scores.standing.top_200)),
             aligned_200: mean(&at(|m| m.scores.standing.aligned_200)),
-            on_land_200: mean(&at(|m| m.scores.standing.on_land_200)),
         },
         doubt: TotalDoubt {
             lead_changes: maps.iter().map(|m| m.scores.doubt.lead_changes).sum(),
@@ -309,6 +323,8 @@ fn total(maps: &[MapJudged], panics: usize) -> Total {
             levers_repeated: mean(&maps.iter().map(|m| m.scores.decisions.levers_repeated).collect::<Vec<_>>()),
         },
         motion: TotalMotion {
+            clans,
+            no_army_clans,
             clans_changed: maps.iter().map(|m| m.scores.motion.clans_changed).sum(),
             people_changed: maps.iter().map(|m| m.scores.motion.people_changed).sum(),
             land_changed: maps.iter().map(|m| m.scores.motion.land_changed).sum(),

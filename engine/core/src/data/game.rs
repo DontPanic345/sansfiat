@@ -143,6 +143,9 @@ pub const INSPECT: InspectRules = InspectRules {
            events without burying its state.",
 };
 
+/// Clan motion compares the first 200 turns on every map, the retro's common window.
+pub const CLAN_MOTION_TURNS: u32 = 200;
+
 /// The judge's numbers (`judge.rs`): how far a civ must lead to take the lead, and the turns between
 /// the samples the swings are counted on.
 pub struct JudgeRules {

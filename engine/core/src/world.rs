@@ -75,8 +75,8 @@ pub struct World {
     /// Every clan that has been among the centres before the end, so each is announced once.
     #[serde(skip)]
     pub centres_seen: Vec<u32>,
-    /// Why each subject (a clan, market, civ or unit, by id) was acted on, oldest first: derived
-    /// from the turns, so not saved; a replay rebuilds it. See `note`.
+    /// Why each subject (a clan, market, civ or unit, by id) was acted on, oldest turn first.
+    /// A replay rebuilds these reasons. See `note`.
     #[serde(skip)]
     pub notes: BTreeMap<u32, Vec<Note>>,
     /// The alert candidates of the last turn, as (kind, subject): a trouble that goes on from one
@@ -106,6 +106,8 @@ pub struct World {
 pub struct Note {
     pub turn: u32,
     pub text: String,
+    #[serde(skip)]
+    plan: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -170,6 +172,7 @@ pub const TURN: &[Step] = &[
     Step { name: "ai", run: units::ai },
     Step { name: "units", run: units::step },
     Step { name: "claim", run: claim::step },
+    Step { name: "win", run: crate::won::win },
     Step { name: "hold", run: land::tend },
     Step { name: "settling", run: crate::settling::step },
     Step { name: "markets", run: markets::form_and_fade },
@@ -180,7 +183,7 @@ pub const TURN: &[Step] = &[
 /// The save format's version. Any change that moves a world's digest bumps it with the constants
 /// of `the_save_version_pins_the_rules`, so a save from before the change is refused, not replayed
 /// into a different world.
-pub const SAVE_VERSION: u32 = 34;
+pub const SAVE_VERSION: u32 = 35;
 
 /// What a save holds: enough to replay the world. A save without `version` reads as 0.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -322,15 +325,22 @@ impl World {
     /// subject noted last turn or this turn only moves that note on to now (and so to the newest
     /// place); past `NOTES.kept` the oldest goes. Writes nothing a digest reads.
     pub fn note(&mut self, id: u32, text: String) {
+        self.add_note(id, text, false);
+    }
+
+    /// The planner's reason stays first when a player reads this turn's explanation.
+    pub(crate) fn note_plan(&mut self, id: u32, text: String) {
+        self.add_note(id, text, true);
+    }
+
+    fn add_note(&mut self, id: u32, text: String, plan: bool) {
         let turn = self.turn;
         let list = self.notes.entry(id).or_default();
-        if let Some(i) = list.iter().rposition(|n| n.text == text && n.turn + 1 >= turn) {
-            let mut n = list.remove(i);
-            n.turn = turn;
-            list.push(n);
-            return;
+        if let Some(i) = list.iter().rposition(|n| n.plan == plan && n.text == text && n.turn + 1 >= turn) {
+            list.remove(i);
         }
-        list.push(Note { turn, text });
+        let behind_plan = !plan && list.last().is_some_and(|n| n.plan && n.turn == turn);
+        list.insert(list.len() - usize::from(behind_plan), Note { turn, text, plan });
         if list.len() > NOTES.kept {
             list.remove(0);
         }
@@ -375,6 +385,7 @@ impl World {
             | EventKind::PeopleLeft => e.civ == Some(me),
             EventKind::ScoutKilled => e.civ == Some(me) || e.other == Some(me),
             EventKind::ClanJoined => e.civ.is_some_and(|c| c != me),
+            EventKind::ClanFreed => e.other == Some(me),
             EventKind::ClanLeft | EventKind::ClaimTaken | EventKind::SettlementTaken => {
                 e.civ == Some(me) || e.other == Some(me)
             }

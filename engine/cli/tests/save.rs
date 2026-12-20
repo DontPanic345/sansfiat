@@ -1,12 +1,12 @@
-//! The save version guards the rules: these digests are the rules' fingerprint. A change that moves
-//! them changes what a save replays into, so it bumps `SAVE_VERSION` and these constants together.
+//! These digests pin what the current rules and planner replay from a save.
+//! The version pins the save format.
 
 use std::process::Command;
 
 use engine::world::SAVE_VERSION;
 
 /// The version these digests are for.
-const VERSION: u32 = 34;
+const VERSION: u32 = 35;
 
 /// `sansfiat digest` for `seed` on the small map, from turn 0 to `turn`, and the digest it prints
 /// for that turn (the last line).
@@ -35,17 +35,17 @@ fn digest_with(seed: &str, turn: &str, lead: bool, state: bool) -> String {
 
 #[test]
 fn the_save_version_pins_the_rules() {
-    assert_eq!(SAVE_VERSION, VERSION, "bump SAVE_VERSION and these digests together");
+    assert_eq!(SAVE_VERSION, VERSION, "update the format pin for a new save version");
     // Seeds 1-3 watched to turns 290, 279, 308, and seed 2 led by the scripted game of `digest --lead`
     // to turn 300, past its pick at 287: the turns are fixed, whatever the picks.
-    assert_eq!(digest("1", "290", false), "2bdc9948ef7d7e3f");
-    assert_eq!(digest("2", "279", false), "b42e7c11b5f724e3");
-    assert_eq!(digest("3", "308", false), "8b3a4ad3ed8cd91f");
-    assert_eq!(digest("2", "300", true), "95753ed1e71d6574");
+    assert_eq!(digest("1", "290", false), "f6054b21c319fff4");
+    assert_eq!(digest("2", "279", false), "eafda69c415ae350");
+    assert_eq!(digest("3", "308", false), "66decf48c1319743");
+    assert_eq!(digest("2", "300", true), "a9a730e0865ee7d8");
 }
 
 #[test]
 fn the_led_game_state_digest_is_its_baseline() {
     // The led game's world without its log: the rules' fingerprint, which the log's shape does not move.
-    assert_eq!(digest_with("2", "300", true, true), "c20e3f39dd04bac1");
+    assert_eq!(digest_with("2", "300", true, true), "f946f5247333a724");
 }
