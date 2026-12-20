@@ -129,3 +129,19 @@ zone, contested home, scout and loss-alert checks.
 | --- | --- | --- |
 | D6 | Not met | Every surviving civ wins clans by army and the three comparisons beat idle and narrow the Reach gap. Only 14 of 78 reachable losses receive an answer within five turns. The watched game has one freeing civ by +60. |
 | Goal (AI) | Met | Every map has army wins. The planner tests give distinct marches, intercept a threat to a clan and send an army back to a freed home. The watched page shows the same army-win rule and explains the AI's orders. |
+
+## Runtime and checks
+
+`sansfiat bench --size large 8 --after 50`, alternating the build-3 and final build-4 release
+binaries after the tests finish:
+
+| Build | Run 1 (ms/turn) | Run 2 (ms/turn) | Mean (ms/turn) |
+| --- | ---: | ---: | ---: |
+| Before | 29.601 | 29.583 | 29.592 |
+| After | 30.890 | 30.834 | 30.862 |
+
+The 50 post-pick turns cost 4.3% more overall. The benchmark measures the whole turn,
+including the extra armies and their effects on the rest of the game.
+
+`timeout 600 engine/check.sh` passes, with all 33 browser scripts and five native/Wasm digest
+traces. The save format stays at 35 and four digest pins move.

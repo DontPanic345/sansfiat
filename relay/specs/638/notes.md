@@ -152,3 +152,6 @@ shrinks on each. The feed at +60 in watched small 2 has three winning civs and o
 For build-5, `story auto` and `story idle` provide individual saves. The sweep still owns the
 21-row reading. The planner has a six-turn clan horizon and weighs the actual paths of the
 five best prospects, so the distant camps on medium 8 play for clans near home.
+
+The full engine check passes with all 33 browser scripts and five matching native/Wasm traces.
+Large 8 takes 29.592 to 30.862 ms/turn over the first 50 turns after the pick.
