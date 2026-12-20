@@ -140,3 +140,15 @@ unaligned. The sweep's motion comparison uses its no-army control.
 
 `timeout 600 engine/check.sh` passes at `8e71599`, including five
 matching native/Wasm digest traces and all 33 browser scripts.
+
+## Build-4
+
+`canvas.md` holds the seven individual all-AI runs, five-turn answers, the three led comparisons,
+and the watched small 2 game with screenshots. The AI part of the goal is met. D6 is not met in
+full. Every survivor wins by army, but owners answer 14 of 78 reachable freeings within five
+turns. Red's AI-led Standing beats idle on all three comparison maps, and the Reach margin
+shrinks on each. The feed at +60 in watched small 2 has three winning civs and one freeing civ.
+
+For build-5, `story auto` and `story idle` provide individual saves. The sweep still owns the
+21-row reading. The planner has a six-turn clan horizon and weighs the actual paths of the
+five best prospects, so the distant camps on medium 8 play for clans near home.
