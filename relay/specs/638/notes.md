@@ -120,3 +120,23 @@ entry now reuses the sound for a clan leaving its civ, and the focused `art.mjs`
 The final `timeout 600 engine/check.sh` passed at `e7df612` in about 5 minutes 30 seconds,
 with all 33 browser scripts passing. `won.mjs` took 4.7 seconds and all five native and
 Wasm digest traces agreed.
+
+## Build-3
+
+| Line | Build-3 verdict and reading |
+| --- | --- |
+| D8 control | Met for build-3. Each civ runs Reach, AI-led and idle in parallel. Text and JSON place all three beside that civ's final Standing and place from the unled game. The small 2 save runs to +200 and the staged test keeps four warriors at the capital while a second army wins the named clan. |
+| D8 sweep reading | Not met in this step. Build-5 owns the seven-map run and its 21 rows in `readings.md`. |
+
+`reach.md` records small 2 as Red at +200. Red wins with 46.9% Standing,
+beside 32.9% with every civ on the AI and 28.7% with Red idle. Red wins 46
+clans by army, frees 23 and loses 9 to rival armies, beside 2, 2 and 6 on the
+AI control. Both `judge` and `play --game` open the save.
+
+The clan motion counts use the first 200 judged turns. Gifts and trade
+credit the receiving civ on direct transfers as well as joins from
+unaligned. The sweep's motion comparison uses its no-army control.
+`judge FILE` compares to the same map with every civ on the AI.
+
+`timeout 600 engine/check.sh` passes at `8e71599`, including five
+matching native/Wasm digest traces and all 33 browser scripts.
