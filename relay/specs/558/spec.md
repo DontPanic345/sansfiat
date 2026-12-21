@@ -29,8 +29,11 @@ crate outside `data/`: no `crate::` path other than `crate::data`, no `super::su
 other crates only `std`, `core` and `serde`.
 
 **4.2 The judge and `inspect` read the world and never change it.** `core/src/judge*.rs` and
-`core/src/inspect.rs` take the world as `&World`: none has `mut World`, `&mut w`,
-`World::new`, `World::replay`, or calls `.act(`, `.order(`, `.run(` or `rng::rand(`.
+`core/src/inspect.rs` take the world as `&World`: none has `mut World`, `&mut w)`/`&mut w,`
+(the world itself lent mutably), `World::new`, `World::replay`, or calls `.act(`, `.order(`,
+`.run(` or `rng::rand(`. `&mut w.clans.values()…` at `inspect.rs:105`–`107` lends an iterator
+over the world to a helper and only reads, so the pattern must not match `&mut w.` followed by
+an iterator chain; a naive `&mut w\b` fires there on main.
 
 **4.3 The page draws from the view model.** Only `www/main.js` loads the wasm: no other page
 file (`www/**/*.js`, not the Node tooling `*.mjs`) names `pkg/`. The map (`www/map/**`) draws

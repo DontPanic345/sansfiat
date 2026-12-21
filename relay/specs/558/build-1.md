@@ -14,7 +14,10 @@ why. This brief says what to make.
    `rule 4.N (<the rule's words>): <path>:<line>: <the line>` to stderr, then exits 1 if any.
    No allow-list of files or lines. Only `grep`/`awk`/`sed`; it runs in well under a second.
    - 4.1 over `core/src/data/*.rs`.
-   - 4.2 over `core/src/judge*.rs` and `core/src/inspect.rs`.
+   - 4.2 over `core/src/judge*.rs` and `core/src/inspect.rs`. Watch the false hit:
+     `inspect.rs:105`–`107` pass `&mut w.clans.values()…` iterators to a helper and only read;
+     the pattern looks for `&mut World`, the world itself lent mutably, and the mutator calls,
+     not `&mut` on an iterator.
    - 4.3 over `www/**/*.js` except `www/main.js` and `www/pkg/` for `pkg/`; over
      `www/map/**/*.js` for a code line naming the identifier `sim` (skip lines that are
      comments: `//`, `/*`, ` *`).
