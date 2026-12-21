@@ -69,7 +69,7 @@ whole), never build or replay one (`World::new`, `World::replay`), and never cal
 `.order(`, `.run(` or `rng::rand(`. Lending an iterator over the world is reading it.
 
 **4.3 The page draws from the view model.** Only `www/main.js` names `pkg/`, the wasm. The map
-(`www/map/**`) never names `sim` in code, and imports only from `www/map/` and `www/assets/`. The
+(`www/map/**`) never names `sim` or `Sim` in code, and imports only from `www/map/` and `www/assets/`. The
 panels may still call the `Sim` for orders and per-selection queries, which a grep can't tell
 from a draw.
 
