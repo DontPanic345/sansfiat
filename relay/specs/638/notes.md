@@ -108,6 +108,6 @@ join-reason lookup includes that event as well as `ClanJoined`. Build-3 can read
 D4's gift check, remains in build-5.
 
 The foreground `engine/check.sh` run passed Rust, the five native/Wasm digest comparisons,
-the Node and atlas checks, and 31 of 32 Chrome scripts, including `won.mjs`. `art.mjs` found
+the Node and atlas checks, and 32 of 33 Chrome scripts, including `won.mjs`. `art.mjs` found
 that the new feed kind had no sound mapping. The manifest now gives `clanFreed` the existing
 clan-departure sound. `art.mjs` and `won.mjs` both pass after that manifest edit.
