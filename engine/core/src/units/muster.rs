@@ -65,7 +65,7 @@ pub fn givers(w: &World, civ: u32) -> Vec<u32> {
 /// The clans a unit raised at `civ`'s store on `store` comes from: its `givers` that go to that
 /// store's market, in their order.
 pub fn givers_at(w: &World, civ: u32, store: usize) -> Vec<u32> {
-    let market = settle::store_market(w, civ, store);
+    let market = settle::store(w, civ, store).and_then(|s| s.market);
     givers(w, civ).into_iter().filter(|id| market.is_some() && w.clans[id].market == market).collect()
 }
 
@@ -87,7 +87,7 @@ pub fn raise_store(w: &World, civ: u32, into: Option<u32>, at: Option<usize>) ->
 /// to give, their packs filled from it. `Err` says what is short.
 pub fn can_raise(w: &World, civ: u32, n: u32, store: usize) -> Result<Vec<u32>, String> {
     let from: Vec<u32> = givers_at(w, civ, store).into_iter().take(n as usize).collect();
-    let capital = w.civs.get(&civ).is_some_and(|c| c.capital == store);
+    let capital = settle::seat(w, civ, store).is_some_and(|s| s.settlement.is_none());
     if from.is_empty() {
         return Err(if capital {
             "no clan has a person to spare".to_string()
@@ -95,7 +95,7 @@ pub fn can_raise(w: &World, civ: u32, n: u32, store: usize) -> Result<Vec<u32>, 
             "no clan at that settlement's market has a person to spare".to_string()
         });
     }
-    if settle::store(w, civ, store).map_or(0.0, total) + EPS < pack_cap(from.len() as f64) {
+    if settle::store(w, civ, store).map_or(0.0, |s| total(&s.store)) + EPS < pack_cap(from.len() as f64) {
         return Err(if capital {
             "the store can't fill their packs".to_string()
         } else {
@@ -209,7 +209,7 @@ pub fn raise_scout_at_founding(w: &mut World, civ: u32) {
 /// Makes a scout of `k` people (already taken from their clans) at `civ`'s store on `capital`, its
 /// pack from that store. Returns its id.
 fn make_scout(w: &mut World, civ: u32, k: f64, capital: usize) -> u32 {
-    let pack = settle::store_mut(w, civ, capital).map(|s| take(s, pack_cap(k))).unwrap_or_default();
+    let pack = settle::store_mut(w, civ, capital).map(|s| take(&mut s.store, pack_cap(k))).unwrap_or_default();
     let mut actor = Actor::new(capital, k);
     actor.store = pack;
     let id = w.next_id;
@@ -310,7 +310,7 @@ pub fn raise(
         w.clans.get_mut(id).unwrap().people -= 1.0;
         w.note(*id, format!("gave a person to {name}'s warriors"));
     }
-    let pack = settle::store_mut(w, civ, store).map(|s| take(s, pack_cap(k))).unwrap_or_default();
+    let pack = settle::store_mut(w, civ, store).map(|s| take(&mut s.store, pack_cap(k))).unwrap_or_default();
     let id = join(w, civ, k, pack, fighter, into, store);
     arm(w, civ, store, id, k, fighter == Fighter::Warriors);
     if fighter == Fighter::Archers {
@@ -326,7 +326,7 @@ pub fn raise(
 /// of the store's obsidian while it lasts, and the obsidian is used up. The army's armed share is its
 /// armed people over all its people.
 fn arm(w: &mut World, civ: u32, store: usize, id: u32, k: f64, warriors: bool) {
-    let Some(s) = settle::store_mut(w, civ, store) else { return };
+    let Some(s) = settle::store_mut(w, civ, store).map(|a| &mut a.store) else { return };
     let mut armed = 0.0;
     for g in (0..N).filter(|&g| warriors && GOOD[g].uses == Use::Arms) {
         let more = (s[g] / ARMS.each).min(k - armed);

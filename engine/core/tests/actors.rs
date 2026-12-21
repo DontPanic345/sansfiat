@@ -198,16 +198,26 @@ fn meal_eats_the_store_then_kin_biggest_first_ties_to_the_lower_id() {
 
 #[test]
 fn carry_gives_each_carriers_load_and_pack() {
-    let of = |by| (Actor::carry(by).load, Actor::carry(by).pack);
+    let of = |by: Carrier| (by.base().load, by.base().pack);
     assert_eq!(of(Carrier::Clan), (2.0, 0.0));
     assert_eq!(of(Carrier::Warrior), (3.0, 5.0));
     assert_eq!(of(Carrier::Scout), (3.0, 36.0));
 }
 
 #[test]
+fn an_actor_carries_what_its_kind_carries() {
+    let clan = Actor::new(0, 4.0);
+    let warrior = Actor::new(0, 2.0);
+    let scout = Actor::new(0, 1.0);
+    assert_eq!(clan.carry(Carrier::Clan), CARRY.clan);
+    assert_eq!(warrior.carry(Carrier::Warrior), CARRY.warrior);
+    assert_eq!(scout.carry(Carrier::Scout), CARRY.scout);
+}
+
+#[test]
 fn carriers_walk_one_per_load_and_at_least_one() {
-    assert_eq!(carriers(4.0, Carrier::Clan), 2.0);
-    assert_eq!(carriers(0.5, Carrier::Clan), 1.0);
+    assert_eq!(carriers(4.0, Carrier::Clan.base().load), 2.0);
+    assert_eq!(carriers(0.5, Carrier::Clan.base().load), 1.0);
 }
 
 #[test]

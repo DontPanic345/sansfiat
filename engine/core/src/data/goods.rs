@@ -24,22 +24,26 @@ pub struct Good {
     /// Whether people eat it: only eaten goods feed, fill a pack and count in a store's food.
     pub eaten: bool,
     pub uses: Use,
+    /// Units of it a day of work at its source gives (`jobs::jobs`): 0 for a good with no source.
+    pub dig: f64,
 }
 
 const fn food(name: &'static str) -> Good {
-    Good { name, weight: 1.0, spoil: 0.1, eaten: true, uses: Use::Food }
+    Good { name, weight: 1.0, spoil: 0.1, eaten: true, uses: Use::Food, dig: 0.0 }
 }
 
 /// Salt and obsidian are light for what they do, and keep: a clan's carriers bring them to a festival
-/// at a fifth of food's weight, and a store loses none of either but by using it.
+/// at a fifth of food's weight, and a store loses none of either but by using it. A day of work at a
+/// source gives 0.25 of obsidian and 0.75 of salt: a pan gives three times a hill, so enough salt reaches a
+/// civ's store to pay an army abroad.
 pub const GOOD: [Good; 7] = [
     food("game"),
     food("grain"),
     food("fruit"),
     food("fish"),
     food("shellfish"),
-    Good { name: "salt", weight: 0.2, spoil: 0.0, eaten: false, uses: Use::Keeps },
-    Good { name: "obsidian", weight: 0.2, spoil: 0.0, eaten: false, uses: Use::Arms },
+    Good { name: "salt", weight: 0.2, spoil: 0.0, eaten: false, uses: Use::Keeps, dig: 0.75 },
+    Good { name: "obsidian", weight: 0.2, spoil: 0.0, eaten: false, uses: Use::Arms, dig: 0.25 },
 ];
 pub const N: usize = GOOD.len();
 /// The goods' names, in the table's order.
@@ -94,10 +98,6 @@ pub struct SourceRules {
     pub obsidian: usize,
     /// The share of its days a clan gives the gathering of a source it holds: a job in its split.
     pub share: f64,
-    /// Units of obsidian a day of work at its source gives.
-    pub a_day: f64,
-    /// Units of salt a day of work at a pan gives.
-    pub salt_a_day: f64,
     /// A clan gathers a source's good only while it holds less than this of it a person.
     pub hold: f64,
     /// What a clan reckons a unit of a source's good at, in food, when it weighs holding the tile.
@@ -107,9 +107,7 @@ pub struct SourceRules {
 /// Twelve salt pans and five obsidian hills on a small map: salt is common along the shore and obsidian
 /// rare, so most civs trade for obsidian or go without. A twentieth of a holder's days gives a clan of eight
 /// about 0.45 of obsidian a turn: the share a holder can give without starving more than the control (0.1 did).
-/// A pan gives three times that: enough salt reaches a civ's store to pay an army abroad.
-pub const SOURCE: SourceRules =
-    SourceRules { salt: 12, obsidian: 5, share: 0.05, a_day: 0.25, salt_a_day: 0.75, hold: 0.5, worth: 0.5 };
+pub const SOURCE: SourceRules = SourceRules { salt: 12, obsidian: 5, share: 0.05, hold: 0.5, worth: 0.5 };
 
 /// How salt keeps a store (`actors::spoil`).
 pub struct KeepingRules {
