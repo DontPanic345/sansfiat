@@ -1,0 +1,50 @@
+turn 280 (+0): civ 744 5.9%, civ 745 3.8%, civ 746 4.2%; leader civ 744
+turn 290 (+10): civ 744 8.3%, civ 745 3.6%, civ 746 8.0%; leader civ 744
+turn 300 (+20): civ 744 9.3%, civ 745 4.0%, civ 746 8.3%; leader civ 744
+turn 310 (+30): civ 744 10.0%, civ 745 3.8%, civ 746 8.6%; leader civ 744
+turn 320 (+40): civ 744 10.7%, civ 745 3.7%, civ 746 10.5%; leader civ 744
+turn 330 (+50): civ 744 10.5%, civ 745 3.7%, civ 746 10.6%; leader civ 744
+turn 340 (+60): civ 744 10.4%, civ 745 3.7%, civ 746 11.3%; leader civ 746
+turn 350 (+70): civ 744 10.4%, civ 745 3.7%, civ 746 13.7%; leader civ 746
+turn 360 (+80): civ 744 10.8%, civ 745 3.7%, civ 746 13.8%; leader civ 746
+turn 370 (+90): civ 744 10.8%, civ 745 3.7%, civ 746 14.2%; leader civ 746
+turn 380 (+100): civ 744 10.9%, civ 745 3.6%, civ 746 14.1%; leader civ 746
+led civ 746: Standing at +100 14.1% (rank 1) in the game, 7.2% (rank 2) with every civ on the AI, 6.8% (rank 2) idle led civ
+end (game / control / idle): goes on +100 rank 1 / goes on +100 rank 2 / goes on +100 rank 2
+land (game / control): 33 / 21 tiles claimed
+doubt (game / control): lead changes 1 / 0, spread +100 0.104 / 0.071, swings 0 / 0
+motion (game / control): clans changed 31 / 4, people 154.1 / 21.8, land tiles 41 / 29, clans left 0 / 0, claimed tiles taken 0 / 0
+fight (game / control): people fallen 0.00 / 0.00, tiles taken 0 / 0, armies surrendered 0 / 0
+fight by civ (game): 744: fallen 0.00 taken 0 surrendered 0; 745: fallen 0.00 taken 0 surrendered 0; 746: fallen 0.00 taken 0 surrendered 0
+fields (game / control): farming share at +200 - / -, field tiles at +200 - / -, store turns at a pack 0 / 0 of 100
+trade (game): army-turns fed at a foreign market 0 (food 0.0 of 0.0 needed), at its own 0, unit-turns trading 0; trades 27575, largest count share at +200 obsidian 0.0%, by worth obsidian 0.0%
+settling, led civ (game / control): settled at +100 8/40 clans (67/240 people) / 9/17 clans (75/123 people), at +200 - / -, settles 5 / 6, back to gathering 1 / 1; towns at +200 0 / 0, capital towns 0 / 0
+player orders: 74 (claim 13, forage 1, move 45, raise 8, route 1, setKeep 3, signpost 3), 74.00 per 100 turns; turns with none 62 of 100, longest run 9
+player lines: 27 refused, 172 noted
+  refused at turn 284: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,379,378]} (refused: a claim can only cover land)
+  refused at turn 284: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,378]} (refused: a claim must be joined to the capital or a settlement: (-11, 12) is not)
+  refused at turn 284: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,343,378]} (refused: a claim can only cover land)
+  refused at turn 289: {"type":"raise","n":1} (refused: the store can't fill their packs)
+  refused at turn 289: {"type":"raise","n":1} (refused: the store can't fill their packs)
+  refused at turn 303: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,342,378,211,210,209,208,181,180]} (refused: a claim can only cover land)
+  refused at turn 303: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,342,378,211]} (refused: a claim can only cover land)
+  refused at turn 303: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,342,378,181]} (refused: a claim can only cover land)
+  refused at turn 303: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,342,378,182]} (refused: a claim can only cover land)
+  refused at turn 303: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,382,383,418,419,420,455,494,534]} (refused: a claim can only cover land)
+  refused at turn 303: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,382]} (refused: a claim can only cover land)
+  refused at turn 303: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,341]} (refused: a claim can only cover land)
+  refused at turn 303: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,416]} (refused: a claim can only cover land)
+  refused at turn 303: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,456,455,454]} (refused: a claim can only cover land)
+  refused at turn 303: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,456,455,494,493]} (refused: a claim can only cover land)
+  refused at turn 303: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,456,455,494,495,534,533]} (refused: a claim can only cover land)
+  refused at turn 303: {"type":"claim","tiles":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,456,455,494,495,534,532]} (refused: a claim must be joined to the capital or a settlement: (-7, 12) is not)
+  refused at turn 309: {"type":"raise","n":1} (refused: the store can't fill their packs)
+  refused at turn 310: {"type":"raise","n":1} (refused: the store can't fill their packs)
+  refused at turn 311: {"type":"raise","n":1} (refused: the store can't fill their packs)
+  refused at turn 311: {"type":"raise","n":1} (refused: the store can't fill their packs)
+  refused at turn 324: {"type":"raise","n":1} (refused: the store can't fill their packs)
+  refused at turn 334: {"type":"signpost","tile":417} (refused: a civ keeps 3 signposts at a time: remove one first)
+  refused at turn 337: {"type":"raise","n":1} (refused: the store can't fill their packs)
+  refused at turn 362: {"type":"raise","n":1} (refused: the store can't fill their packs)
+  refused at turn 363: {"type":"raise","n":1} (refused: the store can't fill their packs)
+  refused at turn 374: {"type":"raise","n":1} (refused: the store can't fill their packs)
