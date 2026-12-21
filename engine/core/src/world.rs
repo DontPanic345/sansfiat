@@ -21,6 +21,7 @@ use crate::markets::{self, Market};
 use crate::orders::Order;
 use crate::over::{self, Over};
 use crate::pregame::{self, End};
+use crate::rng;
 use crate::stats;
 use crate::units::{self, Unit};
 
@@ -405,6 +406,14 @@ impl World {
             now.push(key);
         }
         self.candidates = now;
+    }
+
+    /// Takes `draws` rolls of the world's rng: the sweep's null perturbation, taken after the pick so
+    /// a run differs from its base by these draws alone. A save does not replay them.
+    pub fn roll(&mut self, draws: u32) {
+        for _ in 0..draws {
+            rng::rand(&mut self.rng);
+        }
     }
 
     /// Ends `turns` turns. At the pick it first watches (`ChooseCiv { civ: None }`, logged), so a

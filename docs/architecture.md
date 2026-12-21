@@ -53,3 +53,28 @@ piece builds the rest.
    and a brief that adds to a file over 600 lines names the file to split it into.
 5. Floating point goes through `libm`; randomness through `rng::rand`.
 6. Every number lives in `core/src/data/`.
+
+## 4. What may depend on what
+
+`engine/rules.sh` checks these four rules, and `engine/check.sh` runs it first. A breach prints
+`rule 4.N (<the rule's words>): <path>:<line>: <the line>` and fails the check.
+
+**4.1 `data/` depends on nothing.** A file in `core/src/data/` names nothing of the crate outside
+`data/`: no `crate::` path but `crate::data`, no `super::super`, no `super::` in `data/mod.rs`, and
+of other crates only `std`, `core` and `serde`.
+
+**4.2 The judge and `inspect` read the world and never change it.** `core/src/judge*.rs` and
+`core/src/inspect.rs` never lend the world mutably (`mut World`, `&mut w` or `&mut world` as a
+whole), never build or replay one (`World::new`, `World::replay`), and never call `.act(`,
+`.order(`, `.run(` or `rng::rand(`. Lending an iterator over the world is reading it.
+
+**4.3 The page draws from the view model.** Only `www/main.js` names `pkg/`, the wasm. The map
+(`www/map/**`) never names `sim` in code, and imports only from `www/map/` and `www/assets/`. The
+panels may still call the `Sim` for orders and per-selection queries, which a grep can't tell
+from a draw.
+
+**4.4 The CLI and the page are front ends over `core`.** The crates point one way: `core` names
+neither `sansfiat` nor `web`, and `cli` doesn't name `web`. Outside tests, a file in `cli/src/` or
+`web/src/` writes no world's state (no `&mut w.`, no assignment to `w.<field>`, no `get_mut`,
+`insert`, `remove`, `push`, `clear` or `*_mut` on one) and draws no rng (`rand(`, `rand_index(`,
+`rng::`): the world's rng is drawn by `core` alone, through `World::roll`.
