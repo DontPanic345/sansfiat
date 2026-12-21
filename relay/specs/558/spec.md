@@ -20,8 +20,8 @@ it goes first, before cargo.
   layers) names `sim`: it reads the model `model.js` builds from `Sim.view()`. Panels and
   screens may query `sim`'s read-only calls; only `screens/` sends `act`.
 - **4.4 The CLI and the page are front ends over `core`.** `core` names neither the CLI nor the
-  web crate (no `wasm_bindgen`, no `sansfiat`, no `std::process`/`println!` outside tests is
-  NOT checked: printing is not a dependency). Outside `#[cfg(test)]` code, `engine/cli/src` and
+  web crate (no `sansfiat` or `web` crate path, no `wasm_bindgen`).
+  Outside `#[cfg(test)]` code, `engine/cli/src` and
   `engine/web/src` never write a `World` field: no `world_mut`, no `.insert(`/`.remove(`/
   `get_mut(` on `w.`/`world.` fields, no assignment to `w.<field>`. They change the world only
   through `World::order`, `act` and the turn step. The build sets the exact patterns and
