@@ -1,0 +1,797 @@
+map	turns after pick	civ	army	home	destination	latest note
+small 2	20	455	468	(-11, 10)	(-13, 12)	defends clan 196: it can reach its home before the rival wins it
+small 2	20	455	472	(-13, 12)	-	holds its capital against rival army #542
+small 2	20	453	474	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	20	455	476	(-10, 11)	-	posted at (-10, 11), on the way to its nearest rival or its farthest clan
+small 2	20	454	482	(2, 2)	(3, 2)	fills its pack at its capital before it sets out
+small 2	20	455	483	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	20	453	491	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	20	455	492	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	20	453	499	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	20	453	514	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	20	453	518	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	20	454	520	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	20	454	533	(0, 2)	(3, 2)	its pack is low and the land here is bare: it marches home
+small 2	20	454	542	(-7, 6)	(-13, 12)	marches on Gold's capital at (-13, 12): it outweighs it
+small 2	40	455	468	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	40	455	472	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	40	453	474	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	40	455	476	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	40	455	483	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	40	453	491	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	40	455	492	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	40	453	499	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	40	453	514	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	40	453	518	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	40	454	520	(3, 2)	-	fills its pack at its capital before it sets out
+small 2	40	454	533	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	40	454	542	(2, 2)	(3, 2)	fills its pack at its capital before it sets out
+small 2	40	454	558	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	40	454	562	(3, 2)	-	hungry: it marches home
+small 2	60	455	468	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	60	455	472	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	60	453	474	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	60	455	476	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	60	455	483	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	60	453	491	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	60	455	492	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	60	453	499	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	60	453	514	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	60	453	518	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	60	454	520	(-1, 3)	(-4, 3)	marches to (-4, 3) to take a rival's land
+small 2	60	454	533	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	60	454	542	(3, 2)	-	hungry: it marches home
+small 2	60	454	558	(2, 2)	(3, 2)	fills its pack at its capital before it sets out
+small 2	60	454	562	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	80	455	468	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	80	455	472	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	80	453	474	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	80	455	476	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	80	455	483	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	80	453	491	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	80	455	492	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	80	453	499	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	80	453	514	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	80	453	518	(-7, -4)	-	stands at its post at (-7, -4)
+small 2	80	454	520	(3, 2)	-	fills its pack at its capital before it sets out
+small 2	80	454	533	(3, 2)	-	hungry: it marches home
+small 2	80	454	542	(3, 2)	-	hungry: it marches home
+small 2	80	454	558	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	80	454	562	(2, 2)	(3, 2)	fills its pack at its capital before it sets out
+small 2	100	455	468	(-13, 11)	(-13, 12)	fills its pack at its capital before it sets out
+small 2	100	455	472	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	100	453	474	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	100	455	476	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	100	455	483	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	100	453	491	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	100	455	492	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	100	454	520	(3, 2)	-	hungry: it marches home
+small 2	100	454	533	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	100	454	558	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	100	454	562	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	100	454	626	(2, 2)	(3, 2)	fills its pack at its capital before it sets out
+small 2	100	453	629	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	100	453	630	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	100	453	632	(-5, 0)	-	posted at (-5, 0), on the way to its nearest rival or its farthest clan
+small 2	120	455	468	(-13, 12)	-	hungry: it marches home
+small 2	120	455	472	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	120	453	474	(-5, 1)	(-6, 3)	defends clan 523: it can reach its home before the rival wins it
+small 2	120	455	476	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	120	455	483	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	120	453	491	(-5, 0)	-	posted at (-5, 0), on the way to its nearest rival or its farthest clan
+small 2	120	455	492	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	120	454	520	(2, 2)	(3, 2)	fills its pack at its capital before it sets out
+small 2	120	454	533	(2, 2)	(3, 2)	fills its pack at its capital before it sets out
+small 2	120	454	558	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	120	454	562	(3, 2)	-	hungry: it marches home
+small 2	120	453	629	(-5, 0)	-	posted at (-5, 0), on the way to its nearest rival or its farthest clan
+small 2	120	453	630	(-5, 0)	-	posted at (-5, 0), on the way to its nearest rival or its farthest clan
+small 2	120	453	632	(-5, 0)	-	posted at (-5, 0), on the way to its nearest rival or its farthest clan
+small 2	140	455	468	(-13, 12)	-	fills its pack at its capital before it sets out
+small 2	140	455	472	(-10, 11)	-	posted at (-10, 11), on the way to its nearest rival or its farthest clan
+small 2	140	453	474	(-5, 1)	(4, 1)	marches to free clan 154: its home can be held for both turns
+small 2	140	455	476	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	140	455	483	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	140	453	491	(-5, -1)	(-6, -2)	it no longer outweighs the capital: it pulls back
+small 2	140	455	492	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	140	454	520	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	140	454	533	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	140	454	558	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	140	454	562	(3, 2)	-	hungry: it marches home
+small 2	140	453	629	(-5, -1)	(-6, -2)	it no longer outweighs the capital: it pulls back
+small 2	140	453	630	(-5, -1)	(-6, -2)	it no longer outweighs the capital: it pulls back
+small 2	140	453	632	(-5, -1)	(-6, -2)	it no longer outweighs the capital: it pulls back
+small 2	140	454	651	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	160	455	468	(-10, 11)	-	posted at (-10, 11), on the way to its nearest rival or its farthest clan
+small 2	160	455	472	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	160	453	474	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	160	455	476	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	160	453	491	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	160	454	533	(3, 2)	-	fills its pack at its capital before it sets out
+small 2	160	454	558	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	160	454	562	(0, 2)	-	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	160	453	629	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	160	453	630	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	160	453	632	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	160	454	661	(3, 2)	-	hungry: it marches home
+small 2	160	454	662	(3, 2)	-	hungry: it marches home
+small 2	160	455	668	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	160	455	672	(-10, 11)	-	stands at its post at (-10, 11)
+small 2	180	455	468	(-7, 14)	-	stands at its post at (-7, 14)
+small 2	180	453	474	(-6, -2)	(-3, 0)	defends clan 648: it can reach its home before the rival wins it
+small 2	180	455	476	(-7, 14)	-	stands at its post at (-7, 14)
+small 2	180	453	491	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	180	454	533	(-1, 4)	-	fills its pack at its settlement at (-1, 4) before it sets out
+small 2	180	454	558	(-1, 4)	-	fills its pack at its settlement at (-1, 4) before it sets out
+small 2	180	453	629	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	180	453	630	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	180	453	632	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	180	454	661	(-1, 4)	-	fills its pack at its settlement at (-1, 4) before it sets out
+small 2	180	454	662	(-1, 4)	-	fills its pack at its settlement at (-1, 4) before it sets out
+small 2	180	455	709	(-7, 14)	-	stands at its post at (-7, 14)
+small 2	180	455	711	(-8, 14)	(-7, 14)	posted at (-7, 14), on the way to its nearest rival or its farthest clan
+small 2	180	455	713	(-10, 12)	(-7, 14)	posted at (-7, 14), on the way to its nearest rival or its farthest clan
+small 2	200	455	468	(-13, 13)	(-13, 12)	holds its capital against rival army #533
+small 2	200	453	474	(-6, -2)	-	hungry: it marches home
+small 2	200	455	476	(-7, 14)	-	stands at its post at (-7, 14)
+small 2	200	453	491	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	200	454	533	(-4, 4)	(-13, 12)	marches on Gold's capital at (-13, 12): it outweighs it
+small 2	200	454	558	(-4, 4)	(-13, 12)	marches on Gold's capital at (-13, 12): it outweighs it
+small 2	200	453	629	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	200	453	630	(-6, -2)	-	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	200	453	632	(-6, 4)	-	its pack is low: it forages at (-6, 4) before leaving again
+small 2	200	454	661	(-1, 4)	-	fills its pack at its settlement at (-1, 4) before it sets out
+small 2	200	455	709	(-7, 14)	-	stands at its post at (-7, 14)
+small 2	200	455	711	(-7, 14)	-	stands at its post at (-7, 14)
+small 2	200	454	715	(-1, 4)	-	fills its pack at its settlement at (-1, 4) before it sets out
+small 2	200	455	720	(-7, 14)	-	posted at (-7, 14), on the way to its nearest rival or its farthest clan
+small 2	200	454	724	(-1, 4)	-	fills its pack at its settlement at (-1, 4) before it sets out
+small 3	20	174	180	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	20	175	181	(6, -15)	(0, -14)	hungry: it marches home
+small 3	20	176	182	(-6, 4)	-	stands at its post at (-6, 4)
+small 3	20	174	183	(-13, 3)	-	guards its capital while other armies campaign
+small 3	20	176	185	(-3, 3)	-	guards its capital while other armies campaign
+small 3	20	175	189	(2, -13)	-	stands at its post at (2, -13)
+small 3	20	175	194	(2, -13)	-	stands at its post at (2, -13)
+small 3	20	174	196	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	20	175	205	(2, -13)	-	stands at its post at (2, -13)
+small 3	40	174	180	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	40	176	182	(-6, 4)	-	stands at its post at (-6, 4)
+small 3	40	174	183	(-13, 3)	-	guards its capital while other armies campaign
+small 3	40	176	185	(-3, 3)	-	guards its capital while other armies campaign
+small 3	40	175	189	(-2, -11)	-	stands at its post at (-2, -11)
+small 3	40	175	194	(-2, -11)	-	stands at its post at (-2, -11)
+small 3	40	174	196	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	40	175	205	(-2, -11)	-	stands at its post at (-2, -11)
+small 3	60	174	180	(-7, -2)	(-13, 3)	its pack is low and the land here is bare: it marches home
+small 3	60	176	182	(-6, 4)	-	stands at its post at (-6, 4)
+small 3	60	174	183	(-13, 3)	-	guards its capital while other armies campaign
+small 3	60	176	185	(-3, 3)	-	guards its capital while other armies campaign
+small 3	60	175	189	(2, -13)	-	stands at its post at (2, -13)
+small 3	60	175	194	(2, -13)	-	stands at its post at (2, -13)
+small 3	60	174	196	(-10, 11)	-	marches to win clan 79: 5.5 people, 1 turns away
+small 3	60	175	205	(2, -13)	-	stands at its post at (2, -13)
+small 3	60	175	247	(2, -13)	-	stands at its post at (2, -13)
+small 3	60	174	248	(-5, -4)	-	marches to free clan 42: its home can be held for both turns
+small 3	60	175	249	(2, -13)	-	stands at its post at (2, -13)
+small 3	60	174	250	(-12, 5)	-	posted at (-12, 5), on the way to its nearest rival or its farthest clan
+small 3	80	176	182	(-6, 4)	-	stands at its post at (-6, 4)
+small 3	80	174	183	(-13, 3)	-	guards its capital while other armies campaign
+small 3	80	176	185	(-3, 3)	-	guards its capital while other armies campaign
+small 3	80	175	194	(2, -13)	-	stands at its post at (2, -13)
+small 3	80	174	196	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	80	175	205	(2, -13)	-	stands at its post at (2, -13)
+small 3	80	174	248	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	80	174	257	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	80	175	258	(2, -13)	-	stands at its post at (2, -13)
+small 3	80	174	260	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	100	176	182	(-6, 4)	-	stands at its post at (-6, 4)
+small 3	100	174	183	(-13, 3)	-	guards its capital while other armies campaign
+small 3	100	176	185	(-3, 3)	-	guards its capital while other armies campaign
+small 3	100	175	194	(2, -13)	-	stands at its post at (2, -13)
+small 3	100	174	196	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	100	175	205	(2, -13)	-	stands at its post at (2, -13)
+small 3	100	174	248	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	100	174	257	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	100	175	258	(2, -13)	-	stands at its post at (2, -13)
+small 3	100	174	260	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	100	175	263	(2, -13)	-	stands at its post at (2, -13)
+small 3	120	176	182	(-6, 4)	-	stands at its post at (-6, 4)
+small 3	120	174	183	(-13, 3)	-	guards its capital while other armies campaign
+small 3	120	176	185	(-3, 3)	-	guards its capital while other armies campaign
+small 3	120	175	194	(-2, -6)	-	stands at its post at (-2, -6)
+small 3	120	174	196	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	120	175	205	(0, -9)	-	hungry: it marches home
+small 3	120	174	248	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	120	174	257	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	120	175	258	(-2, -6)	-	stands at its post at (-2, -6)
+small 3	120	174	260	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	120	175	263	(0, -9)	-	hungry: it marches home
+small 3	120	175	269	(-2, -6)	-	stands at its post at (-2, -6)
+small 3	140	176	182	(-6, 4)	-	stands at its post at (-6, 4)
+small 3	140	174	183	(-13, 3)	-	guards its capital while other armies campaign
+small 3	140	176	185	(-3, 3)	-	guards its capital while other armies campaign
+small 3	140	175	194	(-2, -6)	-	stands at its post at (-2, -6)
+small 3	140	174	196	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	140	174	248	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	140	174	257	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	140	174	260	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	140	175	275	(-2, -6)	-	stands at its post at (-2, -6)
+small 3	140	175	276	(-2, -6)	-	stands at its post at (-2, -6)
+small 3	140	175	277	(-2, -6)	-	stands at its post at (-2, -6)
+small 3	140	175	278	(2, -12)	(-2, -6)	posted at (-2, -6), on the way to its nearest rival or its farthest clan
+small 3	160	176	182	(-6, 4)	-	stands at its post at (-6, 4)
+small 3	160	174	183	(-13, 3)	-	guards its capital while other armies campaign
+small 3	160	176	185	(-3, 3)	-	guards its capital while other armies campaign
+small 3	160	175	194	(-2, -6)	-	stands at its post at (-2, -6)
+small 3	160	174	196	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	160	174	248	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	160	174	257	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	160	174	260	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	160	175	283	(-2, -6)	-	stands at its post at (-2, -6)
+small 3	160	175	284	(-2, -6)	-	stands at its post at (-2, -6)
+small 3	160	175	285	(-2, -6)	-	stands at its post at (-2, -6)
+small 3	160	175	286	(-1, -8)	(-2, -6)	posted at (-2, -6), on the way to its nearest rival or its farthest clan
+small 3	180	176	182	(-6, 4)	-	stands at its post at (-6, 4)
+small 3	180	174	183	(-13, 3)	-	guards its capital while other armies campaign
+small 3	180	176	185	(-3, 3)	-	guards its capital while other armies campaign
+small 3	180	175	194	(-2, -6)	-	stands at its post at (-2, -6)
+small 3	180	174	196	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	180	174	248	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	180	174	257	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	180	174	260	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	180	175	291	(0, -9)	-	hungry: it marches home
+small 3	180	175	292	(-2, -6)	-	stands at its post at (-2, -6)
+small 3	180	175	293	(-1, -8)	(-2, -6)	posted at (-2, -6), on the way to its nearest rival or its farthest clan
+small 3	180	175	294	(2, -12)	(-2, -6)	posted at (-2, -6), on the way to its nearest rival or its farthest clan
+small 3	200	176	182	(-6, 4)	-	stands at its post at (-6, 4)
+small 3	200	174	183	(-13, 3)	-	guards its capital while other armies campaign
+small 3	200	176	185	(-3, 3)	-	guards its capital while other armies campaign
+small 3	200	175	194	(-2, -6)	-	stands at its post at (-2, -6)
+small 3	200	174	196	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	200	174	248	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	200	174	257	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	200	174	260	(-12, 5)	-	stands at its post at (-12, 5)
+small 3	200	175	300	(-2, -6)	-	stands at its post at (-2, -6)
+small 6	20	410	417	(2, -1)	-	guards its capital while other armies campaign
+small 6	20	411	418	(13, -4)	-	guards its capital while other armies campaign
+small 6	20	412	419	(-14, 8)	(-14, 7)	hungry: it marches home
+small 6	20	410	422	(2, -1)	-	fills its pack at its capital before it sets out
+small 6	20	411	423	(7, 2)	-	secures clan 476: one turn alone on its home wins it
+small 6	20	412	424	(-15, 10)	-	posted at (-15, 10), on the way to its nearest rival or its farthest clan
+small 6	20	412	427	(-15, 10)	-	stands at its post at (-15, 10)
+small 6	20	412	428	(-15, 10)	-	stands at its post at (-15, 10)
+small 6	20	410	437	(-3, 2)	-	marches to win clan 316: 4.8 people, 1 turns away
+small 6	20	411	438	(10, -1)	-	stands at its post at (10, -1)
+small 6	20	410	445	(3, 1)	-	stands at its post at (3, 1)
+small 6	20	411	446	(10, -1)	-	stands at its post at (10, -1)
+small 6	20	410	449	(3, 1)	-	stands at its post at (3, 1)
+small 6	20	411	450	(10, -1)	-	stands at its post at (10, -1)
+small 6	20	412	467	(-15, 10)	-	stands at its post at (-15, 10)
+small 6	40	410	417	(2, -1)	-	guards its capital while other armies campaign
+small 6	40	411	418	(13, -4)	-	guards its capital while other armies campaign
+small 6	40	412	419	(-11, 8)	(-11, 0)	marches to win clan 253: 7.7 people, 12 turns away
+small 6	40	410	422	(5, 3)	-	its pack is low: it forages at (5, 3) before leaving again
+small 6	40	411	423	(6, 3)	-	stands at its post at (6, 3)
+small 6	40	412	424	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	40	412	427	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	40	412	428	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	40	411	438	(6, 3)	-	stands at its post at (6, 3)
+small 6	40	410	445	(3, 1)	-	posted at (3, 1), on the way to its nearest rival or its farthest clan
+small 6	40	411	446	(6, 3)	-	its pack is low and the land here is bare: it marches home
+small 6	40	410	449	(3, 1)	-	posted at (3, 1), on the way to its nearest rival or its farthest clan
+small 6	40	412	467	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	40	410	512	(3, 1)	-	posted at (3, 1), on the way to its nearest rival or its farthest clan
+small 6	40	411	513	(6, 3)	-	stands at its post at (6, 3)
+small 6	60	410	417	(2, -1)	-	guards its capital while other armies campaign
+small 6	60	411	418	(13, -4)	-	guards its capital while other armies campaign
+small 6	60	412	419	(-11, 8)	(-6, 0)	marches to (-6, 0) to take a rival's land
+small 6	60	410	422	(-5, 4)	-	posted at (-5, 4), on the way to its nearest rival or its farthest clan
+small 6	60	411	423	(5, 1)	-	stands at its post at (5, 1)
+small 6	60	412	424	(-4, 10)	-	marches to win clan 322: 8.6 people, 1 turns away
+small 6	60	412	427	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	60	412	428	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	60	411	438	(5, 1)	-	stands at its post at (5, 1)
+small 6	60	410	445	(2, -1)	-	hungry: it marches home
+small 6	60	410	449	(-7, 6)	-	secures clan 511: one turn alone on its home wins it
+small 6	60	412	467	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	60	410	512	(-5, 4)	-	posted at (-5, 4), on the way to its nearest rival or its farthest clan
+small 6	60	411	513	(5, 1)	-	stands at its post at (5, 1)
+small 6	80	410	417	(2, -1)	-	guards its capital while other armies campaign
+small 6	80	411	418	(13, -4)	-	guards its capital while other armies campaign
+small 6	80	412	419	(-11, 8)	(-7, 4)	marches to (-7, 4) to take a rival's land
+small 6	80	410	422	(-4, 4)	-	it no longer outweighs the capital: it pulls back
+small 6	80	411	423	(5, 1)	-	stands at its post at (5, 1)
+small 6	80	412	427	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	80	412	428	(-12, 8)	-	posted at (-12, 8), on the way to its nearest rival or its farthest clan
+small 6	80	411	438	(5, 1)	-	stands at its post at (5, 1)
+small 6	80	410	445	(-7, 7)	(2, -1)	it no longer outweighs the capital: it pulls back
+small 6	80	410	449	(-4, 9)	(-4, 4)	hungry: it marches home
+small 6	80	412	467	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	80	411	513	(5, 1)	-	stands at its post at (5, 1)
+small 6	80	412	549	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	80	411	562	(5, 1)	-	stands at its post at (5, 1)
+small 6	80	410	569	(-6, 5)	(-7, 6)	posted at (-7, 6), on the way to its nearest rival or its farthest clan
+small 6	100	410	417	(2, -1)	-	guards its capital while other armies campaign
+small 6	100	411	418	(13, -4)	-	guards its capital while other armies campaign
+small 6	100	412	419	(-14, 7)	-	hungry: it marches home
+small 6	100	410	422	(-4, 4)	-	hungry: it marches home
+small 6	100	411	423	(5, 1)	-	stands at its post at (5, 1)
+small 6	100	412	427	(-11, 8)	(-9, 7)	marches to (-9, 7) to take a rival's land
+small 6	100	412	428	(-12, 8)	-	posted at (-12, 8), on the way to its nearest rival or its farthest clan
+small 6	100	411	438	(5, 1)	-	stands at its post at (5, 1)
+small 6	100	410	445	(-4, 4)	-	it no longer outweighs the capital: it pulls back
+small 6	100	410	449	(-7, 6)	-	posted at (-7, 6), on the way to its nearest rival or its farthest clan
+small 6	100	412	467	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	100	411	513	(5, 1)	-	stands at its post at (5, 1)
+small 6	100	412	549	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	100	410	569	(-7, 6)	-	posted at (-7, 6), on the way to its nearest rival or its farthest clan
+small 6	120	410	417	(2, -1)	-	guards its capital while other armies campaign
+small 6	120	411	418	(13, -4)	-	guards its capital while other armies campaign
+small 6	120	412	419	(-11, 8)	(-9, 4)	marches to (-9, 4) to take a rival's land
+small 6	120	410	422	(-7, 6)	-	posted at (-7, 6), on the way to its nearest rival or its farthest clan
+small 6	120	411	423	(5, 1)	-	stands at its post at (5, 1)
+small 6	120	412	427	(-11, 8)	(-9, 4)	marches to (-9, 4) to take a rival's land
+small 6	120	412	428	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	120	411	438	(5, 1)	-	stands at its post at (5, 1)
+small 6	120	410	445	(-7, 6)	-	posted at (-7, 6), on the way to its nearest rival or its farthest clan
+small 6	120	410	449	(-7, 6)	-	posted at (-7, 6), on the way to its nearest rival or its farthest clan
+small 6	120	412	467	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	120	411	513	(5, 1)	-	stands at its post at (5, 1)
+small 6	120	412	549	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	120	410	569	(-7, 6)	-	posted at (-7, 6), on the way to its nearest rival or its farthest clan
+small 6	120	411	608	(5, 1)	-	stands at its post at (5, 1)
+small 6	140	410	417	(2, -1)	-	guards its capital while other armies campaign
+small 6	140	411	418	(13, -4)	-	guards its capital while other armies campaign
+small 6	140	412	419	(-11, 8)	(-9, 4)	marches to (-9, 4) to take a rival's land
+small 6	140	410	422	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	140	411	423	(5, 1)	-	stands at its post at (5, 1)
+small 6	140	412	427	(-14, 7)	-	fills its pack at its capital before it sets out
+small 6	140	412	428	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	140	411	438	(5, 1)	-	stands at its post at (5, 1)
+small 6	140	410	445	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	140	410	449	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	140	412	467	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	140	411	513	(5, 1)	-	stands at its post at (5, 1)
+small 6	140	412	549	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	140	410	569	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	140	411	614	(9, 0)	(5, 1)	posted at (5, 1), on the way to its nearest rival or its farthest clan
+small 6	160	410	417	(2, -1)	-	guards its capital while other armies campaign
+small 6	160	411	418	(13, -4)	-	guards its capital while other armies campaign
+small 6	160	412	419	(-11, 8)	(-9, 4)	marches to (-9, 4) to take a rival's land
+small 6	160	410	422	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	160	411	423	(5, 1)	-	stands at its post at (5, 1)
+small 6	160	412	427	(-14, 7)	-	fills its pack at its capital before it sets out
+small 6	160	412	428	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	160	411	438	(5, 1)	-	stands at its post at (5, 1)
+small 6	160	410	445	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	160	410	449	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	160	412	467	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	160	411	513	(5, 1)	-	stands at its post at (5, 1)
+small 6	160	412	549	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	160	410	569	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	160	411	617	(5, 1)	-	stands at its post at (5, 1)
+small 6	180	410	417	(2, -1)	-	guards its capital while other armies campaign
+small 6	180	411	418	(13, -4)	-	guards its capital while other armies campaign
+small 6	180	412	419	(-11, 8)	(-9, 4)	marches to (-9, 4) to take a rival's land
+small 6	180	410	422	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	180	411	423	(5, 1)	-	stands at its post at (5, 1)
+small 6	180	412	427	(-14, 7)	-	fills its pack at its capital before it sets out
+small 6	180	412	428	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	180	411	438	(5, 1)	-	stands at its post at (5, 1)
+small 6	180	410	445	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	180	410	449	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	180	412	467	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	180	411	513	(5, 1)	-	stands at its post at (5, 1)
+small 6	180	412	549	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	180	410	569	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	180	411	619	(5, 1)	-	stands at its post at (5, 1)
+small 6	200	410	417	(2, -1)	-	guards its capital while other armies campaign
+small 6	200	411	418	(13, -4)	-	guards its capital while other armies campaign
+small 6	200	412	419	(-11, 8)	(-9, 4)	marches to (-9, 4) to take a rival's land
+small 6	200	410	422	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	200	411	423	(5, 1)	-	stands at its post at (5, 1)
+small 6	200	412	427	(-14, 7)	-	fills its pack at its capital before it sets out
+small 6	200	412	428	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	200	411	438	(5, 1)	-	stands at its post at (5, 1)
+small 6	200	410	445	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	200	410	449	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	200	412	467	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	200	411	513	(5, 1)	-	stands at its post at (5, 1)
+small 6	200	412	549	(-12, 8)	-	stands at its post at (-12, 8)
+small 6	200	410	569	(-7, 6)	-	stands at its post at (-7, 6)
+small 6	200	411	620	(5, 1)	-	stands at its post at (5, 1)
+small 9	20	347	356	(1, 7)	-	its pack is low: it forages at (1, 7) before leaving again
+small 9	20	348	357	(3, -14)	(-6, 7)	marches to (-6, 7) to take a rival's land
+small 9	20	347	362	(-2, 10)	-	its pack is low: it forages at (-2, 10) before leaving again
+small 9	20	348	363	(2, -14)	-	stands at its post at (2, -14)
+small 9	20	347	366	(4, 5)	-	posted at (4, 5), on the way to its nearest rival or its farthest clan
+small 9	20	348	367	(2, -14)	-	stands at its post at (2, -14)
+small 9	20	347	371	(7, 2)	-	fills its pack at its capital before it sets out
+small 9	20	348	372	(2, -14)	-	stands at its post at (2, -14)
+small 9	20	348	382	(2, -14)	-	stands at its post at (2, -14)
+small 9	20	349	392	(-8, 9)	(-6, 10)	hungry: it marches home
+small 9	20	347	423	(4, 5)	-	posted at (4, 5), on the way to its nearest rival or its farthest clan
+small 9	20	349	429	(-5, 8)	(-5, 3)	marches to win clan 276: 12.3 people, 3 turns away
+small 9	20	349	440	(-5, 9)	(-1, 2)	marches to win clan 114: 13.4 people, 5 turns away
+small 9	40	348	357	(2, -14)	(-1, -14)	hungry: it marches home
+small 9	40	347	362	(7, 2)	-	hungry: it marches home
+small 9	40	348	363	(2, -14)	-	stands at its post at (2, -14)
+small 9	40	347	366	(3, 6)	(-6, 5)	marches to free clan 32: its home can be held for both turns
+small 9	40	348	367	(2, -14)	-	stands at its post at (2, -14)
+small 9	40	347	371	(3, 6)	(0, 1)	marches to free clan 114: its home can be held for both turns
+small 9	40	348	372	(2, -14)	-	stands at its post at (2, -14)
+small 9	40	348	382	(2, -14)	-	stands at its post at (2, -14)
+small 9	40	347	423	(3, 6)	(-6, 11)	marches to free clan 80: its home can be held for both turns
+small 9	40	347	445	(7, 2)	-	fills its pack at its capital before it sets out
+small 9	40	349	468	(-6, 4)	-	its pack is low: it forages at (-6, 4) before leaving again
+small 9	40	349	479	(-5, 7)	(1, 0)	marches to win clan 111: 16.3 people, 4 turns away
+small 9	60	348	357	(3, -14)	(0, 1)	marches to (0, 1) to take a rival's land
+small 9	60	348	363	(2, -14)	-	stands at its post at (2, -14)
+small 9	60	348	367	(2, -14)	-	stands at its post at (2, -14)
+small 9	60	347	371	(-6, 11)	-	marches to take back clan 80: a rival won it and its home can be held
+small 9	60	348	372	(2, -14)	-	stands at its post at (2, -14)
+small 9	60	348	382	(2, -14)	-	stands at its post at (2, -14)
+small 9	60	347	445	(0, 8)	(-4, 11)	marches to take back clan 134: a rival won it and its home can be held
+small 9	60	349	479	(1, 0)	(0, 1)	defends clan 175: it can reach its home before the rival wins it
+small 9	60	349	498	(-6, 5)	(-9, 8)	marches to win clan 40: 8.0 people, 3 turns away
+small 9	60	347	514	(3, 6)	(-3, 10)	posted at (-3, 10), on the way to its nearest rival or its farthest clan
+small 9	60	349	515	(-4, 10)	(-6, 10)	holds its capital against rival army #371
+small 9	60	347	516	(7, 2)	-	fills its pack at its capital before it sets out
+small 9	60	349	519	(-4, 0)	-	marches to win clan 188: 7.7 people, 1 turns away
+small 9	60	347	520	(7, 2)	-	fills its pack at its capital before it sets out
+small 9	60	349	521	(-9, 7)	-	forages at (-9, 7) before continuing to clan 124
+small 9	80	348	357	(3, -14)	(0, 1)	marches to (0, 1) to take a rival's land
+small 9	80	348	363	(2, -14)	-	stands at its post at (2, -14)
+small 9	80	348	367	(2, -14)	-	stands at its post at (2, -14)
+small 9	80	347	371	(0, 8)	-	fills its pack at its settlement at (0, 8) before it sets out
+small 9	80	348	372	(2, -14)	-	stands at its post at (2, -14)
+small 9	80	348	382	(2, -14)	-	stands at its post at (2, -14)
+small 9	80	347	445	(0, 8)	-	fills its pack at its settlement at (0, 8) before it sets out
+small 9	80	349	479	(-6, 10)	-	hungry: it marches home
+small 9	80	347	514	(3, 6)	(-2, 10)	posted at (-2, 10), on the way to its nearest rival or its farthest clan
+small 9	80	347	516	(7, 2)	-	fills its pack at its capital before it sets out
+small 9	80	347	520	(7, 2)	-	fills its pack at its capital before it sets out
+small 9	80	349	546	(-9, 6)	-	its pack is low: it forages at (-9, 6) before leaving again
+small 9	80	349	549	(-4, 4)	-	posted at (-4, 4), on the way to its nearest rival or its farthest clan
+small 9	80	349	551	(-4, 4)	-	posted at (-4, 4), on the way to its nearest rival or its farthest clan
+small 9	100	348	357	(2, -14)	(-1, -14)	hungry: it marches home
+small 9	100	348	363	(2, -14)	-	stands at its post at (2, -14)
+small 9	100	348	367	(2, -14)	-	stands at its post at (2, -14)
+small 9	100	347	371	(-5, 7)	-	its pack is low: it forages at (-5, 7) before leaving again
+small 9	100	348	372	(2, -14)	-	stands at its post at (2, -14)
+small 9	100	348	382	(2, -14)	-	stands at its post at (2, -14)
+small 9	100	347	445	(7, 2)	(3, 6)	posted at (3, 6), on the way to its nearest rival or its farthest clan
+small 9	100	347	514	(3, 6)	-	stands at its post at (3, 6)
+small 9	100	347	516	(3, 6)	-	stands at its post at (3, 6)
+small 9	100	347	520	(3, 6)	-	stands at its post at (3, 6)
+small 9	120	348	357	(6, -13)	(12, -7)	marches to (12, -7) to take a rival's land
+small 9	120	348	363	(2, -14)	-	stands at its post at (2, -14)
+small 9	120	348	367	(2, -14)	-	stands at its post at (2, -14)
+small 9	120	347	371	(-5, 6)	(0, 8)	hungry: it marches home
+small 9	120	348	372	(2, -14)	-	stands at its post at (2, -14)
+small 9	120	348	382	(2, -14)	-	stands at its post at (2, -14)
+small 9	120	347	445	(7, 2)	(12, -7)	defends clan 438: it can reach its home before the rival wins it
+small 9	120	347	514	(0, 8)	-	hungry: it marches home
+small 9	120	347	516	(3, 6)	-	stands at its post at (3, 6)
+small 9	120	347	520	(3, 6)	-	stands at its post at (3, 6)
+small 9	140	348	357	(-1, -14)	-	fills its pack at its capital before it sets out
+small 9	140	348	363	(2, -14)	-	stands at its post at (2, -14)
+small 9	140	348	367	(2, -14)	-	stands at its post at (2, -14)
+small 9	140	348	372	(2, -14)	-	stands at its post at (2, -14)
+small 9	140	348	382	(2, -14)	-	stands at its post at (2, -14)
+small 9	140	347	445	(-3, 9)	(-5, 5)	defends clan 396: it can reach its home before the rival wins it
+small 9	140	347	516	(3, 6)	-	stands at its post at (3, 6)
+small 9	140	347	520	(3, 6)	-	stands at its post at (3, 6)
+small 9	140	347	605	(3, 6)	-	stands at its post at (3, 6)
+small 9	140	347	607	(3, 6)	-	stands at its post at (3, 6)
+small 9	160	348	357	(-1, -14)	-	fills its pack at its capital before it sets out
+small 9	160	348	363	(2, -14)	-	stands at its post at (2, -14)
+small 9	160	348	367	(2, -14)	-	stands at its post at (2, -14)
+small 9	160	348	372	(2, -14)	-	stands at its post at (2, -14)
+small 9	160	348	382	(2, -14)	-	stands at its post at (2, -14)
+small 9	160	347	445	(-3, 9)	(-5, 5)	defends clan 267: it can reach its home before the rival wins it
+small 9	160	347	516	(3, 6)	-	stands at its post at (3, 6)
+small 9	160	347	520	(3, 6)	-	stands at its post at (3, 6)
+small 9	160	347	605	(3, 6)	-	stands at its post at (3, 6)
+small 9	160	347	607	(3, 6)	-	stands at its post at (3, 6)
+small 9	180	348	357	(-1, -14)	-	fills its pack at its capital before it sets out
+small 9	180	348	363	(2, -14)	-	stands at its post at (2, -14)
+small 9	180	348	367	(2, -14)	-	stands at its post at (2, -14)
+small 9	180	348	372	(2, -14)	-	stands at its post at (2, -14)
+small 9	180	348	382	(2, -14)	-	stands at its post at (2, -14)
+small 9	180	347	445	(-3, 9)	(-5, 5)	defends clan 260: it can reach its home before the rival wins it
+small 9	180	347	516	(3, 6)	-	stands at its post at (3, 6)
+small 9	180	347	520	(3, 6)	-	stands at its post at (3, 6)
+small 9	180	347	605	(3, 6)	-	stands at its post at (3, 6)
+small 9	180	347	607	(3, 6)	-	stands at its post at (3, 6)
+small 9	200	348	357	(-1, -14)	-	fills its pack at its capital before it sets out
+small 9	200	348	363	(2, -14)	-	stands at its post at (2, -14)
+small 9	200	348	367	(2, -14)	-	stands at its post at (2, -14)
+small 9	200	348	372	(2, -14)	-	stands at its post at (2, -14)
+small 9	200	348	382	(2, -14)	-	stands at its post at (2, -14)
+small 9	200	347	445	(-3, 9)	(-5, 5)	defends clan 260: it can reach its home before the rival wins it
+small 9	200	347	516	(3, 6)	-	posted at (3, 6), on the way to its nearest rival or its farthest clan
+small 9	200	347	520	(3, 6)	-	stands at its post at (3, 6)
+small 9	200	347	605	(3, 6)	-	stands at its post at (3, 6)
+small 9	200	347	607	(3, 6)	-	stands at its post at (3, 6)
+medium 8	20	744	755	(9, 10)	(-14, 15)	marches to free clan 109: its home can be held for both turns
+medium 8	20	744	765	(8, 10)	(5, 11)	posted at (5, 11), on the way to its nearest rival or its farthest clan
+medium 8	20	744	771	(8, 8)	-	hungry: it marches home
+medium 8	20	746	798	(-14, 17)	-	stands at its post at (-14, 17)
+medium 8	20	744	810	(0, 17)	-	its pack is low: it forages at (0, 17) before leaving again
+medium 8	20	744	811	(5, 15)	-	forages at (5, 15) before continuing to clan 778
+medium 8	40	744	755	(6, 15)	-	forages at (6, 15) before continuing to clan 778
+medium 8	40	744	765	(5, 11)	-	stands at its post at (5, 11)
+medium 8	40	744	771	(5, 11)	-	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	40	744	810	(8, 10)	(-12, 14)	marches to free clan 468: its home can be held for both turns
+medium 8	40	744	811	(5, 11)	-	stands at its post at (5, 11)
+medium 8	60	744	755	(9, 11)	(8, 8)	hungry: it marches home
+medium 8	60	744	765	(5, 11)	-	stands at its post at (5, 11)
+medium 8	60	744	771	(5, 11)	-	stands at its post at (5, 11)
+medium 8	60	744	810	(5, 11)	-	stands at its post at (5, 11)
+medium 8	60	744	811	(5, 11)	-	stands at its post at (5, 11)
+medium 8	80	744	755	(13, 7)	-	hungry: it marches home
+medium 8	80	744	765	(13, 7)	-	hungry: it marches home
+medium 8	80	744	771	(5, 11)	-	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	80	744	810	(5, 11)	-	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	80	744	811	(11, 7)	(4, 5)	marches to win clan 495: 7.5 people, 4 turns away
+medium 8	100	744	755	(4, 3)	(6, 1)	marches to win clan 332: 7.2 people, 2 turns away
+medium 8	100	744	765	(5, 11)	-	stands at its post at (5, 11)
+medium 8	100	744	771	(5, 11)	-	stands at its post at (5, 11)
+medium 8	100	744	810	(5, 11)	-	stands at its post at (5, 11)
+medium 8	100	744	900	(5, 11)	-	stands at its post at (5, 11)
+medium 8	120	744	755	(13, 7)	-	hungry: it marches home
+medium 8	120	744	765	(5, 11)	-	stands at its post at (5, 11)
+medium 8	120	744	771	(5, 11)	-	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	120	744	810	(5, 11)	-	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	120	744	900	(5, 11)	-	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	140	744	755	(4, 3)	(6, 1)	marches to win clan 332: 7.2 people, 2 turns away
+medium 8	140	744	765	(5, 11)	-	stands at its post at (5, 11)
+medium 8	140	744	771	(5, 11)	-	stands at its post at (5, 11)
+medium 8	140	744	810	(5, 11)	-	stands at its post at (5, 11)
+medium 8	140	744	900	(5, 11)	-	stands at its post at (5, 11)
+medium 8	140	746	920	(-14, 17)	-	posted at (-14, 17), on the way to its nearest rival or its farthest clan
+medium 8	160	744	755	(13, 7)	-	hungry: it marches home
+medium 8	160	744	765	(5, 11)	-	stands at its post at (5, 11)
+medium 8	160	744	771	(5, 11)	-	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	160	744	810	(5, 11)	-	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	160	744	900	(5, 11)	-	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	160	746	920	(-14, 17)	-	stands at its post at (-14, 17)
+medium 8	160	746	928	(-14, 17)	-	stands at its post at (-14, 17)
+medium 8	160	746	929	(-14, 17)	-	stands at its post at (-14, 17)
+medium 8	160	746	932	(-14, 17)	-	posted at (-14, 17), on the way to its nearest rival or its farthest clan
+medium 8	160	746	934	(-15, 15)	(-18, 14)	marches to win clan 544: 21.9 people, 7 turns away
+medium 8	180	744	755	(10, 5)	(13, 7)	fills its pack at its settlement at (13, 7) before it sets out
+medium 8	180	744	765	(5, 11)	-	stands at its post at (5, 11)
+medium 8	180	744	771	(5, 11)	-	stands at its post at (5, 11)
+medium 8	180	744	810	(5, 11)	-	stands at its post at (5, 11)
+medium 8	180	744	900	(5, 11)	-	stands at its post at (5, 11)
+medium 8	180	746	920	(-14, 17)	-	stands at its post at (-14, 17)
+medium 8	180	746	928	(-14, 17)	-	stands at its post at (-14, 17)
+medium 8	180	746	929	(-14, 17)	-	stands at its post at (-14, 17)
+medium 8	180	746	932	(-14, 17)	-	stands at its post at (-14, 17)
+medium 8	180	746	934	(-14, 17)	-	stands at its post at (-14, 17)
+medium 8	200	744	755	(4, 5)	(13, 7)	hungry: it marches home
+medium 8	200	744	765	(5, 11)	-	stands at its post at (5, 11)
+medium 8	200	744	771	(5, 11)	-	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	200	744	810	(5, 11)	-	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	200	744	900	(5, 11)	-	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	200	746	920	(-14, 17)	-	stands at its post at (-14, 17)
+medium 8	200	746	928	(-14, 17)	-	stands at its post at (-14, 17)
+medium 8	200	746	929	(-14, 17)	-	stands at its post at (-14, 17)
+medium 8	200	746	932	(-13, 14)	(-18, 14)	marches to win clan 544: 23.3 people, 7 turns away
+medium 8	200	746	934	(-14, 17)	-	stands at its post at (-14, 17)
+medium 9	20	590	601	(15, -9)	(7, -10)	marches to win clan 147: 6.8 people, 33 turns away
+medium 9	20	591	602	(-20, 10)	(-9, 6)	marches to (-9, 6) to take a rival's land
+medium 9	20	592	603	(-11, -1)	(-10, -3)	marches to win clan 361: 6.6 people, 2 turns away
+medium 9	20	590	607	(17, -10)	-	stands at its post at (17, -10)
+medium 9	20	590	611	(17, -10)	-	stands at its post at (17, -10)
+medium 9	20	591	612	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	20	590	621	(17, -10)	-	stands at its post at (17, -10)
+medium 9	20	591	622	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	20	592	623	(-2, -1)	(-9, 6)	posted at (-9, 6), on the way to its nearest rival or its farthest clan
+medium 9	20	590	627	(17, -10)	-	stands at its post at (17, -10)
+medium 9	20	591	628	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	20	592	629	(-9, 6)	-	stands at its post at (-9, 6)
+medium 9	20	591	649	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	20	592	654	(0, -7)	-	marches to win clan 384: 7.2 people, 1 turns away
+medium 9	20	592	663	(-6, 5)	-	hungry: it marches home
+medium 9	40	590	601	(17, -11)	-	stands at its post at (17, -11)
+medium 9	40	591	602	(-21, 22)	(-22, 15)	hungry: it marches home
+medium 9	40	592	603	(-4, 2)	(9, -3)	marches to free clan 119: its home can be held for both turns
+medium 9	40	590	607	(17, -11)	-	stands at its post at (17, -11)
+medium 9	40	590	611	(17, -11)	-	posted at (17, -11), on the way to its nearest rival or its farthest clan
+medium 9	40	591	612	(-13, 20)	(-21, 22)	its pack is low and the land here is bare: it marches home
+medium 9	40	591	622	(-18, 17)	(-12, 14)	marches to win clan 484: 6.7 people, 3 turns away
+medium 9	40	592	623	(-6, 5)	-	hungry: it marches home
+medium 9	40	591	628	(-22, 15)	-	hungry: it marches home
+medium 9	40	591	649	(-22, 15)	-	hungry: it marches home
+medium 9	40	592	663	(-9, 6)	-	stands at its post at (-9, 6)
+medium 9	60	590	601	(17, -10)	-	stands at its post at (17, -10)
+medium 9	60	592	603	(-6, 5)	-	fills its pack at its capital before it sets out
+medium 9	60	590	607	(17, -10)	-	stands at its post at (17, -10)
+medium 9	60	590	611	(17, -10)	-	stands at its post at (17, -10)
+medium 9	60	591	622	(-20, 10)	(-22, 15)	its pack is low and the land here is bare: it marches home
+medium 9	60	592	623	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	60	591	628	(-17, 10)	(-22, 15)	hungry: it marches home
+medium 9	60	591	649	(-18, 22)	-	its pack is low: it forages at (-18, 22) before leaving again
+medium 9	60	591	856	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	60	591	859	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	60	592	866	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	60	592	872	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	80	590	601	(17, -10)	-	stands at its post at (17, -10)
+medium 9	80	592	603	(-6, 5)	-	fills its pack at its capital before it sets out
+medium 9	80	590	607	(17, -10)	-	stands at its post at (17, -10)
+medium 9	80	590	611	(17, -10)	-	stands at its post at (17, -10)
+medium 9	80	591	622	(-22, 12)	(-8, 3)	marches to (-8, 3) to take a rival's land
+medium 9	80	591	649	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	80	591	856	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	80	591	859	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	80	591	902	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	80	592	944	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	80	592	948	(-9, 5)	-	posted at (-9, 5), on the way to its nearest rival or its farthest clan
+medium 9	100	590	601	(17, -10)	-	stands at its post at (17, -10)
+medium 9	100	592	603	(-6, 5)	-	fills its pack at its capital before it sets out
+medium 9	100	590	607	(17, -10)	-	stands at its post at (17, -10)
+medium 9	100	590	611	(17, -10)	-	stands at its post at (17, -10)
+medium 9	100	591	622	(-22, 12)	(-8, 3)	marches to (-8, 3) to take a rival's land
+medium 9	100	591	649	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	100	591	856	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	100	591	859	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	100	591	902	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	100	592	944	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	100	592	993	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	100	592	1006	(-9, 5)	-	posted at (-9, 5), on the way to its nearest rival or its farthest clan
+medium 9	120	590	601	(17, -10)	-	stands at its post at (17, -10)
+medium 9	120	592	603	(-6, 5)	-	fills its pack at its capital before it sets out
+medium 9	120	590	607	(17, -10)	-	stands at its post at (17, -10)
+medium 9	120	590	611	(17, -10)	-	stands at its post at (17, -10)
+medium 9	120	591	622	(-22, 12)	(-8, 3)	marches to (-8, 3) to take a rival's land
+medium 9	120	591	649	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	120	591	856	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	120	591	859	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	120	591	902	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	120	592	944	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	120	592	993	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	120	592	1006	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	140	590	601	(17, -10)	-	stands at its post at (17, -10)
+medium 9	140	592	603	(-4, 2)	(5, -2)	marches to win clan 526: 7.1 people, 9 turns away
+medium 9	140	590	607	(17, -10)	-	stands at its post at (17, -10)
+medium 9	140	590	611	(17, -10)	-	stands at its post at (17, -10)
+medium 9	140	591	622	(-22, 12)	(-8, 3)	marches to (-8, 3) to take a rival's land
+medium 9	140	591	649	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	140	591	856	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	140	591	859	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	140	591	902	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	140	592	944	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	140	592	993	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	140	592	1006	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	160	590	601	(17, -10)	-	stands at its post at (17, -10)
+medium 9	160	592	603	(-6, 5)	-	fills its pack at its capital before it sets out
+medium 9	160	590	607	(17, -10)	-	stands at its post at (17, -10)
+medium 9	160	590	611	(17, -10)	-	stands at its post at (17, -10)
+medium 9	160	591	622	(-22, 12)	(-8, 3)	marches to (-8, 3) to take a rival's land
+medium 9	160	591	649	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	160	591	856	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	160	591	859	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	160	591	902	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	160	592	944	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	160	592	993	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	160	592	1006	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	180	590	601	(17, -10)	-	stands at its post at (17, -10)
+medium 9	180	592	603	(-4, 2)	(5, -2)	marches to win clan 526: 7.1 people, 9 turns away
+medium 9	180	590	607	(17, -10)	-	stands at its post at (17, -10)
+medium 9	180	590	611	(17, -10)	-	stands at its post at (17, -10)
+medium 9	180	591	622	(-22, 12)	(-8, 3)	marches to (-8, 3) to take a rival's land
+medium 9	180	591	649	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	180	591	856	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	180	591	859	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	180	591	902	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	180	592	944	(-8, 3)	(2, 1)	marches to win clan 765: 6.8 people, 11 turns away
+medium 9	180	592	993	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	180	592	1006	(-9, 5)	-	posted at (-9, 5), on the way to its nearest rival or its farthest clan
+medium 9	200	590	601	(17, -10)	-	stands at its post at (17, -10)
+medium 9	200	592	603	(-6, 5)	-	fills its pack at its capital before it sets out
+medium 9	200	590	607	(17, -10)	-	stands at its post at (17, -10)
+medium 9	200	590	611	(17, -10)	-	stands at its post at (17, -10)
+medium 9	200	591	622	(-22, 12)	(-8, 3)	marches to (-8, 3) to take a rival's land
+medium 9	200	591	649	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	200	591	856	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	200	591	859	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	200	591	902	(-22, 12)	-	stands at its post at (-22, 12)
+medium 9	200	592	944	(-10, 5)	(-6, -14)	marches to win clan 129: 15.5 people, 13 turns away
+medium 9	200	592	993	(-9, 5)	-	stands at its post at (-9, 5)
+medium 9	200	592	1006	(-9, 5)	-	stands at its post at (-9, 5)
+large 8	20	1600	1619	(22, -10)	-	marches to win clan 266: 20.7 people, 1 turns away
+large 8	20	1600	1652	(23, -10)	(23, -11)	marches to win clan 391: 15.1 people, 2 turns away
+large 8	20	1600	1667	(21, -5)	-	its pack is low and the land here is bare: it marches home
+large 8	20	1600	1698	(21, -8)	(25, -13)	marches to win clan 411: 15.3 people, 4 turns away
+large 8	20	1599	1795	(-5, 28)	-	forages at (-5, 28) before continuing to clan 55
+large 8	20	1599	1800	(-6, 27)	-	marches to win clan 55: 6.7 people, 1 turns away
+large 8	20	1599	1827	(-3, 27)	(-4, 26)	marches to win clan 29: 11.4 people, 2 turns away
+large 8	20	1600	1828	(20, -8)	(21, -9)	marches to win clan 1250: 24.8 people, 2 turns away
+large 8	20	1599	1836	(1, 26)	(-3, 25)	marches to win clan 70: 7.4 people, 3 turns away
+large 8	40	1600	1619	(21, -8)	-	forages at (21, -8) before continuing to clan 1815
+large 8	40	1600	1652	(17, -5)	(21, -5)	its pack is low and the land here is bare: it marches home
+large 8	40	1600	1667	(17, 2)	(17, 3)	hungry: it marches home
+large 8	40	1600	1698	(26, 3)	-	marches to win clan 87: 7.0 people, 1 turns away
+large 8	40	1599	1800	(4, 20)	(15, 8)	marches to (15, 8) to take a rival's land
+large 8	40	1600	1828	(16, 1)	(13, 2)	marches to win clan 1: 5.2 people, 2 turns away
+large 8	40	1599	1866	(4, 22)	-	stands at its post at (4, 22)
+large 8	40	1599	1880	(4, 22)	-	stands at its post at (4, 22)
+large 8	40	1599	1886	(0, 26)	(4, 22)	posted at (4, 22), on the way to its nearest rival or its farthest clan
+large 8	40	1599	1989	(4, 22)	(-6, 23)	marches to win clan 152: 12.5 people, 8 turns away
+large 8	60	1600	1619	(13, 6)	(10, 7)	marches to win clan 15: 6.8 people, 2 turns away
+large 8	60	1600	1652	(19, 0)	-	posted at (19, 0), on the way to its nearest rival or its farthest clan
+large 8	60	1599	1800	(3, 25)	-	fills its pack at its settlement at (3, 25) before it sets out
+large 8	60	1599	1866	(4, 22)	-	deployed over 2 tiles, its warriors spreading to hold them
+large 8	60	1599	1880	(4, 22)	-	stands at its post at (4, 22)
+large 8	60	1599	1886	(4, 22)	-	posted at (4, 22), on the way to its nearest rival or its farthest clan
+large 8	60	1599	1989	(4, 21)	(-6, 23)	marches to win clan 152: 15.5 people, 7 turns away
+large 8	60	1600	2043	(21, 1)	(30, -4)	marches to win clan 113: 7.8 people, 4 turns away
+large 8	60	1600	2076	(22, 7)	-	forages at (22, 7) before continuing to clan 1810
+large 8	60	1600	2090	(21, 2)	(19, 10)	marches to win clan 1810: 7.3 people, 4 turns away
+large 8	80	1600	1619	(22, 7)	-	its pack is low: it forages at (22, 7) before leaving again
+large 8	80	1600	1652	(22, 7)	(20, 8)	marches to win clan 1253: 6.0 people, 2 turns away
+large 8	80	1599	1800	(4, 21)	(3, 25)	hungry: it marches home
+large 8	80	1599	1866	(4, 22)	-	deployed over 2 tiles, its warriors spreading to hold them
+large 8	80	1599	1880	(4, 22)	-	stands at its post at (4, 22)
+large 8	80	1599	1886	(4, 22)	-	posted at (4, 22), on the way to its nearest rival or its farthest clan
+large 8	80	1599	1989	(4, 21)	(-6, 23)	marches to win clan 152: 21.9 people, 7 turns away
+large 8	80	1600	2076	(17, 2)	(17, 3)	hungry: it marches home
+large 8	80	1600	2090	(17, 2)	(17, 3)	hungry: it marches home
+large 8	80	1600	2123	(25, 1)	-	its pack is low: it forages at (25, 1) before leaving again
+large 8	100	1599	1800	(4, 22)	(-6, 23)	marches to win clan 152: 22.7 people, 8 turns away
+large 8	100	1599	1866	(4, 22)	-	stands at its post at (4, 22)
+large 8	100	1599	1880	(4, 22)	-	stands at its post at (4, 22)
+large 8	100	1599	1886	(4, 22)	-	stands at its post at (4, 22)
+large 8	100	1599	1989	(4, 22)	-	stands at its post at (4, 22)
+large 8	100	1600	2278	(21, 2)	(17, 3)	hungry: it marches home
+large 8	100	1600	2281	(21, 2)	(19, 10)	marches to win clan 1810: 7.3 people, 4 turns away
+large 8	100	1600	2283	(15, 4)	(7, 12)	marches to win clan 572: 7.4 people, 3 turns away
+large 8	100	1600	2288	(19, 0)	-	posted at (19, 0), on the way to its nearest rival or its farthest clan
+large 8	120	1599	1800	(4, 21)	(3, 25)	hungry: it marches home
+large 8	120	1599	1866	(4, 22)	-	posted at (4, 22), on the way to its nearest rival or its farthest clan
+large 8	120	1599	1880	(4, 21)	(-6, 23)	marches to win clan 152: 22.9 people, 7 turns away
+large 8	120	1599	1886	(4, 22)	-	stands at its post at (4, 22)
+large 8	120	1599	1989	(4, 22)	-	stands at its post at (4, 22)
+large 8	120	1600	2301	(19, 2)	(17, 3)	hungry: it marches home
+large 8	120	1600	2328	(21, 2)	(19, 10)	marches to win clan 1810: 7.3 people, 4 turns away
+large 8	140	1599	1800	(4, 17)	(15, 8)	marches to (15, 8) to take a rival's land
+large 8	140	1599	1866	(4, 22)	-	stands at its post at (4, 22)
+large 8	140	1599	1880	(4, 22)	-	deployed over 2 tiles, its warriors spreading to hold them
+large 8	140	1599	1886	(4, 22)	-	posted at (4, 22), on the way to its nearest rival or its farthest clan
+large 8	140	1599	1989	(4, 21)	(-6, 23)	marches to win clan 152: 22.5 people, 7 turns away
+large 8	140	1600	2301	(17, 3)	-	hungry: it marches home
+large 8	140	1600	2334	(20, 2)	(30, -5)	marches to win clan 395: 6.3 people, 4 turns away
+large 8	140	1600	2360	(21, 2)	(17, 3)	hungry: it marches home
+large 8	140	1600	2376	(21, 2)	(19, 10)	marches to win clan 1810: 7.3 people, 4 turns away
+large 8	160	1599	1800	(4, 21)	(3, 25)	hungry: it marches home
+large 8	160	1599	1866	(4, 22)	-	stands at its post at (4, 22)
+large 8	160	1599	1880	(4, 22)	-	stands at its post at (4, 22)
+large 8	160	1599	1886	(4, 22)	-	stands at its post at (4, 22)
+large 8	160	1599	1989	(4, 22)	-	stands at its post at (4, 22)
+large 8	160	1600	2301	(20, 2)	(30, -5)	marches to win clan 395: 6.3 people, 4 turns away
+large 8	160	1600	2415	(17, -5)	(21, -5)	its pack is low and the land here is bare: it marches home
+large 8	160	1600	2420	(22, 7)	(19, 10)	marches to win clan 1810: 7.3 people, 2 turns away
+large 8	160	1600	2423	(20, -5)	(12, -2)	marches to win clan 414: 6.5 people, 4 turns away
+large 8	180	1599	1800	(4, 22)	(15, 8)	marches to (15, 8) to take a rival's land
+large 8	180	1599	1866	(4, 22)	-	posted at (4, 22), on the way to its nearest rival or its farthest clan
+large 8	180	1599	1880	(4, 21)	(-6, 23)	marches to win clan 152: 21.7 people, 7 turns away
+large 8	180	1599	1886	(4, 22)	-	stands at its post at (4, 22)
+large 8	180	1599	1989	(4, 22)	-	stands at its post at (4, 22)
+large 8	180	1600	2301	(20, 2)	(15, 8)	defends clan 1815: it can reach its home before the rival wins it
+large 8	180	1600	2423	(21, 2)	(17, 3)	hungry: it marches home
+large 8	180	1600	2451	(16, 3)	(17, 3)	hungry: it marches home
+large 8	180	1600	2460	(22, 2)	(17, 3)	hungry: it marches home
+large 8	200	1599	1800	(4, 17)	(15, 8)	marches to (15, 8) to take a rival's land
+large 8	200	1599	1866	(4, 22)	-	stands at its post at (4, 22)
+large 8	200	1599	1880	(4, 22)	-	deployed over 2 tiles, its warriors spreading to hold them
+large 8	200	1599	1886	(4, 22)	-	posted at (4, 22), on the way to its nearest rival or its farthest clan
+large 8	200	1599	1989	(4, 21)	(-6, 23)	marches to win clan 152: 16.7 people, 7 turns away
+large 8	200	1600	2301	(19, -1)	(8, 15)	marches to (8, 15) to take a rival's land
+large 8	200	1600	2515	(21, -5)	-	hungry: it marches home
+large 8	200	1600	2522	(22, 7)	-	forages at (22, 7) before continuing to clan 1810
+large 8	200	1600	2525	(21, 2)	(19, 10)	marches to win clan 1810: 7.3 people, 4 turns away
+large 8	200	1600	2529	(19, 0)	-	posted at (19, 0), on the way to its nearest rival or its farthest clan
