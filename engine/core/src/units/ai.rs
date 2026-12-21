@@ -135,7 +135,8 @@ fn levied(w: &World, civ: u32) -> f64 {
 
 /// The food in `civ`'s stores: the capital's and its settlements'.
 fn stored(w: &World, civ: u32) -> f64 {
-    total(&w.civs[&civ].store) + settle::of(w, civ).map(|s| total(&s.store)).sum::<f64>()
+    settle::store(w, civ, w.civs[&civ].capital).map_or(0.0, |s| total(&s.store))
+        + settle::of(w, civ).map(|s| total(&s.store)).sum::<f64>()
 }
 
 /// Whether `civ`'s levy feeds its mouths and one more: the levy this turn, at all its stores, covers
@@ -154,7 +155,7 @@ fn levy_feeds(w: &World, civ: u32) -> bool {
 fn feeds_one_more(w: &World, civ: u32, more: f64, store: usize) -> bool {
     let eats = mouths(w, civ) + UNIT.food;
     levy_feeds(w, civ)
-        && settle::store(w, civ, store).map_or(0.0, total) + EPS >= more + PLAN.reserve * eats
+        && settle::store(w, civ, store).map_or(0.0, |s| total(&s.store)) + EPS >= more + PLAN.reserve * eats
         && !givers_at(w, civ, store).is_empty()
 }
 
@@ -438,7 +439,7 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     // for food the store holds: one that can't fill the pack sets out with what it has, if that's
     // more than `PLAN.low` turns.
     let (pack, full) = (total(&u.store), PLAN.packed * pack_cap(people));
-    let stocked = settle::store(w, civ, home).map_or(0.0, total) + pack + EPS >= full;
+    let stocked = settle::store(w, civ, home).map_or(0.0, |s| total(&s.store)) + pack + EPS >= full;
     let packed = pack + EPS >= full || (here == home && !stocked && !low);
     let party = people <= PLAN.party + EPS;
     if !w.config.fight {
@@ -495,7 +496,7 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         .min()
         .map(|(_, o, t)| (o, t));
     let fill = |w: &mut World, give: Give| {
-        let name = settle::store_name(w, civ, home);
+        let name = settle::seat(w, civ, home).map_or_else(String::new, |s| s.name(w));
         go(w, give, home, format!("fills its pack at {name} before it sets out"));
     };
     if let Some((rival, t)) = prize {

@@ -76,7 +76,7 @@ fn line_at(w: &World, unit: u32, from: usize, hold: bool) -> Option<(Vec<usize>,
     let feeds = |held: f64, carry: f64| held.min(carry).min(eats);
     let mut best = store.map(|(tiles, cost, carry)| {
         let end = tiles.last().copied().unwrap_or(from);
-        let held = settle::store(w, u.civ, end).map_or(0.0, total);
+        let held = settle::store(w, u.civ, end).map_or(0.0, |s| total(&s.store));
         (feeds(held, carry), tiles, cost, carry)
     });
     if let Some((tiles, cost, carry)) = line_among(w, unit, from, hold, &[(end, true)]) {
@@ -94,7 +94,7 @@ fn stores(w: &World, unit: u32) -> Vec<(usize, bool)> {
     let eats = u.people * UNIT.food;
     settle::roots(w, u.civ)
         .into_iter()
-        .map(|s| (s, settle::store(w, u.civ, s).is_some_and(|s| total(s) + EPS >= eats)))
+        .map(|s| (s, settle::store(w, u.civ, s).is_some_and(|s| total(&s.store) + EPS >= eats)))
         .collect()
 }
 

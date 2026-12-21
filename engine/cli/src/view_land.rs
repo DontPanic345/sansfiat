@@ -67,7 +67,7 @@ pub(crate) fn settle_lines(w: &World, me: u32) -> String {
             p.land.len(),
             tiles(w, &p.land)
         );
-        if let Some(lots) = crate::view_goods::settlement_lots(w, p.tile) {
+        if let Some(lots) = settle::seat(w, p.civ, p.tile).map(|s| &s.actor.lots) {
             out += &crate::view_goods::store_chains(w, me, &p.store, lots);
         }
     }

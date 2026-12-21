@@ -19,6 +19,7 @@ use crate::land::{cost_map, passable, path};
 use crate::leaning;
 use crate::market::{clear, demand, take, total, wares, Basket, Params, FOOD_WORTH};
 use crate::reach::{self, Scratch};
+use crate::settle;
 use crate::world::World;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -357,7 +358,8 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
     let civ = crate::civs::alive(w).find(|c| c.market == mid && w.phase.playing()).map(|c| c.id);
     let mut posted = 0.0;
     if let Some(civ) = civ {
-        let spare = (total(&w.civs[&civ].store) - civs::keep(w, civ)).max(0.0);
+        let capital = w.civs[&civ].capital;
+        let spare = (settle::store(w, civ, capital).map_or(0.0, |s| total(&s.store)) - civs::keep(w, civ)).max(0.0);
         // Gifts go to every clan there that isn't the civ's own: unaligned clans and rivals' alike.
         let others: Vec<usize> = (0..ids.len()).filter(|&i| w.clans[&ids[i]].civ != Some(civ)).collect();
         let pool = if w.config.gifts { w.civs[&civ].gift.min(spare) } else { 0.0 };
@@ -371,12 +373,13 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
             w.note(civ, format!("gave food to {} clan(s) at its market that are not its own", others.len()));
         }
         let rest = (spare - given).max(0.0);
-        let basket = take(&mut w.civs.get_mut(&civ).unwrap().store, rest);
+        let basket = take(&mut settle::store_mut(w, civ, capital).expect("a capital's store").store, rest);
         posted = total(&basket);
         if posted > 0.0 {
             brought.push(basket);
-            kept.push(w.civs[&civ].store);
-            worths.push(actors::civ_worths(&w.civs[&civ].store, CIV.store_cap));
+            let store = settle::store(w, civ, capital).map(|s| s.store).unwrap_or_default();
+            kept.push(store);
+            worths.push(actors::civ_worths(&store, CIV.store_cap));
             owners.push(exchange::Owner::Civ(civ));
         }
         let c = w.civs.get_mut(&civ).unwrap();

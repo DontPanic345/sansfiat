@@ -230,9 +230,10 @@ impl Sim {
                     .into();
                 row["draws_on"] = units::store_of(w, u.id)
                     .map(|tile| {
-                        let capital = w.civs.get(&u.civ).is_some_and(|c| c.capital == tile);
-                        let label = if capital { "capital" } else { "settlement" };
-                        serde_json::json!({ "tile": tile, "label": label, "name": settle::store_name(w, u.civ, tile) })
+                        let seat = settle::seat(w, u.civ, tile);
+                        let label = if seat.as_ref().is_some_and(|s| s.settlement.is_none()) { "capital" } else { "settlement" };
+                        let name = seat.map_or_else(String::new, |s| s.name(w));
+                        serde_json::json!({ "tile": tile, "label": label, "name": name })
                     })
                     .into();
                 row["buys_at"] = units::line(w, u.id)

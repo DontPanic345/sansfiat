@@ -88,8 +88,16 @@ impl Goods {
         self.armed.extend(w.units.values().filter(|u| u.camp().is_some_and(|c| c.armed > 0.0)).map(|u| u.id));
         self.scores.armies_armed = self.armed.len() as u32;
         let civ_stores = || {
-            let capitals = w.civs.values().filter(|c| !c.is_out()).map(|c| (c.capital, &c.store));
-            capitals.chain(w.settlements.values().map(|s| (s.tile, &s.store)))
+            let capitals = w
+                .civs
+                .values()
+                .filter(|c| !c.is_out())
+                .filter_map(|c| crate::settle::store(w, c.id, c.capital).map(|a| (c.capital, &a.store)));
+            capitals.chain(
+                w.settlements
+                    .values()
+                    .filter_map(|s| crate::settle::store(w, s.civ, s.tile).map(|a| (s.tile, &a.store))),
+            )
         };
         for (k, g) in wares().enumerate() {
             let s = &mut self.scores.goods[k];

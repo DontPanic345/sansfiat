@@ -284,7 +284,7 @@ fn draws_on(w: &World, u: &Unit) -> String {
         Some((path, cost, _)) => {
             let at = path.last().copied().unwrap_or(u.home);
             let days = if path.is_empty() { String::new() } else { format!(", {cost:.1} days") };
-            format!("draws on {}{days}", settle::store_name(w, u.civ, at))
+            format!("draws on {}{days}", settle::seat(w, u.civ, at).map_or_else(String::new, |s| s.name(w)))
         }
         None => "draws on no store".to_string(),
     }
@@ -338,8 +338,8 @@ fn unit_line(w: &World, u: &Unit) -> String {
                 None => "no line".to_string(),
                 Some((path, _, carry)) if carry.is_infinite() => {
                     let end = path.last().copied().unwrap_or(u.home);
-                    match settle::store(w, u.civ, end) {
-                        Some(_) => format!("at {}, no limit", settle::store_name(w, u.civ, end)),
+                    match settle::seat(w, u.civ, end) {
+                        Some(s) => format!("at {}, no limit", s.name(w)),
                         None => format!("at the market at {}, no limit", tile(w, end)),
                     }
                 }
@@ -398,8 +398,13 @@ fn unit_line(w: &World, u: &Unit) -> String {
                 },
             };
             let store = match units::store_walk(w, u.id) {
-                Some((at, path, _)) if path.is_empty() => format!("at {}", settle::store_name(w, u.civ, at)),
-                Some((at, _, n)) => format!("{n} turns' walk from {}", settle::store_name(w, u.civ, at)),
+                Some((at, path, _)) if path.is_empty() => {
+                    format!("at {}", settle::seat(w, u.civ, at).map_or_else(String::new, |s| s.name(w)))
+                }
+                Some((at, _, n)) => format!(
+                    "{n} turns' walk from {}",
+                    settle::seat(w, u.civ, at).map_or_else(String::new, |s| s.name(w))
+                ),
                 None => "no walk to a store".to_string(),
             };
             format!(
