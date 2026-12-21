@@ -5,6 +5,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { load } from './sim.mjs';
 import { runRules } from './rules.mjs';
+import { runPage } from './page.mjs';
+import { runCli } from './cli.mjs';
 
 function args(argv) {
   const o = { _: [] };
@@ -24,6 +26,26 @@ const COMMANDS = {
     if (o.out) {
       mkdirSync(o.out, { recursive: true });
       writeFileSync(join(o.out, 'rules.json'), JSON.stringify({ results, lines }, null, 2) + '\n');
+    }
+  },
+  async page(o) {
+    const out = o.out ?? '.';
+    const { results, lines, groups } = await runPage(resolve(o.engine), resolve(o.bench), resolve(out), o.only ? o.only.split(',') : null);
+    for (const r of results) console.log(JSON.stringify(r));
+    console.log(JSON.stringify({ lines, groups }));
+    console.log(JSON.stringify({ note: 'P10: see puzzles and matches' }));
+    if (o.out) {
+      mkdirSync(o.out, { recursive: true });
+      writeFileSync(join(o.out, 'page.json'), JSON.stringify({ results, lines, groups }, null, 2) + '\n');
+    }
+  },
+  async cli(o) {
+    const cli = resolve(o.cli ?? join(o.engine, 'target/release/sansfiat'));
+    const results = runCli(cli, resolve(o.bench), o.out ? resolve(o.out) : null, o.only ? o.only.split(',') : null, o.sweep ? resolve(o.sweep) : null);
+    for (const r of results) console.log(JSON.stringify(r));
+    if (o.out) {
+      mkdirSync(o.out, { recursive: true });
+      writeFileSync(join(o.out, 'cli.json'), JSON.stringify({ results }, null, 2) + '\n');
     }
   },
 };

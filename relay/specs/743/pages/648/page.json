@@ -1,0 +1,272 @@
+{
+  "results": [
+    {
+      "id": "P1",
+      "line": [
+        "AC1",
+        "D1"
+      ],
+      "group": "P1",
+      "met": true,
+      "looked": "the clan H (id 17)'s panel names Red in its Civ row; the clan H (id 17)'s inspect gives civ Red (10); a feed item since the last end naming clan 17 (H) and Red; the clan Z (id 34)'s panel names no civ (unaligned) in its Civ row; the clan H2 (id 18)'s panel names Red in its Civ row; the clan H2 (id 18)'s inspect gives civ Red (10)",
+      "found": "ok: its Civ row: \"Red\" names Red; ok: state.civ = 10; ok: 0 ·✚Clan 17 joins Red: won by Red's army standing on its home; ok: its Civ row: \"None\" names no civ, unaligned",
+      "shot": "shots/P1.png"
+    },
+    {
+      "id": "P2",
+      "line": [
+        "AC2",
+        "D1"
+      ],
+      "group": "P2",
+      "met": true,
+      "looked": "the clan R (id 44)'s panel names no civ (unaligned) in its Civ row; the clan R (id 44)'s panel names Red in its Civ row; the clan R2 (id 68)'s panel names no civ (unaligned) in its Civ row; the clan R2 (id 68)'s panel names Red in its Civ row",
+      "found": "ok: its Civ row: \"None\" names no civ, unaligned; ok: its Civ row: \"Red\" names Red",
+      "shot": "shots/P2.png"
+    },
+    {
+      "id": "P3",
+      "line": [
+        "AC3",
+        "D2"
+      ],
+      "group": "P3",
+      "met": true,
+      "looked": "the clan H (id 17)'s panel names Red in its Civ row; the clan R (id 44)'s panel names Red in its Civ row",
+      "found": "ok: its Civ row: \"Red\" names Red",
+      "shot": "shots/P3.png"
+    },
+    {
+      "id": "P4",
+      "line": [
+        "AC4",
+        "D3"
+      ],
+      "group": "P4",
+      "met": true,
+      "looked": "the clan L (id 89)'s panel names no civ (unaligned) in its Civ row; the clan C (id 54)'s panel names no civ (unaligned) in its Civ row",
+      "found": "ok: its Civ row: \"None\" names no civ, unaligned",
+      "shot": "shots/P4.png"
+    },
+    {
+      "id": "P5",
+      "line": [
+        "AC5",
+        "D1"
+      ],
+      "group": "P5",
+      "met": true,
+      "looked": "unit s stands on S (tile 739); the clan S (id 101)'s panel names no civ (unaligned) in its Civ row; the clan T (id 150) on the Tests screen's map belongs to no civ",
+      "found": "ok: it stands on tile 739; ok: its Civ row: \"None\" names no civ, unaligned; ok: its civ is none",
+      "shot": "shots/P5.png"
+    },
+    {
+      "id": "P6",
+      "line": [
+        "AC6",
+        "D5"
+      ],
+      "group": "P6",
+      "met": true,
+      "looked": "Red's Standing rises at the win by H's share of all people, to 0.001, beyond what the turn does alone; Red's Standing moves by no more than the turn's change with no raise (r0→r1 against n0→n1)",
+      "found": "ok: rose 0.0061 with the win, 0.0004 without: 0.0057 against the clan's share 0.0057; the bar reads what the game holds, to 0.001; ok: moved 0.0000, the turn moves it 0.0004; the bar reads what the game holds, to 0.001",
+      "shot": "shots/P6.png"
+    },
+    {
+      "id": "P7",
+      "line": [
+        "D7"
+      ],
+      "group": "P7",
+      "met": true,
+      "looked": "the clan civ:Red (id 7)'s panel names Red in its Civ row; the clan civ:Blue (id 8)'s panel names Blue in its Civ row; the clan civ:none (id 16)'s panel names no civ (unaligned) in its Civ row",
+      "found": "ok: its Civ row: \"Red\" names Red; ok: its Civ row: \"Blue\" names Blue; ok: its Civ row: \"None\" names no civ, unaligned",
+      "shot": "shots/P7.png"
+    },
+    {
+      "id": "P8",
+      "line": [
+        "D7"
+      ],
+      "group": "P8",
+      "met": true,
+      "looked": "the clan R (id 44)'s panel has \"turn\" (or \"one more turn\", \"next turn\", \"another turn\", \"turn more\", \"makes it yours\") beside Red",
+      "found": "ok: it does",
+      "shot": "shots/P8.png"
+    },
+    {
+      "id": "P9",
+      "line": [
+        "D7"
+      ],
+      "group": "P9",
+      "met": true,
+      "looked": "the clan R (id 44)'s inspect gives civ null; a field of the clan R (id 44)'s inspect other than civ holds {\"civ\":\"Red\"} (10)",
+      "found": "ok: state.civ = null; ok: state.freed",
+      "shot": "shots/P9.png"
+    },
+    {
+      "id": "P11",
+      "line": [
+        "AC7"
+      ],
+      "group": "P11",
+      "met": true,
+      "looked": "the Tests screen's rows include every stage test the base doesn't list (not in the base's 11)",
+      "found": "ok: rows list army-wins-a-clan, nobody-wins-a-shared-home",
+      "shot": "shots/P11.png"
+    }
+  ],
+  "lines": {
+    "AC1": {
+      "score": 2,
+      "verdict": "met",
+      "checks": [
+        "P1"
+      ]
+    },
+    "AC2": {
+      "score": 2,
+      "verdict": "met",
+      "checks": [
+        "P2"
+      ]
+    },
+    "AC3": {
+      "score": 2,
+      "verdict": "met",
+      "checks": [
+        "P3"
+      ]
+    },
+    "AC4": {
+      "score": 2,
+      "verdict": "met",
+      "checks": [
+        "P4"
+      ]
+    },
+    "AC5": {
+      "score": 2,
+      "verdict": "met",
+      "checks": [
+        "P5"
+      ]
+    },
+    "AC6": {
+      "score": 2,
+      "verdict": "met",
+      "checks": [
+        "P6"
+      ]
+    },
+    "AC7": {
+      "score": 2,
+      "verdict": "met",
+      "checks": [
+        "P11"
+      ]
+    },
+    "D1": {
+      "score": 2,
+      "verdict": "met",
+      "checks": [
+        "P1",
+        "P2",
+        "P5"
+      ]
+    },
+    "D2": {
+      "score": 2,
+      "verdict": "met",
+      "checks": [
+        "P3"
+      ]
+    },
+    "D3": {
+      "score": 2,
+      "verdict": "met",
+      "checks": [
+        "P4"
+      ]
+    },
+    "D5": {
+      "score": 2,
+      "verdict": "met",
+      "checks": [
+        "P6"
+      ]
+    },
+    "D7": {
+      "score": 2,
+      "verdict": "met",
+      "checks": [
+        "P7",
+        "P8",
+        "P9"
+      ]
+    }
+  },
+  "groups": {
+    "P1": {
+      "met": true,
+      "checks": [
+        "P1"
+      ]
+    },
+    "P2": {
+      "met": true,
+      "checks": [
+        "P2"
+      ]
+    },
+    "P3": {
+      "met": true,
+      "checks": [
+        "P3"
+      ]
+    },
+    "P4": {
+      "met": true,
+      "checks": [
+        "P4"
+      ]
+    },
+    "P5": {
+      "met": true,
+      "checks": [
+        "P5"
+      ]
+    },
+    "P6": {
+      "met": true,
+      "checks": [
+        "P6"
+      ]
+    },
+    "P7": {
+      "met": true,
+      "checks": [
+        "P7"
+      ]
+    },
+    "P8": {
+      "met": true,
+      "checks": [
+        "P8"
+      ]
+    },
+    "P9": {
+      "met": true,
+      "checks": [
+        "P9"
+      ]
+    },
+    "P11": {
+      "met": true,
+      "checks": [
+        "P11"
+      ]
+    }
+  }
+}
