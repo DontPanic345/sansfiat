@@ -83,7 +83,8 @@ the finished AI.
   an army of yours ending a turn on its home makes it yours" for a clan the led civ freed, and the
   wording "a home on your land makes a clan yours" and "or at once when your claim covers their
   home" goes, with the claim order's "a clan whose home is on it is no longer yours" and "brings
-  clan N". A clan's reason for its civ is read from the last `ClanJoined` for it, else founding.
+  clan N". A clan's reason for its civ is read from its latest allegiance change
+  (`ClanJoined` or `ClanLeft` when leaning transfers it directly), else founding.
 - **The page**: the clan panel's `whose` line says the same as the text view, from the view's
   `freed` and the clan's latest join; a freed clan shows a line "Freed by you: one more turn with
   an army on its home makes it yours" (or "Freed by Blue: …makes it Blue's" for a rival). The

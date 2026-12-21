@@ -369,11 +369,25 @@ function scoutShape(ctx, u) {
   };
 }
 
-/** The clan's current allegiance. */
-function whose(k, civ) {
-  if (!civ) return 'Unaligned. Gifts, trade or an army standing on its home can win it';
-  if (civ.clan === k.id) return `${civ.name}’s own clan`;
-  return `Aligned with ${civ.name}`;
+/** The clan's current allegiance and how it came to belong there. */
+function whose(ctx, k, civ) {
+  if (civ) {
+    const mine = k.civ === ctx.v.player;
+    const owner = mine ? 'Yours' : `${civ.name}'s`;
+    const by = mine ? 'your' : `${civ.name}'s`;
+    switch (k.civ_by) {
+      case 'army': return `${owner}: won by ${by} army on turn ${k.joined_turn}`;
+      case 'gift': return `${owner}: won by ${by} gifts`;
+      case 'trade': return `${owner}: won by trade at ${by} market`;
+      default: return `${owner} since founding`;
+    }
+  }
+  if (k.freed != null) {
+    const name = civName(ctx, k.freed);
+    const mine = k.freed === ctx.v.player;
+    return `Freed by ${mine ? 'you' : name}: one more turn with an army on its home makes it ${mine ? 'yours' : `${name}'s`}`;
+  }
+  return 'Unaligned';
 }
 
 /** The unaligned clans leaning towards civ `id`, strongest first, up to ten: rows that select their clan. */
@@ -518,7 +532,7 @@ function clanShape(ctx, k) {
     .sort(([, a], [, b]) => b - a)
     .map(([civ, x]) => `${civName(ctx, +civ)} ${Math.round((100 * x) / rules.join)}%`);
   const numbers = [
-    { label: 'Civ', value: civ ? civ.name : 'None', tip: whose(k, civ) },
+    { label: 'Civ', value: whose(ctx, k, civ), tip: 'An army alone on a clan’s home at the end of a turn wins it if unaligned, or frees it if it belongs to a rival.' },
     { label: 'People', value: f2(k.people), tip: 'The people in the clan' },
     { label: 'Fed', value: `${Math.round(100 * k.fed_ratio)}%`, tip: 'The share of its food need the clan met last turn' },
     { label: 'Territory', value: `${k.territory.length} tiles`, tip: 'Tiles of the clan’s territory' },

@@ -1,6 +1,8 @@
 //! What happened in a turn: the events, their wording, and how one is made. A rule makes an event
 //! with `Event::new(kind, tile)` and its subject's setters, and records it with `World::emit`.
 
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 use crate::over::Why;
@@ -259,6 +261,31 @@ impl Event {
                 None => "The pre-game ends".to_string(),
             },
         }
+    }
+}
+
+/// The latest allegiance change of each living clan, for the text and page views.
+pub fn clan_allegiance(w: &World) -> BTreeMap<u32, &Event> {
+    w.events
+        .iter()
+        .filter(|e| matches!(e.kind, EventKind::ClanJoined | EventKind::ClanLeft | EventKind::ClanFreed))
+        .filter_map(|e| e.clan.filter(|id| w.clans.contains_key(id)).map(|id| (id, e)))
+        .collect()
+}
+
+impl Event {
+    /// The cause of joining `civ`, if this event records it.
+    pub fn clan_join(&self, civ: u32) -> Option<By> {
+        match self.kind {
+            EventKind::ClanJoined if self.civ == Some(civ) => self.by,
+            EventKind::ClanLeft if self.other == Some(civ) => self.by,
+            _ => None,
+        }
+    }
+
+    /// Whether this event records the clan's current freed state.
+    pub fn clan_freed(&self, freer: Option<u32>) -> bool {
+        self.kind == EventKind::ClanFreed && freer.is_some() && self.civ == freer
     }
 }
 

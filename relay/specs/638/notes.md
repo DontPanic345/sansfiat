@@ -82,3 +82,27 @@ proofs in `checks.md` belong to builds 2 and 5.
 - Save version 35 pins the watched small seeds 1–3 at turns 290, 279 and 308 to
   `5a956ec82cef55f9`, `eafda69c415ae350` and `932b92ad3e490ec0`. Small 2 led at turn 300 is
   `4081ab0650efb2c2`, or `9e7084eb9318651b` for state alone.
+
+## Build-2 readings
+
+The page proof is `engine/www/play/won.mjs`, discovered by `all.mjs`. Its first stage puts
+Red two tiles from clan 12 and three from Blue's clan 13. The event turns below label the turn
+being resolved. The page counter advances when that turn ends.
+
+| Line | Build-2 verdict and reading |
+|---|---|
+| Goal (views) | Met. Red uses Move to… from its army panel. Clan 12 joins Red on arrival (event turn 0) and stays Red's after the army leaves. Clan 13 is freed on event turn 1 and joins Red on event turn 2. The clan panel and feed name the cause of each join. |
+| AC1 (staged page) | Met. On arrival at clan 12, inspect gives `civ: 8`, the panel says “Yours: won by your army on turn 0”, and the feed says “Clan 12 joins Red: won by Red's army standing on its home”. |
+| AC2 (staged page) | Met. Clan 13 gives `civ: null, freed: 8` for one turn, then `civ: 8, freed: null`. The clan's cloth probe reads `nearest: none` with tinted pixels while it is freed. |
+| AC4 (words and Reach) | Met. Small 2 at the pick says “raise a warrior to win clan 2 at (-13, 0)” and gives `{"type":"raise","n":1}`. The fallback compares six steps plus zero for both clan 2 (tile 57) and clan 429 (tile 307). The old benchmark ranks claims and adds one tile for clan 429. The CLI integration test presses that claim separately and reads only a land change with the same Standing. The civ page check sees the same distinction, and the wording scan finds no claim that promises a clan. |
+| AC5 (staged page) | Met. Both armies still stand on clan 13's home at the end of the turn in the shared-home stage and its `civ` is null. The Red scout stands on clan 12's home in that stage and its `civ` is also null. |
+| D1 (staged page) | Met. In the stacked stage the unaligned clan on V joins Red and the Blue clan on V is freed. Clan 14 under Red's painted and held zone stays unaligned. |
+| D7 | Met. The panel says “Freed by you: one more turn with an army on its home makes it yours” for clan 13 and the feed names both civs. Inspect gives Red as the freer. In the reverse stage the feed raises an alert for Red and the panel names Blue. The CLI unit test reads the freed-by-you and freed-from-you lines for both cases. |
+
+The core outlook test checks the capital guard's tie-break, the raise fallback, an accepted
+move, equal win times, a rival army blocking the home and an unreachable home. Both views
+read the destination civ of a direct leaning transfer from `ClanLeft.other`, so the spec's
+join-reason lookup includes that event as well as `ClanJoined`. Build-3 can read and give
+`outlook::reach(w, civ).army_clan.order` when the part is present, and use
+`outlook::capital_guard` for the same capital-army selection. The S2 campaign, including
+D4's gift check, remains in build-5.

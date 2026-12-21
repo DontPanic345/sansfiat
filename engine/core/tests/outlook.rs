@@ -10,36 +10,49 @@ use engine::outlook;
 use engine::Order;
 
 #[test]
-fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_adds_only_land() {
+fn the_army_reach_keeps_the_capital_guard_and_accounts_for_the_freeing_turn() {
     let (mut w, ids, _) = led();
-    let red = ids[0];
-    // An unaligned clan three steps south of Red's capital: its first claim is the ring one step out.
-    let home = at_big(-5, 3);
-    let id = 9_000;
-    let mut k = w.clans.values().next().unwrap().clone();
-    k.id = id;
-    k.civ = None;
-    k.actor.home = home;
-    k.actor.territory = vec![home];
-    k.actor.market = None;
-    k.actor.people = 7.0;
-    k.leaning.clear();
-    w.clans.insert(id, k);
-    let to = outlook::claim_to(&w, red).expect("a claim reaches the clan");
-    assert_eq!((to.clan, to.home), (id, home));
-    assert_eq!(to.tiles.len(), 2, "two new tiles: {:?}", to.tiles);
-    assert_eq!(to.tiles.last(), Some(&home), "the path ends on the home");
-    let line = outlook::reach_line(&w, red);
-    assert!(
-        line.starts_with("in reach: claim 2 tiles to (-5, 3) ((-5, 2), (-5, 3)): covers the home of clan 9000"),
-        "{line}"
+    let (red, blue) = (ids[0], ids[1]);
+    let cap = w.civs[&red].capital;
+    let guard = put_camp(&mut w, red, cap);
+    let start = at_big(-5, 1);
+    let rival = at_big(-5, 2);
+    let unaligned = at_big(-5, 3);
+    for (id, home, civ) in [(9_000, rival, Some(blue)), (9_001, unaligned, None)] {
+        let mut k = engine::clans::new_clan(id, home, 7.0);
+        k.civ = civ;
+        w.clans.insert(id, k);
+    }
+    let raise = outlook::reach(&w, red).army_clan.unwrap();
+    assert_eq!((raise.army, raise.clan, raise.rival), (None, 9_000, Some(blue)));
+    assert!(matches!(raise.order, Order::Raise { n: 1, into: None, at: None, .. }));
+    assert!(raise.line(&w).contains("raise a warrior to win clan 9000 at (-5, 2)"));
+
+    let mut army = w.units[&guard].clone();
+    army.id = w.next_id;
+    let id = army.id;
+    w.units.insert(id, army);
+    assert_eq!(outlook::capital_guard(&w, red).unwrap().id, guard, "equal armies leave the lower id on guard");
+    assert_eq!(outlook::reach(&w, red).army_clan.unwrap().army, Some(id), "the second army can leave the capital");
+
+    w.units.get_mut(&id).unwrap().actor.home = start;
+    let target = outlook::reach(&w, red).army_clan.unwrap();
+    assert_eq!(
+        (target.army, target.clan, target.rival),
+        (Some(id), 9_000, Some(blue)),
+        "equal win times use the lower home"
     );
-    // Pressing it takes in the tile while the clan stays unaligned.
-    let mut tiles = w.civs[&red].claim.clone();
-    tiles.extend(&to.tiles);
-    w.order(red, Order::Claim { tiles }).expect("the named claim is accepted");
-    assert_eq!(engine::claim::tile_civ(&w, home), Some(red));
-    assert_eq!(w.clans[&id].civ, None);
+    assert_eq!(target.order, Order::Move { unit: id, to: rival });
+    assert!(target.line(&w).contains("frees Blue's clan 9000 (one more turn makes it yours)"));
+    w.order(red, target.order).expect("the named move is accepted");
+
+    let blocker = put_camp(&mut w, blue, rival);
+    let target = outlook::reach(&w, red).army_clan.unwrap();
+    assert_eq!((target.clan, target.home, target.people), (9_001, unaligned, 7.0));
+    assert!(target.line(&w).contains("wins clan 9001, 7.0 people"));
+    w.units.remove(&blocker);
+    w.tiles[rival].terrain = SEA;
+    assert_eq!(outlook::reach(&w, red).army_clan.unwrap().clan, 9_001, "unreachable homes are passed over");
 }
 
 #[test]
@@ -92,7 +105,7 @@ fn a_rival_tile_inside_the_ring_is_the_army_reach_and_a_capital_comes_first() {
 }
 
 #[test]
-fn nothing_in_reach_says_so_and_names_the_nearest_of_each() {
+fn nothing_in_reach_says_so_and_names_the_nearest_rival_land() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     // Red's land is an island: the sea runs round its first claim.
@@ -102,12 +115,15 @@ fn nothing_in_reach_says_so_and_names_the_nearest_of_each() {
             w.tiles[i].terrain = SEA;
         }
     }
+    for k in w.clans.values_mut() {
+        k.civ = Some(red);
+    }
     let r = outlook::reach(&w, red);
     assert!(!r.any(), "{r:?}");
-    assert!(r.near_clan.is_some() && r.near_rival.is_some());
+    assert!(r.near_rival.is_some());
     let line = outlook::reach_line(&w, red);
     assert!(line.starts_with("nothing you can order now brings a clan or a rival's land"), "{line}");
-    assert!(line.contains("the nearest clan not yours is clan"), "{line}");
+    assert!(line.contains("no clan is left that is not yours"), "{line}");
     assert!(line.contains("past every store's reach"), "{line}");
 }
 
