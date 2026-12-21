@@ -63,7 +63,7 @@ land path from its then-current tile. That bound includes a possible march past 
 and a defender too weak to hold the home. An answer means contesting the home or winning
 the clan back by army in the next five turns. The last column is Standing at +200 or the
 turn its capital fell. Every survivor wins clans. There are 19 answers among 58 losses with
-a defender within the walk bound.
+a defender within the walk bound. [Loss and answer TSV](canvas-answers.tsv)
 
 | Map | Civ | Won | Freed | Lost | Reachable losses | Answered in reach | Standing or fall |
 |---|---|---:|---:|---:|---:|---:|---|
@@ -137,6 +137,34 @@ that a clan objective survives the line-cut report when the mission continues.
 | Medium 8 | 46 / 67 | At +80 Red 811 is on the way to clan 495, 7.5 people four turns away. The +20 attempt on Gold's clan 109 does not turn into a freeing. |
 | Medium 9 | 104 / 121 | At +40 Gold 603 heads for clan 119. At +20 Red 601 is still committed to clan 147, a 33-turn walk by the cheapest route. The latter is too long for its pack and illustrates a remaining planning weakness. |
 | Large 8 | 63 / 92 | At +20 Blue 1619 reaches clan 266's home at (22, -10) for 20.7 people. At +180 Blue 2301 is on its way to defend clan 1815. |
+
+## Turn cost
+
+I ran sansfiat bench --size large 8 --after 50 with the release builds from
+origin/relay/638-base, build-3 (b065f73), and this planner. The first readings were
+29.151 ms per turn on the base and 29.902 ms before the planner edit. For the final
+comparison I alternated the three builds on the same CPU and used the median of
+three readings per build, with compiler jobs finished.
+
+| Build | Runs in ms/turn | Median |
+|---|---|---:|
+| Base | 29.343, 31.113, 30.455 | 30.455 |
+| Build-3 | 32.447, 40.872, 31.424 | 32.447 |
+| Build-4 | 57.050, 53.318, 53.529 | 53.529 |
+
+The cost target is unmet. The new median is 76% above the benchmark base and 65% above
+build-3. This times whole turns, including the marching, fighting and supply of the additional
+armies and their planner work.
+
+## Checks
+
+The one foreground engine/check.sh run passed Rust, the five native/Wasm digest comparisons,
+the Node and atlas checks, and 32 of 33 Chrome scripts. Its won.mjs failure came from the
+planner sending army 18 to V to contest Red army 17 on the winning turn. Both camps stood
+there and the clan correctly stayed unaligned. The fixture now isolates Blue's capital in
+the cases where its army is meant to stand elsewhere. All six won.mjs cases pass on rerun,
+including the staged cases that put Blue at the disputed home. The timing and outcome
+assertions are intact. Save version 35 still describes the same save shape.
 
 ## Verdicts
 

@@ -111,3 +111,26 @@ The foreground `engine/check.sh` run passed Rust, the five native/Wasm digest co
 the Node and atlas checks, and 32 of 33 Chrome scripts, including `won.mjs`. `art.mjs` found
 that the new feed kind had no sound mapping. The manifest now gives `clanFreed` the existing
 clan-departure sound. `art.mjs` and `won.mjs` both pass after that manifest edit.
+
+## Build-4 handoff
+
+The planner uses separate clan parties, prioritises relief and posts a capital guard when a
+rival seat is close. The new rules still resolve allegiance in the existing win step. Build-4
+runs the seven individual all-AI games and the three Red led comparisons, and watches Small 2
+to +60 in Chrome. It leaves the sweep to build-5. canvas.md contains both verdicts, each map's
+motion, Standing and turn-cost readings, and links to five Chrome shots and the full native
+reason and loss samples. The all-AI Small 2 page window has no Red freeing. Its first freeing
+comes later, as the canvas records. D6 misses the relief rate, the all-civ freeing target,
+the strict latest-note sample and the turn-cost target. Goal (AI) meets the stated page and
+army-win checks.
+
+The save shape stays at 35. The watched digest pins for small seeds 1–3 at turns 290, 279 and
+308 are 85f008acd3c208af, eafda69c415ae350 and 281f5e0426c64d27. The led small seed 2 pin at
+turn 300 is fb8922b6be3e60b2, with 1f4bd3cce2349a13 for state alone.
+
+The one foreground engine/check.sh run passes Rust, all five native/Wasm digest comparisons,
+the Node and atlas checks, and 32 of 33 Chrome scripts. In the old won.mjs fixture, Blue's army
+18 reaches V on the second turn and contests it with Red's army 17. The clan correctly stays
+unaligned. The browser fixture now puts Blue's capital on an island in the two cases where its
+army is meant to stand elsewhere. The cases that explicitly place Blue at the disputed home
+still do so. The focused won.mjs rerun passes all six cases with the original assertions.

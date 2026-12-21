@@ -148,9 +148,13 @@ export const PLACE_STATES = `(() => {
   return 'set';
 })()`;
 
-/** Red can march to U and then V, with Blue's army standing farther away. W is in reach of a zone at V. */
+/** Red can march to U and then V. Blue's capital is on an island. W is in reach of a zone at V. */
 export const WON = {
-  map: plains(8),
+  map: grid(8, (q, r) => {
+    const edge = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) === 8;
+    const aroundBlue = Math.max(Math.abs(q - 7), Math.abs(r + 5), Math.abs(q + r - 2)) === 1;
+    return edge || aroundBlue ? '~' : '.';
+  }),
   marks: marks(8, { A: [-5, 0], B: [7, -5], R: [-4, 0], U: [-2, 0], V: [-1, 0], W: [-1, 1], S: [-4, 3], X: [0, 0] }),
   civs: [{ mark: 'A' }, { mark: 'B' }],
   people: 18,
