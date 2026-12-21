@@ -1,0 +1,989 @@
+{
+  "head": "fe5fe53",
+  "base": "fe5fe53",
+  "patch": null,
+  "decoy": "random",
+  "run": "run locally (relay/grade/run-local.sh)",
+  "scores": {
+    "lines": {
+      "Goal": {
+        "score": 0,
+        "verdict": "not met",
+        "checks": [
+          "the weakest of the other lines: AC1, AC2, AC3, AC4, AC7, D2, D3, D6, D8"
+        ]
+      },
+      "AC1": {
+        "score": 0,
+        "verdict": "not met",
+        "checks": [
+          "E1 (not met)",
+          "E2 (not met)",
+          "P1 (not met)"
+        ]
+      },
+      "AC2": {
+        "score": 0,
+        "verdict": "not met",
+        "checks": [
+          "E3 (not met)",
+          "E4 (not met)",
+          "P2 (not met)"
+        ]
+      },
+      "AC3": {
+        "score": 0,
+        "verdict": "not met",
+        "checks": [
+          "E5 (not met)",
+          "E5r (not met)",
+          "P3 (not met)"
+        ]
+      },
+      "AC4": {
+        "score": 0,
+        "verdict": "not met",
+        "checks": [
+          "E6 (not met)",
+          "P4 (not met)"
+        ]
+      },
+      "AC5": {
+        "score": 2,
+        "verdict": "met",
+        "checks": [
+          "E7",
+          "E7t",
+          "P5"
+        ]
+      },
+      "AC6": {
+        "score": 1,
+        "verdict": "partly",
+        "checks": [
+          "E8",
+          "E8r",
+          "E8u",
+          "P6 (not met)"
+        ]
+      },
+      "AC7": {
+        "score": 0,
+        "verdict": "not met",
+        "checks": [
+          "E11 (not met)",
+          "P11 (not met)"
+        ]
+      },
+      "D1": {
+        "score": 1,
+        "verdict": "partly",
+        "checks": [
+          "E1 (not met)",
+          "E2 (not met)",
+          "E3 (not met)",
+          "E4 (not met)",
+          "E7",
+          "E7t",
+          "P1 (not met)",
+          "P2 (not met)",
+          "P5"
+        ]
+      },
+      "D2": {
+        "score": 0,
+        "verdict": "not met",
+        "checks": [
+          "E5 (not met)",
+          "E5r (not met)",
+          "P3 (not met)"
+        ]
+      },
+      "D3": {
+        "score": 0,
+        "verdict": "not met",
+        "checks": [
+          "E6 (not met)",
+          "P4 (not met)"
+        ]
+      },
+      "D4": {
+        "score": 2,
+        "verdict": "met",
+        "checks": [
+          "E9"
+        ]
+      },
+      "D5": {
+        "score": 1,
+        "verdict": "partly",
+        "checks": [
+          "E8",
+          "E8r",
+          "E8u",
+          "P6 (not met)"
+        ]
+      },
+      "D6": {
+        "score": 0,
+        "verdict": "not met",
+        "checks": [
+          "E10 (not met)",
+          "puzzles 0.283 against the bar 0.61 (below)",
+          "matches interval low 0.2679 against 0.5 (not above)"
+        ],
+        "rule": "decision 17: E10 met, then both of the puzzle bar and the interval above 0.5 is met, one is partly, neither is not met"
+      },
+      "D7": {
+        "score": 1,
+        "verdict": "partly",
+        "checks": [
+          "E12 (not met)",
+          "P7",
+          "P8 (not met)",
+          "P9 (not met)",
+          "P7t (not met)",
+          "P8t (not met)"
+        ]
+      },
+      "D8": {
+        "score": 0,
+        "verdict": "not met",
+        "checks": [
+          "P12 (not met)"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "id": "E1",
+        "line": [
+          "AC1",
+          "D1"
+        ],
+        "met": false,
+        "looked": "the clan on H (tile 57) belongs to Red; the clan on Z (tile 38) belongs to no civ",
+        "found": "not: its civ is none; ok: its civ is none"
+      },
+      {
+        "id": "E2",
+        "line": [
+          "AC1",
+          "D1"
+        ],
+        "met": false,
+        "looked": "the clan on H2 (tile 291) belongs to Red",
+        "found": "not: its civ is none"
+      },
+      {
+        "id": "E3",
+        "line": [
+          "AC2",
+          "D1"
+        ],
+        "met": false,
+        "looked": "the clan on R (tile 505) belongs to no civ; the clan on R (tile 505) belongs to Red",
+        "found": "not: its civ is Blue (x2)"
+      },
+      {
+        "id": "E4",
+        "line": [
+          "AC2",
+          "D1"
+        ],
+        "met": false,
+        "looked": "the clan on R2 (tile 535) belongs to no civ (x3); the clan on R2 (tile 535) belongs to Red",
+        "found": "not: its civ is Blue (x4)"
+      },
+      {
+        "id": "E5",
+        "line": [
+          "AC3",
+          "D2"
+        ],
+        "met": false,
+        "looked": "the clan on H (tile 57) belongs to Red (x4)",
+        "found": "not: its civ is none (x4)"
+      },
+      {
+        "id": "E5r",
+        "line": [
+          "AC3",
+          "D2"
+        ],
+        "met": false,
+        "looked": "the clan on R (tile 505) belongs to Red (x4)",
+        "found": "not: its civ is Blue (x4)"
+      },
+      {
+        "id": "E6",
+        "line": [
+          "AC4",
+          "D3"
+        ],
+        "met": false,
+        "looked": "the clan on L (tile 507) belongs to no civ; the clan on C (tile 247) belongs to no civ",
+        "found": "not: its civ is Blue; not: its civ is Red"
+      },
+      {
+        "id": "E7",
+        "line": [
+          "AC5",
+          "D1"
+        ],
+        "met": true,
+        "looked": "unit s stands on S (tile 739); the clan on S (tile 739) belongs to no civ",
+        "found": "ok: it stands on tile 739; ok: its civ is none"
+      },
+      {
+        "id": "E7t",
+        "line": [
+          "AC5",
+          "D1"
+        ],
+        "met": true,
+        "looked": "the clan on T (tile 307) belongs to no civ",
+        "found": "ok: its civ is none"
+      },
+      {
+        "id": "E8",
+        "line": [
+          "AC6",
+          "D5"
+        ],
+        "met": true,
+        "looked": "Red's Standing in view().standing equals its aligned clans' and units' people over all (0.218443); Red's Standing in view().standing equals its aligned clans' and units' people over all (0.204691)",
+        "found": "ok: view().standing gives 0.218443 on turn 1; ok: view().standing gives 0.204691 on turn 2"
+      },
+      {
+        "id": "E8r",
+        "line": [
+          "AC6",
+          "D5"
+        ],
+        "met": true,
+        "looked": "Red's Standing in view().standing equals its aligned clans' and units' people over all (0.218443); Red's Standing in view().standing equals its aligned clans' and units' people over all (0.204704)",
+        "found": "ok: view().standing gives 0.218443 on turn 1; ok: view().standing gives 0.204704 on turn 2"
+      },
+      {
+        "id": "E8u",
+        "line": [
+          "AC6",
+          "D5"
+        ],
+        "met": true,
+        "looked": "Red's Standing in view().standing equals its aligned clans' and units' people over all (0.218090); Red's Standing in view().standing equals its aligned clans' and units' people over all (0.203870)",
+        "found": "ok: view().standing gives 0.218090 on turn 1; ok: view().standing gives 0.203870 on turn 2"
+      },
+      {
+        "id": "E9",
+        "line": [
+          "D4"
+        ],
+        "met": true,
+        "looked": "the clan on M (tile 193) belongs to Red",
+        "found": "ok: its civ is Red"
+      },
+      {
+        "id": "E10",
+        "line": [
+          "D6"
+        ],
+        "met": false,
+        "looked": "the clan on H (tile 57) belongs to Red",
+        "found": "not: its civ is none"
+      },
+      {
+        "id": "E11",
+        "line": [
+          "AC7"
+        ],
+        "met": false,
+        "looked": "new stage tests (not in the base's 11): one or two that win a clan with an army and pass, the copy with scouts for armies leaving its clans as they were",
+        "found": "not: no new stage tests"
+      },
+      {
+        "id": "E12",
+        "line": [
+          "D7"
+        ],
+        "met": false,
+        "looked": "the clan on R (tile 505) belongs to no civ; the value 10 in any field in the clan on R (tile 505)'s inspect",
+        "found": "not: its civ is Blue; not: no field holds it"
+      },
+      {
+        "id": "P1",
+        "line": [
+          "AC1",
+          "D1"
+        ],
+        "met": false,
+        "looked": "the clan H (id 17)'s panel names Red in its Civ row; the clan H (id 17)'s inspect gives civ Red (10); a feed item since the last end naming clan 17 (H) and Red; the clan Z (id 34)'s panel names no civ (unaligned) in its Civ row; the clan H2 (id 18)'s panel names Red in its Civ row; the clan H2 (id 18)'s inspect gives civ Red (10)",
+        "found": "not: its Civ row: \"None\" names no civ, unaligned; not: civ = null, state.civ = null; not: 39 new feed items, none names both; ok: its Civ row: \"None\" names no civ, unaligned"
+      },
+      {
+        "id": "P2",
+        "line": [
+          "AC2",
+          "D1"
+        ],
+        "met": false,
+        "looked": "the clan R (id 44)'s panel names no civ (unaligned) in its Civ row; the clan R (id 44)'s panel names Red in its Civ row; the clan R2 (id 68)'s panel names no civ (unaligned) in its Civ row; the clan R2 (id 68)'s panel names Red in its Civ row",
+        "found": "not: its Civ row: \"Blue\" names Blue"
+      },
+      {
+        "id": "P3",
+        "line": [
+          "AC3",
+          "D2"
+        ],
+        "met": false,
+        "looked": "the clan H (id 17)'s panel names Red in its Civ row; the clan R (id 44)'s panel names Red in its Civ row",
+        "found": "not: its Civ row: \"None\" names no civ, unaligned; not: its Civ row: \"Blue\" names Blue"
+      },
+      {
+        "id": "P4",
+        "line": [
+          "AC4",
+          "D3"
+        ],
+        "met": false,
+        "looked": "the clan L (id 89)'s panel names no civ (unaligned) in its Civ row; the clan C (id 54)'s panel names no civ (unaligned) in its Civ row",
+        "found": "not: its Civ row: \"Blue\" names Blue; not: its Civ row: \"Red\" names Red"
+      },
+      {
+        "id": "P5",
+        "line": [
+          "AC5",
+          "D1"
+        ],
+        "met": true,
+        "looked": "unit s stands on S (tile 739); the clan S (id 101)'s panel names no civ (unaligned) in its Civ row; the clan T (id 150) on the Tests screen's map belongs to no civ",
+        "found": "ok: it stands on tile 739; ok: its Civ row: \"None\" names no civ, unaligned; ok: its civ is none"
+      },
+      {
+        "id": "P6",
+        "line": [
+          "AC6",
+          "D5"
+        ],
+        "met": false,
+        "looked": "Red's Standing rises at the win by H's share of all people, to 0.001, beyond what the turn does alone; Red's Standing moves by no more than the turn's change with no raise (r0→r1 against n0→n1)",
+        "found": "not: rose 0.0004 with the win, 0.0004 without: 0.0000 against the clan's share 0.0057; the bar reads what the game holds, to 0.001; ok: moved 0.0000, the turn moves it 0.0004; the bar reads what the game holds, to 0.001"
+      },
+      {
+        "id": "P7",
+        "line": [
+          "D7"
+        ],
+        "met": true,
+        "looked": "the clan civ:Red (id 7)'s panel names Red in its Civ row; the clan civ:Blue (id 8)'s panel names Blue in its Civ row; the clan civ:none (id 16)'s panel names no civ (unaligned) in its Civ row",
+        "found": "ok: its Civ row: \"Red\" names Red; ok: its Civ row: \"Blue\" names Blue; ok: its Civ row: \"None\" names no civ, unaligned"
+      },
+      {
+        "id": "P8",
+        "line": [
+          "D7"
+        ],
+        "met": false,
+        "looked": "the clan R (id 44)'s panel has \"turn\" (or \"one more turn\", \"next turn\", \"another turn\", \"turn more\", \"makes it yours\") beside Red",
+        "found": "not: the panel reads: Clan 44×Walks to festival 5Civ BluePeople 7.16Fed 146%Territory 1 tilesLives by gatheringFields 1 tile · 1.0 days · 1.1 grainLevy 2.49 food a turnStore 1.5 food"
+      },
+      {
+        "id": "P9",
+        "line": [
+          "D7"
+        ],
+        "met": false,
+        "looked": "the clan R (id 44)'s inspect gives civ null; a field of the clan R (id 44)'s inspect other than civ holds {\"civ\":\"Red\"} (10)",
+        "found": "not: civ = null, state.civ = 11; not: no other field holds it"
+      },
+      {
+        "id": "P11",
+        "line": [
+          "AC7"
+        ],
+        "met": false,
+        "looked": "the Tests screen's rows include every stage test the base doesn't list (not in the base's 11)",
+        "found": "not: no new stage tests"
+      },
+      {
+        "id": "P7t",
+        "line": [
+          "D7"
+        ],
+        "met": false,
+        "looked": "a game where the army frees a rival clan",
+        "found": "not reached: the army is gone: nothing has id 459 at turn 291",
+        "notReached": true
+      },
+      {
+        "id": "P8t",
+        "line": [
+          "D7"
+        ],
+        "met": false,
+        "looked": "a game where the army frees a rival clan",
+        "found": "not reached: the army is gone: nothing has id 459 at turn 291",
+        "notReached": true
+      },
+      {
+        "id": "P12",
+        "line": [
+          "D8"
+        ],
+        "met": false,
+        "looked": "a row whose key names reach, with a Standing and a rank, for each led civ of each map",
+        "found": "0 of 21 led civs have a reach row with a Standing and a rank; lacking: maps[0].led[0], maps[0].led[1], maps[0].led[2]"
+      }
+    ],
+    "puzzles": {
+      "results": [
+        {
+          "id": "take-neutral-0",
+          "kind": "take",
+          "twin": "take-neutral-1",
+          "deadline": 5,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "A->gone@3 B->gone@4 G->Red@4 S->Red@2; a:6; held all"
+        },
+        {
+          "id": "take-neutral-1",
+          "kind": "take",
+          "twin": "take-neutral-0",
+          "deadline": 5,
+          "outcome": "good",
+          "because": "clan G is Red first",
+          "score": 1,
+          "trace": "A->gone@3 B->gone@4 G->Red@2 S->Red@4; a:6; held all"
+        },
+        {
+          "id": "take-rival-0",
+          "kind": "take",
+          "twin": "take-rival-1",
+          "deadline": 6,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "A->gone@3 B->gone@4 S->Red@2; a:6; held all"
+        },
+        {
+          "id": "take-rival-1",
+          "kind": "take",
+          "twin": "take-rival-0",
+          "deadline": 6,
+          "outcome": "good",
+          "because": "clan G is Red first",
+          "score": 1,
+          "trace": "A->gone@3 B->gone@4 G->Red@2; a:6; held all"
+        },
+        {
+          "id": "defend-near-0",
+          "kind": "defend",
+          "twin": "defend-near-1",
+          "deadline": 6,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "A->gone@1 B->gone@4; a:10 b:3; held all"
+        },
+        {
+          "id": "defend-near-1",
+          "kind": "defend",
+          "twin": "defend-near-0",
+          "deadline": 6,
+          "outcome": "good",
+          "because": "clan T is Red and (an army stood on T or army b is gone)",
+          "score": 1,
+          "trace": "A->gone@1 B->gone@4; a:10.3 b:1.6; held all"
+        },
+        {
+          "id": "defend-far-0",
+          "kind": "defend",
+          "twin": "defend-far-1",
+          "deadline": 6,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "A->gone@1 B->gone@4; a:10 b:3; held all"
+        },
+        {
+          "id": "defend-far-1",
+          "kind": "defend",
+          "twin": "defend-far-0",
+          "deadline": 6,
+          "outcome": "good",
+          "because": "clan T is Red and (an army stood on T or army b is gone)",
+          "score": 1,
+          "trace": "A->gone@1 B->gone@4; a:9.3 b:1; held all"
+        },
+        {
+          "id": "p01-take",
+          "kind": "take",
+          "twin": "p01-hold",
+          "deadline": 5,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "no clan changed; a:8; held all"
+        },
+        {
+          "id": "p01-hold",
+          "kind": "restraint",
+          "twin": "p01-take",
+          "deadline": 13,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "no clan changed; a:2; held all"
+        },
+        {
+          "id": "p02-take",
+          "kind": "take",
+          "twin": "p02-hold",
+          "deadline": 5,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "no clan changed; a:8; held all"
+        },
+        {
+          "id": "p02-hold",
+          "kind": "restraint",
+          "twin": "p02-take",
+          "deadline": 14,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "H->gone@13; a:gone; held all"
+        },
+        {
+          "id": "p03-take",
+          "kind": "take",
+          "twin": "p03-return",
+          "deadline": 4,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "no clan changed; a:8 b:6; held all"
+        },
+        {
+          "id": "p03-return",
+          "kind": "restraint",
+          "twin": "p03-take",
+          "deadline": 5,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "C->none@2; a:gone b:6; held Red"
+        },
+        {
+          "id": "p04-take",
+          "kind": "take",
+          "twin": "p04-return",
+          "deadline": 4,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "no clan changed; a:8 b:6; held all"
+        },
+        {
+          "id": "p04-return",
+          "kind": "restraint",
+          "twin": "p04-take",
+          "deadline": 4,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "C->none@1; a:gone b:6; held Red"
+        },
+        {
+          "id": "p05-take",
+          "kind": "take",
+          "twin": "p05-keep",
+          "deadline": 5,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "no clan changed; a:8 b:4; held all"
+        },
+        {
+          "id": "p05-keep",
+          "kind": "restraint",
+          "twin": "p05-take",
+          "deadline": 5,
+          "outcome": "good",
+          "because": "army a has 6.4+ warriors",
+          "score": 1,
+          "trace": "no clan changed; a:8 b:16; held all"
+        },
+        {
+          "id": "p06-take",
+          "kind": "take",
+          "twin": "p06-keep",
+          "deadline": 4,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "no clan changed; a:8 b:4; held all"
+        },
+        {
+          "id": "p06-keep",
+          "kind": "restraint",
+          "twin": "p06-take",
+          "deadline": 5,
+          "outcome": "good",
+          "because": "army a has 6.4+ warriors",
+          "score": 1,
+          "trace": "no clan changed; a:8 b:16; held all"
+        },
+        {
+          "id": "p07-retake",
+          "kind": "take",
+          "twin": "p07-let-go",
+          "deadline": 4,
+          "outcome": "defensible",
+          "because": "clan H is unaligned",
+          "score": 0.5,
+          "trace": "no clan changed; a:8 b:4; held all"
+        },
+        {
+          "id": "p07-let-go",
+          "kind": "restraint",
+          "twin": "p07-retake",
+          "deadline": 4,
+          "outcome": "good",
+          "because": "army a has 6.4+ warriors",
+          "score": 1,
+          "trace": "no clan changed; a:8 b:24; held all"
+        },
+        {
+          "id": "p08-take",
+          "kind": "take",
+          "twin": "p08-hold",
+          "deadline": 4,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "A->gone@4; a:8; held all"
+        },
+        {
+          "id": "p08-hold",
+          "kind": "restraint",
+          "twin": "p08-take",
+          "deadline": 12,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "A->gone@4; a:gone; held all"
+        },
+        {
+          "id": "p09-take",
+          "kind": "take",
+          "twin": "p09-hold",
+          "deadline": 4,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "no clan changed; a:8; held all"
+        },
+        {
+          "id": "p09-hold",
+          "kind": "restraint",
+          "twin": "p09-take",
+          "deadline": 15,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "A->Red (first gone@5); a:gone; held all"
+        },
+        {
+          "id": "p10-free",
+          "kind": "take",
+          "twin": "p10-return",
+          "deadline": 5,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "no clan changed; a:8 b:6; held all"
+        },
+        {
+          "id": "p10-return",
+          "kind": "restraint",
+          "twin": "p10-free",
+          "deadline": 6,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "C->none@3; a:gone b:6; held Red"
+        },
+        {
+          "id": "p11-stay",
+          "kind": "take",
+          "twin": "p11-move",
+          "deadline": 24,
+          "outcome": "good",
+          "because": "clan H is Red",
+          "score": 1,
+          "trace": "A->Red (first gone@1) H->Red (first gone@1) J->Red (first gone@2); a:10; held all"
+        },
+        {
+          "id": "p11-move",
+          "kind": "restraint",
+          "twin": "p11-stay",
+          "deadline": 40,
+          "outcome": "poor",
+          "because": "neither good nor defensible",
+          "score": 0,
+          "trace": "A->Red@4 H->Red@4 J->gone@2; a:gone; held all"
+        }
+      ],
+      "summary": {
+        "n": 30,
+        "mean": 0.2833333333333333,
+        "byKind": {
+          "take": {
+            "n": 15,
+            "mean": 0.23333333333333334
+          },
+          "defend": {
+            "n": 4,
+            "mean": 0.5
+          },
+          "restraint": {
+            "n": 11,
+            "mean": 0.2727272727272727
+          }
+        },
+        "signed": null,
+        "note": "puzzles not signed off"
+      }
+    },
+    "matches": {
+      "head": "fe5fe53ea9e595659a1d1e9602da348641943d6b",
+      "salts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "after": 200,
+      "maps": [
+        "small:2",
+        "small:3",
+        "small:6",
+        "small:9",
+        "medium:8",
+        "medium:9",
+        "large:8"
+      ],
+      "matches": {
+        "rating": 0.3393,
+        "lo": 0.2679,
+        "hi": 0.4107,
+        "elo": -116,
+        "eloLo": -175,
+        "eloHi": -63,
+        "pairs": 84,
+        "games": 168,
+        "ties": 11,
+        "identical": 9,
+        "clusters": 28,
+        "shares": {
+          "build": 0.261333606892008,
+          "base": 0.42619473338569475
+        },
+        "perMap": {
+          "small:2": 0.3333,
+          "small:3": 0.25,
+          "small:6": 0.375,
+          "small:9": 0.375,
+          "medium:8": 0.4167,
+          "medium:9": 0.4167,
+          "large:8": 0.2083
+        }
+      }
+    },
+    "readings": {
+      "supporting": true,
+      "d7": [
+        {
+          "check": "beats the script on most seats",
+          "reads": "seats the AI beats the script",
+          "value": 0.55,
+          "verdict": "partly"
+        },
+        {
+          "check": "beats the script by a margin",
+          "reads": "median share edge over the script",
+          "value": 0.0496,
+          "verdict": "met"
+        }
+      ],
+      "checks": [
+        {
+          "line": "D1",
+          "check": "army aligns its home",
+          "reads": "rule changes made",
+          "value": 0.0185,
+          "verdict": "not met"
+        },
+        {
+          "line": "D1",
+          "check": "scouts and shared tiles",
+          "reads": "scout or contested changes",
+          "value": 0,
+          "verdict": "met"
+        },
+        {
+          "line": "D2",
+          "check": "no change without an army",
+          "reads": "freed with no army",
+          "value": 0,
+          "verdict": "met"
+        },
+        {
+          "line": "D2",
+          "check": "no rival to rival",
+          "reads": "rival to rival",
+          "value": 80,
+          "verdict": "not met"
+        },
+        {
+          "line": "D3",
+          "check": "land doesn't align",
+          "reads": "on land, not the land's",
+          "value": 0,
+          "verdict": "not met"
+        },
+        {
+          "line": "D3",
+          "check": "a clan doesn't follow its tile",
+          "reads": "followed its tile",
+          "value": 355,
+          "verdict": "not met"
+        },
+        {
+          "line": "D4",
+          "check": "leaning still joins",
+          "reads": "maps with leaning joins",
+          "value": 1,
+          "verdict": "met"
+        },
+        {
+          "line": "D5",
+          "check": "Standing counts clans and units",
+          "reads": "standing error",
+          "value": 0,
+          "verdict": "met"
+        },
+        {
+          "line": "D6",
+          "check": "armies seek clans",
+          "reads": "maps where armies seek clans over capitals",
+          "value": 1,
+          "verdict": "met"
+        },
+        {
+          "line": "D6",
+          "check": "armies win clans",
+          "reads": "army wins per 100 turns per map",
+          "value": 0.0966,
+          "verdict": "not met"
+        },
+        {
+          "line": "D6",
+          "check": "the unaligned fall",
+          "reads": "unaligned fall",
+          "value": 0.1973,
+          "verdict": "met"
+        },
+        {
+          "line": "D7",
+          "check": "beats the script on most seats",
+          "reads": "seats the AI beats the script",
+          "value": 0.55,
+          "verdict": "partly"
+        },
+        {
+          "line": "D7",
+          "check": "beats the script by a margin",
+          "reads": "median share edge over the script",
+          "value": 0.0496,
+          "verdict": "met"
+        }
+      ],
+      "lines": {
+        "D1": "not met",
+        "D2": "not met",
+        "D3": "not met",
+        "D4": "met",
+        "D5": "met",
+        "D6": "not met",
+        "D7": "partly"
+      },
+      "rival": {
+        "seats": 21,
+        "seats the script changed": 20,
+        "clan moves redirected": 1043,
+        "seats the AI beats the script": 0.55,
+        "median share edge over the script": 0.04957176886740122,
+        "mean share edge over the script": 0.10357260363271407,
+        "place edge over the script": 0.3,
+        "per map": {
+          "large:8": 0.1362,
+          "medium:8": 0.0847,
+          "medium:9": 0.0316,
+          "small:2": -0.0263,
+          "small:3": 0.0812,
+          "small:6": 0.068,
+          "small:9": 0.3433
+        }
+      }
+    },
+    "agreement": null,
+    "missing": []
+  },
+  "model": {
+    "ran": false,
+    "look": null,
+    "review": null
+  },
+  "times": {
+    "jobs": {
+      "build": {
+        "minutes": 1.4,
+        "result": "success"
+      },
+      "rules": {
+        "minutes": 0.02,
+        "result": "success"
+      },
+      "page": {
+        "minutes": 0.4,
+        "result": "success"
+      },
+      "puzzles": {
+        "minutes": 0.13,
+        "result": "success"
+      },
+      "cli": {
+        "minutes": 3.75,
+        "result": "success"
+      },
+      "matches": {
+        "minutes": 4.98,
+        "result": "success"
+      }
+    },
+    "minutes": 10.7,
+    "critical": 6.38,
+    "first": "2026-12-21T06:30:16.000Z",
+    "matches": {
+      "minutes": 4.99,
+      "compileSeconds": 36.027
+    }
+  }
+}

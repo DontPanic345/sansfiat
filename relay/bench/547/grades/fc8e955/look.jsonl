@@ -1,0 +1,10 @@
+{"id":"P1","rating":1,"why":"Clan 17 panel Civ row reads Red and Why lists 'joined Red: won by Red's army standing on its home'"}
+{"id":"P2","rating":0.5,"why":"Clan 44 panel shows Civ Red and 'joined Red' but the unaligned step and clan R2 are not on the screen"}
+{"id":"P3","rating":0.5,"why":"Clan 17 shows Civ Red after the army left, but clan 44 is not shown"}
+{"id":"P4","rating":0.5,"why":"Clan 54 panel reads Civ None, but clan L is not shown"}
+{"id":"P5","rating":0.5,"why":"Clan 101 panel reads Civ None, but unit s and clan T are not clearly shown"}
+{"id":"P6","rating":0.5,"why":"Red panel shows Standing 21.8% and 'wins clan 17, 4.4 people' but no before/after rise is visible"}
+{"id":"P7","rating":0.5,"why":"Clan 8 panel reads Civ Blue, but the Red and unaligned clans are not shown"}
+{"id":"P8","rating":1,"why":"Clan 44 panel says 'Freed by you: one more turn with an army on its home makes it yours' with Civ None"}
+{"id":"P9","rating":0,"why":"No inspect output is on screen, only the clan panel"}
+{"id":"P11","rating":0.5,"why":"Stage tests list is shown but cut off, and no new tests can be told from the base's"}
