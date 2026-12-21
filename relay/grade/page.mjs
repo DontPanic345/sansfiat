@@ -65,7 +65,7 @@ export const feedNames = (items, id, civ) =>
 class Fail extends Error {}
 
 /** One page, a position staged on it, and what a check does and reads there. */
-class PageRun {
+export class PageRun {
   constructor(page, bench, benchDir, outDir, id) {
     this.page = page;
     this.bench = bench;

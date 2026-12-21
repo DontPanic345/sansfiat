@@ -57,8 +57,10 @@ export function holds(fact, H, run, ai) {
   if (fact.any) return fact.any.some((f) => holds(f, H, run, ai));
   if (fact.not) return !holds(fact.not, H, run, ai);
   if ('clan' in fact) {
+    // A clan that moves off its home keeps the civ it had when it went (the copy's economy moves clans).
     const own = (s) => s.clans[fact.clan];
-    if (own(end) !== fact.civ) return false;
+    const last = own(end) === 'gone' ? [...H].reverse().map(own).find((x) => x !== 'gone') : own(end);
+    if (last !== fact.civ) return false;
     const firstOf = (m) => H.find((s) => s.clans[m] === fact.civ)?.turn;
     const t = firstOf(fact.clan);
     if (fact.by !== undefined && !(t <= fact.by)) return false;
@@ -142,7 +144,7 @@ function trace(H, pz) {
   const moved = [];
   for (const m of Object.keys(end.clans)) {
     const s = H.find((x) => x.clans[m] !== H[0].clans[m]);
-    if (s) moved.push(`${m}->${s.clans[m] ?? 'none'}@${s.turn}`);
+    if (s) moved.push(`${m}->${end.clans[m] ?? 'none'}${s.clans[m] === end.clans[m] ? '' : ` (first ${s.clans[m] ?? 'none'}`}@${s.turn}${s.clans[m] === end.clans[m] ? '' : ')'}`);
   }
   const people = Object.entries(end.units).map(([u, x]) => `${u}:${x ? Math.round(x.people * 10) / 10 : 'gone'}`);
   return `${moved.join(' ') || 'no clan changed'}; ${people.join(' ')}; held ${Object.entries(end.held).filter(([, h]) => !h).map(([c]) => c).join(',') || 'all'}`;

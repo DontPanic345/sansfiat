@@ -65,6 +65,8 @@ for (const p of puzzles) {
   if (r.error) throw new Error(`${p.id}: ${r.error}`);
   p.deadline = r.deadline;
   p.refTurn = r.turn;
+  // `by: '@ref+N'`: N turns after the scripted take's own win.
+  p.outcomes = JSON.parse(JSON.stringify(p.outcomes).replace(/"@ref\+(\d+)"/g, (_, n) => String(r.turn + Number(n))));
 }
 writeFileSync(file, JSON.stringify({ signed, puzzles }, null, 1) + '\n');
 console.log(puzzles.map((p) => `${p.id}: ref turn ${p.refTurn}, deadline ${p.deadline}`).join('\n'));

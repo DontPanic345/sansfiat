@@ -658,7 +658,7 @@
      {
       "clan": "H",
       "civ": "Red",
-      "by": "@ref+1"
+      "by": 2
      }
     ],
     "defensible": [
@@ -1537,7 +1537,7 @@
      {
       "clan": "H",
       "civ": "Red",
-      "by": "@ref+1"
+      "by": 3
      }
     ],
     "defensible": [
