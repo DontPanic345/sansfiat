@@ -4,7 +4,7 @@
 
 use super::line::line;
 use super::{cap_of, Unit, EPS};
-use crate::actors::{Actor, Carrier};
+use crate::actors::Carrier;
 use crate::data::*;
 use crate::market::{add, take, total};
 use crate::settle;
@@ -48,11 +48,11 @@ pub(super) fn supply(w: &mut World, id: u32, labour: f64, want: f64) -> (f64, f6
     let Some((path, cost, _)) = line(w, id) else { return (0.0, 0.0) };
     let end = path.last().copied().unwrap_or(home);
     let stall = settle::store(w, civ, end).is_none();
-    let held = if stall { stall_food(w, id, end) } else { settle::store(w, civ, end).map_or(0.0, total) };
+    let held = if stall { stall_food(w, id, end) } else { settle::store(w, civ, end).map_or(0.0, |s| total(&s.store)) };
     let mut food = want.min(held);
     let mut used = 0.0;
     if cost > 0.0 {
-        let load = Actor::carry(Carrier::Warrior).load;
+        let load = w.units[&id].carry(Carrier::Warrior).load;
         food = food.min(labour * load / cost);
         used = food * cost / load;
     }
@@ -62,7 +62,7 @@ pub(super) fn supply(w: &mut World, id: u32, labour: f64, want: f64) -> (f64, f6
     let got = if stall {
         w.units.get_mut(&id).unwrap().stall.as_mut().map(|s| take(&mut s.food, food)).unwrap_or_default()
     } else {
-        settle::store_mut(w, civ, end).map(|s| take(s, food)).unwrap_or_default()
+        settle::store_mut(w, civ, end).map(|s| take(&mut s.store, food)).unwrap_or_default()
     };
     add(&mut w.units.get_mut(&id).unwrap().store, &got);
     (used, food)

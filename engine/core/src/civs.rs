@@ -185,7 +185,7 @@ impl From<CivFlat> for Civ {
             market: f.market,
             capital: f.capital,
             founded: f.founded,
-            actor: Actor { store: f.store, lots: f.lots, ..Actor::new(f.capital, 0.0) },
+            actor: Actor { store: f.store, lots: f.lots, market: Some(f.market), ..Actor::new(f.capital, 0.0) },
             lost: f.lost,
             clan: f.clan,
             army: f.army,
@@ -256,7 +256,7 @@ pub fn found(w: &mut World) {
             market: mid,
             capital,
             founded: w.turn,
-            actor: Actor { store: CIV.endowment, ..Actor::new(capital, 0.0) },
+            actor: Actor { store: CIV.endowment, market: Some(mid), ..Actor::new(capital, 0.0) },
             lost: 0.0,
             clan: 0,
             army: Counters::default(),
@@ -415,7 +415,7 @@ pub fn fall(w: &mut World, civ: u32, by: u32) {
         .map(|u| u.id)
         .collect();
     for id in armies {
-        let room = (units::pack_cap(w.units[&id].people) - total(&w.units[&id].store)).max(0.0);
+        let room = (units::cap_of(&w.units[&id]) - total(&w.units[&id].store)).max(0.0);
         let amount = room.min(total(&w.civs[&civ].store));
         let got = take(&mut w.civs.get_mut(&civ).unwrap().store, amount);
         add(&mut w.units.get_mut(&id).unwrap().store, &got);
@@ -475,7 +475,7 @@ pub fn keep(w: &World, civ: u32) -> f64 {
     match c.keep {
         Some(k) => k,
         None if !w.config.army => 0.0,
-        None => units::pack_cap(units::camp(w, civ).map_or(f64::from(UNIT.first), |u| u.people)),
+        None => units::camp(w, civ).map_or_else(|| units::pack_cap(f64::from(UNIT.first)), units::cap_of),
     }
 }
 
@@ -497,24 +497,20 @@ pub fn levy(w: &mut World, mid: u32) {
     if !w.config.army {
         return;
     }
-    let seat = crate::settle::of_market(w, mid).map(|s| (s.civ, Some(s.id)));
-    let Some((civ, settlement)) = seat.or_else(|| alive(w).find(|c| c.market == mid).map(|c| (c.id, None))) else {
+    let Some(civ) =
+        crate::settle::of_market(w, mid).map(|s| s.civ).or_else(|| alive(w).find(|c| c.market == mid).map(|c| c.id))
+    else {
         return;
     };
+    let Some(tile) = w.markets.get(&mid).map(|m| m.tile) else { return };
+    let Some(seat) = crate::settle::seat(w, civ, tile) else { return };
+    let (settlement, held, cap, mut stored) = (seat.settlement, total(&seat.actor.store), seat.cap, seat.actor.store);
     if w.civs.get(&civ).is_none_or(|c| c.is_out() || (settlement.is_none() && c.besieged)) {
         return;
     }
     let ids: Vec<u32> =
         w.clans.values().filter(|c| c.market == Some(mid) && c.civ == Some(civ)).map(|c| c.id).collect();
-    let (held, cap) = match settlement {
-        Some(s) => (total(&w.settlements[&s].store), SETTLE.store_cap),
-        None => (total(&w.civs[&civ].store), CIV.store_cap),
-    };
     let mut room = (cap - held).max(0.0);
-    let mut stored = match settlement {
-        Some(s) => w.settlements[&s].store,
-        None => w.civs[&civ].store,
-    };
     let mut paid_by = Vec::new();
     for id in ids {
         let c = w.clans.get_mut(&id).unwrap();
@@ -538,24 +534,16 @@ pub fn levy(w: &mut World, mid: u32) {
         }
         let sum = crate::market::total(&paid);
         let lots = if w.config.exchange { Some(w.clans[&id].lots.clone()) } else { None };
-        match settlement {
-            Some(s) => {
-                let seat = w.settlements.get_mut(&s).unwrap();
-                if let Some(lots) = &lots {
-                    seat.lots.arrive(&seat.store, &paid, lots);
-                }
-                add(&mut seat.store, &paid);
-                *w.settle_levied.entry(s).or_insert(0.0) += sum;
-            }
-            None => {
-                let civ_state = w.civs.get_mut(&civ).unwrap();
-                if let Some(lots) = &lots {
-                    let held = civ_state.store;
-                    civ_state.actor.lots.arrive(&held, &paid, lots);
-                }
-                add(&mut civ_state.store, &paid);
-                civ_state.levied += sum;
-            }
+        let store = crate::settle::store_mut(w, civ, tile).expect("the store the levy finds");
+        if let Some(lots) = &lots {
+            let before = store.store;
+            store.lots.arrive(&before, &paid, lots);
+        }
+        add(&mut store.store, &paid);
+        if let Some(s) = settlement {
+            *w.settle_levied.entry(s).or_insert(0.0) += sum;
+        } else {
+            w.civs.get_mut(&civ).unwrap().levied += sum;
         }
         w.levied.insert(id, sum);
         paid_by.push((id, share < CIV.levy));
@@ -585,13 +573,7 @@ pub fn upkeep(w: &mut World) {
     for id in ids {
         let back = crate::exchange::pay_back(w, id, w.civs[&id].capital);
         let civ = w.civs.get_mut(&id).unwrap();
-        crate::actors::spoil_keeping(&mut civ.store, back);
-        let total = total(&civ.store);
-        let mut lost = 0.0;
-        if total > CIV.store_cap {
-            take(&mut civ.store, total - CIV.store_cap);
-            lost = total - CIV.store_cap;
-        }
+        let lost = crate::actors::upkeep(&mut civ.actor, back, CIV.store_cap);
         civ.lost = lost;
         if lost > 0.0 {
             w.note(id, "its store is over its cap: food is lost".to_string());

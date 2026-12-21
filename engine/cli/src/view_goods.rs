@@ -63,11 +63,6 @@ pub(crate) fn pack_wares(u: &Unit) -> String {
     }
 }
 
-/// The settlement of `civ` on `tile`, for its store's chains (`settle::panels` has no lots).
-pub(crate) fn settlement_lots(w: &World, tile: usize) -> Option<&Lots> {
-    w.settlements.values().find(|s| s.tile == tile).map(|s| &s.lots)
-}
-
 #[cfg(test)]
 mod tests {
     use super::stock;

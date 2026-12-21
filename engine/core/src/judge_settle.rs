@@ -76,7 +76,7 @@ impl Settle {
             for c in &mut self.scores.civs {
                 c.at_200 = Some(count(c.id));
                 for s in crate::settle::of(w, c.id) {
-                    c.store_200 += total(&s.store);
+                    c.store_200 += crate::settle::store(w, c.id, s.tile).map_or(0.0, |a| total(&a.store));
                     for k in w.clans.values().filter(|k| k.home == s.tile) {
                         c.clans_200 += 1;
                         c.people_200 += k.people;

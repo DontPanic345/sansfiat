@@ -6,7 +6,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::actors::{walk_cost, Actor, Carrier};
+use crate::actors::{walk_cost, Carrier};
 use crate::civs;
 use crate::data::*;
 use crate::land::cost_map;
@@ -55,15 +55,6 @@ pub struct PayPlan {
     pub store: usize,
     pub cost: f64,
     pub wares: Basket,
-}
-
-/// The lots of civ `civ`'s store on `tile`: the capital's or a settlement's of its own there.
-pub fn store_lots(w: &World, civ: u32, tile: usize) -> Option<&Lots> {
-    let c = w.civs.get(&civ)?;
-    if c.capital == tile {
-        return Some(&c.actor.lots);
-    }
-    settle::of(w, civ).find(|s| s.tile == tile).map(|s| &s.lots)
 }
 
 /// The start of the `trade` step: no unit has traded yet this turn.
@@ -134,8 +125,8 @@ pub fn pay_plan(w: &World, id: u32) -> Option<PayPlan> {
         return None;
     }
     let store = path.last().copied().unwrap_or(u.home);
-    let held = settle::store(w, u.civ, store)?;
-    let reach = u.people * UNIT.labour * Actor::carry(Carrier::Warrior).load / eats / 2.0;
+    let held = &settle::store(w, u.civ, store)?.store;
+    let reach = u.people * UNIT.labour * u.carry(Carrier::Warrior).load / eats / 2.0;
     let near = cost_map(w, &[u.home], reach, |i| line::may_cross(w, u.civ, i));
     let pays = |m: &Market, g: usize| {
         !GOOD[g].eaten && held[g] > 1e-9 && m.goods.contains(&g) && food_price(m, g) / GOOD[g].weight > 1.0
@@ -183,15 +174,15 @@ pub fn pay_back(w: &World, civ: u32, tile: usize) -> f64 {
 pub fn pay(w: &mut World, id: u32, labour: f64) -> f64 {
     let Some(plan) = pay_plan(w, id) else { return 0.0 };
     let weight: f64 = (0..N).map(|g| plan.wares[g] * GOOD[g].weight).sum();
-    let full = walk_cost(plan.cost, weight) / Actor::carry(Carrier::Warrior).load;
+    let full = walk_cost(plan.cost, weight) / w.units[&id].carry(Carrier::Warrior).load;
     let share = if full > labour { (labour / full).max(0.0) } else { 1.0 };
     let wares: Basket = plan.wares.map(|v| v * share);
     if wares.iter().sum::<f64>() <= 1e-9 {
         return 0.0;
     }
     let civ = w.units[&id].civ;
-    let from = store_lots(w, civ, plan.store).cloned().unwrap_or_default();
-    let store = settle::store_mut(w, civ, plan.store).expect("planned: a store");
+    let from = settle::store(w, civ, plan.store).map(|s| s.lots.clone()).unwrap_or_default();
+    let store = &mut settle::store_mut(w, civ, plan.store).expect("planned: a store").store;
     for g in 0..N {
         store[g] = (store[g] - wares[g]).max(0.0);
     }
@@ -204,7 +195,7 @@ pub fn pay(w: &mut World, id: u32, labour: f64) -> f64 {
     }
     let what: Vec<String> =
         (0..N).filter(|&g| wares[g] > 1e-9).map(|g| format!("{:.2} {}", wares[g], GOODS[g])).collect();
-    let name = settle::store_name(w, civ, plan.store);
+    let name = settle::seat(w, civ, plan.store).map_or_else(String::new, |s| s.name(w));
     let at = w.at(w.markets[&plan.market].tile);
     w.note(id, format!("{name} paid it {} to buy food at the festival at {at}", what.join(" and ")));
     full * share

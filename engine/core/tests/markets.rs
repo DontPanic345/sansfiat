@@ -1,7 +1,7 @@
 mod common;
 
 use common::*;
-use engine::actors::{walk_cost, Actor, Carrier};
+use engine::actors::{walk_cost, Carrier};
 use engine::clans::harvest;
 use engine::data::*;
 use engine::land::{is_hearth, tend};
@@ -90,7 +90,7 @@ fn a_festival_is_worth_its_gain_and_desire_less_the_walk() {
     let (w, id, mid) = grain_clan(1, 0.0, 0.4);
     let m = &w.markets[&mid];
     let c = &w.clans[&id];
-    let l = load(m, &[0.0, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0], 5.0, walk_cost(1.0 * DAY, 1.0));
+    let l = load(m, &[0.0, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0], 5.0, walk_cost(1.0 * DAY, 1.0), Carrier::Clan.base().load);
     let g = l.gain * CLAN.harvest_labour;
     assert!(g > 0.0);
     assert_eq!(l.walkers, 1.0, "the second load does not pay its walk");
@@ -217,10 +217,10 @@ fn a_clan_brings_each_load_whose_trade_beats_its_walkers_days_and_stops_at_the_f
     let (w, _, mid) = carrying(20.0, 40.0, 1);
     let m = &w.markets[&mid];
     let b = [0.0, 40.0, 0.0, 0.0, 0.0, 0.0, 0.0];
-    let unit = Actor::carry(Carrier::Clan).load;
+    let unit = Carrier::Clan.base().load;
     let mut last = 0.5;
     for walk in [0.0, 0.05, 0.2, 0.5, 1.0, 2.0, 6.0].map(|d| d * DAY) {
-        let l = load(m, &b, 20.0, walk);
+        let l = load(m, &b, 20.0, walk, Carrier::Clan.base().load);
         let brought = l.share * 40.0;
         assert!(l.share <= last + EPS, "a longer walk brings no more: {walk} brings {brought}");
         last = l.share;
@@ -242,16 +242,24 @@ fn a_clan_brings_each_load_whose_trade_beats_its_walkers_days_and_stops_at_the_f
             assert!((at(n + 1.0) - at(n)) * CLAN.harvest_labour <= walk, "load {} at {walk}", n + 1.0);
         }
     }
-    assert!(load(m, &b, 20.0, 0.05 * DAY).share > load(m, &b, 20.0, 6.0 * DAY).share, "the door brings more");
-    assert_eq!(load(m, &b, 20.0, 6.0 * DAY).share * 40.0, unit, "a long walk brings one load");
+    assert!(
+        load(m, &b, 20.0, 0.05 * DAY, Carrier::Clan.base().load).share
+            > load(m, &b, 20.0, 6.0 * DAY, Carrier::Clan.base().load).share,
+        "the door brings more"
+    );
+    assert_eq!(
+        load(m, &b, 20.0, 6.0 * DAY, Carrier::Clan.base().load).share * 40.0,
+        unit,
+        "a long walk brings one load"
+    );
     // A clan with no surplus brings its first load, whatever it has, and no more: on its festival's tile too.
     let none = [0.0, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0];
     for walk in [0.0, 0.05 * DAY, 6.0 * DAY] {
-        let l = load(m, &none, 20.0, walk);
+        let l = load(m, &none, 20.0, walk, Carrier::Clan.base().load);
         assert_eq!((l.share * 20.0, l.walkers), (unit, 1.0), "the walker who goes anyway carries a load");
     }
     // One with less than a load brings all it has.
-    assert_eq!(load(m, &[0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0], 20.0, DAY).share, 1.0);
+    assert_eq!(load(m, &[0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0], 20.0, DAY, Carrier::Clan.base().load).share, 1.0);
 }
 
 #[test]
@@ -261,13 +269,14 @@ fn a_clan_that_carries_more_pays_more_days_to_the_same_festival() {
     let (mut many, b, _) = carrying(20.0, 200.0, 3);
     // A near festival is worth its loads; at 3 steps a clan of twenty with 200 grain brings what pays.
     let cost = |w: &World, id: u32, mid: u32| worths(w, &w.clans[&id]).iter().find(|x| x.0 == mid).unwrap().2;
-    let l = load(&many.markets[&mid], &many.clans[&b].basket, 20.0, one_walker);
+    let l = load(&many.markets[&mid], &many.clans[&b].basket, 20.0, one_walker, Carrier::Clan.base().load);
     assert!((cost(&few, a, mid) - one_walker).abs() < EPS, "a light clan walks with one");
     assert!((cost(&many, b, mid) - one_walker * l.walkers).abs() < EPS);
     many.clans.get_mut(&b).unwrap().store[GRAIN] = 50.0;
     go(&mut many);
     let c = &many.clans[&b];
-    let l = load(&many.markets[&mid], &[0.0, 250.0, 0.0, 0.0, 0.0, 0.0, 0.0], 20.0, one_walker);
+    let l =
+        load(&many.markets[&mid], &[0.0, 250.0, 0.0, 0.0, 0.0, 0.0, 0.0], 20.0, one_walker, Carrier::Clan.base().load);
     assert_eq!(c.market, Some(mid));
     assert!((c.routes[0].cost - one_walker * l.walkers).abs() < EPS && (c.walkers - l.walkers).abs() < EPS);
     // A clan of twenty that brings nothing walks it alone, as a clan of two does.
