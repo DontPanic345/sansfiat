@@ -223,7 +223,7 @@ impl Sim {
                 let need = u.people * UNIT.food;
                 let held: f64 = u.store.iter().sum();
                 row["tile"] = u.tile().into();
-                row["pack_cap"] = units::pack_cap(u.people).into();
+                row["pack_cap"] = units::cap_of(u).into();
                 row["food_turns"] = if need > 0.0 { held / need } else { 0.0 }.into();
                 row["line"] = units::line(w, u.id)
                     .map(|(path, cost, carry)| serde_json::json!({ "path": path, "cost": cost, "carry": carry }))

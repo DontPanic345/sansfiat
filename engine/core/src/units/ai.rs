@@ -7,7 +7,7 @@
 
 use super::line::{line_by, path_between, ring, store_of, turns};
 use super::paths::{path_cached, reaches, within_march, Paths};
-use super::{camp, cut_off, givers_at, pack_cap, room, zone_cap, zone_of, zone_ok, UnitKind, EPS};
+use super::{camp, cap_of, cut_off, givers_at, pack_cap, room, zone_cap, zone_of, zone_ok, UnitKind, EPS};
 use crate::civs;
 use crate::claim;
 use crate::data::*;
@@ -438,7 +438,7 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     // An army sets out with its pack full: on its own land it waits for it. At its store it waits only
     // for food the store holds: one that can't fill the pack sets out with what it has, if that's
     // more than `PLAN.low` turns.
-    let (pack, full) = (total(&u.store), PLAN.packed * pack_cap(people));
+    let (pack, full) = (total(&u.store), PLAN.packed * cap_of(u));
     let stocked = settle::store(w, civ, home).map_or(0.0, |s| total(&s.store)) + pack + EPS >= full;
     let packed = pack + EPS >= full || (here == home && !stocked && !low);
     let party = people <= PLAN.party + EPS;

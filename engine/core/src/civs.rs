@@ -415,7 +415,7 @@ pub fn fall(w: &mut World, civ: u32, by: u32) {
         .map(|u| u.id)
         .collect();
     for id in armies {
-        let room = (units::pack_cap(w.units[&id].people) - total(&w.units[&id].store)).max(0.0);
+        let room = (units::cap_of(&w.units[&id]) - total(&w.units[&id].store)).max(0.0);
         let amount = room.min(total(&w.civs[&civ].store));
         let got = take(&mut w.civs.get_mut(&civ).unwrap().store, amount);
         add(&mut w.units.get_mut(&id).unwrap().store, &got);
@@ -475,7 +475,7 @@ pub fn keep(w: &World, civ: u32) -> f64 {
     match c.keep {
         Some(k) => k,
         None if !w.config.army => 0.0,
-        None => units::pack_cap(units::camp(w, civ).map_or(f64::from(UNIT.first), |u| u.people)),
+        None => units::camp(w, civ).map_or_else(|| units::pack_cap(f64::from(UNIT.first)), units::cap_of),
     }
 }
 

@@ -125,7 +125,7 @@ impl Story {
     fn stage_then_push(&mut self, target: usize) {
         let Some((id, home, people, pack, marching, key, still)) = self.camp().map(|u| {
             let c = u.camp().expect("an army");
-            (u.id, u.home, u.people, total(&u.store), c.dest.is_some(), units::pack_cap(u.people), c.still)
+            (u.id, u.home, u.people, total(&u.store), c.dest.is_some(), units::cap_of(u), c.still)
         }) else {
             return;
         };

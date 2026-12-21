@@ -369,7 +369,7 @@ fn unit_line(w: &World, u: &Unit) -> String {
                 tile(w, u.tile()),
                 cs.stack[Fighter::Warriors.index()],
                 cs.stack[Fighter::Archers.index()],
-                units::pack_cap(u.people),
+                units::cap_of(u),
                 cs.still,
                 u.hungry,
                 tiles(w, &u.territory),

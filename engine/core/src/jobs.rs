@@ -98,9 +98,9 @@ pub fn jobs(
     let sk: Vec<usize> =
         (0..tiles.len()).filter(|&k| dig && gathers[k] && w.tiles[tiles[k]].source.is_some()).collect();
     let d = if sk.is_empty() { 0.0 } else { SOURCE.share };
-    // Each job's base share, and the share a row gets: the dig job takes `d` of the others' base.
+    // Each job, its base share and its tiles. The dig job takes its share `d` out of every other's base.
     let defs = [(Job::Gather, 1.0 - f, gk), (Job::Fields, f, fk), (Job::Dig, d, sk)];
-    let shares = [(1.0 - f) - d * (1.0 - f), f - d * f, d];
+    let shares = defs.each_ref().map(|&(job, base, _)| if job == Job::Dig { base } else { base - d * base });
     let walks: Vec<Vec<f64>> = defs.iter().map(|(_, _, k)| k.iter().map(|&k| yearly[k]).collect()).collect();
     let parts = actors::split(people, (people * CLAN.work - nursing).max(0.0), routes, &shares, &walks);
     let rows: Vec<Row> = defs
