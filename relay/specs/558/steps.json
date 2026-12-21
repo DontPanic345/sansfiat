@@ -1,0 +1,4 @@
+[
+  { "id": "build-1", "title": "The dependency rules, numbered, and a check that names them", "part": "ford", "model": "haiku", "effort": "medium", "points": 3, "why": "Open 0, New 1, Miss 1, Reach 0 = 1, raised a rung to 3 for the grep patterns' false hits on main, which only running settles; about 5 files, 150 lines: a bash script, check.sh, the architecture section, AGENTS.md, two evidence files. Settled, a Ford step." },
+  { "id": "review", "title": "Review the piece", "model": "opus", "effort": "medium", "why": "Plants a breach of its own choosing and reads the patterns for false passes." }
+]
