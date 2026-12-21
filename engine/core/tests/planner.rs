@@ -8,6 +8,7 @@ use std::collections::BTreeMap;
 
 use common::*;
 use engine::data::*;
+use engine::events::{Event, EventKind};
 use engine::judge::rank_changes;
 use engine::script::Auto;
 use engine::units::{self, Decision};
@@ -111,7 +112,7 @@ fn the_gift_follows_who_comes_to_the_festival() {
 }
 
 #[test]
-fn the_claim_widens_toward_a_clan_while_its_armies_can_hold_it() {
+fn the_claim_widens_toward_an_aligned_clan_while_its_armies_can_hold_it() {
     let (mut w, ids, _) = watched();
     let red = ids[0];
     let before = w.civs[&red].claim.clone();
@@ -119,7 +120,8 @@ fn the_claim_widens_toward_a_clan_while_its_armies_can_hold_it() {
     // A clan three steps out, past the claim: with its army to hold one tile more, the claim
     // takes the tile next to it nearest that home.
     let home = at_big(-2, 0);
-    put(&mut w, &[home], 6.0);
+    let clan = put(&mut w, &[home], 6.0);
+    w.clans.get_mut(&clan).unwrap().civ = Some(red);
     rich(&mut w, red);
     let want = units::claim_plan(&w, red);
     assert_eq!(want.len(), before.len() + PLAN.widen, "one tile a turn");
@@ -312,6 +314,64 @@ fn the_ais_orders_are_not_logged_and_the_automatic_players_are() {
     let mine = w.log.iter().filter(|a| matches!(a, Action::Order { civ, .. } if *civ == ids[0])).count();
     assert!(mine > 0, "the led civ's orders are in the log");
     assert!(w.log.iter().all(|a| !matches!(a, Action::Order { civ, .. } if *civ != ids[0])), "and only its own");
+}
+
+#[test]
+fn two_fed_armies_choose_different_clan_homes() {
+    let (mut w, ids, clans) = watched();
+    w.config.fight = false;
+    let red = ids[0];
+    w.clans.get_mut(&clans[0]).unwrap().people = 40.0;
+    rich(&mut w, red);
+    let near = at_big(-2, 0);
+    let other = at_big(-3, -2);
+    let clans = [put(&mut w, &[near], 11.0), put(&mut w, &[other], 7.0)];
+    planned(&mut w, red);
+    let armies: Vec<_> = w.units.values().filter(|u| u.civ == red && u.camp().is_some()).collect();
+    assert_eq!(armies.len(), 2);
+    assert_eq!(armies[0].dest(), Some(near));
+    assert_eq!(armies[1].dest(), Some(other));
+    for (army, clan) in armies.into_iter().zip(clans) {
+        assert!(w.notes[&army.id].last().unwrap().text.contains(&format!("clan {clan}")));
+    }
+}
+
+#[test]
+fn it_defends_the_larger_clan_from_an_army_marching_to_it() {
+    let (mut w, ids, _) = watched();
+    let (red, blue, gold) = (ids[0], ids[1], ids[2]);
+    let army = stand(&mut w, red, at_big(0, 0), 3.0);
+    let small = at_big(0, 1);
+    let large = at_big(1, 0);
+    for (home, people, rival, from) in [(small, 4.0, blue, at_big(0, 3)), (large, 8.0, gold, at_big(3, 0))] {
+        let clan = put(&mut w, &[home], people);
+        w.clans.get_mut(&clan).unwrap().civ = Some(red);
+        let foe = stand(&mut w, rival, from, 2.0);
+        w.order(rival, Order::Move { unit: foe, to: home }).unwrap();
+    }
+    planned(&mut w, red);
+    assert_eq!(w.units[&army].dest(), Some(large));
+    assert!(w.notes[&army].last().unwrap().text.starts_with("defends clan"));
+}
+
+#[test]
+fn it_returns_to_a_freed_clan_when_its_attacker_leaves() {
+    let (mut w, ids, _) = watched();
+    let (red, blue) = (ids[0], ids[1]);
+    let home = at_big(1, 0);
+    let army = stand(&mut w, red, at_big(0, 0), 2.0);
+    let foe = stand(&mut w, blue, home, 9.0);
+    let clan = put(&mut w, &[home], 7.0);
+    w.clans.get_mut(&clan).unwrap().freed = Some(blue);
+    w.emit(Event::new(EventKind::ClanFreed, home).civ(blue).other(red).clan(clan));
+
+    planned(&mut w, red);
+    assert_ne!(w.units[&army].dest(), Some(home), "the rival still holds its home");
+    stand(&mut w, blue, at_big(4, 0), 9.0);
+    assert_ne!(w.units[&foe].home, home);
+    planned(&mut w, red);
+    assert_eq!(w.units[&army].dest(), Some(home));
+    assert!(w.notes[&army].last().unwrap().text.starts_with(&format!("returns to clan {clan}")));
 }
 
 #[test]

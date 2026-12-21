@@ -58,6 +58,28 @@ pub struct PlanRules {
     pub low: f64,
     /// People: the largest army that goes past its line's reach, living off the land.
     pub party: f64,
+    /// Camps a civ may field before reinforcing the ones it has.
+    pub camps: usize,
+    /// People in an ordinary clan party before further recruits go to the main army.
+    pub clan_party: f64,
+    /// Hex steps from army and stores within which to shortlist clan homes.
+    pub clan_range: i32,
+    /// The shortlisted clan homes whose actual marches an army prices.
+    pub clan_looks: usize,
+    /// Turns after a freeing in which the former civ prioritises taking the clan back.
+    pub answer: u32,
+    /// The extra cost per hex from the nearest store in a clan's score.
+    pub supply_cost: f64,
+    /// How much a march already under way discounts its target's time.
+    pub committed: f64,
+    /// How much to value shifting people out of another civ as well as into one's own.
+    pub rival_clan: f64,
+    /// Extra strength to budget for a clan home's threatened defenders.
+    pub intercept: f64,
+    /// How far from the capital an enemy army counts as an immediate threat, in hex steps.
+    pub capital_watch: i32,
+    /// Hex steps within which a reachable rival seat calls for a standing capital guard.
+    pub guard_range: i32,
     /// How many of the nearest rival tiles an army weighs when it picks one to pillage.
     pub looks: usize,
     pub note: &'static str,
@@ -81,13 +103,27 @@ pub const PLAN: PlanRules = PlanRules {
     packed: 0.8,
     low: 1.0,
     party: 4.0,
+    camps: 5,
+    clan_party: 2.0,
+    clan_range: 24,
+    clan_looks: 6,
+    answer: 5,
+    supply_cost: 0.22,
+    committed: 0.7,
+    rival_clan: 1.65,
+    intercept: 0.85,
+    capital_watch: 2,
+    guard_range: 11,
     looks: 12,
     note: "Tuned on the seven retro maps against the judge's led games (relay/specs/157/canvas.md): feed 1.5 fills \
            a pack past spoilage where 1.25 never did; march 3 or 4 and a party of 4 keep an army where its pack \
            and the land feed it (a stack of 14 sent 16 steps starved every time); low 1 turns a party back \
            before it starves and still reaches a rival (2 kept every warrior fed but took 5 tiles against 17). hold 15 (relay/specs/336/scores.md): at 6 a party of 4 never widens the claim it is \
            founded with and 8 tiles change hands on the retro maps; at 15, 36 do and the lead changes 13 times; \
-           at 30 the claims cover the map and one capital falls where two did.",
+           at 30 the claims cover the map and one capital falls where two did. Clan parties spread across homes without sending the entire levy on one march. \
+           Shortlists bound route work; food distance and the current order favour finishing a nearby march. \
+           The two-sided gain of taking a rival clan merits a longer walk when it can be held. Keep the capital \
+           within response time and answer losses before the rival's position changes (relay/specs/638/canvas.md).",
 };
 
 pub struct UnitRules {
