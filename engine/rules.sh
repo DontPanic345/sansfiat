@@ -31,18 +31,19 @@ FNR == 1 { mod = (FILENAME ~ /data\/mod\.rs$/) }
     if (root != "" && root !~ /^(std|core|serde|self|super|crate)$/) bad = 1
   }
   s = code
-  while (match(s, /crate::[A-Za-z_][A-Za-z0-9_]*/)) {
-    if (substr(s, RSTART + 7, RLENGTH - 7) != "data") bad = 1
+  while (match(s, /crate::/)) {
     s = substr(s, RSTART + RLENGTH)
+    if (s !~ /^data([^A-Za-z0-9_]|$)/) bad = 1
   }
   if (bad) printf "rule 4.1 (%s): %s:%d: %s\n", W, FILENAME, FNR, $0
 }
 AWK
 )
-  awk -v W="$W1" "$prog" core/src/data/*.rs
+  find core/src/data -name '*.rs' -print0 | sort -z | xargs -0 -r awk -v W="$W1" "$prog"
 }
 
-# 4.2: the judge and inspect never lend the world mutably, build or replay one, act on it, or draw.
+# 4.2: the judge and inspect never lend the world mutably, build, replay or copy one, act on it, or
+# draw. With only a `&World` in hand, the compiler refuses every other write.
 # `&mut w.clans.values()...` lends an iterator over the world, not the world: it is not matched.
 rule_42() {
   local prog
@@ -51,10 +52,11 @@ rule_42() {
 {
   code = $0
   sub(/\/\/.*$/, "", code)
-  if (code ~ /mut[ \t]+World([^A-Za-z0-9_]|$)/ \
+  if (code ~ /mut[ \t]+([A-Za-z_][A-Za-z0-9_]*::)*World([^A-Za-z0-9_]|$)/ \
       || code ~ /&[ \t]*mut[ \t]+(w|world)([^A-Za-z0-9_.]|$)/ \
       || code ~ /World::(new|replay)/ \
-      || code ~ /\.(act|order|run)\(/ \
+      || code ~ /(^|[^A-Za-z0-9_])(w|world)\.(clone|to_owned)\(/ \
+      || code ~ /\.(act|order|run|roll)\(/ \
       || code ~ /rng::rand\(/) {
     printf "rule 4.2 (%s): %s:%d: %s\n", W, FILENAME, FNR, $0
   }
@@ -136,6 +138,12 @@ AWK
 rule_44_src() {
   local prog
   prog=$(cat <<'AWK'
+# A place in the world: `w`, then its fields and indexes (`w.tiles[i].stock[g]`).
+BEGIN {
+  place = "(^|[^A-Za-z0-9_])(w|world)(\\.[A-Za-z_][A-Za-z0-9_]*|\\[([^][]|\\[[^]]*\\])*\\])+"
+  assign = place "[ \t]*([-+*%|&^/]|<<|>>)?=([^=>]|$)"
+  change = place "\\.(insert|remove|push|pop|clear|entry|extend|append|truncate|retain|drain|resize|swap|fill|sort[a-z_]*|[a-z_]*_mut)\\("
+}
 FNR == 1 { done = 0; whole = (FILENAME ~ /web\/src\/stage_test\.rs$/) }
 /^[ \t]*\/\// { next }
 !whole && /^[ \t]*#\[cfg\(test\)\]/ { done = 1 }
@@ -145,8 +153,8 @@ done { next }
   sub(/\/\/.*$/, "", code)
   bad = 0
   if (code ~ /&[ \t]*mut[ \t]+(self\.)?(w|world)\./) bad = 1
-  if (code ~ /(^|[^A-Za-z0-9_])(w|world)\.[A-Za-z_][A-Za-z0-9_.]*(\[[^]]*\])*[ \t]*([-+*%|&^\/]|<<|>>)?=([^=>]|$)/) bad = 1
-  if (code ~ /(^|[^A-Za-z0-9_])(w|world)\.([A-Za-z_][A-Za-z0-9_]*\.)*(get_mut|insert|remove|push|clear|entry|[a-z_]*_mut)\(/) bad = 1
+  if (code ~ assign) bad = 1
+  if (code ~ change || code ~ /\.world_mut\(/) bad = 1
   if (code ~ /(^|[^A-Za-z0-9_])(rand|rand_index)\(/ || code ~ /(^|[^A-Za-z0-9_])rng::/) bad = 1
   if (bad) printf "rule 4.4 (%s): %s:%d: %s\n", W, FILENAME, FNR, $0
 }

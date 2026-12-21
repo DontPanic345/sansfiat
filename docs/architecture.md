@@ -65,8 +65,9 @@ of other crates only `std`, `core` and `serde`.
 
 **4.2 The judge and `inspect` read the world and never change it.** `core/src/judge*.rs` and
 `core/src/inspect.rs` never lend the world mutably (`mut World`, `&mut w` or `&mut world` as a
-whole), never build or replay one (`World::new`, `World::replay`), and never call `.act(`,
-`.order(`, `.run(` or `rng::rand(`. Lending an iterator over the world is reading it.
+whole), never build, replay or copy one (`World::new`, `World::replay`, `w.clone()`), and never
+call `.act(`, `.order(`, `.run(`, `.roll(` or `rng::rand(`. Lending an iterator over the world is
+reading it.
 
 **4.3 The page draws from the view model.** Only `www/main.js` names `pkg/`, the wasm. The map
 (`www/map/**`) never names `sim` or `Sim` in code, and imports only from `www/map/` and `www/assets/`. The
@@ -74,7 +75,8 @@ panels may still call the `Sim` for orders and per-selection queries, which a gr
 from a draw.
 
 **4.4 The CLI and the page are front ends over `core`.** The crates point one way: `core` names
-neither `sansfiat` nor `web`, and `cli` doesn't name `web`. Outside tests, a file in `cli/src/` or
-`web/src/` writes no world's state (no `&mut w.`, no assignment to `w.<field>`, no `get_mut`,
-`insert`, `remove`, `push`, `clear` or `*_mut` on one) and draws no rng (`rand(`, `rand_index(`,
+neither `sansfiat` nor `web`, `cli` doesn't name `web`, and `web` doesn't name `sansfiat`. Outside
+tests, a file in `cli/src/` or `web/src/` writes no world's state (no `&mut w.`, no assignment to a
+field or an index of `w` or `world`, no `insert`, `push`, `clear`, `*_mut` or other changing call on
+one, no `world_mut(`) and draws no rng (`rand(`, `rand_index(`,
 `rng::`): the world's rng is drawn by `core` alone, through `World::roll`.
