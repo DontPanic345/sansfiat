@@ -32,11 +32,11 @@ pub struct World {
     pub rng: u32,
     pub tiles: Vec<Tile>,
     pub clans: BTreeMap<u32, Clan>,
-    /// The clans whose `sown` is not empty, by id, as the last harvest left them (`clans::harvest`
-    /// sets it, the only writer of `Clan.sown`). Derived, never saved: `fields::room` reads the field
-    /// days of the clans that sowed last turn from here, not from every clan.
+    /// For each tile, the clans that sowed it last turn, by id, ascending, as the last harvest left them
+    /// (`fields::index_sowers`, called by `clans::harvest`, the only writer of `Clan.sown`). Derived, never
+    /// saved: `fields::room` reads the field days of the clans that sowed a tile from here, not from every clan.
     #[serde(skip)]
-    pub sowers: Vec<u32>,
+    pub sowers: Vec<Vec<u32>>,
     /// Each clan's food traded per person this turn, as `trade` writes it (`judge_towns` reads it, no rule):
     /// derived, not saved, and a clan at no market that cleared has none.
     #[serde(skip)]

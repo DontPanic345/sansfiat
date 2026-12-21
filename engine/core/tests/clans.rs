@@ -416,9 +416,8 @@ fn a_childs_days_come_out_of_the_next_harvest_as_a_routes_do() {
     let c = &w.clans[&id];
     let (_, yearly) = walks(&w, c.home, &c.territory);
     let all = |nursing: f64| -> f64 {
-        let (work, _, _, _, _) =
-            engine::fields::jobs(&w, P, &[], &c.territory, &yearly, 0.0, &[true; 3], false, nursing);
-        work.iter().sum()
+        let j = engine::jobs::jobs(&w, P, &[], &c.territory, &yearly, 0.0, &[true; 3], false, nursing);
+        j.get(engine::jobs::Job::Gather).work.iter().sum()
     };
     let days = 2.0 * DAY;
     assert!((all(0.0) - all(days) - days).abs() < EPS, "{} {}", all(0.0), all(days));

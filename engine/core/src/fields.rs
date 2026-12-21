@@ -6,12 +6,11 @@
 //!
 //! Nothing here acts before `open`: before the pick, and with `Config.fields` off, no clan farms.
 
-use crate::actors::{self, Route};
 use crate::clans::{self, Clan};
 use crate::data::*;
 use crate::events::{Event, EventKind};
+use crate::jobs::{self, Job};
 use crate::land::domestic;
-use crate::market::Basket;
 use crate::world::World;
 
 /// Whether the field job acts: the config has fields and civs are founded (past the pick).
@@ -26,13 +25,29 @@ pub fn open(w: &World) -> bool {
 pub fn room(w: &World, id: u32, t: usize) -> f64 {
     let others: f64 = w
         .sowers
-        .iter()
+        .get(t)
+        .into_iter()
+        .flatten()
         .filter(|&&k| k != id)
         .filter_map(|k| w.clans.get(k))
         .filter(|k| k.territory.binary_search(&t).is_ok())
         .filter_map(|k| k.sown.binary_search_by_key(&t, |&(s, _)| s).ok().map(|s| k.sown[s].1))
         .sum();
     (ground(w, t) - others).max(0.0)
+}
+
+/// Sets `World.sowers`: for each tile, the clans that sowed it last turn (`Clan.sown`), by id, ascending.
+/// `clans::harvest` calls it after it sets the sown days, so `room` reads only the clans that sowed a tile.
+pub fn index_sowers(w: &mut World) {
+    let mut on: Vec<Vec<u32>> = vec![Vec::new(); w.tiles.len()];
+    for c in w.clans.values() {
+        for &(t, _) in &c.sown {
+            if on[t].last() != Some(&c.id) {
+                on[t].push(c.id);
+            }
+        }
+    }
+    w.sowers = on;
 }
 
 /// Days of fields tile `i` takes a turn: `FIELD.flood` on a floodplain, and `FIELD.river` in
@@ -83,62 +98,6 @@ pub fn sow(w: &World, id: u32, tiles: &[usize], work: &[f64]) -> Vec<f64> {
     days
 }
 
-/// What `jobs` returns: each tile's gathering work, the field job's work, the field tiles, what is dug, and
-/// where (tile, good, amount).
-pub type Jobs = (Vec<f64>, Vec<f64>, Vec<usize>, Basket, Vec<(usize, usize, f64)>);
-
-/// The jobs of a clan's labour over `tiles` (its territory, with `yearly` walks): gathering at
-/// `1 − fields` over the tiles `gathers` marks, and the field job at `fields` over the tiles with
-/// ground, each tile paying its walk. A field tile is a tile with ground that yields: days are not sown
-/// on grain still wild. Returns each tile's gathering work (0 where `gathers` is false), the field job's
-/// work on each field tile, and the field tiles' indices into `tiles`. With no field tile, `fields`
-/// gives nothing and all labour gathers. A clan that gathers a tile with a source gives `SOURCE.share` of
-/// its days to the source job, taken from the other two by their shares; the last value is what it digs,
-/// by good, and from which tile: (tile, good, amount) for each source tile it digs. With `dig` off it has no
-/// source job. `nursing` days (its children's, `Clan.nursing`) come off its labour first, as its routes' do.
-#[allow(clippy::too_many_arguments)]
-pub fn jobs(
-    w: &World,
-    people: f64,
-    routes: &[Route],
-    tiles: &[usize],
-    yearly: &[f64],
-    fields: f64,
-    gathers: &[bool],
-    dig: bool,
-    nursing: f64,
-) -> Jobs {
-    let fk: Vec<usize> =
-        (0..tiles.len()).filter(|&k| ground(w, tiles[k]) > 0.0 && yield_a_day(w, tiles[k]) > 0.0).collect();
-    let share = if fk.is_empty() { 0.0 } else { fields };
-    let gk: Vec<usize> = (0..tiles.len()).filter(|&k| gathers[k]).collect();
-    let gy: Vec<f64> = gk.iter().map(|&k| yearly[k]).collect();
-    let fy: Vec<f64> = fk.iter().map(|&k| yearly[k]).collect();
-    // The source job: the tiles with a source the clan gathers, at `SOURCE.share` of its days.
-    let sk: Vec<usize> =
-        (0..tiles.len()).filter(|&k| dig && gathers[k] && w.tiles[tiles[k]].source.is_some()).collect();
-    let dig = if sk.is_empty() { 0.0 } else { SOURCE.share };
-    let sy: Vec<f64> = sk.iter().map(|&k| yearly[k]).collect();
-    let shares = [1.0 - share - dig * (1.0 - share), share - dig * share, dig];
-    let mut parts = actors::split(people, (people * CLAN.work - nursing).max(0.0), routes, &shares, &[gy, fy, sy]);
-    let mut dug = [0.0; N];
-    let mut from = Vec::new();
-    for (&k, days) in sk.iter().zip(parts.pop().unwrap()) {
-        if let Some(g) = w.tiles[tiles[k]].source {
-            let got = days * if g == SALT { SOURCE.salt_a_day } else { SOURCE.a_day };
-            dug[g] += got;
-            from.push((tiles[k], g, got));
-        }
-    }
-    let field = parts.pop().unwrap();
-    let gathered = parts.pop().unwrap();
-    let mut gather = vec![0.0; tiles.len()];
-    for (&k, g) in gk.iter().zip(gathered) {
-        gather[k] = g;
-    }
-    (gather, field, fk, dug, from)
-}
-
 /// Whether the clan with `fields` is a farmer: at least `FIELD.farmer` of its days on fields.
 pub fn farmer(c: &Clan) -> bool {
     c.fields >= FIELD.farmer - 1e-9
@@ -153,10 +112,20 @@ pub fn home_toward(w: &World, c: &Clan, territory: &[usize]) -> Option<usize> {
     }
     let (_, yearly) = clans::walks(w, c.home, territory);
     // The field job's labour does not depend on the gathering tiles: they are not counted here.
-    let (_, field, fk, _, _) =
-        jobs(w, c.people, &c.routes, territory, &yearly, c.fields, &vec![true; territory.len()], false, c.nursing);
-    let fields: Vec<usize> = fk.iter().map(|&k| territory[k]).collect();
-    let days = sow(w, c.id, &fields, &field);
+    let j = jobs::jobs(
+        w,
+        c.people,
+        &c.routes,
+        territory,
+        &yearly,
+        c.fields,
+        &vec![true; territory.len()],
+        false,
+        c.nursing,
+    );
+    let row = j.get(Job::Fields);
+    let fields: Vec<usize> = row.tiles.iter().map(|&k| territory[k]).collect();
+    let days = sow(w, c.id, &fields, &row.work);
     let mut best: Option<(f64, usize)> = None;
     for (&t, &d) in fields.iter().zip(&days) {
         if d <= 0.0 {
