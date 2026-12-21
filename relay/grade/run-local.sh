@@ -7,7 +7,7 @@ set -uo pipefail
 HEAD=$1; PATCH=${2:--}; DECOY=${3:--}; ROOT=$(mkdir -p "$4" && cd "$4" && pwd)
 [ "$PATCH" = - ] && PATCH=""; [ "$DECOY" = - ] && DECOY=none
 repo=$(git rev-parse --show-toplevel); cd "$repo"
-bench=${BENCH:?set BENCH to the benchmark's number}; benchdir="$repo/relay/bench/$bench/grade"
+bench=${BENCH:?set BENCH to the benchmark number}; benchdir="$repo/relay/bench/$bench/grade"
 sha=$(git rev-parse "$HEAD^{commit}")
 folder=$(git rev-parse --short=7 "$sha"); [ -z "$PATCH" ] || folder="$folder-$(basename "$PATCH" .diff)"; [ "$DECOY" = none ] || folder="$folder-$DECOY"
 [ -n "${SUFFIX:-}" ] && folder="$folder$SUFFIX"
