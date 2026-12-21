@@ -1,0 +1,53 @@
+ok      Lead selects the civ (turn 231)
+note    turn 231 led: Red · You lead Red: Standing 14.4%, 1st of 3 · hint: - · refused: -
+ok      Raise… raises a scout (done)
+note    turn 231 painting the claim: Red · You lead Red: Standing 14.4%, 1st of 3 · hint: Click or drag on the map; Esc stops · refused: Raise…: the store can't fill their packs
+ok      P and a click paint the claim (40 → 41)
+note    turn 236 followed the alert "235 ·⇢! 1.1 people leave Red's clans for others": coast · Red's capital · hint: - · refused: -
+ok      a click on its tile selects the camp
+note    turn 236 camp selected: Red's army 310 · At the capital · hint: Right-click a tile to move the army there · refused: Pillage: there is nothing to pillage here: it isn't a rival's land
+ok      Move to… and a click send the camp to tile 40
+note    turn 236 camp ordered: Red's army 310 · Marching to -14, 3: 5 turns · hint: - · refused: Pillage: there is nothing to pillage here: it isn't a rival's land
+ok      the camp walks to tile 40 (turn 241)
+note    start screen after the reload: Sans Fiat A hex 4X with no money, set among the first civilisations. New game Size small (radius 16)medium (radius 23)large (radius 33) Seed 🎲 Start Continue Red, turn 246, small seed 61288 Load a file… Tests
+ok      Continue gives turn 246 with its digest ada2b72cd4e68417
+ok      an alert was followed ("235 ·⇢! 1.1 people leave Red's clans for others" → tile:151)
+ok      Save to file writes sansfiat-seed61288-turn261.json
+note    page: turn 261 digest 70935a9bbbdc045f
+note    cli digest: 261 70935a9bbbdc045f
+ok      sansfiat digest --game matches the page
+turn 231 (+0): civ 304 14.4%, civ 305 13.8%, civ 306 11.3%; leader civ 304
+turn 241 (+10): civ 304 16.8%, civ 305 17.3%, civ 306 13.0%; leader civ 304
+turn 251 (+20): civ 304 19.5%, civ 305 16.7%, civ 306 12.2%; leader civ 304
+turn 261 (+30): civ 304 19.7%, civ 305 16.8%, civ 306 9.8%; leader civ 304
+led civ 304: Standing at +30 19.7% (rank 1) in the game, 18.8% (rank 1) with every civ on the AI, 17.0% (rank 1) idle led civ
+end (game / control / idle): goes on +30 rank 1 / goes on +30 rank 1 / goes on +30 rank 1
+land (game / control): 41 / 60 tiles claimed
+doubt (game / control): lead changes 2 / 4, spread +30 0.099 / 0.090, swings 0 / 0
+motion (game / control): clans changed 15 / 15, people 65.2 / 54.4, land tiles 15 / 31, clans left 1 / 0, claimed tiles taken 0 / 0
+fight (game / control): people fallen 0.00 / 0.00, tiles taken 0 / 0, armies surrendered 0 / 0
+fight by civ (game): 304: fallen 0.00 taken 0 surrendered 0; 305: fallen 0.00 taken 0 surrendered 0; 306: fallen 0.00 taken 0 surrendered 0
+fields (game / control): farming share at +200 - / -, field tiles at +200 - / -, store turns at a pack 29 / 30 of 30
+trade (game): army-turns fed at a foreign market 5 (food 5.6 of 11.0 needed), at its own 0, unit-turns trading 5; trades 3310, largest count share at +200 obsidian 0.0%, by worth obsidian 0.0%
+settling, led civ (game / control): settled at +100 - / -, at +200 - / -, settles 0 / 0, back to gathering 2 / 2; towns at +200 0 / 0, capital towns 0 / 0
+player orders: 4 (claim 1, move 1, raise 2), 13.33 per 100 turns; turns with none 28 of 30, longest run 24
+player lines: 0 refused, 0 noted
+ok      sansfiat judge reads the save
+{"seed":61288,"from":231,"turn":261,"digest":"70935a9bbbdc045f","saved":"/home/runner/work/sansfiat/sansfiat/relay/specs/549/game/sansfiat-seed61288-turn261.json"}
+
+## Page scripts (AC4, D1, D2, D4)
+
+### www/play/fields.mjs (exit 0)
+ok      View → Fields turns the layer off
+ok      the field tile is drawn without its furrows once the layer is off
+ok      fields: the page shows the farmer's fields, its Living row and the layer (/tmp/play-fields-SqHZ1M)
+
+### www/play/settle.mjs (exit 0)
+ok      the second signpost's tile is on the map
+ok      a click on the map posts the signpost
+      the screenshot is /tmp/play-settle-OsNWnx/settle.png
+
+### www/play/army.mjs (exit 0)
+ok      the civ's panel gives its reasons ("4 · posted its spare food to its market")
+ok      the civ's panel lists the army
+{"turns":0,"raisedAt":46,"army":13,"target":125,"skirmish":4}

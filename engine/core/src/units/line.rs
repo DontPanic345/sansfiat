@@ -7,7 +7,7 @@ use std::cmp::Reverse;
 use std::collections::{BTreeMap, BinaryHeap};
 
 use super::{UnitKind, EPS};
-use crate::actors::{stride, walk_cost, Actor, Carrier};
+use crate::actors::{stride, walk_cost, Carrier};
 use crate::civs;
 use crate::claim;
 use crate::data::*;
@@ -144,8 +144,7 @@ fn line_among(w: &World, unit: u32, from: usize, hold: bool, ends: &[(usize, boo
     }
     let (_, cost, tiles) = best?;
     let cost = walk_cost(cost, 1.0);
-    let carry =
-        if cost > 0.0 { u.people * UNIT.labour * Actor::carry(Carrier::Warrior).load / cost } else { f64::INFINITY };
+    let carry = if cost > 0.0 { u.people * UNIT.labour * u.carry(Carrier::Warrior).load / cost } else { f64::INFINITY };
     Some((tiles, cost, carry))
 }
 
@@ -158,7 +157,7 @@ pub fn store_of(w: &World, unit: u32) -> Option<usize> {
 /// The ring of civ `civ`: every walkable tile (land, or a built pass) from which a line may reach one
 /// of its stores (the tiles `line_at` accepts, reading held ground), with the share of an army's days
 /// its line takes to feed it there: `UNIT.food × walk_cost(path cost, 1) / (UNIT.labour × load)`, where
-/// `load` is a warrior's (`Actor::carry`), the cost of the cheapest line to any store, priced as `line_at`
+/// `load` is a warrior's (`Carrier::Warrior.base()`), the cost of the cheapest line to any store, priced as `line_at`
 /// prices it. A store is 0. Inside the
 /// ring the share is under one; it has no army size in it, so one map serves every army and scout of
 /// the civ. A fallen civ has none.
@@ -224,7 +223,7 @@ fn ring_from(w: &World, civ: u32, stores: &[usize]) -> BTreeMap<usize, f64> {
         if let Some((_, cost)) = b {
             if walkable(w, i) {
                 let cost = walk_cost(*cost, 1.0);
-                out.insert(i, UNIT.food * cost / (UNIT.labour * Actor::carry(Carrier::Warrior).load));
+                out.insert(i, UNIT.food * cost / (UNIT.labour * Carrier::Warrior.base().load));
             }
         }
     }

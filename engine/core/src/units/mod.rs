@@ -392,7 +392,7 @@ pub fn scout(w: &World, civ: u32) -> Option<&Unit> {
 
 /// The food `people` warriors' packs hold.
 pub fn pack_cap(people: f64) -> f64 {
-    people * Actor::carry(Carrier::Warrior).pack * UNIT.food
+    people * Carrier::Warrior.base().pack * UNIT.food
 }
 
 /// The food unit `u`'s pack holds: an army's by its people (`pack_cap`), a scout's `CARRY.scout` turns
@@ -400,7 +400,7 @@ pub fn pack_cap(people: f64) -> f64 {
 pub fn cap_of(u: &Unit) -> f64 {
     match u.kind() {
         UnitKind::Camp => pack_cap(u.people),
-        UnitKind::Scout => u.people * Actor::carry(Carrier::Scout).pack * UNIT.food,
+        UnitKind::Scout => u.people * u.carry(Carrier::Scout).pack * UNIT.food,
     }
 }
 

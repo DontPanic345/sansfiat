@@ -8,7 +8,7 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 
 use crate::actors;
-use crate::actors::{carriers, walk_cost, Actor, Carrier, Route};
+use crate::actors::{carriers, walk_cost, Carrier, Route};
 use crate::civs;
 use crate::clans::{nutrition, surplus, Clan};
 use crate::data::*;
@@ -77,7 +77,7 @@ pub fn desire(m: &Market, surplus: bool) -> f64 {
 }
 
 /// What a clan brings to a festival: the share of its food, the people who walk it there (one for each
-/// `CARRY.clan.load` of weight, at least one, `actors::carriers`) and the food it expects to gain by
+/// walker's load of weight, at least one, `actors::carriers`) and the food it expects to gain by
 /// trading it at the market's last prices.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Load {
@@ -105,14 +105,13 @@ pub fn gain(m: &Market, basket: &Basket, people: f64, share: f64) -> f64 {
 /// person) and goes when the food it trades for (`gain`, at `CLAN.harvest_labour` a food) is worth more
 /// than the days its walker spends on the route. It stops at the first load that costs more than it
 /// brings. A clan on its festival's tile walks nothing, so it brings its whole surplus, and its first
-/// load if that is more.
-pub fn load(m: &Market, basket: &Basket, people: f64, walk: f64) -> Load {
+/// load if that is more. `unit` is a walker's load (`Carry.load`, a clan's `Actor::carry`).
+pub fn load(m: &Market, basket: &Basket, people: f64, walk: f64, unit: f64) -> Load {
     let back = actors::keeps_back(basket, people);
     let light: f64 = (0..N).filter(|&g| !GOOD[g].eaten).map(|g| (basket[g] - back[g]) * GOOD[g].weight).sum();
     let food: f64 = (0..N).filter(|&g| GOOD[g].eaten).map(|g| basket[g] * GOOD[g].weight).sum();
     let gain = |share: f64| gain(m, basket, people, share);
-    let walkers = |share: f64| carriers(light + share * food, Carrier::Clan);
-    let unit = Actor::carry(Carrier::Clan).load;
+    let walkers = |share: f64| carriers(light + share * food, unit);
     // The first load: what the first walker carries beside the wares, whatever the clan has.
     let first = if food > 0.0 { ((unit - light) / food).clamp(0.0, 1.0) } else { 0.0 };
     // Its surplus: the food beyond a food a person.
@@ -141,7 +140,7 @@ pub fn load(m: &Market, basket: &Basket, people: f64, walk: f64) -> Load {
 /// what it expects to have: its store and last turn's harvest.
 pub fn load_to(w: &World, clan: &Clan, market: u32, cost: f64) -> Load {
     let b: Basket = std::array::from_fn(|f| clan.store[f] + clan.harvest[f]);
-    load(&w.markets[&market], &b, clan.people, walk_cost(cost, 1.0))
+    load(&w.markets[&market], &b, clan.people, walk_cost(cost, 1.0), clan.carry(Carrier::Clan).load)
 }
 
 /// A clan's festival route to `market` over `path` costing `cost` one way: its yearly cost is the walk
@@ -327,7 +326,7 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
             let c = &w.clans[id];
             let walk = c.routes.first().map_or(0.0, |r| r.cost / c.walkers.max(1.0));
             let back = actors::keeps_back(&c.basket, c.people);
-            let share = load(&w.markets[&mid], &c.basket, c.people, walk).share;
+            let share = load(&w.markets[&mid], &c.basket, c.people, walk, c.carry(Carrier::Clan).load).share;
             let part = |g: usize| {
                 if GOOD[g].eaten {
                     share
