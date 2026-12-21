@@ -25,15 +25,15 @@
 | D4 | met | E9 |
 | D5 | met | E8, E8r, E8u, P6 |
 | D6 | not met | E10 (not met), puzzles 0.133 against the bar 0.61 (below), matches interval low 0.4583 against 0.5 (not above) |
-| D7 | partly | E12, P7, P8 (not met), P9, P7t (not met), P8t (not met) |
+| D7 | partly | E12, P7, P8 (not met), P9 |
 | D8 | no check |  |
 
 ### Checks not met
 
 - **E10** (D6): looked for the clan on H (tile 57) belongs to Red. Found: not: its civ is none
 - **P8** (D7): looked for the clan R (id 44)'s panel has "turn" (or "one more turn", "next turn", "another turn", "turn more", "makes it yours") beside Red. Found: not: the panel reads: Clan 44×Walks to festival 5Civ None (unaligned)People 7.16Fed 146%Territory 1 tilesLives by gatheringFields 1 tile · 1.0 days · 1.1 grainStore 1.5 foodRoute 8 d
-- **P7t** (D7): looked for a game where the army frees a rival clan. Found: not reached: the army is gone: nothing has id 459 at turn 291
-- **P8t** (D7): looked for a game where the army frees a rival clan. Found: not reached: the army is gone: nothing has id 459 at turn 291
+
+Not reached, so not counted: P7t (not reached: the army is gone: nothing has id 459 at turn 291); P8t (not reached: the army is gone: nothing has id 459 at turn 291)
 
 ## The puzzles
 

@@ -25,7 +25,7 @@
 | D4 | met | E9 |
 | D5 | partly | E8, E8r, E8u, P6 (not met) |
 | D6 | not met | E10 (not met), puzzles 0.267 against the bar 0.61 (below), matches interval low 0.2083 against 0.5 (not above) |
-| D7 | partly | E12 (not met), P7, P8 (not met), P9 (not met), P7t (not met), P8t (not met) |
+| D7 | partly | E12 (not met), P7, P8 (not met), P9 (not met) |
 | D8 | not met | P12 (not met) |
 
 ### Checks not met
@@ -48,9 +48,9 @@
 - **P8** (D7): looked for the clan R (id 44)'s panel has "turn" (or "one more turn", "next turn", "another turn", "turn more", "makes it yours") beside Red. Found: not: the panel reads: Clan 44×Walks to festival 5Civ BluePeople 7.16Fed 146%Territory 1 tilesLives by gatheringFields 1 tile · 1.0 days · 1.1 grainLevy 2.49 food a turnStore 1.5 food
 - **P9** (D7): looked for the clan R (id 44)'s inspect gives civ null; a field of the clan R (id 44)'s inspect other than civ holds {"civ":"Red"} (10). Found: not: civ = null, state.civ = 11; not: no other field holds it
 - **P11** (AC7): looked for the Tests screen's rows include every stage test the base doesn't list (not in the base's 11). Found: not: no new stage tests
-- **P7t** (D7): looked for a game where the army frees a rival clan. Found: not reached: the army is gone: nothing has id 459 at turn 288
-- **P8t** (D7): looked for a game where the army frees a rival clan. Found: not reached: the army is gone: nothing has id 459 at turn 288
 - **P12** (D8): looked for a row whose key names reach, with a Standing and a rank, for each led civ of each map. Found: 0 of 21 led civs have a reach row with a Standing and a rank; lacking: maps[0].led[0], maps[0].led[1], maps[0].led[2]
+
+Not reached, so not counted: P7t (not reached: the army is gone: nothing has id 459 at turn 288); P8t (not reached: the army is gone: nothing has id 459 at turn 288)
 
 ## The puzzles
 
