@@ -1,0 +1,18 @@
+[
+  {
+    "id": "build-1",
+    "title": "Number the dependency rules, check them in check.sh, move the sweep's rng draws into core",
+    "part": "ford",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 3,
+    "why": "Open 0 (the rules, the patterns' targets and the one breach are given exactly), New 1 (a grep check adapted from check.sh's own size check), Miss 1 (it writes plant.sh, a planted breach per rule), Reach 1 (World::roll and its two sweep callers, digest-safe). Haiku medium fits settled work; the risk is a grep that is too loose or too tight, and plant.sh plus rules.sh passing on main catches both. About 8 files and 230 lines: rules.sh ~110, check.sh 2, architecture.md ~25, world.rs ~8, sweep_judge.rs and sweep_led.rs ~6, plant.sh ~60, plant.md ~20."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "Run relay/specs/558/plant.sh once, read plant.md, read rules.sh's patterns against the four rules for holes and false positives, and check the doc's numbers match the messages."
+  }
+]
