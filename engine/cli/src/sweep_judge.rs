@@ -8,7 +8,7 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::time::Instant;
 
 use engine::data::{Claims, END};
-use engine::judge::{CivLand, Scores, Watch};
+use engine::judge::{CivLand, ClanMotion, Scores, Watch};
 use engine::rng;
 use engine::{stats, Action, Config, Phase, World};
 use serde::Serialize;
@@ -69,6 +69,8 @@ pub(crate) struct MapJudged {
     pub(crate) pick: u32,
     #[serde(flatten)]
     pub(crate) scores: Scores,
+    /// Clan motion in the same map with the AI given no armies.
+    pub(crate) no_army_clans: BTreeMap<u32, ClanMotion>,
     /// The same map with no civ claiming: the control the claims are read against.
     pub(crate) no_claims: Scores,
     /// The same map with `Config.fight` off: the control the fight group is read against.
@@ -88,7 +90,7 @@ pub(crate) struct MapJudged {
     /// The same map with `Config.exchange` off, and the run's trade read against it (`sweep_trade`).
     pub(crate) no_exchange: Scores,
     pub(crate) trade_vs_control: crate::sweep_trade::MapTrade,
-    /// Each civ led by the planner and led idle, to the game's end (`sweep_led`).
+    /// Each civ's four endings (`sweep_led`).
     pub(crate) led: Vec<LedGame>,
     /// Each civ's name, for the text (the ids are not the names' places in `CIVS`).
     #[serde(skip)]
@@ -175,7 +177,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
     let mut runs = played_all(&configs, draws).into_iter();
     let (w, watch) = runs.next().expect("the army run");
     let (again, _) = runs.next().expect("the army run again");
-    let (control, _) = runs.next().expect("the control with no armies");
+    let (control, control_watch) = runs.next().expect("the control with no armies");
     let (none, none_watch) = runs.next().expect("the control with no claims");
     let (calm, calm_watch) = runs.next().expect("the control with no fighting");
     let (bare, bare_watch) = runs.next().expect("the control with no fields");
@@ -219,17 +221,20 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
     let goods_vs_control = crate::sweep_goods::map_goods(&scores, &no_goods, people(&w), people(&sourceless));
     let no_exchange = exchange_off_watch.scores(&exchange_off, &civs);
     let trade_vs_control = crate::sweep_trade::map_trade(&scores, &no_exchange);
+    let unled_end = scores.end.over.as_ref().expect("the unled game ended").turn;
+    let unled = watch.standing_at(unled_end).expect("scored at the unled game's end");
     MapJudged {
         no_goods,
         goods_vs_control,
         no_exchange,
         trade_vs_control,
-        led: map_led(base, &civs, draws),
+        led: map_led(base, &civs, draws, unled),
         size: name.to_string(),
         seed,
         pick: watch.pick(),
         fields_vs_control: map_fields(&scores, &no_fields),
         scores,
+        no_army_clans: control_watch.scores(&control, &civs).motion.civs,
         no_claims,
         no_fight: calm_watch.scores(&calm, &civs),
         no_fields,
@@ -275,6 +280,16 @@ pub(crate) fn civ_means(civs: &[CivLand]) -> f64 {
 
 /// The totals over the maps that judged (panicked maps are not in them).
 fn total(maps: &[MapJudged], panics: usize) -> Total {
+    let mut clans = ClanMotion::default();
+    let mut no_army_clans = ClanMotion::default();
+    for m in maps {
+        for c in m.scores.motion.civs.values() {
+            clans.add(c);
+        }
+        for c in m.no_army_clans.values() {
+            no_army_clans.add(c);
+        }
+    }
     let n = maps.len().max(1) as f64;
     let sum = |f: fn(&MapJudged) -> u32| maps.iter().map(f).sum::<u32>();
     let at = |f: fn(&MapJudged) -> Option<f64>| maps.iter().filter_map(f).collect::<Vec<f64>>();
@@ -314,6 +329,8 @@ fn total(maps: &[MapJudged], panics: usize) -> Total {
             land_joins: maps.iter().map(|m| m.scores.motion.land_joins).sum(),
             land_wait: maps.iter().map(|m| m.scores.motion.land_wait).sum(),
             claim_taken: maps.iter().map(|m| m.scores.motion.claim_taken).sum(),
+            clans,
+            no_army_clans,
         },
         land: total_land(maps),
         economy: total_economy(maps),

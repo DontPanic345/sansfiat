@@ -2,7 +2,8 @@ mod common;
 
 use common::*;
 use engine::data::{GRAIN, JUDGE, N, UNIT};
-use engine::judge::{rank_of, Watch};
+use engine::events::{By, Event, EventKind};
+use engine::judge::{rank_of, ClanMotion, Watch};
 use engine::stage::Stage;
 use engine::stats::{self, standing};
 use engine::units::{self, UnitKind};
@@ -162,6 +163,25 @@ fn a_clan_gone_or_new_is_not_a_change() {
     w.clans.remove(&clans[2]);
     watch.turn(&w);
     assert_eq!(watch.clans_changed(), 0);
+}
+
+#[test]
+fn clan_motion_counts_events_after_the_pick_for_each_civ() {
+    let (mut w, [a, b, c], [_, _, clan]) = led();
+    let home = w.clans[&clan].home;
+    let joined = |id, by| Event::new(EventKind::ClanJoined, home).clan(clan).civ(id).by(by);
+    w.emit(joined(a, By::Army));
+    let mut watch = Watch::new(&w);
+    w.emit(Event::new(EventKind::ClanFreed, home).clan(clan).civ(a).other(b));
+    w.emit(joined(a, By::Army));
+    watch.turn(&w);
+    w.emit(joined(b, By::Gift));
+    w.emit(Event::new(EventKind::ClanLeft, home).clan(clan).civ(b).other(a).by(By::Trade));
+    watch.turn(&w);
+    let civs = watch.scores(&w, &[a, b, c]).motion.civs;
+    assert_eq!(civs[&a], ClanMotion { won_by_army: 1, freed: 1, joined_by_trade: 1, ..ClanMotion::default() });
+    assert_eq!(civs[&b], ClanMotion { freed_by_rival: 1, joined_by_gift: 1, ..ClanMotion::default() });
+    assert_eq!(civs[&c], ClanMotion::default());
 }
 
 #[test]

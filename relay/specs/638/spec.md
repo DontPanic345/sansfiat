@@ -96,19 +96,21 @@ the finished AI.
 ## The judge (settled)
 
 - **The Reach player** (`script::Reach`, beside `Auto`), the two rules of
-  `relay/retro/m5/game/reach.py` on the new Reach line: (1) while the army holding its capital has
-  under 4 warriors (or there is none), raise one into it (`into` that army, else a new army at the
-  capital); (2) give the order the Reach line's army part names (the move or the raise). Refusals
-  are ignored. No gift, claim or other order.
-- **`sansfiat story reach --seed N --size S --civ K --save F`** plays it on a retro map to the end,
-  for `judge F` and `play --game F`.
+  `relay/retro/m5/game/reach.py` on the new Reach line. Each turn in Main, if the largest army at
+  the capital has under 4 warriors (or there is no army there), raise one into it or make a new
+  army at the capital. Equal armies leave the lower id on guard. Then give the move or raise the
+  updated Reach line names for winning a clan. Refusals are ignored. No gift, claim or other order.
+- **`sansfiat story reach --seed N --size S --civ K --save F [--turns N]`** plays it on a retro map
+  to the end or the turn cap past the pick, for `judge F` and `play --game F`.
 - **The sweep's fourth control**: `sweep_led.rs` plays each civ led by Reach beside the AI-led and
   idle games. Each civ's row gives Standing and place at the end for Reach, the AI-led game, idle,
   and the unled game (every civ on the AI, the piece's own run). Totals add Reach's doubt, ends and
-  Standing as the others have them. JSON carries the same.
+  Standing as the others have them, with its lead over the AI-led civ. JSON carries the same.
 - **Clan motion**: the judge counts, per civ over the 200 turns, clans won by army, freed by its
-  armies, lost to a rival's army (freed from it), and joined by leaning; the sweep's text and the
-  game judge print them. This is the Motion score for the piece.
+  armies, lost to a rival's army (freed from it), and joined by gift or trade. A direct leaning
+  transfer (`ClanLeft`) counts towards its recipient's gift or trade joins. The sweep prints the
+  per-map counts and totals beside the no-army run. The game judge prints per-civ counts beside the
+  all-AI run. This is the Motion score for the piece.
 
 ## The AI (unsettled: the canvas)
 

@@ -3,7 +3,7 @@
 
 use std::process::Command;
 
-use engine::{stats, Save, World};
+use engine::{stats, Action, Order, Save, World};
 
 fn run(args: &[&str]) -> String {
     let out = Command::new(env!("CARGO_BIN_EXE_sansfiat")).args(args).output().unwrap();
@@ -54,4 +54,27 @@ fn conquest_plays_to_the_end_and_judge_prints_the_end() {
     let line = run(&["digest", "--game", file]);
     assert_eq!(line.trim(), format!("{} {}", w.turn, stats::digest(&w)));
     assert!(run(&["judge", file]).contains("end (game / control / idle)"), "judge prints the end line");
+}
+
+#[test]
+fn reach_saves_a_game_that_judge_reads() {
+    let dir = std::env::temp_dir().join("sansfiat-story");
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("reach.json");
+    let file = file.to_str().unwrap();
+    run(&["story", "reach", "--seed", "2", "--size", "small", "--civ", "1", "--turns", "8", "--save", file]);
+    let save: Save = serde_json::from_str(&std::fs::read_to_string(file).unwrap()).unwrap();
+    let world = World::replay(&save).unwrap();
+    assert_eq!(world.turn - world.picked.unwrap(), 8);
+    assert_eq!(world.player, world.civs.keys().next().copied());
+    assert!(save.log.iter().any(|a| matches!(a, Action::Order { order: Order::Raise { .. }, .. })));
+    assert!(save.log.iter().all(|a| matches!(
+        a,
+        Action::ChooseCiv { .. }
+            | Action::EndTurn
+            | Action::Order { order: Order::Raise { .. } | Order::Move { .. }, .. }
+    )));
+    let output = run(&["judge", file]);
+    assert!(output.contains("Standing at +8"), "{output}");
+    assert!(output.contains("clan motion (game / control)"), "{output}");
 }

@@ -68,6 +68,10 @@ pub(crate) fn print_text(r: &Report) {
             format!(", winner {}", m.names.get(&o.winner).cloned().unwrap_or_else(|| format!("civ {}", o.winner)))
         });
         println!(
+            "        clan motion (all-AI / no army): {}",
+            crate::clan_motion::by_civ(&s.motion.civs, &m.no_army_clans)
+        );
+        println!(
             "        end: {}{winner}; no fight: {}; capitals fallen {} ({})",
             ended(&s.end),
             ended(&m.no_fight.end),
@@ -115,6 +119,10 @@ pub(crate) fn print_text(r: &Report) {
         t.motion.land_joins,
         f64::from(t.motion.land_wait) / f64::from(t.motion.land_joins.max(1)),
         t.motion.claim_taken
+    );
+    println!(
+        "total clan motion (all-AI / no army): {}",
+        crate::clan_motion::beside(&t.motion.clans, &t.motion.no_army_clans)
     );
     let l = &t.land;
     let f = |v: Option<f64>| v.map_or("-".to_string(), |v| format!("{v:.2}"));

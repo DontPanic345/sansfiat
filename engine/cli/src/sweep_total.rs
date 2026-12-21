@@ -4,7 +4,7 @@
 use std::collections::BTreeMap;
 
 use engine::data::JUDGE;
-use engine::judge::{CivLand, EndScores};
+use engine::judge::{CivLand, ClanMotion, EndScores};
 use engine::judge_ring::SupplyCiv;
 use engine::stats::Trails;
 use serde::Serialize;
@@ -123,6 +123,8 @@ pub(crate) struct TotalMotion {
     pub(crate) land_joins: u32,
     pub(crate) land_wait: u32,
     pub(crate) claim_taken: u32,
+    pub(crate) clans: ClanMotion,
+    pub(crate) no_army_clans: ClanMotion,
 }
 
 /// The supply group over the maps: the ring and the units inside and outside it, summed over the maps,

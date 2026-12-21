@@ -1,7 +1,12 @@
 //! The scripted game: two equal worlds led by two `Lead`s end equal, and the log holds the orders
 //! the script gives.
 
-use engine::script::Lead;
+mod common;
+
+use common::*;
+use engine::data::Fighter;
+use engine::outlook;
+use engine::script::{Lead, Reach};
 use engine::{Action, Config, Order, Phase, World};
 
 /// The small map at its pick: the pre-game ended, no civ chosen yet.
@@ -50,4 +55,39 @@ fn the_script_logs_the_orders_it_gives() {
     assert!(orders.iter().any(|o| matches!(o, Order::Disband { .. })), "a Disband");
     assert!(w.log.iter().any(|a| matches!(a, Action::SetGift { .. })), "a SetGift");
     assert!(w.log.iter().any(|a| matches!(a, Action::SetKeep { .. })), "a SetKeep");
+}
+
+#[test]
+fn reach_keeps_four_warriors_at_the_capital_and_sends_the_second_army_to_the_named_clan() {
+    let (mut w, [red, _, _], _) = led();
+    let cap = w.civs[&red].capital;
+    let guard = led_camp(&w);
+    let home = at_big(-5, 2);
+    hearth(&mut w, home, 20.0);
+    let clan = put(&mut w, &[home], 7.0);
+    fill_stores(&mut w);
+    assert_eq!(outlook::reach(&w, red).army_clan.unwrap().clan, clan);
+    let warriors = |w: &World| w.units[&guard].camp().unwrap().stack[Fighter::Warriors.index()];
+    assert_eq!(warriors(&w), 3.0);
+    Reach::orders(&mut w);
+    assert_eq!(warriors(&w), 4.0, "Reach raises one into the guard");
+    let named = outlook::reach(&w, red).army_clan.unwrap();
+    let army = named.army.expect("Reach raises a second army");
+    assert_ne!(army, guard);
+    assert_eq!(named.order, Order::Move { unit: army, to: home });
+    w.act(Action::EndTurn).unwrap();
+    for _ in 0..3 {
+        let named = outlook::reach(&w, red).army_clan.unwrap();
+        assert_eq!((named.army, named.clan), (Some(army), clan));
+        let log = w.log.len();
+        Reach::orders(&mut w);
+        assert_eq!(&w.log[log..], &[Action::Order { civ: red, order: named.order }]);
+        w.act(Action::EndTurn).unwrap();
+        assert_eq!((w.units[&guard].home, warriors(&w)), (cap, 4.0));
+        if w.clans[&clan].civ == Some(red) {
+            break;
+        }
+    }
+    assert_eq!(w.units[&army].home, home);
+    assert_eq!(w.clans[&clan].civ, Some(red));
 }

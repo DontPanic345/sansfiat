@@ -1,11 +1,11 @@
-//! The sweep's led games: each civ of each retro map led by the automatic player (`script::Auto`,
-//! the planner through `act`) beside the idle control (the same civ led and given no order), each
-//! played to its end. Doubt is read here: whether the led civ's place in Standing changes after the
-//! pick, whether games end before the limit, and what leading is worth over idling.
+//! The sweep's led games: each civ of each retro map led by Reach, the planner through `act`,
+//! or idle, each played to its end. The unled game's ending comes from the map's all-AI run.
+
+use std::collections::BTreeMap;
 
 use engine::data::END;
 use engine::judge::{rank_changes, rank_of};
-use engine::script::Auto;
+use engine::script::{Auto, Reach};
 use engine::{rng, Action, Config, Phase, Why};
 use serde::Serialize;
 
@@ -31,12 +31,20 @@ pub(crate) struct LedRun {
     pub(crate) won: bool,
 }
 
-/// One civ led on one map: by the automatic player, and idle.
+/// One civ on one map, with its own ending in each of the four games.
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct LedGame {
     pub(crate) civ: u32,
     pub(crate) auto: LedRun,
     pub(crate) idle: LedRun,
+    pub(crate) reach: LedRun,
+    pub(crate) unled: UnledEnd,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub(crate) struct UnledEnd {
+    pub(crate) standing: f64,
+    pub(crate) rank: usize,
 }
 
 /// The led games over the maps.
@@ -48,30 +56,39 @@ pub(crate) struct TotalLed {
     pub(crate) rank_changes: u32,
     pub(crate) idle_rank_changed: u32,
     pub(crate) idle_rank_changes: u32,
+    pub(crate) reach_rank_changed: u32,
+    pub(crate) reach_rank_changes: u32,
     pub(crate) lead_changes: u32,
     pub(crate) idle_lead_changes: u32,
+    pub(crate) reach_lead_changes: u32,
     /// Games over before the limit, and those the led civ's fall ended.
     pub(crate) early: u32,
     pub(crate) fell: u32,
     pub(crate) idle_early: u32,
     pub(crate) idle_fell: u32,
+    pub(crate) reach_early: u32,
+    pub(crate) reach_fell: u32,
     /// Games the led civ won.
     pub(crate) won: u32,
     pub(crate) idle_won: u32,
+    pub(crate) reach_won: u32,
     /// The led civ's Standing at the end, mean over the games, played and idle, and the games the
     /// played civ ended above its idle self.
     pub(crate) standing: f64,
     pub(crate) idle_standing: f64,
     pub(crate) over_idle: f64,
     pub(crate) ahead_of_idle: u32,
+    pub(crate) reach_standing: f64,
+    pub(crate) reach_over_auto: f64,
+    pub(crate) reach_ahead_of_auto: u32,
 }
 
 /// The lead's changes over `standing`, as `judge::Watch` counts them: the first place changes hands
 /// only to a civ ahead by more than the margin, which `rank_changes` of the leader reads as its fall.
-fn lead_changes(standing: &[std::collections::BTreeMap<u32, f64>]) -> u32 {
+fn lead_changes(standing: &[BTreeMap<u32, f64>]) -> u32 {
     let Some(first) = standing.first() else { return 0 };
     let margin = engine::data::JUDGE.lead_margin;
-    let top = |s: &std::collections::BTreeMap<u32, f64>| {
+    let top = |s: &BTreeMap<u32, f64>| {
         s.iter()
             .fold(None, |b: Option<(u32, f64)>, (&k, &v)| if b.is_none_or(|(_, bv)| v > bv) { Some((k, v)) } else { b })
     };
@@ -88,9 +105,16 @@ fn lead_changes(standing: &[std::collections::BTreeMap<u32, f64>]) -> u32 {
     changes
 }
 
-/// One led run of `config` with civ `led`: `auto` plays it with the planner, else it gives no order.
+#[derive(Clone, Copy)]
+enum Leader {
+    Auto,
+    Idle,
+    Reach,
+}
+
+/// One led run of `config` with civ `led`.
 /// `draws` extra rolls of the world's rng are taken after the pick (the null's difference).
-fn led_run(config: Config, led: u32, auto: bool, draws: u32) -> LedRun {
+fn led_run(config: Config, led: u32, leader: Leader, draws: u32) -> LedRun {
     let mut w = to_pick(config);
     w.act(Action::ChooseCiv { civ: Some(led) }).expect("a civ can be led at the pick");
     for _ in 0..draws {
@@ -103,8 +127,10 @@ fn led_run(config: Config, led: u32, auto: bool, draws: u32) -> LedRun {
             break o;
         }
         assert!(turns < backstop, "a led game never ended");
-        if auto {
-            Auto::orders(&mut w);
+        match leader {
+            Leader::Auto => Auto::orders(&mut w),
+            Leader::Idle => {}
+            Leader::Reach => Reach::orders(&mut w),
         }
         w.act(Action::EndTurn).expect("ending a turn is allowed");
         turns += 1;
@@ -129,29 +155,36 @@ fn led_run(config: Config, led: u32, auto: bool, draws: u32) -> LedRun {
     }
 }
 
-/// The led games of one map: each civ in id order, played and idle, all at once.
-pub(crate) fn map_led(config: Config, civs: &[u32], draws: u32) -> Vec<LedGame> {
-    let runs: Vec<(LedRun, LedRun)> = std::thread::scope(|scope| {
+/// Runs every led game of one map in parallel and reads the unled ending alongside each civ's.
+pub(crate) fn map_led(config: Config, civs: &[u32], draws: u32, unled: &BTreeMap<u32, f64>) -> Vec<LedGame> {
+    std::thread::scope(|scope| {
         let handles: Vec<_> = civs
             .iter()
             .map(|&c| {
                 (
-                    scope.spawn(move || led_run(config, c, true, draws)),
-                    scope.spawn(move || led_run(config, c, false, draws)),
+                    c,
+                    scope.spawn(move || led_run(config, c, Leader::Auto, draws)),
+                    scope.spawn(move || led_run(config, c, Leader::Idle, draws)),
+                    scope.spawn(move || led_run(config, c, Leader::Reach, draws)),
                 )
             })
             .collect();
         handles
             .into_iter()
-            .map(|(a, i)| {
+            .map(|(civ, auto, idle, reach)| {
                 let join = |h: std::thread::ScopedJoinHandle<LedRun>| {
                     h.join().unwrap_or_else(|e| std::panic::resume_unwind(e))
                 };
-                (join(a), join(i))
+                LedGame {
+                    civ,
+                    auto: join(auto),
+                    idle: join(idle),
+                    reach: join(reach),
+                    unled: UnledEnd { standing: unled.get(&civ).copied().unwrap_or(0.0), rank: rank_of(unled, civ) },
+                }
             })
             .collect()
-    });
-    civs.iter().zip(runs).map(|(&civ, (auto, idle))| LedGame { civ, auto, idle }).collect()
+    })
 }
 
 /// The led games over `maps`.
@@ -166,37 +199,50 @@ pub(crate) fn total_led(maps: &[MapJudged]) -> TotalLed {
         rank_changes: sum(|g| g.auto.rank_changes),
         idle_rank_changed: count(|g| g.idle.rank_changes > 0),
         idle_rank_changes: sum(|g| g.idle.rank_changes),
+        reach_rank_changed: count(|g| g.reach.rank_changes > 0),
+        reach_rank_changes: sum(|g| g.reach.rank_changes),
         lead_changes: sum(|g| g.auto.lead_changes),
         idle_lead_changes: sum(|g| g.idle.lead_changes),
+        reach_lead_changes: sum(|g| g.reach.lead_changes),
         early: count(|g| g.auto.early),
         fell: count(|g| g.auto.fell),
         idle_early: count(|g| g.idle.early),
         idle_fell: count(|g| g.idle.fell),
+        reach_early: count(|g| g.reach.early),
+        reach_fell: count(|g| g.reach.fell),
         won: count(|g| g.auto.won),
         idle_won: count(|g| g.idle.won),
+        reach_won: count(|g| g.reach.won),
         standing: avg(|g| g.auto.standing),
         idle_standing: avg(|g| g.idle.standing),
         over_idle: avg(|g| g.auto.standing - g.idle.standing),
         ahead_of_idle: count(|g| g.auto.standing > g.idle.standing),
+        reach_standing: avg(|g| g.reach.standing),
+        reach_over_auto: avg(|g| g.reach.standing - g.auto.standing),
+        reach_ahead_of_auto: count(|g| g.reach.standing > g.auto.standing),
     }
 }
 
-/// The led games as text: a line a map, then the totals; with a `floor`, the gain over idle is also read less it.
+/// The led games as text, one line per civ, then the totals.
 pub(crate) fn print_led(maps: &[MapJudged], t: &TotalLed, floor: Option<f64>) {
-    println!("led games (each civ led by the planner, beside the same civ led and idle):");
+    println!("Standing and place at the end (Reach | AI-led | idle | unled):");
     for m in maps {
-        let games: Vec<String> = m
-            .led
-            .iter()
-            .map(|g| {
-                let name = m.names.get(&g.civ).map_or("?", |n| n.as_str());
-                let run = |r: &LedRun| {
-                    format!("{:.3} #{} moves {} {} +{}", r.standing, r.rank, r.rank_changes, r.why, r.turn)
-                };
-                format!("{name} {} (idle {})", run(&g.auto), run(&g.idle))
-            })
-            .collect();
-        println!("  {:<6} seed {:>3}  {}", m.size, m.seed, games.join("; "));
+        for g in &m.led {
+            let name = m.names.get(&g.civ).map_or("?", |n| n.as_str());
+            let run =
+                |r: &LedRun| format!("{:.3} #{} moves {} {} +{}", r.standing, r.rank, r.rank_changes, r.why, r.turn);
+            println!(
+                "  {:<6} seed {:>3} {:<8}  {} | {} | {} | {:.3} #{}",
+                m.size,
+                m.seed,
+                name,
+                run(&g.reach),
+                run(&g.auto),
+                run(&g.idle),
+                g.unled.standing,
+                g.unled.rank
+            );
+        }
     }
     println!(
         "  doubt: the led civ's place changed in {} of {} games ({} changes; idle {} games, {}); lead changes {} (idle {})",
@@ -213,5 +259,10 @@ pub(crate) fn print_led(maps: &[MapJudged], t: &TotalLed, floor: Option<f64>) {
     println!(
         "  leading: Standing at the end {:.4} against idle {:.4}, gain {:+.4}{read}; ahead of its idle self in {} of {}",
         t.standing, t.idle_standing, t.over_idle, t.ahead_of_idle, t.games
+    );
+    println!(
+        "  Reach: place changed in {} of {} games ({} changes); lead changes {}; before the limit {} ({} by the led civ's fall); won {}; Standing at the end {:.4}, lead over AI-led {:+.4}, ahead in {} of {}",
+        t.reach_rank_changed, t.games, t.reach_rank_changes, t.reach_lead_changes, t.reach_early, t.reach_fell,
+        t.reach_won, t.reach_standing, t.reach_over_auto, t.reach_ahead_of_auto, t.games
     );
 }

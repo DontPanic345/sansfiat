@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 
 use serde::Serialize;
 
-use crate::judge::CivLand;
+use crate::judge::{CivLand, ClanMotion};
 use crate::judge_fields::FieldScores;
 use crate::judge_ring::SupplyScores;
 use crate::judge_towns::TownScores;
@@ -213,4 +213,6 @@ pub struct MotionScores {
     pub land_wait: u32,
     /// Tiles of claims a rival's unit took (`ClaimTaken`).
     pub claim_taken: u32,
+    /// Clan wins and losses from events, by civ.
+    pub civs: BTreeMap<u32, ClanMotion>,
 }
