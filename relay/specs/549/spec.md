@@ -119,7 +119,7 @@ A store is the civ's (`Civ.actor`) or a settlement's (`Settlement.store`, `.lots
 `Actor::carry(by: Carrier)` is an associated function. It becomes a method,
 `fn carry(&self, by: Carrier) -> Carry`, which reads `CARRY` by kind today and is where a pack
 animal will change what one actor carries. Every caller with an actor at hand calls it on that
-actor: the clan's festival walkers (`markets.rs` and `actors::carriers`, which takes the actor),
+actor: the clan's festival walkers (`markets::load_to` passes `clan.carry(Carrier::Clan).load` to `load`, which passes it to `actors::carriers`),
 a unit's line and pack (`exchange.rs`, `line.rs`'s flow, `forage.rs`, `units::cap_of`). A caller
 that sizes what no actor carries yet uses the kind's base, `Carrier::base(self) -> Carry`
 (`CARRY` by kind), which `Actor::carry` returns today. These are a raise's pack before the unit
@@ -158,6 +158,21 @@ diffs it against `digests-main.txt` (about a minute on four cores, two maps at a
 - The guard alone doesn't reach 0.45 on this runner (0.490). The guard plus the sowers index
   does (0.412), with all 21 digests the same (`turn.diff`).
 - Settlements stand at turn 400 on small 2, small 6 and large 8, so the digests cover the store.
+
+## Settled by the spec-review, by running
+
+- **The turn on the page.** `page-turn.sh` times 20-turn runs on large 8 watched on the page:
+  main 3.98 s, main with `turn.diff` 3.78 s (`bench.md`). A page turn is mostly drawing, so the
+  engine's 26% shows as about 5%. The page shows the turn no slower; the bench carries
+  "faster". build-3 takes the branch's reading beside main's in a worktree.
+- **A settlement on the page, on a retro map.** Small 6 watched on the page to turn 400 holds
+  settlement 466, whose panel reads `Store 26.8 of 30`, `Levy 2.98 this turn`, and whose
+  `inspect` state equals the CLI's. build-2 checks the branch against it, and against the
+  CLI's `inspect '#466'` and `'#481'` hashes, before the 21 digests: a seconds-long check of the
+  flat form.
+- **Three more branches.** `muster.rs:90`, `web/src/lib.rs:233` and `cli/src/view_goods.rs:67`
+  choose capital or settlement beside the lookup. build-2 takes them, and AC4's grep covers
+  `core`, `web` and `cli`, not `settle.rs` alone.
 
 ## Left unsettled
 

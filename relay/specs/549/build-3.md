@@ -19,8 +19,12 @@ what no actor carries yet. `Actor::carry` returns `by.base()` today.
 The callers (`grep -rn "Actor::carry\|carriers(" engine --include=*.rs`):
 
 - With an actor at hand, call it on that actor:
-  - `markets.rs:113-114`, a clan's festival walkers. `actors::carriers(brought, by)` takes the
-    actor: `carriers(actor, brought, by)`;
+  - `markets.rs:113-114`, a clan's festival walkers. `markets::load(m, basket, people, walk)`
+    has no clan at hand, and the tests call it with a bare basket (`core/tests/markets.rs`). Give
+    it the walker's load: `load(m, basket, people, walk, unit: f64)`, which `load_to` passes as
+    `clan.carry(Carrier::Clan).load`. `actors::carriers(brought, by)` becomes
+    `carriers(brought, unit: f64)`, a walker's load, and `load` passes `unit`. The tests in
+    `core/tests/markets.rs` and `actors.rs` pass `Carrier::Clan.base().load`;
   - `exchange.rs:138` and `186`, the unit that pays. If `186` has no unit at hand, read it as
     the next bullet does;
   - `units/line.rs:148`, the unit's line;
@@ -80,7 +84,14 @@ The review reads these files and gives their numbers in the PR. Run each once.
    ../relay/specs/549/game`. Main's run ends `page: turn 261 digest 70935a9bbbdc045f` and the CLI
    `261 70935a9bbbdc045f` (`bench.md`). Copy the script's output into
    `relay/specs/549/page-game.txt`. Keep the save it writes and drop the screenshots, if any.
-4. **The page scripts** for each seam: `node www/play/fields.mjs`, `node www/play/settle.mjs`,
+4. **The turn on the page**: `relay/specs/549/page-turn.sh` (after `./build-web.sh`) on the
+   branch, then on main: `git worktree add /tmp/m a0ce1fd && (cd /tmp/m/engine && ./build-web.sh)` (main as the digests were taken)
+   and `relay/specs/549/page-turn.sh /tmp/m/engine`. Each times three runs of 20 turns on large 8
+   watched on the page (about 2 minutes, most of it the pre-game). Write both into
+   `relay/specs/549/page-turn.txt` with each mean. The spec-review measured main 3.98 s and main
+   with `turn.diff` 3.78 s (`bench.md`): the page's turn is mostly drawing, so expect about 5%,
+   and "met" is the branch no slower than main beyond the runs' spread.
+5. **The page scripts** for each seam: `node www/play/fields.mjs`, `node www/play/settle.mjs`,
    `node www/play/army.mjs`. Each must pass. Put their last lines in `page-game.txt` under a
    heading each.
 

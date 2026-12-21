@@ -62,7 +62,11 @@ store by hand:
 - `units/ai.rs:138`, the civ's food over all its stores;
 - `markets.rs:360` and `378-379`, the capital's row in the clearing. Read it through the lookup.
   Leave the clearing's rows as they are: J rebuilds them;
-- `judge_settle.rs`, `judge_goods.rs`, `inspect.rs`, `cli/src/view_goods.rs`.
+- `judge_settle.rs`, `judge_goods.rs`, `inspect.rs`;
+- three that choose by capital beside a lookup call: `units/muster.rs:90` (`can_raise`'s
+  wording), `web/src/lib.rs:233` (`draws_on`'s label and name) and `cli/src/view_goods.rs:67`
+  (`settlement_lots`, a settlement's lots found by hand). Each reads what the lookup returns
+  (capital or settlement, the name, the lots), with the same strings.
 
 Each keeps its arithmetic in the same order.
 
@@ -103,13 +107,19 @@ This bump is the owner's decision for the settlement's new shape (spec decision 
    empty. Small 2, small 6 and large 8 hold settlements at turn 400. A moved digest there is
    the flat form (field order, a default, `skip_serializing_if`) or a float reordered in the
    levy or upkeep.
-2. `sansfiat inspect --seed 6 --size small --turn 400 --list settlements`, on main
-   (`git stash`, or a worktree of `main`) and on the branch: the same output.
-3. These greps:
-   - `grep -rnE "fn (store_market|store_lots|store_name)\b" engine` finds nothing;
-   - `grep -rnE "capital == " engine/core/src/settle.rs` finds only the lookup;
+2. `sansfiat inspect --seed 6 --size small --turn 400 '#466'` and `'#481'` (small 6's two
+   settlements then), piped to `sha256sum`: on main they are `009f21c5…bebb56832` and
+   `c07a26ba…4713d2e1` (`bench.md`), and the branch gives the same. Their `state` is the
+   settlement's JSON, store and lots, so the flat form shows here first and costs seconds.
+3. On the page: `./build-web.sh`, then `node www/play/live.mjs start '?size=small&seed=6&run=1'`
+   (in the background, as `page-turn.sh` starts it), `lead watch` once `look` shows "Pre-game over", `end 150` to turn 400,
+   `select '#466'`, `stop`. The panel shows `Store 26.8 of 30` and `Levy 2.98 this turn`, as main's
+   (`bench.md`). Then `node www/play/settle.mjs` and `node www/play/army.mjs` pass.
+4. These greps:
+   - `grep -rnE "fn (store_market|store_lots|store_name|settlement_lots)\b" engine` finds nothing;
+   - `grep -rnE "capital == (tile|t|store)\b" engine/core/src engine/web/src engine/cli/src` finds only the lookup;
    - `grep -rn "match settlement" engine/core/src/civs.rs` finds nothing.
-4. `engine/check.sh`, once, at the end. It runs the save tests with their new version.
+5. `engine/check.sh`, once, at the end. It runs the save tests with their new version.
 
 The lines of `checks.md` you own, word for word:
 
@@ -117,5 +127,5 @@ The lines of `checks.md` you own, word for word:
 - **AC4, its second half:** the 29 capital-or-settlement branches are gone.
 - **AC1:** On the seven retro maps, a game gives the same digest as main, after the one `SAVE_VERSION` bump.
 
-Write the greps' output and the inspect comparison into `relay/specs/549/store.md`. build-3 and
+Write the greps' output, the two hashes and the panel's lines into `relay/specs/549/store.md`. build-3 and
 the review read it.

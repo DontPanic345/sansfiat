@@ -33,3 +33,30 @@ The page game on main: `node www/play/game.mjs --seed 61288` (small 61288, the f
 
 At turn 400 small 2, small 6 and large 8 hold settlements (`inspect --list settlements`) and
 medium 8 none, so the digests read a settlement's store on three maps.
+
+## The turn on the page (spec-review)
+
+`page-turn.sh`: the page on large 8, all three civs watched from the pick (turn 309), `end 20`
+three times, seconds for 20 turns. Wasm built by `./build-web.sh` from main, and from main with
+`turn.diff`, in the spec-review's session.
+
+| Build | Runs (s for 20 turns) | Mean |
+|---|---|---|
+| main | 3.89, 3.90; then 4.10, 3.88, 4.12; then 3.89, 4.09 | 3.98 |
+| main + `turn.diff` | 3.96, 3.60, 3.77 | 3.78 |
+
+A turn on the page on large 8 is about 0.2 s, most of it the page drawing and its waits, so the
+engine's 26% shows there as about 5%, inside the runs' spread. The page shows the turn no slower;
+the engine bench carries "faster".
+
+## A settlement on the page, small 6 at turn 400 (spec-review, main)
+
+`live.mjs start '?size=small&seed=6&run=1'`, `lead watch` at the pick (turn 250), `end 150`, then
+`inspect '#466'`: its `state` (store, lots, lost) equals `sansfiat inspect --seed 6 --size small
+--turn 400 '#466'`'s. `select '#466'` shows the panel:
+
+    Red's settlement at (5, 4) — Founded turn 266: 0 clans, 0 people live here
+      Store 26.8 of 30
+      Levy 2.98 this turn
+
+On main the CLI's JSON hashes (`sha256sum`): `#466` 009f21c5…bebb56832, `#481` c07a26ba…4713d2e1.
