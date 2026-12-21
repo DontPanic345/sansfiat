@@ -13,7 +13,7 @@ node relay/grade/grade.mjs rules --bench relay/bench/547/grade --engine DIR [--o
 prints one JSON line per engine check, `{id, line, met, looked, found, error?}`, then
 `{"lines": {…}}`, the verdict of every owner line the checks touch (met 2, partly 1, not met 0), and
 writes both to `OUT/rules.json`. The same head twice gives the same JSON: nothing in it is a time or a
-random draw. Later steps add `page`, `puzzles`, `matches` and `results`.
+random draw. Later steps add `matches` and `results`.
 
 | File | What |
 |---|---|
@@ -22,6 +22,9 @@ random draw. Later steps add `page`, `puzzles`, `matches` and `results`.
 | `pick.mjs` | `copyPick(engineDir, size, seed)`: a retro pick as a `StageSpec` |
 | `geo.mjs` | Distances, neighbours, land and paths over a `layout()` |
 | `rules.mjs` | Runs a benchmark's `engine` checks |
+| `puzzles.mjs` | The decision puzzles: stage, play, score (`node grade.mjs puzzles --bench DIR --engine DIR [--only ids] [--out DIR]`) |
+| `shots.mjs` | One screenshot of each puzzle's position on a build's page, for the owner's sheet |
+| `decoys/` | The `nothing` and `rush` planners (Rust, appended to a head's `units/ai.rs` by `decoys/apply.sh NAME ENGINE_DIR`); build-4's `decoys.mjs` takes them on |
 | `grade.mjs` | The entry |
 | `fidelity.mjs` | Plays a pick and its copy side by side: `node fidelity.mjs ENGINE_DIR small:2 medium:8` |
 | `test/` | A mock engine and a toy benchmark for the grader's own tests |
@@ -103,3 +106,30 @@ error; a step the engine refuses is not met and says why.
 
 A check that is the same rule in two places is two checks with one `line`: its line is met when every
 check of the line is, partly when some are, not met when none.
+
+## Decision puzzles: `puzzles.json`
+
+About thirty set positions, each with one choice that shows judgement. `{signed: null, puzzles: [...]}`; the owner writes the date
+in `signed`. Until then `grade.mjs puzzles` prints "puzzles not signed off". A puzzle:
+
+```
+{id, twin, kind: "take" | "defend" | "restraint", position, ai: CIV, lead: CIV, rival: [{move: UNIT, to: MARK}],
+ deadline: TURNS, outcomes: {good: [FACT], defensible: [FACT], poor: []}, why, ref: {do, until, slack}}
+```
+
+- `position` is a position of the benchmark (`positions/<name>.json`, the format above). The runner stages it with the AI on
+  (`Sim.stage`) with `lead` as the led civ, so the build's planner plays `ai` and every civ not led; `lead` is the scripted rival.
+- `rival` steps are given to the lead civ's orders every turn before it ends (a move of a named unit to a mark; an army that is gone is
+  skipped). Turns end to `deadline`, and the outcomes are read there.
+- `outcomes` are checked at the deadline, good first, then defensible; neither is poor (`poor` is documentation). A list is any of its facts.
+- A fact: `{clan: MARK, civ: CIV|null, by?: TURN, first?: true}` (the clan on the mark's home is the civ's at the deadline, or was
+  when it left its home; `by`: it had the civ by that turn; `first`: won no later than any other clan the civ won),
+  `{army: UNIT, alive?: bool, warriors_at_least?: N}` (UNIT names an army of the position's `units`), `{capital: CIV, held: true}`,
+  `{stood: MARK}` (an army of `ai` ended a turn on it), combined with `all`, `any` and `not`. A clan is whatever lives on the mark's home tile, by its people.
+- `ref` is how the deadline was set: the scripted take (`do` steps `{civ, move, to}` given to any civ through a stage test's orders,
+  AI off) until the fact in `until` holds, plus `slack` turns. `puzzles-make.mjs BASE FIX` writes the positions, runs `ref` on a build
+  with the planner fix and writes `deadline` and `refTurn`.
+- The score: good 1, defensible 0.5, poor 0, per puzzle, as the mean and the mean by kind. A position that doesn't stage or play scores
+  poor with `error`. Nothing is random: the same head scores the same.
+- `puzzles-sheet.mjs RESULTS` writes the owner's sheet `puzzles.md` (with `shots.mjs`' pictures); a spec places one camp per civ, so a
+  position has at most one army for the AI's civ.
