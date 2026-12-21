@@ -2,7 +2,9 @@
 
 D8 implementation is met. The led runs compile with Reach, AI-led, idle and unled Standing and place per civ in text and JSON. Each column uses its own game's ending turn. The 21-row sweep reading belongs to build-5.
 
-The staged test raises the guard from three warriors to four and keeps it on the capital while the second army wins the clan named by Reach. The CLI test scores an eight-turn Reach save with `judge`. In Chrome, the start screen loads that save at turn 289 with the CLI digest `4a720c8a3b7cd3e1`. End turn advances it to 290.
+The staged test raises the guard from three warriors to four and keeps it on the capital while the second army wins the clan named by Reach. The CLI test scores an eight-turn Reach save with `judge`. In Chrome, the start screen loads that save at turn 289 with the CLI digest `4a720c8a3b7cd3e1`. End turn advances it to 290. The CLI also plays the save from turn 289 to 290 with `play --game`.
+
+`engine/check.sh` passes in full, including native and Wasm digest parity and all 33 Chrome scripts.
 
 Small seed 2, civ 1, to the end.
 
