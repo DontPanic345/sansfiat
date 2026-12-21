@@ -1,0 +1,36 @@
+[
+  {
+    "id": "build-1",
+    "title": "Jobs as a table; the move guard and the sowers index",
+    "part": "ford",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 3,
+    "why": "Open 0: the API, the share expression bit for bit, and the turn's two changes are prototyped on main (turn.diff: 21 digests the same, 0.412 of F). New 1: H's jobs.rs adapted. Miss 0: the 21 digests and the bench. Reach 2: every trial reap in move runs it. A ford with an exact done, so Haiku medium. The brief warns about rewriting the share as base*(1-d). About 8 files and 400 lines, counting fields::jobs moved twice: jobs.rs (new, ~170), fields.rs, clans.rs (must not grow), data/goods.rs, world.rs, lib.rs, a test, engine/AGENTS.md, bench-build-1.md. It waits on two release builds, the digests (~2 min) and four benches (~30 s)."
+  },
+  {
+    "id": "build-2",
+    "title": "One store: a settlement holds an Actor, one lookup from a tile; SAVE_VERSION 38",
+    "part": "ford",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 3,
+    "why": "Open 0: the flat JSON, the lookup, the levy, the upkeep and the pins are named, and only the lookup's return type is the builder's. New 1: CivFlat and Civ's Deref are the pattern. Miss 0: the digests read settlements on small 2, small 6 and large 8, plus three greps and the save tests. Reach 2: the levy, the line and the pay run every turn. About 20 files and 350 lines: settle.rs, civs.rs (must shrink, or the levy goes to levy.rs), exchange.rs, units/line.rs, camp.rs, scout.rs, ai.rs, muster.rs, forage.rs, markets.rs, stage_fact.rs, inspect.rs, judge_settle.rs, judge_goods.rs, world.rs, web/src/lib.rs, cli/src/view.rs, view_goods.rs, the two save tests, www/check.mjs, store.md. Many files cost minutes, not a bigger model."
+  },
+  {
+    "id": "build-3",
+    "title": "Actor::carry reads the actor; the atlas detail beside the atlas; the evidence",
+    "part": "ford",
+    "model": "haiku",
+    "effort": "low",
+    "points": 1,
+    "why": "Open 0, New 0 (a method from an associated function, and a move of text), Miss 0 (the digests, the page game's digest, a short test), Reach 1 (a few callers). It also takes the assistant's long runs the review reads: the digests, ten benches against F, the wasm build, the page game on small 61288 and three page scripts, about 10 minutes of waiting. About 14 files and 200 lines: actors.rs, markets.rs, exchange.rs, line.rs, forage.rs, units/mod.rs, story.rs, a test, engine/AGENTS.md, www/assets/README.md (new, the moved detail counted twice), docs/architecture.md, digests-branch.txt, bench-branch.md, page-game.txt."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "The review reads jobs.rs, the store lookup and carry cold against architecture.md §4 and the design files. It reruns digests.sh against digests-main.txt once, plays the page game on small 61288 and checks its line against main's, reads bench-branch.md, and gives each owner line its verdict."
+  }
+]
