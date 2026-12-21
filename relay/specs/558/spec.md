@@ -25,8 +25,10 @@ Section `## 4. What may depend on what` in `docs/architecture.md`, after `## 3. 
 hold`. Each rule is a sentence and the exact thing `rules.sh` checks:
 
 **4.1 `data/` depends on nothing.** A file in `engine/core/src/data/` names nothing of the
-crate outside `data/`: no `crate::` path other than `crate::data`, no `super::super`, and of
-other crates only `std`, `core` and `serde`.
+crate outside `data/`: no `crate::` path other than `crate::data`, no `super::super` (and no
+`super::` in `data/mod.rs`), and of other crates only `std`, `core` and `serde`. The data's own
+submodules share names with the crate's (`civs`, `clans`, `map`, `units`…): `pub use
+self::civs::*` in `data/mod.rs` is data naming data, so a path root is judged after `self::`.
 
 **4.2 The judge and `inspect` read the world and never change it.** `core/src/judge*.rs` and
 `core/src/inspect.rs` take the world as `&World`: none has `mut World`, `&mut w)`/`&mut w,`
@@ -38,7 +40,9 @@ an iterator chain; a naive `&mut w\b` fires there on main.
 **4.3 The page draws from the view model.** Only `www/main.js` loads the wasm: no other page
 file (`www/**/*.js`, not the Node tooling `*.mjs`) names `pkg/`. The map (`www/map/**`) draws
 from the model and the layout and never calls the `Sim`: no code line there names `sim`
-(lowercase identifier; comments that cite `Sim.layout()` are prose and are skipped). The panels
+(lowercase identifier; comments that cite `Sim.layout()` are prose and are skipped), and it
+imports only from `www/map/` and `www/assets/`, so it can't reach the `Sim` through
+`main.js`, `app.js` or the panels under another name. The panels
 call the `Sim` only for orders and per-selection queries, as `www/model.js` says: that half is
 written in the rule and not checked, since a grep can't tell a query from a draw.
 
@@ -47,7 +51,8 @@ written in the rule and not checked, since a grep can't tell a query from a draw
 `sansfiat`. Outside tests (`cli/tests/`, and a file's lines from `#[cfg(test)]` on), a file in
 `cli/src/` or `web/src/` never writes a world's state: no `&mut w.`/`&mut world.`, no
 assignment to `w.<field>`/`world.<field>`/`self.world.<field>`, no `get_mut`, `insert`,
-`remove`, `push` or `clear` on one. It changes a world only through core's functions (`act`,
+`remove`, `push` or `clear` on one, and no `rng::rand(` at all: the world's rng is the only
+rng, so a front end that draws is drawing the world's, whatever it names the world. It changes a world only through core's functions (`act`,
 `order`, `run`, `World::new`, `World::replay`, and the like).
 
 ## The breach on main, and its fix
@@ -82,6 +87,9 @@ Found by reading main at a0ce1fd:
 - The check is a bash script beside `check.sh`, `engine/rules.sh`, run first so a breach fails
   in seconds before cargo runs. A grep can be fooled by a determined writer; it catches the
   breach a session makes by accident, which is what the piece asks.
+- Spec-review: the map's imports are held to `www/map/` and `www/assets/`, and a front end
+  calls no `rng::rand(` at all. Both hold on main; they close the ways round a name-based
+  grep (the `Sim` reached through another module, the world's rng drawn under another name).
 - `engine/AGENTS.md` stands at 8179 of its 8192 bytes, so it doesn't grow: the rules live in
   `docs/architecture.md`, and `check.sh`'s comment points there.
 

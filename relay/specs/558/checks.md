@@ -35,8 +35,10 @@ A planted breach of each rule fails `engine/check.sh`, and the message names the
 - **Support:** `plant.sh` and `plant.md`, as under Goal, with at least these plantings:
   4.1 `use crate::world::World;` added to `core/src/data/goods.rs`; 4.2 a `fn f(w: &mut World)`
   added to `core/src/judge_goods.rs`; 4.3 `const x = sim.view();` added to a file in
-  `www/map/layers/`; 4.4 `w.turn = 0;` added to a non-test function in `cli/src/` (and the old
-  `rng::rand(&mut w.rng)` put back in `sweep_judge.rs`).
+  `www/map/layers/`, and `import { build } from '../../model.js';` added to another; 4.4
+  `w.turn = 0;` added to a non-test function in `cli/src/`, the old `rng::rand(&mut w.rng)` put
+  back in `sweep_judge.rs`, and `rng::rand(&mut g.rng);` in a `web/src/lib.rs` method. And
+  main's own breach: with the sweep files as on main, `rules.sh` fails naming rule 4.4.
 - **Met:** all exit non-zero naming `rule 4.N`; not met otherwise.
 
 ## AC3
@@ -53,8 +55,7 @@ The rules are numbered in `docs/architecture.md`.
 
 ## D1
 
-The rules are written in `docs/architecture.md`, numbered, and the check names the rule a
-  breach breaks.
+The rules are written in `docs/architecture.md`, numbered, and the check names the rule a breach breaks.
 
 - **Step:** build-1.
 - **Page:** none.
