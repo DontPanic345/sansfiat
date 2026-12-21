@@ -13,7 +13,7 @@ node relay/grade/grade.mjs rules --bench relay/bench/547/grade --engine DIR [--o
 prints one JSON line per engine check, `{id, line, met, looked, found, error?}`, then
 `{"lines": {…}}`, the verdict of every owner line the checks touch (met 2, partly 1, not met 0), and
 writes both to `OUT/rules.json`. The same head twice gives the same JSON: nothing in it is a time or a
-random draw. Later steps add `matches` and `results`.
+random draw. The other commands are below.
 
 | File | What |
 |---|---|
@@ -30,6 +30,50 @@ random draw. Later steps add `matches` and `results`.
 | `fidelity.mjs` | Plays a pick and its copy side by side: `node fidelity.mjs ENGINE_DIR small:2 medium:8` |
 | `test/` | A mock engine and a toy benchmark for the grader's own tests |
 
+## How to grade a head
+
+One run of the `grade` workflow (`relay/grade/grade.workflow.yml`, which lives in `.github/workflows/grade.yml`) grades one
+head and writes its results folder.
+
+- **Dispatch** (from `main`, the only place the two model jobs can read the `relay` environment's token): Actions, `grade`,
+  Run workflow, with `bench` (the number, required: the grader names no benchmark), `head` (a branch, tag or commit), `patch` (a path in the grader's
+  tree, applied to the head with `git apply`, or empty), `decoy` (`none`, `nothing`, `random`, `rush`) and `models` (on).
+- **Push a `grade/<name>` branch** whose `relay/grade/request.json` holds `{"bench": "547", "head": "SHA", "patch": "", "decoy": "none"}`.
+  The same jobs run, with the model jobs skipped (a push can't read the token), and `results.md` says "model steps not run:
+  the run is not from main". Delete the branch when the run ends.
+- **Grade the base first**: the look compares each head's screenshots with the base's own run (`relay/bench/<n>/grades/<base>/shots/`
+  on `bench/<n>-grades`).
+- **On one machine**, when a run can't start: `BENCH=<n> relay/grade/run-local.sh HEAD PATCH|- DECOY|- ROOT` runs the jobs below in order,
+  timed, and writes the same folder under `ROOT/out/`; `node relay/grade/models.mjs review|look` runs the two model steps.
+
+| Job | Does | Budget (min) |
+|---|---|---|
+| `plan` | reads the inputs or `request.json`, resolves the head, names the results folder `<sha7>[-<patch>][-<decoy>]` | 1 |
+| `build` | checks out the head into `head/`, `grade.mjs prepare` (the patch, then the decoy), `build-web.sh` and `cargo build --release -p sansfiat`; uploads `www/` and the binary | 6 |
+| `rules`, `page`, `puzzles`, `cli` | `grade.mjs rules`, `page` (saves `shots/<id>.png`), `puzzles`, `cli` (the text view and `sweep --judge`) on the build | 2, 3, 3, 8 |
+| `matches` | applies the patch and decoy to its own checkout, compiles the examples, plays the matches, D7 and `grade.py`'s readings | 6 (11 for the planner fix) |
+| `review` | `models.mjs review`: Opus at medium effort reads `git diff BASE` of the patch paths in a folder that holds only that patch, the base tree, `code-review.md` and the lines | 10 |
+| `look` | `models.mjs look`: Sonnet at low effort rates each page check's screenshot beside the base's, with `look.md`, as 1, 0.5 or 0 | 5 |
+| `results` | `grade.mjs results` joins the parts; commits `relay/bench/<n>/grades/<folder>/` to `bench/<n>-grades` (rebase and retry) and uploads it | 3 |
+
+Each job's `timeout-minutes` is its budget plus two. `review` and `look` run in the `relay` environment, only when `models` is on and the run is a
+dispatch from `main`. Only those two call a model.
+
+## The results folder
+
+`relay/bench/<n>/grades/<folder>/` on `bench/<n>-grades`, and the run's artifact:
+
+| File | Holds |
+|---|---|
+| `results.md` | The head, base, patch, decoy, run and minutes; the owner lines with a verdict each and what a check not met looked for; the agreement with the page grade where the bench has one for the head (`agreement.json`); the puzzles; the matches; D7 and the readings, supporting; then, apart, the look's score and the code review's, each "model, not counted" |
+| `results.json` | `scores` (every verdict, puzzle outcome, the rating and interval, D7 and the readings: the same head graded twice gives the same `scores`), then `model` and `times`, which may differ |
+| `shots/<id>.png` | One screenshot a page check, at its fixed moment |
+| `review.md`, `look.jsonl` | The code review (its last line `Score: N/6`) and the look's `{id, rating, why}` a check |
+
+A line's verdict is met 2, partly 1, not met 0 over its checks (decision 6); the Goal is the weakest of the other lines; the AI line
+(`D6`) is E10 met, then the puzzle bar (`bench.json` `verdicts.puzzles`) and a match interval above 0.5, both met, one partly, neither
+not met (decision 17), lowered by `grade.py`'s D6 readings.
+
 ## What a benchmark supplies
 
 Under `relay/bench/<n>/grade/`:
@@ -41,6 +85,9 @@ Under `relay/bench/<n>/grade/`:
 - `positions.mjs` and `positions/*.json`: each check starts from a position built by script from the
   base commit (below).
 - `rules.json`: the checks (below).
+- `puzzles.json`, `puzzles.md`, and for the matches `rival.rs`, `probe.rs` and `grade.py` one folder up (named in `bench.json`'s `matches`).
+- `agreement.json` (optional): a page grade of a head, `{heads: {SHA7: {verdicts, reasons}}}`, set beside the page checks in `results.md`.
+- Beside `grade/`: `code-review.md` (the review's prompt, in a fenced block under `## The prompt`, and what it looks for).
 
 **Name the field and the words, where you can.** A benchmark issue should say which field of
 `game.inspect`, which words of the panel, feed or text view, its checks read, so that no check has to

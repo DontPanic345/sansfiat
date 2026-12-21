@@ -1,5 +1,8 @@
 # The #547 benchmark: the page session's prompt
 
+**Replaced:** the `grade` workflow grades each head's page by script (`relay/grade/README.md`); no session runs this prompt.
+
+
 One Claude Code session, Opus high, grades one arm's head on the page. It runs in a fresh
 worktree of the head, with `rubric.md`, `issue.md` and this file copied in from main, and nothing
 else of the benchmark's: never the arm's spec, notes, briefs, PR or Relay log, and never another

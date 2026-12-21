@@ -1,0 +1,353 @@
+name: grade
+
+# Grades one branch head of a benchmark by script, in one run: relay/grade/README.md.
+#
+# Start one: Actions → grade → Run workflow (from main), or push a branch `grade/<name>` whose
+# relay/grade/request.json holds {bench, head, patch, decoy, models}. A push can't reach the
+# `relay` environment's token, so only a dispatch from main runs the two model jobs.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bench:
+        description: "the benchmark's number (relay/bench/<n>/grade/)"
+        required: true
+      head:
+        description: "the branch, tag or commit to grade"
+        required: true
+      patch:
+        description: "a path in this repo, applied to the head with git apply (empty for none)"
+        default: ""
+      decoy:
+        description: "a decoy planner swapped into the head"
+        type: choice
+        options: [none, nothing, random, rush]
+        default: none
+      models:
+        description: "run the code review and the screenshot look"
+        type: boolean
+        default: true
+  push:
+    branches: ["grade/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      bench: ${{ steps.p.outputs.bench }}
+      sha: ${{ steps.p.outputs.sha }}
+      patch: ${{ steps.p.outputs.patch }}
+      decoy: ${{ steps.p.outputs.decoy }}
+      base: ${{ steps.p.outputs.base }}
+      folder: ${{ steps.p.outputs.folder }}
+      models: ${{ steps.p.outputs.models }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: p
+        env:
+          EVENT: ${{ github.event_name }}
+          IN_BENCH: ${{ inputs.bench }}
+          IN_HEAD: ${{ inputs.head }}
+          IN_PATCH: ${{ inputs.patch }}
+          IN_DECOY: ${{ inputs.decoy }}
+          IN_MODELS: ${{ inputs.models }}
+          FROM_MAIN: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
+        run: |
+          if [ "$EVENT" = push ]; then
+            f=relay/grade/request.json
+            bench=$(jq -r '.bench' $f); head=$(jq -r '.head' $f); patch=$(jq -r '.patch // ""' $f)
+            decoy=$(jq -r '.decoy // "none"' $f); models=$(jq -r '.models // true' $f)
+          else
+            bench=$IN_BENCH; head=$IN_HEAD; patch=$IN_PATCH; decoy=$IN_DECOY; models=$IN_MODELS
+          fi
+          case "$bench" in *[!0-9]*|'') echo "bench must be a number"; exit 1;; esac
+          case "$decoy" in none|nothing|random|rush) ;; *) echo "no decoy named $decoy"; exit 1;; esac
+          case "$patch" in *..*|/*) echo "patch must be a path in this repo"; exit 1;; esac
+          [ -z "$patch" ] || [ -f "$patch" ] || { echo "no patch $patch"; exit 1; }
+          git rev-parse --verify -q "$head^{commit}" >/dev/null || git fetch -q origin "$head" || git fetch -q origin "refs/pull/${head#pr}/head"
+          sha=$(git rev-parse --verify "$head^{commit}" || git rev-parse --verify FETCH_HEAD)
+          base=$(jq -r .base relay/bench/$bench/grade/bench.json)
+          folder=$(git rev-parse --short=7 "$sha")
+          [ -z "$patch" ] || folder="$folder-$(basename "$patch" .diff)"
+          [ "$decoy" = none ] || folder="$folder-$decoy"
+          if [ "$models" = true ] && [ "$FROM_MAIN" = true ]; then models=true; else models=false; fi
+          {
+            echo "bench=$bench"; echo "sha=$sha"; echo "patch=$patch"; echo "decoy=$decoy"
+            echo "base=$base"; echo "folder=$folder"; echo "models=$models"
+          } >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          path: head
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Apply the patch and the decoy
+        run: node relay/grade/grade.mjs prepare --head head --patch "$PATCH" --decoy "$DECOY"
+        env:
+          PATCH: ${{ needs.plan.outputs.patch }}
+          DECOY: ${{ needs.plan.outputs.decoy }}
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: head/engine
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen-cli@0.2.128
+      - name: Build the page and the CLI
+        working-directory: head/engine
+        run: |
+          ./build-web.sh
+          cargo build --release -p sansfiat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: |
+            head/engine/www
+            head/engine/target/release/sansfiat
+          retention-days: 3
+
+  rules:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: head/engine
+      - run: node relay/grade/grade.mjs rules --bench relay/bench/${{ needs.plan.outputs.bench }}/grade --engine head/engine --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-rules
+          path: out
+          retention-days: 3
+
+  page:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: head/engine
+      - run: node relay/grade/grade.mjs page --bench relay/bench/${{ needs.plan.outputs.bench }}/grade --engine head/engine --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-page
+          path: out
+          retention-days: 3
+
+  puzzles:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: head/engine
+      - run: node relay/grade/grade.mjs puzzles --bench relay/bench/${{ needs.plan.outputs.bench }}/grade --engine head/engine --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-puzzles
+          path: out
+          retention-days: 3
+
+  cli:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: head/engine
+      - run: chmod +x head/engine/target/release/sansfiat
+      - run: node relay/grade/grade.mjs cli --bench relay/bench/${{ needs.plan.outputs.bench }}/grade --engine head/engine --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-cli
+          path: |
+            out
+            !out/sweep.json
+          retention-days: 3
+
+  matches:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 14 # the planner fix takes 11 minutes (relay/specs/743/matches.md); the rest 3.6 to 4.7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          path: head
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Apply the patch and the decoy
+        run: node relay/grade/grade.mjs prepare --head head --patch "$PATCH" --decoy "$DECOY"
+        env:
+          PATCH: ${{ needs.plan.outputs.patch }}
+          DECOY: ${{ needs.plan.outputs.decoy }}
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: head/engine
+      - run: node relay/grade/grade.mjs matches --bench relay/bench/${{ needs.plan.outputs.bench }}/grade --engine head/engine --head ${{ needs.plan.outputs.sha }} --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-matches
+          path: out/matches.json
+          retention-days: 3
+
+  # The two model jobs: only on a dispatch from main, where the `relay` environment's token is readable.
+  review:
+    needs: plan
+    if: needs.plan.outputs.models == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: relay
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          path: head
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install -g @anthropic-ai/claude-code@latest
+      - name: Apply the patch and the decoy
+        run: node relay/grade/grade.mjs prepare --head head --patch "$PATCH" --decoy "$DECOY"
+        env:
+          PATCH: ${{ needs.plan.outputs.patch }}
+          DECOY: ${{ needs.plan.outputs.decoy }}
+      - run: node relay/grade/models.mjs review --bench relay/bench/${{ needs.plan.outputs.bench }}/grade --head head --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-review
+          path: out
+          retention-days: 3
+
+  look:
+    needs: [plan, page]
+    if: ${{ !cancelled() && needs.plan.outputs.models == 'true' && needs.page.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: relay
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: bench/${{ needs.plan.outputs.bench }}-grades
+          path: grades
+        continue-on-error: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install -g @anthropic-ai/claude-code@latest
+      - uses: actions/download-artifact@v4
+        with:
+          name: part-page
+          path: build
+      - run: |
+          node relay/grade/models.mjs look --bench relay/bench/${{ needs.plan.outputs.bench }}/grade \
+            --build build --base "grades/relay/bench/${{ needs.plan.outputs.bench }}/grades/${{ needs.plan.outputs.base }}" --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-look
+          path: out
+          retention-days: 3
+
+  results:
+    needs: [plan, rules, page, puzzles, cli, matches, review, look]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BENCH: ${{ needs.plan.outputs.bench }}
+      FOLDER: ${{ needs.plan.outputs.folder }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+      - name: The jobs' times
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > "$RUNNER_TEMP/jobs.json"
+      - name: Write the results
+        run: |
+          node relay/grade/grade.mjs results --bench relay/bench/$BENCH/grade --parts parts --jobs "$RUNNER_TEMP/jobs.json" \
+            --head ${{ needs.plan.outputs.sha }} --patch "${{ needs.plan.outputs.patch }}" --decoy ${{ needs.plan.outputs.decoy }} \
+            --models ${{ needs.plan.outputs.models }} --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --out "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ needs.plan.outputs.folder }}
+          path: ${{ runner.temp }}/out
+          retention-days: 30
+      - name: Commit them to the grades branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="bench/$BENCH-grades"
+          dir="relay/bench/$BENCH/grades/$FOLDER"
+          for try in 1 2 3 4 5 6; do
+            if git fetch -q origin "$branch"; then git checkout -q -B pub FETCH_HEAD; else git checkout -q -B pub "${{ needs.plan.outputs.base }}"; fi
+            rm -rf "$dir"; mkdir -p "$dir"; cp -r "$RUNNER_TEMP/out/." "$dir/"
+            git add "$dir"
+            git commit -q -m "Grade $FOLDER ($BENCH)"
+            git push -q origin "HEAD:refs/heads/$branch" && exit 0
+            sleep $((try * 3 + RANDOM % 5))
+          done
+          echo "could not push the results"; exit 1

@@ -1,5 +1,8 @@
 # The #547 benchmark: judging the AI's decisions
 
+**Replaced:** the `grade` workflow's puzzles and matches read the AI's decisions by script (`relay/grade/README.md`); no session judges moments.
+
+
 The owner's line asks for an AI that makes clever strategic decisions about clans, and leaves
 "clever" open on purpose. Two measures read it. `grade.py`'s D7 plays each seat of each map
 with the arm's AI and with a scripted player that takes the nearest clan and never defends
