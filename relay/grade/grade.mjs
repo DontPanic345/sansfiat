@@ -7,6 +7,7 @@ import { load } from './sim.mjs';
 import { runRules } from './rules.mjs';
 import { runPage } from './page.mjs';
 import { runCli } from './cli.mjs';
+import { runPuzzles } from './puzzles.mjs';
 
 function args(argv) {
   const o = { _: [] };
@@ -37,6 +38,17 @@ const COMMANDS = {
     if (o.out) {
       mkdirSync(o.out, { recursive: true });
       writeFileSync(join(o.out, 'page.json'), JSON.stringify({ results, lines, groups }, null, 2) + '\n');
+    }
+  },
+  async puzzles(o) {
+    const mod = await load(o.engine);
+    const { results, summary } = runPuzzles(mod, resolve(o.bench), o.only ? o.only.split(',') : null);
+    for (const r of results) console.log(JSON.stringify(r));
+    console.log(JSON.stringify({ puzzles: summary }));
+    if (summary.note) console.log(summary.note);
+    if (o.out) {
+      mkdirSync(o.out, { recursive: true });
+      writeFileSync(join(o.out, 'puzzles.json'), JSON.stringify({ results, summary }, null, 2) + '\n');
     }
   },
   async cli(o) {
