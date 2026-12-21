@@ -43,6 +43,15 @@
     "settlement-founded-and-fed",
     "line-finds-another-store"
   ],
+  "matches": {
+    "salts": [0, 1, 2, 3],
+    "after": 200,
+    "probe": "bench547",
+    "rival": "bench547rival"
+  },
+  "verdicts": {
+    "puzzles": 0.61
+  },
   "patch": [
     "engine",
     "docs/design",

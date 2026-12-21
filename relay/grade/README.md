@@ -24,7 +24,8 @@ random draw. Later steps add `matches` and `results`.
 | `rules.mjs` | Runs a benchmark's `engine` checks |
 | `puzzles.mjs` | The decision puzzles: stage, play, score (`node grade.mjs puzzles --bench DIR --engine DIR [--only ids] [--out DIR]`) |
 | `shots.mjs` | One screenshot of each puzzle's position on a build's page, for the owner's sheet |
-| `decoys/` | The `nothing` and `rush` planners (Rust, appended to a head's `units/ai.rs` by `decoys/apply.sh NAME ENGINE_DIR`); build-4's `decoys.mjs` takes them on |
+| `matches.mjs`, `matches.rs` | The matches, D7 and `grade.py`'s readings (below) |
+| `decoys.mjs`, `decoys/*.rs` | `node decoys.mjs apply nothing\|random\|rush ENGINE_DIR` swaps a decoy planner into a head's `units/ai.rs` |
 | `grade.mjs` | The entry |
 | `fidelity.mjs` | Plays a pick and its copy side by side: `node fidelity.mjs ENGINE_DIR small:2 medium:8` |
 | `test/` | A mock engine and a toy benchmark for the grader's own tests |
@@ -133,3 +134,34 @@ in `signed`. Until then `grade.mjs puzzles` prints "puzzles not signed off". A p
   poor with `error`. Nothing is random: the same head scores the same.
 - `puzzles-sheet.mjs RESULTS` writes the owner's sheet `puzzles.md` (with `shots.mjs`' pictures); a spec places one camp per civ, so a
   position has at most one army for the AI's civ.
+
+## Matches: `matches.mjs`
+
+```
+node relay/grade/grade.mjs matches --bench relay/bench/547/grade --engine DIR [--out DIR] [--salts 0,1] [--matches-only 1]
+```
+
+`DIR` is a checkout's `engine/` (the Rust tree, built here by cargo; no wasm). The job grafts the base commit's
+planner into the tree (`git show BASE:engine/core/src/units/ai.rs` as `units/ai_base.rs`, `pub mod ai_base;` after
+`mod ai;`, the copy's `ai()` freed of the `config.ai` gate) and compiles `matches.rs` as an example. A tree that
+doesn't compile with the graft prints "not played: the base planner doesn't graft" and the compiler's first error;
+D7 and the readings still run. For each map, seat and salt it plays two games from one pre-game, forked at the pick:
+the seat on the build's planner (`units::plan`) and on the base's, every other civ on the base's planner, the build's
+`ai` step off. A twin scores 1 when the build's share of Standing at +200 beats the base twin's by more than 0.005,
+0 when it trails by as much, 0.5 between. The rating is the mean, with a 90% interval by bootstrap over (map, salt)
+clusters (2000 resamples, a fixed seed) and the Elo gap `400*log10(p/(1-p))`, capped at +-800. The salts are in
+`bench.json` (`matches: {salts, after}`) so every build plays the same games. In one pool beside the matches it runs
+D7 (`rival.rs`, every seat on `ai` and `greedy`) and `grade.py`'s probe per map, then scores them with
+`grade.py --read ... --rival-read ...`; those lines print marked `supporting`.
+
+A decoy is applied before the job (`decoys.mjs apply`); the graft takes the base's `ai.rs` unpatched, so the other
+seats still play the true base planner.
+
+## The AI line's bar
+
+`bench.json` `verdicts.puzzles` is the share of puzzle points the AI line wants (spec decision 17). The AI line is met
+when the AI floor check (E10) is met, the puzzle mean is at least the bar and the matches' interval lies above 0.5;
+partly when E10 is met and one of the other two holds. The bar is the lowest round number that the planner fix meets and
+that the merge (0.583), rush on the fix (0.600), random on the fix (0.133), do-nothing on the fix (0.150) and the decoys
+on the base (0.27 and below) miss. The planner fix scores 0.617, so the bar is 0.61: the margin is one defensible puzzle,
+and the puzzles are the owner's to strike or replace, so the bar moves with them.

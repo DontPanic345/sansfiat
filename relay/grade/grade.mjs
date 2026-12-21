@@ -8,6 +8,7 @@ import { runRules } from './rules.mjs';
 import { runPage } from './page.mjs';
 import { runCli } from './cli.mjs';
 import { runPuzzles } from './puzzles.mjs';
+import { runMatches } from './matches.mjs';
 
 function args(argv) {
   const o = { _: [] };
@@ -51,6 +52,14 @@ const COMMANDS = {
       writeFileSync(join(o.out, 'puzzles.json'), JSON.stringify({ results, summary }, null, 2) + '\n');
     }
   },
+  async matches(o) {
+    const res = await runMatches({ bench: o.bench, engine: o.engine, out: o.out, head: o.head, matchesOnly: o['matches-only'] !== undefined, salts: o.salts ? o.salts.split(',').map(Number) : undefined, after: o.after ? Number(o.after) : undefined });
+    const { readings, ...rest } = res;
+    console.log(JSON.stringify(rest));
+    for (const c of readings?.checks ?? []) console.log(JSON.stringify({ supporting: true, ...c }));
+    if (readings?.error) console.log(JSON.stringify({ supporting: true, error: readings.error }));
+    console.log(JSON.stringify({ summary: summary(res) }));
+  },
   async cli(o) {
     const cli = resolve(o.cli ?? join(o.engine, 'target/release/sansfiat'));
     const results = runCli(cli, resolve(o.bench), o.out ? resolve(o.out) : null, o.only ? o.only.split(',') : null, o.sweep ? resolve(o.sweep) : null);
@@ -61,6 +70,13 @@ const COMMANDS = {
     }
   },
 };
+
+function summary(r) {
+  const m = r.matches;
+  const d7 = (r.readings?.d7 ?? []).map((c) => `${c.reads} ${typeof c.value === 'number' ? c.value.toFixed(3) : c.value} (${c.verdict})`).join('; ');
+  const rating = r.notPlayed ?? (m?.rating == null ? 'no games' : `rating ${m.rating} [${m.lo}, ${m.hi}], Elo ${m.elo} [${m.eloLo}, ${m.eloHi}], ${m.games} games, ${m.ties} of ${m.pairs} pairs tied`);
+  return `matches: ${rating}; D7 (supporting): ${d7 || 'not read'}; ${r.minutes} min`;
+}
 
 const o = args(process.argv.slice(2));
 const cmd = COMMANDS[o._[0]];
