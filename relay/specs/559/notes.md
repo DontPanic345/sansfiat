@@ -6,3 +6,4 @@
 - `mutants/pilot-9632c05.jsonl` is the pilot on the first control. It shows the method; it is not evidence for this control.
 - Only `cli/tests/save.rs` holds fixed digests. `digest_game.rs` works out its expected value from the same engine.
 - `main` moves while the campaign runs. The control and the branch target stay frozen; the review merges `main`.
+- An army standing on one festival with its stall at another can buy at both in a turn, and leaves the food it just bought at the first stall behind (`exchange::apply_units`). `docs/design/supply.md` doesn't mention it; the properties allow it.

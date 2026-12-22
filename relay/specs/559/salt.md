@@ -1,5 +1,16 @@
 # Salt keeping on main and the scratch repair
 
+## The two commits to time and compare
+
+| Name | Commit |
+|---|---|
+| **salt-only** | `b9f431d25f8504754f7c4ed620162330521a6f8a` |
+| **repaired, old suite** | `ea47f20e5ec2684b029a89b633de619bb6fc39c2` |
+
+Salt-only holds the bound, version 39 and the five pins below, which its CLI prints. Repaired, old suite adds the JSON reader (`float_roundtrip`), the gift's value and digest tests, native and wasm, and `win.mjs` on the repaired opening. The properties come after both.
+
+Salt-only also changes `cli/tests/play.rs`. At the repaired pick small 2 has nine unaligned clans in reach where main has four, so `the_view_at_the_pick_lists_the_claim_and_its_new_legal_orders` printed 102 lines against its bound of 90. That output holds two views. The test now holds each view to 90, the bound its sibling `the_view_at_the_pick_is_under_80_lines` puts on one.
+
 Measured on main at 9632c05 (save version 37), and again on 2026-12-22 on the control, main at 517050f (save version 38). The refactor between them moves no digest: the seven-map table, the repaired pins and both probes came out the same, so every number below holds for the control. The repair is therefore **version 39**, and where a section says 38 for the repair, read 39. Build-1 lands the change and records its salt-only and repaired SHAs here. The exact expression tested was:
 
 ```rust
@@ -46,7 +57,9 @@ The two native CLIs each printed turns 0 through 325 for every watched map with 
 | medium 9 | 21 | 17edf141bd817912 | 5d9a506b9f4d805e |
 | large 8 | 30 | e15718a130874872 | a1884bdb5f4bc235 |
 
-## The existing page checks on the repair
+## The page checks before the refresh
+
+This is what the old scripts did on a scratch repair. `win.mjs` in the repaired commit plays the two encounters at the end of this section and passes.
 
 In a disposable checkout of the control, the salt bound, version 38 and the five recorded CLI pins are the only changes to the rules and fingerprints. With the page's version assertion at 38, `node www/check.mjs` passes. On repaired small 2, `node www/play/game.mjs --no-cli` leads Red at turn 287, raises and moves a camp, continues at turn 302, and saves at 317. Replaying its saved file with the native `sansfiat digest --game FILE` gives the same turn 317 digest as wasm, `38316125e9c06e86`.
 
@@ -57,7 +70,7 @@ On a scratch v38 build with the measured salt bound and the round-trip JSON read
 | Warriors raised | Move destination | Turn | Observed effect |
 |---:|---:|---:|---|
 | 1 | 291 | 289 | The new army stands at 350. Clan 134 joins Red there. The native event names the army as the cause. |
-| 3 | 219 | 293 | Red and Blue camps both stand on clan 92's home at 219. The clan belongs to Blue, inspect reports freshRelease false, and the selected clan's Civ field reads Blue. |
+| 3 asked, 2 raised | 219 | 293 | Red and Blue camps both stand on clan 92's home at 219. The clan belongs to Blue, inspect reports freshRelease false, and the selected clan's Civ field reads Blue. |
 
 Restart from the pick between the two orders. This gives the existing win.mjs assertions a real encounter for each promise; the owner has given the refresh to this piece.
 
