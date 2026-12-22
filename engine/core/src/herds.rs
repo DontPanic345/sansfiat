@@ -92,7 +92,7 @@ pub fn start(w: &mut World, id: u32) {
 /// whichever of its share ± `HERD.notch` feeds it better with the steady herd (`Head::Steady`), if that
 /// beats the current share by more than `HERD.margin`. It rises only for a civ's clan that isn't starving
 /// and claims `HERD.range` grazing tiles; a clan with fields takes none up. A herder that starves or claims
-/// fewer drops a notch. A share that rises from 0 starts a herd and emits `ClanHerding`; one that falls to
+/// fewer drops a notch, and one with no animals left gives its whole share up. A share that rises from 0 starts a herd and emits `ClanHerding`; one that falls to
 /// 0 leaves a note, and its animals are food.
 pub fn notch(w: &mut World, id: u32) {
     if !open(w) {
@@ -110,7 +110,11 @@ pub fn notch(w: &mut World, id: u32) {
     // Whole notches, so a share that falls back reaches 0 exactly.
     let per = (1.0 / HERD.notch).round();
     let notched = |s: f64| (s * per).round() / per;
-    let next = if c.herds > 0.0 && (c.starving || cramped) {
+    // A clan whose herd is gone herds nothing: it gives its share up, and may farm or start a herd again.
+    let gone = c.herds > 0.0 && c.stock() <= 0.0;
+    let next = if gone {
+        0.0
+    } else if c.herds > 0.0 && (c.starving || cramped) {
         notched(c.herds - HERD.notch).max(0.0)
     } else {
         let value = |herds: f64| {
@@ -138,7 +142,9 @@ pub fn notch(w: &mut World, id: u32) {
         start(w, id);
         w.emit(Event::new(EventKind::ClanHerding, c.home).clan(id));
     } else if next <= 0.0 {
-        let why = if c.starving {
+        let why = if gone {
+            "no animals are left".to_string()
+        } else if c.starving {
             "it was starving".to_string()
         } else if cramped {
             format!("it claims fewer than {} grazing tiles", HERD.range)

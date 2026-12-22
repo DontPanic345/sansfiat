@@ -257,6 +257,26 @@ fn a_herder_that_starves_or_is_crowded_off_its_grass_drops_a_notch_to_none() {
 }
 
 #[test]
+fn a_clan_whose_herd_is_gone_is_no_herder_and_may_start_again() {
+    let (mut w, civ) = founded();
+    let id = hold(&mut w, civ, &grass(), 6.0, 0.5, 9.0);
+    // Its children take every day of a turn, as far walks do, so its land carries nothing and the harvest takes the herd.
+    w.clans.get_mut(&id).unwrap().nursing = 6.0 * CLAN.work;
+    harvest(&mut w);
+    let c = &w.clans[&id];
+    assert_eq!((c.carry, c.stock(), c.harvest[ANIMALS], c.herds), (0.0, 0.0, 9.0, 0.5));
+    w.clans.get_mut(&id).unwrap().nursing = 0.0;
+    herds::notch(&mut w, id);
+    assert_eq!(w.clans[&id].herds, 0.0, "it gives up its whole share");
+    assert!(w.notes[&id].iter().any(|n| n.text.contains("no animals are left")));
+    // Free of it, it takes herding up as any clan does, with a herd.
+    w.clans.get_mut(&id).unwrap().store = [0.0; N];
+    herds::notch(&mut w, id);
+    let c = &w.clans[&id];
+    assert_eq!((c.herds, c.stock()), (HERD.notch, HERD.start * 6.0));
+}
+
+#[test]
 fn a_herder_holds_land_three_steps_out_and_others_two() {
     assert_eq!((HERD.radius, CLAN.territory_radius), (3, 2));
     for (share, radius) in [(0.0, 2), (HERD.herder, 3), (1.0, 3)] {
