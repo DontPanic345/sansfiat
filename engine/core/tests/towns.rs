@@ -3,7 +3,7 @@
 //! clans by home. Staged on bare plains with a civ at the centre, so fields are open.
 
 use engine::actors::{walk_cost, Route};
-use engine::clans::{self, harvest, new_clan, reap, walks, Reaped};
+use engine::clans::{self, harvest, new_clan};
 use engine::data::{Config, CLAN, FIELD, FISH, GRAIN, MAP, TENDING};
 use engine::events::EventKind;
 use engine::fields;
@@ -16,6 +16,7 @@ use engine::map::index;
 use engine::markets::form_and_fade;
 use engine::markets::{by_market, festival_costs, go, in_reach, load_to, raise, route};
 use engine::reach::Scratch;
+use engine::reap::{reap, walks, Reaped};
 use engine::stage::Stage;
 use engine::towns::towns;
 use engine::World;

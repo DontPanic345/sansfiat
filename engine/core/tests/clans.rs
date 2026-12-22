@@ -1,12 +1,11 @@
 mod common;
 
 use common::{at, check_territories, flat, out, put, steps, total};
-use engine::clans::{
-    adjust, child_days, crowding, eat, growth, harvest, nutrition, reap, site_value, surplus, value, walks,
-};
+use engine::clans::{adjust, child_days, crowding, eat, growth, harvest, nutrition, surplus};
 use engine::data::*;
 use engine::land::neighbours;
 use engine::map::{landmasses, Country};
+use engine::reap::{reap, site_value, value, walks};
 use engine::{Basket, Config, World, CLAN, TERRAIN};
 
 const EPS: f64 = 1e-9;

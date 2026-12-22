@@ -6,11 +6,12 @@
 //!
 //! Nothing here acts before `open`: before the pick, and with `Config.fields` off, no clan farms.
 
-use crate::clans::{self, Clan};
+use crate::clans::Clan;
 use crate::data::*;
 use crate::events::{Event, EventKind};
 use crate::jobs::{self, Job};
 use crate::land::domestic;
+use crate::reap;
 use crate::world::World;
 
 /// Whether the field job acts: the config has fields and civs are founded (past the pick).
@@ -110,7 +111,7 @@ pub fn home_toward(w: &World, c: &Clan, territory: &[usize]) -> Option<usize> {
     if !farmer(c) {
         return None;
     }
-    let (_, yearly) = clans::walks(w, c.home, territory);
+    let (_, yearly) = reap::walks(w, c.home, territory);
     // The field job's labour does not depend on the gathering tiles: they are not counted here.
     let j = jobs::jobs(
         w,
@@ -157,12 +158,12 @@ pub fn notch(w: &mut World, id: u32) {
     let next = if c.starving && c.fields > 0.0 {
         (c.fields - n).max(0.0)
     } else {
-        let now = clans::value_at(w, &c, &c.territory, c.fields);
+        let now = reap::value_at(w, &c, &c.territory, c.fields);
         let bar = now + FIELD.margin;
         let up = (c.fields < 1.0 - 1e-9).then(|| (c.fields + n).min(1.0));
         let down = (c.fields > 1e-9).then(|| (c.fields - n).max(0.0));
-        let up = up.map(|s| (s, clans::value_at(w, &c, &c.territory, s))).filter(|&(_, v)| v > bar);
-        let down = down.map(|s| (s, clans::value_at(w, &c, &c.territory, s))).filter(|&(_, v)| v > bar);
+        let up = up.map(|s| (s, reap::value_at(w, &c, &c.territory, s))).filter(|&(_, v)| v > bar);
+        let down = down.map(|s| (s, reap::value_at(w, &c, &c.territory, s))).filter(|&(_, v)| v > bar);
         match (up, down) {
             (Some(u), Some(d)) => {
                 if u.1 >= d.1 {

@@ -2,7 +2,7 @@
 //! `Jobs`: gathering (the foods of the tiles it gathers), the field job (grain, `fields.rs`) and the dig
 //! job (the salt and obsidian of the tiles with a source, `sources.rs`). A row is a job's share of the
 //! days, its tiles and its days on each tile. What a job makes is made where its row is read: gathering
-//! in `clans::reap_within`, grain in `fields::sow`, and the dug goods here, from `GOOD[g].dig`. A new job is
+//! in `reap::reap_within`, grain in `fields::sow`, and the dug goods here, from `GOOD[g].dig`. A new job is
 //! a `Job` variant, a row built here from its tiles and share, and what it makes.
 
 use crate::actors::{self, Route};

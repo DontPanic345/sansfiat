@@ -90,7 +90,7 @@ pub const SHELLFISH: usize = 4;
 pub const SALT: usize = 5;
 pub const OBSIDIAN: usize = 6;
 
-/// Where the goods that aren't eaten come from, and how a clan gathers them (`map.rs`, `clans::reap`).
+/// Where the goods that aren't eaten come from, and how a clan gathers them (`map.rs`, `reap::reap`).
 pub struct SourceRules {
     /// Salt sources per `SMALL_TILES` tiles, on coast and marsh tiles.
     pub salt: usize,
@@ -145,7 +145,7 @@ pub struct ArmsRules {
 /// stand in for numbers. A store holds blades for eighty: a civ keeps what its levy brings.
 pub const ARMS: ArmsRules = ArmsRules { each: 0.5, edge: 1.25, hold: 40.0 };
 
-/// How obsidian blades help a clan gather (`clans::reap`, `actors::worths`).
+/// How obsidian blades help a clan gather (`reap::reap`, `actors::worths`).
 pub struct ToolRules {
     /// Obsidian a person's tools take: a clan with this much a person gathers at the full `gain`.
     pub each: f64,

@@ -133,13 +133,13 @@ fn obsidian_tools_a_clans_gathering_and_wears_out() {
         w.tiles[t].stock[GAME] = 1000.0;
     }
     let c = &w.clans[&id];
-    let (_, yearly) = engine::clans::walks(&w, c.home, &c.territory);
+    let (_, yearly) = engine::reap::walks(&w, c.home, &c.territory);
     let gathers = vec![true; c.territory.len()];
     let food = |store: &Basket| {
         let c = &w.clans[&id];
         // Sixty people who walk a route of most of their days: short of their target, so labour sets the take.
         let routes = [engine::actors::Route { to: at(1, 0), path: vec![at(1, 0)], cost: 180.0 * DAY }];
-        let r = engine::clans::reap(&w, id, 60.0, store, &routes, &c.territory, &yearly, 0.0, &gathers);
+        let r = engine::reap::reap(&w, id, 60.0, store, &routes, &c.territory, &yearly, 0.0, &gathers);
         total(&r.food())
     };
     let bare = food(&[0.0; N]);

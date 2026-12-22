@@ -36,6 +36,7 @@ pub mod outlook;
 pub mod over;
 pub mod pregame;
 pub mod reach;
+pub mod reap;
 pub mod rng;
 pub mod script;
 pub mod settle;

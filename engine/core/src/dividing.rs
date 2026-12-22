@@ -2,11 +2,12 @@
 //! starving one, sends a daughter to a site it can live on.
 
 use crate::actors;
-use crate::clans::{self, new_clan, pick_site, site_value, sites};
+use crate::clans::{self, new_clan, pick_site, sites};
 use crate::data::*;
 use crate::events::{Event, EventKind};
 use crate::homes;
 use crate::land::steps;
+use crate::reap::site_value;
 use crate::world::World;
 
 /// Splits `tiles` in two halves grown from its two farthest tiles: each half in turn takes the
