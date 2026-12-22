@@ -175,6 +175,7 @@ fn a_spec_round_trips_and_builds_the_builders_world() {
             pack: None,
             beasts: 0.0,
             packs: false,
+            fighter: Default::default(),
         }],
         clans: Vec::new(),
         signposts: Vec::new(),

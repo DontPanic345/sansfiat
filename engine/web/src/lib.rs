@@ -414,19 +414,20 @@ impl Sim {
         let w = &self.world;
         let json = units::route(w, unit).map(|(path, cost)| {
             let u = &w.units[&unit];
-            let turns = units::turns(w, &path, u.tile(), u.banked);
+            let turns = units::turns(w, &path, u.tile(), u.banked, u.march());
             serde_json::json!({ "path": path, "cost": cost, "turns": turns })
         });
         serde_json::to_string(&json).unwrap()
     }
 
-    /// The cheapest route a unit could take from tile `from` to tile `to`, for a hover preview, as
-    /// `route` gives it; `null` when there is none.
-    pub fn path(&self, from: usize, to: usize) -> String {
+    /// The cheapest route unit `unit` could take from tile `from` to tile `to`, for a hover preview, as
+    /// `route` gives it (a walker's turns with no unit); `null` when there is none.
+    pub fn path(&self, from: usize, to: usize, unit: Option<u32>) -> String {
         let w = &self.world;
         let n = w.tiles.len();
         let json = if from < n && to < n { units::path_between(w, from, to) } else { None }.map(|(path, cost)| {
-            let turns = units::turns(w, &path, from, 0.0);
+            let march = unit.and_then(|id| w.units.get(&id)).map_or(1.0, |u| u.march());
+            let turns = units::turns(w, &path, from, 0.0, march);
             serde_json::json!({ "path": path, "cost": cost, "turns": turns })
         });
         serde_json::to_string(&json).unwrap()

@@ -15,3 +15,14 @@
 - The text view gives every refused raise on one line, and lists a disband by kind only where an army has two kinds: the view at the pick has a 90-line bound (`cli/tests/play.rs`) and sits at 89. build-2's horsemen lines must fit it.
 - With pack animals on, AI armies reach further: the scripted lead on small seed 2 loses its capital near +27, so `core/tests/script.rs`'s order-coverage test uses seed 4. build-4's led-civ bound is the rule for this.
 - `www/play/win.mjs` plays the same opening against Gold's clan 60 (home 111, the army on its way wins clan 19): Gold's army now stands on clan 29's home. A later AI change may move it again.
+
+## build-2 → later steps
+- build-3: the page's Raise… lists are hard-coded to warriors and archers (`panels.js`, `panels-land.js`; `check.mjs` pins the
+  labels), and the army panel has no Horsemen row (`u.stack[2]`). Disband by kind already reads `rules.fighters`.
+  The "Move here" tip passes the unit to `sim.path`, so its turns are a horseman's.
+- build-4: `units::can_raise_fighter` and `units::riders` say who can ride; `units::foot_army` is the army the planner grows.
+  `muster` sizes and feeds only the foot army (its `armed` leaves a horse party out of `PLAN.army`, and a hungry horse party
+  sends nobody home). A horse party stands, takes and packs animals like any army.
+- A stage army takes `"fighter":"horsemen"`; `armyAt` and `armyPack` take `fighter`; an order names it `{"horsemen": k}`.
+- A horseman who starves goes home with his mount, as any disband; only one killed in a fight loses it.
+- `engine/check.sh` whole now runs past ten minutes on a cold-ish runner.

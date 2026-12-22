@@ -3,7 +3,7 @@
 
 use serde::{Deserialize, Deserializer, Serialize};
 
-use crate::data::{ANIMALS, GOODS, N, OBSIDIAN, SALT};
+use crate::data::{Fighter, ANIMALS, GOODS, N, OBSIDIAN, SALT};
 use crate::lots::Lots;
 use crate::stage::Stage;
 use crate::units;
@@ -129,6 +129,10 @@ pub struct ArmySpec {
     /// Whether it takes them from its store, as `Order::Pack` sets it.
     #[serde(default)]
     pub packs: bool,
+    /// What its people are (warriors by default). Horsemen are an army of their own beside the civ's
+    /// walkers (`Stage::army_of`), and take no mount from a clan.
+    #[serde(default)]
+    pub fighter: Fighter,
 }
 
 /// A worn trail on `at` when the stage is built: its traffic set to `walks` people-walks, and a trail
@@ -336,7 +340,7 @@ impl Stage {
         for a in &spec.armies {
             let civ = *ids.get(a.civ).ok_or(format!("armies: there is no civ {}", a.civ))?;
             let tile = stage.tile(&a.at)?;
-            let id = stage.army(civ, tile, a.people);
+            let id = stage.army_of(civ, tile, a.people, a.fighter);
             let u = stage.world.units.get_mut(&id).expect("the army");
             u.actor.beasts = a.beasts;
             u.camp_mut().expect("an army").packs = a.packs;

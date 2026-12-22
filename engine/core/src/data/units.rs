@@ -182,10 +182,11 @@ pub enum Fighter {
     #[default]
     Warriors,
     Archers,
+    Horsemen,
 }
 
 impl Fighter {
-    pub const ALL: [Fighter; 2] = [Fighter::Warriors, Fighter::Archers];
+    pub const ALL: [Fighter; 3] = [Fighter::Warriors, Fighter::Archers, Fighter::Horsemen];
 
     pub fn index(self) -> usize {
         self as usize
@@ -204,22 +205,39 @@ pub struct FighterRules {
     pub attack: f64,
     /// Strength per person on a tile its side held at the turn's start.
     pub defence: f64,
+    /// Food a person of it eats a turn, in `UNIT.food`s.
+    pub eats: f64,
+    /// Days it walks for a day's labour.
+    pub march: f64,
     pub note: &'static str,
 }
 
 /// The kinds, indexed by `Fighter`.
-pub const FIGHTERS: [FighterRules; 2] = [
+pub const FIGHTERS: [FighterRules; Fighter::ALL.len()] = [
     FighterRules {
         name: "warriors",
         attack: 1.0,
         defence: 1.0,
+        eats: 1.0,
+        march: 1.0,
         note: "The measure of the others: a person with a club or spear, as good taking as holding.",
     },
     FighterRules {
         name: "archers",
         attack: 0.8,
         defence: 1.4,
+        eats: 1.0,
+        march: 1.0,
         note: "Bows hold ground from behind cover better than they take it; the fight is over one tile, so no range.",
+    },
+    FighterRules {
+        name: "horsemen",
+        attack: 1.25,
+        defence: 0.75,
+        eats: 1.5,
+        march: 2.0,
+        note: "A rider strikes harder than a walker and holds ground worse, eats for a horse as well, and covers two \
+               days of walking in one. A first guess at the strength, to be settled in games.",
     },
 ];
 

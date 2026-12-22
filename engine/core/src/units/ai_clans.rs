@@ -28,12 +28,12 @@ fn guard(w: &World, civ: u32, tile: usize) -> f64 {
 }
 
 /// Turns army `id` walks to `to`: 0 when it is there, `None` when it can't reach it.
-fn walk(w: &World, from: usize, to: usize) -> Option<u32> {
+fn walk(w: &World, from: usize, to: usize, march: f64) -> Option<u32> {
     if from == to {
         return Some(0);
     }
     let (p, _) = path_between(w, from, to)?;
-    Some(turns(w, &p, from, 0.0))
+    Some(turns(w, &p, from, 0.0, march))
 }
 
 /// The people at each clan home, by the clans' civ (`None` unaligned).
@@ -49,7 +49,7 @@ fn homes(w: &World) -> BTreeMap<usize, Vec<(Option<u32>, f64)>> {
 /// within `HOMES.danger` steps of, that the army walks to in `PLAN.march` turns and, where a rival
 /// already stands on it, outweighs. The most of its people at stake, then the nearest.
 pub fn defend(w: &World, civ: u32, id: u32, strength: f64) -> Option<HomeGoal> {
-    let from = w.units.get(&id)?.home;
+    let (from, march) = w.units.get(&id).map(|u| (u.home, u.march()))?;
     let mut best: Option<(f64, u32, usize)> = None;
     for (home, clans) in homes(w) {
         let ours: f64 = clans.iter().filter(|c| c.0 == Some(civ)).map(|c| c.1).sum();
@@ -69,7 +69,7 @@ pub fn defend(w: &World, civ: u32, id: u32, strength: f64) -> Option<HomeGoal> {
         if on > EPS && strength <= on {
             continue;
         }
-        let Some(t) = walk(w, from, home).filter(|&t| t <= PLAN.march) else { continue };
+        let Some(t) = walk(w, from, home, march).filter(|&t| t <= PLAN.march) else { continue };
         if best.is_none_or(|b| ours > b.0 + EPS || ((ours - b.0).abs() <= EPS && t < b.1)) {
             best = Some((ours, t, home));
         }
@@ -83,7 +83,7 @@ pub fn defend(w: &World, civ: u32, id: u32, strength: f64) -> Option<HomeGoal> {
 /// turn ends that win them (one for an unaligned clan, two for a rival's), a rival's people counting
 /// `HOMES.rival` more for the Standing they cost the rival.
 pub fn take(w: &World, civ: u32, id: u32, strength: f64, party: bool) -> Option<HomeGoal> {
-    let from = w.units.get(&id)?.home;
+    let (from, march) = w.units.get(&id).map(|u| (u.home, u.march()))?;
     let mut best: Option<(f64, usize, f64)> = None;
     for (home, clans) in homes(w) {
         let (mut value, mut people, mut ends) = (0.0, 0.0, 0u32);
@@ -105,7 +105,8 @@ pub fn take(w: &World, civ: u32, id: u32, strength: f64, party: bool) -> Option<
         if on > EPS && strength <= PLAN.edge * on {
             continue;
         }
-        let Some(t) = walk(w, from, home).filter(|&t| t <= PLAN.march || (party && t <= HOMES.party_walk)) else {
+        let Some(t) = walk(w, from, home, march).filter(|&t| t <= PLAN.march || (party && t <= HOMES.party_walk))
+        else {
             continue;
         };
         let score = value / f64::from(t + ends);

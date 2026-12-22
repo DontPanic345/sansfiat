@@ -4,6 +4,7 @@
 
 use std::collections::BTreeMap;
 
+use crate::data::Fighter;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
 
@@ -33,6 +34,7 @@ pub const LIST: &[(&str, &str)] = &[
     ("herd-grows-to-its-grass", include_str!("../stage/herd-grows-to-its-grass.json")),
     ("herder-holds-wide-land", include_str!("../stage/herder-holds-wide-land.json")),
     ("animals-widen-a-line", include_str!("../stage/animals-widen-a-line.json")),
+    ("horsemen-outmarch-walkers", include_str!("../stage/horsemen-outmarch-walkers.json")),
 ];
 
 /// A stage test. Its stage is `StageSpec`'s fields beside its own; `orders` are given before the
@@ -52,7 +54,8 @@ pub struct StageTest {
 
 /// An order given by civ `civ` (an index into `civs`) before the turn after `turn` turns have
 /// ended. `order` is an `Order` as JSON, with its refs resolved when it is given: `{"mark": c}` and
-/// `{"tile": i}` are tiles, `{"scout": k}` and `{"camp": k}` the ids of civ `k`'s scout and camp.
+/// `{"tile": i}` are tiles, `{"scout": k}`, `{"camp": k}` and `{"horsemen": k}` the ids of civ `k`'s scout, camp and
+/// horsemen.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TestOrder {
     pub turn: u32,
@@ -425,7 +428,8 @@ impl Run {
     }
 
     /// Resolves the refs in an order's JSON: a one-key object `{"mark": c}` or `{"tile": i}` is a
-    /// tile, `{"scout": k}` and `{"camp": k}` the ids of civ `k`'s unit. Other objects are kept.
+    /// tile, `{"scout": k}`, `{"camp": k}` and `{"horsemen": k}` the ids of civ `k`'s unit. Other objects
+    /// are kept.
     fn resolve(&self, v: &Value, w: &World) -> Result<Value, String> {
         Ok(match v {
             Value::Object(m) if m.len() == 1 => {
@@ -443,6 +447,14 @@ impl Run {
                     ("scout", Value::Number(k)) => {
                         let k = k.as_u64().ok_or("scout: not a civ")? as usize;
                         json!(self.scout_of(k, w)?.ok_or(format!("civ {k} has no scout"))?.id)
+                    }
+                    ("horsemen", Value::Number(k)) => {
+                        let k = k.as_u64().ok_or("horsemen: not a civ")? as usize;
+                        let civ = self.civ(k)?;
+                        let rides = |u: &&units::Unit| {
+                            u.civ == civ && u.camp().is_some_and(|c| c.stack[Fighter::Horsemen.index()] > 0.0)
+                        };
+                        json!(w.units.values().find(rides).ok_or(format!("civ {k} has no horsemen"))?.id)
                     }
                     ("camp", Value::Number(k)) => {
                         let k = k.as_u64().ok_or("camp: not a civ")? as usize;

@@ -62,7 +62,7 @@ fn stand(w: &mut World, civ: u32, tile: usize, people: f64) -> u32 {
     u.actor.people = people;
     u.actor.store = [0.0, units::pack_cap(people), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
     let c = u.camp_mut().unwrap();
-    c.stack = [people, 0.0];
+    c.stack = [people, 0.0, 0.0];
     c.dest = None;
     id
 }
@@ -82,7 +82,7 @@ fn garrison(w: &mut World, civ: u32, people: f64) -> u32 {
     u.hungry = 0;
     u.banked = 0.0;
     let c = u.camp_mut().unwrap();
-    c.stack = [people, 0.0];
+    c.stack = [people, 0.0, 0.0];
     c.held = vec![tile];
     c.guard = vec![0.0];
     c.dest = None;

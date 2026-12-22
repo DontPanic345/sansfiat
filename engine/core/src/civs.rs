@@ -469,13 +469,17 @@ pub(crate) fn repair(w: &mut World) {
 }
 
 /// The food `civ` keeps in its store out of posting and gifts: what the player set, else what its
-/// camp needs: a full pack for its warriors (a new camp's with none), and 0 with `Config.army` off.
+/// armies need: a full pack for each (a new army's with none), and 0 with `Config.army` off.
 pub fn keep(w: &World, civ: u32) -> f64 {
     let Some(c) = w.civs.get(&civ).filter(|c| !c.is_out()) else { return 0.0 };
     match c.keep {
         Some(k) => k,
         None if !w.config.army => 0.0,
-        None => units::camp(w, civ).map_or_else(|| units::pack_cap(f64::from(UNIT.first)), units::cap_of),
+        None => {
+            let armies = w.units.values().filter(|u| u.civ == civ && u.camp().is_some());
+            let packs = armies.map(units::cap_of).reduce(|a, b| a + b);
+            packs.unwrap_or_else(|| units::pack_cap(f64::from(UNIT.first)))
+        }
     }
 }
 

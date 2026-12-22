@@ -7,7 +7,7 @@
 
 use super::line::{line_by, path_between, ring_of, store_of, turns};
 use super::paths::{path_cached, reaches, within_march, Paths};
-use super::{camp, cut_off, givers_at, pack_cap, room, zone_cap, zone_of, zone_ok, UnitKind, EPS};
+use super::{cut_off, foot_army, givers_at, pack_cap, room, zone_cap, zone_of, zone_ok, UnitKind, EPS};
 use crate::actors::Carrier;
 use crate::civs;
 use crate::claim;
@@ -284,7 +284,7 @@ pub fn claim_plan(w: &World, civ: u32) -> Vec<usize> {
     claim::connected_part(w, civ, &tiles)
 }
 
-/// The army's size. A hungry army at a store of its civ, or stores that together can't feed the
+/// The foot army's size (the first army with no horsemen). A hungry army at a store of its civ, or stores that together can't feed the
 /// civ's mouths a turn, sends a warrior home. Else, while the civ can feed one more
 /// (`feeds_one_more`, with the new warrior's pack) and its army is under its cap, it raises one: into
 /// its army where its line isn't cut, from the store the line ends at; or a new army at its front
@@ -293,7 +293,7 @@ pub fn claim_plan(w: &World, civ: u32) -> Vec<usize> {
 /// on its land, and a party of `PLAN.party`, which can live off the land, while none is.
 fn muster(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
     let c = &w.civs[&civ];
-    let army = camp(w, civ).map(|u| (u.id, u.people, u.hungry, u.home));
+    let army = foot_army(w, civ).map(|u| (u.id, u.people, u.hungry, u.home));
     let starving = stored(w, civ) + EPS < mouths(w, civ);
     let stores = settle::roots(w, civ);
     if let Some((id, _, hungry, home)) = army {
@@ -310,7 +310,8 @@ fn muster(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
         civs::alive(w).filter(|o| o.id != civ).any(|o| {
             marches.iter().any(|(s, r)| {
                 r.contains_key(&o.capital)
-                    && path_between(w, *s, o.capital).is_some_and(|(p, _)| turns(w, &p, *s, 0.0) <= PLAN.march)
+                    && path_between(w, *s, o.capital)
+                        .is_some_and(|(p, _)| turns(w, &p, *s, 0.0, Fighter::Warriors.rules().march) <= PLAN.march)
             })
         }) || w.units.values().any(|o| o.civ != civ && o.camp().is_some() && c.claim.binary_search(&o.home).is_ok());
     let cap = if near { PLAN.army * (people + armed) } else { PLAN.party.min(PLAN.army * (people + armed)) };
@@ -495,7 +496,11 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         .filter(|o| o.id != civ)
         .filter_map(|o| {
             let p = path_cached(w, paths, here, o.capital)?;
-            (party || turns(w, &p, here, 0.0) <= PLAN.march || here == o.capital).then_some((p.len(), o.id, o.capital))
+            (party || turns(w, &p, here, 0.0, w.units[&id].march()) <= PLAN.march || here == o.capital).then_some((
+                p.len(),
+                o.id,
+                o.capital,
+            ))
         })
         .filter(|&(_, o, _)| outweighs(w, id, o))
         .min()

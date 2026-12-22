@@ -34,8 +34,13 @@ fn raise_line(
     store: Option<usize>,
     refused: &mut Refused,
 ) -> String {
+    // What one person's pack takes: a horseman's is bigger.
+    let eats = match &order {
+        Order::Raise { fighter, .. } => fighter.rules().eats,
+        _ => 1.0,
+    };
     let food = store.and_then(|t| settle::store(w, me, t)).map_or(String::new(), |s| {
-        format!(" (its pack takes {:.1} food, the store holds {:.1})", units::pack_cap(1.0), total(&s.store))
+        format!(" (its pack takes {:.1} food, the store holds {:.1})", units::pack_cap(eats), total(&s.store))
     });
     match w.validate(&Action::Order { civ: me, order }) {
         Ok(()) => format!("  {{\"type\":\"raise\",{fields}}}  {what}{food}\n"),
@@ -71,6 +76,10 @@ pub(crate) fn legal(w: &World, me: u32) -> String {
         let order = raise(UnitKind::Camp, Fighter::Warriors, None, Some(at));
         let what = format!("warriors, into a new army at {place}");
         out += &raise_line(w, me, order, &format!("\"n\":1,\"at\":{at}"), &what, Some(at), &mut refused);
+        let order = raise(UnitKind::Camp, Fighter::Horsemen, None, Some(at));
+        let what = format!("horsemen, into a new army at {place}");
+        let fields = format!("\"n\":1{},\"at\":{at}", fighter_field(Fighter::Horsemen));
+        out += &raise_line(w, me, order, &fields, &what, Some(at), &mut refused);
         let order = raise(UnitKind::Scout, Fighter::Warriors, None, Some(at));
         let what = format!("a scout, from {place}");
         out += &raise_line(

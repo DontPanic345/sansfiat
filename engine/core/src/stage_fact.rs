@@ -6,6 +6,7 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
+use crate::data::Fighter;
 use crate::market::total;
 use crate::stage::TileRef;
 use crate::stage_clans::ClanFact;
@@ -111,10 +112,12 @@ pub enum Fact {
         at: TileRef,
     },
     Trail(TileRef),
-    /// The civ's army stands on the tile.
+    /// The civ's army stands on the tile: its first, or its first with `fighter` in it.
     ArmyAt {
         civ: usize,
         at: TileRef,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        fighter: Option<Fighter>,
     },
     ArmyAlive {
         civ: usize,
@@ -132,9 +135,11 @@ pub enum Fact {
         #[serde(flatten)]
         cmp: Cmp,
     },
-    /// The food in its pack.
+    /// The food in its pack, `fighter` as `ArmyAt`'s.
     ArmyPack {
         civ: usize,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        fighter: Option<Fighter>,
         #[serde(flatten)]
         cmp: Cmp,
     },
@@ -339,6 +344,13 @@ impl Reader<'_> {
         Ok(units::camp(w, self.civ(k)?))
     }
 
+    /// `army`, or the civ's first with `fighter` in it.
+    fn army_of<'w>(&self, k: usize, fighter: Option<Fighter>, w: &'w World) -> Result<Option<&'w Unit>, String> {
+        let Some(f) = fighter else { return self.army(k, w) };
+        let civ = self.civ(k)?;
+        Ok(w.units.values().find(|u| u.civ == civ && u.camp().is_some_and(|c| c.stack[f.index()] > 0.0)))
+    }
+
     fn clan<'w>(&self, at: &TileRef, w: &'w World) -> Result<Option<&'w crate::clans::Clan>, String> {
         let t = self.tile(at)?;
         Ok(w.clans.values().find(|k| k.home == t))
@@ -395,9 +407,9 @@ impl Reader<'_> {
                 let t = self.tile(at)?;
                 w.tiles.get(t).ok_or(format!("{t} is not a tile"))?.trail
             }
-            Fact::ArmyAt { civ, at } => {
+            Fact::ArmyAt { civ, at, fighter } => {
                 let t = self.tile(at)?;
-                self.army(*civ, w)?.is_some_and(|u| u.home == t)
+                self.army_of(*civ, *fighter, w)?.is_some_and(|u| u.home == t)
             }
             Fact::ArmyAlive { civ } => self.army(*civ, w)?.is_some(),
             Fact::ArmyHungry { civ } => self.army(*civ, w)?.is_some_and(|u| u.hungry > 0),
@@ -408,7 +420,7 @@ impl Reader<'_> {
                 Some(u) => cmp.holds(u.people)?,
                 None => false,
             },
-            Fact::ArmyPack { civ, cmp } => match self.army(*civ, w)? {
+            Fact::ArmyPack { civ, cmp, fighter } => match self.army_of(*civ, *fighter, w)? {
                 Some(u) => cmp.holds(total(&u.store))?,
                 None => false,
             },
@@ -533,6 +545,10 @@ impl Reader<'_> {
     pub fn words(&self, f: &Fact, w: &World) -> String {
         let scout = |civ: &usize| format!("{}'s scout", self.civ_name(*civ, w));
         let army = |civ: &usize| format!("{}'s army", self.civ_name(*civ, w));
+        let force = |civ: &usize, fighter: &Option<Fighter>| match fighter {
+            Some(f) => format!("{}'s army of {}", self.civ_name(*civ, w), f.rules().name),
+            None => army(civ),
+        };
         let at = |t: &TileRef| self.tile_words(t, w);
         let whose = |civ: &Option<usize>| match civ {
             Some(k) => format!("{}'s", self.civ_name(*k, w)),
@@ -547,7 +563,7 @@ impl Reader<'_> {
                 Fact::ScoutAlive { civ } => format!("{} is gone", scout(civ)),
                 Fact::ArmyAlive { civ } => format!("{} is gone", army(civ)),
                 Fact::ArmyHungry { civ } => format!("{} is not hungry", army(civ)),
-                Fact::ArmyAt { civ, at: t } => format!("{} is not at {}", army(civ), at(t)),
+                Fact::ArmyAt { civ, at: t, fighter } => format!("{} is not at {}", force(civ, fighter), at(t)),
                 Fact::ArmyCanReach { civ, at: t } => format!("{} can't reach {}", army(civ), at(t)),
                 Fact::LineCut { civ } => format!("{}'s line is open", army(civ)),
                 Fact::ArmyInRing { civ, at: t } => format!("{} is past {}'s ring", at(t), army(civ)),
@@ -572,12 +588,14 @@ impl Reader<'_> {
             Fact::ScoutShut { civ } => format!("{} is on a tile a rival holds", scout(civ)),
             Fact::Shut { civ, at: t } => format!("{} is held against {}", at(t), self.civ_name(*civ, w)),
             Fact::Trail(t) => format!("{} has a trail", at(t)),
-            Fact::ArmyAt { civ, at: t } => format!("{} is at {}", army(civ), at(t)),
+            Fact::ArmyAt { civ, at: t, fighter } => format!("{} is at {}", force(civ, fighter), at(t)),
             Fact::ArmyAlive { civ } => format!("{} is alive", army(civ)),
             Fact::ArmyHungry { civ } => format!("{} is hungry", army(civ)),
             Fact::ArmyMarching { civ } => format!("{} is marching", army(civ)),
             Fact::ArmyPeople { civ, cmp } => format!("{} has {} people", army(civ), cmp.words()),
-            Fact::ArmyPack { civ, cmp } => format!("{}'s pack holds {} food", army(civ), cmp.words()),
+            Fact::ArmyPack { civ, cmp, fighter } => {
+                format!("{}'s pack holds {} food", force(civ, fighter), cmp.words())
+            }
             Fact::ArmyBeasts { civ, cmp } => format!("{} has {} pack animals", army(civ), cmp.words()),
             Fact::ArmyInRing { civ, at: t } => format!("{} is in {}'s ring", at(t), army(civ)),
             Fact::MorePeople { civ, than } => format!("{} has more people than {}", army(civ), army(than)),

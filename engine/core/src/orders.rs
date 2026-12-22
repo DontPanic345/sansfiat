@@ -255,7 +255,8 @@ fn once(w: &mut World, unit: u32, which: Once) {
 
 /// Checks `Raise`: the army is on, `n` is at least one, the store it draws on (`units::raise_store`:
 /// army `into`'s, the one on `at`, else the capital) has a clan at its market able to give a person
-/// and can fill the packs of those that do. A camp's `into` (if any) is the civ's army with its line
+/// and can fill the packs of those that do (horsemen come from
+/// its herding clans, `units::riders`). A camp's `into` (if any) is the civ's army with its line
 /// not cut, and archers need forest.
 fn check_raise(
     w: &World,
@@ -286,7 +287,7 @@ fn check_raise(
         }
     }
     let store = units::raise_store(w, civ, into, at)?;
-    units::can_raise(w, civ, n, store).map(|_| ())
+    units::can_raise_fighter(w, civ, n, fighter, store).map(|_| ())
 }
 
 /// Checks `Disband`: at least one warrior.

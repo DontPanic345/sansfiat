@@ -990,7 +990,7 @@ fn two_on_a_tile(red_holds: bool) -> (World, u32) {
         let u = camp_mut(&mut w, id);
         u.actor.people = n;
         let c = u.camp_mut().unwrap();
-        c.stack = [n, 0.0];
+        c.stack = [n, 0.0, 0.0];
         c.held = if holds { vec![t] } else { vec![] };
         c.guard = if holds { vec![0.0] } else { vec![] };
     }

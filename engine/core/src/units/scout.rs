@@ -219,7 +219,7 @@ fn store_walk_by(w: &World, id: u32, open: impl Fn(&World, usize) -> bool) -> Op
         }
     }
     let (_, _, store, tiles) = best?;
-    let n = turns(w, &tiles, u.home, 0.0);
+    let n = turns(w, &tiles, u.home, 0.0, u.march());
     Some((store, tiles, n))
 }
 
@@ -313,7 +313,7 @@ pub(super) fn scout_turn(w: &mut World, id: u32, before: &BTreeMap<usize, Vec<u3
                     let far = sc(w, id)
                         .back
                         .and_then(|b| land::path(w, home, b, |i| walkable(w, i) && !shut.contains_key(&i)));
-                    let out = far.map_or(0, |(p, _)| turns(w, &p, home, 0.0));
+                    let out = far.map_or(0, |(p, _)| turns(w, &p, home, 0.0, w.units[&id].march()));
                     if f64::from(2 * out) + SCOUT.spare + 1.0 > cap / need + EPS {
                         doing = Doing::TooFar(*store);
                         if was != doing {

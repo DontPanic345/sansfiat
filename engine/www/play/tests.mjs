@@ -46,6 +46,7 @@ const NAMES = [
   'herd-grows-to-its-grass',
   'herder-holds-wide-land',
   'animals-widen-a-line',
+  'horsemen-outmarch-walkers',
 ];
 const TEST = 'ring-starves-an-army';
 // The ring's surrender hold: by turn 9.

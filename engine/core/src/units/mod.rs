@@ -18,6 +18,7 @@ mod camp;
 pub mod fight;
 mod forage;
 pub(crate) mod line;
+mod mounts;
 mod muster;
 mod paths;
 mod scout;
@@ -46,9 +47,11 @@ pub use search::{route_plan, search_view, Plan, SearchView};
 
 use camp::{camp_march, camp_turn, hold};
 use forage::room;
+pub(crate) use mounts::foot_army;
+pub use mounts::riders;
 pub(crate) use muster::make_camp;
 pub use muster::{
-    can_raise, disband, disband_kind, give_up, givers, givers_at, nearest_clan, raise, raise_scout,
+    can_raise, can_raise_fighter, disband, disband_kind, give_up, givers, givers_at, nearest_clan, raise, raise_scout,
     raise_scout_at_founding, raise_store, surrender,
 };
 use scout::scout_turn;
@@ -173,7 +176,7 @@ struct UnitFlat {
     #[serde(default)]
     built: bool,
     #[serde(default)]
-    stack: [f64; 2],
+    stack: [f64; Fighter::ALL.len()],
     #[serde(default)]
     still: u32,
     #[serde(default)]
@@ -306,7 +309,7 @@ fn scout_camp_fields() -> CampState {
         guard: Vec::new(),
         full: false,
         cut_by: None,
-        stack: [0.0; 2],
+        stack: [0.0; Fighter::ALL.len()],
         still: 0,
         bows: false,
         armed: 0.0,
@@ -384,9 +387,20 @@ impl Unit {
 }
 
 impl Unit {
-    /// The food its people eat a turn.
+    /// The food its people eat a turn: an army's by kind (`FighterRules.eats`), a scout's one each.
     pub fn eats(&self) -> f64 {
-        self.people * UNIT.food
+        let more = self
+            .camp()
+            .map_or(0.0, |c| Fighter::ALL.iter().map(|f| c.stack[f.index()] * (f.rules().eats - 1.0)).sum::<f64>());
+        (self.people + more) * UNIT.food
+    }
+
+    /// Days it walks for a day's labour: the slowest of the kinds it has, since it marches together.
+    pub fn march(&self) -> f64 {
+        let slowest = self.camp().and_then(|c| {
+            Fighter::ALL.iter().filter(|f| c.stack[f.index()] > EPS).map(|f| f.rules().march).min_by(f64::total_cmp)
+        });
+        slowest.unwrap_or(1.0)
     }
 
     /// How much longer its food's walk is than a bare warrior's, a share: the food a person eats over

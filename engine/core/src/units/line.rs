@@ -251,12 +251,13 @@ pub(super) fn cut_by(w: &World, unit: u32, hold: bool) -> bool {
 }
 
 /// How many turns it takes to walk `path` from `from` with `banked` already banked, as the
-/// `units` step does it; 0 for an empty path.
-pub fn turns(w: &World, path: &[usize], from: usize, banked: f64) -> u32 {
+/// `units` step does it for a unit that walks `march` days for a day's labour (`Unit::march`); 0 for
+/// an empty path.
+pub fn turns(w: &World, path: &[usize], from: usize, banked: f64, march: f64) -> u32 {
     let (mut rest, mut at, mut banked, mut n) = (path, from, banked, 0);
     while !rest.is_empty() {
-        // Every warrior walks, so the camp moves at one person's pace whatever its size.
-        let (taken, left) = stride(w, at, rest, banked + UNIT.labour, 0.0);
+        // Everyone walks, so the camp moves at one person's pace whatever its size.
+        let (taken, left) = stride(w, at, rest, banked + UNIT.labour * march, 0.0);
         if taken > 0 {
             at = rest[taken - 1];
         }

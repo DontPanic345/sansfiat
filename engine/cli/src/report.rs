@@ -114,8 +114,14 @@ pub(crate) fn civs_text(w: &World) -> String {
             c.clans,
             c.people,
             c.hearths,
-            engine::units::camp(w, c.civ).map_or("none".to_string(), |u| format!("{:.0} warriors", u.people))
+            armed(w, c.civ)
         );
     }
     out
+}
+
+/// The people in `civ`'s armies, for its line: "none" with no army.
+fn armed(w: &World, civ: u32) -> String {
+    let armies = w.units.values().filter(|u| u.civ == civ && u.camp().is_some());
+    armies.map(|u| u.people).reduce(|a, b| a + b).map_or("none".to_string(), |n| format!("{n:.0} warriors"))
 }

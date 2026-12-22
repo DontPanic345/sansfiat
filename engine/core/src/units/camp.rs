@@ -41,7 +41,7 @@ pub struct CampState {
     pub full: bool,
     pub cut_by: Option<u32>,
     /// Its people by kind (`Fighter`): they sum to the unit's people.
-    pub stack: [f64; 2],
+    pub stack: [f64; Fighter::ALL.len()],
     /// Turns since it last took a step: its entrenchment.
     pub still: u32,
     /// Whether it makes bows this turn (build-2).
@@ -56,7 +56,7 @@ pub struct CampState {
 
 impl CampState {
     /// A camp at `home` with nothing ordered and its switches on, of `stack`.
-    pub(crate) fn new(home: usize, stack: [f64; 2]) -> Self {
+    pub(crate) fn new(home: usize, stack: [f64; Fighter::ALL.len()]) -> Self {
         CampState {
             dest: None,
             auto_forage: true,
@@ -108,7 +108,8 @@ pub(super) fn camp_march(w: &mut World, id: u32, rivals: &BTreeMap<usize, Vec<u3
     }
 
     // The march. Every warrior walks, so a step costs one warrior's labour and the camp's labour
-    // left is that, times the warriors. A march not done leaves nothing.
+    // left is that, times the warriors. A march not done leaves nothing. A faster army (`Unit::march`)
+    // walks further on the same day; what it leaves unwalked is still a share of that one day.
     let mut left = people * UNIT.labour;
     let mut arrived = false;
     let mut moved = false;
@@ -130,7 +131,8 @@ pub(super) fn camp_march(w: &mut World, id: u32, rivals: &BTreeMap<usize, Vec<u3
         let stop = full.iter().position(|t| rivals.get(t).is_some_and(|cs| cs.iter().any(|&c| c != civ)));
         let tiles: Vec<usize> = full[..stop.map_or(full.len(), |k| k + 1)].to_vec();
         let u = &w.units[&id];
-        let (taken, rest) = stride(w, u.home, &tiles, u.banked + UNIT.labour, 0.0);
+        let march = u.march();
+        let (taken, rest) = stride(w, u.home, &tiles, u.banked + UNIT.labour * march, 0.0);
         moved = taken > 0;
         if taken > 0 {
             // The march wears each tile it steps on, as a scout's march does.
@@ -154,7 +156,7 @@ pub(super) fn camp_march(w: &mut World, id: u32, rivals: &BTreeMap<usize, Vec<u3
         } else if taken == tiles.len() {
             cs_mut(w, id).dest = None;
             w.units.get_mut(&id).unwrap().banked = 0.0;
-            left = rest * people;
+            left = rest / march * people;
             arrived = true;
         } else {
             w.units.get_mut(&id).unwrap().banked = rest;

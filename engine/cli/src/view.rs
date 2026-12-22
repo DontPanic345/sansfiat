@@ -354,11 +354,12 @@ fn unit_line(w: &World, u: &Unit) -> String {
                 engine::pack::keeping(u.beasts)
             );
             format!(
-                "  army {} at {}: {:.1} warriors, {:.1} archers, pack {pack:.1} of {:.1} ({feeds:.1} turns){wares}{beasts}, entrenched {} turns{bows}, dest {dest}, {line}, {draws}{cut}{cut_at}, hungry {} turns, zone {}, held {}\n",
+                "  army {} at {}: {:.1} warriors, {:.1} archers, {:.1} horsemen, pack {pack:.1} of {:.1} ({feeds:.1} turns){wares}{beasts}, entrenched {} turns{bows}, dest {dest}, {line}, {draws}{cut}{cut_at}, hungry {} turns, zone {}, held {}\n",
                 u.id,
                 tile(w, u.tile()),
                 cs.stack[Fighter::Warriors.index()],
                 cs.stack[Fighter::Archers.index()],
+                cs.stack[Fighter::Horsemen.index()],
                 units::cap_of(u),
                 cs.still,
                 u.hungry,
