@@ -1,0 +1,111 @@
+{
+  "status": "done",
+  "summary": "QA of #547 on its branch, written in relay/specs/547/qa.md with tables and scripts under relay/specs/547/qa/. The rule holds on real maps: across six retro maps (rules-table.md, wasm Sim, every clan every turn) every sole army on an unaligned home won it, every sole army on a rival's clan freed it first, shared homes, zones and scouts won nothing, land never aligned a clan (main: 39/33/21 land joins on small 2/6, medium 8), Standing recomputes exactly, and both stage tests hold. The page's engine (wasm under Node; Chrome absent, so the screen went unchecked) agrees with the CLI in digest, view and inspect every turn of a release. What fails is the AI (D6 unmet): big armies wait 150+ turns at their capitals for a pack the store never fills (4 armies on 6 maps, main 1), the AI wins 1-11 clans a map in 200-250 turns (clans joined by +200: 67 against main's 298; medium 8's Blue and Gold have no army from +8), its defence walked Blue's only army off its capital in the feature game (capital fell at +8), and an empty Gold capital let the led player win by conquest with six warriors. D4 is partly met (no freed clan ever joined by gifts or trade), D7 partly (screen unseen), D9 partly (per-civ tables put off by build-4). Led games: feature small 2 Red 44.5% against the AI's 30.8% and idle 30.3%; general small 6 Blue 15.4% against 10.6% and 1.4%.",
+  "checks": [
+    {
+      "id": "Goal",
+      "verdict": "met",
+      "evidence": "relay/specs/547/qa/rules-table.md, six retro maps from the pick to +200/+250: sole army on unaligned home won 34 of 34; rival's clan freed 13 of 13 (one one-turn win is a clan whose capital fell the same turn end); shared homes and scouts changed nothing; 0 land joins (main 39/33/21); Standing error <= 1.1e-16; qa/stages.mjs: army-wins-a-clan and nobody-wins-a-shared-home held by core's verdict."
+    },
+    {
+      "id": "D1",
+      "verdict": "met",
+      "evidence": "rules-table.md (own clans with an own army: 3190 clan-turns, 0 changed); feature copy turns 386-388: army 611 zoned over clan 567's home won nothing; clan 588 freed at +68 and won at +69 in a row; small 2 watched clan 490 freed 289, won 291 with a turn between."
+    },
+    {
+      "id": "D2",
+      "verdict": "met",
+      "evidence": "rules-table.md: aligned clans lost their civ with no army only when their civ fell (small 3, turn 187) or by one gifts leave under clans.md Decided 3 (small 2 clan 496, turn 314)."
+    },
+    {
+      "id": "D3",
+      "verdict": "met",
+      "evidence": "rules-table.md land-changed rows: 390 home tiles changed civ with the clan's civ unchanged; the 16 that coincided were an army on the home, a capital's fall or a gift join; branch 0 land joins against main's 39/33/21 (replay --events-json)."
+    },
+    {
+      "id": "D4",
+      "verdict": "partly",
+      "evidence": "rules-b-*.json: gift and trade joins 2/1/5/8/0/4 per map, but 0 of 13 freed clans ever joined by gifts or trade (small 2: 6 later won by an army, 6 unaligned to +200).",
+      "note": "The line's last sentence (a clan an army just made unaligned joins by leaning) is not seen on any real map."
+    },
+    {
+      "id": "D5",
+      "verdict": "met",
+      "evidence": "rules-table.md: recomputed Standing (aligned clans' and units' people over all) equals the reported share to 1.1e-16 every civ every turn on six maps; feature game turn 281: raising 2 warriors left Red at 21.5%."
+    },
+    {
+      "id": "D6",
+      "verdict": "unmet",
+      "evidence": "qa/stuck.sh on watched small 6: Red's 12.9-warrior and Blue's 11.7-warrior armies sit on their capitals from turn 286 to 500 with no new reason; 4 such armies on 6 maps (main 1). rules-table.md: army wins 11/3/1/3/4/2 per map; medium 8 Blue and Gold raise no army after +8; sweep-after-200: clans joined 67 against main's 298. Feature game turn 287-289: Blue's defence takes its only army off its capital and the capital falls.",
+      "note": "build-4 put off a scripted threat on a second map."
+    },
+    {
+      "id": "D7",
+      "verdict": "partly",
+      "evidence": "Text view: clan roster by civ and 'freed this turn: clan 588 ... one more turn here makes it yours' (feature +69). qa/page-release.mjs: the page engine's view row, inspect civ/freed/freshRelease and digest equal the CLI's at turns 349-352.",
+      "note": "The panel's screen was not seen (no Chrome); its wording is checked only by copying panels.js's rule."
+    },
+    {
+      "id": "D8",
+      "verdict": "met",
+      "evidence": "judge-piece.json: every civ's led row has auto, idle, reach and watched, each with Standing and rank; watched small 2 Red 33.32% and medium 8 Red 11.48% match QA's own watched runs (rules-b-s2.json, rules-b-m8.json).",
+      "note": "The floor sweep was read, not rerun (about 13 minutes)."
+    },
+    {
+      "id": "D9",
+      "verdict": "partly",
+      "evidence": "control.md gives main's Reach at 89.02/49.97/51.93% and evidence.md the main/rule/final totals with doubt; build-4 wrote that it had no time to tabulate the per-civ rows and the three Red maps. From the JSONs: Reach 89.02/49.97/51.93 -> 28.30/17.73/9.12, planner 34.18/0.00 (fell)/15.54 -> 32.33/16.93/11.18.",
+      "note": "The PR that must carry these is not written yet."
+    }
+  ],
+  "findings": [
+    {
+      "title": "AI armies wait at the capital for a pack that never fills",
+      "class": "fix",
+      "body": "Breaks D6. On watched small 6, Red's army 417 (12.9 warriors) and Blue's 418 (11.7) stand on their capitals from turn 286 to 500: their newest reason stays at turn 286 ('fills its pack at its capital before it sets out'), their packs sit at 36-46 and 16-21 of a full pack, their stores at 0, with unaligned clans 5-6 hexes away. Also small 3 civ 175 (296-449) and medium 9 civ 590 (334-499). Main has one such army on the same six maps. An army whose store cannot fill its pack further should set out with what it has.",
+      "repro": "engine/target/release/sansfiat run --seed 6 --size small --turns 500 --save /tmp/w.json --no-events; relay/specs/547/qa/stuck.sh engine/target/release/sansfiat /tmp/w.json 450"
+    },
+    {
+      "title": "AI defence leaves its capital to meet a stronger army and loses the civ",
+      "class": "fix",
+      "body": "Breaks D6 (which clans to defend). Feature game: at turn 287 Blue's only army (3.0) leaves its capital (3, 2) to 'defend its clans' home at (-2, 4)' where Gold's 4.0 army stands beside it; Gold marches onto the empty capital and it falls at 289 (+8). defend checks a rival's strength only when the rival already stands on the home.",
+      "repro": "engine/target/release/sansfiat inspect relay/specs/547/qa/feature-small-2.json '#467' --turn 289 (and '#454' events: capitalFell turn 289)"
+    },
+    {
+      "title": "The AI hardly wins clans; most of the world stays unaligned",
+      "class": "ask",
+      "body": "D6. Army wins in a whole watched game: 11, 3, 1, 3, 4, 2 on small 2/3/6/9 and medium 8/9. On medium 8 Blue and Gold have no army from +8 to +250 because their stores never reach a raise. Clans joined by +200 across 21 civs: 67 (main 298); unaligned clans at the end 1439 of 1851 (main 1325 of 1833); aligned Standing at the end 21-66%. A led player with 2-warrior parties wins 30 clans in 100 turns (44.5% against the AI's 30.8%). The AI needs a way to keep raising and sending small parties when its store is thin.",
+      "repro": "engine/target/release/sansfiat sweep --after 200 --maps retro (branch and main: relay/specs/547/qa/sweep-after-200-*.txt); node relay/specs/547/qa/rules.mjs 8 23 250"
+    },
+    {
+      "title": "An empty AI capital is taken by six warriors and the game is won",
+      "class": "ask",
+      "body": "Feature game copy at +100: Gold's only army sits 8 steps from its capital; three 2-warrior armies march 18 steps in three turns onto Gold's capital (-13, 12) and Red wins by conquest at +106. Main's AI also loses empty capitals (small 6 Blue at +3, Gold at +34), so this is the AI's capital guard, not the piece alone.",
+      "repro": "cp relay/specs/547/qa/feature-small-2.json /tmp/c.json; printf '%s\\n' '{\"type\":\"move\",\"unit\":611,\"to\":69}' '{\"type\":\"move\",\"unit\":615,\"to\":69}' '{\"type\":\"move\",\"unit\":625,\"to\":69}' 'end 6' | engine/target/release/sansfiat play --game /tmp/c.json"
+    },
+    {
+      "title": "No clan an army freed ever joins by gifts or trade",
+      "class": "ask",
+      "body": "D4's last sentence is not seen: 13 releases on the retro maps, 0 market joins after them; on small 2, 6 freed clans were later won by an army and 6 stay unaligned to +200 with their freed record. Market joins of any clan are rare (0-8 a map), so the line cannot be shown without a case built for it.",
+      "repro": "node relay/specs/547/qa/rules.mjs 2 16 200 (rows sole-rival:freed in 'all', then each clan's later rows)"
+    },
+    {
+      "title": "The view offers a march to only one army",
+      "class": "ask",
+      "body": "page.md Decided 4's Reach line names one army; with four armies at the capital the legal orders list one move (the lowest id, often the capital's guard), and the others get no clan to go to. In the feature game three armies sat at the capital 19+ turns with nothing offered; the player had to read the clan roster and count hexes.",
+      "repro": "relay/specs/547/qa/feature-small-2.json.lines replayed to turn 321 (feature +40): view lists one move for army 521; armies 527, 543, 572 at 166 get none"
+    },
+    {
+      "title": "After the game ends the view still lists orders that are all refused",
+      "class": "fix",
+      "body": "Vision Decided 4: after the end the player's orders are refused. The conquest copy at turn 388 lists '{\"type\":\"move\",\"unit\":611,\"to\":155} march army 611 to clan 29', and playing it prints 'refused: the game is over'. Main lists signpost the same way after its end, so the new march line copies an old fault.",
+      "repro": "play the conquest copy above to turn 388, then 'view' and the listed move"
+    },
+    {
+      "title": "A raise of 3 raises 2 without saying so",
+      "class": "ask",
+      "body": "{\"type\":\"raise\",\"n\":3} at the pick is accepted and the new army has 2 warriors: only clans at the capital's market give. The legal list offers only n 1 and the view gives no reason for the shortfall. Main behaves the same.",
+      "repro": "sansfiat play --game /tmp/r.json --seed 2 --size small --civ 1 </dev/null; printf '%s\\n' '{\"type\":\"raise\",\"n\":3}' | sansfiat play --game /tmp/r.json"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+army-wins-a-clan passed true
+   held 1 on turn 1: (Red's army is at (-1, 0) and the clan at (-1, 0) is Red's and the clan at (-2, 1) is unaligned and (-2, 1) is Red's land and there are exactly 1 clanJoined events of Red for the clan at (-1, 0) this turn and Red's Standing is more than 0.51 and less than 0.52)
+   held 2 on turn 2: (Red's army is at (0, 0) and the clan at (-1, 0) is Red's and the clan at (0, 0) is unaligned and there are exactly 1 clanFreed events of Blue with Red for the clan at (0, 0) this turn and Red's Standing is more than 0.49 and less than 0.51)
+   held 3 on the last turn: (Red's army is at (0, 0) and the clan at (0, 0) is Red's and the clan at (-1, 0) is Red's and Red's Standing is more than 0.61 and less than 0.64)
+nobody-wins-a-shared-home passed true
+   held 1 on turn 1: (Red's army is at (0, 0) and Blue's army is at (0, 0) and Gold's scout is at (0, 2) and the clan at (0, 0) is unaligned and the clan at (0, 2) is unaligned and Red's army has more than 6.39 and less than 6.41 people and Blue's army has more than 6.23 and less than 6.25 people)
+   held 2 on the last turn: (Red's army is at (0, 0) and Blue's army is at (0, 0) and Gold's scout is at (0, 2) and the clan at (0, 0) is unaligned and the clan at (0, 2) is unaligned and Red's army has more than 5.14 and less than 5.16 people and Blue's army has more than 4.69 and less than 4.72 people)

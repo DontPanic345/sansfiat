@@ -207,7 +207,7 @@ fn store_walk_by(w: &World, id: u32, open: impl Fn(&World, usize) -> bool) -> Op
     let eats = u.people * UNIT.food;
     let mut best: Option<(bool, f64, usize, Vec<usize>)> = None;
     for store in settle::roots(w, u.civ) {
-        let stocked = settle::store(w, u.civ, store).is_some_and(|s| total(s) + EPS >= eats);
+        let stocked = settle::store(w, u.civ, store).is_some_and(|s| total(&s.store) + EPS >= eats);
         if best.as_ref().is_some_and(|b| b.0 && !stocked) {
             continue;
         }
@@ -226,7 +226,7 @@ fn store_walk_by(w: &World, id: u32, open: impl Fn(&World, usize) -> bool) -> Op
 /// What scout `u` is doing, in words: its line in the view and its panel.
 pub fn doing_text(w: &World, u: &super::Unit) -> String {
     let Some(s) = u.scout() else { return String::new() };
-    let store = |t: usize| settle::store_name(w, u.civ, t);
+    let store = |t: usize| settle::seat(w, u.civ, t).map_or_else(String::new, |s| s.name(w));
     match s.doing {
         Doing::Idle if s.route.is_some() && s.built => "its route is built".to_string(),
         Doing::Idle => "idle".to_string(),
@@ -255,7 +255,7 @@ fn fill(w: &mut World, id: u32, tile: usize, want: f64) {
     if want <= EPS {
         return;
     }
-    let got = settle::store_mut(w, civ, tile).map(|s| take(s, want)).unwrap_or_default();
+    let got = settle::store_mut(w, civ, tile).map(|s| take(&mut s.store, want)).unwrap_or_default();
     add(&mut w.units.get_mut(&id).unwrap().store, &got);
 }
 

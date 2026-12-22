@@ -281,7 +281,7 @@ pub fn store_food(w: &World) -> BTreeMap<(u32, usize), f64> {
     for c in w.civs.values() {
         for t in settle::roots(w, c.id) {
             if let Some(s) = settle::store(w, c.id, t) {
-                out.insert((c.id, t), total(s));
+                out.insert((c.id, t), total(&s.store));
             }
         }
     }
@@ -436,13 +436,13 @@ impl Reader<'_> {
                 w.civs.get(&self.civ(*civ)?).is_some_and(|c| c.signposts.iter().any(|s| s.tile == t))
             }
             Fact::StoreFood { civ, at, cmp } => match settle::store(w, self.civ(*civ)?, self.tile(at)?) {
-                Some(s) => cmp.holds(total(s))?,
+                Some(s) => cmp.holds(total(&s.store))?,
                 None => false,
             },
             Fact::StoreRose { civ, at } => {
                 let (c, t) = (self.civ(*civ)?, self.tile(at)?);
                 match (settle::store(w, c, t), self.before.get(&(c, t))) {
-                    (Some(s), Some(&b)) => self.turn > 0 && total(s) > b + 1e-9,
+                    (Some(s), Some(&b)) => self.turn > 0 && total(&s.store) > b + 1e-9,
                     _ => false,
                 }
             }
@@ -455,12 +455,10 @@ impl Reader<'_> {
             }
             Fact::LevyPaid { civ, at, cmp } => {
                 let (c, t) = (self.civ(*civ)?, self.tile(at)?);
-                let paid = match w.civs.get(&c) {
-                    Some(k) if k.capital == t => Some(k.levied),
-                    _ => settle::at(w, t)
-                        .filter(|s| s.civ == c)
-                        .map(|s| w.settle_levied.get(&s.id).copied().unwrap_or(0.0)),
-                };
+                let paid = settle::seat(w, c, t).map(|s| match s.settlement {
+                    None => w.civs[&c].levied,
+                    Some(id) => w.settle_levied.get(&id).copied().unwrap_or(0.0),
+                });
                 match paid {
                     Some(p) => cmp.holds(p)?,
                     None => false,

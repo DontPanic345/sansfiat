@@ -57,13 +57,10 @@ impl Actor {
         self.routes.iter().map(|r| r.cost).sum()
     }
 
-    /// What one person of `by` carries (`CARRY`): on a route, on a line, in a pack.
-    pub fn carry(by: Carrier) -> Carry {
-        match by {
-            Carrier::Clan => CARRY.clan,
-            Carrier::Warrior => CARRY.warrior,
-            Carrier::Scout => CARRY.scout,
-        }
+    /// What one person of this actor carries of `by`'s kind (`Carrier::base`): on a route, on a line, in a
+    /// pack. Today it is the kind's base; a pack animal the actor holds will change it.
+    pub fn carry(&self, by: Carrier) -> Carry {
+        by.base()
     }
 
     /// The store spoils a turn (`spoil`). Returns the food lost.
@@ -126,6 +123,19 @@ pub fn spoil_keeping(store: &mut Basket, back: f64) -> f64 {
         store[g] = held_back + (store[g] - held_back) * (1.0 - rate);
     }
     food - total(store)
+}
+
+/// An actor's store at upkeep, whoever's it is: it spoils (`spoil_keeping`, with `back` held back from
+/// its keeping), then what is over `cap` is lost. Returns the goods lost to the cap.
+pub fn upkeep(actor: &mut Actor, back: f64, cap: f64) -> f64 {
+    spoil_keeping(&mut actor.store, back);
+    let all = total(&actor.store);
+    if all > cap {
+        take(&mut actor.store, all - cap);
+        all - cap
+    } else {
+        0.0
+    }
 }
 
 /// What each good is worth to an actor at a market, against a food's 1 (`market::demand`), from what
@@ -242,10 +252,22 @@ pub enum Carrier {
     Scout,
 }
 
-/// The people who walk a route carrying `brought` food, each a `by` load (`Actor::carry`), at least one:
-/// a route's yearly cost is its path's cost times this.
-pub fn carriers(brought: f64, by: Carrier) -> f64 {
-    (brought / Actor::carry(by).load).max(1.0)
+impl Carrier {
+    /// What one person of this kind carries when no actor carries yet (`CARRY` by kind): a raise's pack before
+    /// its unit exists, the ring drawn for any army. An actor at hand reads `Actor::carry`.
+    pub fn base(self) -> Carry {
+        match self {
+            Carrier::Clan => CARRY.clan,
+            Carrier::Warrior => CARRY.warrior,
+            Carrier::Scout => CARRY.scout,
+        }
+    }
+}
+
+/// The people who walk a route carrying `brought` food, each a walker's `unit` load (`Carry.load`, a clan's
+/// `Actor::carry`), at least one: a route's yearly cost is its path's cost times this.
+pub fn carriers(brought: f64, unit: f64) -> f64 {
+    (brought / unit).max(1.0)
 }
 
 /// The walks from home to each tile of a territory over the territory's own tiles.

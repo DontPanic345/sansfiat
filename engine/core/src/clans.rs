@@ -14,6 +14,7 @@ use crate::dividing;
 use crate::events::{Event, EventKind};
 use crate::fields;
 use crate::homes;
+use crate::jobs::{self, Job};
 use crate::land::{neighbours, passable};
 use crate::lots::Lots;
 use crate::map::{self, Country};
@@ -223,7 +224,7 @@ impl Reaped {
 }
 
 /// What clan `id` with `people` and `store`, paying `routes`, would reap from each tile of `tiles` this
-/// turn with `yearly` walks and `fields` of their days on the field job (`fields::jobs`): their gathering
+/// turn with `yearly` walks and `fields` of their days on the field job (`jobs::jobs`): their gathering
 /// labour divided over the tiles that `gathers` marks, each tile's take taking its foods in proportion to
 /// stock at `harvest_labour` a unit (less by its tools, `actors::tool_edge`), up to `take_rate` of the stock; and each field tile's days
 /// (`fields::sow`, capped at the room `fields::room` leaves `id`) taking their grain. Then gathering and
@@ -272,10 +273,9 @@ fn reap_within(
     budget: f64,
     edge: f64,
 ) -> Reaped {
-    // A starving clan leaves its sources: every day goes on food.
-    let dig = !w.clans.get(&id).is_some_and(|c| c.starving);
-    let nursing = w.clans.get(&id).map_or(0.0, |c| c.nursing);
-    let (work, field, fk, dug, dug_at) = fields::jobs(w, people, routes, tiles, yearly, fields, gathers, dig, nursing);
+    let j = jobs::of_clan(w, id, people, routes, tiles, yearly, fields, gathers);
+    let work = j.get(Job::Gather).per_tile(tiles.len());
+    let field = &j.get(Job::Fields);
     let mut takes: Vec<Basket> = Vec::with_capacity(tiles.len());
     let mut total = 0.0;
     for (&t, &labour) in tiles.iter().zip(&work) {
@@ -289,11 +289,11 @@ fn reap_within(
         total += amount;
         takes.push(stock.map(|s| amount * s / held));
     }
-    let field_tiles: Vec<usize> = fk.iter().map(|&k| tiles[k]).collect();
-    let days_on = fields::sow(w, id, &field_tiles, &field);
+    let field_tiles: Vec<usize> = field.tiles.iter().map(|&k| tiles[k]).collect();
+    let days_on = fields::sow(w, id, &field_tiles, &field.work);
     let mut days = vec![0.0; tiles.len()];
     let mut grain = vec![0.0; tiles.len()];
-    for ((&k, &t), &d) in fk.iter().zip(&field_tiles).zip(&days_on) {
+    for ((&k, &t), &d) in field.tiles.iter().zip(&field_tiles).zip(&days_on) {
         days[k] = d;
         grain[k] = d * fields::yield_a_day(w, t);
     }
@@ -307,7 +307,7 @@ fn reap_within(
             *g *= scale;
         }
     }
-    Reaped { dug, dug_at, takes, grain, days }
+    Reaped { dug: j.dug, dug_at: j.from, takes, grain, days }
 }
 
 /// Whether `territory` would harvest the clan's whole target this turn (`reap` scaled down to
@@ -345,8 +345,8 @@ pub(crate) fn worth(
     let reaped = reap(w, id, people, store, routes, territory, &yearly, fields, &gathers);
     let food = reaped.food();
     // What its sources would give, whatever it holds, reckoned in food (`SOURCE.worth`).
-    let could = if w.config.goods {
-        reap_within(w, id, people, routes, territory, &yearly, 0.0, &gathers, 0.0, 1.0).dug.iter().sum::<f64>()
+    let could = if w.config.goods && territory.iter().any(|&t| w.tiles[t].source.is_some()) {
+        jobs::of_clan(w, id, people, routes, territory, &yearly, 0.0, &gathers).dug.iter().sum::<f64>()
     } else {
         0.0
     };
@@ -481,7 +481,7 @@ pub fn harvest(w: &mut World) {
         c.store = [0.0; N];
         c.sown = sown;
     }
-    w.sowers = w.clans.values().filter(|c| !c.sown.is_empty()).map(|c| c.id).collect();
+    fields::index_sowers(w);
 }
 
 /// What `people` harvested beyond their need this turn, by nutrition.

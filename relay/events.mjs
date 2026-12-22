@@ -105,25 +105,22 @@ const COMMANDS = {
 export const HELP =
     "Commands: `run`, `retry [step]`, `skip <step>`, `model <step> <model> [effort] [only|prefer|any]`, `pause`, `resume`, `status`, `retro go` (on a retro: ends the wait for your notes).";
 
-// A closed piece closes its open steps. Closed without merging, its branch head is tagged
-// `proof/<n>` and its PR closed. Its steps' links into the branch then point at the merge commit
-// or the tag, since the branch goes.
+// A closed piece closes its open steps, and its PR if it closed unmerged. A merged piece's steps'
+// links into the branch then point at the merge commit, since the branch goes.
 const closePiece = async (number) => {
     const piece = await loadPiece(number);
     for (const s of piece.steps.filter((s) => s.state === "open")) {
         await setStepStatus(s, `closed with #${number}`);
         await closeStep(s, "not_planned");
     }
-    let ref = (await mergedPr(number))?.merge_commit_sha ?? null;
+    const ref = (await mergedPr(number))?.merge_commit_sha ?? null;
     const pr = await findPr(piece);
     if (pr) {
         try {
-            await github("POST", "/git/refs", { ref: `refs/tags/proof/${number}`, sha: pr.head.sha });
-            ref = `proof/${number}`;
             await github("PATCH", `/pulls/${pr.number}`, { state: "closed" });
-            log(`#${number}: tagged proof/${number} and closed PR #${pr.number}`);
+            log(`#${number}: closed PR #${pr.number}`);
         } catch (e) {
-            log(`#${number}: couldn't tag the proof: ${e.message}`);
+            log(`#${number}: couldn't close PR #${pr.number}: ${e.message}`);
         }
     }
     for (const s of ref ? piece.steps : []) {

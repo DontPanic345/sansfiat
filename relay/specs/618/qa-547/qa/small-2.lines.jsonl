@@ -1,0 +1,260 @@
+{"turn":281,"line":"note meant: win unaligned clans with an army, the new rule says an army ending its turn on an unaligned home wins it did: raise 3 warriors at the capital, the reach line suggests raising and marching to clan 10 surprised: store only 10 food, gift reaches no clan","result":"noted"}
+{"turn":281,"line":"{\"type\":\"raise\",\"n\":3}","result":"ok"}
+{"turn":281,"line":"note meant: win clan 10 (unaligned, 4.6 people) as the reach line offers did: march army 459 to its home 300, 2 turns then one turn end surprised: raise n=3 gave only 2.0 warriors with no word why","result":"noted"}
+{"turn":281,"line":"{\"type\":\"move\",\"unit\":459,\"to\":300}","result":"ok"}
+{"turn":284,"line":"end 3","result":"ok"}
+{"turn":284,"line":"note meant: keep winning unaligned clans did: march 459 on to clan 1 (1 turn), and raise a second army for clan 56 near my land surprised: clan 10 joined after 2 turn ends though the reach line said 3 turns; the army is cut off with 2 turns of pack","result":"noted"}
+{"turn":284,"line":"{\"type\":\"move\",\"unit\":459,\"to\":393}","result":"ok"}
+{"turn":284,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":284,"line":"note meant: win clan 469 (4.1 people, unaligned) on 278 next to my land did: march new army 471 there; the reach line names only army 459 surprised: reach line does not offer anything for the second army","result":"noted"}
+{"turn":284,"line":"{\"type\":\"move\",\"unit\":471,\"to\":278}","result":"ok"}
+{"turn":285,"line":"end 1","result":"ok"}
+{"turn":285,"line":"note meant: clan 469 moved home to 307; retarget, and take clan 4 on the way back with 459 did: move 471 to 307, 459 to clan 4 at 362 (toward home) surprised: clan 1 joined the same turn the army arrived, the reach line said 2 turns","result":"noted"}
+{"turn":285,"line":"{\"type\":\"move\",\"unit\":471,\"to\":307}","result":"ok"}
+{"turn":285,"line":"{\"type\":\"move\",\"unit\":459,\"to\":362}","result":"ok"}
+{"turn":286,"line":"end 1","result":"ok"}
+{"turn":286,"line":"note meant: one more clan (7, 2.5 people) before 459 goes home to eat did: march 459 to 427; 471 continues to clan 469 at 307 surprised: 459 pack is 0 and cut off; a clan 56 home now sits on my land unaligned","result":"noted"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":459,\"to\":427}","result":"ok"}
+{"turn":287,"line":"end 1","result":"ok"}
+{"turn":287,"line":"note meant: catch clan 469 which moved its home to 338 just before my army arrived did: move 471 to 338; 459 takes clan 18 at 396 on its way home surprised: the clan home moved during the turn I arrived, so the reach promise failed","result":"noted"}
+{"turn":287,"line":"{\"type\":\"move\",\"unit\":471,\"to\":338}","result":"ok"}
+{"turn":287,"line":"{\"type\":\"move\",\"unit\":459,\"to\":396}","result":"ok"}
+{"turn":288,"line":"end 1","result":"ok"}
+{"turn":288,"line":"note meant: save army 459 from surrender (hungry 2 turns, cut off) did: march it home to the capital 166 so it is marching and can resupply; 471 takes clan 88 (8.4 people) at 402 first surprised: 3 clans joined in one turn, 401 and 469 together on 338","result":"noted"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":459,\"to\":166}","result":"ok"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":471,\"to\":402}","result":"ok"}
+{"turn":289,"line":"end 1","result":"ok"}
+{"turn":289,"line":"note meant: take clan 122 (6.6) next door with 471, then it must go home to eat did: march 471 to 403 surprised: 459 lost a warrior to hunger while marching home","result":"noted"}
+{"turn":289,"line":"{\"type\":\"move\",\"unit\":471,\"to\":403}","result":"ok"}
+{"turn":290,"line":"end 1","result":"ok"}
+{"turn":290,"line":"note meant: bring 471 home to eat before it starves did: march 471 to the capital surprised: nothing","result":"noted"}
+{"turn":290,"line":"{\"type\":\"move\",\"unit\":471,\"to\":166}","result":"ok"}
+{"turn":291,"line":"end 1","result":"ok"}
+{"turn":291,"line":"note meant: armies starve when cut off; win clans close to home in short hops and refill did: send 471 to clan 193 at 339 on its way home (2 turns), raise a new army for clan 56 which sits unaligned on my own land at 122 surprised: 459 starved down and disbanded on the way home","result":"noted"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":471,\"to\":339}","result":"ok"}
+{"turn":291,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":291,"line":"note meant: win clan 56, unaligned though its home 122 is on my land (claim no longer wins it) did: march new army 500 to 122 surprised: nothing","result":"noted"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":500,\"to\":122}","result":"ok"}
+{"turn":293,"line":"end 2","result":"ok"}
+{"turn":293,"line":"note meant: stop losing warriors to hunger did: disband 471 (1 warrior, hungry 3 turns, cut off) so its people go home; march 500 to clan 2 at 57, 1 turn surprised: 500 is cut off even on my own land 5 steps from the capital","result":"noted"}
+{"turn":293,"line":"{\"type\":\"disband\",\"unit\":471}","result":"ok"}
+{"turn":293,"line":"{\"type\":\"move\",\"unit\":500,\"to\":57}","result":"ok"}
+{"turn":295,"line":"end 2","result":"ok"}
+{"turn":295,"line":"note meant: take Gold clan 499 at 126 (two turn ends: free then win) and keep winning unaligned clans to the west did: 500 takes clan 12 at 40 (1 turn); raise a fresh army of 4 at the capital and march it to Gold clan 499 at 126 surprised: Blue fell to Gold at 289 and its clans went unaligned","result":"noted"}
+{"turn":295,"line":"{\"type\":\"move\",\"unit\":500,\"to\":40}","result":"ok"}
+{"turn":295,"line":"{\"type\":\"raise\",\"n\":4}","result":"ok"}
+{"turn":295,"line":"note meant: free and then win Gold clan 499 at 126 did: march 516 there surprised: raise n=4 again gave 2.0 warriors, silently","result":"noted"}
+{"turn":295,"line":"{\"type\":\"move\",\"unit\":516,\"to\":126}","result":"ok"}
+{"turn":297,"line":"end 2","result":"ok"}
+{"turn":297,"line":"note meant: avoid losing 500 to hunger (pack 0, hungry 1, cut off, 5 steps from home) did: disband it so its 2 people rejoin a clan; 516 keeps marching on Gold clan 499 surprised: Gold freed my clan 519 at 86; the view says lost to Gold","result":"noted"}
+{"turn":297,"line":"{\"type\":\"disband\",\"unit\":500}","result":"ok"}
+{"turn":298,"line":"end 1","result":"ok"}
+{"turn":298,"line":"note meant: arrive on Gold clan 499 home at 126 did: end 1 turn to arrive surprised: nothing","result":"noted"}
+{"turn":299,"line":"end 1","result":"ok"}
+{"turn":299,"line":"note meant: win back clan 519, freed from me by Gold, now unaligned, 1 turn away as the reach line says did: move 516 to 86 surprised: my march to 126 went 23 steps round the coast; the move order never said how far","result":"noted"}
+{"turn":299,"line":"{\"type\":\"move\",\"unit\":516,\"to\":86}","result":"ok"}
+{"turn":300,"line":"end 1","result":"ok"}
+{"turn":300,"line":"note meant: 516 will surrender next turn (hungry 2, cut off by Gold land) did: disband it, people go home; raise a new army and follow the reach line to the nearest unaligned home surprised: nothing","result":"noted"}
+{"turn":300,"line":"{\"type\":\"disband\",\"unit\":516}","result":"ok"}
+{"turn":300,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":300,"line":"note meant: sweep the unaligned clans east of my land: 265 (7.2) at 252 first did: march 541 to 252 surprised: reach line picks a 2.7-person clan 3 turns west rather than bigger ones east","result":"noted"}
+{"turn":300,"line":"{\"type\":\"move\",\"unit\":541,\"to\":252}","result":"ok"}
+{"turn":302,"line":"end 2","result":"ok"}
+{"turn":302,"line":"note meant: clan 265 moved to (-5,-2); follow it did: move 541 to its new home as the reach line gives surprised: the army is cut off 4 steps from the capital on my own side","result":"noted"}
+{"turn":302,"line":"{\"type\":\"move\",\"unit\":541,\"to\":251}","result":"ok"}
+{"turn":303,"line":"end 1","result":"ok"}
+{"turn":303,"line":"note meant: clan 265 is gone (merged); take clan 539 next door at (-4,-1) did: move 541 there, 1 turn surprised: the clan I marched for vanished","result":"noted"}
+{"turn":303,"line":"{\"type\":\"move\",\"unit\":541,\"to\":279}","result":"refused: a camp can only go over land"}
+{"turn":303,"line":"note meant: win the next clan home the reach line names did: take clan 539 at 281 next door, 1 turn; order {\"type\":\"move\",\"unit\":541,\"to\":281} then end 1 surprised: see feed","result":"noted"}
+{"turn":303,"line":"{\"type\":\"move\",\"unit\":541,\"to\":281}","result":"ok"}
+{"turn":304,"line":"end 1","result":"ok"}
+{"turn":304,"line":"note meant: win the next clan home the reach line names did: take clan 386 next (1 turn); pack is low but one hop is fine; order {\"type\":\"move\",\"unit\":541,\"to\":342} then end 1 surprised: see feed","result":"noted"}
+{"turn":304,"line":"{\"type\":\"move\",\"unit\":541,\"to\":342}","result":"ok"}
+{"turn":305,"line":"end 1","result":"ok"}
+{"turn":305,"line":"note meant: use the idle store (51 food) for a second army did: raise 2 warriors at the capital surprised: nothing","result":"noted"}
+{"turn":305,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":305,"line":"note checkpoint: standing 37.7 raising: armies winning unaligned clan homes one hop at a time (18 joined) blocking: armies are cut off a few steps out and starve; clans move home as I arrive next: keep a guard at the capital (Gold army 7 steps away) and hop with short tours","result":"noted"}
+{"turn":305,"line":"note meant: one more clan (379, 7.9) with 541 before it starves; 561 holds the capital against Gold army 7 steps off did: move 541 to 407 and keep 561 home surprised: nothing","result":"noted"}
+{"turn":305,"line":"{\"type\":\"move\",\"unit\":541,\"to\":407}","result":"ok"}
+{"turn":306,"line":"end 1","result":"ok"}
+{"turn":306,"line":"note meant: 541 is hungry 2 turns and cut off; save its people did: disband 541; send guard 561 nowhere (Gold army 7 steps) surprised: nothing","result":"noted"}
+{"turn":306,"line":"{\"type\":\"disband\",\"unit\":541}","result":"ok"}
+{"turn":306,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":306,"line":"note meant: 567 wins clan 70 at (-9,1), 3 turns away, while 561 guards the capital did: move 567 to clan 70 and end 3 while it marches surprised: nothing","result":"noted"}
+{"turn":306,"line":"{\"type\":\"move\",\"unit\":567,\"to\":148}","result":"ok"}
+{"turn":309,"line":"end 3","result":"ok"}
+{"turn":309,"line":"note meant: grow Standing by winning the clan the reach line names did: march army 567 to clan 89 at 102 (-11, 2): 1 turns, the soonest home in reach surprised: nothing new","result":"noted"}
+{"turn":309,"line":"{\"type\":\"move\",\"unit\":567,\"to\":102}","result":"ok"}
+{"turn":309,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":310,"line":"end 1","result":"ok"}
+{"turn":310,"line":"note meant: grow Standing by winning the clan the reach line names did: march army 567 to clan 39 at 38 (-14, 1): 2 turns, the soonest home in reach surprised: nothing new","result":"noted"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":567,\"to\":38}","result":"ok"}
+{"turn":310,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":311,"line":"end 1","result":"ok"}
+{"turn":311,"line":"note meant: grow Standing by winning the clan the reach line names did: march army 567 to clan 39 at 38 (-14, 1): 1 turns, the soonest home in reach surprised: nothing new","result":"noted"}
+{"turn":311,"line":"{\"type\":\"move\",\"unit\":567,\"to\":38}","result":"ok"}
+{"turn":311,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":312,"line":"end 1","result":"ok"}
+{"turn":312,"line":"note meant: save the people of army 567 did: disband it, it is cut off and hungry 2+ turns, it would surrender surprised: armies starve within a few steps of home","result":"noted"}
+{"turn":312,"line":"{\"type\":\"disband\",\"unit\":567}","result":"ok"}
+{"turn":312,"line":"note meant: grow Standing by winning the clan the reach line names did: march army 561 to clan 292 at 490 (3, -14): 3 turns, the soonest home in reach surprised: nothing new","result":"noted"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":561,\"to\":490}","result":"ok"}
+{"turn":312,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":313,"line":"end 1","result":"ok"}
+{"turn":313,"line":"note meant: grow Standing by winning the clan the reach line names did: march army 561 to clan 292 at 490 (3, -14): 2 turns, the soonest home in reach surprised: nothing new","result":"noted"}
+{"turn":313,"line":"{\"type\":\"move\",\"unit\":561,\"to\":490}","result":"ok"}
+{"turn":313,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":314,"line":"end 1","result":"ok"}
+{"turn":314,"line":"note meant: grow Standing by winning the clan the reach line names did: march army 561 to clan 292 at 490 (3, -14): 1 turns, the soonest home in reach surprised: nothing new","result":"noted"}
+{"turn":314,"line":"{\"type\":\"move\",\"unit\":561,\"to\":490}","result":"ok"}
+{"turn":314,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":315,"line":"end 1","result":"ok"}
+{"turn":315,"line":"note meant: grow Standing by winning the clan the reach line names did: march army 561 to clan 309 at 549 (5, -14): 1 turns, the soonest home in reach surprised: nothing new","result":"noted"}
+{"turn":315,"line":"{\"type\":\"move\",\"unit\":561,\"to\":549}","result":"ok"}
+{"turn":315,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":316,"line":"end 1","result":"ok"}
+{"turn":316,"line":"note meant: grow Standing by winning the clan the reach line names did: march army 561 to clan 124 at 630 (8, -14): 2 turns, the soonest home in reach surprised: nothing new","result":"noted"}
+{"turn":316,"line":"{\"type\":\"move\",\"unit\":561,\"to\":630}","result":"ok"}
+{"turn":316,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":317,"line":"end 1","result":"ok"}
+{"turn":317,"line":"note meant: save the people of army 561 did: disband it, it is cut off and hungry 2+ turns, it would surrender surprised: armies starve within a few steps of home","result":"noted"}
+{"turn":317,"line":"{\"type\":\"disband\",\"unit\":561}","result":"ok"}
+{"turn":317,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":318,"line":"end 1","result":"ok"}
+{"turn":318,"line":"note meant: I have no army left; keep a guard and a marcher did: raise two armies of 2 at the capital surprised: my loop sent the capital guard out","result":"noted"}
+{"turn":318,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":318,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":318,"line":"note meant: take a rival clan: Gold clan 494 (7.3 people) at 231 needs two turn ends on its home, first frees it then wins it did: march 606 there; 605 stays on the capital as guard surprised: the reach line never offers a Gold clan, only far unaligned ones","result":"noted"}
+{"turn":318,"line":"{\"type\":\"move\",\"unit\":606,\"to\":231}","result":"ok"}
+{"turn":319,"line":"end 1","result":"ok"}
+{"turn":319,"line":"note meant: 606 marches 15 steps to Gold clan 494; nothing else to order (no unaligned clan in reach of the market, gift reaches nobody) did: end 3 while it marches surprised: 15 steps when the target looked 12","result":"noted"}
+{"turn":322,"line":"end 3","result":"ok"}
+{"turn":322,"line":"note meant: 606 is 3 tiles from Gold clan 494 home, hungry 1; push on, a march does not surrender did: end 2 to arrive surprised: pack empty already","result":"noted"}
+{"turn":324,"line":"end 2","result":"ok"}
+{"turn":324,"line":"note meant: Gold army stepped off clan 494 home to defend a daughter clan at (-7,6); 231 is open, step on it to free 494 did: move 606 onto 231 and end 1 surprised: Gold army defended first, beat me 3.7 to 1.0","result":"noted"}
+{"turn":324,"line":"{\"type\":\"move\",\"unit\":606,\"to\":231}","result":"ok"}
+{"turn":325,"line":"end 1","result":"ok"}
+{"turn":325,"line":"note meant: hold 231 one more turn end to win clan 494 did: end 1 surprised: the cue says one more turn makes it mine","result":"noted"}
+{"turn":326,"line":"end 1","result":"ok"}
+{"turn":326,"line":"note meant: clan 494 moved on to (-6,2) the turn after I freed it; chase it, which is also the way home for 606 did: move 606 to 227 surprised: the one more turn cue was shown but the clan walked away before my second turn end","result":"noted"}
+{"turn":326,"line":"{\"type\":\"move\",\"unit\":606,\"to\":227}","result":"ok"}
+{"turn":328,"line":"end 2","result":"ok"}
+{"turn":328,"line":"note meant: save the people of army 606 did: disband it, it is cut off and hungry 2+ turns, it would surrender surprised: armies starve within a few steps of home","result":"noted"}
+{"turn":328,"line":"{\"type\":\"disband\",\"unit\":606}","result":"ok"}
+{"turn":328,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":329,"line":"end 1","result":"ok"}
+{"turn":329,"line":"note meant: keep 605 home as the capital guard and send a fresh army for the clan the reach line names did: raise 2 warriors at the capital (store 49) surprised: nothing","result":"noted"}
+{"turn":329,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":329,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":330,"line":"end 1","result":"ok"}
+{"turn":330,"line":"note meant: keep 605 home as the capital guard and send a fresh army for the clan the reach line names did: raise 2 warriors at the capital (store 43) surprised: nothing","result":"noted"}
+{"turn":330,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":330,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":331,"line":"end 1","result":"ok"}
+{"turn":331,"line":"note meant: keep 605 home as the capital guard and send a fresh army for the clan the reach line names did: raise 2 warriors at the capital (store 34) surprised: nothing","result":"noted"}
+{"turn":331,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":331,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":332,"line":"end 1","result":"ok"}
+{"turn":332,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":333,"line":"end 1","result":"ok"}
+{"turn":333,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":334,"line":"end 1","result":"ok"}
+{"turn":334,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":335,"line":"end 1","result":"ok"}
+{"turn":335,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":336,"line":"end 1","result":"ok"}
+{"turn":336,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":337,"line":"end 1","result":"ok"}
+{"turn":337,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":338,"line":"end 1","result":"ok"}
+{"turn":338,"line":"note meant: the reach line names a clan 10 steps off but clan 325 sits 6 steps off at 333 and 367 at 366; send three idle armies to the nearer ones did: move 634 to 333, 638 to 366, 640 to 462 surprised: reach skipped the nearest unaligned homes","result":"noted"}
+{"turn":338,"line":"{\"type\":\"move\",\"unit\":634,\"to\":333}","result":"ok"}
+{"turn":338,"line":"{\"type\":\"move\",\"unit\":638,\"to\":366}","result":"ok"}
+{"turn":338,"line":"{\"type\":\"move\",\"unit\":640,\"to\":462}","result":"ok"}
+{"turn":338,"line":"note meant: three armies march 12-13 steps to unaligned homes; nothing else can raise Standing meanwhile (store 9, gift reaches nobody) did: end 3 while they march surprised: nothing","result":"noted"}
+{"turn":341,"line":"end 3","result":"ok"}
+{"turn":341,"line":"note meant: let the three armies arrive (1 more step each) did: end 2 surprised: nothing","result":"noted"}
+{"turn":343,"line":"end 2","result":"ok"}
+{"turn":343,"line":"note meant: the three armies won 262, 325 and 367 but are hungry 2 and cut off: save their people did: disband 634, 638, 640 surprised: each 12-step march empties a full pack","result":"noted"}
+{"turn":343,"line":"{\"type\":\"disband\",\"unit\":634}","result":"ok"}
+{"turn":343,"line":"{\"type\":\"disband\",\"unit\":638}","result":"ok"}
+{"turn":343,"line":"{\"type\":\"disband\",\"unit\":640}","result":"ok"}
+{"turn":343,"line":"note meant: next round east to the bigger unaligned clans of fallen Blue did: raise 2 armies of 2 (store 34) and send them to 483 (8.3) at 529 and 463 (10.2) at 501 surprised: nothing","result":"noted"}
+{"turn":343,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":343,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":343,"line":"note meant: win the big unaligned clans of fallen Blue did: move 672 to 529 (clan 483) and 673 to 501 (clan 463), end 3 while they march surprised: nothing","result":"noted"}
+{"turn":343,"line":"{\"type\":\"move\",\"unit\":672,\"to\":529}","result":"ok"}
+{"turn":343,"line":"{\"type\":\"move\",\"unit\":673,\"to\":501}","result":"ok"}
+{"turn":346,"line":"end 3","result":"ok"}
+{"turn":346,"line":"note meant: the path east goes round through (-5,1) and packs will not last; take nearer homes did: 672 to clan 385 at 405 (2 turns per the reach line), 673 to clan 282 (9.3) at 410 surprised: the march east bends south by several steps","result":"noted"}
+{"turn":346,"line":"{\"type\":\"move\",\"unit\":672,\"to\":405}","result":"ok"}
+{"turn":346,"line":"{\"type\":\"move\",\"unit\":673,\"to\":410}","result":"ok"}
+{"turn":349,"line":"end 3","result":"ok"}
+{"turn":349,"line":"note meant: last clan for 673 (69 at (3,1), 1 turn), save 672 did: disband 672 (hungry 3), move 673 to clan 69 surprised: 2 clans on one home 410 joined together","result":"noted"}
+{"turn":349,"line":"{\"type\":\"disband\",\"unit\":672}","result":"ok"}
+{"turn":349,"line":"{\"type\":\"move\",\"unit\":673,\"to\":505}","result":"ok"}
+{"turn":350,"line":"end 1","result":"ok"}
+{"turn":350,"line":"note meant: 673 is spent; bring its people home did: disband 673 surprised: nothing","result":"noted"}
+{"turn":350,"line":"{\"type\":\"disband\",\"unit\":673}","result":"refused: 673 is not a unit"}
+{"turn":350,"line":"note meant: another round to the north-east unaligned clans did: raise 2 armies of 2 surprised: nothing","result":"noted"}
+{"turn":350,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":350,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":350,"line":"note meant: Gold clans are the remaining big pool; take clan 494/179 area with a stack of two armies (4 warriors against its 3.2-person army) did: move 693 and 694 both to 179 (Gold clan 572) surprised: Gold now holds only 13 clans","result":"noted"}
+{"turn":350,"line":"{\"type\":\"move\",\"unit\":693,\"to\":179}","result":"ok"}
+{"turn":350,"line":"{\"type\":\"move\",\"unit\":694,\"to\":179}","result":"ok"}
+{"turn":353,"line":"end 3","result":"ok"}
+{"turn":353,"line":"note meant: Gold clan 679 (7.9) at 229 (-6,4) is 3 steps from my stack; nearer than 179 did: retarget 693 and 694 to 229 surprised: Gold clan 572 moved to 205","result":"noted"}
+{"turn":353,"line":"{\"type\":\"move\",\"unit\":693,\"to\":229}","result":"ok"}
+{"turn":353,"line":"{\"type\":\"move\",\"unit\":694,\"to\":229}","result":"ok"}
+{"turn":355,"line":"end 2","result":"ok"}
+{"turn":355,"line":"note meant: Gold clan 679 had moved before my stack arrived; both armies hungry 2 and cut off did: disband 693 and 694 surprised: Gold army freed my clan 89 at (-11,2), 8 steps from my capital","result":"noted"}
+{"turn":355,"line":"{\"type\":\"disband\",\"unit\":693}","result":"ok"}
+{"turn":355,"line":"{\"type\":\"disband\",\"unit\":694}","result":"ok"}
+{"turn":355,"line":"note checkpoint: standing 44.1 raising: army wins on unaligned homes (30 joined) blocking: armies starve after 4-5 turns out, clans move off their homes as I arrive, Gold armies free my western clans next: re-win clan 89 when the Gold army leaves; raise armies for the nearest homes","result":"noted"}
+{"turn":355,"line":"note meant: win back clan 89 freed by Gold (unaligned now) with a fresh army; Gold army may still be on it did: raise 2 and march to 102 surprised: nothing","result":"noted"}
+{"turn":355,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":355,"line":"note meant: re-win clan 89 did: move 701 to 102 surprised: nothing","result":"noted"}
+{"turn":355,"line":"{\"type\":\"move\",\"unit\":701,\"to\":102}","result":"ok"}
+{"turn":358,"line":"end 3","result":"ok"}
+{"turn":358,"line":"note meant: second turn end on clan 89 home to win it back did: end 1 surprised: Gold had already won clan 89 after freeing it, so I had to free it first","result":"noted"}
+{"turn":359,"line":"end 1","result":"ok"}
+{"turn":359,"line":"note meant: 701 won clan 89 back; Gold army is 3.2 at clan 680 west, too strong for 2 warriors; bring 701 home to eat did: move 701 to the capital surprised: Gold frees my western clans one after another","result":"noted"}
+{"turn":359,"line":"{\"type\":\"move\",\"unit\":701,\"to\":166}","result":"ok"}
+{"turn":362,"line":"end 3","result":"ok"}
+{"turn":362,"line":"note meant: re-win clan 680 (freed by Gold, now unaligned) while the Gold army is away did: march 701 to 45, 5 turns per the reach line; 605 guards the capital surprised: nothing","result":"noted"}
+{"turn":362,"line":"{\"type\":\"move\",\"unit\":701,\"to\":45}","result":"ok"}
+{"turn":365,"line":"end 3","result":"ok"}
+{"turn":365,"line":"note meant: 701 still marching, nothing else to order (gift reaches nobody, no nearer home) did: end 2 surprised: nothing","result":"noted"}
+{"turn":367,"line":"end 2","result":"ok"}
+{"turn":367,"line":"note meant: clan 19 freed from me by Gold at (-14,6), 1 turn away; try to win it back before Gold does did: move 701 (0.8 warriors) to 44 surprised: 701 fought Gold at (-14,5) and lost most of its people","result":"noted"}
+{"turn":367,"line":"{\"type\":\"move\",\"unit\":701,\"to\":44}","result":"ok"}
+{"turn":368,"line":"end 1","result":"ok"}
+{"turn":368,"line":"note meant: 701 is down to 0.2 warriors and keeps losing to the Gold army; save the rest did: disband 701 surprised: the reach line still says 701 can win clan 19 though a stronger Gold army blocks it","result":"noted"}
+{"turn":368,"line":"{\"type\":\"disband\",\"unit\":701}","result":"ok"}
+{"turn":368,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":368,"line":"note meant: keep 605 home as the capital guard and send a fresh army for the clan the reach line names did: raise 2 warriors at the capital (store 39) surprised: nothing","result":"noted"}
+{"turn":368,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":368,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":369,"line":"end 1","result":"ok"}
+{"turn":369,"line":"note meant: keep 605 home as the capital guard and send a fresh army for the clan the reach line names did: raise 2 warriors at the capital (store 30) surprised: nothing","result":"noted"}
+{"turn":369,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":369,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":370,"line":"end 1","result":"ok"}
+{"turn":370,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":371,"line":"end 1","result":"ok"}
+{"turn":371,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":372,"line":"end 1","result":"ok"}
+{"turn":372,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":373,"line":"end 1","result":"ok"}
+{"turn":373,"line":"note meant: let the march and the win resolve did: end 1 surprised: nothing","result":"noted"}
+{"turn":374,"line":"end 1","result":"ok"}
+{"turn":374,"line":"note meant: hold what I have to the +100 mark; the remaining unaligned homes are 5+ turns off and every long march has starved did: end 3 surprised: the reach line keeps naming the capital guard 605","result":"noted"}
+{"turn":377,"line":"end 3","result":"ok"}
+{"turn":377,"line":"note meant: hold to +100 did: end 3 surprised: nothing","result":"noted"}
+{"turn":380,"line":"end 3","result":"ok"}
+{"turn":380,"line":"note meant: reach +100 did: end 1 surprised: nothing","result":"noted"}
+{"turn":381,"line":"end 1","result":"ok"}
+{"turn":381,"line":"note could not tell: armies: how far an army can go before its line is cut; it was cut off 4-5 steps from the capital on my own side and every pack ran out, the view gives line days but not the limit","result":"noted"}
+{"turn":381,"line":"note could not tell: armies: whether a clan will still be on its home when I arrive; several moved or merged the turn I came, and the one more turn cue promised a win the clan walked away from","result":"noted"}
+{"turn":381,"line":"note could not tell: armies: how strong a rival army defending a home is before I commit; the reach line offers homes a stronger Gold army holds","result":"noted"}
+{"turn":381,"line":"note could not tell: the gift: it reached no clan all game and the view never said what would make it reach one","result":"noted"}

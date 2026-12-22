@@ -1,0 +1,15 @@
+# #549 build-3: the turn on the page (Goal, page reading)
+
+`relay/specs/549/page-turn.sh` on this runner: the page on large 8, all three civs watched from the
+pick (turn 309), `end 20` three times, seconds for 20 turns. Branch: `./build-web.sh` in `engine/` on
+`relay/549` (after build-3). Main: `a0ce1fd` in the worktree `/tmp/m`, built with `./build-web.sh`, run
+as `page-turn.sh /tmp/m/engine`.
+
+| build | run 1 (s, 20 turns) | run 2 | run 3 | mean |
+|---|---|---|---|---|
+| branch (relay/549) | 3.305 | 3.165 | 3.261 | **3.244** |
+| main (a0ce1fd) | 3.449 | 3.447 | 3.634 | **3.510** |
+
+The branch is 0.924 of main on the page: no slower, so the page's "met" holds. Every branch run (3.17 to
+3.31 s) is below every main run (3.45 to 3.63 s). The page's turn is mostly drawing, so the engine's saving
+shows here only in part; the engine bench (`bench-branch.md`) carries the speed.

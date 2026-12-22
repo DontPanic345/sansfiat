@@ -1,0 +1,368 @@
+{
+ "map": "medium 8",
+ "pick": 280,
+ "turns": 200,
+ "changes": {
+  "join:land": 21
+ },
+ "sole_cases": {
+  "unaligned": 43,
+  "unaligned_won": 0,
+  "rival": 0,
+  "rival_freed": 0,
+  "own": 245,
+  "own_kept": 245
+ },
+ "contested_homes_with_clans": 0,
+ "contested_changes": 0,
+ "army_events_without_sole_army": 0,
+ "unexplained": [],
+ "land_joins": 21,
+ "violations": [
+  {
+   "turn": 283,
+   "clan": 750,
+   "home": 799,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 284,
+   "clan": 424,
+   "home": 418,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 746,
+   "is": null
+  },
+  {
+   "turn": 285,
+   "clan": 424,
+   "home": 418,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 746,
+   "is": null
+  },
+  {
+   "turn": 290,
+   "clan": 432,
+   "home": 478,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 745,
+   "is": null
+  },
+  {
+   "turn": 305,
+   "clan": 152,
+   "home": 1068,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 306,
+   "clan": 152,
+   "home": 1068,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 315,
+   "clan": 152,
+   "home": 1068,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 316,
+   "clan": 152,
+   "home": 1068,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 319,
+   "clan": 401,
+   "home": 386,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 746,
+   "is": null
+  },
+  {
+   "turn": 320,
+   "clan": 401,
+   "home": 386,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 746,
+   "is": null
+  },
+  {
+   "turn": 324,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 325,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 327,
+   "clan": 401,
+   "home": 386,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 746,
+   "is": null
+  },
+  {
+   "turn": 328,
+   "clan": 401,
+   "home": 386,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 746,
+   "is": null
+  },
+  {
+   "turn": 336,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 337,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 348,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 349,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 350,
+   "clan": 113,
+   "home": 1025,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 351,
+   "clan": 113,
+   "home": 1025,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 360,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 361,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 362,
+   "clan": 113,
+   "home": 1025,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 363,
+   "clan": 113,
+   "home": 1025,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 372,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 373,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 374,
+   "clan": 113,
+   "home": 1025,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 375,
+   "clan": 113,
+   "home": 1025,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 384,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 385,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 386,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 387,
+   "clan": 113,
+   "home": 1025,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 388,
+   "clan": 113,
+   "home": 1025,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 397,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 398,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 409,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 410,
+   "clan": 34,
+   "home": 845,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 462,
+   "clan": 903,
+   "home": 982,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 463,
+   "clan": 903,
+   "home": 982,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 744,
+   "is": null
+  },
+  {
+   "turn": 465,
+   "clan": 64,
+   "home": 423,
+   "kind": "sole army on unaligned home, not won",
+   "civ": 746,
+   "is": null
+  }
+ ],
+ "standing_err": 0,
+ "freed": {
+  "total": 0,
+  "then_won_army": 0,
+  "then_joined_gift_trade": 0,
+  "still_free_at_end": 0,
+  "retaken_by_from": 0,
+  "leaning_grew": 0
+ },
+ "scouts_on_unaligned_homes_no_army": 0,
+ "scout_wins": 0,
+ "zone_only_unaligned_homes": 0,
+ "zone_only_changes": 0,
+ "ended": null,
+ "final_standing": {
+  "744": 0.1578,
+  "745": 0.0325,
+  "746": 0.0851
+ },
+ "final_clans_by_civ": {
+  "744": 43,
+  "745": 10,
+  "746": 20,
+  "none": 234
+ }
+}

@@ -448,7 +448,7 @@ fn supply_note(w: &World, id: u32, s: usize) -> String {
         .iter()
         .filter(|c| c.0 != s)
         .map(|&(o, days, holds)| {
-            let name = settle::store_name(w, civ, o);
+            let name = settle::seat(w, civ, o).map_or_else(String::new, |s| s.name(w));
             match (days, holds) {
                 (None, _) => format!("{name} cut off"),
                 (Some(d), true) => format!("{name} {d:.1} days"),
@@ -457,7 +457,10 @@ fn supply_note(w: &World, id: u32, s: usize) -> String {
         })
         .collect();
     let rest = if others.is_empty() { String::new() } else { format!(" (other stores: {})", others.join(", ")) };
-    format!("its line brings food from {}{days}: {why}{rest}", settle::store_name(w, civ, s))
+    format!(
+        "its line brings food from {}{days}: {why}{rest}",
+        settle::seat(w, civ, s).map_or_else(String::new, |x| x.name(w))
+    )
 }
 
 /// The zone `tiles` (the painted ones; the camp's own may be left out) with the camp's tile, sorted.

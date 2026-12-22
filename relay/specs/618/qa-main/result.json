@@ -1,0 +1,111 @@
+{
+ "status": "done",
+ "summary": "QA of #547 on today's main, beside before-547 (control CLI and a wasm build of before-547 in TMP); Chrome absent, so the page was its wasm Sim and panels.js under Node and the screen went unchecked. The rule holds on five retro maps (relay/specs/547/qa/tables.md): every lone army on an unaligned home wins it, every lone army on a rival's home frees it, no land joins, no clan changes civ without a cause, Standing equals the formula; both stage tests pass. The AI is the failure: it wins 2-10 clans by army in 200 turns, medium maps stand still, and its new defence walks a capital's only army away so capitals fall (small 2 with Red idle: Blue falls at +8; control: Blue stands). Two led games (feature small 2 Red, general small 6 Blue) with one-warrior armies end at 45.1% and 43.8% against AI floors of 31.5% and 10.3%. qa.md lists the verdicts, the games and nine bugs with repros.",
+ "checks": [
+  {
+   "id": "Goal",
+   "verdict": "met",
+   "evidence": "relay/specs/547/qa/stages.txt (both stage tests passed); relay/specs/547/qa/tables.md, 5 retro maps, pick..+200, beside before-547"
+  },
+  {
+   "id": "D1",
+   "verdict": "met",
+   "evidence": "relay/specs/547/qa/tables.md: unaligned homes under one civ's army won 31/31, rival homes freed 8/9 (the 9th: its civ fell that turn), own kept 1932/1932, shared home 0/1 changes; small 2 clan 490 freed at 289, won at 290",
+   "note": "No scout or zone-only case arose in AI play; the stage covers the scout and the shared home, and win() reads only the army's home."
+  },
+  {
+   "id": "D2",
+   "verdict": "met",
+   "evidence": "relay/specs/547/qa/tables.md: 0 clan civ changes without an army, lean, gift/trade or fall event on 5 maps"
+  },
+  {
+   "id": "D3",
+   "verdict": "met",
+   "evidence": "relay/specs/547/qa/tables.md: land joins after the pick 0 on 5 maps against 21-53 on before-547"
+  },
+  {
+   "id": "D4",
+   "verdict": "partly",
+   "evidence": "relay/specs/547/qa/tables.md: gift/trade joins continue (small 6 trade 4 gift 1, medium 9 gift 4); one freed clan leaned again (small 6); no freed clan joined by gift or trade, 6 of small 2's 7 merged into other clans within 3 turns"
+  },
+  {
+   "id": "D5",
+   "verdict": "met",
+   "evidence": "relay/specs/547/qa/tables.md: Standing matches the formula within 2.2e-16 each turn on 5 maps; feature game turn 281 Red 21.5% before and after a raise"
+  },
+  {
+   "id": "D6",
+   "verdict": "unmet",
+   "evidence": "relay/specs/547/qa/tables.md (army wins 4 on medium 8, 2 on medium 9 in 200 turns); idle small 2 civ 1: Blue's army 468 'marches to defend its clans' home' at 287 and Blue's capital falls at 289 (before-547: stands); qa/general-small-6.json turn 275: Red's 10-man army leaves its capital and falls to one warrior"
+  },
+  {
+   "id": "D7",
+   "verdict": "partly",
+   "evidence": "Text view cue at feature game turn 313, gone at 314; qa/page.mjs on the game cut at 313/314: inspect civ/freed agree with the CLI, but the panel shows the cue only in the Civ tooltip (value 'None (unaligned)') and at 314 the tooltip says no army won it",
+   "note": "Screen unchecked: no Chrome here."
+  },
+  {
+   "id": "D8",
+   "verdict": "met",
+   "evidence": "relay/specs/547/judge-piece.json, judge-review.json: 21 led rows each with standing and rank for auto, idle, reach and watched (read, not rerun)"
+  },
+  {
+   "id": "D9",
+   "verdict": "met",
+   "evidence": "relay/specs/547/judge.md gives Standing and doubt beside main's; judge-main.json Reach rows small 2 0.8902, small 6 0.4997, medium 8 0.5193 (read, not rerun)"
+  }
+ ],
+ "findings": [
+  {
+   "title": "AI defence walks a capital's only army off and loses the capital",
+   "class": "fix",
+   "body": "units/ai_clans.rs defend sends the army standing on the capital to a clan home while a rival army can reach the capital; the capital falls to a small rival army. Breaks D6 and war.md Decided 12 (the AI sees to its armies fed, its land held first). Blue (28 clans, 21%) falls at +8 on small 2; Red's 10-man army on small 6 leaves twice and falls to one warrior.",
+   "repro": "sansfiat play --game /tmp/x.json --seed 2 --size small --civ 1; printf 'end 12\\n' | sansfiat play --game /tmp/x.json; sansfiat inspect /tmp/x.json '#454' (fallen [289, 455]); '#468' --turn 289 notes 'marches to defend its clans' home at (-2, 4)'. before-547: Blue not fallen."
+  },
+  {
+   "title": "A player who only ends turns loses at +4",
+   "class": "ask",
+   "body": "On small 6 and small 9 the AI marches on the led capital from the pick and takes it at +3/+5 when no army stands on it; the pick's capital line says 'no rival army stands'. Main shows it too.",
+   "repro": "sansfiat play --game /tmp/s6.json --seed 6 --size small --civ 1; then 'end 1' four times: 'the game is over: Blue won ... once your capital fell to Blue, turn +4'. before-547 the same."
+  },
+  {
+   "title": "The AI wins few clans; medium maps stand still",
+   "class": "ask",
+   "body": "D6 asks for clever choices of which clans to take. AI army wins in 200 turns: small 2 10, small 3 5, small 6 10, medium 8 4, medium 9 2, against 31 and 46 in 100 turns for a player sending one-warrior armies. On medium 8 two civs raise one warrior, lose it to hunger and never raise again.",
+   "repro": "node relay/specs/547/qa/audit.mjs engine/www/pkg medium 8 200; sansfiat run --seed 8 --size medium --turns 500 --save /tmp/m8.json --no-events; sansfiat inspect /tmp/m8.json --turn 400 --list units (one army in the world)"
+  },
+  {
+   "title": "An AI army loops for 340 turns marching on a capital 49 steps away",
+   "class": "fix",
+   "body": "Health: Blue's army 649 on medium 3 marches on Red's capital 49 steps away, goes hungry, refills at home and sets out again from turn 359 to 699. Main shows it too.",
+   "repro": "sansfiat run --seed 3 --size medium --turns 700 --save /tmp/m3.json --no-events; sansfiat inspect /tmp/m3.json '#649' --turn 360 (and 560, 600, 699): 'marches on Red's capital at (9, -18): it outweighs it', 'marching to (9, -18), 49 steps away'"
+  },
+  {
+   "title": "Page shows the release cue only in a tooltip, and contradicts the record a turn later",
+   "class": "fix",
+   "body": "D7 and page.md Decided 7: the clan panel's Civ reads 'None (unaligned)'; 'one more turn here makes it yours' is only the tooltip. The next turn the tooltip says 'Unaligned: no army of a civ has won it on its home, and no market has joined it' while freed is {by Red, from Gold}.",
+   "repro": "node relay/specs/547/qa/page.mjs engine/www/pkg F 187, with F the feature game's log (relay/specs/547/qa/feature-small-2.json) cut at 313 and at 314 end turns"
+  },
+  {
+   "title": "Text view says a freed clan is 'lost to' the freer",
+   "class": "fix",
+   "body": "cli/src/view.rs: 'freed this turn: clan 187 ... by Gold from Red: lost to Gold' while the clan is unaligned, not Gold's (page.md Decided 7: the freer needs one more turn); a release between rivals reads 'watched: Gold freed it' to a leading player.",
+   "repro": "relay/specs/547/qa/feature-small-2.json, the view at turn 354 (cut the log at 354 end turns and run 'view')"
+  },
+  {
+   "title": "Clan panel's 'whose' line is wrong for most clans",
+   "class": "fix",
+   "body": "www/panels.js whose(): a founding clan reads 'joined the civ by an army or at its market'; the 'Won by X's army' branch never fires because a join clears freed; a designated clan passed on reads 'founded with it'. page.md Decided 7 and 2 (the feed and panel say what brought a clan).",
+   "repro": "node relay/specs/547/qa/page.mjs engine/www/pkg relay/specs/547/qa/feature-small-2.json 98 (a clan Red had from founding): tip 'Red’s: it joined the civ by an army or at its market'"
+  },
+  {
+   "title": "Freed clans merge away before they can be won or lean",
+   "class": "ask",
+   "body": "6 of 7 freed clans on watched small 2 merge into another clan within 1-3 turns, so D4's freed clan leaning and the second turn end are seldom reached on real maps.",
+   "repro": "sansfiat run --seed 2 --size small --turns 500 --save /tmp/w2.json --no-events; sansfiat replay /tmp/w2.json --events-json: clanFreed at 384 clan 605, clanMerged at 386 into 120"
+  }
+ ],
+ "decisions": [],
+ "ideas": [],
+ "took": []
+}

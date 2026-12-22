@@ -8,23 +8,54 @@ plan next, and the crew makes the steps from `steps.json` as spec-review leaves 
   names the shape and why, says what you settled, what you left unsettled and which step
   holds it, and lists the decisions you made that the piece left open. A design line that
   can't or shouldn't be built as written is a decision that starts "Design says …".
+- `checks.md`: the piece's Goal, Acceptance criteria and every Decided line, each with the
+  check that proves it (below).
 - A brief for each build step, `build-1.md` …. A build gets its brief, the code and the
-  earlier steps' results, and nothing else, so its brief carries what it needs. A brief names
-  a file under `relay/specs/<piece>/` for any tables, maps and sweeps it produces. The review
-  reads the piece and the design itself, so it has no brief.
+  earlier steps' results, and nothing else, so its brief carries what it needs, the lines of
+  `checks.md` it owns among them, word for word. A brief names a file under
+  `relay/specs/<piece>/` for any tables, maps and readings it produces. The review reads the
+  piece and the design itself, so it has no brief.
 - `steps.json`: the build steps, then the review.
 
 ## What proves the piece
 
-The piece's question is asked in the scores (`docs/process.md`, Scores), with a control.
-`spec.md` says how each is measured and what the control is. A proof is a run on the retro
-maps against that control, read in the scores; a test on a built map shows a rule works, not
-that the piece did. Every unsettled item's proof has a real-map run, and so does any step
-whose rule the player meets. Every new button or order the player meets is pressed once in a
-script that checks its effect on the world, and the review runs it.
+A piece is proved on the page: the change works there, as a player meets it. A stage test, a
+reading on the retro maps and the sweep support that proof; none stands in for it.
 
-What the review must play or measure goes here too: the review reads the spec, not
-`steps.json`.
+The owner's lines are the piece: its Goal, its Acceptance criteria and every Decided line. Copy
+each into `checks.md` word for word, one heading a line keyed as QA and the review key it:
+`Goal`, then `AC1` … in the Acceptance criteria's order, then `D1` … in the Decided lines'
+order. Under each write:
+
+- **Step:** the step that makes it hold.
+- **Page:** what a script on the page does and sees that shows the line works
+  (`www/play/live.mjs` or `www/play.mjs`, on a retro map, at the turn it bites): the clicks or
+  orders, then what the map, the panel, the feed or `game.inspect` shows.
+- **Support:** what else shows it holds beyond that moment: a stage test, a reading on the map
+  where it bites (a count over turns, the AI's reasons sampled, the events that show the act),
+  the text view.
+- **Met:** what the page shows when the line is met, and what it shows when it isn't.
+
+A line with nothing on the page of its own, such as a rule of the world or what the AI does, is
+still seen there: the map and the feed show the clan change hands, the army march where the AI
+sends it. Its support carries the weight of "as often as the line implies".
+
+A step may add to a line's check, never reword the line or narrow it. A line that asks for a
+behaviour ("the AI takes clans", "the player can see …") is not met by one instance on a built
+map: watch it on the map where it should happen. Every new button or order the player meets is
+pressed once in a page script that checks its effect on the world, and the review runs it.
+
+A check is aimed at its line and takes minutes: one game on the map where the line bites, read
+at the turns that show it, beside a control on the same map and seed. A stage test shows a rule
+works, not that the piece did.
+
+`sansfiat sweep --judge` is supporting evidence of health: the pre-game ends, nothing panics,
+the digests hold. Only an assistant step runs it (A step's runs, below), and the review may
+run it once. A sweep's totals never stand in for a line's check, since a total moves for many
+reasons, and a line no check can meet is a blocker, not a number to read around.
+
+What the review must play or measure goes in `checks.md` and the spec: the review reads them,
+not `steps.json`.
 
 ## Settle what you can
 
@@ -39,8 +70,9 @@ cut any steps. It comes in two kinds:
   give it to a build. Its brief says what it delivers, the proof, and what other steps rely
   on from it, and leaves the method and the starting numbers to the build.
 
-Running settles some of it now. A sweep or play script that takes minutes is cheaper here
-than in a build: run it, and settle the number or drop the fallback. Measure on `main` with the
+Running settles some of it now. A play script or one game on the map where the rule bites
+takes minutes, and is cheaper here than in a build: run it, and settle the number or drop the
+fallback. Measure on `main` with the
 piece's earlier settled steps applied where a later step relies on the number.
 
 What you leave unsettled is what a step's **Open** score measures.
@@ -178,11 +210,17 @@ Your prompt lists the milestone's open ideas, and `relay/specs/` holds the last 
 `notes.md`. Take into this piece each one that is obvious to do within its goal, and name the
 ideas you took under `took` in `result.json`. Leave the rest.
 
-## A test's time
+## A step's runs
 
-A test a build adds runs in seconds. A proof that needs a whole game on a retro map is a sweep
-or a play script whose numbers go in a file, run once by the step that needs them, not a test
-every later session and every CI run pays for.
+A test a build adds runs in seconds. A check that needs a game on a retro map is a play
+script or a short `sansfiat` run whose readings go in a file, run once by the step that owns
+the line, not a test every later session and every CI run pays for.
+
+The `canvas`, `clay` and `glaze` steps hold the hard work and none of the tedium: their briefs
+ask for no long runs and no sweep. Long runs, such as games across the retro maps, readings
+over many turns or a sweep, are the assistant steps' job: a `ford`, `easel` or `kiln` by the
+ladder, which may hold as many as the piece needs, each named in its brief with its file. Where
+a canvas, clay or glaze needs a reading, an assistant step before or after it takes it.
 
 ## steps.json
 
@@ -203,5 +241,5 @@ Models are `haiku`, `sonnet` and `opus`; efforts are `low`, `medium` and `high`.
 needs Codex, such as one that generates images, names a Codex model (`sol`, `astra`, `terra`,
 `luna`) with `"hold": "only"`; a step may also carry `"hold": "prefer"` or `"any"`.
 
-A piece that asks a question answers it and no more, and its review writes the answer and
-the evidence into the PR description.
+A piece delivers its goal and acceptance criteria and no more, and its review writes the
+evidence into the PR description.

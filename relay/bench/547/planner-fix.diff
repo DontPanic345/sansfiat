@@ -1,0 +1,51 @@
+diff --git a/engine/core/src/units/ai.rs b/engine/core/src/units/ai.rs
+index c2f1ae5..d894317 100644
+--- a/engine/core/src/units/ai.rs
++++ b/engine/core/src/units/ai.rs
+@@ -489,7 +489,7 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
+         .filter(|o| o.id != civ)
+         .filter_map(|o| {
+             let p = path_cached(w, paths, here, o.capital)?;
+-            (party || turns(w, &p, here, 0.0) <= PLAN.march || here == o.capital).then_some((p.len(), o.id, o.capital))
++            (turns(w, &p, here, 0.0) <= PLAN.march || here == o.capital).then_some((p.len(), o.id, o.capital))
+         })
+         .filter(|&(_, o, _)| outweighs(w, id, o))
+         .min()
+@@ -498,18 +498,6 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
+         let name = settle::store_name(w, civ, home);
+         go(w, give, home, format!("fills its pack at {name} before it sets out"));
+     };
+-    if let Some((rival, t)) = prize {
+-        if !packed && home_ground && dest != Some(t) {
+-            return fill(w, give);
+-        }
+-        let name = w.civs[&rival].name.clone();
+-        return go(w, give, t, format!("marches on {name}'s capital at {}: it outweighs it", w.at(t)));
+-    }
+-    let on_capital = civs::alive(w).any(|o| o.id != civ && (o.capital == here || Some(o.capital) == dest));
+-    if on_capital {
+-        return go(w, give, home, "it no longer outweighs the capital: it pulls back".to_string());
+-    }
+-
+     // 3b. Win a clan: march to the best home and stand there through the turn ends that win it.
+     if let Some(g) = super::ai_clans::take(w, civ, id, strength, party) {
+         if here == g.home {
+@@ -523,6 +511,18 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
+         return go(w, give, g.home, format!("marches to win the clans at {} ({:.0} people)", w.at(g.home), g.people));
+     }
+ 
++    if let Some((rival, t)) = prize {
++        if !packed && home_ground && dest != Some(t) {
++            return fill(w, give);
++        }
++        let name = w.civs[&rival].name.clone();
++        return go(w, give, t, format!("marches on {name}'s capital at {}: it outweighs it", w.at(t)));
++    }
++    let on_capital = civs::alive(w).any(|o| o.id != civ && (o.capital == here || Some(o.capital) == dest));
++    if on_capital {
++        return go(w, give, home, "it no longer outweighs the capital: it pulls back".to_string());
++    }
++
+     // 4. Hurt the nearest rival.
+     if people + EPS >= PLAN.raid {
+         let abroad: Vec<u32> = w

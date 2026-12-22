@@ -1,0 +1,11 @@
+== loaded: turn 325, player 453
+view clan: civ null freed {"by":453,"from":455,"turn":324} home 231
+panel Civ: None (unaligned) | tip: Freed by Red’s army from Gold this turn: one more turn here makes it yours
+panel why: 324 freed from Gold by Red's army at (-6, 6) / 324 starving 3 turns but no site within 4 steps is better / 321 divided at 8 people (it splits at 8); clan 615 took the far 2 tiles
+game.inspect: civ null landCiv null freed {"by":453,"from":455,"turn":324} freshRelease true
+CLI inspect:  civ null landCiv null freed {"by":453,"from":455,"turn":324} freshRelease true
+== after end 1: turn 326, player 453
+view clan: civ null freed {"by":453,"from":455,"turn":324} home 227
+panel Civ: None (unaligned) | tip: Unaligned: no army of a civ has won it on its home, and no market has joined it
+panel why: 325 stopped going to its festival: the walk is not worth it by 4.0 (worth -6.7) / 325 left (-6, 6) for (-6, 2) after starving 4 turns: worth 1.3 there against 0.1 / 324 freed from Gold by Red's army at (-6, 6)
+game.inspect: civ null landCiv null freed {"by":453,"from":455,"turn":324} freshRelease false

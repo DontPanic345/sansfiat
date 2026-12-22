@@ -1,0 +1,23 @@
+turn 281 (+0): civ 453 21.5%, civ 454 21.2%, civ 455 8.4%; leader civ 453
+turn 291 (+10): civ 453 31.0%, civ 454 0.0%, civ 455 10.0%; leader civ 453
+turn 301 (+20): civ 453 33.5%, civ 454 0.0%, civ 455 12.1%; leader civ 453
+turn 311 (+30): civ 453 35.5%, civ 454 0.0%, civ 455 13.2%; leader civ 453
+turn 321 (+40): civ 453 37.9%, civ 454 0.0%, civ 455 11.8%; leader civ 453
+turn 331 (+50): civ 453 40.6%, civ 454 0.0%, civ 455 11.8%; leader civ 453
+turn 341 (+60): civ 453 41.7%, civ 454 0.0%, civ 455 12.0%; leader civ 453
+turn 351 (+70): civ 453 42.6%, civ 454 0.0%, civ 455 11.2%; leader civ 453
+turn 361 (+80): civ 453 43.9%, civ 454 0.0%, civ 455 11.6%; leader civ 453
+turn 371 (+90): civ 453 45.1%, civ 454 0.0%, civ 455 12.5%; leader civ 453
+turn 381 (+100): civ 453 44.5%, civ 454 0.0%, civ 455 13.0%; leader civ 453
+led civ 453: Standing at +100 44.5% (rank 1) in the game, 30.8% (rank 1) with every civ on the AI, 30.3% (rank 1) idle led civ
+end (game / control / idle): goes on +100 rank 1 / goes on +100 rank 1 / goes on +100 rank 1
+land (game / control): 43 / 61 tiles claimed
+doubt (game / control): lead changes 0 / 2, spread +100 0.445 / 0.252, swings 1 / 2
+motion (game / control): clans changed 79 / 10, people 433.8 / 42.6, land tiles 81 / 73, clans left 2 / 1, claimed tiles taken 3 / 8
+fight (game / control): people fallen 3.94 / 0.00, tiles taken 0 / 0, armies surrendered 2 / 0
+fight by civ (game): 453: fallen 1.56 taken 0 surrendered 2; 454: fallen 0.88 taken 0 surrendered 0; 455: fallen 1.50 taken 0 surrendered 0
+fields (game / control): farming share at +200 - / -, field tiles at +200 - / -, store turns at a pack 76 / 98 of 100
+trade (game): army-turns fed at a foreign market 3 (food 3.6 of 10.2 needed), at its own 0, unit-turns trading 3; trades 14443, largest count share at +200 obsidian 0.0%, by worth obsidian 0.0%
+settling, led civ (game / control): settled at +100 10/63 clans (92/443 people) / 3/36 clans (45/311 people), at +200 - / -, settles 6 / 2, back to gathering 1 / 0; towns at +200 0 / 0, capital towns 0 / 0
+player orders: 67 (move 48, raise 19), 67.00 per 100 turns; turns with none 68 of 100, longest run 6
+player lines: 0 refused, 110 noted

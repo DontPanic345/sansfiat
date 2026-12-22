@@ -9,7 +9,7 @@ use engine::data::END;
 use engine::events::EventKind;
 use engine::judge::{rank_changes, rank_of};
 use engine::script::{Auto, Reach};
-use engine::{rng, Action, Config, Phase, Why};
+use engine::{Action, Config, Phase, Why};
 use serde::Serialize;
 
 use crate::retro::to_pick;
@@ -135,9 +135,7 @@ fn lead_changes(standing: &[std::collections::BTreeMap<u32, f64>]) -> u32 {
 fn led_run(config: Config, led: u32, player: Player, draws: u32) -> LedRun {
     let mut w = to_pick(config);
     w.act(Action::ChooseCiv { civ: Some(led) }).expect("a civ can be led at the pick");
-    for _ in 0..draws {
-        rng::rand(&mut w.rng);
-    }
+    w.roll(draws);
     let backstop = END.limit.iter().map(|l| l.1).max().unwrap_or(0) + 10;
     let mut turns = 0;
     let mut reach = Reach::default();
