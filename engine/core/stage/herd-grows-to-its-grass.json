@@ -1,0 +1,255 @@
+{
+  "name": "herd-grows-to-its-grass",
+  "claim": "A civ's clan on grass with a herd keeps no fields, though there is floodplain in its land: its herd breeds turn by turn toward what its days and grass carry, and the clan eats what grows past half of that.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    " ~ . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "~ . . . ~ ~ ~ ~ z . . ~ ~ ~ ~",
+    " ~ . . ~ ~ ~ ~ ~ ~ . ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . . . . . . . . .",
+    ". . A . . . . . c a b . . . .",
+    " . . . . . . . . . d . . . .",
+    "  . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    }
+  ],
+  "people": 6,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "a"
+      },
+      "good": 0,
+      "amount": 1.5
+    },
+    {
+      "at": {
+        "mark": "a"
+      },
+      "good": 2,
+      "amount": 1.5
+    },
+    {
+      "at": {
+        "mark": "a"
+      },
+      "good": 3,
+      "amount": 1.5
+    },
+    {
+      "at": {
+        "mark": "b"
+      },
+      "good": 0,
+      "amount": 1.5
+    },
+    {
+      "at": {
+        "mark": "b"
+      },
+      "good": 2,
+      "amount": 1.5
+    },
+    {
+      "at": {
+        "mark": "b"
+      },
+      "good": 3,
+      "amount": 1.5
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 0,
+      "amount": 1.5
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 2,
+      "amount": 1.5
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 3,
+      "amount": 1.5
+    },
+    {
+      "at": {
+        "mark": "d"
+      },
+      "good": 0,
+      "amount": 1.5
+    },
+    {
+      "at": {
+        "mark": "d"
+      },
+      "good": 2,
+      "amount": 1.5
+    },
+    {
+      "at": {
+        "mark": "d"
+      },
+      "good": 3,
+      "amount": 1.5
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 30
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 30
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 30
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 30
+    }
+  ],
+  "clans": [
+    {
+      "home": {
+        "mark": "a"
+      },
+      "tiles": [
+        {
+          "mark": "a"
+        },
+        {
+          "mark": "b"
+        },
+        {
+          "mark": "c"
+        },
+        {
+          "mark": "d"
+        }
+      ],
+      "people": 3,
+      "civ": 0,
+      "herds": 0.5
+    }
+  ],
+  "turns": 22,
+  "holds": [
+    {
+      "every": {
+        "any": [
+          {
+            "clan": {
+              "herdRose": {
+                "at": {
+                  "mark": "a"
+                }
+              }
+            }
+          },
+          {
+            "clan": {
+              "animals": {
+                "at": {
+                  "mark": "a"
+                },
+                "gt": 25
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "every": {
+        "clan": {
+          "animals": {
+            "at": {
+              "mark": "a"
+            },
+            "lt": 50.5
+          }
+        }
+      }
+    },
+    {
+      "every": {
+        "clan": {
+          "fields": {
+            "at": {
+              "mark": "a"
+            },
+            "eq": 0
+          }
+        }
+      }
+    },
+    {
+      "end": {
+        "clan": {
+          "animals": {
+            "at": {
+              "mark": "a"
+            },
+            "gt": 25
+          }
+        }
+      }
+    }
+  ],
+  "tame": [
+    {
+      "at": {
+        "mark": "c"
+      },
+      "tame": 1000
+    }
+  ]
+}

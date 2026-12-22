@@ -20,7 +20,7 @@ fn basket(food: f64, salt: f64, obsidian: f64) -> Basket {
 
 #[test]
 fn every_good_has_a_use_and_only_food_is_eaten() {
-    assert_eq!(GOODS, ["game", "grain", "fruit", "fish", "shellfish", "salt", "obsidian"]);
+    assert_eq!(GOODS, ["game", "grain", "fruit", "fish", "shellfish", "animals", "salt", "obsidian"]);
     for g in &GOOD {
         assert_eq!(g.eaten, g.uses == Use::Food, "{}", g.name);
     }
@@ -139,7 +139,17 @@ fn obsidian_tools_a_clans_gathering_and_wears_out() {
         let c = &w.clans[&id];
         // Sixty people who walk a route of most of their days: short of their target, so labour sets the take.
         let routes = [engine::actors::Route { to: at(1, 0), path: vec![at(1, 0)], cost: 180.0 * DAY }];
-        let r = engine::reap::reap(&w, id, 60.0, store, &routes, &c.territory, &yearly, 0.0, &gathers);
+        let r = engine::reap::reap(
+            &w,
+            id,
+            60.0,
+            store,
+            &routes,
+            &c.territory,
+            &yearly,
+            engine::reap::Split::default(),
+            &gathers,
+        );
         total(&r.food())
     };
     let bare = food(&[0.0; N]);

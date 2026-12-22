@@ -43,6 +43,8 @@ const NAMES = [
   'line-finds-another-store',
   'army-wins-a-clan',
   'nobody-wins-a-shared-home',
+  'herd-grows-to-its-grass',
+  'herder-holds-wide-land',
 ];
 const TEST = 'ring-starves-an-army';
 // The ring's surrender hold: by turn 9.
@@ -53,7 +55,7 @@ try {
   // Start's Tests button opens the list.
   await page.button('Tests');
   await page.until("document.body.dataset.screen === 'tests'");
-  need((await page.eval('game.tests().map((t) => t.name)')).join() === NAMES.join(), 'the list holds the eleven tests in order');
+  need((await page.eval('game.tests().map((t) => t.name)')).join() === NAMES.join(), 'the list holds every test in order');
 
   // ?tests&pace: the list, and the pace a played turn takes (20 ms, so a whole test plays in seconds).
   await page.goto('?tests&pace=20');

@@ -13,6 +13,7 @@ pub enum EventKind {
     ClanStarving,
     ClanMoved,
     ClanFarming,
+    ClanHerding,
     ClanSettled,
     ClanGathers,
     ClanMerged,
@@ -132,6 +133,7 @@ impl Event {
             EventKind::ClanMerged => format!("Clan {clan} merges into clan {}", self.other.unwrap_or(0)),
             EventKind::ClanMoved => format!("Clan {clan} moves on to {at}"),
             EventKind::ClanFarming => format!("Clan {clan} takes up fields at {at}"),
+            EventKind::ClanHerding => format!("Clan {clan} takes up herding at {at}"),
             EventKind::ClanSettled => format!(
                 "Clan {clan} settles at {at}: a fifth or more of its days on fields for {} turns",
                 self.amount.unwrap_or(0.0) as u32

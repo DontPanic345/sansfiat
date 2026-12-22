@@ -13,12 +13,13 @@ use crate::data::*;
 use crate::dividing;
 use crate::events::{Event, EventKind};
 use crate::fields;
+use crate::herds;
 use crate::homes;
 use crate::land::{neighbours, passable};
 use crate::lots::Lots;
 use crate::map::{self, Country};
 use crate::market::Basket;
-use crate::reap;
+use crate::reap::{self, Split};
 use crate::rng::{rand, rand_index};
 use crate::world::World;
 
@@ -75,6 +76,13 @@ pub struct Clan {
     /// reads it next turn, to leave the other clans their share of the ground.
     #[serde(default)]
     pub sown: Vec<(usize, f64)>,
+    /// The most of its days left after its routes that go to its herd (`herds.rs`); above 0 the animals in
+    /// its store are its breeding stock. A daughter starts at her mother's, and a clan that moves on keeps it.
+    #[serde(default)]
+    pub herds: f64,
+    /// The animals its herd's land carried at the last harvest: derived, not saved.
+    #[serde(skip)]
+    pub carry: f64,
     /// Whether it has settled (`settling.rs`): its growth reads it (`growth`).
     #[serde(default, skip_serializing_if = "crate::towns::is_false")]
     pub settled: bool,
@@ -89,6 +97,25 @@ pub struct Clan {
     pub born: f64,
     #[serde(skip)]
     pub crowded: f64,
+}
+
+impl Clan {
+    /// Its breeding stock: the animals in its store while it has a herding share, else none.
+    pub fn stock(&self) -> f64 {
+        if self.herds > 0.0 {
+            self.actor.store[ANIMALS]
+        } else {
+            0.0
+        }
+    }
+
+    /// Its store without its breeding stock: what every food sum reads, so the herd is never spent,
+    /// taken to a festival or levied.
+    pub fn larder(&self) -> Basket {
+        let mut b = self.actor.store;
+        b[ANIMALS] -= self.stock();
+        b
+    }
 }
 
 impl Deref for Clan {
@@ -169,6 +196,8 @@ pub fn new_clan(id: u32, home: usize, people: f64) -> Clan {
         parent: None,
         fields: 0.0,
         sown: Vec::new(),
+        herds: 0.0,
+        carry: 0.0,
         settled: false,
         settle_run: 0,
         nursing: 0.0,
@@ -209,7 +238,7 @@ pub fn harvest(w: &mut World) {
             reap::Reaped::empty(walks.tiles.len())
         } else {
             let gathers: Vec<bool> = walks.tiles.iter().map(|&t| homes::gathers(w, id, t)).collect();
-            reap::reap(w, id, c.people, &c.store, &c.routes, &walks.tiles, &yearly, c.fields, &gathers)
+            reap::reap(w, id, c.people, &c.larder(), &c.routes, &walks.tiles, &yearly, Split::actual(c), &gathers)
         };
         reaps.push((id, walks, yearly, reaped));
     }
@@ -259,7 +288,9 @@ pub fn harvest(w: &mut World) {
         c.walk = yearly.iter().sum();
         c.harvest = food;
         actors::wear_tools(&mut c.actor.store, people);
-        c.basket = std::array::from_fn(|f| c.store[f] + food[f] + reaped.dug[f]);
+        let (larder, herd) = (c.larder(), c.stock());
+        c.carry = reaped.carry;
+        c.basket = std::array::from_fn(|f| larder[f] + food[f] + reaped.dug[f]);
         if exchange {
             // Each source's dig arrives in the clan's one place for its wares.
             let mut held = c.store;
@@ -269,6 +300,8 @@ pub fn harvest(w: &mut World) {
             }
         }
         c.store = [0.0; N];
+        // The herd stays behind, bred and less what the harvest took.
+        c.store[ANIMALS] = (herd + reaped.change - reaped.herd).max(0.0);
         c.sown = sown;
     }
     fields::index_sowers(w);
@@ -293,9 +326,14 @@ pub fn eat(w: &mut World) {
     for c in w.clans.values_mut() {
         let was_starving = c.starving;
         let need = c.people;
+        // The herd waits out the meal; only a clan left short eats into it.
+        let herd = c.store[ANIMALS];
         c.store = c.basket;
-        let got = c.eat_by_diet(need);
+        let mut got = c.eat_by_diet(need);
+        let lean = herds::lean(herd, CLAN.stable_at * need - got);
+        got += lean;
         c.spoil();
+        c.store[ANIMALS] += herd - lean;
         c.fed_ratio = if need > 0.0 { got / need } else { 1.0 };
         c.fed = c.fed_ratio >= 0.999;
         c.starving = c.fed_ratio < CLAN.stable_at;
@@ -438,13 +476,13 @@ pub fn pick_site(w: &mut World, scored: &[(usize, f64)], min: f64) -> Option<usi
 /// the site.
 fn move_on(w: &mut World, c: &Clan, now: f64) -> bool {
     let min = now + CLAN.move_margin;
-    let posted = crate::settle::draw(w, c.civ, c.id, c.home, c.people, &c.store, min.max(SETTLE.fed));
+    let posted = crate::settle::draw(w, c.civ, c.id, c.home, c.people, &c.larder(), min.max(SETTLE.fed));
     let (site, worth) = match posted {
         Some(found) => found,
         None => {
             let scored: Vec<(usize, f64)> = sites(w, c, CLAN.move_range)
                 .into_iter()
-                .map(|s| (s, reap::site_value(w, c.id, s, c.people, &c.store)))
+                .map(|s| (s, reap::site_value(w, c.id, s, c.people, &c.larder())))
                 .collect();
             let Some(site) = pick_site(w, &scored, min) else { return false };
             (site, scored.iter().find(|s| s.0 == site).map_or(0.0, |s| s.1))
@@ -491,7 +529,7 @@ pub fn adjust(w: &mut World) {
             c.home,
             &c.territory,
             !reap::at_target(w, &c, &c.territory),
-            CLAN.territory_radius,
+            herds::radius(&c),
             CLAN.land_margin,
             |t| reap::value(w, &c, t),
         );
@@ -505,11 +543,11 @@ pub fn adjust(w: &mut World) {
         let (home, territory) = if let Some(s) = chosen {
             (s.home, s.territory)
         } else if pinned {
-            (c.home, actors::trim(w, c.home, &changed, CLAN.territory_radius))
+            (c.home, actors::trim(w, c.home, &changed, herds::radius(&c)))
         } else if let Some(target) = toward {
-            actors::step_toward(w, c.home, target, &changed, CLAN.territory_radius)
+            actors::step_toward(w, c.home, target, &changed, herds::radius(&c))
         } else {
-            actors::recentre(w, c.home, &changed, CLAN.territory_radius)
+            actors::recentre(w, c.home, &changed, herds::radius(&c))
         };
         let dropped = c.territory.iter().filter(|t| !territory.contains(t)).count();
         if dropped > 0 {
@@ -526,5 +564,6 @@ pub fn adjust(w: &mut World) {
         m.home = home;
         m.territory = territory;
         fields::notch(w, id);
+        herds::notch(w, id);
     }
 }

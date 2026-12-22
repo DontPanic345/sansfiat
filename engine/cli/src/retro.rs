@@ -82,6 +82,7 @@ pub(crate) fn after_run(
         fight: true,
         limit: None,
         fields: true,
+        herds: true,
         towns: true,
         signposts: true,
         goods: true,

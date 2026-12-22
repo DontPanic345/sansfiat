@@ -139,7 +139,8 @@ pub fn load(m: &Market, basket: &Basket, people: f64, walk: f64, unit: f64) -> L
 /// What `clan` would bring to market `market` over a path costing `cost` (`land::path`'s, one way), from
 /// what it expects to have: its store and last turn's harvest.
 pub fn load_to(w: &World, clan: &Clan, market: u32, cost: f64) -> Load {
-    let b: Basket = std::array::from_fn(|f| clan.store[f] + clan.harvest[f]);
+    let larder = clan.larder();
+    let b: Basket = std::array::from_fn(|f| larder[f] + clan.harvest[f]);
     load(&w.markets[&market], &b, clan.people, walk_cost(cost, 1.0), clan.carry(Carrier::Clan).load)
 }
 
@@ -188,7 +189,7 @@ pub fn worths(w: &World, clan: &Clan) -> Vec<(u32, f64, f64)> {
 
 /// `worths`, read from the festivals in reach of the clan's home (`festival_costs`).
 fn worths_from(w: &World, clan: &Clan, festivals: &[Festival]) -> Vec<(u32, f64, f64)> {
-    let surplus = total(&clan.store) >= MARKET.surplus_at * clan.people;
+    let surplus = total(&clan.larder()) >= MARKET.surplus_at * clan.people;
     // A civ clan is drawn to its capital's market, and to its civ's settlements'.
     let capital = clan.civ.and_then(|c| w.civs.get(&c)).map(|c| c.market);
     let of_settlement =

@@ -16,7 +16,7 @@ use engine::map::index;
 use engine::markets::form_and_fade;
 use engine::markets::{by_market, festival_costs, go, in_reach, load_to, raise, route};
 use engine::reach::Scratch;
-use engine::reap::{reap, walks, Reaped};
+use engine::reap::{reap, walks, Reaped, Split};
 use engine::stage::Stage;
 use engine::towns::towns;
 use engine::World;
@@ -68,7 +68,7 @@ fn gathered(w: &World, id: u32) -> Reaped {
     let c = &w.clans[&id];
     let (_, yearly) = walks(w, c.home, &c.territory);
     let gathers: Vec<bool> = c.territory.iter().map(|&t| homes::gathers(w, id, t)).collect();
-    reap(w, id, c.people, &c.store, &c.routes, &c.territory, &yearly, 0.0, &gathers)
+    reap(w, id, c.people, &c.store, &c.routes, &c.territory, &yearly, Split::default(), &gathers)
 }
 
 /// The days clan `id` would sow on `tile` this turn with its own split, before the shared step.
@@ -76,7 +76,7 @@ fn asked(w: &World, id: u32, tile: usize) -> f64 {
     let c = &w.clans[&id];
     let (_, yearly) = walks(w, c.home, &c.territory);
     let gathers = vec![true; c.territory.len()];
-    let reaped = reap(w, id, c.people, &c.store, &c.routes, &c.territory, &yearly, c.fields, &gathers);
+    let reaped = reap(w, id, c.people, &c.store, &c.routes, &c.territory, &yearly, Split::planned(c), &gathers);
     let k = c.territory.iter().position(|&t| t == tile).unwrap();
     reaped.days[k]
 }
@@ -385,6 +385,8 @@ fn farmer_by_festival(people: f64, carried: f64) -> (World, u32, usize, usize) {
     let id = clan(&mut w, home, &[home, west, north], people);
     for t in [home, west, north] {
         w.tiles[t].stock = [500.0; engine::data::N];
+        // Animals are no wild food.
+        w.tiles[t].stock[engine::data::ANIMALS] = 0.0;
     }
     let c = w.clans.get_mut(&id).unwrap();
     c.fields = FIELD.farmer;
