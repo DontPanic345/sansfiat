@@ -196,7 +196,10 @@ fn the_view_at_the_pick_lists_the_claim_and_its_new_legal_orders() {
     assert!(made.contains("nobody stands on it:"), "{made}");
     assert!(made.lines().any(|l| l.starts_with("clans: ") && l.contains("with their home on your land")), "{made}");
     assert!(made.contains(r#"  {"type":"claim","tiles":"#), "{made}");
-    assert!(made.lines().count() < 90, "{} lines", made.lines().count());
+    // Two views, before the raise and after it, each within a view's 90 lines.
+    let after = made.lines().skip(1).position(|l| l.starts_with("turn ")).expect("a second view") + 1;
+    let lines = after.max(made.lines().count() - after);
+    assert!(lines < 90, "a view of {lines} lines");
     let map = sansfiat(&["play", "--game", &game], "map\n");
     assert!(map.contains("L your land"), "{map}");
     assert!(map.lines().any(|l| l.contains(" L ") || l.contains(" L\n") || l.ends_with(" L")), "{map}");
