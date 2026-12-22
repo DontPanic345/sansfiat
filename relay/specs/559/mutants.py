@@ -7,7 +7,8 @@
                                          per test binary: what it catches, and what it alone catches;
                                          --drop sets binaries aside, --gone every test ENGINE no longer has
 
-Records name a mutant, its outcome and every nextest binary/test that failed on it.
+Records name a mutant, its outcome, every nextest binary/test that failed on it, and how many tests its
+nextest summary covered (run plus skipped; the whole inventory when the run was not filtered).
 Only cli/tests/save.rs compares against fixed digest literals.
 """
 import collections, glob, gzip, json, os, re, subprocess, sys
@@ -18,11 +19,17 @@ PINS = {"sansfiat::save"}
 def path(label):
     return os.path.join(HERE, "mutants", label + ".jsonl")
 
+def own_records(label):
+    """LABEL.jsonl alone: what this job has measured. A worker starts it empty."""
+    if not os.path.exists(path(label)):
+        return []
+    with open(path(label)) as f:
+        return [json.loads(l) for l in f if l.strip()]
+
 def records(label):
     """LABEL.jsonl, and every collected mutants/LABEL/*.jsonl.gz."""
-    files = [open(path(label))] if os.path.exists(path(label)) else []
-    files += [gzip.open(f, "rt") for f in sorted(glob.glob(os.path.join(HERE, "mutants", label, "*.jsonl.gz")))]
-    return [json.loads(l) for f in files for l in f if l.strip()]
+    files = [gzip.open(f, "rt") for f in sorted(glob.glob(os.path.join(HERE, "mutants", label, "*.jsonl.gz")))]
+    return own_records(label) + [json.loads(l) for f in files for l in f if l.strip()]
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 FAIL = re.compile(r"^\s*(?:FAIL|TIMEOUT|SIGSEGV|SIGABRT|SIGKILL|ABORT)\s+\[[^\]]*\]\s+(?:\(\s*\d+/\d+\)\s+)?(\S+)\s+(\S+)")
@@ -30,7 +37,7 @@ FAIL = re.compile(r"^\s*(?:FAIL|TIMEOUT|SIGSEGV|SIGABRT|SIGKILL|ABORT)\s+\[[^\]]
 def record(label, outdir):
     out = os.path.join(outdir, "mutants.out")
     data = json.load(open(os.path.join(out, "outcomes.json")))
-    done = {r["name"] for r in records(label)}
+    done = {r["name"] for r in own_records(label)}
     expected = os.path.join(outdir, "expected")
     selected = set(open(expected).read().splitlines()) if os.path.exists(expected) else None
     with open(path(label), "a") as f:
@@ -52,6 +59,7 @@ def record(label, outdir):
                     hit = FAIL.match(line)
                     if hit:
                         killers.add(hit.group(1) + " " + hit.group(2))
+            covered = None
             if o["summary"] in {"CaughtMutant", "MissedMutant"}:
                 summary = next((line for line in reversed(lines) if line.lstrip().startswith("Summary [")), "")
                 expected_failures = sum(int(n) for n in re.findall(r"(\d+) (?:failed|timed out)", summary))
@@ -59,10 +67,14 @@ def record(label, outdir):
                         or expected_failures != len(killers)
                         or bool(killers) != (o["summary"] == "CaughtMutant")):
                     sys.exit("Incomplete nextest result: " + log)
+                # The tests the summary ran, and the ones it skipped: the whole inventory when unfiltered.
+                ran = re.search(r"(\d+) tests? run", summary)
+                skipped = re.search(r"(\d+) skipped", summary)
+                covered = int(ran.group(1)) + (int(skipped.group(1)) if skipped else 0)
             done.add(m["name"])
             times = {p["phase"]: round(p["duration"], 1) for p in o.get("phase_results", [])}
             f.write(json.dumps({"name": m["name"], "file": m["file"], "outcome": o["summary"],
-                                "killers": sorted(killers), "build": times.get("Build"),
+                                "killers": sorted(killers), "covered": covered, "build": times.get("Build"),
                                 "test": times.get("Test")}) + "\n")
 
 def binary(test):
