@@ -75,3 +75,37 @@ On a scratch v38 build with the measured salt bound and the round-trip JSON read
 Restart from the pick between the two orders. This gives the existing win.mjs assertions a real encounter for each promise; the owner has given the refresh to this piece.
 
 The full unedited www/play/all.mjs on that scratch build ran 33 scripts in Chrome. Thirty-two passed, including game.mjs with its native replay. Only win.mjs failed. The old pick and capital, the win at +4, the defending camp and the clan panel no longer match. The two replacement encounters above ran separately from that suite.
+
+## The sweep, main beside the repair (build-2)
+
+`sansfiat sweep --judge` on the two commits, each in release, the same seven retro maps with every civ on the AI:
+
+- **Control**, main at `517050fc568b6cb6154479eb88afd60f7f29fb04` (save version 38), in a detached worktree. Run 06:40:41 to 06:46:51 UTC; the report's own timing 328.0 s.
+- **Repair**, the finished build-1, `37fbac7` (engine tree of `7e9559a`, the salt bound, version 39, and the repaired gift). Run 06:35:12 to 06:40:24 UTC; 269.1 s.
+
+Both: pre-games by centres 7 of 7, panics 0, digest mismatches 0. Each map's army run is played twice and its two digests agree.
+
+Each cell is main → repair. The sweep is supporting evidence, not proof (`docs/process.md`); the repair moves every map's pick, so every
+score moves with it.
+
+| Map | Seed | Pick | Top | Aligned | Lead changes | Spread +200 | Swings | People vs control | Camps kept | Starved | Lost | Digests differ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| small | 2 | 281 → 287 | 0.305 → 0.297 | 0.648 → 0.574 | 2 → 0 | 0.246 → 0.256 | 3 → 1 | 0.95 → 0.90 | 3/3 → 3/3 | 26 → 32 | 0 → 0 | 0 → 0 |
+| small | 3 | 179 → 205 | 0.181 → 0.090 | 0.270 → 0.239 | 0 → 1 | 0.181 → 0.025 | 0 → 2 | 0.94 → 0.95 | 3/3 → 2/3 | 2 → 18 | 0 → 1 | 0 → 0 |
+| small | 6 | 250 → 243 | 0.183 → 0.229 | 0.447 → 0.450 | 5 → 0 | 0.083 → 0.163 | 4 → 2 | 0.99 → 0.93 | 3/3 → 3/3 | 9 → 8 | 0 → 0 | 0 → 0 |
+| small | 9 | 249 → 239 | 0.150 → 0.274 | 0.302 → 0.423 | 0 → 0 | 0.075 → 0.234 | 6 → 3 | 0.95 → 1.00 | 3/3 → 2/3 | 3 → 62 | 0 → 3 | 0 → 0 |
+| medium | 8 | 280 → 277 | 0.117 → 0.145 | 0.224 → 0.276 | 0 → 0 | 0.080 → 0.081 | 0 → 1 | 0.97 → 0.97 | 2/3 → 3/3 | 43 → 53 | 1 → 0 | 0 → 0 |
+| medium | 9 | 294 → 308 | 0.116 → 0.198 | 0.212 → 0.427 | 1 → 0 | 0.077 → 0.109 | 0 → 3 | 1.00 → 0.94 | 3/3 → 3/3 | 1 → 1 | 0 → 0 | 0 → 0 |
+| large | 8 | 309 → 309 | 0.150 → 0.082 | 0.201 → 0.175 | 0 → 1 | 0.150 → 0.047 | 0 → 4 | 0.99 → 0.98 | 3/3 → 2/3 | 24 → 48 | 0 → 1 | 0 → 0 |
+
+The report's ending lines, control → repair, over the 21 games (seven maps, three runs each):
+
+- **Doubt**, the led civ's place changed in 13 → 8 of 21 games; lead changes 13 → 9 (idle 14 → 13).
+- **Ends**, before the limit 3 → 2 of 21; won 9 → 7 (idle 4 → 4).
+- **Leading**, standing at the end 0.1087 → 0.1159 against idle 0.0659 → 0.0844; gain +0.0428 → +0.0315; ahead of its idle self in 14 → 15 of 21.
+- **Reach**, place changed in 14 → 9 of 21; before the limit 3 → 1, fell 3 → 1, won 4 → 5; standing 0.0905 → 0.0986.
+- **Watched at Reach's end**, standing 0.1097 → 0.1194, first in 7 of 21 both.
+
+The repair changes the salt used on every map, so the stores and the picks move with it. The largest move in the table is
+`Starved` on small 9 (3 → 62) and large 8 (24 → 48); the review should read it against the repair's rule rather than take it as
+noise. Every map still has its digests agreeing and no panic.

@@ -151,3 +151,42 @@ A property replaces a promise, not a file. Most examples below hold a conservati
 - `leaning.rs` gift splits, `festivals.rs` `two_growing_clans_share_the_offer_by_room`, `civs.rs` `a_daughter_belongs_to_her_mothers_civ`: who gets it, which no book holds.
 - `orders.rs` `the_ais_orders_are_not_in_the_log`, `world_order_works_for_an_ai_civ…`: the properties give no AI order themselves.
 - `over.rs`: who wins and why. The properties check only that the limit ends the game and that orders stop.
+
+## The wide run, on all seven retro maps (build-2)
+
+```
+PROPERTY_CASES=200 cargo test -p engine --test properties -- --nocapture     # at 37fbac7
+```
+
+Run on the finished build-1: the engine is the tree of `7e9559a`, since `37fbac7` changes only `relay/specs/559/`. 200 cases on
+each of the seven `RETRO` maps (small 2, 3, 6 and 9; medium 8 and 9; large 8), and at least 200 staged games per property.
+Four cores; the test binary ran 2,034.86 s. **All five pass.** None failed, so no break needed a fix. A run fails when it stops meeting a case on its
+required list, so a pass means every required case was met; the counts below are totals over the seven maps.
+
+What the run met (its `--nocapture` counts):
+
+| Case | Times | Case | Times |
+|---|---:|---|---:|
+| a game to its end | 1,600 | a clan divides | 51,304 |
+| salt keeps a store | 14,132 | people raised | 9,570 |
+| food foraged or pillaged | 4,076 | a clan dies | 979 |
+| a capital falls | 481 | warriors starve | 161 |
+| an army surrenders | 27 | a stall left behind | 20 |
+| an army buys at two markets | 10 | a store over its cap | 14 |
+| a raise into an existing army, left open | 202 | turns watched, no store negative | 12,800 |
+
+The planted breaks in the table above were not rerun here: they were run on build-1 and stand.
+
+## The page, on the finished build-1
+
+Engine `37fbac7` (`./build-web.sh` first), the three page checks D1 names, from `engine/`:
+
+| Command | Reading | Exit |
+|---|---|---|
+| `node www/play/win.mjs` | clan 134 is Red's by turn 289, won by Red's army on its home; six turns on (turn 293), army 447 stands on clan 92's home 219, and its civ's army 451 with it; the clan stays its civ's (442) | 0, 18 checks |
+| `node www/play/game.mjs` | leads Red from turn 287, raises and moves, saves at turn 317: digest `38316125e9c06e86` | 0, 11 checks |
+| `native digest` of that save | `317 38316125e9c06e86`, the page's digest; `sansfiat judge` reads it | — |
+| `node www/check.mjs` | a fractional gift (29.609109433276842) loads to the bit and its save replays to the same digest (asserted at `check.mjs:494`) | 0 |
+
+`node www/check.mjs` and the two play scripts pass on this build. The wide run's properties are the proof of the
+rules; these are the page's.
