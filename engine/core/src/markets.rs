@@ -154,6 +154,22 @@ fn walker_load(w: &World, clan: &Clan) -> f64 {
     }
 }
 
+/// What a clan with a herd takes to its festival and what its animals carry of it, `(animals, food)`:
+/// the food of `load_to`'s share over the route it walks, the animals' part the share of a walker's
+/// load that is theirs. `None` without animals, a festival or food to take.
+pub fn beast_load(w: &World, clan: &Clan) -> Option<(f64, f64)> {
+    let (market, route) = (clan.market?, clan.routes.first()?);
+    let (unit, base) = (walker_load(w, clan), Carrier::Clan.base().load);
+    if !w.markets.contains_key(&market) || unit <= base {
+        return None;
+    }
+    let larder = clan.larder();
+    let b: Basket = std::array::from_fn(|f| larder[f] + clan.harvest[f]);
+    let share = load(&w.markets[&market], &b, clan.people, route.cost / clan.walkers.max(1.0), unit).share;
+    let food = share * (0..N).filter(|&g| GOOD[g].eaten).map(|g| b[g]).sum::<f64>();
+    (food > 0.0).then_some((food * (1.0 - base / unit), food))
+}
+
 /// A clan's festival route to `market` over `path` costing `cost` one way: its yearly cost is the walk
 /// times its walkers (`load_to`).
 pub fn route(w: &World, clan: &Clan, market: u32, path: Vec<usize>, cost: f64) -> (Route, f64) {

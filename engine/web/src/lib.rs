@@ -1,6 +1,6 @@
 use engine::data::{
-    ANIMALS, ARMS, CIV, FIELD, FIGHT, FIGHTERS, HERD, LEANING, NOTES, PREGAME, SETTLE, SETTLING, SIZES, TENDING, TRAIL,
-    UNIT,
+    ANIMALS, ARMS, CIV, FIELD, FIGHT, FIGHTERS, HERD, LEANING, NOTES, PACK, PREGAME, SETTLE, SETTLING, SIZES, TENDING,
+    TRAIL, UNIT,
 };
 use engine::inspect;
 use engine::map::Tile;
@@ -228,6 +228,12 @@ impl Sim {
                 let held: f64 = u.store.iter().sum();
                 row["tile"] = u.tile().into();
                 row["pack_cap"] = units::cap_of(u).into();
+                if u.camp().is_some() {
+                    row["beasts_max"] = (PACK.each * u.people).into();
+                    row["saves"] = engine::pack::saves(w, u.id).into();
+                    row["keeping"] = engine::pack::keeping(u.beasts).into();
+                    row["march"] = u.march().into();
+                }
                 row["food_turns"] = if need > 0.0 { held / need } else { 0.0 }.into();
                 row["line"] = units::line(w, u.id)
                     .map(|(path, cost, carry)| serde_json::json!({ "path": path, "cost": cost, "carry": carry }))
@@ -310,9 +316,12 @@ impl Sim {
                 row["fields"] = k.fields.into();
                 row["plots"] = serde_json::to_value(fields::plots(w, k)).unwrap();
                 row["herd"] = (k.herds > 0.0)
-                    .then(
-                        || serde_json::json!({ "animals": k.stock(), "carries": k.carry, "took": k.harvest[ANIMALS] }),
-                    )
+                    .then(|| {
+                        serde_json::json!({
+                            "animals": k.stock(), "carries": k.carry, "took": k.harvest[ANIMALS],
+                            "festival": markets::beast_load(w, k),
+                        })
+                    })
                     .into();
                 row["levied"] = w.levied.get(&k.id).copied().into();
                 row["land"] = engine::claim::tile_civ(w, k.home).into();
@@ -405,6 +414,14 @@ impl Sim {
     /// fallen one.
     pub fn ring(&self, civ: u32) -> String {
         let pairs: Vec<(usize, f64)> = units::ring(&self.world, civ).into_iter().collect();
+        serde_json::to_string(&pairs).unwrap()
+    }
+
+    /// A unit's ring, as `ring` gives a civ's, at its own stretch: what it eats against what its people
+    /// and animals carry (`units::ring_of`).
+    #[wasm_bindgen(js_name = ringOf)]
+    pub fn ring_of(&self, unit: u32) -> String {
+        let pairs: Vec<(usize, f64)> = units::ring_of(&self.world, unit).into_iter().collect();
         serde_json::to_string(&pairs).unwrap()
     }
 
@@ -561,7 +578,8 @@ pub fn rules() -> String {
         "gift_max": CIV.store_cap,
         "notes_shown": NOTES.shown,
         "save_version": engine::world::SAVE_VERSION,
-        "fighters": FIGHTERS.iter().map(|f| serde_json::json!({ "name": f.name, "attack": f.attack, "defence": f.defence })).collect::<Vec<_>>(),
+        "pack_loads": PACK.loads,
+        "fighters": FIGHTERS.iter().map(|f| serde_json::json!({ "name": f.name, "attack": f.attack, "defence": f.defence, "march": f.march })).collect::<Vec<_>>(),
         "fight": { "entrench": FIGHT.entrench, "entrench_cap": FIGHT.entrench_cap, "hungry": FIGHT.hungry, "surrender": FIGHT.surrender },
         "field": { "farmer": FIELD.farmer },
         "herd": { "herder": HERD.herder },

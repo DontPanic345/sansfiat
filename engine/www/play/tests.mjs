@@ -98,6 +98,20 @@ try {
   need((await page.eval("document.getElementById('tests-play').textContent")) === 'Play', 'Play is Play again once the test is done');
   await page.shot(join(out, 'tests-ring-passed.png'), 1);
 
+  // The pack animals' and the horsemen's tests play to their pass too.
+  for (const name of ['animals-widen-a-line', 'horsemen-outmarch-walkers']) {
+    await page.goto('?tests&pace=20');
+    await page.until("document.body.dataset.screen === 'tests'");
+    await page.eval(`document.querySelector('[data-test="${name}"]').click()`);
+    await page.button('Play');
+    await page.until("document.body.dataset.testDone === 'true'", 60_000);
+    const s = await page.eval('game.testState()');
+    need(s.passed === true && s.holds.every((h) => h.state === 'held'), `played through, ${name} passes`);
+  }
+  await page.goto('?tests&pace=20');
+  await page.until("document.body.dataset.screen === 'tests'");
+  await page.eval(`document.querySelector('[data-test="${TEST}"]').click()`);
+
   // A copy with the surrender hold moved from turn 9 to turn 8 fails at turn 8 and names the hold.
   await page.eval(`(() => { const t = game.tests().find((x) => x.name === '${TEST}'); const c = JSON.parse(t.json);
     c.holds[${SURRENDER}].by = 8; game.test(c); })()`);

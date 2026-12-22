@@ -5,6 +5,7 @@
 
 use crate::actors::Carrier;
 use crate::data::*;
+use crate::events::{Event, EventKind};
 use crate::settle;
 use crate::units::{self, EPS};
 use crate::world::World;
@@ -58,5 +59,6 @@ pub(crate) fn load(w: &mut World, id: u32) {
         w.note(id, format!("sent {had:.1} pack animals back to the store"));
     } else if had <= 0.0 && moved > 0.0 {
         w.note(id, format!("took {moved:.1} pack animals from the store"));
+        w.emit(Event::new(EventKind::PackAnimals, home).civ(civ).unit(id));
     }
 }

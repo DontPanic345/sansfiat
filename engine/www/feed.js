@@ -51,6 +51,7 @@ export const KINDS = {
   tileTaken: { icon: '▣', color: '#d64545', label: 'Tiles taken' },
   archersRaised: { icon: '↑', color: '#8fd18f', label: 'Archers raised' },
   horsemenRaised: { icon: '↑', color: '#8fd18f', label: 'Horsemen raised' },
+  packAnimals: { icon: '↻', color: '#d9b98a', label: 'Pack animals taken' },
   armySurrendered: { icon: '⚐', color: '#ffb347', label: 'Armies surrender' },
   capitalFell: { icon: '♜', color: '#ff2a2a', label: 'Capitals fall' },
   settlementFounded: { icon: '⌂', color: '#8fd18f', label: 'Settlements founded' },

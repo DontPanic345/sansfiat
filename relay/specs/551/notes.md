@@ -26,3 +26,10 @@
 - A stage army takes `"fighter":"horsemen"`; `armyAt` and `armyPack` take `fighter`; an order names it `{"horsemen": k}`.
 - A horseman who starves goes home with his mount, as any disband; only one killed in a fight loses it.
 - `engine/check.sh` whole now runs past ten minutes on a cold-ish runner.
+
+## build-3 → later steps
+- Page: the army's panel is `www/panels-army.js`; the army's ring is `Sim.ringOf`; the feed has `packAnimals` (an army taking
+  animals from none), so SAVE_VERSION is 42. A settlement's Raise… still offers warriors and a scout only.
+- A horse party's cut-off and hunger texts still say "warriors" (the engine's note "a turn's food for its warriors", the
+  panel's "loses a warrior"): for whoever next touches them.
+- `check.sh` whole runs past ten minutes: run `www/play/all.mjs` as its own call.

@@ -54,6 +54,7 @@ pub enum EventKind {
     Retreated,
     ArchersRaised,
     HorsemenRaised,
+    PackAnimals,
     ArmySurrendered,
     CapitalFell,
     GameOver,
@@ -239,6 +240,7 @@ impl Event {
             ),
             EventKind::ArchersRaised => format!("{} raises archers for its army at {at}", self.civ_name(w)),
             EventKind::HorsemenRaised => format!("{} raises horsemen for its army at {at}", self.civ_name(w)),
+            EventKind::PackAnimals => format!("{}'s army at {at} takes pack animals", self.civ_name(w)),
             EventKind::ArmySurrendered => format!(
                 "{}'s army at {at} surrenders to {}: {:.1} people join its clans",
                 self.civ_name(w),

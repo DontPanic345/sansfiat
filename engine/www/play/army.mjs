@@ -123,6 +123,8 @@ try {
   need(stack[1] >= 1 - 1e-9, `the army holds ${stack[1].toFixed(1)} archers and ${stack[0].toFixed(1)} warriors`);
   p = await page.panel();
   need(p.numbers.some((n) => n.label === 'Archers') && p.numbers.some((n) => n.label === 'Attack') && p.numbers.some((n) => n.label === 'Defence'), 'the army’s panel gives its archers, attack and defence');
+  need(p.numbers.some((n) => n.label === 'Horsemen') && p.numbers.find((n) => n.label === 'Pack animals')?.value === 'none', 'it counts its horsemen, and its pack animals read none');
+  need((await buttonOf(page, 'Pack animals: off')) != null, 'it has Pack animals: off');
   need((await buttonOf(page, 'Disband…')) != null, 'the army’s panel has Disband…');
   const disbandOpts = (await page.stepper('Disband…', { n: 1 })).options;
   need(disbandOpts.includes('archers') && disbandOpts.includes('warriors') && !disbandOpts.includes('all'), `Disband… offers ${disbandOpts.join(', ')}`);
