@@ -1,4 +1,41 @@
-# #550 judge: the herds group on the retro maps
+# #550 judge
+
+## The merge verdict: better
+
+The final sweeps, on 58ec31a and on main (517050f, with `--floor`), 331 s for the branch. Everything under "build-3's sweep"
+below is the engine before the review's fix.
+
+| Score | Main | Branch | Change | Floor |
+|---|---|---|---|---|
+| Standing: civs' share of people at +200 | 0.3293 | 0.3415 | +0.0122 | 0.0094 |
+| Standing: leader's share at +200 | 0.1717 | 0.1688 | -0.0029 | 0.0006 |
+| Doubt: lead changes | 8 | 8 | 0 | 0 |
+| Doubt: swings | 13 | 23 | +10 | 0 |
+| Doubt: spread at +200 | 0.1274 | 0.1201 | -0.0073 | 0.0098 |
+| Decisions: AI orders in 100 turns | 80.3 | 88.3 | +8.0 | 10.6 |
+| Motion: clans changing hands | 181 | 302 | +121 | 3 |
+| Motion: people changing hands | 1034 | 1524 | +490 | 93 |
+| Motion: land changing hands | 899 | 1090 | +191 | 162 |
+| Health: panics, digest mismatches | 0, 0 | 0, 0 | 0 | 0 |
+| Armies: camps lost | 1 | 12 | +11 | 2 |
+
+The floor is one null run, so a floor of 0 is a weak one.
+
+**The question** (branch, against its own no-herds control):
+
+| | Mean | s.e. | Gaining |
+|---|---|---|---|
+| Grass civs, mean Standing over +101 to +200 | +0.0123 | 0.0039 | 9 of 12 |
+| Grass civs, Standing at +200 | +0.0061 | 0.0074 | 7 of 12 |
+| Other civs, +101 to +200 | +0.0004 | 0.0087 | 5 of 9 |
+
+The gain holds over the window build-3 set as the measure. At +200 alone it is inside its error: civ 455 loses 0.059 there
+after gaining over the window. Grass civs gain on every map. Animals are 18% and 21% of civs 590's and 592's food.
+Herders hold 0.66 tiles a person and reach 1.31 steps; farmers 0.23 and 0.60.
+Starving is 1.09 times the control; medium 8 is 2.12 (2.6% against 1.2%), where herders are 24 of the 2,054 starving clan-turns.
+A led civ beats the idle one by 0.042 of Standing over 21 led games (16 ahead), and in both of QA's.
+
+# build-3's sweep
 
 One run: `engine/target/release/sansfiat sweep --judge --json`, seven retro maps, every civ on the AI, 331 s.
 The JSON was written to `/tmp/judge.json` (not committed). Each map is played with herds on, and again with

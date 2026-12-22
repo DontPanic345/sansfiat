@@ -30,3 +30,8 @@
   on medium 9 from the pick, clan 632 "takes up herding" on turns 304, 308 and 310.
 - A stage with a market in reach of a lone clan sends it to the festival, where it spends the turn walking and starves
   (8 and 13 steps both did). `www/play/herds.mjs` puts its clan on an island.
+
+## review → later pieces
+- A clan with no animals left gives up its share (`herds::notch`). Flapping remains, from the free wild start: `review.md`.
+- Medium 8 starves at 2.12 times its no-herds control, and nearly all of it is clans that don't herd. Nobody has traced why.
+- `review/herdless.mjs MAP SEED` reads herdless herders and flapping on one map in under half a minute; run the seven at once.
