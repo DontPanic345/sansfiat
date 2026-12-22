@@ -1,11 +1,10 @@
 {
-  "ticket": "main-20261222082035-0279de",
+  "ticket": "main-20261222090002-f40279",
   "suite": "main",
   "tools": "abf949742184ec8e6d61ffc3cad10964c5f567a5",
   "source": "517050fc568b6cb6154479eb88afd60f7f29fb04",
   "of": 512,
   "shards": [
-    8,
     14,
     15
   ]
