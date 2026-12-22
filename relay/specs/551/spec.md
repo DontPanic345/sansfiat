@@ -3,7 +3,7 @@
 **Question.** Do animals that carry widen a civ's ring, and do they move the game? In a sketch on main, yes: the 16
 civs that keep pack animals go from 41 ring tiles to 106, every one of them up; conquests before the limit go from 0
 to between 1 and 3 of 7; and hungry army-turns outside the capital's ring fall from 31% to between 20% and 27%. Twelve maps nothing
-was tuned on agree (`probe.md`; the sketch is `probe.diff`).
+was tuned on agree, and there pack animals alone take claimed tiles taken from 83 to 553 (`probe.md`; the sketch is `probe.diff`).
 
 ## What the piece delivers
 
@@ -34,7 +34,8 @@ was tuned on agree (`probe.md`; the sketch is `probe.diff`).
    civ that keeps a herd and goes to that store's market: one person and one animal of its stock.
 7. **`Config.pack`**: on by default. Off is the control: animals carry nothing, and nobody rides.
 8. **The planner** puts animals on every army's line, and keeps a party of horsemen beside its foot army.
-9. **The page and the text view** show all of it. **The sweep** gains the no-pack control.
+9. **The store keeps a full pack for every army** (`civs::keep`), not only the civ's first: a horse party is a second.
+10. **The page and the text view** show all of it. **The sweep** gains the no-pack control.
 
 ## Shape: Easel and Canvas
 
@@ -46,8 +47,9 @@ The play step plays **medium 9**, leading Red (civ 590): it herds most, and its 
 ## Left unsettled
 
 - **Horsemen's strength, and when and with how many riders the AI's party sets out** (build-4). In the sketch, parties that leave at once take
-  capitals within 15 turns of the pick; parties of four don't, but fewer claimed tiles change hands on the retro maps (139
-  against main's 178; 779 against 83 held out).
+  capitals within 15 turns of the pick. With rule 9, a party that leaves at three passes every reading in watched games on both
+  map sets (claimed tiles taken 239 against 178, and 648 against 83). It is too hard on a player who does little: led with two
+  warriors and nothing more, 5 of 21 civs lose their capital within 22 turns, against 2 in 60 on main. That is the canvas's problem.
 - **How a horseman and a loaded army look on the map** (build-3 draws what its brief fixes; the review looks).
 
 ## Decisions the piece left open
@@ -61,7 +63,10 @@ The play step plays **medium 9**, leading Red (civ 590): it herds most, and its 
 6. **Pack animals and mounts go home with their people** when an army disbands or surrenders, as animals in the clan's store. The dead's are lost.
 7. **A scout takes no animals.** Its reach is its pack (supply.md, Decided 6).
 8. **The control turns horsemen off too**: riding is carrying, and off is then exactly main.
-9. **AC4 is read outside the capital's ring as a bare warrior has it**, the same ground in both runs. Main reads 30.7% now, not 32%.
+9. **The store keeps back a pack for each army.** Main keeps one for the first army only, which starves a second.
+10. **AC4 is read outside the capital's ring as a bare warrior has it**, the same ground in both runs. Main reads 30.7% now, not 32%.
+11. **AC3's tiles taken are read on the seven retro maps and, beside them, with twelve more.** One setting moves the seven-map count
+    anywhere from 62 to 312, and one game that ends early is one game.
 
 **Taken from the open ideas:** "Raise refused with an empty store, though listed as legal". Every raise the text view
 lists says the food it takes and what the store holds, and one that can't be made says why.

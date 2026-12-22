@@ -20,7 +20,10 @@ A third kind of fighter, raised only from a clan that herds. build-1 left `Actor
    store's market has an animal to spare. The food check follows, with the horseman's pack.
 5. **Mounts go home**: disbanded horsemen, `give_up` and `surrender` add `mount` each to the clan's `store[ANIMALS]`. The fallen's are lost.
    Riders take no obsidian (`arm`: warriors only).
-6. **The planner keeps working with a mixed civ.** `muster` grows the civ's first army with no horsemen in it, not its first army.
+6. **A civ with two armies works.** `muster` grows the civ's first army with no horsemen in it, not its first army. `civs::keep`'s default is the sum of `cap_of`
+   over the civ's armies, not the first's: with one army nothing changes, and with a horse party the store holds back food for both
+   (in the sketch, the earliest capital falls at +21 instead of +11, and hungry army-turns outside the ring go from 24.0% to 22.9%). Read every other `units::camp(` caller for the same
+   mistake; the scripts and stories that raise one army are fine.
 7. **The text view**: horsemen in the army's line and in `view_orders.rs`' raise lines, or the reason there are none.
 8. `raise`'s wire form takes `"fighter":"horsemen"`; feed and notes name them. Update `engine/AGENTS.md`.
 
@@ -35,7 +38,7 @@ A third kind of fighter, raised only from a clan that herds. build-1 left `Actor
 
 - `core/tests/horsemen.rs`: refused with a store full of animals and no herding clan; refused with a herd under `spare`; the mount leaves the
   giving clan's stock; a mixed army walks at a warrior's pace; leftover labour after arriving is a day's; mounts and animals conserved
-  through a disband; a horseman's ring is narrower by what he eats.
+  through a disband; a horseman's ring is narrower by what he eats; `keep` is both packs with two armies and main's with one.
 - With `Config.pack` off, the stack's third number is the only change to a retro map's world. Take build-1's off-digests, dropping
   that number and the save version, on small 2, small 9 and medium 9.
 - `engine/check.sh` passes. Record in `relay/specs/551/stages.md`.

@@ -14,7 +14,7 @@ its horsemen and `riders`. What it was measured at is in `probe.md`.
 2. **`core/src/pack.rs`**, the new module that holds the rule:
    - `carries(by: Carrier, animals, people) -> Carry`: `b = min(animals ÷ people, each)`; load `× (1 + loads × b)`, pack `× (1 + deep × b)`.
    - `keeping(animals)`: `animals ÷ HERD.tend` days a turn.
-   - `saves(w, unit)`: the days a turn of the unit's food costs on its line bare, less the days with its animals.
+   - `saves(w, unit)`: the days a turn of the unit's food costs on its line bare, less the days with its animals; 0 where it stands on its store or has no line.
    - `load(w, unit)`: an army's turn with its animals, called in `camp_turn` before its line is read.
 3. **`Actor.beasts: f64`**, serde default, left out of the JSON at 0. `Actor::carry` reads it. `Clan::carry(by)` passes its `stock()`
    instead, and `markets.rs` calls that. A name clash with the field `Clan.carry` is fine in Rust; rename neither.
@@ -30,7 +30,7 @@ its horsemen and `riders`. What it was measured at is in `probe.md`.
    it. `ai::raid` reads it. `ring` and `ring_capital` stay as they are.
 9. **The planner**: one line in `plan_with`: an AI army whose `packs` is off gets `Order::Pack` on, where `Config.pack` is. Its `packed` test
    (`ai::direct`) stays on a bare pack, so a deeper pack doesn't hold an army home. build-4 tunes the rest.
-10. **`Config.pack`**, serde default on, written only when off, after `ai`, and left out of the digests as `exchange` is. Off: `carries`
+10. **`Config.pack`**, serde default on, written only when off, after `ai`, and left out of the digests as `exchange` is (it is now the last field, so `stats::world_json` strips it first). Off: `carries`
     returns the base, `check_order` refuses `Pack`, `load` does nothing.
 11. **The judge**: `army_inside`/`army_outside` in `judge_ring.rs` read the army's own ring; `army_far` stays on the capital's bare ring. Leave the control to build-5.
 12. **The text view**: move `legal` out of `cli/src/view.rs` (600 lines) into `cli/src/view_orders.rs`, then add the army's animals with the days they save

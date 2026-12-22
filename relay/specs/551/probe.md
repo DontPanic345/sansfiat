@@ -176,3 +176,48 @@ At +12, civ 591 has 1.1 animals and 50 tiles against 27; civ 592 has 4 and 123 a
 - Horsemen make the motion; pack animals make the ring. Together they take the hungry share down.
 - One civ's fate swings between settings. Read totals and pairs, never one civ.
 - Stores run lower with horsemen (27 food to 16), and camps starved out rise from 12 to between 15 and 32.
+
+## Spec-review's readings
+
+Run again on `probe.diff`, attack 1.25 and defence 0.75. `both`: pack animals and clan carrying, no horsemen. `horse`: horsemen
+only, set out at four. `keep3`, `keep4`: everything, set out at three or four, with the store keeping a pack for every army
+(`civs::keep` summed over the civ's armies). `both` here is the sketch's code as committed and differs from the row at the top.
+
+Seven retro maps:
+
+```
+set       held   claim   caps  ended   hung%    far   jfar%   lost   store   falls
+off      31.48     178      3      0   18.61   1332   30.71     12   26.96   7, 115, 174
+both     45.64     117      3      0   16.09   1204   27.41      8   23.28   7, 83, 88
+horse    31.30     203      2      0   10.77   1516   26.91      6   15.12   9, 129
+set4     44.00     139      5      1   12.10   1704   24.00     15   16.01   11, 22, 39, 58, 76
+keep4    51.34     173      3      1   11.46   1698   22.85     13   12.01   21, 22, 129
+keep3    48.95     239      5      1   12.44   1917   21.96     14   15.16   18, 20, 24, 39, 69
+```
+
+Twelve held out:
+
+```
+off      31.75      83      3      0   16.17   1882   35.12      4   32.86   4, 17, 108
+both     47.22     553      6      1   19.39   3209   26.86      2   30.10   4, 24, 76, 142, 163, 173
+horse    32.61     622      5      1   11.37   2762   27.84     26   15.68   4, 101, 105, 112, 153
+set4     59.49     779      4      0   11.32   3506   22.22     23   11.94   4, 37, 71, 83
+keep4    55.56     585      6      1    8.35   2826   21.90     18   10.86   4, 22, 36, 37, 37, 53
+keep3    53.94     648     10      2   10.28   3384   22.64     23   12.02   4, 22, 37, 44, 56, 76, 108, 112, 116, 190
+```
+
+Horsemen, retro and held out: `keep3` took 151 and 442 claimed tiles, won 125 and 176 clans; `keep4` 59 and 333, 45 and 96.
+Civs with pack animals gaining ring tiles under `keep3`: 15 of 15 and 33 of 33; claimed ring tiles: 15 of 15 and 31 of 33.
+
+**Led by an idle player** (`led.rs`): each of the 21 civs raises 2 or 4 warriors onto its capital and does nothing more for 60 turns. The
+turns after the pick at which capitals fall:
+
+| Setting | 2 warriors | 4 warriors |
+|---|---|---|
+| main | 8, 51 | 12 |
+| pack animals only | 8, 8, 14 | 12, 14 |
+| `keep3` | 8, 10, 17, 19, 22 | 14, 17, 35 |
+| `keep4` | 5, 8, 9, 12, 14 | 14 |
+
+**Led on the page's maps.** Medium 9's Red (590) with two warriors: no herd at the pick, 11 herding clans and a mount from +1, animals from +4, ring
+41 to 150 from +9. Small 9's 349: five herding clans, none with two animals, so no mount from +1 to +16; it falls at +17 (it doesn't on main).

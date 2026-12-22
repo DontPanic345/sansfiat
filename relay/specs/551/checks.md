@@ -17,18 +17,18 @@ Animals carry. A civ puts pack animals on a line, so the line costs less and car
 On the page, a line with pack animals draws a wider ring than the same line without them.
 
 - **Step:** build-1, shown by build-3.
-- **Page:** raise two warriors, press the army's `Pack animals: off`, end turns until its Pack animals row is above 0. Select Red: count `game.map.ring.shares` under 1. Select the army the same turn: count again. Screenshot both.
+- **Page:** raise two warriors, press the army's `Pack animals: off`, end turns until its Pack animals row is above 0. Select Red: count `game.map.ring.shares` under 1. Select the army the same turn: count again. Screenshot both. Press the button off, end a turn, select the army: count a third time.
 - **Support:** `www/play/packs.mjs` on a stage, in `all.mjs`: the switch pressed on and off, the ring wider then narrower. The stage test `animals-widen-a-line`.
-- **Met:** the army's count is above the civ's (sketch: 110 against 41 at +12), and the Line row's days for its food fall. Not met: the ring moves only with the army, or not until something else changes.
+- **Met:** the army's count is above the civ's (sketch, led: none at +3, 150 against 41 from +9), it is back at the civ's once they are sent home, and the Line row's days for its food fall. Not met: the ring moves only with the army, or not until something else changes.
 
 ## AC2
 
 On the page, a civ with herds can raise horsemen and a civ without can't, and a stage test shows a horseman marching further in a turn and eating more.
 
 - **Step:** build-2, shown by build-3.
-- **Page:** at the pick, Raise… horsemen on Red is refused, naming the missing herd. At +1, or the first turn a Red clan has two animals, the same button raises one. Move the horsemen and a warrior army to one tile from the capital: the horsemen are further along next turn.
+- **Page:** at the pick, Raise… horsemen on Red is refused, naming the missing herd. At +1, or the first turn a Red clan has two animals, the same button raises one. Then small 9, leading civ 349: its clans keep no animal to spare, so from +1 to +10 the option stays greyed with that reason, while a warrior can be raised. Move the horsemen and a warrior army to one tile from the capital: the horsemen are further along next turn.
 - **Support:** the stage test `horsemen-outmarch-walkers`; `core/tests/horsemen.rs`.
-- **Met:** the refusal and the raising both happen on the page, and the stage passes. Not met: the refusal is for food or people.
+- **Met:** the refusal and the raising both happen on the page, and the stage passes. Not met: the refusal is for food or people, or a civ with no animal to spare raises one. No civ on the retro maps goes without a herd for long, so the stage without one (`packs.mjs`) shows that refusal lasting.
 
 ## AC3
 
@@ -36,8 +36,8 @@ Against the control, the sweep with animals carrying nothing, civs with pack ani
 
 - **Step:** build-4 makes it hold; build-5 measures it.
 - **Page:** on medium 9 at +100, watched, select each AI civ's army with animals: its ring beside its civ's bare one.
-- **Support:** `judge.md`: each civ that kept pack animals paired with itself in the control, its ring tiles and those of them it claims, over the turns it lived; claimed tiles armies took (`motion.claim_taken`), and conquests before the limit.
-- **Met:** more than three quarters of the pairs gain in ring tiles and in claimed ring tiles, **and** claimed tiles taken or early conquests are above the control's (178 and 0). Not met: the ring grows only in the mean, or both counts are at or under the control's.
+- **Support:** `judge.md`: each civ that kept pack animals paired with itself in the control, its ring tiles and those of them it claims, over the turns it lived; claimed tiles armies took (`motion.claim_taken`), and conquests before the limit. The same counts from `packs.rs` on twelve small maps nothing was tuned on (main: 83 and 0).
+- **Met:** more than three quarters of the pairs gain in ring tiles and in claimed ring tiles, **and** claimed tiles taken or early conquests are above the control's (178 and 0), **and** claimed tiles taken over the 19 maps together are above the control's (261). Not met: the ring grows only in the mean, or both counts are at or under the control's.
 
 ## AC4
 
@@ -81,8 +81,8 @@ The planner uses both.
 
 - **Step:** build-4.
 - **Page:** as the Goal's watched game; an AI army's reasons say why it takes animals and why the horsemen ride.
-- **Support:** `judge.md`: civs using each, of 21, and the horsemen's turns away from their post.
-- **Met:** most civs that herd use both, and horsemen win clans or take tiles. Not met: they are raised and stand.
+- **Support:** `judge.md`: civs using each, of 21, and the horsemen's turns away from their post, the claimed tiles they took and the clans they won.
+- **Met:** most civs that herd use both, and horsemen win clans or take tiles on most of the seven maps. Not met: they are raised and stand.
 
 ## D5
 

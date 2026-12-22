@@ -21,11 +21,11 @@ build-1 and build-2 left the rules: `Order::Pack`, `units::ring_of`, `pack::save
 ## Proof
 
 - **`www/play/packs.mjs`**, in `all.mjs`, on a stage: press `Pack animals: off`, end a turn, and the ring has more tiles than the civ's; press it again, end a turn, and it's back. Raise a horseman with a herding clan;
-  on a stage without one the option is greyed with its reason. Move him, and he goes twice as far as a warrior.
+  on a stage without one the option is greyed with its reason. The herdless stage keeps refusing after some turns. Move him, and he goes twice as far as a warrior.
 - `check.mjs`, `units.mjs`, `buttons.mjs`, `ring.mjs` and `army.mjs` updated. The Tests screen runs both new stage tests to their pass.
 - **Medium 9** through `live.mjs`, leading Red from the pick: every Page item under Goal's first sentence, AC1, AC2, D1, D2 and D3 in `relay/specs/551/checks.md`.
-  The sketch had horsemen refused at the pick and allowed at +1, and a ring of 110 tiles against 41 at +12. A led civ raises its own army, so
-  your turns will differ. Write them in `relay/specs/551/page/readings.md`, with screenshots of the ring both ways, a horse party and a loaded army.
+  The sketch, led with two warriors, had horsemen refused at the pick and allowed at +1, the first animals at +4, and a ring of 150 tiles against 41 from +9.
+  Your turns may differ. Then **small 9** leading civ 349, for AC2's refusal from +1 to +10 (its herds have no animal to spare). Write them in `relay/specs/551/page/readings.md`, with screenshots of the ring both ways, a horse party and a loaded army.
 - Look at each screenshot at full size and redraw what doesn't read. `engine/check.sh` passes.
 
 **Yours from `checks.md`:**

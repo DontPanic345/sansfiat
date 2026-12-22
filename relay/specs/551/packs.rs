@@ -5,6 +5,7 @@
 //! `off` is the control (`Config.pack` off); any other name runs with it on. SMALL=12 plays small maps
 //! 20 to 31 instead, which nothing was tuned on. A setting takes about 25 s on the retro maps, 8 s on the small ones.
 use engine::data::*;
+use engine::events::{By, EventKind};
 use engine::judge::Watch;
 use engine::units::{self, UnitKind};
 use engine::{Action, Config, Phase, World};
@@ -37,10 +38,24 @@ fn one(mut w: World) -> String {
     let mut per: Vec<[f64; 9]> = vec![[0.0; 9]; civs.len()];
     let (mut starve, mut ct) = (0u32, 0u32);
     let (mut at, mut hu, mut far, mut farh, mut out, mut outh) = (0u32, 0u32, 0u32, 0u32, 0u32, 0u32);
-    let mut hor = 0u32;
+    // Horsemen: their army-turns, those off the civ's post, the claimed tiles they took, the clans they won.
+    let (mut hor, mut haway, mut hclaim, mut hwins, mut mark) = (0u32, 0u32, 0.0, 0u32, w.events.len());
+    let horse = |u: &units::Unit| u.camp().is_some_and(|c| c.stack[Fighter::Horsemen.index()] > 1e-9);
     while w.turn < pick + 200 {
         w.run(1);
         watch.turn(&w);
+        for e in &w.events[mark..] {
+            match e.kind {
+                EventKind::ClaimTaken if e.unit.and_then(|u| w.units.get(&u)).is_some_and(horse) => hclaim += e.amount.unwrap_or(0.0),
+                EventKind::ClanJoined if e.by == Some(By::Army) && w.units.values().any(|u| Some(u.civ) == e.civ && u.home == e.tile && horse(u)) => hwins += 1,
+                _ => {}
+            }
+        }
+        mark = w.events.len();
+        for (c, at) in w.units.values().filter(|u| horse(u)).map(|u| (u.civ, u.home)) {
+            hor += 1;
+            haway += (at != units::post(&w, c)) as u32;
+        }
         for c in w.clans.values() { ct += 1; starve += c.starving as u32; }
         let sample = (w.turn - pick) % 10 == 0;
         for (i, &c) in civs.iter().enumerate() {
@@ -60,7 +75,7 @@ fn one(mut w: World) -> String {
             let cap = units::ring_capital(&w, c);
             for u in &army {
                 let h = (u.hungry > 0) as u32;
-                at += 1; hu += h; if u.camp().unwrap().stack[Fighter::Horsemen.index()] > 0.0 { hor += 1; }
+                at += 1; hu += h;
                 if cap.get(&u.home).is_none_or(|&s| s >= 1.0) { far += 1; farh += h; }
                 if ring.get(&u.home).is_none_or(|&s| s * u.stretch() >= 1.0) { out += 1; outh += h; }
             }
@@ -76,5 +91,5 @@ fn one(mut w: World) -> String {
     let v = serde_json::to_value(&s).unwrap();
     // Does it end early: conquest before the limit.
     let civ: Vec<_> = civs.iter().zip(&per).map(|(c, p)| serde_json::json!({"id": c, "n": p[0], "store_an": p[1] / p[0], "store": p[2] / p[0], "herd": p[3] / p[0], "beasts": p[4] / p[0], "army": p[5] / p[0], "ring": p[6], "held": p[7], "horse": p[8] / p[0]})).collect();
-    serde_json::json!({"civs": civ, "taken": s.fight.taken, "fallen": s.fight.fallen, "surr": s.fight.surrendered, "caps": v["end"]["capitals_fallen"], "over": v["end"]["over"], "land": v["motion"]["land_changed"], "claimtaken": v["motion"]["claim_taken"], "clans": v["motion"]["clans_changed"], "wins": v["motion"]["army_wins"], "swings": v["doubt"]["swings"], "leads": v["doubt"]["lead_changes"], "aligned": v["standing"]["aligned_200"], "orders": v["decisions"]["orders_per_100"], "kinds": v["decisions"]["by_kind"], "at": at, "hu": hu, "far": far, "farh": farh, "out": out, "outh": outh, "jfar": v["supply"]["total"]["army_far"], "jfarh": v["supply"]["total"]["army_far_hungry"], "falls": w.civs.values().filter_map(|c| c.fallen.map(|f| f.0 - pick)).collect::<Vec<_>>(), "starve": starve, "ct": ct, "hor": hor, "lost": w.civs.values().map(|c| c.army.lost).sum::<u32>()}).to_string()
+    serde_json::json!({"civs": civ, "taken": s.fight.taken, "fallen": s.fight.fallen, "surr": s.fight.surrendered, "caps": v["end"]["capitals_fallen"], "over": v["end"]["over"], "land": v["motion"]["land_changed"], "claimtaken": v["motion"]["claim_taken"], "clans": v["motion"]["clans_changed"], "wins": v["motion"]["army_wins"], "swings": v["doubt"]["swings"], "leads": v["doubt"]["lead_changes"], "aligned": v["standing"]["aligned_200"], "orders": v["decisions"]["orders_per_100"], "kinds": v["decisions"]["by_kind"], "at": at, "hu": hu, "far": far, "farh": farh, "out": out, "outh": outh, "jfar": v["supply"]["total"]["army_far"], "jfarh": v["supply"]["total"]["army_far_hungry"], "falls": w.civs.values().filter_map(|c| c.fallen.map(|f| f.0 - pick)).collect::<Vec<_>>(), "starve": starve, "ct": ct, "hor": hor, "haway": haway, "hclaim": hclaim, "hwins": hwins, "lost": w.civs.values().map(|c| c.army.lost).sum::<u32>()}).to_string()
 }

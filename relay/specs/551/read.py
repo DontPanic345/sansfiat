@@ -14,6 +14,10 @@ for n,m in R.items():
 print()
 for n,m in R.items(): print('%-14s falls'%n, sorted(t for x in m.values() for t in x.get('falls',[])))
 
+for n,m in R.items():
+    S=lambda k:sum(x.get(k) or 0 for x in m.values())
+    print('%-14s horsemen: %d army-turns, %d off the post, %d claimed tiles taken, %d clans won'%(n,S('hor'),S('haway'),S('hclaim'),S('hwins')))
+
 off=R.get('off')
 if off:
     print()
