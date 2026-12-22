@@ -31,8 +31,8 @@ and the site.
 - A row counts when its source, tools, manifest and full test inventory match the baseline of its own job.
 - **Caught**: at least one test failed. `nextest.toml` stops a hung test at 120 s and fails it alone, by name.
 - **Survivor** (`MissedMutant`): the whole suite passed.
-- **Timeout**: the whole run passed 600 s. The suite noticed, but no test is named, so leave the row out of what a file
-  alone catches.
+- **Timeout**: the whole run passed 600 s and stopped part way. A test it names ran past its own 120 s, so the row counts as
+  caught in the floor. The tests it never reached are unknown, so leave the row out of what a file alone catches.
 - **Doesn't build**: no evidence either way.
 - A `verify` run may name fewer tests. It can prove a catch, and nothing about survivors or what a file alone catches.
 - The floor counts every catch, the digest pins' too. What a file alone catches is read with `sansfiat::save` set aside.

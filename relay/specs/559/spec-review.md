@@ -64,3 +64,23 @@ cargo run --locked -p engine --example check-replay --features serde_json/float_
 ```
 
 The second command preserves the parsed gift and passes the digest assertion. A second probe constructs the originally accepted f64 directly. On the salt repair, with version 38 and float_roundtrip enabled in the shared workspace dependency, that gift round-trips to digest 4ff6569a84a11d8a in native Rust and through wasm Sim.act, save and load. The control uses the original reader for every mutation. Use an old-suite commit with the same production reader as the candidate for attributing test changes.
+
+## On today's main, 2026-12-22
+
+The control moved to main at 517050f, save version 38. `check-stores.rs` and `check-replay.rs` ran again on it and on the repair:
+
+- The seven-map table is the same to the last digit. Main leaves a negative store on every map, the repair on none.
+- The repaired CLI prints the five digests in `salt.md`. The page encounters there hold too, since they follow from the
+  same trajectories.
+- Main's accepted gift still replays to 1f0be79ba942f99d in place of 7434ce9fa843944d. With `float_roundtrip` it replays exactly.
+- cargo-mutants lists 8,275 mutants, the same ones in the same order on both.
+
+The worker ran for real: `smoke.md`.
+
+Two cheaper builds were tried for the 73 s rebuild that every mutant pays. Turning incremental off
+changes nothing (74 s). `opt-level = 1` rebuilds in 39 s and passes every test, but the tests take 131 s in place of 108 s: 170 s a
+mutant against 182 s. That 7% isn't worth measuring a build CI doesn't run, so the profile stays.
+
+What changed in the plan: 70 steps became 28, since the crew's cap is now five hours and a wave step only waits. The cull went
+from Haiku medium to Sonnet medium: the matrix can't say which tests pin the code. The clay's long runs moved to
+build-2. The owner's lines have their checks in `checks.md`, which the crew's review now needs.

@@ -4,8 +4,8 @@ Join main's and the branch's records by identity and write `floor.md`:
 
 - **Caught on main only.** This must end empty. For each, put back the test that caught it, or write a focused one, and check
   that identity through the worker with the `verify` suite on the corrected commit. Edit tests only. Recount after each fix.
-- **Timeouts.** Where main timed out, the branch must catch it or time out too. Where main caught it and the branch timed
-  out, rerun that identity with the test that caught it on main.
+- **Timeouts.** A timeout row that names a test is a catch, on either side. One that names none is unknown: rerun that
+  identity through `verify` with the tests that caught it on the other side, or with the ones most likely to.
 - **Held only by the digest pins.** List what main caught by a behaviour test and the branch catches only by
   `sansfiat::save`. That isn't a loss to the floor; it is a promise no test states, so list it and restore it where one line does.
 - **What the properties add.** Main's survivors that `engine::properties` catches, by name, apart from those another branch

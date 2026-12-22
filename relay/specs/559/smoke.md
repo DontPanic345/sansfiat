@@ -14,6 +14,10 @@ full suite (535 run, 7 skipped, in every job), so build-2 imports them.
 | A shard of 17 | 55 minutes on the fast runner, 75 on the slow. A wave takes as long as its slowest, so plan on 75 |
 | The pilot's 15 mutants | The same outcome and the same killers, every one. One gained a killer, a test main has added since |
 
-After that run the tools changed in three ways that no hosted job has run yet: a hung test is stopped at 120 s and fails alone
-(`nextest.toml`), a whole run stops at 600 s in place of 900, and cargo-mutants' output goes to `MUTANTS_OUT`, since the tests'
-own temporary files had landed in the results through `TMPDIR`.
+After that run the tools changed: a hung test is stopped at 120 s and named (`nextest.toml`), a whole run stops at 600 s in
+place of 900, and cargo-mutants' output goes to `MUTANTS_OUT`, since the tests' own temporary files had landed in the results.
+
+Run [50974485960](https://github.com/DontPanic345/sansfiat/actions/runs/50974485960) tried those on four mutants chosen to hang (positions 2670, 2671, 3176, 3237). Three ran
+to 600 s and are `Timeout`, each naming the 16 tests that passed 120 s, after 117, 117 and 250 of the 535 tests. The fourth
+doesn't build: the hang is in a constant. So a hanging mutant costs a shard about eleven minutes. Those rows are
+in the records too.

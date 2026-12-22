@@ -27,7 +27,7 @@ hours, so each wave step holds three waves.
 ## Settled
 
 - **Salt.** Main leaves a store a hair below zero on all seven retro maps. One bound on the used share of salt mends it
-  at the source. It moves founding on six of the seven maps, so it takes save version 39.
+  at the source. It moves the pick on six of the seven maps, so it takes save version 39.
 - **Gifts.** `serde_json`'s `float_roundtrip`, in native and wasm: a legal gift otherwise reloads one bit off and the save
   replays to another game. The owner put this and the `win.mjs` refresh in this piece.
 - **The control is today's main.** It was pinned at 9632c05; main has since changed 29 engine source files and nine test files. Nothing
