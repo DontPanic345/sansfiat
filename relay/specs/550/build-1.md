@@ -3,7 +3,7 @@
 Herds are about to change how a clan reaps and values its land. `core/src/clans.rs` is 740 lines, so
 that part moves to its own module first, with no rule changed.
 
-Move out of `clans.rs` into a new `core/src/reap.rs` (`pub mod reap;` in `lib.rs`), text unchanged: `walks`,
+Move out of `clans.rs` into a new `core/src/reap.rs` (`pub mod reap;` in `lib.rs`), with the same calculations and iteration order (adjust crate visibility and imports across the boundary): `walks`,
 `Reaped`, `reap`, `reap_within`, `at_target`, `reckoned`, `worth`, `could_reap`, `value_at`, `value`,
 `site_value`. `clans.rs` keeps the `Clan`, seeding, `nutrition`, the `harvest`, `eat` and `move` steps, growth and sites.
 

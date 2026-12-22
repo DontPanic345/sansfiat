@@ -17,24 +17,24 @@ the clan holds wider land than a farmer.
 
    | Number | Value | What it is |
    |---|---|---|
-   | `graze` | plains 18, hills 12, marsh 6, coast, forest and desert 3, sea and mountain 0 | animals a tile carries, times its fertility |
+   | `graze` | plains 18, hills 18 × 0.6667, marsh 6, coast, forest and desert 3, sea and mountain 0 | animals a tile carries, times its fertility |
    | `tend` | 24 | animals a herding day keeps a turn |
    | `breed` | 0.3 | the logistic rate |
    | `keep` | 0.5 | the share of K the herd is kept at |
    | `start` | 0.5 | animals a person a clan starts with |
    | `lean` | 0.25 | the most of its herd a hungry clan eats a turn |
-   | `range` | 3 | grass tiles a clan holds before it herds |
+   | `range` | 3 | claimed tiles with positive grazing capacity (low-capacity terrain counts) |
    | `notch`, `margin` | 0.1, 0.01 | as `FIELD`'s |
    | `herder` | 0.1 | the share from which a clan is a herder |
    | `radius` | 3 | a herder's territory radius (others: `CLAN.territory_radius`, 2) |
    | `walk` | 0.5 | the weight of its herding walks: the camp moves with the herd |
 
-3. **`Config.herds`**: on by default and in old saves; off is the control. Herds open at the pick.
+3. **`Config.herds`**: on by default when the config omits the flag; older save versions are refused by the existing replay guard; off is the control. Herds open at the pick.
 4. **The herding job**: a `Job::Herd` row in `jobs.rs` at `Clan.herds` (a saved share), over the tiles
    the clan gathers with `graze > 0`. Gathering's base becomes `1 − fields − herds`.
 5. **K and breeding** (`herds.rs`). A tile's room is `min(graze × fertility, its herding days × tend)`
    at the clan's full share; K is their sum. A herd H changes by `breed × H × (1 − H ÷ K)` a turn, and
-   above K falls toward K, never past it. K is 0 with no herding days: the clan eats the herd.
+   above K falls toward K, never past it. At zero K the whole stock is available for harvest, still subject to the surplus target.
 6. **Days follow the herd.** The share is the most the clan gives. The herd takes
    `share × min(1, H ÷ K)`; the rest go back to the other jobs that turn.
 7. **What it eats.** The herd's take is what stands past `keep × K` after breeding. It joins the
@@ -58,22 +58,15 @@ the clan holds wider land than a farmer.
 14. **The page and the text view**: herds drawn on the map, the clan panel's Herd row, the Living row,
     the tile's grazing, the feed line and the text view's herd.
 
-## Shape: Clay and Kiln
+## Shape: Henry Ford
 
-The piece suggested Clay, Kiln and Glaze, because the numbers only work together. This session ran
-them together (`probe.md`), so there is no glaze: the clay's numbers are the settled ones, and it checks
-that it reproduces them. A ford goes first, because `clans.rs` can split byte for byte before herds touch it.
-
-- **build-1 (ford):** `clans.rs` splits; the 21 digests don't move.
-- **build-2 (clay):** the good, the job, the herd through the turn, the notch, wide land, the two stage tests.
-- **build-3 (kiln):** the judge's group and control, and the readings.
-- **build-4 (kiln):** the page and the text view.
+The probe implements the central model on the current jobs table and runs it on the retro maps. The review's medium 9 trace also supplies named page witnesses. The suggested glaze has no tuning left, and the core build now ports a working implementation. Four Ford sessions separate the digest-preserving move, the rules and stages, the paired judge, and the player views.
 
 The play step plays **medium 9**, leading civ 590: it lives off grass and herds most.
 
 ## Left unsettled
 
-- Whether the finished engine reproduces the probe. build-2 holds it: its done is `probe.md`'s bounds.
+- Whether the finished engine reproduces the probe. build-3 measures the finished rules against `probe.md`'s bounds.
 - How a herd looks among tents and trees. build-4 draws what its brief fixes; the review looks.
 
 ## Decisions the piece left open
@@ -102,4 +95,4 @@ No open idea is taken: they are about armies, raising and a workflow.
 
 - `checks.md`, line by line, on the page at medium 9.
 - `judge.md` (build-3) read against `probe.md`; no second sweep.
-- The PR's description opens `Closes #550` and also closes #342; PR #418 is already closed.
+- The PR's description opens `Closes #550` and also closes #342; PR #418 and issue #342 are already closed (verified in spec-review.md).

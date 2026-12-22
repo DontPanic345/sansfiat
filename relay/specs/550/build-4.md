@@ -1,4 +1,4 @@
-# #550 build-4 (kiln): herds on the page
+# #550 build-4 (ford): herds on the page
 
 A civ's clan on grass keeps a herd: the animals in its store (`core/src/herds.rs`, `spec.md` items 5 to
 12). You show it. Keep the engine's rules as they are.
@@ -28,12 +28,12 @@ told from a tent and from a field without zooming.
 
 `panels.js` is 598 lines: the clan's shape moves to a new `www/panels-clan.js` first, then gains:
 
-- a **Herd** row, `13.9 animals · land carries 27.8`, with a tip: what it ate of them last turn, that a herd
+- a **Herd** row, `13.9 animals · land carries 27.8`, with a tip: the animals taken into the harvest last turn, that a herd
   breeds toward what its days and grass carry, and that a clan keeps half and eats what grows past it;
 - "Keeps a herd" in its doing line, and `herding` in Lives by, for a herder;
 - the breeding stock out of its Store row's food.
 
-The civ's Living row gains `herding N`; a tile's kind line gains `grazing N animals` where `graze` is above 0.
+The civ's Living row gains `herding N`; a tile's kind line labels grazing capacity as room for animals. Empty grass has capacity even when no herd stands there.
 
 ## The text view (`cli/src/view.rs`, 618 lines)
 
@@ -44,7 +44,7 @@ is over 600: `fields_text` moves with the new `herd_text` to a new `cli/src/view
 
 As `fields.mjs` does, on a stage (a civ's clan on plains, no field ground): play until its panel has a Herd
 row; the count changes over turns and equals `game.inspect`'s; the feed's `clanHerding` line selects the clan; the
-layer draws on its land and View → Herds turns it off; the Living row's parts add up. It joins `all.mjs`; `check.mjs` knows the new columns.
+layer draws on its land and View → Herds turns it off and back on, with the stock count unchanged; the Living row's parts add up. It joins `all.mjs`; `check.mjs` knows the new columns.
 
 ## Done
 
@@ -55,9 +55,11 @@ layer draws on its land and View → Herds turns it off; the Living row's parts 
 
 **Yours from `checks.md`:**
 
-- Goal's page side: herds seen feeding civ 590.
+- Goal: A civ on grass has a second way to feed itself: its clans keep herds. A herd is a store that walks and breeds. Animals graze the clan's land, breed by what it carries, and are eaten or traded, and herding clans hold wide, thin land. It is rebuilt on main, on C's jobs table, from #342's spec and probe (on branch `relay/342`, `relay/specs/342/`).
 - AC1: "On the page, a clan on grass herds: the map draws its herd, the clan panel counts its animals, and the count changes across turns."
 - AC2, on the page: "On the page and in a stage test, a herding clan holds land to a wider radius than a farming clan."
 - D6: "The page draws herds, and the clan panel counts them."
 
 Commit as `#550 build-4: herds on the page`.
+
+Use spec-review.md for the real-map turn pairs. Compare the panel at its displayed precision. Save screenshots of the same viewport with the layer on, off and restored.

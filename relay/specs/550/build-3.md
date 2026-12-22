@@ -1,8 +1,7 @@
-# #550 build-3 (kiln): the judge's herds group
+# #550 build-3 (ford): the judge's herds group
 
 The herd is built (`core/src/herds.rs`, `spec.md` items 1 to 12). You measure it: a `herds` group in the
-judge, the no-herds control in the sweep, and the piece's readings. Keep the clay's shape. Where it
-doesn't hold, make the smallest fix that works and record it as a decision. Tune no number.
+judge, the no-herds control in the sweep, and the piece's readings. Compare like cohorts and report discrepancies against the sketch. Tune no number.
 
 The pattern is fields: `core/src/judge_fields.rs` read by `Watch` (`judge.rs`), and `cli/src/sweep_fields.rs`
 against `Config { fields: false }` in `cli/src/sweep_judge.rs`.
@@ -42,6 +41,11 @@ its standard error; more than half of them gain; herders' reach above farmers'; 
 
 **Yours from `checks.md`:** the support for AC4: "Civs on grass gain Standing against the no-herds control, the
 sweep with herds off. On main, 11 of 21 civs don't farm, and they gain +0.012 of Standing against no fields
-where farmers gain +0.049." And the readings named under the Goal and AC2.
+where farmers gain +0.049."
+
+- Goal: A civ on grass has a second way to feed itself: its clans keep herds. A herd is a store that walks and breeds. Animals graze the clan's land, breed by what it carries, and are eaten or traded, and herding clans hold wide, thin land. It is rebuilt on main, on C's jobs table, from #342's spec and probe (on branch `relay/342`, `relay/specs/342/`).
+- AC2: On the page and in a stage test, a herding clan holds land to a wider radius than a farming clan.
 
 **Done:** `engine/check.sh` passes and `judge.md` is written, whatever it says. Commit as `#550 build-3: herds in the judge`.
+
+Use the sweep itself for reproduction. Pair by map, seed and civ ID. Report both terminal and window-mean Standing, and the no-herds terminal readings against probe.md. Pool tiles and people before division, and pool reach by clan. The food share measures harvested food, including surplus later traded.
