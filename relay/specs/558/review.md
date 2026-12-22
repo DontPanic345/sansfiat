@@ -9,7 +9,7 @@ and the digest pins in `cargo test` are unmoved.
 
 ## What the review found and fixed
 
-Reading the patterns against the goal, eleven ordinary breaches passed build-1's script:
+Reading the patterns against the goal, thirteen ordinary breaches passed build-1's script:
 
 - 4.1: a grouped or glob import, `use crate::{world::World, map};`, `use crate::*;`.
 - 4.2: a qualified type, `&mut crate::World`; a write to a copy of the world.
