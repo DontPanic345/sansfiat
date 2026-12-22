@@ -1,5 +1,15 @@
-# Build 4 — Main wave 2 of 32
+# Build 4 — Main waves 4 to 6 of 32
 
-Measure main at 9632c05784c50f91ef2d8dd47c36d153c2302edd, round-robin shards **16 through 31 inclusive of 512**. Read worker.md for the tested submit/collect/resume commands and campaign.md for the manifest and receipt contract. Use a clean passing baseline and the frozen tool versions. Run the full active workspace on each pending mutant, including the fixed pins.
+Measure **shards 48 to 95 of 512** on the control, main at `517050fc568b6cb6154479eb88afd60f7f29fb04`. From `relay/specs/559/`, run:
 
-Keep the clay's shape. For any necessary correction record the smallest fix and renew the evidence it affects. Reuse validated records on this exact revision. Check the request SHA and all expected identities, including misses, timeouts and unviables. Commit the records, run link and completion receipt for each assigned shard under relay/specs/559/mutants/main/. Recover individual missing identities from partial jobs before declaring the wave complete. Make no test-cull decision in this measurement.
+```sh
+python3 campaign.py run main 48 95
+```
+
+Repeat it while it exits 75: each call is one foreground call with a ten-minute timeout, and the waves take about
+4 hours in all. Commit and push the records and receipts each time a wave completes. `worker.md` explains the faults.
+Do nothing else while it waits, and start nothing else on hosted runners.
+
+A row that times out or doesn't build is a result: keep it. Never edit a record, drop an identity or change a test. If
+the session nears its end with shards outstanding, commit, and finish `pending` with the command to repeat. Done
+when the command exits 0 for the whole range.

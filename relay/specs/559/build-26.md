@@ -1,5 +1,20 @@
-# Build 26 — Main wave 24 of 32
+# Build 26 — Close the floor, and count what the properties add
 
-Measure main at 9632c05784c50f91ef2d8dd47c36d153c2302edd, round-robin shards **368 through 383 inclusive of 512**. Read worker.md for the tested submit/collect/resume commands and campaign.md for the manifest and receipt contract. Use a clean passing baseline and the frozen tool versions. Run the full active workspace on each pending mutant, including the fixed pins.
+Join main's and the branch's records by identity and write `floor.md`:
 
-Keep the clay's shape. For any necessary correction record the smallest fix and renew the evidence it affects. Reuse validated records on this exact revision. Check the request SHA and all expected identities, including misses, timeouts and unviables. Commit the records, run link and completion receipt for each assigned shard under relay/specs/559/mutants/main/. Recover individual missing identities from partial jobs before declaring the wave complete. Make no test-cull decision in this measurement.
+- **Caught on main only.** This must end empty. For each, put back the test that caught it, or write a focused one, and check
+  that identity through the worker with the `verify` suite on the corrected commit. Edit tests only. Recount after each fix.
+- **Timeouts.** Where main timed out, the branch must catch it or time out too. Where main caught it and the branch timed
+  out, rerun that identity with the test that caught it on main.
+- **Held only by the digest pins.** List what main caught by a behaviour test and the branch catches only by
+  `sansfiat::save`. That isn't a loss to the floor; it is a promise no test states, so list it and restore it where one line does.
+- **What the properties add.** Main's survivors that `engine::properties` catches, by name, apart from those another branch
+  test catches too. Check each against the "repaired, old suite" commit in `salt.md`, so the repair isn't
+  credited to the properties.
+
+Both suites run on different engines by a few rule lines, and the inventories match by name. If a name is absent on
+one side, plant the same fault by hand and record it. Write the final SHA. Run `engine/check.sh` once if you changed an engine test.
+
+Your line of `checks.md`:
+
+> The floor is the mutants `main` catches outside `core/src/data/`: a changed number there is a retune, not a bug.

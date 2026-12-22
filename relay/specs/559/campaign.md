@@ -1,19 +1,39 @@
 # Running the full matrix
 
-The control is main at `9632c05784c50f91ef2d8dd47c36d153c2302edd`. The branch target is the immutable commit that build-35 tests after the cull. Each gets 512 round-robin shards. A wave owns 16 consecutive shard numbers. Shard i takes manifest positions i, i+512, … counting from zero. Build-3 through build-34 own main waves 0–31. Build-36 through build-67 own branch waves 0–31. Both include all active workspace tests, including the digest pins. Each pass has 8,276 expected observations if the measured salt patch is used. The worker reconciles the actual inventories before counting.
+Every mutant outside `core/src/data/` meets every test, on main and on the culled branch, with fail-fast off. One run gives
+the whole table of files against mutants, for one rebuild a mutant.
 
-mutants/manifest-main.txt.gz is the ordered control inventory. The original pilot median of 185 seconds gives 49–53 minutes per 16–17-mutant shard. Sixteen independent four-core machines handle a wave concurrently. The estimate excludes cold setup and queues. A slow job can persist beyond the session; put its request SHA and completed shards in the checkpoint, then resume that request on retry. Do not drop a candidate to fit a time limit. The raw compute estimate is about 425 hours per pass at main's median. The branch's actual time depends on its tests. Relay runs one build at a time. A local group of 16 processes on its single four-core runner does not supply this capacity.
+| | |
+|---|---|
+| Control | main at `517050fc568b6cb6154479eb88afd60f7f29fb04` |
+| Branch target | the commit in `branch-target.md` |
+| Inventory | 8,275 mutants, `mutants/manifest-main.txt.gz` (order matters; SHA-256 5f3d99d3…) |
+| Shards | 512, round-robin: shard i holds positions i, i+512, … from zero. The first 83 hold 17, the rest 16 |
+| Waves | 32 a pass, 16 consecutive shards each |
+| Tools | Rust 1.100.1, cargo-mutants 27.1.0, nextest 0.9.152 |
 
-## Worker transport
+## The worker
 
-Each job runs one shard on its own runner. The session token has contents write and Actions read. The installation step needs a maintainer with workflow write to place the supplied worker.yml at `.github/workflows/mutants-559.yml` on a dedicated branch `measure/559` in this repo. Only a push changing `request.json` on that branch triggers a run. Its jobs have contents read and use no project secrets. A branch push can trigger its own workflow before that workflow reaches main. Ordinary CI and the merge branch stay separate. A persistent pool of equivalent throughput can run the same worker.sh contract and return the same records. [GitHub push events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#push)
+`measure/559` holds only the workflow (`worker.yml`, installed by the owner) and `request.json`. A push that changes
+`request.json` starts one run, which runs one hosted job a shard, at most 16. Each job calls `worker.sh` from the
+request's `tools` commit on the request's `source` commit and uploads its results. Relay's own token starts it. A request:
 
-Build-2 implements and smoke-tests the submission and collection commands in worker.md. Each request carries immutable 40-hex `tools` and `source` commits, `suite` (main, branch or verify), positive shard count `of`, array `shards` (at most 16 zero-based indices) and a unique ticket. A normal wave has `of: 512`; an exact replay has `of` equal to manifest length. Mutants and tests come from source. Evidence tools come from tools. Check the source and tools SHAs against the request, the raw identity manifest, tool versions and the request SHA on collection. The full-suite receipt binds the completed test IDs and skip set to that source’s baseline inventory. Record restricted checks under their own selection. They can establish a kill but cannot establish a suite-wide miss or a file’s uniqueness. Wait for the particular request, retain usable finished records, and submit only missing IDs on a retry. Keep successful, failed and superseded attempts distinguishable.
+```json
+{"ticket": "unique", "suite": "main", "tools": "<40 hex>", "source": "<40 hex>", "of": 512, "shards": [0, 1]}
+```
 
-The scheduler makes each Relay step a direct sub-issue. Two spec steps, 69 builds and one review fit GitHub's 100-child limit. Thousands of jobs travel as worker artifacts rather than GitHub issues. The last wave in each pass checks set equality against the complete manifest, including the outcomes classified as missed, unviable or timed out. A count without identity reconciliation cannot release the next step.
+`suite` is `main`, `branch` or `verify`. To run single mutants, `of` is the manifest's length and `shards` their
+positions. The account runs 20 jobs at once, so keep one wave in flight: 16 for the campaign leaves four for Relay, CI
+and the site.
 
-## Reading the records
+## What a row is worth
 
-Use each Rust test name and test binary from nextest. For uniqueness, show the ordinary matrix and the matrix after setting aside only `sansfiat::save`. Keep bins with zero catches. When considering several removals together recompute the union so duplicate files cannot both be culled for covering each other. The full floor always includes fixed-pin-only catches. Record a lost behavioral witness separately even if a pin still kills that mutant.
-
-The branch pass supplies direct final-suite witnesses for every main kill and reports property witnesses among main misses. Count a property-only catch separately from a catch shared with other branch tests. Check the same production revisions of salt keeping and save parsing with the old tests and regenerated pins before attributing a newly caught mutant to the properties. A suite-wide timeout can hide failures from individual files. Treat the row as censored when reading uniqueness. Resolve a needed witness with a bounded file or test rerun and keep the original timeout outcome separately. A timeout or failed build cannot serve as a floor witness. Keep an explicit mapping for any changed identity. A disappeared row requires a corresponding fault tested against the repaired branch. Leave any unproved floor entry outstanding.
+- A row counts when its source, tools, manifest and full test inventory match the baseline of its own job.
+- **Caught**: at least one test failed. `nextest.toml` stops a hung test at 120 s and fails it alone, by name.
+- **Survivor** (`MissedMutant`): the whole suite passed.
+- **Timeout**: the whole run passed 600 s. The suite noticed, but no test is named, so leave the row out of what a file
+  alone catches.
+- **Doesn't build**: no evidence either way.
+- A `verify` run may name fewer tests. It can prove a catch, and nothing about survivors or what a file alone catches.
+- The floor counts every catch, the digest pins' too. What a file alone catches is read with `sansfiat::save` set aside.
+- When several files go, work out what is lost for all of them together.

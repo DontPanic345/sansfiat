@@ -1,5 +1,19 @@
-# Build 13 — Main wave 11 of 32
+# Build 13 — Main waves 31 to 32 of 32
 
-Measure main at 9632c05784c50f91ef2d8dd47c36d153c2302edd, round-robin shards **160 through 175 inclusive of 512**. Read worker.md for the tested submit/collect/resume commands and campaign.md for the manifest and receipt contract. Use a clean passing baseline and the frozen tool versions. Run the full active workspace on each pending mutant, including the fixed pins.
+Measure **shards 480 to 511 of 512** on the control, main at `517050fc568b6cb6154479eb88afd60f7f29fb04`. From `relay/specs/559/`, run:
 
-Keep the clay's shape. For any necessary correction record the smallest fix and renew the evidence it affects. Reuse validated records on this exact revision. Check the request SHA and all expected identities, including misses, timeouts and unviables. Commit the records, run link and completion receipt for each assigned shard under relay/specs/559/mutants/main/. Recover individual missing identities from partial jobs before declaring the wave complete. Make no test-cull decision in this measurement.
+```sh
+python3 campaign.py run main 480 511
+```
+
+Repeat it while it exits 75: each call is one foreground call with a ten-minute timeout, and the waves take about
+4 hours in all. Commit and push the records and receipts each time a wave completes. `worker.md` explains the faults.
+Do nothing else while it waits, and start nothing else on hosted runners.
+
+A row that times out or doesn't build is a result: keep it. Never edit a record, drop an identity or change a test. If
+the session nears its end with shards outstanding, commit, and finish `pending` with the command to repeat. Done
+when the command exits 0 for the whole range.
+
+Then reconcile all 512 shards to `mutants/manifest-main.txt.gz` and write `matrix-main.md` with `mutants.py`: what each
+test binary catches and what it alone catches, with and without `sansfiat::save`; the binaries that catch nothing; and, by name,
+every survivor, every timeout and every mutant that doesn't build. The survivors' list is an owner's line (D5 in `checks.md`).

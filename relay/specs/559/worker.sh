@@ -18,10 +18,10 @@ jq -n --slurpfile request "$request" --arg source "$head" --argjson shard "$shar
     '{request: $request[0], source: $source, shard: $shard, manifest: $manifest, mutants: $mutants, rustc: $rustc, tools: $tools, cpu: $cpu, run: $run}' \
     | tee "$results/meta.json"
 cargo nextest list --workspace --run-ignored all --message-format oneline > "$results/tests.txt"
-cargo nextest run --workspace --no-fail-fast 2>&1 | tee "$results/baseline.log" | tail -3
+cargo nextest run --workspace --tool-config-file "relay:$here/nextest.toml" --no-fail-fast 2>&1 | tee "$results/baseline.log" | tail -3
 # The records start empty, so a shard holds only what this job measured.
 rm -f "$here/mutants/$suite.jsonl"
 status=0
-TMPDIR=$results "$here/mutants.sh" "$suite" "$shard/$of" "$engine" || status=$?
+MUTANTS_OUT=$results "$here/mutants.sh" "$suite" "$shard/$of" "$engine" || status=$?
 [[ ! -f $here/mutants/$suite.jsonl ]] || cp "$here/mutants/$suite.jsonl" "$results/records.jsonl"
 exit "$status"

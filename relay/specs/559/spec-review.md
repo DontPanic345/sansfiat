@@ -1,6 +1,7 @@
 # Evidence from spec-review
 
-Control: `9632c05784c50f91ef2d8dd47c36d153c2302edd`. The review changed only this spec folder.
+This is the record of what was run. The first sections ran on main at 9632c05, the first control. The last
+section re-pins the control to main at 517050f and says what carried over.
 
 ## Which tests catch a missing CLI flag?
 

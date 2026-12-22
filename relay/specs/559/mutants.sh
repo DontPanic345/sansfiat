@@ -13,14 +13,14 @@ if git symbolic-ref -q HEAD >/dev/null || [[ -n $(git status --porcelain --untra
 fi
 export CARGO_PROFILE_DEV_DEBUG=0 NEXTEST_HIDE_PROGRESS_BAR=1 CARGO_TERM_COLOR=never NO_COLOR=1
 args=(--workspace --exclude 'core/src/data/**' --shard "$shard" --sharding round-robin)
-out=$(mktemp -d)
+out=$(mktemp -d "${MUTANTS_OUT:-/tmp}/run.XXXXXX")
 echo "Mutation logs: $out"
 cargo mutants --list "${args[@]}" > "$out/expected"
 # With no failure output the nextest summary still names every failing binary and test.
 status=0
 cargo mutants "${args[@]}" --test-workspace true --in-place --test-tool nextest \
-    --baseline skip --timeout 900 --build-timeout 900 -o "$out" \
-    -- --no-fail-fast --failure-output never --success-output never "$@" || status=$?
+    --baseline skip --timeout 600 --build-timeout 600 -o "$out" \
+    -- --tool-config-file "relay:$here/nextest.toml" --no-fail-fast --failure-output never --success-output never "$@" || status=$?
 python3 "$here/mutants.py" record "$label" "$out"
 # cargo-mutants reports missed mutants and timeouts with exit codes 2 and 3.
 case $status in 0|2|3) ;; *) exit "$status";; esac

@@ -1,5 +1,20 @@
-# Build 27 — Main wave 25 of 32
+# Build 27 — Measure the minutes and answer
 
-Measure main at 9632c05784c50f91ef2d8dd47c36d153c2302edd, round-robin shards **384 through 399 inclusive of 512**. Read worker.md for the tested submit/collect/resume commands and campaign.md for the manifest and receipt contract. Use a clean passing baseline and the frozen tool versions. Run the full active workspace on each pending mutant, including the fixed pins.
+On this one machine, with nothing else running, time four commits in worktrees with their own target directories: main at
+`517050fc568b6cb6154479eb88afd60f7f29fb04`, **salt-only** and **repaired, old suite** from `salt.md`, and the final SHA in `floor.md`. For each, build the
+dependencies first, then clean `engine`, `sansfiat` and `web`, then time `cargo test --workspace --no-run`, `cargo test
+--workspace`, and `cargo nextest run --workspace` (0.9.152). Take the last two twice, alternating commits, and give both. On main and final keep
+every test's time and status. Run them one after another: two at once would spoil the numbers.
 
-Keep the clay's shape. For any necessary correction record the smallest fix and renew the evidence it affects. Reuse validated records on this exact revision. Check the request SHA and all expected identities, including misses, timeouts and unviables. Commit the records, run link and completion receipt for each assigned shard under relay/specs/559/mutants/main/. Recover individual missing identities from partial jobs before declaring the wave complete. Make no test-cull decision in this measurement.
+Write `timing-branch.md` with the commands, machine, versions and readings. Give salt-only against main (what the repaired game
+costs), final against repaired (what the tests cost), and final against main.
+
+For CI, compare the PR's latest green `ci` run with main's at the control: the engine job, `cargo test` in it, and the Relay
+job. Name both runs and whether each had its cache.
+
+Write `answer.md`, under a page: build, run and CI minutes before and after, tests and lines added and removed, the floor's
+counts, main's survivors the properties now catch, and the hours the campaign took apart from CI. A rise is an answer: say it plainly.
+
+Your line of `checks.md`:
+
+> The question is the checks' cost: the minutes `cargo test` and CI take, with the mutants caught held within the floor. The control is `main`.

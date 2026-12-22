@@ -1,6 +1,6 @@
 # Salt keeping on main and the scratch repair
 
-Main is 9632c05784c50f91ef2d8dd47c36d153c2302edd. The experimental tree bounds the used share in actors::spoil_keeping and sets SAVE_VERSION to 38. The build lands the production change and records its own salt-only SHA here. The exact expression tested was:
+Measured on main at 9632c05 (save version 37), and again on 2026-12-22 on the control, main at 517050f (save version 38). The refactor between them moves no digest: the seven-map table, the repaired pins and both probes came out the same, so every number below holds for the control. The repair is therefore **version 39**, and where a section says 38 for the repair, read 39. Build-1 lands the change and records its salt-only and repaired SHAs here. The exact expression tested was:
 
 ```rust
 let used = if free > 0.0 { kept / KEEPING.keeps / free } else { 0.0 }.min(1.0);
@@ -22,7 +22,7 @@ With 100 grain and 0.0035 salt, main leaves −7.771561172376096e−19 salt. The
 
 Both CLIs use the same seed, size and turn arguments as cli/tests/save.rs. The state row passes --state; the led rows also pass --lead. The build reproduces the values from its production source. Version 37 and its pins still govern the main run.
 
-| Small seed | Last turn | Mode | Main v37 | Repair v38 |
+| Small seed | Last turn | Mode | Main (v37, v38) | Repair (v39) |
 |---:|---:|---|---|---|
 | 1 | 290 | watching | 28c60c7dd5b42d4d | b046fd237136cc99 |
 | 2 | 279 | watching | b42e7c11b5f724e3 | 76649daa80ab301e |
@@ -30,7 +30,7 @@ Both CLIs use the same seed, size and turn arguments as cli/tests/save.rs. The s
 | 2 | 300 | led | c9089f40b1b98d3f | 13b0e5ddb28cb546 |
 | 2 | 300 | led, state | 595881b3f11b9f7c | 23edcc4bc26cce5c |
 
-On both sources cargo-mutants 27.1.0 lists 8,276 identities outside core/src/data/**. Their ordered newline-terminated text has SHA-256 7afc6706f1d5524d840405de295855c4b58c94b4aa34d9d7e6b000469d8b110c. Applying the bound to the entire conditional preserves the columns of both division operators; applying it inside the positive arm shifts four mutant names. Build-2 verifies the actual target inventory against mutants/manifest-main.txt.gz.
+On the control and on the repair cargo-mutants 27.1.0 lists the same 8,275 identities outside core/src/data/** (SHA-256 5f3d99d39b7159036116c7c99d7e44b89c69a2bf105a8152cf69367f076ce269, colour codes off). Applying the bound to the entire conditional keeps the columns of both division operators; applying it inside the positive arm shifts four mutant names.
 
 ## Where replay first changes
 
@@ -59,6 +59,6 @@ On a scratch v38 build with the measured salt bound and the round-trip JSON read
 | 1 | 291 | 289 | The new army stands at 350. Clan 134 joins Red there. The native event names the army as the cause. |
 | 3 | 219 | 293 | Red and Blue camps both stand on clan 92's home at 219. The clan belongs to Blue, inspect reports freshRelease false, and the selected clan's Civ field reads Blue. |
 
-Restart from the pick between the two orders. This gives the existing win.mjs assertions a real encounter for each promise if the owner assigns the fixture refresh to this piece or to P.
+Restart from the pick between the two orders. This gives the existing win.mjs assertions a real encounter for each promise; the owner has given the refresh to this piece.
 
 The full unedited www/play/all.mjs on that scratch build ran 33 scripts in Chrome. Thirty-two passed, including game.mjs with its native replay. Only win.mjs failed. The old pick and capital, the win at +4, the defending camp and the clan panel no longer match. The two replacement encounters above ran separately from that suite.

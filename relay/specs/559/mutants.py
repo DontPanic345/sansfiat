@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The piece's mutants: records and per-binary matrix.
 
+  LABEL is mutants/LABEL.jsonl with every mutants/LABEL/*.jsonl.gz.
   mutants.py record LABEL OUTDIR         append OUTDIR/mutants.out's finished mutants to LABEL.jsonl
   mutants.py matrix LABEL [--drop B,..] [--gone ENGINE]
                                          per test binary: what it catches, and what it alone catches;
@@ -9,7 +10,7 @@
 Records name a mutant, its outcome and every nextest binary/test that failed on it.
 Only cli/tests/save.rs compares against fixed digest literals.
 """
-import json, os, re, subprocess, sys, collections
+import collections, glob, gzip, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PINS = {"sansfiat::save"}
@@ -18,9 +19,10 @@ def path(label):
     return os.path.join(HERE, "mutants", label + ".jsonl")
 
 def records(label):
-    if not os.path.exists(path(label)):
-        return []
-    return [json.loads(l) for l in open(path(label)) if l.strip()]
+    """LABEL.jsonl, and every collected mutants/LABEL/*.jsonl.gz."""
+    files = [open(path(label))] if os.path.exists(path(label)) else []
+    files += [gzip.open(f, "rt") for f in sorted(glob.glob(os.path.join(HERE, "mutants", label, "*.jsonl.gz")))]
+    return [json.loads(l) for f in files for l in f if l.strip()]
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 FAIL = re.compile(r"^\s*(?:FAIL|TIMEOUT|SIGSEGV|SIGABRT|SIGKILL|ABORT)\s+\[[^\]]*\]\s+(?:\(\s*\d+/\d+\)\s+)?(\S+)\s+(\S+)")
@@ -52,8 +54,7 @@ def record(label, outdir):
                         killers.add(hit.group(1) + " " + hit.group(2))
             if o["summary"] in {"CaughtMutant", "MissedMutant"}:
                 summary = next((line for line in reversed(lines) if line.lstrip().startswith("Summary [")), "")
-                count = re.search(r"(\d+) failed", summary)
-                expected_failures = int(count[1]) if count else 0
+                expected_failures = sum(int(n) for n in re.findall(r"(\d+) (?:failed|timed out)", summary))
                 if (not re.search(r"[1-9]\d* tests? run", summary)
                         or expected_failures != len(killers)
                         or bool(killers) != (o["summary"] == "CaughtMutant")):
