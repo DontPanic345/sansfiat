@@ -9,7 +9,6 @@ use std::time::Instant;
 
 use engine::data::{Claims, END};
 use engine::judge::{CivLand, Scores, Watch};
-use engine::rng;
 use engine::{stats, Action, Config, Phase, World};
 use serde::Serialize;
 
@@ -124,9 +123,7 @@ pub(crate) struct Report {
 fn played(config: Config, draws: u32) -> (World, Watch) {
     let mut w = to_pick(config);
     w.act(Action::ChooseCiv { civ: None }).expect("watching is always allowed at the pick");
-    for _ in 0..draws {
-        rng::rand(&mut w.rng);
-    }
+    w.roll(draws);
     let mut watch = Watch::new(&w);
     let backstop = END.limit.iter().map(|l| l.1).max().unwrap_or(0) + BACKSTOP;
     while watch.turns() < AFTER || !matches!(w.phase, Phase::Over(_)) {
