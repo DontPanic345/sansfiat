@@ -2,7 +2,7 @@
 //! isn't this build's.
 
 use engine::world::SAVE_VERSION;
-use engine::{Config, Save, World};
+use engine::{stats, Action, Config, Phase, Save, World};
 
 #[test]
 fn a_save_carries_its_version_and_round_trips() {
@@ -32,4 +32,19 @@ fn a_save_of_another_version_is_refused_naming_both() {
     save.version = 1;
     let err = World::replay(&save).unwrap_err();
     assert_eq!(err, "this save is version 1; this build reads version 39");
+}
+
+#[test]
+fn a_fractional_gift_reloads_to_the_bit_and_replays_to_the_same_digest() {
+    let food = 29.609109433276842;
+    let mut w = World::new(Config { seed: 2, ..Config::default() });
+    while w.phase != Phase::Choose {
+        w.act(Action::EndTurn).unwrap();
+    }
+    let civ = w.civs.keys().next().copied();
+    w.act(Action::ChooseCiv { civ }).unwrap();
+    w.act(Action::SetGift { food }).unwrap();
+    let back: Save = serde_json::from_str(&serde_json::to_string(&w.save()).unwrap()).unwrap();
+    assert_eq!(back.log.last(), Some(&Action::SetGift { food }));
+    assert_eq!(stats::digest(&World::replay(&back).unwrap()), stats::digest(&w));
 }
