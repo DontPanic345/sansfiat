@@ -6,7 +6,7 @@ The cause spans three rules. Routes spend days before herding. At zero carrying 
 
 ## The page
 
-At fit zoom on medium 9, dark beasts with pale edges stand along the red and gold territories. The clan panel gives the exact reading to one decimal place. The layer previously gave even an empty herd one beast and accepted a home tile claimed by another clan. It now draws positive stock on the same claims eligible for grazing. The panel still reports an empty stock to the player.
+At fit zoom on medium 9, dark beasts with pale edges stand along the red and gold territories. The clan panel gives the exact reading to one decimal place. The layer previously gave even an empty herd one beast and accepted a home tile claimed by another clan. It now draws positive stock on the same claims eligible for grazing. The panel still reports an empty stock to the player. On the review page, clan 15 falls from 5.0 animals at turn 299 to 0.0 at 300. At 304 its land carries 9.9 again, but its herd stays empty. Clan 566 shows 2.4, 6.8 and 6.8 animals at +10, +20 and +30. At +100 clan 63 has 16.8 animals on six tiles while clan 144 farms on four. The stage page test reports 2,168 changed pixels with the layer off and exactly restores the drawing with it on.
 
 ## The spec against the design
 
