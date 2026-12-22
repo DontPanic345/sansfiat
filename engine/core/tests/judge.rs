@@ -328,3 +328,51 @@ fn a_conquest_reads_as_early_with_its_capital_taken() {
     let at_end = &s.world().standing[over.turn as usize];
     assert_eq!(e.ranks[&me], rank_of(at_end, me), "the rank at the end, at Over");
 }
+
+/// The herds group reads a staged herd: the capital's clan of the first civ keeps one from the start, and
+/// at +100 and +200 it is counted with its animals and what its land carries; at +200 it is a herder
+/// with its tiles and reach, and it is in the total too.
+#[test]
+fn the_herds_group_reads_a_staged_herd() {
+    // Six people a capital, as the herd stages have them: a clan that starves gives its herd up.
+    let mut s = Stage::flat(BIG);
+    let civs = s.civs(&[at_big(-5, 0), at_big(5, 0), at_big(0, -10)], 6.0);
+    s.lead(civs[0]).unwrap();
+    // No AI: its camps would take the capitals in three turns. Each capital's land has grain for its clan.
+    s.world_mut().config.ai = false;
+    for &c in &civs {
+        let cap = s.world().civs[&c].capital;
+        s.food(cap, GRAIN, 50.0);
+    }
+    let cap = s.world().civs[&civs[0]].capital;
+    let id = s.world().clans.values().find(|k| k.home == cap && k.civ == Some(civs[0])).expect("the capital's clan").id;
+    // A herd needs three grass tiles to go on with: the home and two unclaimed neighbours.
+    let near: Vec<usize> =
+        engine::land::neighbours(s.world(), cap).filter(|&t| s.world().tiles[t].claim.is_none()).take(2).collect();
+    let mut land = vec![cap];
+    land.extend(near);
+    land.sort_unstable();
+    for &t in &land {
+        s.world_mut().tiles[t].claim = Some(id);
+        s.food(t, GRAIN, 50.0);
+    }
+    let k = s.world_mut().clans.get_mut(&id).unwrap();
+    k.territory = land;
+    k.herds = 0.3;
+    engine::herds::start(s.world_mut(), id);
+    let mut watch = Watch::new(s.world());
+    for _ in 0..200 {
+        s.turn(1).unwrap();
+        watch.turn(s.world());
+    }
+    let h = watch.scores(s.world(), &civs).herds;
+    let mine = &h.civs[&civs[0]];
+    assert_eq!(mine.herding_100, 1, "{mine:?}");
+    assert_eq!(mine.herding_200, 1, "{mine:?}");
+    assert!(mine.animals_100 > 0.0 && mine.animals_200 > 0.0, "{mine:?}");
+    assert!(mine.carry_200 > 0.0, "{mine:?}");
+    assert_eq!(mine.herders.clans, 1, "{mine:?}");
+    assert!(mine.herders.tiles_per_person() > 0.0 && mine.herders.mean_reach() >= 1.0, "{mine:?}");
+    assert_eq!(h.total.herding_200, 1, "{:?}", h.total);
+    assert!(h.standing_window[&civs[0]] > 0.0, "{:?}", h.standing_window);
+}

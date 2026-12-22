@@ -15,3 +15,11 @@
 - A clan's Store row on the page still counts its breeding stock as food: build-4's to take out (`Clan::stock`).
 - A clan that drops below `HERD.herder` keeps its 3-step tiles until its next move trims them.
 - The goods are 8 (`[f64; 8]`): animals at 5, salt 6, obsidian 7. Page scripts that index a store by number move.
+
+## build-3 → build-4 and review
+- The judge's herds group is `Scores.herds` (`core/src/judge_herds.rs`): per civ and total `HerdCiv` (herding clans, animals, carry at +100 and +200; animal and food harvest to +200; herders, farmers and gatherers as `Group`s at +200; starving clan-turns), `standing_window` per civ, and `festival_animal_turns` (market-turns with `ware[ANIMALS]` above 0; not per civ).
+- The sweep's herds control is `MapJudged.no_herds` and `herds_vs_control` (`cli/src/sweep_herds.rs`), printed by `print_herds` beside the fields block. `judge.md` holds the readings; `/tmp/judge.json` is not committed.
+- The no-herds control's terminal Standing matches `probe.md`'s "off" column to 0.0004 per civ. Herds-on terminal values differ per civ (civs 347, 1600, 1601, 412 by 0.03 to 0.13); the cause is not separated.
+- The fields group's farming gain with herds on is +0.052 (8 civs farming at +200), against the probe's +0.022. The two classify farmers differently; the review should settle which is the right reading.
+- Medium 8 starves at 2.12 times its control, the only map above 1.2. The others sit between 0.87 and 1.18.
+- Test setup: a herd test needs a stage with six people (fourteen starve before the herd can hold), three claimed grass tiles, grain on each, and `config.ai = false`; the AI's camps take the capitals in three turns otherwise.
