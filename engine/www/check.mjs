@@ -486,11 +486,19 @@ for (const e of JSON.parse(sim.events(0))) assert.ok(e.text.length > 0 && KINDS.
 
 // A save carries its version, and one without it is refused with a reason that names the version.
 const save = JSON.parse(sim.save());
-assert.equal(save.version, 38, 'a save carries its version');
+assert.equal(save.version, 39, 'a save carries its version');
 assert.doesNotThrow(() => Sim.load(JSON.stringify(save)), 'a save of this build loads');
 const { version, ...unversioned } = save;
 assert.throws(() => Sim.load(JSON.stringify(unversioned)), /version/, 'a save without a version fails, naming it');
 assert.throws(() => Sim.load(JSON.stringify({ ...save, version: 1 })), /version 1/, 'a save of another version fails, naming it');
+
+// A gift with a long fraction loads as the same number, so the save replays to the same world.
+const GIFT = 29.609109433276842;
+const giver = Sim.load(sim.save());
+giver.act(JSON.stringify({ type: 'setGift', food: GIFT }));
+const given = Sim.load(giver.save());
+assert.equal(JSON.parse(given.save()).log.at(-1).food, GIFT, 'a fractional gift loads to the bit');
+assert.equal(given.digest(), giver.digest(), 'and its save replays to the same digest');
 
 
 // The panels (build-4): a fallen civ reads its fall with no buttons, and an army's shape names its fighters.

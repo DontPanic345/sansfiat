@@ -1,0 +1,252 @@
+[
+  {
+    "id": "build-1",
+    "title": "Repair salt and exact gifts, then shape five properties",
+    "part": "clay",
+    "model": "opus",
+    "effort": "low",
+    "points": 10,
+    "why": "Open 2, New 3, Miss 3, Reach 2. The repairs, their pins and the page encounters are settled by running; independent generators and accounting are the hard part. About ten files: 500 lines of tests, ten of rules, 60 of win.mjs, 100 of evidence."
+  },
+  {
+    "id": "build-2",
+    "title": "Harden the mutation worker; run the properties wide",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "high",
+    "points": 5,
+    "why": "Open 0, New 1, Miss 3, Reach 1. A first worker already ran 16 jobs end to end, so this adapts it: a deadline, a resumable collector and row checks, each tested on made-up faults, then a live resume. A wrong receipt would only show in the campaign, so Miss is 3. About five files, 400 lines, and two long runs."
+  },
+  {
+    "id": "build-3",
+    "title": "Measure main waves 1 to 3 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-4",
+    "title": "Measure main waves 4 to 6 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-5",
+    "title": "Measure main waves 7 to 9 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-6",
+    "title": "Measure main waves 10 to 12 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-7",
+    "title": "Measure main waves 13 to 15 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-8",
+    "title": "Measure main waves 16 to 18 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-9",
+    "title": "Measure main waves 19 to 21 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-10",
+    "title": "Measure main waves 22 to 24 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-11",
+    "title": "Measure main waves 25 to 27 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-12",
+    "title": "Measure main waves 28 to 30 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-13",
+    "title": "Measure main waves 31 to 32 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 2 record files and receipts, and the reconciled matrix."
+  },
+  {
+    "id": "build-14",
+    "title": "Cull against main's whole matrix",
+    "part": "kiln",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 2, New 1, Miss 1, Reach 2. The matrix settles which files catch nothing, but whether a test states a promise or pins the code is read, and every later piece leans on what is left. Haiku medium was too low for that. About 15,000 lines of tests skimmed by the matrix, 30 files and up to 2,000 lines removed."
+  },
+  {
+    "id": "build-15",
+    "title": "Measure branch waves 1 to 3 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-16",
+    "title": "Measure branch waves 4 to 6 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-17",
+    "title": "Measure branch waves 7 to 9 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-18",
+    "title": "Measure branch waves 10 to 12 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-19",
+    "title": "Measure branch waves 13 to 15 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-20",
+    "title": "Measure branch waves 16 to 18 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-21",
+    "title": "Measure branch waves 19 to 21 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-22",
+    "title": "Measure branch waves 22 to 24 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-23",
+    "title": "Measure branch waves 25 to 27 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-24",
+    "title": "Measure branch waves 28 to 30 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 3 record files and receipts."
+  },
+  {
+    "id": "build-25",
+    "title": "Measure branch waves 31 to 32 of 32",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 0,
+    "why": "Open 0, New 0, Miss 0, Reach 0. One resumable command repeated for about 4 hours, up to 30 calls; the collector checks every identity. 2 record files and receipts, and the reconciled matrix."
+  },
+  {
+    "id": "build-26",
+    "title": "Close the floor and count what the properties add",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "high",
+    "points": 4,
+    "why": "Open 0, New 1, Miss 1, Reach 2. The pass condition is an empty list, checked through the worker. Two evidence files and up to a few focused tests, about 150 lines."
+  },
+  {
+    "id": "build-27",
+    "title": "Measure the minutes and answer",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "low",
+    "points": 1,
+    "why": "Open 0, New 1, Miss 0, Reach 0. A fixed timing protocol on four commits and a page of prose. Three evidence files, 150 lines."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "Checks the cull by reading, the floor by identity, the repair on the page, and the minutes in CI. The answer goes in the PR."
+  }
+]

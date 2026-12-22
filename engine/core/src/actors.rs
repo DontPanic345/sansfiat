@@ -112,7 +112,7 @@ pub fn spoil_keeping(store: &mut Basket, back: f64) -> f64 {
     let free = salt - back;
     let kept = food.min(free * KEEPING.keeps);
     let spared = if food > 0.0 { KEEPING.slows * kept / food } else { 0.0 };
-    let used = if free > 0.0 { kept / KEEPING.keeps / free } else { 0.0 };
+    let used = if free > 0.0 { kept / KEEPING.keeps / free } else { 0.0 }.min(1.0);
     for g in 0..N {
         let rate = match GOOD[g].uses {
             Use::Food => GOOD[g].spoil * (1.0 - spared),

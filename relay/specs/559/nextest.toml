@@ -1,0 +1,4 @@
+# main's slowest test takes 28 s here. A mutant that hangs one test fails that test alone, so the row
+# still names every other test that catches it.
+[profile.default]
+slow-timeout = { period = "60s", terminate-after = 2 }
