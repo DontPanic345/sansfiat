@@ -1,15 +1,15 @@
-# Build 3 — Main waves 1 to 3 of 32
+# Build 3: main shards 0 to 47 of 512
 
-Measure **shards 0 to 47 of 512** on the control, main at `517050fc568b6cb6154479eb88afd60f7f29fb04`. From `relay/specs/559/`, run:
+Command: `python3 campaign.py run main 0 47`, repeated while it exits 75.
 
-```sh
-python3 campaign.py run main 0 47
-```
+State at stop (commit eff068c):
+- Range 0 to 47: 238 of 272 identities recorded in mutants/main/wave-01.jsonl.gz, 34 outstanding.
+- Exit 2 (fault): identities 14, 15, 526, 527, 1038 have no row after three attempts.
 
-Repeat it while it exits 75: each call is one foreground call with a ten-minute timeout, and the waves take about
-4 hours in all. Commit and push the records and receipts each time a wave completes. `worker.md` explains the faults.
-Do nothing else while it waits, and start nothing else on hosted runners.
+Evidence (GitHub runs, shard jobs 14 and 15):
+- 50997549666 and 50995889777 (earlier waves) completed without fault.
+- 51009448756 (request main-20261222082035-0279de): shard (15) cancelled at 08:40:52 after 2 mutants; shard (14) cancelled at 08:43:51 after 2 mutants. Each log ends `ERROR interrupted` then `The operation was canceled.`
+- 51016793241 (request main-20261222090002-f40279): shard (15) cancelled at 09:20:12 after 2 mutants; shard (14) cancelled at 09:32:10 after 3 mutants. Same log ending.
+- Neither run hit worker.yml's 150-minute timeout or the 125-minute deadline. No code error appears in the logs before the cancel.
 
-A row that times out or doesn't build is a result: keep it. Never edit a record, drop an identity or change a test. If
-the session nears its end with shards outstanding, commit, and finish `pending` with the command to repeat. Done
-when the command exits 0 for the whole range.
+Not done: no record edited, no identity dropped, no test changed, the attempt limit not raised.
