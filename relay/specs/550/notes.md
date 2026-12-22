@@ -23,3 +23,10 @@
 - The fields group's farming gain with herds on is +0.052 (8 civs farming at +200), against the probe's +0.022. The two classify farmers differently; the review should settle which is the right reading.
 - Medium 8 starves at 2.12 times its control, the only map above 1.2. The others sit between 0.87 and 1.18.
 - Test setup: a herd test needs a stage with six people (fourteen starve before the herd can hold), three claimed grass tiles, grain on each, and `config.ai = false`; the AI's camps take the capitals in three turns otherwise.
+
+## build-4 → review
+- Page and text readings: `page/readings.md`.
+- A clan near the herding margin takes it up and drops it again within a few turns, and each take-up is a feed line:
+  on medium 9 from the pick, clan 632 "takes up herding" on turns 304, 308 and 310.
+- A stage with a market in reach of a lone clan sends it to the festival, where it spends the turn walking and starves
+  (8 and 13 steps both did). `www/play/herds.mjs` puts its clan on an island.

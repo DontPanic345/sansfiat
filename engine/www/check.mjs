@@ -26,10 +26,12 @@ const sim = new Sim(seed, medium.radius);
 const layout = JSON.parse(sim.layout());
 const n = layout.q.length;
 assert.equal(n, 3 * medium.radius * (medium.radius + 1) + 1, 'a hex of radius R has 3R(R+1)+1 tiles');
-for (const key of ['q', 'r', 'terrain', 'fertility', 'river', 'flow', 'lake', 'flood', 'zone', 'pass', 'wild_grain', 'trail_cost', 'span']) {
+for (const key of ['q', 'r', 'terrain', 'fertility', 'river', 'flow', 'lake', 'flood', 'zone', 'pass', 'wild_grain', 'trail_cost', 'span', 'ground', 'graze']) {
   assert.ok(Array.isArray(layout[key]) && layout[key].length === n, `layout.${key} has one entry per tile`);
 }
 assert.equal(layout.radius, medium.radius);
+assert.ok(layout.graze.every((g, i) => g >= 0 && (TERRAIN[layout.terrain[i]].name !== 'mountain' || g === 0)), 'graze is animals a tile carries, none on mountain');
+assert.ok(layout.graze.some((g) => g > 0), 'the map has grazing');
 assert.equal(GOODS.length, RULES.foods + 2, 'the goods are the foods, then salt and obsidian');
 assert.ok(layout.source.every((g) => g === null || GOODS.slice(RULES.foods).includes(g)), 'a source is salt or obsidian');
 assert.ok(GOODS.slice(RULES.foods).every((g) => layout.source.includes(g)), 'the map has a source of each');
@@ -88,6 +90,8 @@ for (const e of all.filter((e) => e.kind === 'clanMerged')) {
 
 // Reasons: each subject's, newest first, at most the kept eight; an id with none has an empty list.
 const v = JSON.parse(sim.view());
+assert.ok(Object.values(v.clans).every((c) => c.herd === null || (c.herd.animals >= 0 && c.herd.carries >= 0 && c.herd.took >= 0)), 'a clan\'s herd is null or its animals, capacity and take');
+assert.ok(Object.values(v.civs).every((c) => c.living.herding >= 0), 'a civ\'s Living counts its herders');
 assert.equal(RULES.notes_shown, 5, 'the panel shows five reasons');
 let reasoned = 0;
 for (const id of Object.keys(v.clans)) {

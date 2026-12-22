@@ -10,6 +10,7 @@ use engine::over::{self, Why};
 use engine::units::{self, Unit, UnitKind};
 use engine::{civs, claim, fields, markets, settle, stats, towns, Action, Clan, Event, Order, Phase, World, GOODS};
 
+use crate::view_clans::{fields_text, herd_text, levy_text, way_text};
 use crate::view_land::{claim_lines, claim_orders, home_orders, settle_lines};
 
 /// The largest clans the view names.
@@ -18,18 +19,6 @@ const CLANS_NAMED: usize = 5;
 const REACH_NAMED: usize = 8;
 /// The events about the led civ the feed shows, the newest first.
 const FEED_SHOWN: usize = 12;
-
-/// A clan's fields this turn for its line, `, fields 3 tiles, 9.4 days, 6.1 grain`; empty for a clan with no share.
-fn fields_text(w: &World, k: &Clan) -> String {
-    if k.fields <= 0.0 {
-        return String::new();
-    }
-    let plots = fields::plots(w, k);
-    let days: f64 = plots.iter().map(|p| p.1).sum();
-    let grain: f64 = plots.iter().map(|p| p.2).sum();
-    let tiles = if plots.len() == 1 { "tile" } else { "tiles" };
-    format!(", fields {} {tiles}, {days:.1} days, {grain:.1} grain", plots.len())
-}
 
 /// A tile as the view names it: its id and its hex.
 pub(crate) fn tile(w: &World, i: usize) -> String {
@@ -87,16 +76,6 @@ fn roster_lines(w: &World, me: u32) -> String {
         );
     }
     out
-}
-
-/// What a civ's clan paid in levy last turn, or why it paid nothing.
-fn levy_text(w: &World, k: &Clan) -> String {
-    let capital = k.civ.and_then(|c| w.civs.get(&c)).map(|c| c.market);
-    match w.levied.get(&k.id) {
-        Some(paid) => format!("paid {paid:.2} food in levy"),
-        None if k.market.is_some() && k.market == capital => "paid no levy".to_string(),
-        None => "pays no levy: it doesn't trade at the capital's market".to_string(),
-    }
 }
 
 /// Whether event `e` is about civ `me`: its civ, one of its units, or one of its clans.
@@ -188,11 +167,12 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     let levy = clans.iter().filter_map(|k| w.levied.get(&k.id)).fold(0.0, |a, p| a + p);
     let l = engine::settling::living(w, me);
     out += &format!(
-        "clans: {} with {people:.1} people, {on_land} with their home on your land; they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
+        "clans: {} with {people:.1} people, {on_land} with their home on your land; they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), herding {:.1}, in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
         clans.len(),
         l.gathering,
         l.farming,
         l.settled,
+        l.herding,
         l.army,
         SETTLING.settle_after,
         SETTLING.farms * 100.0,
@@ -202,13 +182,14 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     for k in clans.iter().take(CLANS_NAMED) {
         let home = if claim::tile_civ(w, k.home) == Some(me) { "on your land" } else { "off your land" };
         out += &format!(
-            "  clan {} at {}: {:.1} people, {}, fed {:.2}{}, {home}, {}\n",
+            "  clan {} at {}: {:.1} people, {}, fed {:.2}{}{}, {home}, {}\n",
             k.id,
             tile(w, k.home),
             k.people,
-            if k.settled { "settled" } else { "gathering" },
+            way_text(k),
             k.fed_ratio,
             fields_text(w, k),
+            herd_text(k),
             levy_text(w, k)
         );
     }
@@ -239,10 +220,11 @@ pub(crate) fn text(w: &World, since: usize) -> String {
             None => "trades at no market, so your gift doesn't reach it".to_string(),
         };
         out += &format!(
-            "  clan {id} at {}, {:.1} people{}: {}; {trades}\n",
+            "  clan {id} at {}, {:.1} people{}{}: {}; {trades}\n",
             tile(w, k.home),
             k.people,
             fields_text(w, k),
+            herd_text(k),
             legs.join(", ")
         );
     }

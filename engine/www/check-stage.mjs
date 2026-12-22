@@ -170,19 +170,30 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   assert.ok(shape.doing.startsWith('Farms a fifth of its days; '), `a farmer's doing line leads with its share: ${shape.doing}`);
   const now = plain.doing.charAt(0).toLowerCase() + plain.doing.slice(1);
   assert.equal(shape.doing.slice('Farms a fifth of its days; '.length), now, 'and then says what the clan says now');
+  // A herder's herd, as data: its row, its doing line, how it lives, and its stock out of its Store.
+  assert.ok(!plain.numbers.some((n) => n.label === 'Herd'), 'a clan with no share has no Herd row');
+  const herding = JSON.parse(JSON.stringify(view));
+  Object.assign(herding.clans[clan.id], { herds: 0.2, settled: false, herd: { animals: 13.94, carries: 27.8, took: 1.674 }, store: [3, 0, 0, 0, 0, 13.94, 0, 0] });
+  const herder = describe(ctxOf(sim)(herding), sel);
+  const herd = herder.numbers.find((n) => n.label === 'Herd');
+  assert.equal(herd?.value, '13.9 animals · land carries 27.8', 'the Herd row counts the animals and what the land carries');
+  assert.ok(herd.tip.startsWith('1.7 animals taken into the harvest last turn'), 'the Herd tooltip says what was taken');
+  assert.ok(herder.doing.startsWith('Keeps a herd; '), `a herder's doing line says so: ${herder.doing}`);
+  assert.equal(herder.numbers.find((n) => n.label === 'Lives by')?.value, 'herding', 'a herder lives by herding');
+  assert.equal(herder.numbers.find((n) => n.label === 'Store')?.value, '3 food', 'the breeding stock is out of the Store row\'s food');
   // The civ's Living row: its three parts, in whole people, with the army counted on top of the clans' people.
   const civ = describe(ctxOf(sim)(view), { kind: 'civ', civ: led });
   const living = civ.numbers.find((n) => n.label === 'Living');
   assert.ok(living, 'the civ panel has a Living row');
   const people = civ.numbers.findIndex((n) => n.label === 'People');
   assert.equal(civ.numbers.findIndex((n) => n.label === 'Living'), people + 1, 'Living comes after People');
-  assert.match(living.value, /^gathering \d+ · farming \d+ · in the army \d+$/, 'Living reads gathering, farming and in the army, in whole people');
+  assert.match(living.value, /^gathering \d+ · farming \d+ · herding \d+ · in the army \d+$/, 'Living reads gathering, farming, herding and in the army, in whole people');
   const L = view.civs[led].living;
-  assert.equal(living.value, `gathering ${Math.round(L.gathering)} · farming ${Math.round(L.farming)} · in the army ${Math.round(L.army)}`, 'Living is the view\'s parts');
-  assert.ok(Math.abs(L.gathering + L.farming - view.civs[led].people) < 1e-9, 'the clans\' people are gathering or farming');
+  assert.equal(living.value, `gathering ${Math.round(L.gathering)} · farming ${Math.round(L.farming)} · herding ${Math.round(L.herding)} · in the army ${Math.round(L.army)}`, 'Living is the view\'s parts');
+  assert.ok(Math.abs(L.gathering + L.farming + L.herding - view.civs[led].people) < 1e-9, 'the clans\' people are gathering, farming or herding');
   const units = Object.values(view.units).filter((u) => u.civ === led).reduce((a, u) => a + u.people, 0);
   assert.ok(Math.abs(L.army - units) < 1e-9 && L.army >= 4.6, 'the army is the people of all its units, the camp of 4.6 among them');
-  assert.ok(L.gathering + L.farming + L.army > view.civs[led].people, 'the army\'s people are on top of the clans\' people (People counts the clans)');
+  assert.ok(L.gathering + L.farming + L.herding + L.army > view.civs[led].people, 'the army\'s people are on top of the clans\' people (People counts the clans)');
 }
 
 // A tile's name says its field ground and its fields: a floodplain tile with ground 20 days, worked by clan 140 for 9.4

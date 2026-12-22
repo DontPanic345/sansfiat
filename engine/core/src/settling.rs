@@ -7,6 +7,7 @@
 
 use crate::data::SETTLING;
 use crate::events::{Event, EventKind};
+use crate::herds;
 use crate::world::World;
 
 /// Serde's skip for `Clan.nursing` while it is 0.
@@ -65,12 +66,14 @@ pub fn found(w: &mut World, civ: u32) {
     w.note(id, format!("settled at founding: {name} is founded on it"));
 }
 
-/// How a civ's people live: the people of its clans that gather and of its settled clans, which farm,
-/// the people of all its units (camps and scouts), and its settled clans out of its clans.
+/// How a civ's people live: the people of its settled clans, which farm, of its other clans that are
+/// herders (`herds::herder`) and of those that gather, the people of all its units (camps and scouts), and
+/// its settled clans out of its clans.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Living {
     pub gathering: f64,
     pub farming: f64,
+    pub herding: f64,
     pub army: f64,
     pub settled: usize,
     pub clans: usize,
@@ -84,6 +87,8 @@ pub fn living(w: &World, civ: u32) -> Living {
         if k.settled {
             l.settled += 1;
             l.farming += k.people;
+        } else if herds::herder(k) {
+            l.herding += k.people;
         } else {
             l.gathering += k.people;
         }

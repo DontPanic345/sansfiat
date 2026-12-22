@@ -24,6 +24,7 @@ export function legendHtml(country) {
       : []),
     [sw('background:#fff2b0;border-radius:50%;width:10px;height:10px;margin:2px 4px;border-color:#3a2c00'), 'pass'],
     [sw('background:hsla(200,70%,55%,.35);border:1px solid hsl(200,70%,55%)'), 'territory'],
+    [sw('background:#3a2314;border:2px solid #f6ecd2;border-radius:50%;width:12px;height:7px;margin:3px 2px'), 'a clan’s herd, on its grass'],
     [sw('background:rgba(26,15,7,.6)'), 'worn land'],
     [sw('background:transparent;border:0;border-top:3px dashed hsl(120,70%,55%);height:0;margin:5px 0'), 'festival route'],
     [sw('background:#f2dca4;border:0;height:3px;margin:5px 0'), 'trail'],
