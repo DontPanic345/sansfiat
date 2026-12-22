@@ -46,6 +46,10 @@ pub struct Config {
     /// farms. Old saves load with it on.
     #[serde(default = "yes")]
     pub fields: bool,
+    /// Whether civ clans keep herds (`herds.rs`). Off is the control: no clan takes one up. On when the
+    /// config omits it.
+    #[serde(default = "yes")]
+    pub herds: bool,
     /// Whether a farmer's home may step onto a tile another clan holds, where living feeds it better.
     /// Off is the control: a farmer's home never steps onto a tile another clan holds, so no two clans
     /// share a home. Old saves load with it on.
@@ -93,6 +97,7 @@ impl Default for Config {
             fight: true,
             limit: None,
             fields: true,
+            herds: true,
             towns: true,
             signposts: true,
             goods: true,

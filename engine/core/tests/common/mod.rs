@@ -123,7 +123,7 @@ pub fn check_territories(w: &World) {
         for &t in &c.territory {
             assert_eq!(owner[t], None, "tile {t} in two territories",);
             owner[t] = Some(c.id);
-            assert!(steps(w, c.home, t) <= CLAN.territory_radius, "clan {}: tile {t} too far from home", c.id);
+            assert!(steps(w, c.home, t) <= engine::herds::radius(c), "clan {}: tile {t} too far from home", c.id);
         }
     }
     for (t, tile) in w.tiles.iter().enumerate() {

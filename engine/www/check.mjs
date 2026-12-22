@@ -26,10 +26,12 @@ const sim = new Sim(seed, medium.radius);
 const layout = JSON.parse(sim.layout());
 const n = layout.q.length;
 assert.equal(n, 3 * medium.radius * (medium.radius + 1) + 1, 'a hex of radius R has 3R(R+1)+1 tiles');
-for (const key of ['q', 'r', 'terrain', 'fertility', 'river', 'flow', 'lake', 'flood', 'zone', 'pass', 'wild_grain', 'trail_cost', 'span']) {
+for (const key of ['q', 'r', 'terrain', 'fertility', 'river', 'flow', 'lake', 'flood', 'zone', 'pass', 'wild_grain', 'trail_cost', 'span', 'ground', 'graze']) {
   assert.ok(Array.isArray(layout[key]) && layout[key].length === n, `layout.${key} has one entry per tile`);
 }
 assert.equal(layout.radius, medium.radius);
+assert.ok(layout.graze.every((g, i) => g >= 0 && (TERRAIN[layout.terrain[i]].name !== 'mountain' || g === 0)), 'graze is animals a tile carries, none on mountain');
+assert.ok(layout.graze.some((g) => g > 0), 'the map has grazing');
 assert.equal(GOODS.length, RULES.foods + 2, 'the goods are the foods, then salt and obsidian');
 assert.ok(layout.source.every((g) => g === null || GOODS.slice(RULES.foods).includes(g)), 'a source is salt or obsidian');
 assert.ok(GOODS.slice(RULES.foods).every((g) => layout.source.includes(g)), 'the map has a source of each');
@@ -64,7 +66,7 @@ assert.ok(sim.ended(), 'the pre-game ends');
 const all = JSON.parse(sim.events(0));
 assert.deepEqual(all, events, 'events(0) is what the cursor collected');
 assert.ok(all.length > 0);
-const KINDS = new Set(['clanDivided', 'clanStarving', 'clanMoved', 'clanFarming', 'clanSettled', 'clanGathers', 'clanMerged', 'peopleLeft', 'marketFormed', 'marketFaded', 'townFormed', 'hearthTamed', 'centreFormed', 'pregameEnded', 'civFounded', 'campRaised', 'warriorsRaised', 'warriorsDisbanded', 'campResupplied', 'campCutOff', 'campHungry', 'warriorsStarved', 'campForaged', 'campPillaged', 'scoutRouteFound', 'scoutNoRoute', 'scoutTrailBuilt', 'scoutPassFound', 'scoutBlocked', 'scoutHungry', 'scoutStarved', 'scoutKilled', 'clanJoined', 'deployed', 'held', 'lineCut', 'clanLeft', 'clanFreed', 'claimTaken', 'scoutRaised', 'skirmish', 'retreated', 'tileTaken', 'archersRaised', 'armySurrendered', 'capitalFell', 'settlementFounded', 'settlementTaken']);
+const KINDS = new Set(['clanDivided', 'clanStarving', 'clanMoved', 'clanFarming', 'clanHerding', 'clanSettled', 'clanGathers', 'clanMerged', 'peopleLeft', 'marketFormed', 'marketFaded', 'townFormed', 'hearthTamed', 'centreFormed', 'pregameEnded', 'civFounded', 'campRaised', 'warriorsRaised', 'warriorsDisbanded', 'campResupplied', 'campCutOff', 'campHungry', 'warriorsStarved', 'campForaged', 'campPillaged', 'scoutRouteFound', 'scoutNoRoute', 'scoutTrailBuilt', 'scoutPassFound', 'scoutBlocked', 'scoutHungry', 'scoutStarved', 'scoutKilled', 'clanJoined', 'deployed', 'held', 'lineCut', 'clanLeft', 'clanFreed', 'claimTaken', 'scoutRaised', 'skirmish', 'retreated', 'tileTaken', 'archersRaised', 'armySurrendered', 'capitalFell', 'settlementFounded', 'settlementTaken']);
 let lastTurn = 0;
 for (const e of all) {
   assert.ok(KINDS.has(e.kind), `known kind ${e.kind}`);
@@ -88,6 +90,8 @@ for (const e of all.filter((e) => e.kind === 'clanMerged')) {
 
 // Reasons: each subject's, newest first, at most the kept eight; an id with none has an empty list.
 const v = JSON.parse(sim.view());
+assert.ok(Object.values(v.clans).every((c) => c.herd === null || (c.herd.animals >= 0 && c.herd.carries >= 0 && c.herd.took >= 0)), 'a clan\'s herd is null or its animals, capacity and take');
+assert.ok(Object.values(v.civs).every((c) => c.living.herding >= 0), 'a civ\'s Living counts its herders');
 assert.equal(RULES.notes_shown, 5, 'the panel shows five reasons');
 let reasoned = 0;
 for (const id of Object.keys(v.clans)) {
@@ -486,7 +490,7 @@ for (const e of JSON.parse(sim.events(0))) assert.ok(e.text.length > 0 && KINDS.
 
 // A save carries its version, and one without it is refused with a reason that names the version.
 const save = JSON.parse(sim.save());
-assert.equal(save.version, 38, 'a save carries its version');
+assert.equal(save.version, 39, 'a save carries its version');
 assert.doesNotThrow(() => Sim.load(JSON.stringify(save)), 'a save of this build loads');
 const { version, ...unversioned } = save;
 assert.throws(() => Sim.load(JSON.stringify(unversioned)), /version/, 'a save without a version fails, naming it');
@@ -518,7 +522,7 @@ const civRaise = civShp.buttons.find((b) => b.stepper && b.label === 'Raise…')
 assert.deepEqual(civRaise.stepper.options.map((o) => o.label), ['warriors', 'archers', 'a scout'], 'a civ raises warriors, archers or a scout');
 // A feed item of a clan's fields selects the clan, as a clan's move does.
 const someClan = Object.values(v.clans)[0];
-for (const kind of ['clanMoved', 'clanFarming', 'clanSettled', 'clanGathers']) {
+for (const kind of ['clanMoved', 'clanFarming', 'clanHerding', 'clanSettled', 'clanGathers']) {
   assert.deepEqual(subjectOf({ v }, { kind, clan: someClan.id, tile: someClan.home }), { kind: 'clan', id: someClan.id }, `a ${kind} item selects its clan`);
 }
 
@@ -527,7 +531,7 @@ await import('./check-stage.mjs');
 // The stage door: a test built from its file and stepped to the end passes; a copy whose surrender hold
 // with its surrender hold by turn 8 fails there, at turn 8, with the hold's words (the verdict is core's).
 const TESTS = JSON.parse(Sim.tests());
-assert.deepEqual(TESTS.map((t) => t.name), ['scout-crosses-a-pass', 'scout-slips-a-fresh-zone', 'ring-starves-an-army', 'zones-meet-and-skirmish', 'zone-blocks-a-march', 'entrenched-camp-holds', 'ringed-army-breaks-out', 'siege-and-fall', 'army-takes-and-cuts-a-claim', 'settlement-founded-and-fed', 'line-finds-another-store', 'army-wins-a-clan', 'nobody-wins-a-shared-home'], 'the list in order');
+assert.deepEqual(TESTS.map((t) => t.name), ['scout-crosses-a-pass', 'scout-slips-a-fresh-zone', 'ring-starves-an-army', 'zones-meet-and-skirmish', 'zone-blocks-a-march', 'entrenched-camp-holds', 'ringed-army-breaks-out', 'siege-and-fall', 'army-takes-and-cuts-a-claim', 'settlement-founded-and-fed', 'line-finds-another-store', 'army-wins-a-clan', 'nobody-wins-a-shared-home', 'herd-grows-to-its-grass', 'herder-holds-wide-land'], 'the list in order');
 const playTest = (json) => {
   const t = Sim.stage_test(json);
   assert.equal(t.staged(), true, 'a test is a staged game');

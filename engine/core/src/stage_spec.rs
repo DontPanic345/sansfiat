@@ -31,6 +31,10 @@ pub struct ClanSpec {
     /// The share of the clan's days to fields (`Clan.fields`) when the stage is built; the notch moves it after.
     #[serde(default)]
     pub fields: f64,
+    /// The share of the clan's days its herd takes (`Clan.herds`) when the stage is built; above 0 it has
+    /// a herd at its start (`herds::start`). The notch moves the share after.
+    #[serde(default)]
+    pub herds: f64,
 }
 
 /// A signpost of civ `civ` (by its place in `civs`) on `at`, posted without the order's checks.
@@ -294,6 +298,10 @@ impl Stage {
             let tiles = k.tiles.iter().map(|r| stage.tile(r)).collect::<Result<Vec<_>, _>>()?;
             let id = stage.living_clan(home, &tiles, k.people);
             stage.world.clans.get_mut(&id).unwrap().fields = k.fields;
+            if k.herds > 0.0 {
+                stage.world.clans.get_mut(&id).unwrap().herds = k.herds;
+                crate::herds::start(&mut stage.world, id);
+            }
             if let Some(n) = k.civ {
                 let civ = *ids.get(n).ok_or(format!("clans: there is no civ {n}"))?;
                 stage.world.clans.get_mut(&id).unwrap().civ = Some(civ);

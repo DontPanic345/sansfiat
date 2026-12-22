@@ -36,12 +36,13 @@ const fn food(name: &'static str) -> Good {
 /// at a fifth of food's weight, and a store loses none of either but by using it. A day of work at a
 /// source gives 0.25 of obsidian and 0.75 of salt: a pan gives three times a hill, so enough salt reaches a
 /// civ's store to pay an army abroad.
-pub const GOOD: [Good; 7] = [
+pub const GOOD: [Good; 8] = [
     food("game"),
     food("grain"),
     food("fruit"),
     food("fish"),
     food("shellfish"),
+    Good { name: "animals", weight: 0.5, spoil: 0.1, eaten: true, uses: Use::Food, dig: 0.0 },
     Good { name: "salt", weight: 0.2, spoil: 0.0, eaten: false, uses: Use::Keeps, dig: 0.75 },
     Good { name: "obsidian", weight: 0.2, spoil: 0.0, eaten: false, uses: Use::Arms, dig: 0.25 },
 ];
@@ -57,7 +58,7 @@ pub const GOODS: [&str; N] = {
     out
 };
 /// How many goods are eaten: the first rows of `GOOD`, as the const check below holds.
-pub const FOOD_N: usize = 5;
+pub const FOOD_N: usize = 6;
 const _: () = {
     let mut g = 0;
     while g < N {
@@ -87,10 +88,11 @@ pub const GRAIN: usize = 1;
 pub const FRUIT: usize = 2;
 pub const FISH: usize = 3;
 pub const SHELLFISH: usize = 4;
-pub const SALT: usize = 5;
-pub const OBSIDIAN: usize = 6;
+pub const ANIMALS: usize = 5;
+pub const SALT: usize = 6;
+pub const OBSIDIAN: usize = 7;
 
-/// Where the goods that aren't eaten come from, and how a clan gathers them (`map.rs`, `clans::reap`).
+/// Where the goods that aren't eaten come from, and how a clan gathers them (`map.rs`, `reap::reap`).
 pub struct SourceRules {
     /// Salt sources per `SMALL_TILES` tiles, on coast and marsh tiles.
     pub salt: usize,
@@ -145,7 +147,7 @@ pub struct ArmsRules {
 /// stand in for numbers. A store holds blades for eighty: a civ keeps what its levy brings.
 pub const ARMS: ArmsRules = ArmsRules { each: 0.5, edge: 1.25, hold: 40.0 };
 
-/// How obsidian blades help a clan gather (`clans::reap`, `actors::worths`).
+/// How obsidian blades help a clan gather (`reap::reap`, `actors::worths`).
 pub struct ToolRules {
     /// Obsidian a person's tools take: a clan with this much a person gathers at the full `gain`.
     pub each: f64,

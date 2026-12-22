@@ -12,12 +12,12 @@ use serde::{Deserialize, Serialize};
 
 use crate::actors::Actor;
 use crate::claim;
-use crate::clans::site_value;
 use crate::data::*;
 use crate::events::{Event, EventKind};
 use crate::land::{cost_map, passable, steps};
 use crate::lots::Lots;
 use crate::market::{total, Basket};
+use crate::reap::site_value;
 use crate::rng::rand;
 use crate::world::World;
 
@@ -253,7 +253,7 @@ pub fn unpost(w: &mut World, civ: u32, tile: usize) {
 }
 
 /// What `tile` is worth as a site: how well it alone would feed a daughter of `CLAN.split_at / 2`
-/// people with an empty store (`clans::site_value`), 1 feeding her in full.
+/// people with an empty store (`reap::site_value`), 1 feeding her in full.
 pub fn worth(w: &World, tile: usize) -> f64 {
     site_value(w, 0, tile, CLAN.split_at / 2.0, &[0.0; N])
 }

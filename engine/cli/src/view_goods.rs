@@ -69,7 +69,7 @@ mod tests {
 
     #[test]
     fn a_store_never_prints_negative_zero() {
-        let store = [40.0, 0.0, -0.0, -1e-12, 0.0, 0.0, 0.0];
+        let store = [40.0, 0.0, -0.0, -1e-12, 0.0, 0.0, 0.0, 0.0];
         let line = stock(&store);
         assert!(line.contains("salt 0.0") && line.contains("obsidian 0.0"), "{line}");
         assert!(!line.contains("-0"), "{line}");

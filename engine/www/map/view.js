@@ -17,6 +17,7 @@ import * as worn from './layers/worn.js';
 import * as trails from './layers/trails.js';
 import * as hearths from './layers/hearths.js';
 import * as fields from './layers/fields.js';
+import * as herds from './layers/herds.js';
 import * as festivalRoutes from './layers/festival-routes.js';
 import * as festivals from './layers/festivals.js';
 import * as land from './layers/land.js';
@@ -41,7 +42,7 @@ import { attach as attachInput } from './input.js';
 import * as pan from './pan.js';
 
 /** The layers, bottom to top. */
-export const LAYERS = [terrain, edges, woods, ridges, fertility, floodplains, rivers, country, passes, hiddenCosts, fields, territories, worn, trails, hearths, sources, festivalRoutes, festivals, land, held, lines, flow, places, clans, leanings, centres, capitals, towns, settle, ring, units, routes, overlay];
+export const LAYERS = [terrain, edges, woods, ridges, fertility, floodplains, rivers, country, passes, hiddenCosts, fields, territories, herds, worn, trails, hearths, sources, festivalRoutes, festivals, land, held, lines, flow, places, clans, leanings, centres, capitals, towns, settle, ring, units, routes, overlay];
 /** The layers a View or Debug toggle leaves off. */
 const OFF = new Set(['territories', 'fertility', 'country', 'hidden-costs', 'worn', 'festival-routes']);
 /** A toggle that switches several layers together. */

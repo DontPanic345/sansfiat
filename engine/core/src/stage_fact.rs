@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::market::total;
 use crate::stage::TileRef;
+use crate::stage_clans::ClanFact;
 use crate::units::{self, Doing, Unit};
 use crate::{claim, settle, EventKind, World};
 
@@ -230,6 +231,8 @@ pub enum Fact {
     ClanHarvested {
         at: TileRef,
     },
+    /// A clan and its herd (`stage_clans.rs`).
+    Clan(ClanFact),
     /// The count of events of the kind, so far or this turn, that match each filter given: the
     /// event's civ and other civ, its tile, the clan whose home is `clan` now, and its amount.
     Events {
@@ -273,6 +276,8 @@ pub struct Reader<'a> {
     pub marks: &'a BTreeMap<char, usize>,
     pub turn: u32,
     pub before: &'a BTreeMap<(u32, usize), f64>,
+    /// Each clan's breeding stock before the turn (`stage_clans::stocks`).
+    pub stocks: &'a BTreeMap<u32, f64>,
 }
 
 /// Every store's food, by civ id and tile: what `storeRose` compares with after the turn.
@@ -476,6 +481,7 @@ impl Reader<'_> {
             },
             Fact::Standing { civ, cmp } => cmp.holds(standing::share(w, self.civ(*civ)?))?,
             Fact::ClanHarvested { at } => self.clan(at, w)?.is_some_and(|k| total(&k.harvest) > 1e-9),
+            Fact::Clan(f) => f.eval(self, w)?,
             Fact::Events { kind, civ, other, at, clan, amount, this_turn, cmp } => {
                 let civ = self.opt_civ(*civ)?;
                 let other = self.opt_civ(*other)?;
@@ -582,6 +588,7 @@ impl Reader<'_> {
             Fact::ClanPeople { at: t, cmp } => format!("the clan at {} has {} people", at(t), cmp.words()),
             Fact::Standing { civ, cmp } => standing::words(&self.civ_name(*civ, w), cmp),
             Fact::ClanHarvested { at: t } => format!("the clan at {} harvested", at(t)),
+            Fact::Clan(f) => f.words(self, w),
             Fact::Events { kind, civ, other, at: t, clan, amount, this_turn, cmp } => {
                 let name = serde_json::to_value(kind).ok().and_then(|v| v.as_str().map(String::from));
                 let mut s = format!("{} {} events", cmp.words(), name.unwrap_or_default());

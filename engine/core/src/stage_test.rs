@@ -9,6 +9,7 @@ use serde_json::{json, Map, Value};
 
 use crate::data::N;
 use crate::stage::{Stage, StageSpec, TileRef};
+use crate::stage_clans;
 use crate::stage_fact::{store_food, Reader};
 pub use crate::stage_fact::{Cmp, Fact};
 use crate::units;
@@ -29,6 +30,8 @@ pub const LIST: &[(&str, &str)] = &[
     ("line-finds-another-store", include_str!("../stage/line-finds-another-store.json")),
     ("army-wins-a-clan", include_str!("../stage/army-wins-a-clan.json")),
     ("nobody-wins-a-shared-home", include_str!("../stage/nobody-wins-a-shared-home.json")),
+    ("herd-grows-to-its-grass", include_str!("../stage/herd-grows-to-its-grass.json")),
+    ("herder-holds-wide-land", include_str!("../stage/herder-holds-wide-land.json")),
 ];
 
 /// A stage test. Its stage is `StageSpec`'s fields beside its own; `orders` are given before the
@@ -136,6 +139,8 @@ pub struct Run {
     counts: Vec<u32>,
     /// Each store's food before the turn, for `storeRose`.
     before: BTreeMap<(u32, usize), f64>,
+    /// Each clan's breeding stock before the turn, for `herdRose`.
+    stocks: BTreeMap<u32, f64>,
 }
 
 impl Run {
@@ -165,6 +170,7 @@ impl Run {
             prev: vec![false; n],
             counts: vec![0; n],
             before: BTreeMap::new(),
+            stocks: BTreeMap::new(),
         };
         for (i, h) in test.holds.iter().enumerate() {
             for f in h.facts() {
@@ -223,6 +229,7 @@ impl Run {
             }
         }
         self.before = store_food(w);
+        self.stocks = stage_clans::stocks(w);
         w.act(Action::EndTurn)?;
         self.turn += 1;
         self.update(w)
@@ -387,7 +394,7 @@ impl Run {
     }
 
     fn reader(&self) -> Reader<'_> {
-        Reader { civs: &self.civs, marks: &self.marks, turn: self.turn, before: &self.before }
+        Reader { civs: &self.civs, marks: &self.marks, turn: self.turn, before: &self.before, stocks: &self.stocks }
     }
 
     fn civ(&self, k: usize) -> Result<u32, String> {

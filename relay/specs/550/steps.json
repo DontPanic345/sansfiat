@@ -1,0 +1,45 @@
+[
+  {
+    "id": "build-1",
+    "title": "clans.rs splits: reap.rs holds what land yields and is worth",
+    "part": "ford",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 2,
+    "why": "Open 0: the functions to move are named. New 0: a move. Miss 0: 21 digests byte for byte. Reach 2: every turn runs it. About 8 files and 600 lines (300 moved, counted twice). The isolated move has a byte-for-byte oracle."
+  },
+  {
+    "id": "build-2",
+    "title": "The herd: animals, the herding job, days that follow the herd, the notch, wide land, two stage tests",
+    "part": "ford",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 0, New 1, Miss 3, Reach 2. Port the measured probe into the split modules. The rule, stock accounting, job interface and stage outcomes are specified. The judge catches economy drift. About 45 files and 1,300 lines including stage tests, pins and engine/AGENTS.md."
+  },
+  {
+    "id": "build-3",
+    "title": "The judge's herds group, the no-herds control and the readings",
+    "part": "ford",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 3,
+    "why": "Open 0: every measure is defined. New 1: adapted from judge_fields.rs and sweep_fields.rs. Miss 1: a test it writes, and probe.md's numbers to compare. Reach 1: the judge and the sweep. About 9 files and 450 lines. It holds the one long run, a 7-minute sweep it waits on once."
+  },
+  {
+    "id": "build-4",
+    "title": "Herds on the page and in the text view",
+    "part": "ford",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 2: the marks, rows and words are fixed, but whether a herd reads among tents is judged by eye. New 1: fields.js, fields.mjs and the panels are patterns. Miss 1: herds.mjs and check.mjs. Reach 2: every redraw and every view. Sonnet, not Haiku, because it looks at its own drawing. About 18 files and 800 lines, counting the clan panel and view text moved twice."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "Reads herds.rs, reap.rs and the larder/stock split cold against animals.md and the spec, checks judge.md against probe.md without a second sweep, follows a herding clan on medium 9 on the page, runs both stage tests on the Tests screen, and gives each owner line its verdict."
+  }
+]

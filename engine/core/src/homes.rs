@@ -6,12 +6,14 @@
 use std::collections::BTreeMap;
 
 use crate::actors::{self, Route};
-use crate::clans::{self, Clan};
+use crate::clans::Clan;
 use crate::data::*;
 use crate::fields;
+use crate::herds;
 use crate::land::{neighbours, passable, steps};
 use crate::markets::{festival_costs, load_to, route, Festival};
 use crate::reach::Scratch;
+use crate::reap::{self, Split};
 use crate::world::World;
 
 /// Each home tile and the clans living on it, ids ascending.
@@ -91,7 +93,7 @@ pub struct Step {
 /// such neighbour nearer it). A clan that is not a farmer weighs its step to the middle of its land the
 /// same way when it lives on a shared home (another clan's home on its tile, or a tile it does not
 /// hold), so a town's clans leave it only when that feeds them better; elsewhere it steps as the move
-/// step has it. Each step is valued from its home by what its labour could reap (`clans::could_reap`):
+/// step has it. Each step is valued from its home by what its labour could reap (`reap::could_reap`):
 /// the territory with the new home in it, less the tiles another clan holds other than the home, trimmed
 /// to the radius, and the festival route priced from there, with what the clan's load at its festival
 /// would gain in trade from there (`markets::load_to`). A step is taken when it feeds the clan
@@ -105,7 +107,7 @@ pub fn step(w: &World, prices: &mut Prices, c: &Clan, changed: &[usize]) -> Opti
     }
     let value = |prices: &mut Prices, home: usize, territory: &[usize]| {
         let (routes, gain) = prices.routes(w, c, home);
-        clans::could_reap(w, c.id, c.people, &c.store, &routes, home, territory, c.fields) + gain / c.people
+        reap::could_reap(w, c.id, c.people, &c.larder(), &routes, home, territory, Split::planned(c)) + gain / c.people
     };
     // The territory from `home`: the changed territory with `home` in it, less the tiles another clan
     // holds other than the home, trimmed to the radius.
@@ -115,7 +117,7 @@ pub fn step(w: &World, prices: &mut Prices, c: &Clan, changed: &[usize]) -> Opti
         if let Err(k) = with.binary_search(&home) {
             with.insert(k, home);
         }
-        actors::trim(w, home, &with, CLAN.territory_radius)
+        actors::trim(w, home, &with, herds::radius(c))
     };
     let stay = land(c.home);
     let now = value(prices, c.home, &stay);
@@ -130,10 +132,10 @@ pub fn step(w: &World, prices: &mut Prices, c: &Clan, changed: &[usize]) -> Opti
         }
     };
     if let Some(target) = fields::home_toward(w, c, changed) {
-        let (home, _) = actors::step_toward(w, c.home, target, changed, CLAN.territory_radius);
+        let (home, _) = actors::step_toward(w, c.home, target, changed, herds::radius(c));
         weigh(prices, home, land(home), "moved its home toward its fields");
     } else if !farmer {
-        let (home, _) = actors::recentre(w, c.home, changed, CLAN.territory_radius);
+        let (home, _) = actors::recentre(w, c.home, changed, herds::radius(c));
         weigh(prices, home, land(home), "moved its home to the middle of its land");
     }
     let festival = c.market.and_then(|m| w.markets.get(&m)).map(|m| m.tile);

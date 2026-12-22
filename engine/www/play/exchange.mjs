@@ -24,8 +24,8 @@ const need = (ok, msg) => {
 const frames = 'new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))';
 
 // goods()'s order: the foods, then salt and obsidian (core/src/data/goods.rs).
-const SALT = 5;
-const OBSIDIAN = 6;
+const SALT = 6;
+const OBSIDIAN = 7;
 
 const R = 4;
 const SPEC = {

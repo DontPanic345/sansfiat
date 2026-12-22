@@ -2,11 +2,13 @@
 //! starving one, sends a daughter to a site it can live on.
 
 use crate::actors;
-use crate::clans::{self, new_clan, pick_site, site_value, sites};
+use crate::clans::{self, new_clan, pick_site, sites};
 use crate::data::*;
 use crate::events::{Event, EventKind};
+use crate::herds;
 use crate::homes;
 use crate::land::steps;
+use crate::reap::site_value;
 use crate::world::World;
 
 /// Splits `tiles` in two halves grown from its two farthest tiles: each half in turn takes the
@@ -70,8 +72,8 @@ pub fn divide_land(w: &mut World, id: u32) {
     }
     // No preference among ties but the lowest tile.
     let home = actors::middle(w, &give, usize::MAX);
-    let mine = actors::trim(w, c.home, &keep, CLAN.territory_radius);
-    let hers = actors::trim(w, home, &give, CLAN.territory_radius);
+    let mine = actors::trim(w, c.home, &keep, herds::radius(&c));
+    let hers = actors::trim(w, home, &give, herds::radius(&c));
     clans::free(w, id, &c.territory);
 
     let did = w.next_id;
@@ -88,6 +90,7 @@ pub fn divide_land(w: &mut World, id: u32) {
     d.gifts = c.gifts.clone();
     d.parent = Some(id);
     d.fields = c.fields;
+    d.herds = c.herds;
     d.settled = c.settled;
     let took = hers.len();
     d.territory = hers;
@@ -123,14 +126,15 @@ pub fn split(w: &mut World, id: u32, posted_only: bool) -> bool {
     d.store = c.store.map(|v| v * share);
     d.actor.lots = c.lots.clone();
     d.fields = c.fields;
-    let posted = crate::settle::draw(w, c.civ, d.id, c.home, people, &d.store, SETTLE.fed).map(|(site, _)| site);
+    d.herds = c.herds;
+    let posted = crate::settle::draw(w, c.civ, d.id, c.home, people, &d.larder(), SETTLE.fed).map(|(site, _)| site);
     let site = match posted {
         Some(site) => site,
         None if posted_only => return false,
         None => {
             let scored: Vec<(usize, f64)> = sites(w, &c, CLAN.scout_range)
                 .into_iter()
-                .map(|s| (s, site_value(w, d.id, s, people, &d.store)))
+                .map(|s| (s, site_value(w, d.id, s, people, &d.larder())))
                 .collect();
             let Some(site) = pick_site(w, &scored, CLAN.settle_fed) else { return false };
             site
