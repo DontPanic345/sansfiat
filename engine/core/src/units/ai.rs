@@ -5,9 +5,10 @@
 //! them; the automatic player's (`script::Auto`) is `World::act`, logged as a player's are. The
 //! planner has no order the player lacks.
 
-use super::line::{line_by, path_between, ring, store_of, turns};
+use super::line::{line_by, path_between, ring_of, store_of, turns};
 use super::paths::{path_cached, reaches, within_march, Paths};
-use super::{camp, cap_of, cut_off, givers_at, pack_cap, room, zone_cap, zone_of, zone_ok, UnitKind, EPS};
+use super::{camp, cut_off, givers_at, pack_cap, room, zone_cap, zone_of, zone_ok, UnitKind, EPS};
+use crate::actors::Carrier;
 use crate::civs;
 use crate::claim;
 use crate::data::*;
@@ -119,13 +120,16 @@ fn plan_with(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
     muster(w, civ, paths, give);
     let armies: Vec<u32> = w.units.values().filter(|u| u.civ == civ && u.camp().is_some()).map(|u| u.id).collect();
     for id in armies {
+        if w.config.pack && w.units.get(&id).and_then(|u| u.camp()).is_some_and(|c| !c.packs) {
+            let _ = give(w, civ, Decision::Order(Order::Pack { unit: id, on: true }));
+        }
         direct(w, civ, id, paths, give);
     }
 }
 
 /// The food `civ`'s mouths eat a turn: its armies' people.
 fn mouths(w: &World, civ: u32) -> f64 {
-    w.units.values().filter(|u| u.civ == civ && u.scout().is_none()).map(|u| u.people).sum::<f64>() * UNIT.food
+    w.units.values().filter(|u| u.civ == civ && u.scout().is_none()).map(|u| u.eats()).sum::<f64>()
 }
 
 /// The levy `civ`'s stores took this turn: the capital's and its settlements'.
@@ -417,7 +421,7 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     }
     let ground = civs::tile_civ(w, here);
     let home_ground = ground == Some(civ);
-    let low = total(&u.store) < PLAN.low * people * UNIT.food;
+    let low = total(&u.store) < PLAN.low * u.eats();
     if low && !home_ground && w.tiles[here].fallow == 0 && total(&w.tiles[here].stock) > EPS {
         if dest.is_some() {
             w.note(id, "its pack is low: it halts to live off the land".to_string());
@@ -438,7 +442,8 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     // An army sets out with its pack full: on its own land it waits for it. At its store it waits only
     // for food the store holds: one that can't fill the pack sets out with what it has, if that's
     // more than `PLAN.low` turns.
-    let (pack, full) = (total(&u.store), PLAN.packed * cap_of(u));
+    // Full is a bare pack, so a deeper one with animals doesn't hold it home.
+    let (pack, full) = (total(&u.store), PLAN.packed * u.eats() * Carrier::Warrior.base().pack);
     let stocked = settle::store(w, civ, home).map_or(0.0, |s| total(&s.store)) + pack + EPS >= full;
     let packed = pack + EPS >= full || (here == home && !stocked && !low);
     let party = people <= PLAN.party + EPS;
@@ -571,7 +576,7 @@ fn raid(w: &World, civ: u32, id: u32, strength: f64, party: bool, paths: &mut Pa
         .filter(|k| k.civ.is_some_and(|c| c != civ))
         .flat_map(|k| k.territory.iter().map(move |&t| (t, t == k.home)))
         .collect();
-    let ring = ring(w, civ);
+    let ring = ring_of(w, id);
     let mut tiles: Vec<(i32, usize)> = civs::alive(w)
         .filter(|o| o.id != civ)
         .flat_map(|o| claim::held(w, o.id).into_iter().filter(move |&t| t != o.capital))
@@ -664,7 +669,7 @@ fn stand(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
 fn post_zone(w: &mut World, civ: u32, id: u32, give: Give) {
     let u = &w.units[&id];
     let Some((p, _, carry)) = line_by(w, id, false) else { return };
-    let afford = carry * (1.0 - UNIT.guarding / UNIT.labour) + EPS >= u.people * UNIT.food;
+    let afford = carry * (1.0 - UNIT.guarding / UNIT.labour) + EPS >= u.eats();
     let stores = settle::roots(w, u.civ);
     let k = UNIT.zone.min(zone_cap(u).saturating_sub(1));
     let tiles: Vec<usize> =

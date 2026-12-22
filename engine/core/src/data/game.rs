@@ -74,6 +74,11 @@ pub struct Config {
     /// and left out of `stats::digest` as `exchange` is.
     #[serde(default = "yes", skip_serializing_if = "is_true")]
     pub ai: bool,
+    /// Whether animals carry (`pack.rs`): off is the control, in which the order is refused, an army
+    /// takes none and a clan's herd adds nothing to its walk. Written only when off, after `ai`, and left
+    /// out of `stats::digest` as `exchange` is.
+    #[serde(default = "yes", skip_serializing_if = "is_true")]
+    pub pack: bool,
 }
 
 fn is_true(b: &bool) -> bool {
@@ -103,6 +108,7 @@ impl Default for Config {
             goods: true,
             exchange: true,
             ai: true,
+            pack: true,
         }
     }
 }

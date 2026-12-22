@@ -36,6 +36,13 @@ pub struct Actor {
     /// Where the wares in its store (and, for a clan, its basket) came from (`lots.rs`).
     #[serde(default, skip_serializing_if = "Lots::is_empty")]
     pub lots: Lots,
+    /// The animals it keeps to carry (`pack.rs`): an army's. They aren't food.
+    #[serde(default, skip_serializing_if = "is_none_kept")]
+    pub beasts: f64,
+}
+
+fn is_none_kept(beasts: &f64) -> bool {
+    *beasts == 0.0
 }
 
 impl Actor {
@@ -49,6 +56,7 @@ impl Actor {
             routes: Vec::new(),
             market: None,
             lots: Lots::default(),
+            beasts: 0.0,
         }
     }
 
@@ -58,9 +66,9 @@ impl Actor {
     }
 
     /// What one person of this actor carries of `by`'s kind (`Carrier::base`): on a route, on a line, in a
-    /// pack. Today it is the kind's base; a pack animal the actor holds will change it.
+    /// pack. Its animals raise it (`pack::carries`).
     pub fn carry(&self, by: Carrier) -> Carry {
-        by.base()
+        crate::pack::carries(by, self.beasts, self.people)
     }
 
     /// The store spoils a turn (`spoil`). Returns the food lost.

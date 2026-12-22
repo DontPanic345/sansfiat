@@ -9,6 +9,7 @@ mod goods;
 mod herds;
 mod land;
 mod map;
+mod pack;
 mod units;
 
 pub use self::civs::*;
@@ -18,6 +19,7 @@ pub use self::goods::*;
 pub use self::herds::*;
 pub use self::land::*;
 pub use self::map::*;
+pub use self::pack::*;
 pub use self::units::*;
 
 // A day is one person's labour for one day; a turn is a year of `CLAN.work` days, the days a person

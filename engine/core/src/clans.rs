@@ -7,6 +7,7 @@ use std::ops::{Deref, DerefMut};
 
 use serde::{Deserialize, Serialize};
 
+use crate::actors::Carrier;
 use crate::actors::{self, Actor, Walks};
 use crate::civs;
 use crate::data::*;
@@ -107,6 +108,12 @@ impl Clan {
         } else {
             0.0
         }
+    }
+
+    /// What one of its people carries of `by`'s kind, its herd carrying as pack animals do
+    /// (`pack::carries`).
+    pub fn carry(&self, by: Carrier) -> Carry {
+        crate::pack::carries(by, self.stock(), self.actor.people)
     }
 
     /// Its store without its breeding stock: what every food sum reads, so the herd is never spent,

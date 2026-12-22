@@ -39,6 +39,9 @@ its horsemen and `riders`. What it was measured at is in `probe.md`.
 
 `SAVE_VERSION` bumps with its pins. Add the files and the order to `engine/AGENTS.md`.
 
+Corrected while building: `Clan::carry` reads no `Config`, so `markets.rs` takes the bare load itself where `Config.pack`
+is off; the stage facts name their army by `civ`; a `stores` entry takes `animals`.
+
 ## Stage tests
 
 `ArmySpec` gets `beasts` (default 0) and `packs`. Facts: `armyBeasts` with a `Cmp`, and `armyInRing { army, at }`, whether tile `at` is under 1 in the army's ring.

@@ -120,7 +120,7 @@ impl Trade {
             } else {
                 self.scores.army_turns_foreign += 1;
                 self.scores.food_foreign += t.food;
-                self.scores.need_foreign += u.people * UNIT.food;
+                self.scores.need_foreign += u.eats();
             }
         }
     }

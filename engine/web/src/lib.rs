@@ -224,7 +224,7 @@ impl Sim {
             .values()
             .map(|u| {
                 let mut row = serde_json::to_value(u).unwrap();
-                let need = u.people * UNIT.food;
+                let need = u.eats();
                 let held: f64 = u.store.iter().sum();
                 row["tile"] = u.tile().into();
                 row["pack_cap"] = units::cap_of(u).into();
@@ -394,7 +394,7 @@ impl Sim {
     #[wasm_bindgen(js_name = lineFrom)]
     pub fn line_from(&self, unit: u32, tile: usize) -> String {
         let w = &self.world;
-        let eats = w.units.get(&unit).map_or(0.0, |u| u.people * UNIT.food);
+        let eats = w.units.get(&unit).map_or(0.0, |u| u.eats());
         let json = units::line_from(w, unit, tile)
             .map(|(cost, carry)| serde_json::json!({ "cost": cost, "carry": carry, "eats": eats }));
         serde_json::to_string(&json).unwrap()

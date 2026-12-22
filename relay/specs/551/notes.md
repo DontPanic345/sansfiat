@@ -6,3 +6,12 @@
 - `packs.rs` compiles only once build-1 and build-2 are in: it reads `Config.pack`, `beasts`, `stretch` and `Fighter::Horsemen`.
 - The sketch counts a rival's `outweighs` on an empty capital as true whatever the army's size. That is main's rule, and why a lone rider takes one.
 - "Catching a wild herd costs days" stays with the owner: the catch is the herd's rule, not carrying's.
+
+## build-1 → later steps
+- `Unit::eats()` is the hook for a horseman's food; `stretch()` and `cap_of` already read it. `units::ring_of(w, unit)` is the army's ring.
+- A clan's off switch is in `markets::walker_load` (`Clan::carry` has no `Config`). An army's is `pack::load` and the order.
+- `load` needs the line to a **store** (`units::store_line`) to carry a turn's food; a stall gives no animals. Keeping reads the animals before the turn's wear.
+- Stage facts `armyBeasts` and `armyInRing` take `civ`, as the other army facts do. `StoreSpec.animals` puts animals in a capital's store.
+- The text view gives every refused raise on one line, and lists a disband by kind only where an army has two kinds: the view at the pick has a 90-line bound (`cli/tests/play.rs`) and sits at 89. build-2's horsemen lines must fit it.
+- With pack animals on, AI armies reach further: the scripted lead on small seed 2 loses its capital near +27, so `core/tests/script.rs`'s order-coverage test uses seed 4. build-4's led-civ bound is the rule for this.
+- `www/play/win.mjs` plays the same opening against Gold's clan 60 (home 111, the army on its way wins clan 19): Gold's army now stands on clan 29's home. A later AI change may move it again.

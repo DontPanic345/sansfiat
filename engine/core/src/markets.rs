@@ -141,7 +141,17 @@ pub fn load(m: &Market, basket: &Basket, people: f64, walk: f64, unit: f64) -> L
 pub fn load_to(w: &World, clan: &Clan, market: u32, cost: f64) -> Load {
     let larder = clan.larder();
     let b: Basket = std::array::from_fn(|f| larder[f] + clan.harvest[f]);
-    load(&w.markets[&market], &b, clan.people, walk_cost(cost, 1.0), clan.carry(Carrier::Clan).load)
+    load(&w.markets[&market], &b, clan.people, walk_cost(cost, 1.0), walker_load(w, clan))
+}
+
+/// What one of `clan`'s walkers carries to a festival: with its herd (`Clan::carry`), or bare where
+/// `Config.pack` is off.
+fn walker_load(w: &World, clan: &Clan) -> f64 {
+    if w.config.pack {
+        clan.carry(Carrier::Clan).load
+    } else {
+        Carrier::Clan.base().load
+    }
 }
 
 /// A clan's festival route to `market` over `path` costing `cost` one way: its yearly cost is the walk
@@ -327,7 +337,7 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
             let c = &w.clans[id];
             let walk = c.routes.first().map_or(0.0, |r| r.cost / c.walkers.max(1.0));
             let back = actors::keeps_back(&c.basket, c.people);
-            let share = load(&w.markets[&mid], &c.basket, c.people, walk, c.carry(Carrier::Clan).load).share;
+            let share = load(&w.markets[&mid], &c.basket, c.people, walk, walker_load(w, c)).share;
             let part = |g: usize| {
                 if GOOD[g].eaten {
                     share

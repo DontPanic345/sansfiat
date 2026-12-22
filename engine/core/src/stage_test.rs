@@ -32,6 +32,7 @@ pub const LIST: &[(&str, &str)] = &[
     ("nobody-wins-a-shared-home", include_str!("../stage/nobody-wins-a-shared-home.json")),
     ("herd-grows-to-its-grass", include_str!("../stage/herd-grows-to-its-grass.json")),
     ("herder-holds-wide-land", include_str!("../stage/herder-holds-wide-land.json")),
+    ("animals-widen-a-line", include_str!("../stage/animals-widen-a-line.json")),
 ];
 
 /// A stage test. Its stage is `StageSpec`'s fields beside its own; `orders` are given before the

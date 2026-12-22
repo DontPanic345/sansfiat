@@ -258,6 +258,7 @@ pub fn give_up(w: &mut World, id: u32, clan: u32) {
     let Some(u) = w.units.remove(&id) else { return };
     if let Some(k) = w.clans.get_mut(&clan) {
         k.people += u.people;
+        k.actor.store[ANIMALS] += u.beasts;
         if w.config.exchange {
             let held = k.store;
             k.actor.lots.arrive(&held, &u.store, &u.lots);
@@ -371,8 +372,11 @@ pub fn disband_kind(w: &mut World, id: u32, n: Option<u32>, fighter: Option<Figh
         share[g] = pack[g] * k / people;
         pack[g] -= share[g];
     }
+    // Those who leave take their share of the animals.
+    let beasts = w.units[&id].beasts * k / people;
     {
         let u = w.units.get_mut(&id).unwrap();
+        u.actor.beasts -= beasts;
         match fighter {
             Some(f) => {
                 u.take_kind(f, k);
@@ -385,6 +389,7 @@ pub fn disband_kind(w: &mut World, id: u32, n: Option<u32>, fighter: Option<Figh
     let clan = home_clan(w, civ);
     if let Some(c) = clan.and_then(|id| w.clans.get_mut(&id)) {
         c.people += k;
+        c.actor.store[ANIMALS] += beasts;
         if w.config.exchange {
             let (held, lots) = (c.store, w.units[&id].lots.clone());
             c.actor.lots.arrive(&held, &share, &lots);

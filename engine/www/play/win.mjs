@@ -1,8 +1,7 @@
 // Winning a clan on the page (#547, build-3): the real small 2 opening, Red leads, the AI plays the rest. At the pick Red raises
-// one warrior at its capital (166), marches it by Move to… onto clan 29's home (155, Gold's, unaligned after its release) and
-// ends turns on the page. The army wins clan 189 on its home at +4 (228: on the way) and frees clan 29 at +6; at +7 Gold's army
-// wins it back. Checks at each point the world, the panel's text, the visible feed and
-// `game.inspect`: the release's panel says who freed the clan and that one more turn here makes it Red's, the feed holds the
+// one warrior at its capital (166), marches it by Move to… onto clan 60's home (111, Gold's) and ends turns on the page. The army
+// wins clan 19 on its home by +4 (on the way) and frees clan 60 at +6; at +7 Gold's army wins it back. Checks at each point the
+// world, the panel's text, the visible feed and `game.inspect`: the release's panel says who freed the clan and that one more turn here makes it Red's, the feed holds the
 // release, and the next turn the fresh cue is gone and the feed says who won the clan. Writes release-panel.png and release-feed.png to --out.
 // Exits non-zero when any of these is missing.   node www/play/win.mjs [--out DIR]
 import { mkdirSync, mkdtempSync } from 'node:fs';
@@ -24,10 +23,10 @@ const need = (ok, msg) => {
 };
 const frames = 'new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))';
 const PICK_TURN = 281;
-const HOME = 155;
+const HOME = 111;
 const CAPITAL = 166;
-const CLAN_WON = 189;
-const CLAN = 29;
+const CLAN_WON = 19;
+const CLAN = 60;
 
 const selectKey = async (page, key, i) => {
   for (let n = 0; n < 8; n++) {
@@ -67,13 +66,13 @@ try {
   const inspect = (id) => page.eval(`JSON.stringify(game.inspect('#${id}'))`).then((s) => JSON.parse(s));
   const turn = () => page.eval('game.view().turn');
 
-  // +4: clan 189 is won on its home (228) by the army on its way.
+  // +4: a clan is won on its home by the army on its way.
   for (let k = 0; k < 4; k++) await page.button('End turn');
   need((await turn()) === PICK_TURN + 4, 'four turns on');
   const c189 = await clan(CLAN_WON);
   need(c189?.civ === me, `clan ${CLAN_WON} is Red's by army at turn ${PICK_TURN + 4} (civ ${c189?.civ})`);
 
-  // +6: Red's army stands alone on clan 29's home and frees it from Gold. The panel says who freed it and that one more turn
+  // +6: Red's army stands alone on clan 60's home and frees it from Gold. The panel says who freed it and that one more turn
   // there makes it Red's, and the feed holds the release.
   await page.button('End turn');
   await page.button('End turn');

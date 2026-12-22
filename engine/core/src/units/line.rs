@@ -54,7 +54,7 @@ pub fn line_from(w: &World, unit: u32, tile: usize) -> Option<(f64, f64)> {
 /// Whether a unit standing on `tile` has no line, or one that carries less than what its people eat
 /// in a turn: the line's reach from there.
 pub fn past_reach(w: &World, unit: u32, tile: usize) -> bool {
-    let eats = w.units.get(&unit).map_or(0.0, |u| u.people * UNIT.food);
+    let eats = w.units.get(&unit).map_or(0.0, |u| u.eats());
     line_from(w, unit, tile).is_none_or(|(_, carry)| carry < eats)
 }
 
@@ -72,7 +72,7 @@ fn line_at(w: &World, unit: u32, from: usize, hold: bool) -> Option<(Vec<usize>,
     let store = line_among(w, unit, from, hold, &stores(w, unit));
     let u = w.units.get(&unit)?;
     let Some((end, food)) = exchange::market_end(w, u) else { return store };
-    let eats = u.people * UNIT.food;
+    let eats = u.eats();
     let feeds = |held: f64, carry: f64| held.min(carry).min(eats);
     let mut best = store.map(|(tiles, cost, carry)| {
         let end = tiles.last().copied().unwrap_or(from);
@@ -91,7 +91,7 @@ fn line_at(w: &World, unit: u32, from: usize, hold: bool) -> Option<(Vec<usize>,
 /// Unit `unit`'s civ's stores, by tile, each with whether it holds a turn of the unit's food.
 fn stores(w: &World, unit: u32) -> Vec<(usize, bool)> {
     let Some(u) = w.units.get(&unit) else { return Vec::new() };
-    let eats = u.people * UNIT.food;
+    let eats = u.eats();
     settle::roots(w, u.civ)
         .into_iter()
         .map(|s| (s, settle::store(w, u.civ, s).is_some_and(|s| total(&s.store) + EPS >= eats)))
@@ -163,6 +163,13 @@ pub fn store_of(w: &World, unit: u32) -> Option<usize> {
 /// the civ. A fallen civ has none.
 pub fn ring(w: &World, civ: u32) -> BTreeMap<usize, f64> {
     ring_from(w, civ, &settle::roots(w, civ))
+}
+
+/// The ring of unit `unit`: its civ's, each share times its `Unit::stretch`. Empty for no unit.
+pub fn ring_of(w: &World, unit: u32) -> BTreeMap<usize, f64> {
+    let Some(u) = w.units.get(&unit) else { return BTreeMap::new() };
+    let stretch = u.stretch();
+    ring(w, u.civ).into_iter().map(|(i, share)| (i, share * stretch)).collect()
 }
 
 /// The ring of `civ`'s capital alone: what `ring` is for a civ with no settlement.
@@ -238,7 +245,7 @@ pub fn cut_off(w: &World, unit: u32) -> bool {
 
 pub(super) fn cut_by(w: &World, unit: u32, hold: bool) -> bool {
     match (line_by(w, unit, hold), w.units.get(&unit)) {
-        (Some((_, _, carry)), Some(u)) => carry + EPS < u.people * UNIT.food,
+        (Some((_, _, carry)), Some(u)) => carry + EPS < u.eats(),
         _ => true,
     }
 }

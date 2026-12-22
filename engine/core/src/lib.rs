@@ -36,6 +36,7 @@ pub mod markets;
 pub mod orders;
 pub mod outlook;
 pub mod over;
+pub mod pack;
 pub mod pregame;
 pub mod reach;
 pub mod reap;

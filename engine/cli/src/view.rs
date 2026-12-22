@@ -1,17 +1,18 @@
 //! The text view of the led civ: what a player of the page can see, in text, read at every decision
 //! by `play`. Every number is read off the world; nothing here changes it.
 
-use engine::data::{Fighter, CIV, FIGHT, LEANING, SETTLE, SETTLING, UNIT};
+use engine::data::{Fighter, CIV, FIGHT, LEANING, SETTLING};
 use engine::data::{ARMS, GOOD, KEEPING, N};
 use std::collections::BTreeMap;
 
 use engine::market::total;
 use engine::over::{self, Why};
 use engine::units::{self, Unit, UnitKind};
-use engine::{civs, claim, fields, markets, settle, stats, towns, Action, Clan, Event, Order, Phase, World, GOODS};
+use engine::{civs, claim, fields, markets, settle, stats, towns, Clan, Event, Phase, World, GOODS};
 
 use crate::view_clans::{fields_text, herd_text, levy_text, way_text};
-use crate::view_land::{claim_lines, claim_orders, home_orders, settle_lines};
+use crate::view_land::{claim_lines, settle_lines};
+use crate::view_orders::legal;
 
 /// The largest clans the view names.
 const CLANS_NAMED: usize = 5;
@@ -314,7 +315,7 @@ fn unit_line(w: &World, u: &Unit) -> String {
         UnitKind::Camp => {
             let cs = u.camp().expect("a camp");
             let pack: f64 = u.store.iter().sum();
-            let need = u.people * UNIT.food;
+            let need = u.eats();
             let feeds = if need > 0.0 { pack / need } else { 0.0 };
             let line = match units::line(w, u.id) {
                 None => "no line".to_string(),
@@ -345,8 +346,15 @@ fn unit_line(w: &World, u: &Unit) -> String {
             let bows = if cs.bows { ", making bows" } else { "" };
             let bows = format!("{bows}, {:.0}% armed with obsidian", cs.armed * 100.0);
             let dest = cs.dest.map_or("none".to_string(), |t| tile(w, t));
+            let beasts = format!(
+                ", pack animals {:.1} (packing {}), saving {:.1} days a turn, keeping {:.1}",
+                u.beasts,
+                if cs.packs { "on" } else { "off" },
+                engine::pack::saves(w, u.id),
+                engine::pack::keeping(u.beasts)
+            );
             format!(
-                "  army {} at {}: {:.1} warriors, {:.1} archers, pack {pack:.1} of {:.1} ({feeds:.1} turns){wares}, entrenched {} turns{bows}, dest {dest}, {line}, {draws}{cut}{cut_at}, hungry {} turns, zone {}, held {}\n",
+                "  army {} at {}: {:.1} warriors, {:.1} archers, pack {pack:.1} of {:.1} ({feeds:.1} turns){wares}{beasts}, entrenched {} turns{bows}, dest {dest}, {line}, {draws}{cut}{cut_at}, hungry {} turns, zone {}, held {}\n",
                 u.id,
                 tile(w, u.tile()),
                 cs.stack[Fighter::Warriors.index()],
@@ -416,137 +424,6 @@ fn feed(w: &World, me: u32, since: usize) -> String {
         let mark = if e.alert { "!" } else { " " };
         out += &format!("  {:>5} {mark} {}\n", e.turn, e.text(w));
     }
-    out
-}
-
-/// The legal orders and actions, each as its JSON with what it needs filled in: a tile order with a
-/// placeholder tile and the tiles it would accept, and only where `validate` passes it now.
-fn legal(w: &World, me: u32) -> String {
-    let ok = |o: Order| w.validate(&Action::Order { civ: me, order: o }).is_ok();
-    let mut out = String::from("legal orders:\n");
-    if ok(Order::Raise { n: 1, kind: UnitKind::Camp, fighter: Fighter::Warriors, into: None, at: None }) {
-        out += "  {\"type\":\"raise\",\"n\":1}  warriors, into a new army at your capital\n";
-    }
-    if ok(Order::Raise { n: 1, kind: UnitKind::Camp, fighter: Fighter::Archers, into: None, at: None }) {
-        out += "  {\"type\":\"raise\",\"n\":1,\"fighter\":\"archers\"}  archers, into a new army at your capital\n";
-    }
-    for s in settle::of(w, me) {
-        let at = s.tile;
-        let raise = |kind, fighter| Order::Raise { n: 1, kind, fighter, into: None, at: Some(at) };
-        if ok(raise(UnitKind::Camp, Fighter::Warriors)) {
-            out += &format!(
-                "  {{\"type\":\"raise\",\"n\":1,\"at\":{at}}}  warriors, into a new army at your settlement at {}\n",
-                tile(w, at)
-            );
-        }
-        if ok(raise(UnitKind::Scout, Fighter::Warriors)) {
-            out += &format!("  {{\"type\":\"raise\",\"n\":1,\"kind\":\"scout\",\"at\":{at}}}  a scout, from your settlement at {}\n", tile(w, at));
-        }
-    }
-    for u in w.units.values().filter(|u| u.civ == me && u.kind() == UnitKind::Camp) {
-        let id = u.id;
-        for f in Fighter::ALL {
-            let name = f.rules().name;
-            let order = Order::Raise { n: 1, kind: UnitKind::Camp, fighter: f, into: Some(id), at: None };
-            if ok(order) {
-                let fighter = if f == Fighter::Warriors { String::new() } else { format!(",\"fighter\":\"{name}\"") };
-                out += &format!("  {{\"type\":\"raise\",\"n\":1{fighter},\"into\":{id}}}  {name} into army {id}\n");
-            }
-        }
-    }
-    let claimed = w.civs[&me].claim.clone();
-    if ok(Order::Claim { tiles: claimed }) {
-        out += &claim_orders(w, me);
-    }
-    out += &home_orders(w, me);
-    if settle::open(w) {
-        let posts = &w.civs[&me].signposts;
-        if posts.len() < SETTLE.signposts {
-            let sites: Vec<usize> = units::signpost_sites(w, me).into_iter().take(6).map(|(_, t)| t).collect();
-            let good = if sites.is_empty() { "none free nearby".to_string() } else { tiles(w, &sites) };
-            out += &format!(
-                "  {{\"type\":\"signpost\",\"tile\":<tile>}}  a place for your clans to settle: land nobody lives on, {} \
-                 steps or more from every capital and settlement (you keep {} at a time, {} now); good sites: {good}\n",
-                SETTLE.spacing,
-                SETTLE.signposts,
-                posts.len()
-            );
-        }
-        for s in posts {
-            out += &format!("  {{\"type\":\"unpost\",\"tile\":{}}}  removes your signpost\n", s.tile);
-        }
-    }
-    for u in w.units.values().filter(|u| u.civ == me) {
-        let id = u.id;
-        let near: Vec<usize> = engine::land::neighbours(w, u.tile()).collect();
-        match u.kind() {
-            UnitKind::Camp => {
-                if ok(Order::Disband { unit: id, n: None, fighter: None }) {
-                    out += &format!("  {{\"type\":\"disband\",\"unit\":{id}}}\n");
-                }
-                for f in Fighter::ALL {
-                    if ok(Order::Disband { unit: id, n: None, fighter: Some(f) }) {
-                        out += &format!(
-                            "  {{\"type\":\"disband\",\"unit\":{id},\"fighter\":\"{}\"}}  its {}\n",
-                            f.rules().name,
-                            f.rules().name
-                        );
-                    }
-                }
-                let mut to: Vec<usize> = near.clone();
-                to.push(units::post(w, me));
-                let places: Vec<usize> = to.into_iter().filter(|&t| ok(Order::Move { unit: id, to: t })).collect();
-                if !places.is_empty() {
-                    out += &format!("  {{\"type\":\"move\",\"unit\":{id},\"to\":<tile>}}  to: {}\n", tiles(w, &places));
-                }
-                let zone: Vec<usize> =
-                    near.iter().copied().filter(|&t| ok(Order::Zone { unit: id, tiles: vec![t] })).collect();
-                if !zone.is_empty() {
-                    out += &format!(
-                        "  {{\"type\":\"zone\",\"unit\":{id},\"tiles\":[<tile>]}}  tiles: {}\n",
-                        tiles(w, &zone)
-                    );
-                }
-                if ok(Order::Zone { unit: id, tiles: Vec::new() }) {
-                    out += &format!("  {{\"type\":\"zone\",\"unit\":{id},\"tiles\":[]}}  undeploys\n");
-                }
-                out += &format!(
-                    "  {{\"type\":\"switches\",\"unit\":{id},\"forage\":<true or false>,\"supply\":<true or false>}}\n"
-                );
-                for (kind, o) in [
-                    ("resupply", Order::Resupply { unit: id }),
-                    ("forage", Order::Forage { unit: id }),
-                    ("pillage", Order::Pillage { unit: id }),
-                ] {
-                    if ok(o) {
-                        out += &format!("  {{\"type\":\"{kind}\",\"unit\":{id}}}\n");
-                    }
-                }
-            }
-            UnitKind::Scout => {
-                let from = u.tile();
-                let places: Vec<usize> =
-                    near.iter().copied().filter(|&t| ok(Order::Route { unit: id, from, to: t })).collect();
-                if !places.is_empty() {
-                    out += &format!(
-                        "  {{\"type\":\"route\",\"unit\":{id},\"from\":{from},\"to\":<tile>}}  to: any tile it may route to, such as {}\n",
-                        tiles(w, &places)
-                    );
-                }
-                if u.scout().is_some_and(|s| s.route.is_some()) {
-                    out += &format!("  {{\"type\":\"clearRoute\",\"unit\":{id}}}\n");
-                }
-            }
-        }
-    }
-    let keep = Action::SetKeep { food: Some(0.0) };
-    if w.validate(&keep).is_ok() {
-        out += "  {\"type\":\"setKeep\",\"food\":<0 or more, or null for the camp's full pack>}\n";
-    }
-    if w.validate(&Action::SetGift { food: 0.0 }).is_ok() {
-        out += &format!("  {{\"type\":\"setGift\",\"food\":<0 to {:.0}>}}\n", CIV.store_cap);
-    }
-    out += "  end [N]: end N turns (1 by default)\n";
     out
 }
 

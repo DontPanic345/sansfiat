@@ -138,6 +138,17 @@ pub enum Fact {
         #[serde(flatten)]
         cmp: Cmp,
     },
+    /// Its pack animals.
+    ArmyBeasts {
+        civ: usize,
+        #[serde(flatten)]
+        cmp: Cmp,
+    },
+    /// The tile's share in its own ring (`units::ring_of`) is under one.
+    ArmyInRing {
+        civ: usize,
+        at: TileRef,
+    },
     /// The civ's army has more people than civ `than`'s.
     MorePeople {
         civ: usize,
@@ -401,6 +412,14 @@ impl Reader<'_> {
                 Some(u) => cmp.holds(total(&u.store))?,
                 None => false,
             },
+            Fact::ArmyBeasts { civ, cmp } => match self.army(*civ, w)? {
+                Some(u) => cmp.holds(u.beasts)?,
+                None => false,
+            },
+            Fact::ArmyInRing { civ, at } => {
+                let t = self.tile(at)?;
+                self.army(*civ, w)?.is_some_and(|u| units::ring_of(w, u.id).get(&t).is_some_and(|&s| s < 1.0))
+            }
             Fact::MorePeople { civ, than } => match (self.army(*civ, w)?, self.army(*than, w)?) {
                 (Some(a), Some(b)) => a.people > b.people,
                 (Some(_), None) => true,
@@ -531,6 +550,7 @@ impl Reader<'_> {
                 Fact::ArmyAt { civ, at: t } => format!("{} is not at {}", army(civ), at(t)),
                 Fact::ArmyCanReach { civ, at: t } => format!("{} can't reach {}", army(civ), at(t)),
                 Fact::LineCut { civ } => format!("{}'s line is open", army(civ)),
+                Fact::ArmyInRing { civ, at: t } => format!("{} is past {}'s ring", at(t), army(civ)),
                 Fact::Fought { at: None } => "no tile is fought over".to_string(),
                 Fact::Fought { at: Some(t) } => format!("{} is not fought over", at(t)),
                 Fact::Besieged { civ } => format!("{} is not besieged", self.civ_name(*civ, w)),
@@ -558,6 +578,8 @@ impl Reader<'_> {
             Fact::ArmyMarching { civ } => format!("{} is marching", army(civ)),
             Fact::ArmyPeople { civ, cmp } => format!("{} has {} people", army(civ), cmp.words()),
             Fact::ArmyPack { civ, cmp } => format!("{}'s pack holds {} food", army(civ), cmp.words()),
+            Fact::ArmyBeasts { civ, cmp } => format!("{} has {} pack animals", army(civ), cmp.words()),
+            Fact::ArmyInRing { civ, at: t } => format!("{} is in {}'s ring", at(t), army(civ)),
             Fact::MorePeople { civ, than } => format!("{} has more people than {}", army(civ), army(than)),
             Fact::ArmyCanReach { civ, at: t } => format!("{} can reach {}", army(civ), at(t)),
             Fact::LineCut { civ } => format!("{}'s line is cut", army(civ)),

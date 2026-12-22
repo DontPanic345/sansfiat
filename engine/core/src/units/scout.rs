@@ -204,7 +204,7 @@ pub fn store_walk(w: &World, id: u32) -> Option<(usize, Vec<usize>, u32)> {
 fn store_walk_by(w: &World, id: u32, open: impl Fn(&World, usize) -> bool) -> Option<(usize, Vec<usize>, u32)> {
     let u = w.units.get(&id)?;
     let shut = shut(w, u.civ);
-    let eats = u.people * UNIT.food;
+    let eats = u.eats();
     let mut best: Option<(bool, f64, usize, Vec<usize>)> = None;
     for store in settle::roots(w, u.civ) {
         let stocked = settle::store(w, u.civ, store).is_some_and(|s| total(&s.store) + EPS >= eats);
@@ -245,7 +245,7 @@ pub fn doing_text(w: &World, u: &super::Unit) -> String {
 /// The turns of eating in scout `id`'s pack.
 pub fn pack_turns(w: &World, id: u32) -> f64 {
     let u = &w.units[&id];
-    total(&u.store) / (u.people * UNIT.food)
+    total(&u.store) / u.eats()
 }
 
 /// Takes up to `want` of food from `civ`'s store on `tile` into scout `id`'s pack.
@@ -272,7 +272,7 @@ fn fill(w: &mut World, id: u32, tile: usize, want: f64) {
 pub(super) fn scout_turn(w: &mut World, id: u32, before: &BTreeMap<usize, Vec<u32>>) {
     let civ = w.units[&id].civ;
     let people = w.units[&id].people;
-    let need = people * UNIT.food;
+    let need = w.units[&id].eats();
     let mut ladder = Ladder::new(people * UNIT.labour + w.units[&id].banked);
     let mut banked = 0.0;
     w.units.get_mut(&id).unwrap().banked = 0.0;
