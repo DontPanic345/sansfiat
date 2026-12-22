@@ -23,8 +23,8 @@ export function marks(model, view) {
   const out = [];
   const homes = new Set(Object.values(model.v.clans).map((c) => c.home));
   for (const c of Object.values(model.v.clans)) {
-    if (!c.herd) continue;
-    const grass = c.territory.filter((i) => view.l.graze[i] > 0).sort((a, b) => (a === c.home) - (b === c.home) || a - b);
+    if (!c.herd || c.herd.animals <= 0) continue;
+    const grass = c.territory.filter((i) => view.l.graze[i] > 0 && model.clanAt(i) === c.id).sort((a, b) => (a === c.home) - (b === c.home) || a - b);
     let left = marksOf(c.herd.animals);
     for (let j = 0; left > 0 && j < grass.length * PLACES.length; j++) {
       const i = grass[j % grass.length];

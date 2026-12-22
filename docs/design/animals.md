@@ -33,3 +33,4 @@ sooner than anyone expects and need feeding when they get there.
 ## 3. Decided
 
 ---
+1. A clan keeps breeding animals back from its levy and festival and trades from the harvest, so selling its surplus leaves a herd for next year. (#550)
