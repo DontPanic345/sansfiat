@@ -3,14 +3,15 @@
 //! Copy to engine/core/examples/led.rs (don't commit it there), then from engine/:
 //!   cargo build --release -p engine --example led
 //!   target/release/examples/led off on
-//! `off` is the control (`Config.pack` off). About 30 s a setting.
+//! `off` is the control (`Config.pack` off). About 30 s a setting. SMALL=12 plays small maps 20 to 31 instead, as packs.rs does.
 use engine::data::*;
 use engine::{units, Action, Config, Order, Phase, UnitKind, World};
 const R: [(&str, u32); 7] = [("large", 8), ("medium", 8), ("medium", 9), ("small", 2), ("small", 3), ("small", 6), ("small", 9)];
 fn main() {
     let sets: Vec<String> = std::env::args().skip(1).collect();
+    let maps: Vec<(&str, u32)> = match std::env::var("SMALL") { Ok(n) => (20..20 + n.parse::<u32>().unwrap()).map(|s| ("small", s)).collect(), Err(_) => R.to_vec() };
     let rows: Vec<(String, f64, u32, Option<u32>)> = std::thread::scope(|s| {
-        let runs: Vec<_> = R.iter().map(|&(size, seed)| (size, seed, &sets)).map(|(size, seed, sets)| s.spawn(move || map(size, seed, sets))).collect();
+        let runs: Vec<_> = maps.iter().map(|&(size, seed)| (size, seed, &sets)).map(|(size, seed, sets)| s.spawn(move || map(size, seed, sets))).collect();
         runs.into_iter().flat_map(|r| r.join().unwrap()).collect()
     });
     for set in &sets {

@@ -4,6 +4,7 @@
 //! home blocks a rival's there, so defending is standing on the home.
 
 use super::line::{path_between, turns};
+use super::paths::within_march;
 use super::EPS;
 use crate::data::*;
 use crate::land::steps;
@@ -51,9 +52,10 @@ fn homes(w: &World) -> BTreeMap<usize, Vec<(Option<u32>, f64)>> {
 pub fn defend(w: &World, civ: u32, id: u32, strength: f64) -> Option<HomeGoal> {
     let (from, march) = w.units.get(&id).map(|u| (u.home, u.march()))?;
     let mut best: Option<(f64, u32, usize)> = None;
+    let within = within_march(w, from, PLAN.march, march);
     for (home, clans) in homes(w) {
         let ours: f64 = clans.iter().filter(|c| c.0 == Some(civ)).map(|c| c.1).sum();
-        if ours <= EPS {
+        if ours <= EPS || !within.contains_key(&home) {
             continue;
         }
         let near = w.units.values().any(|o| {
@@ -77,14 +79,15 @@ pub fn defend(w: &World, civ: u32, id: u32, strength: f64) -> Option<HomeGoal> {
     best.map(|(people, _, home)| HomeGoal { home, people, defend: true })
 }
 
-/// The clan home army `id` goes to win: a home with clans not `civ`'s, no more than `PLAN.march`
-/// turns' walk away (`HOMES.party_walk` for a `party`), not a rival's capital, whose standing rivals it outweighs by
+/// The clan home army `id` goes to win: a home with clans not `civ`'s, no more than `far`
+/// turns' walk away, with no rival's clans on it where `free`, not a rival's capital, whose standing rivals it outweighs by
 /// `PLAN.edge`. Scored by the people it brings over a turn, the people there over its walk and the
 /// turn ends that win them (one for an unaligned clan, two for a rival's), a rival's people counting
 /// `HOMES.rival` more for the Standing they cost the rival.
-pub fn take(w: &World, civ: u32, id: u32, strength: f64, party: bool) -> Option<HomeGoal> {
+pub fn take(w: &World, civ: u32, id: u32, strength: f64, far: u32, free: bool) -> Option<HomeGoal> {
     let (from, march) = w.units.get(&id).map(|u| (u.home, u.march()))?;
     let mut best: Option<(f64, usize, f64)> = None;
+    let within = within_march(w, from, far, march);
     for (home, clans) in homes(w) {
         let (mut value, mut people, mut ends) = (0.0, 0.0, 0u32);
         for &(c, n) in clans.iter().filter(|c| c.0 != Some(civ)) {
@@ -98,17 +101,28 @@ pub fn take(w: &World, civ: u32, id: u32, strength: f64, party: bool) -> Option<
             }
         }
         let capital = crate::civs::alive(w).any(|c| c.id != civ && c.capital == home);
-        if people <= EPS || capital || !TERRAIN[w.tiles[home].terrain].land {
+        if people <= EPS
+            || (free && ends == 2)
+            || capital
+            || !within.contains_key(&home)
+            || !TERRAIN[w.tiles[home].terrain].land
+        {
+            continue;
+        }
+        // Another army of its own is on it already.
+        if w.units.values().any(|o| {
+            o.civ == civ
+                && o.id != id
+                && o.camp().is_some()
+                && (o.dest() == Some(home) || (o.dest().is_none() && o.home == home))
+        }) {
             continue;
         }
         let on = guard(w, civ, home);
         if on > EPS && strength <= PLAN.edge * on {
             continue;
         }
-        let Some(t) = walk(w, from, home, march).filter(|&t| t <= PLAN.march || (party && t <= HOMES.party_walk))
-        else {
-            continue;
-        };
+        let Some(t) = walk(w, from, home, march).filter(|&t| t <= far) else { continue };
         let score = value / f64::from(t + ends);
         if best.is_none_or(|b| score > b.0 + EPS) {
             best = Some((score, home, people));

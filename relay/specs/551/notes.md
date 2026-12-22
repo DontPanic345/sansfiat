@@ -33,3 +33,14 @@
 - A horse party's cut-off and hunger texts still say "warriors" (the engine's note "a turn's food for its warriors", the
   panel's "loses a warrior"): for whoever next touches them.
 - `check.sh` whole runs past ten minutes: run `www/play/all.mjs` as its own call.
+
+## build-4 → later steps
+- The AI's riders are `units/ai_riders.rs` (`RIDERS` in `data/units.rs`); `ai_land.rs` holds the claim and signposts moved out of `ai.rs`.
+  `canvas.md` has the settings and the two watched games.
+- `packs.rs` counts horsemen `off the post` as away from the post and from every store, since that is where they wait.
+- `paths::within_march` takes the turns and the march. Clan homes are looked at only inside it: without that, a turn on large 8 took ten times as long.
+- `SAVE_VERSION` is also pinned in `www/check.mjs`.
+- An idle player with two warriors falls more often on the held-out maps than on main (7 of 36 against 3): read it again after any planner change.
+- Red's party on medium 9 is called home for its capital five times in 20 turns: rule 2 of `direct` sends whichever army is asked first, so
+  riders and foot both answer one threat. Letting one answer is the next thing to try.
+- Horse parties' cut-off note still says "for its warriors".

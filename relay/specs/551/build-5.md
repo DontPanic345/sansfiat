@@ -7,7 +7,7 @@ Add the no-pack control to `sweep --judge`, run it once, and write down what it 
 1. **`core/src/judge_pack.rs`**, a `pack` group in `Scores`, on the pattern of `judge_herds.rs`. Per civ, from the pick to +200:
    - every 10 turns it is alive: its ring tiles (share under 1) at its best-supplied army's `Unit::stretch()`, or bare with no army, and those of them it claims; the mean of each;
    - its mean pack animals, and its mean horsemen;
-   - army-turns of horsemen, and those away from the civ's post (`units::post`); the claimed tiles they took (`ClaimTaken` by a unit with
+   - army-turns of horsemen, and those away from the civ's post (`units::post`) and its stores (`settle::roots`), where riders wait; the claimed tiles they took (`ClaimTaken` by a unit with
      horsemen) and the clans they won (`ClanJoined`, `By::Army`, one of them on its home). `packs.rs` counts all four the same way.
 2. **`cli/src/sweep_packs.rs`**, on the pattern of `sweep_herds.rs`: each map also run with `Config.pack` off. `packs_vs_control` holds, per map and in total:
    - each civ with mean pack animals above 0.1 paired with itself in the control: ring tiles and claimed ring tiles, their means and how many gain;
@@ -22,7 +22,7 @@ Add the no-pack control to `sweep --judge`, run it once, and write down what it 
 with a timeout of 20 minutes, and wait for it with one call (`timeout 590 tail --pid=PID -f /dev/null`, again if it hasn't ended).
 Then main's from `relay/specs/550/judge.md` (its Branch column is main today).
 
-Then two short ones on the finished engine, as their headers say: `packs.rs` with `SMALL=12` (`off on`, 15 s) and `led.rs` (`off on`, a minute).
+Then two short ones on the finished engine, as their headers say: `packs.rs` with `SMALL=12` (`off on`, 15 s) and `led.rs` (`off on`, a minute; `SMALL=12` plays the held-out maps, whose readings are in `canvas.md`).
 
 Write `relay/specs/551/judge.md`:
 

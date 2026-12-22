@@ -38,7 +38,7 @@ fn one(mut w: World) -> String {
     let mut per: Vec<[f64; 9]> = vec![[0.0; 9]; civs.len()];
     let (mut starve, mut ct) = (0u32, 0u32);
     let (mut at, mut hu, mut far, mut farh, mut out, mut outh) = (0u32, 0u32, 0u32, 0u32, 0u32, 0u32);
-    // Horsemen: their army-turns, those off the civ's post, the claimed tiles they took, the clans they won.
+    // Horsemen: their army-turns, those off the civ's post and stores, the claimed tiles they took, the clans they won.
     let (mut hor, mut haway, mut hclaim, mut hwins, mut mark) = (0u32, 0u32, 0.0, 0u32, w.events.len());
     let horse = |u: &units::Unit| u.camp().is_some_and(|c| c.stack[Fighter::Horsemen.index()] > 1e-9);
     while w.turn < pick + 200 {
@@ -54,7 +54,7 @@ fn one(mut w: World) -> String {
         mark = w.events.len();
         for (c, at) in w.units.values().filter(|u| horse(u)).map(|u| (u.civ, u.home)) {
             hor += 1;
-            haway += (at != units::post(&w, c)) as u32;
+            haway += (at != units::post(&w, c) && !engine::settle::roots(&w, c).contains(&at)) as u32;
         }
         for c in w.clans.values() { ct += 1; starve += c.starving as u32; }
         let sample = (w.turn - pick) % 10 == 0;

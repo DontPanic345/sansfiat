@@ -237,7 +237,8 @@ pub const FIGHTERS: [FighterRules; Fighter::ALL.len()] = [
         eats: 1.5,
         march: 2.0,
         note: "A rider strikes harder than a walker and holds ground worse, eats for a horse as well, and covers two \
-               days of walking in one. A first guess at the strength, to be settled in games.",
+               days of walking in one. Even strengths win fewer clans, and 1.5 and 0.5 take fewer tiles \
+               (relay/specs/551/canvas.md).",
     },
 ];
 
@@ -271,6 +272,26 @@ pub const FIGHT: FightRules = FightRules {
     note: "Tuned on small seed 2's stories (relay/specs/104/glaze.md): at rate 0.2 a fight moves Standing \
            and a party of 2-3 still lasts its contested turns; a beaten stack retreats a step and starves \
            or surrenders at surrender 3 (the stack's and surrender story's armies both do).",
+};
+
+/// The planner's horsemen (`units/ai_riders.rs`).
+pub struct RiderRules {
+    /// People: the smallest party that rides on a rival, for its land or its clans.
+    pub set: f64,
+    /// People: the smallest party that rides to win clans no civ has.
+    pub free: f64,
+    /// People: the most riders a party has.
+    pub most: f64,
+    pub note: &'static str,
+}
+
+pub const RIDERS: RiderRules = RiderRules {
+    set: 3.0,
+    free: 2.0,
+    most: 4.0,
+    note: "Tried on the seven retro maps and twelve others (relay/specs/551/canvas.md). Pairs that raid rivals bring \
+           down 5 of 21 idle led civs where threes bring down 2; pairs kept home wait tens of turns for a third. Six \
+           empty the stores and take no more.",
 };
 
 /// How the planner weighs clan homes (`units::ai_clans`).
