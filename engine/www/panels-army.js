@@ -17,21 +17,23 @@ export function campShape(ctx, u) {
   const capital = v.civs[u.civ]?.capital === u.tile;
   const marching = u.dest != null;
   const r = marching ? JSON.parse(sim.route(u.id)) : null;
+  const marchWords = marching ? `Marching to ${hex(ctx, u.dest)}${r ? `: ${routeWords(r)}` : ': no route'}` : '';
   let base;
   // A camp cut off by a rival's land, hungry `fight.surrender` turns and not marching, surrenders whole.
   const yields = u.cut_by != null && (u.dest == null || u.dest === u.tile) && rules.fight.surrender <= rules.hungry_turns;
   if (u.hungry > 0 && yields) base = `Hungry ${plural(u.hungry, 'turn')}, cut off by ${civName(ctx, u.cut_by)}’s land: surrenders to ${civName(ctx, u.cut_by)} at ${rules.fight.surrender}`;
-  else if (u.hungry > 0) base = `Hungry ${plural(u.hungry, 'turn')}: loses a warrior at ${rules.hungry_turns}`;
+  else if (u.hungry > 0) base = `Hungry ${plural(u.hungry, 'turn')}: loses a warrior at ${rules.hungry_turns}${marching && u.hungry >= rules.fight.surrender - 1 ? '; stopped where a rival’s land cuts its line, it surrenders' : ''}`;
   else if (yields) base = `Cut off by ${civName(ctx, u.cut_by)}’s land: hungry ${rules.fight.surrender} turns standing here, it surrenders`;
   else if (u.cut_at) base = `Cut off: ${civName(ctx, u.cut_at.by)}'s army holds its line at ${hex(ctx, u.cut_at.at)}: ${supplyWords(u)}`;
   else if (u.cut_off) base = `Cut off: ${supplyWords(u)}`;
-  else if (marching) base = `Marching to ${hex(ctx, u.dest)}${r ? `: ${routeWords(r)}` : ': no route'}`;
+  else if (marching) base = marchWords;
   else if (deployed) base = `Holding ${u.territory.length} tiles round ${hex(ctx, u.tile)}`;
   else if (capital) base = 'At the capital';
   else base = `At ${hex(ctx, u.tile)}`;
   const extra = [];
   if (v.contested?.includes(u.tile)) extra.push(`Fighting at (${hex(ctx, u.tile)})`);
   if (u.bows) extra.push('Making bows');
+  if (marching && base !== marchWords) extra.push(marchWords);
   if (u.cut_off && !base.startsWith('Cut off')) extra.push(`Cut off: ${supplyWords(u)}`);
   const doing = [...extra, base].join(' · ');
 
