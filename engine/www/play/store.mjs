@@ -67,7 +67,7 @@ try {
   const led = await page.eval('game.view().player');
   const home = await page.eval(`game.view().civs[${led}].capital`);
   await page.select(home, 'civ');
-  for (let k = 0; k < 40 && (await page.eval(`game.view().civs[${led}].keep`)) > 0; k++) await page.button('Keep −1');
+  await page.stepper('Keep…', { n: 0, go: true });
   for (let k = 0; k < 20 && (await page.eval(`game.view().civs[${led}].gift`)) < 10; k++) await page.button('Gift +1');
   const army = () => page.eval(`Object.values(game.view().units).find((u) => u.civ === ${led} && u.kind === 'camp')`);
   await page.button('End turn');

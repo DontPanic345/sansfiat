@@ -1,4 +1,4 @@
-//! Alerts: the led civ's trouble, flagged once as it starts, and `PeopleLeft` for the people a civ's
+//! Alerts: the led civ's trouble, flagged once as it starts, and the feed's `PeopleLeft` for the people a civ's
 //! clans send to clans not of it.
 
 mod common;
@@ -116,7 +116,6 @@ fn each_row_of_the_alert_table() {
         LineCut,
         ScoutHungry,
         ScoutStarved,
-        PeopleLeft,
         ClanFreed,
         Retreated,
         ScoutKilled,
@@ -125,8 +124,9 @@ fn each_row_of_the_alert_table() {
         SettlementTaken,
         ArmySurrendered,
         CapitalFell,
+        CapitalThreatened,
     ];
-    let never = [GameOver, CampRaised, WarriorsDisbanded, CampForaged, SettlementFounded, MarketFormed];
+    let never = [PeopleLeft, GameOver, CampRaised, WarriorsDisbanded, CampForaged, SettlementFounded, MarketFormed];
     let (mut w, ids, _) = three();
     let (red, blue) = (ids[0], ids[1]);
     w.act(Action::ChooseCiv { civ: Some(red) }).unwrap();

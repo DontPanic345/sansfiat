@@ -1,7 +1,4 @@
-use engine::data::{
-    ANIMALS, ARMS, CIV, FIELD, FIGHT, FIGHTERS, HERD, LEANING, NOTES, PACK, PREGAME, SETTLE, SETTLING, SIZES, TENDING,
-    TRAIL, UNIT,
-};
+use engine::data::{ANIMALS, PACK, TRAIL};
 use engine::inspect;
 use engine::map::Tile;
 use engine::over::{self, Why};
@@ -9,13 +6,14 @@ use engine::script::Lead;
 use engine::stage::{Stage, StageSpec};
 use engine::units::UnitKind;
 use engine::{
-    civs, fields, herds, markets, outlook, settle, stats, units, Action, Basket, Config, Phase, Save, World, FOODS,
-    GOODS, TERRAIN,
+    civs, fields, herds, markets, outlook, settle, stats, units, Action, Basket, Config, Phase, Save, World, GOODS,
+    TERRAIN,
 };
 use std::collections::BTreeMap;
 
 use wasm_bindgen::prelude::*;
 
+mod rules;
 mod stage_test;
 mod stores;
 use engine::stage_test::Run;
@@ -561,54 +559,4 @@ pub fn terrain() -> String {
         .map(|t| serde_json::json!({ "name": t.name, "color": t.color, "land": t.land, "move_cost": t.move_cost }))
         .collect();
     serde_json::to_string(&rows).unwrap()
-}
-
-/// `[{name, radius}]` as JSON: the map sizes a player can pick.
-#[wasm_bindgen]
-pub fn sizes() -> String {
-    let rows: Vec<_> =
-        SIZES.iter().map(|(name, radius)| serde_json::json!({ "name": name, "radius": radius })).collect();
-    serde_json::to_string(&rows).unwrap()
-}
-
-/// The goods' names (the foods, then salt and obsidian), in the order of every basket, as JSON.
-#[wasm_bindgen]
-pub fn goods() -> String {
-    serde_json::to_string(&GOODS).unwrap()
-}
-
-/// Rules the page needs to read the world, as JSON: `{tame_turns, players, unit_labour, unit_food,
-/// hungry_turns, store_cap, join, levy, gift_max, notes_shown, save_version, fighters, fight, foods (how many of `goods()` are foods, which come first), arms {edge, each}}`. `join` is the
-/// leaning at which a clan joins a civ and `levy` the share of what it brings to market a civ's clan pays; `gift_max` is the most a civ can give a turn (its store cap);
-/// `notes_shown` is how many reasons the panel shows. `fighters` is `[{name, attack, defence}]` in
-/// `Fighter` order (strength per person attacking and defending); `fight` is `{entrench, entrench_cap,
-/// hungry, surrender}`: a defender's strength gained per turn still and its cap, the factor on an army
-/// hungry last turn, and the hungry turns that surrender it. `field` is `{farmer}`: the share of its days from
-/// which a clan is a farmer (`FIELD.farmer`). `herd` is `{herder}`: the share from which a clan is a herder
-/// (`HERD.herder`).
-#[wasm_bindgen]
-pub fn rules() -> String {
-    serde_json::json!({
-        "tame_turns": TENDING.tame_turns,
-        "players": PREGAME.players,
-        "unit_labour": UNIT.labour,
-        "unit_food": UNIT.food,
-        "hungry_turns": UNIT.hungry_turns,
-        "store_cap": CIV.store_cap,
-        "join": LEANING.join,
-        "levy": CIV.levy,
-        "gift_max": CIV.store_cap,
-        "notes_shown": NOTES.shown,
-        "save_version": engine::world::SAVE_VERSION,
-        "pack_loads": PACK.loads,
-        "fighters": FIGHTERS.iter().map(|f| serde_json::json!({ "name": f.name, "attack": f.attack, "defence": f.defence, "march": f.march })).collect::<Vec<_>>(),
-        "fight": { "entrench": FIGHT.entrench, "entrench_cap": FIGHT.entrench_cap, "hungry": FIGHT.hungry, "surrender": FIGHT.surrender },
-        "field": { "farmer": FIELD.farmer },
-        "herd": { "herder": HERD.herder },
-        "settling": { "farms": SETTLING.farms, "gathers": SETTLING.gathers },
-        "signposts": SETTLE.signposts,
-        "foods": FOODS.len(),
-        "arms": { "edge": ARMS.edge, "each": ARMS.each },
-    })
-    .to_string()
 }

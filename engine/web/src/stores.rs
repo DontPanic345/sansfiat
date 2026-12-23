@@ -1,9 +1,9 @@
 //! The view's rows about stores and strength: each civ's gift and ledger, each settlement's ledger, an
 //! army's strength and pay, a scout's route in turns, and what a raise would add.
 
+use engine::data::UNIT;
 use engine::units::{self, Unit};
 use engine::{exchange, gifts, ledger, settle, Action, Order, World};
-use engine::data::UNIT;
 use serde_json::{json, Value};
 
 /// A civ's `gift_places` (`[{market, tile, clans, given}]`, each market it gives at), `gift_near` (null when
