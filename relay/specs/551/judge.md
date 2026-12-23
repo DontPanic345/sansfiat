@@ -36,6 +36,12 @@ On QA’s twelve additional maps, all 31 pack-using civs gain ring tiles and 29 
 
 The canvas caps led losses with two or four defenders at three of 21 on the retro maps. Pairs may win unaligned clans, three may raid, and the foot army targets capitals. With two warriors, two led capitals fall in each run. With four, three fall against one, first at +31. Held out, eight of 36 fall with two warriors against three. Replaying QA’s orders under the final combat rule still wins both games by conquest (+78 and +18). Feature Standing is 44.6% against idle’s 4.6%, general 49.2% against 11.3%.
 
+A second review session led Red on medium 551, a map no step had run, through the text view (final engine, no code changed).
+At the pick horsemen are refused because no clan keeps a herd, at +1 because no herd has an animal to spare, and at +4 one is
+raised. To tile 1103, 20 days' round trip from the capital, the rider takes one turn and two warriors take two. There the
+warriors' 0.3 pack animals save 2.9 days a turn and their line carries 1.8 food. Both walk home and refill. The save replays
+to the same digest twice (turn 293, d8b6e14418523e7b).
+
 ## Build-5 before the casualty fix
 
 Build-5's readings: the no-pack control in `sweep --judge`, and the harnesses on the finished engine. Nothing tuned.

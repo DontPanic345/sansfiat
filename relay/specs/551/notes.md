@@ -29,7 +29,7 @@
 
 ## build-3 → later steps
 - Page: the army's panel is `www/panels-army.js`; the army's ring is `Sim.ringOf`; the feed has `packAnimals` (an army taking
-  animals from none), so SAVE_VERSION is 42. A settlement's Raise… still offers warriors and a scout only.
+  animals from none), so SAVE_VERSION is 42. A settlement's Raise… offers horsemen since the review.
 - A horse party's cut-off and hunger texts still say "warriors" (the engine's note "a turn's food for its warriors", the
   panel's "loses a warrior"): for whoever next touches them.
 - `check.sh` whole runs past ten minutes: run `www/play/all.mjs` as its own call.
@@ -57,3 +57,7 @@
 - A held-out led civ with two warriors still falls more with packs on (7 of 36 against 3): see `judge.md`.
 - The text view's `packs` block lists the pairs and the counts beside their control, with no verdict.
 
+## review → later steps
+- A branch's page is at `https://dontpanic345.github.io/sansfiat/b/<branch>/engine/`: `tools/pages.sh` puts each site folder under
+  the branch, so the address in `relay/prompts/review.md`, without `engine/`, gives a 404.
+- Combat losses take the fallen's share of the pack animals (`units/fight.rs`), so SAVE_VERSION is 44.
