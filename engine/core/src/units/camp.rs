@@ -16,6 +16,15 @@ use crate::market::total;
 use crate::settle;
 use crate::world::World;
 
+/// The food a camp's last turn put in its pack: from its tile (a rival's is pillaged) and along its line.
+/// A reading for the views (`World::came`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, serde::Serialize)]
+pub struct Came {
+    pub foraged: f64,
+    pub pillaged: f64,
+    pub brought: f64,
+}
+
 /// A camp's own state: its orders, its zone (`held` and `guard` are the tiles its warriors hold),
 /// its switches and what it did last turn.
 #[derive(Clone, Debug, PartialEq)]
@@ -351,6 +360,7 @@ pub(super) fn camp_turn(w: &mut World, id: u32, left: f64) {
         ladder.spend(used);
     }
 
+    w.came.insert(id, Came { foraged, pillaged, brought });
     {
         let a = &mut w.civs.get_mut(&civ).unwrap().army;
         a.foraged += foraged;

@@ -198,14 +198,19 @@ pub fn reach_words(w: &World, civ: u32) -> String {
         let clans = if reach == 1 { "1 clan".to_string() } else { format!("{reach} clans") };
         return format!("reaches {clans} ({})", places.join("; "));
     }
-    match gift_near(w, civ) {
-        Some(n) => format!(
-            "reaches no clan: the nearest market where clans that aren't yours trade is at {}, {} steps from {}, with {} clan(s)",
-            w.at(n.tile),
-            n.steps,
-            store(n.from),
-            n.clans
-        ),
-        None => "reaches no clan: no market has a clan that isn't yours".to_string(),
-    }
+    near_words(w, civ).unwrap_or_else(|| "reaches no clan: no market has a clan that isn't yours".to_string())
+}
+
+/// With a gift that reaches no clan, the nearest market where clans that aren't `civ`'s trade
+/// (`gift_near`), in words.
+pub fn near_words(w: &World, civ: u32) -> Option<String> {
+    let n = gift_near(w, civ)?;
+    let from = settle::seat(w, civ, n.from).map_or_else(String::new, |s| s.name(w).replace("its ", "your "));
+    Some(format!(
+        "reaches no clan: the nearest market where clans that aren't yours trade is at {}, {} steps from {from}: {} clan{}",
+        w.at(n.tile),
+        n.steps,
+        n.clans,
+        if n.clans == 1 { "" } else { "s" }
+    ))
 }

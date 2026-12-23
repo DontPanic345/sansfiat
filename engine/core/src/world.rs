@@ -71,6 +71,9 @@ pub struct World {
     /// What each store gained and lost by cause, last turn and this (`ledger.rs`): derived, not saved.
     #[serde(skip)]
     pub ledger: crate::ledger::Ledger,
+    /// What each camp's last turn put in its pack (`units::Came`): derived, not saved.
+    #[serde(skip)]
+    pub came: BTreeMap<u32, crate::units::Came>,
     /// Every action applied, in order.
     pub log: Vec<Action>,
     /// What happened, in order: derived from the turns, so not saved; a replay rebuilds it.
@@ -224,6 +227,7 @@ impl World {
             settlements: BTreeMap::new(),
             settle_levied: BTreeMap::new(),
             ledger: Default::default(),
+            came: BTreeMap::new(),
             log: Vec::new(),
             events: Vec::new(),
             centres_seen: Vec::new(),
@@ -394,13 +398,25 @@ impl World {
             | EventKind::ArmySurrendered
             | EventKind::CapitalFell => e.civ == Some(me),
             EventKind::Skirmish => e.civ == Some(me) || e.other == Some(me),
-            EventKind::ClanJoined => e.civ.is_some_and(|c| c != me) && claim::tile_civ(self, e.tile) == Some(me),
+            EventKind::ClanJoined => e.civ.is_some_and(|c| c != me) && self.on_my_land(me, e),
             _ => false,
         };
         if !mine {
             return None;
         }
         Some((e.kind, e.unit.or(e.clan).or(e.civ)?))
+    }
+
+    /// Whether `e`'s tile is `me`'s land, or was until a rival's army took it this turn: the army that
+    /// wins a clan from my land takes the tile it stands on in the same turn.
+    fn on_my_land(&self, me: u32, e: &Event) -> bool {
+        claim::tile_civ(self, e.tile) == Some(me)
+            || self
+                .events
+                .iter()
+                .rev()
+                .take_while(|x| x.turn == e.turn)
+                .any(|x| x.kind == EventKind::ClaimTaken && x.civ == Some(me) && x.tile == e.tile)
     }
 
     /// Marks the alerts among the events from index `from`: a candidate (`alert_key`) is an alert

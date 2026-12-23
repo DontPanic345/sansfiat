@@ -63,3 +63,24 @@ pub(crate) fn load(w: &mut World, id: u32) {
         w.emit(Event::new(EventKind::PackAnimals, home).civ(civ).unit(id));
     }
 }
+
+/// Why army `id`, told to pack, leads no animals: the reason `load` took none, or `None` when it leads
+/// some, isn't told to, or takes them as the turn ends.
+pub fn why_none(w: &World, id: u32) -> Option<&'static str> {
+    let u = w.units.get(&id)?;
+    if !u.camp().is_some_and(|c| c.packs) || u.beasts >= 0.05 {
+        return None;
+    }
+    if !w.config.pack {
+        return Some("pack animals are off in this game");
+    }
+    let Some((path, _, carry)) = units::store_line(w, id) else {
+        return Some("its line is cut: no store can send animals");
+    };
+    if carry + EPS < u.eats() {
+        return Some("its line can't carry a turn's food, so no animals walk to it");
+    }
+    let end = path.last().copied().unwrap_or(u.home);
+    let held = settle::store(w, u.civ, end).map_or(0.0, |s| s.store[ANIMALS]);
+    (held <= EPS).then_some("no animals in the store")
+}

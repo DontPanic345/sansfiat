@@ -87,6 +87,23 @@ fn a_rival_clan_joining_alerts_only_from_the_led_civs_land() {
     assert!(of(near).alert, "a rival's clan joining from the led civ's land is an alert");
 }
 
+#[test]
+fn a_clan_won_from_the_led_civs_land_by_the_army_that_takes_the_tile_is_an_alert() {
+    let (mut w, ids, _) = three();
+    let (red, blue) = (ids[0], ids[1]);
+    w.act(Action::ChooseCiv { civ: Some(red) }).unwrap();
+    let tile = at_big(-1, 9);
+    let turn = w.turn;
+    let joined = Event::new(EventKind::ClanJoined, tile).civ(blue).clan(9);
+    assert!(!w.alerts_on(&joined), "a tile that was never mine");
+    let mut taken = Event::new(EventKind::ClaimTaken, tile).civ(red).other(blue);
+    taken.turn = turn;
+    w.events.push(taken);
+    let mut joined = joined;
+    joined.turn = turn;
+    assert!(w.alerts_on(&joined), "taken from me this turn, with the clan on it");
+}
+
 /// The table of `alert_key`: a kind, the event's civ and other civ (0 the led, 1 a rival, none), and
 /// whether it is an alert.
 #[test]

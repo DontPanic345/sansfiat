@@ -379,6 +379,8 @@ impl Stage {
                 }
             }
         }
+        // What the setup raised and set is the stage's start, not its first turn's doing.
+        stage.world.ledger = Default::default();
         Ok(stage)
     }
 }

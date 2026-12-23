@@ -17,3 +17,16 @@
 - The ledger is derived and empty after a load until a turn ends (a loaded game replays its log, so it has the last turn's).
 - `web/src/lib.rs` is at 602 lines: put new rows in `web/src/stores.rs`.
 - `gift_reach` (civ row) now counts clans at every store's market; the page's Gift row still words it as the capital's.
+
+## build-2 (the page)
+
+- The new rows: `panels-store.js` (Store, Came in, Spent, wares, Gift), `panels-army.js` (Attack, Defence, Pay, Food in,
+  cut-off words), `screens/tip.js` (the tooltip), a raise option's `preview` in `panel.js`.
+- View fields added: a civ's `gift_words` (the engine's wording when the gift reaches nobody, `gifts::near_words`, which
+  the text view shares); an army's `eats`, `came`, `near_store`, `no_beasts`; `Sim.signpost(tile)` (`{worth}` or `{error}`).
+- Fixed in the engine: a rival's army that won a clan on the led civ's land took the tile in the same turn, so the join
+  never alerted (`World::on_my_land`); a staged game's setup raise showed in its first turn's ledger.
+- A built route's line gives its days and turns now, not the days before the trail: the engine keeps no such figure.
+- `raise.mjs`'s paid Pay case stands on medium 9's salt and obsidian market: a change to that map's pre-game moves it.
+- Screenshots of the three panels: `page/`. The open Legend covers much of the map at laptop and phone, and the civ's button
+  row is still under the panel's fold at laptop and phone: build-3's to judge.

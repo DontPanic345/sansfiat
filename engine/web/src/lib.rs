@@ -422,6 +422,10 @@ impl Sim {
     /// A civ's ring: every land tile its line can feed an army from, as JSON `[[tile, share], …]`, the share
     /// the part of an army's days its line takes to feed it there (`units::ring`); empty for no civ or a
     /// fallen one.
+    pub fn signpost(&self, tile: usize) -> String {
+        stores::signpost(&self.world, tile).to_string()
+    }
+
     pub fn ring(&self, civ: u32) -> String {
         let pairs: Vec<(usize, f64)> = units::ring(&self.world, civ).into_iter().collect();
         serde_json::to_string(&pairs).unwrap()
