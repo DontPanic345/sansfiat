@@ -322,7 +322,11 @@ fn fall(w: &mut World, p: &Part, k: f64) {
     }
     let Who::Army(id) = p.who;
     let Some(u) = w.units.get_mut(&id) else { return };
+    let people = u.people;
     u.take_people(k);
+    if people > 0.0 {
+        u.actor.beasts *= u.people / people;
+    }
     let gone = u.people <= EPS;
     if let Some(c) = w.civs.get_mut(&p.civ) {
         c.army.fallen += k;

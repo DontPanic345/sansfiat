@@ -6,7 +6,7 @@ use std::process::Command;
 use engine::world::SAVE_VERSION;
 
 /// The version these digests are for.
-const VERSION: u32 = 43;
+const VERSION: u32 = 44;
 
 /// `sansfiat digest` for `seed` on the small map, from turn 0 to `turn`, and the digest it prints
 /// for that turn (the last line).
@@ -40,7 +40,7 @@ fn the_save_version_pins_the_rules() {
     // to turn 300, past its pick at 287: the turns are fixed, whatever the picks.
     assert_eq!(digest("1", "290", false), "cba79633e6a31a24");
     assert_eq!(digest("2", "279", false), "32631fd5566a2570");
-    assert_eq!(digest("3", "308", false), "576b09db0880b2c2");
+    assert_eq!(digest("3", "308", false), "f079d0fa772af635");
     assert_eq!(digest("2", "300", true), "d9b995638a348f0a");
 }
 

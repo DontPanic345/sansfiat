@@ -134,6 +134,19 @@ fn two_armies_lose_by_the_others_strength_and_the_weaker_retreats() {
 }
 
 #[test]
+fn the_fallen_lose_their_share_of_the_pack_animals() {
+    let (mut w, ids, _) = led();
+    let tile = at_big(0, 5);
+    let red = army(&mut w, ids[0], tile, [10.0, 0.0]);
+    let blue = army(&mut w, ids[1], tile, [4.0, 0.0]);
+    camp_mut(&mut w, red).actor.beasts = 5.0;
+    camp_mut(&mut w, blue).actor.beasts = 4.0;
+    fight_with(&mut w, &[(tile, ids[1])]);
+    assert!((w.units[&red].beasts - w.units[&red].people / 2.0).abs() < 1e-9);
+    assert!((w.units[&blue].beasts - w.units[&blue].people).abs() < 1e-9);
+}
+
+#[test]
 fn a_retreat_drops_the_tile_it_fled_from_the_zone() {
     let (mut w, ids, _) = led();
     let t = at_big(0, 5);
