@@ -8,6 +8,7 @@ use serde::Serialize;
 use crate::judge::CivLand;
 use crate::judge_fields::FieldScores;
 use crate::judge_herds::HerdScores;
+use crate::judge_pack::PackScores;
 use crate::judge_ring::SupplyScores;
 use crate::judge_towns::TownScores;
 use crate::stats;
@@ -31,6 +32,9 @@ pub struct Scores {
     /// Clans that keep herds, their animals and food, the Standing of the window, and the herders' reach
     /// (`judge_herds`).
     pub herds: HerdScores,
+    /// Pack animals and horsemen: the ring at the armies' stretch, the horsemen's turns away and the tiles
+    /// and clans they took (`judge_pack`).
+    pub pack: PackScores,
     /// Towns that form, and what town clans, farmers outside towns and all clans walk and trade.
     pub towns: TownScores,
     /// Signposts posted, settlements founded and taken, and what each civ has at +100 and +200.

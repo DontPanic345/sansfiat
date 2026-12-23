@@ -20,6 +20,7 @@ pub mod judge;
 pub mod judge_fields;
 pub mod judge_goods;
 pub mod judge_herds;
+pub mod judge_pack;
 pub mod judge_ring;
 pub mod judge_scores;
 pub mod judge_settle;
