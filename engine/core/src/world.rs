@@ -394,7 +394,6 @@ impl World {
             | EventKind::LineCut
             | EventKind::ScoutHungry
             | EventKind::ScoutStarved
-            | EventKind::PeopleLeft
             | EventKind::ClanFreed
             | EventKind::Retreated
             | EventKind::ScoutKilled

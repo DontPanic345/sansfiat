@@ -46,3 +46,15 @@
 - **t360** 774 is a turn on. 16 food at home: two warriors to hold the capital cost 10 and nobody threatens it, so I save for four more riders.
 - **t362** 863 bought food with the salt I sent: 6 food in the pack at (3, 2), sixteen steps out. 523 at (1, 4) next. 26 food at home: three more riders to go after them with fresh packs.
 - **t364** 863 starves four turns from home with little won: beyond 16 steps riders cost more than they bring, so it settles there. Three clans live on the south-east shore, 10 steps off but 17 turns by land. Finding a nearer way is what the scout is for: a route from the capital to (19, -4).
+- **t364** The route froze the page: its turns walked a pass no trail lies on yet, for ever. The page is fixed and the save carries on. The way south-east is 32 days if the unrevealed tiles are kind against 155 known, so the scout goes. Three riders at the capital take the nearest rival clan meanwhile.
+- **t364** 886 takes 866 (3 turns), the best in reach, and the capital is held by nobody near: Gold is 24 steps off. The gift reaches no one, so 2 a turn waste nothing but Keep: I leave it.
+- **t365** 886 rides on: its pack lasts the 3 turns there, and 866 is worth it. The alert said cut off without saying so; the panel did.
+- **t369** 866 is Red's. 886 is one turn off 883 and goes hungry anyway, so it takes 883 and settles. The alert list says my capital is empty and the store has 23.8: two archers hold it, the cheapest defence.
+- **t371** 886 is one rider in hunger, so it settles in 883's country. The scout's way: how far has it come?
+- **t372** 917 rides for 893, fed and 4 turns off. The scout walks home for food after five turns with none of the way found: it set out with 6 of 72, which the panel had said.
+- **t376** 908 and 893's ground is won. 917 stands hungry one turn from 523: it takes that and settles there, as its line is 53 days. The gift gives nothing at 10 steps from any market it could reach, and the store is empty.
+- **t379** The store grows 5 a turn: four turns of saving buy the next three riders. Meanwhile, tried once to see their result: the capital's two archers paint a tile next door, unpaint it, and undeploy, and the errand switches go off and on.
+- **t382** 29.6 in store: three riders with pack animals (their line doubles), to 900 near the gifted market, which Gold holds; the two archers stay. The scout has 11 tiles left and nine turns of food.
+- **t386** 939 sat four turns at home: my call to it failed and I didn't look. It takes animals and rides for 663 (3 turns, then one).
+- **t389** 663 is won with 5 tiles of Gold's. 155 is a turn away, unclaimed by anyone, and 939 has nothing in its pack: take it and settle there before it starves.
+- **t393** Last turn. The scout has spent 10 to 13 food a trip for a way it hasn't found in 28 turns: it disbands into my people, and Red is first.

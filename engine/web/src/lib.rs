@@ -263,7 +263,7 @@ impl Sim {
                     .into();
                 if let (UnitKind::Scout, Some((from, to))) = (u.kind(), u.scout().and_then(|s| s.route)) {
                     let plan = units::route_plan(w, u.civ, from, to);
-                    let way = |p: &Option<(Vec<usize>, f64)>| stores::way(w, from, p);
+                    let way = |p: &Option<(Vec<usize>, f64)>| stores::way(w, p);
                     row["plan"] = serde_json::json!({ "known": way(&plan.known), "possible": way(&plan.possible), "candidates": plan.candidates });
                 }
                 if u.kind() == UnitKind::Scout {

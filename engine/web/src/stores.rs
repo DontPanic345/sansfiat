@@ -3,6 +3,7 @@
 
 use engine::units::{self, Unit};
 use engine::{exchange, gifts, land, ledger, settle, Action, Order, World};
+use engine::data::UNIT;
 use serde_json::{json, Value};
 
 /// A civ's `gift_places` (`[{market, tile, clans, given}]`, each market it gives at), `gift_near` (null when
@@ -65,13 +66,14 @@ pub(crate) fn army_row(w: &World, u: &Unit, row: &mut Value) {
     };
 }
 
-/// A way of a scout's route: its path from `from`, cost and turns at a walker's march.
-pub(crate) fn way(w: &World, from: usize, p: &Option<(Vec<usize>, f64)>) -> Option<Value> {
+/// A way of a scout's route: its path, cost and turns at a walker's march. The turns are its cost in
+/// days' labour, since a route crosses passes no trail lies on yet, which no walk (`units::turns`) can.
+pub(crate) fn way(w: &World, p: &Option<(Vec<usize>, f64)>) -> Option<Value> {
     p.as_ref().map(|(path, cost)| {
         // The trails the scout has still to lay on it, and those that lie on it.
         let to_lay = path.iter().filter(|&&t| !w.tiles[t].trail && land::trailable(w, t)).count();
         let laid = path.iter().filter(|&&t| w.tiles[t].trail).count();
-        json!({ "path": path, "cost": cost, "turns": units::turns(w, path, from, 0.0, 1.0), "to_lay": to_lay, "laid": laid })
+        json!({ "path": path, "cost": cost, "turns": (cost / UNIT.labour - 1e-9).ceil(), "to_lay": to_lay, "laid": laid })
     })
 }
 
