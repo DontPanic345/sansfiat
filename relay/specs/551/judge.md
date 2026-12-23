@@ -162,3 +162,20 @@ animals and horsemen (this run).
 - `engine/check.sh` passes after the last edit (exit 0; the run is in `/tmp/check.log`).
 - The text sweep (`sweep --judge`, 181 s) prints the `packs` block beside its control; its totals match the JSON (448 against 178, 17 of 17).
 - Digest mismatches: 0. Panics: 0. `pregame_by_centres`: 7 of 7 maps (the count of pre-games that end by their centres, not the limit; I did not check main's value).
+
+## Review at the QA commit
+
+The judge reads **better**. The comparison for this piece starts at the pack-off column above. QA checked that column against current main. The archived floors below come from #550's null run. The raw sweep JSON files are unavailable for a fresh compare.
+
+| Score | Main | Pack on | Archived floor |
+|---|---:|---:|---:|
+| Standing, aligned share at +200 | 34.15% | 44.39% | 0.94 points |
+| Doubt, lead changes | 8 | 13 | 0 |
+| Decisions, orders per 100 turns | 88.3 | 139.9 | 10.6 |
+| Motion, land changing hands | 1,090 | 2,064 | 162 |
+
+QA's led Gold beats idle by 40.0 points on medium 9 and 40.5 on small 6. On all seven maps the pregame reaches the pick by centres. Panics and digest mismatches stay at zero. The starving clan-turn rate rises 0.28 points. QA's twelve additional maps also show a cost in camps lost, 4 to 12.
+
+The canvas constrains how early capitals may fall and caps losses among led civs with two or four defenders at three of 21. These bounds shaped a planner rule: two riders may win unaligned clans, three may raid, and the foot army targets capitals. Players can still take an empty capital with one cut-off rider. The held-out two-warrior losses rise from three to seven of 36.
+
+After battle casualties, surviving armies can keep excess beasts and pay their keeping. QA records 22 such turns on small 48. QA's fix belongs at the combat loss, where the dead's share can leave with them. Changing losses changes the games measured above and needs paired sweeps. The settlement panel now offers the horsemen its store can raise.

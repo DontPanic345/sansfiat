@@ -34,3 +34,4 @@ sooner than anyone expects and need feeding when they get there.
 
 ---
 1. A clan keeps breeding animals back from its levy and festival and trades from the harvest, so selling its surplus leaves a herd for next year. (#550)
+2. An army draws pack animals from its store along an open line, while a rider takes a mount from a herding clan at that store's market, so a store of traded animals can supply carriers but only herders supply riders. (#551)

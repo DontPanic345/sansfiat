@@ -39,6 +39,7 @@ function raiseAt(s) {
     stepper: {
       options: [
         { label: 'warriors', cap: 10, make: at({ kind: 'camp', fighter: 'warriors' }) },
+        { label: 'horsemen', cap: 10, make: at({ kind: 'camp', fighter: 'horsemen' }) },
         { label: 'a scout', cap: 10, make: at({ kind: 'scout' }) },
       ],
     },
