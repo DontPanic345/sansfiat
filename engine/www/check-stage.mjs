@@ -310,7 +310,7 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   assert.match(row.value, /^\d+\.\d a turn, last turn gave 0\.0 · reaches no clan: the nearest market where clans that aren't yours trade is at \(.+\), \d+ steps from your capital: 1 clan$/, `the Gift row names the market: ${row.value}`);
   ({ c, row } = gift(three));
   assert.equal(c.gift_reach, 1, 'a clan of another civ at the market is reached');
-  assert.match(row.value, /^\d+\.\d a turn, last turn gave 0\.0 · now reaches 1 clan$/, `the Gift row: ${row.value}`);
+  assert.match(row.value, /^\d+\.\d a turn, last turn gave 0\.0 · now reaches 1 clan, but the store’s \d+\.\d is under Keep’s \d+\.\d, so the capital gives nothing: lower Keep to give$/, `the Gift row: ${row.value}`);
 }
 
 // The capital and reach lines in the led civ's panel: who holds the capital, and what is in reach.

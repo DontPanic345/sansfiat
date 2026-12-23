@@ -414,7 +414,7 @@ function civShape(ctx, c) {
   let hint = null;
   if (painting === 'claim' || painting === 'unclaim') hint = 'Click or drag on the map; Esc stops';
   else if (ctx.routing.arm === 'signpost') {
-    const sites = ctx.view.sites ?? [];
+    const sites = ctx.view?.sites ?? [];
     const lit = sites.length
       ? `${plural(sites.length, 'lit tile')} would draw a daughter`
       : 'no tile your clans can walk to would feed a daughter now: other clans gather them';
@@ -422,7 +422,7 @@ function civShape(ctx, c) {
   }
   // Choosing a signpost's tile, the panel is the choice: the lit tiles, each a link that centres the map on it.
   const siting = mine && ctx.routing.arm === 'signpost';
-  const siteRows = (ctx.view.sites ?? []).slice(0, SITES_SHOWN).map(([tile, worth]) => ({
+  const siteRows = (ctx.view?.sites ?? []).slice(0, SITES_SHOWN).map(([tile, worth]) => ({
     centre: tile, label: `(${hex(ctx, tile)})`, text: `feeds her ${Math.round(100 * Math.min(worth, 1))}%, ${plural(hexSteps(ctx, c.capital, tile), 'step')} from your capital`,
   }));
   return {

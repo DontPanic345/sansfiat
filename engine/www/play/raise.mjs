@@ -41,10 +41,12 @@ const adds = (text) => /adds (\d+\.\d) attack, (\d+\.\d) defence/.exec(text)?.sl
 // The capital holds obsidian for one blade of the two warriors.
 const SPEC = {
   map: plains(8),
-  marks: marks(8, { A: [-4, 0], B: [4, 0], o: [-4, 1] }),
+  marks: marks(8, { A: [-4, 0], B: [4, 0], o: [-4, 1], c: [-2, 0], d: [-3, 2] }),
   civs: [{ mark: 'A' }, { mark: 'B' }],
   people: 40,
   lead: 0,
+  // Its clans can spare three people: two for the first raise, one for the second.
+  clans: ['c', 'd'].map((mark) => ({ home: { mark }, tiles: [{ mark }], people: 8, civ: 0, market: 0 })),
   sources: [{ at: { mark: 'o' }, good: 'obsidian' }],
   stores: [{ civ: 0, food: 80, obsidian: 0.5 }],
 };

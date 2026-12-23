@@ -102,7 +102,7 @@ button.link:hover { background:none; }
 
 /* the bottom panel: the selection's shape, across the map's width */
 /* One height whatever it says: a panel that grew and shrank with its rows moved the map under the pointer. */
-#detail { flex:none; height:34%; box-sizing:border-box; overflow:auto; padding:6px 12px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:24px; grid-template-rows:auto 1fr auto; border-top:1px solid var(--line); background:var(--panel); }
+#detail { flex:none; height:min(34%, 250px); box-sizing:border-box; overflow:auto; padding:6px 12px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:24px; grid-template-rows:auto 1fr auto; border-top:1px solid var(--line); background:var(--panel); }
 #detail:empty { display:none; }
 #detail h2 { font-size:14px; margin:0 0 4px; display:flex; justify-content:space-between; align-items:center; }
 #detail p { margin:4px 0; }

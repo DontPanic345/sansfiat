@@ -133,7 +133,7 @@ try {
   p = await page.panel();
   for (const label of ['Known route', 'Possible route']) {
     const value = p.numbers.find((n) => n.label === label)?.value;
-    need(/^[\d.]+ days, \d+ turns?$/.test(value ?? ''), `${label} gives days and turns (${value})`);
+    need(/^[\d.]+ days, \d+ turns?( · .*(trails? (to lay|on it)|no trail to lay).*)?$/.test(value ?? ''), `${label} gives days and turns (${value})`);
   }
 
   // Clear route clears it.
