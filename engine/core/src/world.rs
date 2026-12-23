@@ -68,6 +68,9 @@ pub struct World {
     /// The levy each settlement's store took this turn, by settlement: derived, as `levied` is.
     #[serde(skip)]
     pub settle_levied: BTreeMap<u32, f64>,
+    /// What each store gained and lost by cause, last turn and this (`ledger.rs`): derived, not saved.
+    #[serde(skip)]
+    pub ledger: crate::ledger::Ledger,
     /// Every action applied, in order.
     pub log: Vec<Action>,
     /// What happened, in order: derived from the turns, so not saved; a replay rebuilds it.
@@ -182,7 +185,7 @@ pub const TURN: &[Step] = &[
 /// The save format's version. Any change that moves a world's digest bumps it with the constants
 /// of `the_save_version_pins_the_rules`, so a save from before the change is refused, not replayed
 /// into a different world.
-pub const SAVE_VERSION: u32 = 44;
+pub const SAVE_VERSION: u32 = 45;
 
 /// What a save holds: enough to replay the world. A save without `version` reads as 0.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -220,6 +223,7 @@ impl World {
             units: BTreeMap::new(),
             settlements: BTreeMap::new(),
             settle_levied: BTreeMap::new(),
+            ledger: Default::default(),
             log: Vec::new(),
             events: Vec::new(),
             centres_seen: Vec::new(),
@@ -345,6 +349,7 @@ impl World {
         }
         self.sweep_notes();
         self.flag_alerts(from);
+        crate::ledger::close(self);
         self.turn += 1;
     }
 
@@ -362,9 +367,14 @@ impl World {
         });
     }
 
-    /// The alert key of an event this turn: its kind and subject, when it is trouble the led civ
-    /// must hear of (the camp's or scout's hunger and cut lines, a rival's clan joining, people
-    /// leaving the led civ's clans). `None` when watching.
+    /// Whether `e` would be an alert as it starts (the table of `alert_key`).
+    pub fn alerts_on(&self, e: &Event) -> bool {
+        self.alert_key(e).is_some()
+    }
+
+    /// The alert key of an event this turn: its kind and subject, when it is trouble the led civ must
+    /// hear of: its own losses, hunger, cut lines and fights, and a clan on its land that a rival wins.
+    /// What the led civ gains, and what rivals do to each other, is no alert. `None` when watching.
     fn alert_key(&self, e: &Event) -> Option<(EventKind, u32)> {
         let me = self.player?;
         let mine = match e.kind {
@@ -374,18 +384,17 @@ impl World {
             | EventKind::LineCut
             | EventKind::ScoutHungry
             | EventKind::ScoutStarved
-            | EventKind::PeopleLeft => e.civ == Some(me),
-            EventKind::ScoutKilled => e.civ == Some(me) || e.other == Some(me),
-            EventKind::ClanJoined => e.civ.is_some_and(|c| c != me),
-            EventKind::ClanFreed => e.civ == Some(me),
-            EventKind::ClanLeft | EventKind::ClaimTaken | EventKind::SettlementTaken => {
-                e.civ == Some(me) || e.other == Some(me)
-            }
-            // A skirmish on the led civ's land or by its army, its army's retreat, a tile it lost, a
-            // surrender it is party to, and any fallen capital.
-            EventKind::Skirmish | EventKind::ArmySurrendered => e.civ == Some(me) || e.other == Some(me),
-            EventKind::Retreated => e.civ == Some(me),
-            EventKind::CapitalFell | EventKind::GameOver => true,
+            | EventKind::PeopleLeft
+            | EventKind::ClanFreed
+            | EventKind::Retreated
+            | EventKind::ScoutKilled
+            | EventKind::ClanLeft
+            | EventKind::ClaimTaken
+            | EventKind::SettlementTaken
+            | EventKind::ArmySurrendered
+            | EventKind::CapitalFell => e.civ == Some(me),
+            EventKind::Skirmish => e.civ == Some(me) || e.other == Some(me),
+            EventKind::ClanJoined => e.civ.is_some_and(|c| c != me) && claim::tile_civ(self, e.tile) == Some(me),
             _ => false,
         };
         if !mine {
@@ -396,13 +405,14 @@ impl World {
 
     /// Marks the alerts among the events from index `from`: a candidate (`alert_key`) is an alert
     /// unless the same kind about the same subject was a candidate last turn, so a trouble that
-    /// starts is one alert and not one a turn. Keeps this turn's candidates for the next.
+    /// starts is one alert and not one a turn. A starving army's last warriors are an alert whatever
+    /// came before. Keeps this turn's candidates for the next.
     fn flag_alerts(&mut self, from: usize) {
         let before = std::mem::take(&mut self.candidates);
         let mut now = Vec::new();
         for i in from..self.events.len() {
             let Some(key) = self.alert_key(&self.events[i]) else { continue };
-            self.events[i].alert = !before.contains(&key);
+            self.events[i].alert = !before.contains(&key) || self.events[i].last_starved();
             now.push(key);
         }
         self.candidates = now;

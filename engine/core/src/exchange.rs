@@ -10,6 +10,7 @@ use crate::actors::{walk_cost, Carrier};
 use crate::civs;
 use crate::data::*;
 use crate::land::cost_map;
+use crate::ledger;
 use crate::lots::{self, Lots};
 use crate::market::{add, total, wares, Basket};
 use crate::markets::Market;
@@ -115,17 +116,26 @@ pub fn market_end(w: &World, u: &Unit) -> Option<(usize, f64)> {
 /// weight in food; the best by that
 /// measure goes first, until what the pack has room for, less what its stall and its wares already buy, is met.
 pub fn pay_plan(w: &World, id: u32) -> Option<PayPlan> {
-    let u = w.units.get(&id)?;
-    if !w.config.exchange || u.kind() != UnitKind::Camp {
-        return None;
+    pay_why(w, id).ok()
+}
+
+/// `pay_plan`, or why the army is paid nothing.
+pub fn pay_why(w: &World, id: u32) -> Result<PayPlan, &'static str> {
+    let u = w.units.get(&id).filter(|u| u.kind() == UnitKind::Camp).ok_or("only an army is paid")?;
+    if !w.config.exchange {
+        return Err("armies are not paid in this game");
     }
     let eats = u.eats();
-    let (path, cost, carry) = line::store_line(w, id)?;
+    let (path, cost, carry) = line::store_line(w, id).ok_or("its line is cut: no store can pay it")?;
     if carry + 1e-9 >= eats {
-        return None;
+        return Err("its line feeds it");
     }
     let store = path.last().copied().unwrap_or(u.home);
-    let held = &settle::store(w, u.civ, store)?.store;
+    let none = "the store it draws on holds no salt or obsidian";
+    let held = &settle::store(w, u.civ, store).ok_or(none)?.store;
+    if wares(held) <= 1e-9 {
+        return Err(none);
+    }
     let reach = u.people * UNIT.labour * u.carry(Carrier::Warrior).load / eats / 2.0;
     let near = cost_map(w, &[u.home], reach, |i| line::may_cross(w, u.civ, i));
     let pays = |m: &Market, g: usize| {
@@ -136,7 +146,8 @@ pub fn pay_plan(w: &World, id: u32) -> Option<PayPlan> {
         .values()
         .filter(|m| may_end(w, u, m) && (0..N).any(|g| pays(m, g)))
         .filter_map(|m| near.get(&m.tile).map(|&c| (c, m)))
-        .min_by(|a, b| a.0.total_cmp(&b.0).then(a.1.id.cmp(&b.1.id)))?
+        .min_by(|a, b| a.0.total_cmp(&b.0).then(a.1.id.cmp(&b.1.id)))
+        .ok_or("no market in its reach trades what the store holds")?
         .1;
     let room = (cap_of(u) - total(&u.store)).max(0.0);
     let mut want = room - stall_at(u, m.id) - worth_at(m, &u.store);
@@ -151,7 +162,10 @@ pub fn pay_plan(w: &World, id: u32) -> Option<PayPlan> {
         wares[g] = held[g].min(want / food_price(m, g));
         want -= wares[g] * food_price(m, g);
     }
-    (wares.iter().sum::<f64>() > 1e-9).then_some(PayPlan { market: m.id, store, cost, wares })
+    if wares.iter().sum::<f64>() <= 1e-9 {
+        return Err("its pack and stall already hold what fills it");
+    }
+    Ok(PayPlan { market: m.id, store, cost, wares })
 }
 
 /// The salt civ `civ`'s store on `tile` keeps back from its keeping this turn: what its armies' pay would take
@@ -182,10 +196,12 @@ pub fn pay(w: &mut World, id: u32, labour: f64) -> f64 {
     }
     let civ = w.units[&id].civ;
     let from = settle::store(w, civ, plan.store).map(|s| s.lots.clone()).unwrap_or_default();
-    let store = &mut settle::store_mut(w, civ, plan.store).expect("planned: a store").store;
-    for g in 0..N {
-        store[g] = (store[g] - wares[g]).max(0.0);
-    }
+    ledger::with(w, civ, plan.store, ledger::Cause::Pay, |a| {
+        for g in 0..N {
+            a.store[g] = (a.store[g] - wares[g]).max(0.0);
+        }
+    })
+    .expect("planned: a store");
     let u = w.units.get_mut(&id).unwrap();
     let held = u.actor.store;
     u.actor.lots.arrive(&held, &wares, &from);

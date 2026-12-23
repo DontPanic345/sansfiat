@@ -6,6 +6,7 @@ use super::line::line;
 use super::{cap_of, Unit, EPS};
 use crate::actors::Carrier;
 use crate::data::*;
+use crate::ledger;
 use crate::market::{add, take, total};
 use crate::settle;
 use crate::world::World;
@@ -62,7 +63,7 @@ pub(super) fn supply(w: &mut World, id: u32, labour: f64, want: f64) -> (f64, f6
     let got = if stall {
         w.units.get_mut(&id).unwrap().stall.as_mut().map(|s| take(&mut s.food, food)).unwrap_or_default()
     } else {
-        settle::store_mut(w, civ, end).map(|s| take(&mut s.store, food)).unwrap_or_default()
+        ledger::with(w, civ, end, ledger::Cause::Armies, |a| take(&mut a.store, food)).unwrap_or_default()
     };
     add(&mut w.units.get_mut(&id).unwrap().store, &got);
     (used, food)

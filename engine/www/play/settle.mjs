@@ -88,7 +88,11 @@ try {
   const s = v1.settlements[0];
   need(s.tile === tile && s.civ === v1.player, 'it is the led civ\'s, on the signposted tile');
   const feed = await page.eval("game.feed.items.filter((i) => i.kind === 'settlementFounded').map((i) => i.text)");
-  need(feed.length === 1 && feed[0].includes('founds a settlement'), `the feed has the founding line (${feed.join('; ') || 'none'})`);
+  // The line names the clan that founds it (and its mother, when it has one), and says `founds`, not `settles`.
+  const own = await page.eval(`(() => { const v = game.view(); const k = Object.values(v.clans).find((c) => c.home === ${tile} && c.civ === v.player); return k && { id: k.id, parent: k.parent, civ: v.civs[v.player].name }; })()`);
+  const mother = own?.parent == null ? '' : `, daughter of clan ${own.parent},`;
+  const line = own && `Clan ${own.id}${mother} founds ${own.civ}'s settlement at `;
+  need(feed.length === 1 && feed[0].startsWith(line) && !/settle[sd]\b/.test(feed[0]), `the feed has the founding line (${feed.join('; ') || 'none'})`);
   const afterMark = await around(tile, 30);
   need(differ(withPost, afterMark) > 20, 'the settlement is drawn in the signpost\'s place');
 

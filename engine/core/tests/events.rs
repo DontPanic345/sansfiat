@@ -259,3 +259,34 @@ fn a_centre_that_dropped_out_and_is_topped_up_is_announced_once() {
         assert_eq!(formed.iter().filter(|e| e.market == Some(id)).count(), 1, "market {id} announced once");
     }
 }
+
+#[test]
+fn a_settlement_is_founded_by_a_named_clan_and_its_mother_and_nothing_says_it_settles() {
+    use engine::clans::new_clan;
+    use engine::{settle, Order};
+    for mother in [Some(59), None] {
+        let mut stage = engine::stage::Stage::flat(9);
+        let tile = |q, r| engine::map::index(9, engine::hex::Hex { q, r }).unwrap();
+        let red = stage.civs(&[tile(-6, 0), tile(6, 0)], 5.0)[0];
+        let w = stage.world_mut();
+        w.act(engine::Action::ChooseCiv { civ: None }).unwrap();
+        w.clans.clear();
+        for t in &mut w.tiles {
+            t.claim = None;
+        }
+        let t = tile(-1, 0);
+        w.order(red, Order::Signpost { tile: t }).unwrap();
+        let mut c = new_clan(317, t, 4.0);
+        (c.civ, c.parent) = (Some(red), mother);
+        engine::homes::claim_land(w, 317, &[t]);
+        w.clans.insert(317, c);
+        settle::step(w);
+        let e = w.events.iter().find(|e| e.kind == EventKind::SettlementFounded).expect("founded");
+        let middle = mother.map_or(String::new(), |m| format!(", daughter of clan {m},"));
+        let red_name = &w.civs[&red].name;
+        assert_eq!(e.text(w), format!("Clan 317{middle} founds {red_name}'s settlement at (-1, 0)"));
+        for n in w.notes[&317].iter().chain(&w.notes[&red]) {
+            assert!(!n.text.contains("settle at") && !n.text.contains("settled at"), "{}", n.text);
+        }
+    }
+}

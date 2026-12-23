@@ -12,9 +12,11 @@ use crate::actors::Actor;
 use crate::data::*;
 use crate::events::{Event, EventKind};
 use crate::land::steps;
+use crate::ledger;
 use crate::market::{add, take, total, Basket};
 use crate::settle;
 use crate::world::World;
+use serde::Serialize;
 
 impl Unit {
     /// Takes `k` people (at most all) from the unit, an army's from every kind in proportion. Returns
@@ -237,7 +239,8 @@ pub fn raise_scout_at_founding(w: &mut World, civ: u32) {
 /// Makes a scout of `k` people (already taken from their clans) at `civ`'s store on `capital`, its
 /// pack from that store. Returns its id.
 fn make_scout(w: &mut World, civ: u32, k: f64, capital: usize) -> u32 {
-    let pack = settle::store_mut(w, civ, capital).map(|s| take(&mut s.store, pack_cap(k))).unwrap_or_default();
+    let pack =
+        ledger::with(w, civ, capital, ledger::Cause::Raises, |a| take(&mut a.store, pack_cap(k))).unwrap_or_default();
     let mut actor = Actor::new(capital, k);
     actor.store = pack;
     let id = w.next_id;
@@ -346,7 +349,8 @@ pub fn raise(
             w.note(*id, format!("gave a person to {name}'s warriors"));
         }
     }
-    let pack = settle::store_mut(w, civ, store).map(|s| take(&mut s.store, packs(fighter, k))).unwrap_or_default();
+    let pack = ledger::with(w, civ, store, ledger::Cause::Raises, |a| take(&mut a.store, packs(fighter, k)))
+        .unwrap_or_default();
     let id = join(w, civ, k, pack, fighter, into, store);
     arm(w, civ, store, id, k, fighter == Fighter::Warriors);
     if fighter == Fighter::Archers {
@@ -362,24 +366,100 @@ pub fn raise(
     Ok(from.len() as u32)
 }
 
-/// Arms the `k` people just raised into army `id` from `civ`'s store on `store`: each warrior takes `ARMS.each`
-/// of the store's obsidian while it lasts, and the obsidian is used up. The army's armed share is its
-/// armed people over all its people.
-fn arm(w: &mut World, civ: u32, store: usize, id: u32, k: f64, warriors: bool) {
-    let Some(s) = settle::store_mut(w, civ, store).map(|a| &mut a.store) else { return };
+/// The people of `k` raised that the obsidian `s` holds arms: each warrior takes `ARMS.each` of it
+/// while it lasts, and it is used up.
+fn blades(s: &mut Basket, k: f64, warriors: bool) -> f64 {
     let mut armed = 0.0;
     for g in (0..N).filter(|&g| warriors && GOOD[g].uses == Use::Arms) {
         let more = (s[g] / ARMS.each).min(k - armed);
         s[g] -= more * ARMS.each;
         armed += more;
     }
+    armed
+}
+
+/// The armed share of `people`, `k` of them just raised with `armed` of those armed, whose share before
+/// was `before`: its armed people over all its people.
+fn share_armed(people: f64, k: f64, before: f64, armed: f64) -> f64 {
+    if people > 0.0 {
+        ((people - k).max(0.0) * before + armed) / people
+    } else {
+        0.0
+    }
+}
+
+/// Arms the `k` people just raised into army `id` from `civ`'s store on `store` (`blades`).
+fn arm(w: &mut World, civ: u32, store: usize, id: u32, k: f64, warriors: bool) {
+    let Some(armed) = ledger::with(w, civ, store, ledger::Cause::Raises, |a| blades(&mut a.store, k, warriors)) else {
+        return;
+    };
     let u = w.units.get_mut(&id).unwrap();
     let people = u.people;
     let c = u.camp_mut().expect("an army");
-    c.armed = if people > 0.0 { ((people - k).max(0.0) * c.armed + armed) / people } else { 0.0 };
+    c.armed = share_armed(people, k, c.armed, armed);
     if armed > 0.0 {
         w.note(id, format!("{armed:.1} of its {k:.0} new warriors took obsidian blades from the store"));
     }
+}
+
+/// What a raise would add to an army's strength, its attack and defence, before it is ordered.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize)]
+pub struct RaiseAdds {
+    /// The people it would raise.
+    pub people: f64,
+    /// Those the store's obsidian would arm.
+    pub armed: f64,
+    pub attack: f64,
+    pub defence: f64,
+    /// The part of `attack` and `defence` the obsidian adds.
+    pub obsidian_attack: f64,
+    pub obsidian_defence: f64,
+}
+
+/// What `raise` with the same arguments would add to the army's strength (`fight::total_might`, so
+/// entrenchment is left out): the strength after less the strength before, since `armed` is a share of
+/// the whole army. `Err` as `raise`.
+pub fn raise_adds(
+    w: &World,
+    civ: u32,
+    n: u32,
+    fighter: Fighter,
+    into: Option<u32>,
+    at: Option<usize>,
+) -> Result<RaiseAdds, String> {
+    let store = raise_store(w, civ, into, at)?;
+    let from = can_raise_fighter(w, civ, n, fighter, store)?;
+    let k = from.len() as f64;
+    let mut held = settle::store(w, civ, store).map(|s| s.store).unwrap_or_default();
+    let armed = blades(&mut held, k, fighter == Fighter::Warriors);
+    let existing = into.and_then(|id| w.units.get(&id)).filter(|u| u.civ == civ && u.camp().is_some());
+    let before = existing.map_or((0.0, 0.0), super::fight::total_might);
+    let after = |armed: f64| {
+        let mut u = existing.cloned().unwrap_or_else(|| Unit {
+            id: 0,
+            civ,
+            actor: Actor::new(store, 0.0),
+            banked: 0.0,
+            hungry: 0,
+            state: UnitState::Camp(CampState::new(store, [0.0; Fighter::ALL.len()])),
+            traded: None,
+            stall: None,
+        });
+        u.add_people(fighter, k);
+        let people = u.people;
+        let c = u.camp_mut().expect("an army");
+        c.armed = share_armed(people, k, c.armed, armed);
+        super::fight::total_might(&u)
+    };
+    let (with, without) = (after(armed), after(0.0));
+    Ok(RaiseAdds {
+        people: k,
+        armed,
+        attack: with.0 - before.0,
+        defence: with.1 - before.1,
+        obsidian_attack: with.0 - without.0,
+        obsidian_defence: with.1 - without.1,
+    })
 }
 
 /// Sends `n` of camp `id`'s people (all with `None`) back to its civ's own clan, with their share of
@@ -447,7 +527,8 @@ pub fn disband_kind(w: &mut World, id: u32, n: Option<u32>, fighter: Option<Figh
         }
     }
     let kind = if starved { EventKind::WarriorsStarved } else { EventKind::WarriorsDisbanded };
-    w.emit(Event::new(kind, tile).civ(civ).unit(id).clan(clan));
+    let left = if k + EPS >= people { 0.0 } else { people - k };
+    w.emit(Event::new(kind, tile).civ(civ).unit(id).clan(clan).amount(starved.then_some(left)));
     let home = clan.map_or_else(|| "they are lost".to_string(), |c| format!("they rejoin clan {c}"));
     let who = match fighter {
         Some(f) => f.rules().name,

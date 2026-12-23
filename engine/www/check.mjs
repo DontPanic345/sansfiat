@@ -490,7 +490,7 @@ for (const e of JSON.parse(sim.events(0))) assert.ok(e.text.length > 0 && KINDS.
 
 // A save carries its version, and one without it is refused with a reason that names the version.
 const save = JSON.parse(sim.save());
-assert.equal(save.version, 44, 'a save carries its version');
+assert.equal(save.version, 45, 'a save carries its version');
 assert.doesNotThrow(() => Sim.load(JSON.stringify(save)), 'a save of this build loads');
 const { version, ...unversioned } = save;
 assert.throws(() => Sim.load(JSON.stringify(unversioned)), /version/, 'a save without a version fails, naming it');
@@ -531,7 +531,7 @@ await import('./check-stage.mjs');
 // The stage door: a test built from its file and stepped to the end passes; a copy whose surrender hold
 // with its surrender hold by turn 8 fails there, at turn 8, with the hold's words (the verdict is core's).
 const TESTS = JSON.parse(Sim.tests());
-assert.deepEqual(TESTS.map((t) => t.name), ['scout-crosses-a-pass', 'scout-slips-a-fresh-zone', 'ring-starves-an-army', 'zones-meet-and-skirmish', 'zone-blocks-a-march', 'entrenched-camp-holds', 'ringed-army-breaks-out', 'siege-and-fall', 'army-takes-and-cuts-a-claim', 'settlement-founded-and-fed', 'line-finds-another-store', 'army-wins-a-clan', 'nobody-wins-a-shared-home', 'herd-grows-to-its-grass', 'herder-holds-wide-land', 'animals-widen-a-line', 'horsemen-outmarch-walkers'], 'the list in order');
+assert.deepEqual(TESTS.map((t) => t.name), ['scout-crosses-a-pass', 'scout-slips-a-fresh-zone', 'ring-starves-an-army', 'zones-meet-and-skirmish', 'zone-blocks-a-march', 'entrenched-camp-holds', 'ringed-army-breaks-out', 'siege-and-fall', 'army-takes-and-cuts-a-claim', 'settlement-founded-and-fed', 'line-finds-another-store', 'army-wins-a-clan', 'nobody-wins-a-shared-home', 'herd-grows-to-its-grass', 'herder-holds-wide-land', 'animals-widen-a-line', 'horsemen-outmarch-walkers', 'gift-at-a-settlement'], 'the list in order');
 const playTest = (json) => {
   const t = Sim.stage_test(json);
   assert.equal(t.staged(), true, 'a test is a staged game');

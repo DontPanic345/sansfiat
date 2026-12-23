@@ -12,6 +12,7 @@ use crate::actors::{stride, Route};
 use crate::data::*;
 use crate::events::{Event, EventKind};
 use crate::land;
+use crate::ledger;
 use crate::market::{add, take, total};
 use crate::settle;
 use crate::world::World;
@@ -255,7 +256,7 @@ fn fill(w: &mut World, id: u32, tile: usize, want: f64) {
     if want <= EPS {
         return;
     }
-    let got = settle::store_mut(w, civ, tile).map(|s| take(&mut s.store, want)).unwrap_or_default();
+    let got = ledger::with(w, civ, tile, ledger::Cause::Scouts, |a| take(&mut a.store, want)).unwrap_or_default();
     add(&mut w.units.get_mut(&id).unwrap().store, &got);
 }
 

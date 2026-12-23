@@ -17,6 +17,7 @@ use std::collections::BTreeMap;
 use wasm_bindgen::prelude::*;
 
 mod stage_test;
+mod stores;
 use engine::stage_test::Run;
 
 #[wasm_bindgen]
@@ -124,7 +125,7 @@ impl Sim {
     /// (the food the player set it to, null for the default), gift
     /// (the most it gives a turn), gift_reach (the clans not its own at its capital market, which its gift
     /// reaches: `civs::gift_reach`), posted (food posted to its market last turn), given (food given
-    /// last turn), joined (clans joined since founding), gifted (food given since founding), living
+    /// last turn), the rows of `stores::civ_row`, joined (clans joined since founding), gifted (food given since founding), living
     /// (`{gathering, farming, herding, army, settled}`: its people by how they live, in its clans that gather,
     /// in its settled clans, which farm, in its herders that aren't settled, or in its units (camps and scouts),
     /// and its settled clans (`settling::living`)); for the led civ also reach_line and capital_line
@@ -152,6 +153,7 @@ impl Sim {
     /// `search` is null without a route, else `{next, left, known}`: `next` the tiles the search will try
     /// in its order, `left` the unrevealed mountains it leaves (`{tile, through}`, cheapest first, ten at
     /// most), and `known` the known route's cost. A scout's `dest` is the tile it marches to with no route.
+    /// An army has the rows of `stores::army_row`, a route's way those of `stores::way`.
     /// `clan_civ` is `[clan, civ]` for every clan with a civ. `over` is null in a game still going, else
     /// `{winner, why: "conquest" | "limit" | "fell", by, turn}`: `by` the civ that took the led civ's capital
     /// (for "fell", else null), `turn` the world's turn the game ended on. `limit` is `{turns, at}`: the turn
@@ -198,7 +200,7 @@ impl Sim {
                     "keep": civs::keep(w, c.id),
                     "keep_set": c.keep,
                     "gift": c.gift,
-                    "gift_reach": civs::gift_reach(w, c.id),
+                    "gift_reach": engine::gifts::gift_reach(w, c.id),
                     "posted": c.posted,
                     "given": c.given,
                     "joined": c.joined,
@@ -210,6 +212,7 @@ impl Sim {
                     "living": { "gathering": l.gathering, "farming": l.farming, "herding": l.herding, "army": l.army, "settled": l.settled },
                 });
                 let mut row = row;
+                stores::civ_row(w, c, &mut row);
                 if w.player == Some(c.id) && !c.is_out() {
                     row["reach_line"] = outlook::reach_line(w, c.id).into();
                     row["capital_line"] = outlook::capital_line(w, c.id).into();
@@ -227,6 +230,7 @@ impl Sim {
                 let need = u.eats();
                 let held: f64 = u.store.iter().sum();
                 row["tile"] = u.tile().into();
+                stores::army_row(w, u, &mut row);
                 row["pack_cap"] = units::cap_of(u).into();
                 if u.camp().is_some() {
                     row["beasts_max"] = (PACK.each * u.people).into();
@@ -259,7 +263,7 @@ impl Sim {
                     .into();
                 if let (UnitKind::Scout, Some((from, to))) = (u.kind(), u.scout().and_then(|s| s.route)) {
                     let plan = units::route_plan(w, u.civ, from, to);
-                    let way = |p: &Option<(Vec<usize>, f64)>| p.as_ref().map(|(path, cost)| serde_json::json!({ "path": path, "cost": cost }));
+                    let way = |p: &Option<(Vec<usize>, f64)>| stores::way(w, from, p);
                     row["plan"] = serde_json::json!({ "known": way(&plan.known), "possible": way(&plan.possible), "candidates": plan.candidates });
                 }
                 if u.kind() == UnitKind::Scout {
@@ -345,7 +349,7 @@ impl Sim {
             .map(|t| serde_json::json!({ "tile": t.tile, "market": t.market, "clans": t.clans }))
             .collect();
         // Each settlement's panel, and each civ's signposts with what the tile is worth as a site.
-        let settlements = engine::settle::panels(w);
+        let settlements = stores::settlements(w);
         let signposts: Vec<serde_json::Value> = w
             .civs
             .values()
@@ -407,6 +411,12 @@ impl Sim {
         let json = units::line_from(w, unit, tile)
             .map(|(cost, carry)| serde_json::json!({ "cost": cost, "carry": carry, "eats": eats }));
         serde_json::to_string(&json).unwrap()
+    }
+
+    /// What a raise order's action would add to an army's strength (`stores::raise_adds`), as JSON.
+    #[wasm_bindgen(js_name = raiseAdds)]
+    pub fn raise_adds(&self, action: &str) -> String {
+        stores::raise_adds(&self.world, action).to_string()
     }
 
     /// A civ's ring: every land tile its line can feed an army from, as JSON `[[tile, share], …]`, the share

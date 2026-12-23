@@ -92,7 +92,13 @@ pub fn reach(w: &World, civ: u32) -> Reach {
         .min_by_key(|k| (steps(w, cap, k.home), k.home, k.id))
         .map(|k| (k.id, k.home));
     let near_rival = rival_tiles(w, civ).into_iter().min_by_key(|&(t, _)| (steps(w, cap, t), t));
-    Reach { home: home_to(w, civ), gift: civs::gift_reach(w, civ), army: army_to(w, civ), near_clan, near_rival }
+    Reach {
+        home: home_to(w, civ),
+        gift: crate::gifts::gift_reach(w, civ),
+        army: army_to(w, civ),
+        near_clan,
+        near_rival,
+    }
 }
 
 /// Every tile of a standing rival's land, its capital among them, with that rival.
@@ -278,7 +284,7 @@ pub fn reach_line(w: &World, civ: u32) -> String {
         parts.push(home_words(w, h));
     }
     if r.gift > 0 {
-        parts.push(format!("the gift reaches {} at your market", plural(r.gift, "clan")));
+        parts.push(format!("the gift reaches {} at your markets", plural(r.gift, "clan")));
     }
     if let Some(a) = &r.army {
         let what = if a.capital { format!("{}'s capital", name(a.rival)) } else { format!("{}'s land", name(a.rival)) };
@@ -334,6 +340,10 @@ fn home_words(w: &World, h: &HomeTo) -> String {
         None => String::new(),
     };
     let on = format!("clan {} at {}", h.clan, w.at(h.home));
+    let blocked = match w.clans.get(&h.clan).filter(|k| k.starving || k.fed_ratio < 1.0) {
+        Some(k) => format!("{blocked}; it is fed {:.0}%, so people may leave it", k.fed_ratio * 100.0),
+        None => blocked,
+    };
     match h.army {
         Some(id) if h.walk == 0 => format!("army {id} stands on {on}: end turn there to win it{freeing}{blocked}"),
         Some(id) => format!(

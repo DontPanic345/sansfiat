@@ -12,6 +12,7 @@ use crate::claim;
 use crate::data::*;
 use crate::events::{Event, EventKind};
 use crate::land::{cost_map, is_hearth, passable, path, steps};
+use crate::ledger;
 use crate::lots::Lots;
 use crate::market::{add, take, total, Basket};
 use crate::markets::reach;
@@ -421,6 +422,7 @@ pub fn fall(w: &mut World, civ: u32, by: u32) {
         add(&mut w.units.get_mut(&id).unwrap().store, &got);
     }
     w.civs.get_mut(&civ).unwrap().store = [0.0; N];
+    ledger::forget(w, civ, capital);
     w.emit(Event::new(EventKind::CapitalFell, capital).civ(civ).other(by));
     let (name, taker) = (w.civs[&civ].name.clone(), w.civs[&by].name.clone());
     let at = w.at(capital);
@@ -483,13 +485,6 @@ pub fn keep(w: &World, civ: u32) -> f64 {
     }
 }
 
-/// The clans not `civ`'s own whose market is now its capital market: the clans its gift reaches
-/// next time the market meets. Derived, never saved.
-pub fn gift_reach(w: &World, civ: u32) -> usize {
-    let Some(c) = w.civs.get(&civ) else { return 0 };
-    w.clans.values().filter(|k| k.market == Some(c.market) && k.civ != Some(civ)).count()
-}
-
 /// The levy at market `mid`, a capital's or a settlement's: each clan there that is the civ's pays
 /// `CIV.levy` of the food it brought into the store there (the civ's at its capital, the settlement's own), in
 /// id order until the store is at its cap (`CIV.store_cap`, `SETTLE.store_cap`), and `CIV.levy_goods` of the salt
@@ -538,12 +533,14 @@ pub fn levy(w: &mut World, mid: u32) {
         }
         let sum = crate::market::total(&paid);
         let lots = if w.config.exchange { Some(w.clans[&id].lots.clone()) } else { None };
-        let store = crate::settle::store_mut(w, civ, tile).expect("the store the levy finds");
-        if let Some(lots) = &lots {
-            let before = store.store;
-            store.lots.arrive(&before, &paid, lots);
-        }
-        add(&mut store.store, &paid);
+        ledger::with(w, civ, tile, ledger::Cause::Levy, |store| {
+            if let Some(lots) = &lots {
+                let before = store.store;
+                store.lots.arrive(&before, &paid, lots);
+            }
+            add(&mut store.store, &paid);
+        })
+        .expect("the store the levy finds");
         if let Some(s) = settlement {
             *w.settle_levied.entry(s).or_insert(0.0) += sum;
         } else {
@@ -576,9 +573,9 @@ pub fn upkeep(w: &mut World) {
     let ids: Vec<u32> = alive(w).map(|c| c.id).collect();
     for id in ids {
         let back = crate::exchange::pay_back(w, id, w.civs[&id].capital);
-        let civ = w.civs.get_mut(&id).unwrap();
-        let lost = crate::actors::upkeep(&mut civ.actor, back, CIV.store_cap);
-        civ.lost = lost;
+        let tile = w.civs[&id].capital;
+        let lost = crate::settle::keep_store(w, id, tile, back, CIV.store_cap);
+        w.civs.get_mut(&id).unwrap().lost = lost;
         if lost > 0.0 {
             w.note(id, "its store is over its cap: food is lost".to_string());
         }

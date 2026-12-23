@@ -83,7 +83,7 @@ export function tileShape(ctx, sel) {
   let reasons = [];
   if (post) {
     const ago = v.turn - post.turn;
-    numbers.push({ label: 'Signpost', value: `${civName(ctx, post.civ)}'s, posted ${ago} turn${ago === 1 ? '' : 's'} ago`, tip: 'A place named for a clan to settle' });
+    numbers.push({ label: 'Signpost', value: `${civName(ctx, post.civ)}'s, posted ${ago} turn${ago === 1 ? '' : 's'} ago`, tip: 'A place named for a clan to live' });
     numbers.push({
       label: 'Worth',
       value: `${Math.round(100 * Math.min(post.worth, 1))}%`,
@@ -113,7 +113,7 @@ export function settlementShape(ctx, s) {
       ...wareRows(ctx, s.store, false, 'its store', s.tile),
       { label: 'Levy', value: `${f2(s.levied)} this turn`, tip: `Food the civ's clans paid into this store at its market this turn` },
       { label: 'Land', value: `${s.land.length} tiles`, tip: "The part of the civ's claim nearer this settlement than the capital or another settlement; lit on the map" },
-      { label: 'Founded', value: s.founded, tip: 'The turn a clan settled here' },
+      { label: 'Founded', value: s.founded, tip: 'The turn a clan came to live here' },
     ],
     list: [
       { label: 'Clans living here', rows: clanRows(s.clans), empty: 'No clan lives here.' },

@@ -6,6 +6,7 @@
 use crate::actors::Carrier;
 use crate::data::*;
 use crate::events::{Event, EventKind};
+use crate::ledger;
 use crate::settle;
 use crate::units::{self, EPS};
 use crate::world::World;
@@ -51,9 +52,9 @@ pub(crate) fn load(w: &mut World, id: u32) {
         return;
     }
     let end = path.last().copied().unwrap_or(home);
-    let Some(store) = settle::store_mut(w, civ, end).map(|s| &mut s.store) else { return };
-    let moved = if on { (PACK.each * people - had).max(0.0).min(store[ANIMALS]) } else { -had };
-    store[ANIMALS] -= moved;
+    let Some(held) = settle::store(w, civ, end).map(|s| s.store[ANIMALS]) else { return };
+    let moved = if on { (PACK.each * people - had).max(0.0).min(held) } else { -had };
+    ledger::with(w, civ, end, ledger::Cause::Animals, |a| a.store[ANIMALS] -= moved);
     w.units.get_mut(&id).expect("the army").actor.beasts += moved;
     if !on {
         w.note(id, format!("sent {had:.1} pack animals back to the store"));

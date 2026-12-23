@@ -90,11 +90,12 @@ impl By {
 
 /// Something that happened in a turn. `tile` is where; `other` is the daughter of a division, a
 /// zone's size (`Deployed`, `Held`), the civ whose army cut a line (`LineCut`), the civ a clan left
-/// for (`ClanLeft`, whose `civ` is the one it left) or the civ whose unit took a tile (`ClaimTaken`,
+/// for (`ClanLeft`, whose `civ` is the one it left), a settling clan's mother (`SettlementFounded`) or the civ whose unit took a tile (`ClaimTaken`,
 /// whose `civ` is the one that lost it) or fought it (`Skirmish`, `Retreated`); `unit` is for units, and `amount` is the tiles lost.
 /// An `ArmySurrendered` is the army's civ (`civ`), the rival it joins (`other`), the army (`unit`), the
 /// clan it joined (`clan`) and the people (`amount`); a `CapitalFell` is the fallen civ and its taker;
 /// a `GameOver` is the winner (`civ`) and, for a fall, the civ that took the led civ's capital (`other`).
+/// A `WarriorsStarved`'s `amount` is the people the army has left.
 /// `alert` marks the events the led civ must hear of as they start (`flag_alerts`); the page and
 /// the CLI read it from the JSON as they read the rest.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -150,7 +151,8 @@ impl Event {
                 format!("A town forms at {at}: {} clans live by the festival", self.amount.unwrap_or(0.0) as u32)
             }
             EventKind::SettlementFounded => {
-                format!("{} founds a settlement at {at}: clan {clan} came to live at the signpost", self.civ_name(w))
+                let mother = self.other.map_or(String::new(), |p| format!(", daughter of clan {p},"));
+                format!("Clan {clan}{mother} founds {}'s settlement at {at}", self.civ_name(w))
             }
             EventKind::SettlementTaken => {
                 let by = self.other.and_then(|id| w.civs.get(&id)).map_or("A rival", |c| c.name.as_str());
@@ -167,6 +169,9 @@ impl Event {
             }
             EventKind::CampRaised => format!("{} raises an army at {at}", self.civ_name(w)),
             EventKind::WarriorsRaised => format!("{} raises more warriors for its army", self.civ_name(w)),
+            EventKind::WarriorsStarved if self.last_starved() => {
+                format!("{}'s last warriors at {at} starve: army {} is gone", self.civ_name(w), self.unit.unwrap_or(0))
+            }
             EventKind::WarriorsDisbanded | EventKind::WarriorsStarved => {
                 let why = if self.kind == EventKind::WarriorsStarved { " from hunger" } else { "" };
                 let person = match self.clan {
@@ -285,6 +290,11 @@ fn game_over(w: &World) -> String {
 }
 
 impl Event {
+    /// Whether this is the starving of an army's last warriors, which leaves no army.
+    pub fn last_starved(&self) -> bool {
+        self.kind == EventKind::WarriorsStarved && self.amount == Some(0.0)
+    }
+
     /// The name of the event's civ; civs never go away.
     fn civ_name<'a>(&self, w: &'a World) -> &'a str {
         self.civ.and_then(|id| w.civs.get(&id)).map_or("A civ", |c| c.name.as_str())

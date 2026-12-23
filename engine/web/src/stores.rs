@@ -1,0 +1,65 @@
+//! The view's rows about stores and strength: each civ's gift and ledger, each settlement's ledger, an
+//! army's strength and pay, a scout's route in turns, and what a raise would add.
+
+use engine::units::{self, Unit};
+use engine::{exchange, gifts, ledger, settle, Action, Order, World};
+use serde_json::{json, Value};
+
+/// A civ's `gift_places` (`[{market, tile, clans, given}]`, each market it gives at), `gift_near` (null when
+/// its gift reaches a clan, else `{market, tile, from, steps, clans}`, `gifts::gift_near`) and `ledger`: what
+/// its capital's store gained and lost last turn by cause, each a basket (`{levy, market, gift, armies,
+/// scouts, pay, raises, animals, spoiled, over}`).
+pub(crate) fn civ_row(w: &World, c: &engine::Civ, row: &mut Value) {
+    row["gift_places"] = json!(gifts::gift_places(w, c.id));
+    row["gift_near"] = json!((gifts::gift_reach(w, c.id) == 0).then(|| gifts::gift_near(w, c.id)).flatten());
+    row["ledger"] = json!(ledger::of(w, c.id, c.capital));
+}
+
+/// Each settlement's panel with its `ledger`.
+pub(crate) fn settlements(w: &World) -> Vec<Value> {
+    settle::panels(w)
+        .into_iter()
+        .map(|p| {
+            let entry = ledger::of(w, p.civ, p.tile);
+            let mut row = json!(p);
+            row["ledger"] = json!(entry);
+            row
+        })
+        .collect()
+}
+
+/// An army's `attack` and `defence` (its whole strength, obsidian and hunger in, entrenchment out) and `pays`
+/// (`{market, wares}`, or `{none: reason}`).
+pub(crate) fn army_row(w: &World, u: &Unit, row: &mut Value) {
+    if u.camp().is_none() {
+        return;
+    }
+    let (attack, defence) = units::fight::total_might(u);
+    row["attack"] = attack.into();
+    row["defence"] = defence.into();
+    row["pays"] = match exchange::pay_why(w, u.id) {
+        Ok(p) => json!({ "market": p.market, "wares": p.wares }),
+        Err(why) => json!({ "none": why }),
+    };
+}
+
+/// A way of a scout's route: its path from `from`, cost and turns at a walker's march.
+pub(crate) fn way(w: &World, from: usize, p: &Option<(Vec<usize>, f64)>) -> Option<Value> {
+    p.as_ref().map(|(path, cost)| json!({ "path": path, "cost": cost, "turns": units::turns(w, path, from, 0.0, 1.0) }))
+}
+
+/// `units::raise_adds` for a raise order's action as `act` takes it: `{people, armed, attack, defence,
+/// obsidian_attack, obsidian_defence}`, or `{error}` where the raise can't be made.
+pub(crate) fn raise_adds(w: &World, action: &str) -> Value {
+    let order = match serde_json::from_str::<Action>(action) {
+        Ok(Action::Order { civ, order: Order::Raise { n, fighter, into, at, .. } }) => {
+            units::raise_adds(w, civ, n, fighter, into, at)
+        }
+        Ok(_) => Err("not a raise order".to_string()),
+        Err(e) => Err(e.to_string()),
+    };
+    match order {
+        Ok(adds) => json!(adds),
+        Err(error) => json!({ "error": error }),
+    }
+}

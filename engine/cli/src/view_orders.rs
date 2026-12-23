@@ -117,7 +117,7 @@ pub(crate) fn legal(w: &World, me: u32) -> String {
             let sites: Vec<usize> = units::signpost_sites(w, me).into_iter().take(6).map(|(_, t)| t).collect();
             let good = if sites.is_empty() { "none free nearby".to_string() } else { tiles(w, &sites) };
             out += &format!(
-                "  {{\"type\":\"signpost\",\"tile\":<tile>}}  a place for your clans to settle: land nobody lives on, {} \
+                "  {{\"type\":\"signpost\",\"tile\":<tile>}}  a place for your clans to live: land nobody lives on, {} \
                  steps or more from every capital and settlement (you keep {} at a time, {} now); good sites: {good}\n",
                 SETTLE.spacing,
                 SETTLE.signposts,

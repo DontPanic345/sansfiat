@@ -54,8 +54,8 @@ pub(crate) use mounts::foot_army;
 pub use mounts::riders;
 pub(crate) use muster::make_camp;
 pub use muster::{
-    can_raise, can_raise_fighter, disband, disband_kind, give_up, givers, givers_at, nearest_clan, raise, raise_scout,
-    raise_scout_at_founding, raise_store, surrender,
+    can_raise, can_raise_fighter, disband, disband_kind, give_up, givers, givers_at, nearest_clan, raise, raise_adds,
+    raise_scout, raise_scout_at_founding, raise_store, surrender, RaiseAdds,
 };
 use scout::scout_turn;
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

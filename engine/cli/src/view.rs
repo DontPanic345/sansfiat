@@ -124,17 +124,13 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     let c = &w.civs[&me];
     out += &format!("store {:.1} food: {}\n", total(&c.store), crate::view_goods::stock(&c.store));
     out += &crate::view_goods::store_chains(w, me, &c.store, &c.actor.lots);
+    out += &crate::view_goods::ledger_line(w, me, c.capital);
     out += &sources(w, me);
     let set = match c.keep {
         Some(k) => format!("set to {k:.1}"),
         None => format!("not set: the default, a full pack for its camps, {:.1} now", civs::keep(w, me)),
     };
-    let reach = civs::gift_reach(w, me);
-    let reaches = match reach {
-        0 => "reaches no clan at your market".to_string(),
-        1 => "reaches 1 clan".to_string(),
-        n => format!("reaches {n} clans"),
-    };
+    let reaches = engine::gifts::reach_words(w, me);
     out += &format!(
         "keep {:.1} in force ({set}); gift {:.1} a turn, the most {:.0}, {reaches}: gave {:.1}, left {:.1}; last turn \
          posted {:.1}; since founding gave {:.1}, clans joined {}; ",
@@ -217,6 +213,9 @@ pub(crate) fn text(w: &World, since: usize) -> String {
             w.civs.keys().map(|c| format!("civ {c} {:.2}", k.leaning.get(c).copied().unwrap_or(0.0))).collect();
         let trades = match k.market {
             Some(m) if m == c.market => "trades at your market, so your gift reaches it".to_string(),
+            Some(m) if settle::of(w, me).any(|s| s.market == m) => {
+                "trades at your settlement's market, so your gift reaches it".to_string()
+            }
             Some(m) => format!("trades at market {m}, so your gift doesn't reach it"),
             None => "trades at no market, so your gift doesn't reach it".to_string(),
         };
@@ -328,6 +327,16 @@ fn unit_line(w: &World, u: &Unit) -> String {
                 }
                 Some((_, cost, carry)) => format!("line {cost:.1} days, carries {carry:.1} food a turn"),
             };
+            let pay = match engine::exchange::pay_why(w, u.id) {
+                Ok(p) => {
+                    let what: Vec<String> = (0..N)
+                        .filter(|&g| p.wares[g] > 1e-9)
+                        .map(|g| format!("{:.2} {}", p.wares[g], GOODS[g]))
+                        .collect();
+                    format!("paid {} to buy at {}", what.join(" and "), tile(w, w.markets[&p.market].tile))
+                }
+                Err(why) => format!("pay none: {why}"),
+            };
             let cut = if units::cut_off(w, u.id) { ", cut off" } else { "" };
             let cut_at = units::cut_at(w, u.id)
                 .map(|(_, at, by)| format!(", cut at {} by civ {by}", tile(w, at)))
@@ -354,7 +363,7 @@ fn unit_line(w: &World, u: &Unit) -> String {
                 engine::pack::keeping(u.beasts)
             );
             format!(
-                "  army {} at {}: {:.1} warriors, {:.1} archers, {:.1} horsemen, pack {pack:.1} of {:.1} ({feeds:.1} turns){wares}{beasts}, entrenched {} turns{bows}, dest {dest}, {line}, {draws}{cut}{cut_at}, hungry {} turns, zone {}, held {}\n",
+                "  army {} at {}: {:.1} warriors, {:.1} archers, {:.1} horsemen, pack {pack:.1} of {:.1} ({feeds:.1} turns){wares}{beasts}, entrenched {} turns{bows}, dest {dest}, {line}, {draws}{cut}{cut_at}, hungry {} turns, {pay}, zone {}, held {}\n",
                 u.id,
                 tile(w, u.tile()),
                 cs.stack[Fighter::Warriors.index()],
@@ -372,7 +381,9 @@ fn unit_line(w: &World, u: &Unit) -> String {
                 Some((from, to)) => {
                     let plan = units::route_plan(w, u.civ, from, to);
                     let cost = |p: &Option<(Vec<usize>, f64)>| {
-                        p.as_ref().map_or("none".to_string(), |(_, c)| format!("{c:.1} days"))
+                        p.as_ref().map_or("none".to_string(), |(path, c)| {
+                            format!("{c:.1} days ({} turns)", units::turns(w, path, from, 0.0, 1.0))
+                        })
                     };
                     format!(
                         "route {} to {}, known route {}, possible route {}, {} tiles to search",
