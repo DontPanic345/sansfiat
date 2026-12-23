@@ -1,0 +1,383 @@
+{"turn":294,"line":"view","result":"ok"}
+{"turn":294,"line":"map","result":"ok"}
+{"turn":294,"line":"note meant: get more people into my civ did: raise 2 warriors and march to the nearest unaligned clan 198 to win it; no clan keeps a herd yet so no animals or horsemen surprised: horsemen refused for lack of a herd, 155 unaligned clans around","result":"noted"}
+{"turn":294,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":294,"line":"note meant: win clan 198 did: march army to 479 and also set pack on; store empty so likely no animals yet surprised: the raise took the whole store","result":"noted"}
+{"turn":294,"line":"{\"type\":\"pack\",\"unit\":596,\"on\":true}","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":596,\"to\":479}","result":"ok"}
+{"turn":294,"line":"note meant: arrive on the clan did: end 4 turns, march 3 and one end on home; no orders possible without store surprised: nothing","result":"noted"}
+{"turn":298,"line":"end 4","result":"ok"}
+{"turn":298,"line":"view","result":"ok"}
+{"turn":298,"line":"note meant: win clans faster did: raise 1 horseman (pack 7.5) to sweep north-east clans 235/168/232, keep 596 sweeping west; herding clans appeared so horsemen are now offered surprised: nearly all my clans turned to herding; army 596 line is cut on arrival; pack animals still 0 while store has 1.1 animals (packing on)","result":"noted"}
+{"turn":298,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":298,"line":"note meant: west clan 215 did: move 596 to it surprised: nothing","result":"noted"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":596,\"to\":367}","result":"ok"}
+{"turn":298,"line":"why 596","result":"ok"}
+{"turn":298,"line":"note meant: sweep north with the horsemen, two clans per trip did: turn pack on and march 616 to clan 235 at 602 (-5,-1) surprised: order list does not say how many turns horsemen take","result":"noted"}
+{"turn":298,"line":"{\"type\":\"pack\",\"unit\":616,\"on\":true}","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":616,\"to\":602}","result":"ok"}
+{"turn":298,"line":"why 616","result":"ok"}
+{"turn":298,"line":"note meant: see the arrivals did: end 1 surprised: nothing","result":"noted"}
+{"turn":299,"line":"end 1","result":"ok"}
+{"turn":299,"line":"note meant: keep winning and guard the capital did: horsemen 616 to clan 186, warriors 596 to clan 234, raise 1 horseman for another sweep and 2 warriors to hold the capital since Blue army is 8 steps away surprised: horsemen cut off right next to home with a 15 day line; packing on still gives 0 pack animals with 0.6 in store","result":"noted"}
+{"turn":299,"line":"{\"type\":\"move\",\"unit\":616,\"to\":780}","result":"ok"}
+{"turn":299,"line":"{\"type\":\"move\",\"unit\":596,\"to\":441}","result":"ok"}
+{"turn":299,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":299,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":299,"line":"note meant: let them arrive did: end 2 surprised: nothing","result":"noted"}
+{"turn":301,"line":"end 2","result":"ok"}
+{"turn":301,"line":"why 616","result":"ok"}
+{"turn":301,"line":"note meant: keep sweeping with horsemen did: 616 to clan 197, 621 north-west to clan 361; test pack on army 620 at home where the line is live surprised: 4 more clans joined; joined clans off my land show starving","result":"noted"}
+{"turn":301,"line":"{\"type\":\"move\",\"unit\":616,\"to\":734}","result":"ok"}
+{"turn":301,"line":"{\"type\":\"move\",\"unit\":621,\"to\":400}","result":"ok"}
+{"turn":301,"line":"{\"type\":\"pack\",\"unit\":620,\"on\":true}","result":"ok"}
+{"turn":301,"line":"{\"type\":\"move\",\"unit\":596,\"to\":479}","result":"ok"}
+{"turn":301,"line":"why 620","result":"ok"}
+{"turn":301,"line":"note meant: arrive did: end 2 surprised: nothing","result":"noted"}
+{"turn":303,"line":"end 2","result":"ok"}
+{"turn":303,"line":"why 620","result":"ok"}
+{"turn":303,"line":"note meant: keep winning clans while I lead did: 616 to clan 208, 621 to clan 354, warriors 596 to clan 232, new horseman to clan 235; 620 stays home with its pack animals surprised: 8 joined and some daughter clans appear; pack animals arrived as 0.6 once store had animals","result":"noted"}
+{"turn":303,"line":"{\"type\":\"move\",\"unit\":616,\"to\":735}","result":"ok"}
+{"turn":303,"line":"{\"type\":\"move\",\"unit\":621,\"to\":363}","result":"ok"}
+{"turn":303,"line":"{\"type\":\"move\",\"unit\":596,\"to\":558}","result":"ok"}
+{"turn":303,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":303,"line":"view","result":"ok"}
+{"turn":303,"line":"note meant: send new horseman to clan 235 did: march 643 to 602 then end 2 surprised: capital store falls to 7 after a horseman, so horsemen compete for the store","result":"noted"}
+{"turn":303,"line":"{\"type\":\"move\",\"unit\":643,\"to\":602}","result":"ok"}
+{"turn":305,"line":"end 2","result":"ok"}
+{"turn":305,"line":"note meant: keep winning, and collect more levy did: claim a 6 step disc around capital; 643 to clan 155, 616 to clan 214, 621 to clan 345, then end 2 surprised: 13 clans joined; joined clans pay nothing off my land; warriors 596 disbanded from hunger","result":"noted"}
+{"turn":305,"line":"{\"type\":\"claim\",\"tiles\":[370,371,372,373,374,375,376,377,406,407,408,409,410,411,412,413,414,443,444,445,446,447,448,449,450,451,452,481,482,483,484,485,486,487,488,489,490,491,520,521,522,523,524,525,526,527,528,529,530,531,560,561,562,563,564,565,566,567,568,569,570,571,572,602,603,604,605,606,607,608,609,610,611,612,613,645,646,647,648,649,650,651,652,653,654,655,689,690,691,692,693,694,695,696,697,698,734,735,736,737,738,739,740,741,742,780,781,782,783,784,785,786,787]}","result":"refused: a claim can only cover land"}
+{"turn":305,"line":"{\"type\":\"move\",\"unit\":643,\"to\":685}","result":"ok"}
+{"turn":305,"line":"{\"type\":\"move\",\"unit\":616,\"to\":781}","result":"ok"}
+{"turn":305,"line":"{\"type\":\"move\",\"unit\":621,\"to\":362}","result":"ok"}
+{"turn":307,"line":"end 2","result":"ok"}
+{"turn":307,"line":"note meant: keep the sweep going south where nothing has been taken did: 643 on to clan 191, raise 2 horsemen, send them to clan 269 and clan 291 surprised: claim refused over water with no tile named; horsemen army 621 reported as warriors disbanding","result":"noted"}
+{"turn":307,"line":"{\"type\":\"move\",\"unit\":643,\"to\":684}","result":"ok"}
+{"turn":307,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":307,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":307,"line":"view","result":"ok"}
+{"turn":307,"line":"note meant: win clans south did: 668 toward clan 269 at (-8,13), 669 toward clan 291 at (-11,9), 616 toward the east, pack on for these; end 3 since horsemen need several turns to get there and nothing else can be raised with 1.8 food surprised: horsemen march about twice a warrior","result":"noted"}
+{"turn":307,"line":"{\"type\":\"pack\",\"unit\":668,\"on\":true}","result":"ok"}
+{"turn":307,"line":"{\"type\":\"move\",\"unit\":668,\"to\":493}","result":"ok"}
+{"turn":307,"line":"{\"type\":\"move\",\"unit\":669,\"to\":375}","result":"ok"}
+{"turn":307,"line":"{\"type\":\"move\",\"unit\":616,\"to\":828}","result":"ok"}
+{"turn":307,"line":"why 668","result":"ok"}
+{"turn":310,"line":"end 3","result":"ok"}
+{"turn":310,"line":"why 668","result":"ok"}
+{"turn":310,"line":"note meant: keep winning did: 616 to clan 184, 643 to clan 218, 669 to clan 275, raise 2 more horsemen; 668 went the long way round to (-21,11) (41 steps) so take it on to clan 144 there surprised: army 668 ordered to a clan 8 hexes south ended 15 hexes west in Blue land","result":"noted"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":616,\"to\":873}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":643,\"to\":728}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":669,\"to\":340}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":668,\"to\":57}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"refused: the store can't fill their packs"}
+{"turn":310,"line":"view","result":"ok"}
+{"turn":312,"line":"end 2","result":"ok"}
+{"turn":312,"line":"view","result":"ok"}
+{"turn":312,"line":"note meant: more sweeping parties to win more clans did: raise 1 horsemen, store 12.3 food, 5 parties out surprised: nothing beyond what the last view showed","result":"noted"}
+{"turn":312,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":312,"line":"note meant: win the nearest unaligned clan with each party did: army 616 from (1, -2) to clan 667 at (0, -1), 1 hexes, army 643 from (-2, -7) to clan 384 at (0, -7), 2 hexes, army 668 from (-21, 6) to clan 599 at (-20, 6), 1 hexes, army 669 from (-12, 10) to clan 282 at (-14, 11), 2 hexes, army 683 from (-6, 5) to clan 235 at (-4, -1), 6 hexes, army 694 from (-6, 5) to clan 236 at (-3, -1), 6 hexes surprised: nothing beyond what the last view showed","result":"noted"}
+{"turn":312,"line":"{\"type\": \"move\", \"unit\": 616, \"to\": 827}","result":"ok"}
+{"turn":312,"line":"{\"type\": \"move\", \"unit\": 643, \"to\": 821}","result":"ok"}
+{"turn":312,"line":"{\"type\": \"move\", \"unit\": 668, \"to\": 84}","result":"ok"}
+{"turn":312,"line":"{\"type\": \"move\", \"unit\": 669, \"to\": 272}","result":"ok"}
+{"turn":312,"line":"{\"type\": \"move\", \"unit\": 683, \"to\": 645}","result":"ok"}
+{"turn":312,"line":"{\"type\": \"move\", \"unit\": 694, \"to\": 689}","result":"ok"}
+{"turn":312,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: nothing beyond what the last view showed","result":"noted"}
+{"turn":314,"line":"end 2","result":"ok"}
+{"turn":314,"line":"view","result":"ok"}
+{"turn":314,"line":"note meant: more sweeping parties to win more clans did: raise 1 horsemen, store 13.2 food, 4 parties out surprised: nothing beyond what the last view showed","result":"noted"}
+{"turn":314,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":314,"line":"note meant: win the nearest unaligned clan with each party did: army 668 from (-20, 6) to clan 177 at (-19, 7), 2 hexes, army 669 from (-14, 11) to clan 263 at (-16, 9), 4 hexes, army 683 from (-4, -1) to clan 698 at (-5, -1), 1 hexes, army 694 from (-3, -1) to clan 682 at (-2, -1), 1 hexes, army 709 from (-6, 5) to clan 650 at (-2, 0), 5 hexes surprised: nothing beyond what the last view showed","result":"noted"}
+{"turn":314,"line":"{\"type\": \"move\", \"unit\": 668, \"to\": 113}","result":"ok"}
+{"turn":314,"line":"{\"type\": \"move\", \"unit\": 669, \"to\": 205}","result":"ok"}
+{"turn":314,"line":"{\"type\": \"move\", \"unit\": 683, \"to\": 602}","result":"ok"}
+{"turn":314,"line":"{\"type\": \"move\", \"unit\": 694, \"to\": 734}","result":"ok"}
+{"turn":314,"line":"{\"type\": \"move\", \"unit\": 709, \"to\": 735}","result":"ok"}
+{"turn":314,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: nothing beyond what the last view showed","result":"noted"}
+{"turn":316,"line":"end 2","result":"ok"}
+{"turn":316,"line":"view","result":"ok"}
+{"turn":316,"line":"note meant: more sweeping parties to win more clans did: raise 2 horsemen, store 15.5 food, 3 parties out surprised: nothing beyond what the last view showed","result":"noted"}
+{"turn":316,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":316,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":316,"line":"note meant: win the nearest unaligned clan with each party did: army 683 from (-5, -1) to clan 708 at (-1, -3), 4 hexes, army 694 from (-2, -1) to clan 667 at (0, -1), 2 hexes, army 709 from (-2, 0) to clan 711 at (0, 0), 2 hexes, army 717 from (-6, 5) to clan 523 at (0, 4), 6 hexes, army 718 from (-6, 5) to clan 269 at (-8, 13), 8 hexes surprised: nothing beyond what the last view showed","result":"noted"}
+{"turn":316,"line":"{\"type\": \"move\", \"unit\": 683, \"to\": 778}","result":"ok"}
+{"turn":316,"line":"{\"type\": \"move\", \"unit\": 694, \"to\": 827}","result":"ok"}
+{"turn":316,"line":"{\"type\": \"move\", \"unit\": 709, \"to\": 828}","result":"ok"}
+{"turn":316,"line":"{\"type\": \"move\", \"unit\": 717, \"to\": 832}","result":"ok"}
+{"turn":316,"line":"{\"type\": \"move\", \"unit\": 718, \"to\": 493}","result":"ok"}
+{"turn":316,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: nothing beyond what the last view showed","result":"noted"}
+{"turn":318,"line":"end 2","result":"ok"}
+{"turn":318,"line":"note checkpoint: standing 24.1 raising: one-horseman parties that each win a clan by ending a turn on its home, plus clans dividing blocking: the store (7.5 food per horseman party) and parties that are cut off far from home starve, disband or surrender next: keep 6 to 10 parties out on the nearest unaligned clans","result":"noted"}
+{"turn":318,"line":"view","result":"ok"}
+{"turn":318,"line":"note meant: more sweeping parties to win more clans did: raise 1 horsemen, store 11.5 food, 5 parties out surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":318,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":318,"line":"note meant: win the nearest unaligned clan with each party did: army 683 from (-1, -3) to clan 708 at (-2, -1), 2 hexes, army 694 from (0, -1) to clan 680 at (2, -2), 2 hexes, army 709 from (0, 0) to clan 535 at (2, 1), 3 hexes, army 729 from (-6, 5) to clan 539 at (2, 3), 8 hexes surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":318,"line":"{\"type\": \"move\", \"unit\": 683, \"to\": 734}","result":"ok"}
+{"turn":318,"line":"{\"type\": \"move\", \"unit\": 694, \"to\": 919}","result":"ok"}
+{"turn":318,"line":"{\"type\": \"move\", \"unit\": 709, \"to\": 922}","result":"ok"}
+{"turn":318,"line":"{\"type\": \"move\", \"unit\": 729, \"to\": 924}","result":"ok"}
+{"turn":318,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":320,"line":"end 2","result":"ok"}
+{"turn":320,"line":"view","result":"ok"}
+{"turn":320,"line":"note meant: more sweeping parties to win more clans did: raise 2 horsemen, store 15.3 food, 6 parties out surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":320,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":320,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":320,"line":"note meant: win the nearest unaligned clan with each party did: army 683 from (-2, -1) to clan 708 at (-2, 0), 1 hexes, army 694 from (2, -2) to clan 734 at (2, 0), 2 hexes, army 736 from (-6, 5) to clan 484 at (-12, 14), 9 hexes, army 737 from (-6, 5) to clan 622 at (2, 6), 9 hexes surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":320,"line":"{\"type\": \"move\", \"unit\": 683, \"to\": 735}","result":"ok"}
+{"turn":320,"line":"{\"type\": \"move\", \"unit\": 694, \"to\": 921}","result":"ok"}
+{"turn":320,"line":"{\"type\": \"move\", \"unit\": 736, \"to\": 344}","result":"ok"}
+{"turn":320,"line":"{\"type\": \"move\", \"unit\": 737, \"to\": 927}","result":"ok"}
+{"turn":320,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":322,"line":"end 2","result":"ok"}
+{"turn":322,"line":"view","result":"ok"}
+{"turn":322,"line":"note meant: more sweeping parties to win more clans did: raise 1 horsemen, store 12.5 food, 6 parties out surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":322,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":322,"line":"note meant: win the nearest unaligned clan with each party did: army 683 from (-2, 0) to clan 734 at (2, 0), 4 hexes, army 717 from (0, 4) to clan 535 at (2, 1), 3 hexes, army 729 from (4, -2) to clan 725 at (5, -1), 2 hexes, army 737 from (-4, -4) to clan 348 at (-9, -4), 5 hexes, army 752 from (-6, 5) to clan 260 at (-13, 6), 7 hexes surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":322,"line":"{\"type\": \"move\", \"unit\": 683, \"to\": 921}","result":"ok"}
+{"turn":322,"line":"{\"type\": \"move\", \"unit\": 717, \"to\": 922}","result":"ok"}
+{"turn":322,"line":"{\"type\": \"move\", \"unit\": 729, \"to\": 1052}","result":"ok"}
+{"turn":322,"line":"{\"type\": \"move\", \"unit\": 737, \"to\": 437}","result":"ok"}
+{"turn":322,"line":"{\"type\": \"move\", \"unit\": 752, \"to\": 301}","result":"ok"}
+{"turn":322,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":324,"line":"end 2","result":"ok"}
+{"turn":324,"line":"view","result":"ok"}
+{"turn":324,"line":"note meant: more sweeping parties to win more clans did: raise 2 horsemen, store 15.2 food, 6 parties out surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":324,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":324,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":324,"line":"note meant: win the nearest unaligned clan with each party did: army 717 from (2, 1) to clan 759 at (2, 2), 1 hexes, army 718 from (-8, 13) to clan 305 at (-9, 15), 2 hexes, army 752 from (-13, 6) to clan 263 at (-16, 9), 3 hexes, army 766 from (-6, 5) to clan 513 at (-16, 15), 10 hexes, army 767 from (-6, 5) to clan 751 at (3, 6), 10 hexes surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":324,"line":"{\"type\": \"move\", \"unit\": 717, \"to\": 923}","result":"ok"}
+{"turn":324,"line":"{\"type\": \"move\", \"unit\": 718, \"to\": 456}","result":"ok"}
+{"turn":324,"line":"{\"type\": \"move\", \"unit\": 752, \"to\": 205}","result":"ok"}
+{"turn":324,"line":"{\"type\": \"move\", \"unit\": 766, \"to\": 211}","result":"ok"}
+{"turn":324,"line":"{\"type\": \"move\", \"unit\": 767, \"to\": 972}","result":"ok"}
+{"turn":324,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":326,"line":"end 2","result":"ok"}
+{"turn":326,"line":"view","result":"ok"}
+{"turn":326,"line":"note meant: more sweeping parties to win more clans did: raise 1 horsemen, store 10.5 food, 5 parties out surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":326,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":326,"line":"note meant: win the nearest unaligned clan with each party did: army 718 from (-9, 15) to clan 470 at (-11, 16), 2 hexes, army 737 from (-9, -4) to clan 308 at (-9, -6), 2 hexes, army 752 from (-16, 9) to clan 769 at (-17, 12), 3 hexes, army 778 from (-6, 5) to clan 734 at (2, 0), 8 hexes surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":326,"line":"{\"type\": \"move\", \"unit\": 718, \"to\": 382}","result":"ok"}
+{"turn":326,"line":"{\"type\": \"move\", \"unit\": 737, \"to\": 435}","result":"ok"}
+{"turn":326,"line":"{\"type\": \"move\", \"unit\": 752, \"to\": 177}","result":"ok"}
+{"turn":326,"line":"{\"type\": \"move\", \"unit\": 778, \"to\": 921}","result":"ok"}
+{"turn":326,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":328,"line":"end 2","result":"ok"}
+{"turn":328,"line":"view","result":"ok"}
+{"turn":328,"line":"note meant: more sweeping parties to win more clans did: raise 1 horsemen, store 14.4 food, 5 parties out surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":328,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":328,"line":"note meant: win the nearest unaligned clan with each party did: army 737 from (-9, -6) to clan 684 at (-8, -9), 3 hexes, army 778 from (-4, -4) to clan 161 at (4, -6), 8 hexes, army 787 from (-6, 5) to clan 759 at (2, 2), 8 hexes surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":328,"line":"{\"type\": \"move\", \"unit\": 737, \"to\": 471}","result":"ok"}
+{"turn":328,"line":"{\"type\": \"move\", \"unit\": 778, \"to\": 1004}","result":"ok"}
+{"turn":328,"line":"{\"type\": \"move\", \"unit\": 787, \"to\": 923}","result":"ok"}
+{"turn":328,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: a party far west surrendered to Blue and a clan was freed by Blue's army","result":"noted"}
+{"turn":330,"line":"end 2","result":"ok"}
+{"turn":330,"line":"view","result":"ok"}
+{"turn":330,"line":"view","result":"ok"}
+{"turn":330,"line":"why 591","result":"ok"}
+{"turn":330,"line":"why 591","result":"ok"}
+{"turn":330,"line":"note meant: get more levy into the store to raise more horsemen did: claim my current land plus the homes of my own clans within 8 hexes (22 new tiles) surprised: only 11 of 72 clans live on my land","result":"noted"}
+{"turn":330,"line":"{\"type\": \"claim\", \"tiles\": [272, 301, 339, 376, 404, 409, 443, 444, 445, 446, 447, 448, 449, 450, 479, 483, 484, 485, 486, 487, 488, 489, 493, 522, 523, 524, 525, 526, 527, 528, 558, 562, 563, 565, 566, 567, 568, 602, 604, 605, 606, 607, 608, 609, 610, 645, 646, 647, 648, 649, 650, 652, 653, 689, 692, 733, 734, 735, 780, 827, 828, 832, 919, 922, 925]}","result":"refused: a claim must be joined to the capital or a settlement: (-14, 11) is not"}
+{"turn":330,"line":"view","result":"ok"}
+{"turn":330,"line":"note meant: end Red as a rival the way Blue fell at turn 320 to a lone party did: send the next horseman straight to the Red capital at (18,-11), 24 hexes east surprised: Blue reads 0.0 percent because its capital fell to one horseman with no army of its own on it; the claim only takes tiles joined to the capital","result":"noted"}
+{"turn":330,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":330,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":330,"line":"note meant: take the Red capital did: march the two new horsemen and the eastern party 778 to tile 1510 surprised: nothing","result":"noted"}
+{"turn":330,"line":"{\"type\":\"move\",\"unit\":794,\"to\":1510}","result":"ok"}
+{"turn":330,"line":"{\"type\":\"move\",\"unit\":795,\"to\":1510}","result":"ok"}
+{"turn":330,"line":"{\"type\":\"move\",\"unit\":778,\"to\":1510}","result":"ok"}
+{"turn":330,"line":"why 794","result":"ok"}
+{"turn":330,"line":"view","result":"ok"}
+{"turn":330,"line":"note meant: win the nearest unaligned clan with each party did: army 778 from (4, -6) to clan 222 at (5, -10), 4 hexes surprised: Blue fell to a single horseman","result":"noted"}
+{"turn":330,"line":"{\"type\": \"move\", \"unit\": 778, \"to\": 1043}","result":"ok"}
+{"turn":330,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: Blue fell to a single horseman","result":"noted"}
+{"turn":332,"line":"end 2","result":"ok"}
+{"turn":332,"line":"view","result":"ok"}
+{"turn":332,"line":"note meant: more sweeping parties to win more clans did: raise 1 horsemen, store 14.4 food, 4 parties out surprised: Blue fell to a single horseman","result":"noted"}
+{"turn":332,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":332,"line":"note meant: win the nearest unaligned clan with each party did: army 811 from (-6, 5) to clan 808 at (-12, 14), 9 hexes surprised: Blue fell to a single horseman","result":"noted"}
+{"turn":332,"line":"{\"type\": \"move\", \"unit\": 811, \"to\": 344}","result":"ok"}
+{"turn":332,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: Blue fell to a single horseman","result":"noted"}
+{"turn":334,"line":"end 2","result":"ok"}
+{"turn":334,"line":"view","result":"ok"}
+{"turn":334,"line":"view","result":"ok"}
+{"turn":334,"line":"note meant: more sweeping parties to win more clans did: raise 2 horsemen, store 17.2 food, 3 parties out surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":334,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":334,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":334,"line":"note meant: win the nearest unaligned clan with each party did: army 819 from (-6, 5) to clan 777 at (3, 5), 9 hexes, army 820 from (-6, 5) to clan 793 at (4, -2), 10 hexes surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":334,"line":"{\"type\": \"move\", \"unit\": 819, \"to\": 971}","result":"ok"}
+{"turn":334,"line":"{\"type\": \"move\", \"unit\": 820, \"to\": 1008}","result":"ok"}
+{"turn":334,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":336,"line":"end 2","result":"ok"}
+{"turn":336,"line":"view","result":"ok"}
+{"turn":336,"line":"note meant: more sweeping parties to win more clans did: raise 1 horsemen, store 13.3 food, 4 parties out surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":336,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":336,"line":"note meant: win the nearest unaligned clan with each party did: army 819 from (-4, -4) to clan 812 at (-2, -12), 8 hexes, army 830 from (-6, 5) to clan 826 at (-17, 12), 11 hexes surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":336,"line":"{\"type\": \"move\", \"unit\": 819, \"to\": 723}","result":"ok"}
+{"turn":336,"line":"{\"type\": \"move\", \"unit\": 830, \"to\": 177}","result":"ok"}
+{"turn":336,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":338,"line":"end 2","result":"ok"}
+{"turn":338,"line":"view","result":"ok"}
+{"turn":338,"line":"note meant: more sweeping parties to win more clans did: raise 2 horsemen, store 16.3 food, 3 parties out surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":338,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":338,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":338,"line":"note meant: win the nearest unaligned clan with each party did: army 820 from (4, -2) to clan 102 at (9, -9), 7 hexes, army 830 from (-17, 10) to clan 607 at (-19, 14), 4 hexes, army 838 from (-6, 5) to clan 808 at (-12, 14), 9 hexes, army 839 from (-6, 5) to clan 807 at (-12, 17), 12 hexes surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":338,"line":"{\"type\": \"move\", \"unit\": 820, \"to\": 1206}","result":"ok"}
+{"turn":338,"line":"{\"type\": \"move\", \"unit\": 830, \"to\": 120}","result":"ok"}
+{"turn":338,"line":"{\"type\": \"move\", \"unit\": 838, \"to\": 344}","result":"ok"}
+{"turn":338,"line":"{\"type\": \"move\", \"unit\": 839, \"to\": 347}","result":"ok"}
+{"turn":338,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":340,"line":"end 2","result":"ok"}
+{"turn":340,"line":"view","result":"ok"}
+{"turn":340,"line":"note meant: more sweeping parties to win more clans did: raise 1 horsemen, store 12.4 food, 3 parties out surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":340,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":340,"line":"note meant: win the nearest unaligned clan with each party did: army 830 from (-19, 14) to clan 289 at (-21, 15), 2 hexes, army 852 from (-6, 5) to clan 290 at (-9, 17), 12 hexes surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":340,"line":"{\"type\": \"move\", \"unit\": 830, \"to\": 66}","result":"ok"}
+{"turn":340,"line":"{\"type\": \"move\", \"unit\": 852, \"to\": 458}","result":"ok"}
+{"turn":340,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":342,"line":"end 2","result":"ok"}
+{"turn":342,"line":"view","result":"ok"}
+{"turn":342,"line":"note meant: more sweeping parties to win more clans did: raise 2 horsemen, store 15.5 food, 4 parties out surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":342,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":342,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":342,"line":"note meant: win the nearest unaligned clan with each party did: army 830 from (-21, 15) to clan 792 at (-22, 15), 1 hexes, army 839 from (-22, 18) to clan 473 at (-21, 18), 1 hexes, army 859 from (-6, 5) to clan 834 at (3, 8), 12 hexes, army 860 from (-6, 5) to clan 511 at (-19, 17), 13 hexes surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":342,"line":"{\"type\": \"move\", \"unit\": 830, \"to\": 40}","result":"ok"}
+{"turn":342,"line":"{\"type\": \"move\", \"unit\": 839, \"to\": 69}","result":"ok"}
+{"turn":342,"line":"{\"type\": \"move\", \"unit\": 859, \"to\": 974}","result":"ok"}
+{"turn":342,"line":"{\"type\": \"move\", \"unit\": 860, \"to\": 123}","result":"ok"}
+{"turn":342,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: standing has stalled near 35 while parties march 36 steps to Red; hungry parties disband and their people rejoin clan 255","result":"noted"}
+{"turn":344,"line":"end 2","result":"ok"}
+{"turn":344,"line":"view","result":"ok"}
+{"turn":344,"line":"note checkpoint: standing 38.8 raising: clans dividing and one-horseman parties winning clans blocking: store fills slowly since only 11 of 86 clans are on my land and pay levy, horsemen 36 steps to Red starve or retreat next: extend the claim to the town at (-2,0) so its clans pay levy, and keep parties out","result":"noted"}
+{"turn":344,"line":"view","result":"ok"}
+{"turn":344,"line":"note meant: collect levy from the 10 clans of the town at (-2,0) did: claim a joined strip from my land to the town surprised: the town of my clans pays nothing into my store","result":"noted"}
+{"turn":344,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 646, 647, 648, 649, 650, 652, 653, 691, 692, 734, 735, 736, 737, 780, 781]}","result":"refused: a claim can only cover land"}
+{"turn":344,"line":"view","result":"ok"}
+{"turn":344,"line":"view","result":"ok"}
+{"turn":344,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 646, 647, 648, 649, 650, 652, 653, 691, 692]}","result":"refused: a claim can only cover land"}
+{"turn":344,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 646, 647, 648, 649, 650, 652, 653, 690, 692]}","result":"refused: a claim can only cover land"}
+{"turn":344,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 646, 647, 648, 649, 650, 652, 653, 692, 736]}","result":"refused: a claim can only cover land"}
+{"turn":344,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 646, 647, 648, 649, 650, 652, 653, 692, 735]}","result":"refused: a claim must be joined to the capital or a settlement: (-2, 0) is not"}
+{"turn":344,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 646, 647, 648, 649, 650, 652, 653, 692, 734]}","result":"refused: a claim must be joined to the capital or a settlement: (-2, -1) is not"}
+{"turn":344,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 646, 647, 648, 649, 650, 652, 653, 692, 781]}","result":"refused: a claim must be joined to the capital or a settlement: (-1, 0) is not"}
+{"turn":344,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 646, 647, 648, 649, 650, 652, 653, 692, 780]}","result":"refused: a claim must be joined to the capital or a settlement: (-1, -1) is not"}
+{"turn":344,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 645, 646, 647, 648, 649, 650, 652, 653, 692]}","result":"ok"}
+{"turn":344,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 645, 646, 647, 648, 649, 650, 652, 653, 689, 692]}","result":"ok"}
+{"turn":344,"line":"note meant: collect levy from the town at (-2,0) did: grow the claim one tile at a time toward the town, keeping each tile the game accepts surprised: a claim refused as not land does not name the tile","result":"noted"}
+{"turn":346,"line":"end 2","result":"ok"}
+{"turn":346,"line":"view","result":"ok"}
+{"turn":346,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 645, 646, 647, 648, 649, 650, 652, 653, 689, 692, 734]}","result":"ok"}
+{"turn":346,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 645, 646, 647, 648, 649, 650, 652, 653, 689, 692, 734, 735]}","result":"ok"}
+{"turn":346,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 645, 646, 647, 648, 649, 650, 652, 653, 689, 692, 734, 735, 780]}","result":"ok"}
+{"turn":346,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 645, 646, 647, 648, 649, 650, 652, 653, 689, 692, 734, 735, 780, 781]}","result":"ok"}
+{"turn":346,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 645, 646, 647, 648, 649, 650, 652, 653, 689, 692, 734, 735, 780, 781, 827]}","result":"ok"}
+{"turn":346,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 645, 646, 647, 648, 649, 650, 652, 653, 689, 692, 734, 735, 780, 781, 826, 827]}","result":"ok"}
+{"turn":346,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 645, 646, 647, 648, 649, 650, 652, 653, 689, 692, 734, 735, 779, 780, 781, 826, 827]}","result":"ok"}
+{"turn":346,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 645, 646, 647, 648, 649, 650, 652, 653, 689, 692, 734, 735, 779, 780, 781, 826, 827, 873]}","result":"ok"}
+{"turn":346,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 645, 646, 647, 648, 649, 650, 652, 653, 688, 689, 692, 734, 735, 779, 780, 781, 826, 827, 873]}","result":"refused: a claim can only cover land"}
+{"turn":346,"line":"{\"type\": \"claim\", \"tiles\": [409, 444, 445, 446, 447, 448, 449, 450, 483, 484, 485, 486, 487, 488, 489, 522, 523, 524, 525, 526, 527, 528, 562, 563, 565, 566, 567, 568, 604, 605, 606, 607, 608, 609, 610, 644, 645, 646, 647, 648, 649, 650, 652, 653, 689, 692, 734, 735, 779, 780, 781, 826, 827, 873]}","result":"ok"}
+{"turn":346,"line":"note meant: collect levy from the town at (-2,0) did: grow the claim one tile at a time toward the town, keeping each tile the game accepts surprised: a claim refused as not land does not name the tile","result":"noted"}
+{"turn":348,"line":"end 2","result":"ok"}
+{"turn":348,"line":"view","result":"ok"}
+{"turn":348,"line":"note meant: more sweeping parties to win more clans did: raise 3 horsemen, store 28.8 food, 2 parties out surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":348,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":348,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":348,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":348,"line":"note meant: win the nearest unaligned clan with each party did: army 830 from (-22, 15) to clan 678 at (-22, 16), 1 hexes, army 839 from (-21, 18) to clan 517 at (-21, 19), 1 hexes, army 893 from (-6, 5) to clan 808 at (-12, 15), 10 hexes, army 894 from (-6, 5) to clan 874 at (-13, 16), 11 hexes, army 895 from (-6, 5) to clan 865 at (-11, 16), 11 hexes surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":348,"line":"{\"type\": \"move\", \"unit\": 830, \"to\": 41}","result":"ok"}
+{"turn":348,"line":"{\"type\": \"move\", \"unit\": 839, \"to\": 70}","result":"ok"}
+{"turn":348,"line":"{\"type\": \"move\", \"unit\": 893, \"to\": 345}","result":"ok"}
+{"turn":348,"line":"{\"type\": \"move\", \"unit\": 894, \"to\": 311}","result":"ok"}
+{"turn":348,"line":"{\"type\": \"move\", \"unit\": 895, \"to\": 382}","result":"ok"}
+{"turn":348,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":350,"line":"end 2","result":"ok"}
+{"turn":350,"line":"view","result":"ok"}
+{"turn":350,"line":"note meant: more sweeping parties to win more clans did: raise 2 horsemen, store 16.4 food, 5 parties out surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":350,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":350,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":350,"line":"note meant: win the nearest unaligned clan with each party did: army 830 from (-22, 16) to clan 481 at (-22, 19), 3 hexes, army 839 from (-21, 19) to clan 742 at (-20, 19), 1 hexes, army 901 from (-6, 5) to clan 511 at (-18, 16), 12 hexes, army 902 from (-6, 5) to clan 290 at (-9, 17), 12 hexes surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":350,"line":"{\"type\": \"move\", \"unit\": 830, \"to\": 44}","result":"ok"}
+{"turn":350,"line":"{\"type\": \"move\", \"unit\": 839, \"to\": 97}","result":"ok"}
+{"turn":350,"line":"{\"type\": \"move\", \"unit\": 901, \"to\": 151}","result":"ok"}
+{"turn":350,"line":"{\"type\": \"move\", \"unit\": 902, \"to\": 458}","result":"ok"}
+{"turn":350,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":352,"line":"end 2","result":"ok"}
+{"turn":352,"line":"view","result":"ok"}
+{"turn":352,"line":"note meant: more sweeping parties to win more clans did: raise 1 horsemen, store 12.4 food, 6 parties out surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":352,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":352,"line":"note meant: win the nearest unaligned clan with each party did: army 830 from (-22, 19) to clan 742 at (-20, 19), 2 hexes, army 893 from (-19, 15) to clan 785 at (-19, 18), 3 hexes, army 908 from (-6, 5) to clan 434 at (-11, 18), 13 hexes surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":352,"line":"{\"type\": \"move\", \"unit\": 830, \"to\": 97}","result":"ok"}
+{"turn":352,"line":"{\"type\": \"move\", \"unit\": 893, \"to\": 124}","result":"ok"}
+{"turn":352,"line":"{\"type\": \"move\", \"unit\": 908, \"to\": 384}","result":"ok"}
+{"turn":352,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":354,"line":"end 2","result":"ok"}
+{"turn":354,"line":"view","result":"ok"}
+{"turn":354,"line":"note meant: more sweeping parties to win more clans did: raise 2 horsemen, store 15.0 food, 4 parties out surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":354,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":354,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":354,"line":"note meant: win the nearest unaligned clan with each party did: army 830 from (-20, 19) to clan 739 at (-22, 21), 2 hexes, army 901 from (-20, 16) to clan 756 at (-21, 12), 5 hexes, army 915 from (-6, 5) to clan 872 at (-11, 14), 9 hexes, army 916 from (-6, 5) to clan 874 at (-13, 16), 11 hexes surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":354,"line":"{\"type\": \"move\", \"unit\": 830, \"to\": 46}","result":"ok"}
+{"turn":354,"line":"{\"type\": \"move\", \"unit\": 901, \"to\": 63}","result":"ok"}
+{"turn":354,"line":"{\"type\": \"move\", \"unit\": 915, \"to\": 380}","result":"ok"}
+{"turn":354,"line":"{\"type\": \"move\", \"unit\": 916, \"to\": 311}","result":"ok"}
+{"turn":354,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":356,"line":"end 2","result":"ok"}
+{"turn":356,"line":"view","result":"ok"}
+{"turn":356,"line":"note meant: more sweeping parties to win more clans did: raise 1 horsemen, store 11.7 food, 3 parties out surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":356,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":356,"line":"note meant: win the nearest unaligned clan with each party did: army 915 from (-17, 10) to clan 177 at (-20, 9), 4 hexes, army 916 from (-17, 10) to clan 739 at (-20, 17), 7 hexes, army 926 from (-6, 5) to clan 874 at (-12, 15), 10 hexes surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":356,"line":"{\"type\": \"move\", \"unit\": 915, \"to\": 87}","result":"ok"}
+{"turn":356,"line":"{\"type\": \"move\", \"unit\": 916, \"to\": 95}","result":"ok"}
+{"turn":356,"line":"{\"type\": \"move\", \"unit\": 926, \"to\": 345}","result":"ok"}
+{"turn":356,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: the claim reached the town and 30 clans now live on my land, so the store fills and more parties can go out","result":"noted"}
+{"turn":358,"line":"end 2","result":"ok"}
+{"turn":358,"line":"view","result":"ok"}
+{"turn":358,"line":"note meant: beat Red, the last rival, with a strong packed party instead of lone ones that retreated at turn 335 did: raise a horsemen army and add a second to it, turn pack on while at the store surprised: lone parties retreat before Red or surrender; pack animals in store are 3.1","result":"noted"}
+{"turn":358,"line":"{\"type\":\"raise\",\"n\":2,\"fighter\":\"horsemen\"}","result":"refused: the store can't fill their packs"}
+{"turn":358,"line":"note meant: start the strong packed horsemen army now did: raise 1 horseman, pack on, end 1 and add more into it next turn surprised: a store shown as 15.0 refused 2 horsemen needing 7.5 each","result":"noted"}
+{"turn":358,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":358,"line":"{\"type\":\"pack\",\"unit\":933,\"on\":true}","result":"ok"}
+{"turn":358,"line":"note meant: fill army 933 up to 4 horsemen did: end 2 then add surprised: nothing","result":"noted"}
+{"turn":360,"line":"end 2","result":"ok"}
+{"turn":360,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\",\"into\":933}","result":"ok"}
+{"turn":360,"line":"view","result":"ok"}
+{"turn":360,"line":"note meant: save the store for army 933, the Red-capital force did: end 3, sweepers keep their last orders; a lone raise would starve the strong army surprised: pack animals raised its pack to 1.5 times","result":"noted"}
+{"turn":363,"line":"end 3","result":"ok"}
+{"turn":363,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\",\"into\":933}","result":"refused: the store can't fill their packs"}
+{"turn":363,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\",\"into\":933}","result":"refused: the store can't fill their packs"}
+{"turn":363,"line":"view","result":"ok"}
+{"turn":363,"line":"note meant: save the store for army 933, the Red-capital force did: end 3, sweepers keep their last orders; a lone raise would starve the strong army surprised: pack animals raised its pack to 1.5 times","result":"noted"}
+{"turn":366,"line":"end 3","result":"ok"}
+{"turn":366,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\",\"into\":933}","result":"refused: the store can't fill their packs"}
+{"turn":366,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\",\"into\":933}","result":"refused: the store can't fill their packs"}
+{"turn":366,"line":"view","result":"ok"}
+{"turn":366,"line":"note meant: take the Red capital did: march the 2-horseman packed army to tile 1510; it carries 6.5 turns of food surprised: the store stays too small to add a third horseman","result":"noted"}
+{"turn":366,"line":"{\"type\":\"move\",\"unit\":933,\"to\":1510}","result":"ok"}
+{"turn":366,"line":"why 933","result":"ok"}
+{"turn":366,"line":"view","result":"ok"}
+{"turn":366,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: the Red force is marching while lone parties keep winning clans near home","result":"noted"}
+{"turn":368,"line":"end 2","result":"ok"}
+{"turn":368,"line":"view","result":"ok"}
+{"turn":368,"line":"note meant: more sweeping parties to win more clans did: raise 2 horsemen, store 15.9 food, 1 parties out surprised: the Red force is marching while lone parties keep winning clans near home","result":"noted"}
+{"turn":368,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":368,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":368,"line":"note meant: win the nearest unaligned clan with each party did: army 980 from (-6, 5) to clan 793 at (4, -2), 10 hexes, army 981 from (-6, 5) to clan 931 at (-11, 16), 11 hexes surprised: the Red force is marching while lone parties keep winning clans near home","result":"noted"}
+{"turn":368,"line":"{\"type\": \"move\", \"unit\": 980, \"to\": 1008}","result":"ok"}
+{"turn":368,"line":"{\"type\": \"move\", \"unit\": 981, \"to\": 382}","result":"ok"}
+{"turn":368,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: the Red force is marching while lone parties keep winning clans near home","result":"noted"}
+{"turn":370,"line":"end 2","result":"ok"}
+{"turn":370,"line":"view","result":"ok"}
+{"turn":370,"line":"note meant: more sweeping parties to win more clans did: raise 1 horsemen, store 12.3 food, 3 parties out surprised: the Red force is marching while lone parties keep winning clans near home","result":"noted"}
+{"turn":370,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":370,"line":"note meant: win the nearest unaligned clan with each party did: army 989 from (-6, 5) to clan 290 at (-9, 17), 12 hexes surprised: the Red force is marching while lone parties keep winning clans near home","result":"noted"}
+{"turn":370,"line":"{\"type\": \"move\", \"unit\": 989, \"to\": 458}","result":"ok"}
+{"turn":370,"line":"note meant: let the parties arrive did: end 2, orders again when they have moved surprised: the Red force is marching while lone parties keep winning clans near home","result":"noted"}
+{"turn":372,"line":"end 2","result":"ok"}
+{"turn":372,"line":"view","result":"ok"}
+{"turn":372,"line":"note checkpoint: standing 44.6 raising: game won at turn +78 when the packed 2-horseman army reached the Red capital blocking: nothing, the game is over next: nothing","result":"noted"}
+{"turn":372,"line":"note could not tell: pack animals: how many animals an army will take, what one adds to pack and line, and what \"saving N days a turn\" means; why an army with packing on far from home showed 0 animals","result":"noted"}
+{"turn":372,"line":"note could not tell: horsemen: how many turns a march takes before ordering it (routes of 36 or 41 steps showed only in why afterwards) and how strong a horseman is against warriors or an empty capital","result":"noted"}
+{"turn":372,"line":"note could not tell: move and supply: whether a party will be cut off, starve, surrender or take a capital before sending it","result":"noted"}
+{"turn":372,"line":"note could not tell: raise: how much store income to expect per turn, so when the next horseman could be raised","result":"noted"}
+{"turn":372,"line":"note could not tell: claim: which tiles are water, and which claimed clans would then pay levy","result":"noted"}
+{"turn":372,"line":"note could not tell: gift: how to make it reach any clan (it reached none all game)","result":"noted"}
