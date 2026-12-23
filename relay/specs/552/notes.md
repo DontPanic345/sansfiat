@@ -30,3 +30,6 @@
 - `raise.mjs`'s paid Pay case stands on medium 9's salt and obsidian market: a change to that map's pre-game moves it.
 - Screenshots of the three panels: `page/`. The open Legend covers much of the map at laptop and phone, and the civ's button
   row is still under the panel's fold at laptop and phone: build-3's to judge.
+- The bottom panel's height follows its content, so the map resizes and rezooms under the pointer when a row wraps (seen
+  painting a zone: the army panel grows a line on the first click). The new army rows make this likelier. For build-3's
+  look at the panel as a whole.
