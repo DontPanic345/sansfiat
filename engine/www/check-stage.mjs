@@ -318,7 +318,7 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   const rows = (spec) => {
     const sim = staged(spec);
     const v = JSON.parse(sim.view());
-    const n = shapeOf(sim, { kind: 'civ', civ: v.player }).numbers;
+    const n = shapeOf(sim, { kind: 'civ', civ: v.player }).next;
     return { v, cap: n.find((r) => r.label === 'Capital'), reach: n.find((r) => r.label === 'Reach') };
   };
   let { cap, reach } = rows(SPEC);

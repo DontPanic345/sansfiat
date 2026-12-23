@@ -15,7 +15,7 @@ export function campShape(ctx, u) {
   const owner = civName(ctx, u.civ);
   const deployed = u.kind === 'camp' && u.territory.length > 1;
   const capital = v.civs[u.civ]?.capital === u.tile;
-  const marching = u.dest != null;
+  const marching = u.dest != null && u.dest !== u.tile;
   const r = marching ? JSON.parse(sim.route(u.id)) : null;
   const marchWords = marching ? `Marching to ${hex(ctx, u.dest)}${r ? `: ${routeWords(r)}` : ': no route'}` : '';
   let base;
