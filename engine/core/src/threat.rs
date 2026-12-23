@@ -31,7 +31,8 @@ pub fn on_capital(w: &World, civ: u32) -> Vec<(u32, &Unit)> {
     }
 }
 
-/// At a turn's end: emits the led civ's threat, unless it was already threatened within `THREAT.quiet` turns.
+/// At a turn's end: emits the led civ's threat, unless it was already threatened within `THREAT.quiet` turns
+/// and still has a guard.
 pub fn warn(w: &mut World) {
     let Some(me) = w.player.filter(|_| w.phase.playing() && w.config.fight) else { return };
     let near = on_capital(w, me);
@@ -43,8 +44,10 @@ pub fn warn(w: &mut World) {
         .unit(first.id)
         .cost(f64::from(turns))
         .amount(people);
-    let told = w.threatened.replace(w.turn);
-    if told.is_none_or(|t| t + THREAT.quiet < w.turn) {
+    let empty = crate::outlook::capital_guard(w, me) <= 0.0;
+    let told = w.threatened.replace((w.turn, empty));
+    // Told lately, it is news again only when the last of its guard has left it.
+    if told.is_none_or(|(t, was)| t + THREAT.quiet < w.turn || (empty && !was)) {
         w.emit(e);
     }
 }

@@ -90,9 +90,10 @@ pub struct World {
     /// turn to the next is an alert once (`flag_alerts`).
     #[serde(skip)]
     pub candidates: Vec<(EventKind, u32)>,
-    /// The last turn the led civ's capital was threatened (`threat::warn`): derived, not saved.
+    /// The last turn the led civ's capital was threatened, and whether it stood empty then (`threat::warn`):
+    /// derived, not saved.
     #[serde(skip)]
-    pub threatened: Option<u32>,
+    pub threatened: Option<(u32, bool)>,
     /// The tiles contested last turn (`units::fight`), so a fight that goes on is a `Skirmish` once.
     #[serde(default)]
     pub contested: Vec<usize>,

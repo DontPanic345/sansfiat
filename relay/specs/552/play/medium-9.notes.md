@@ -38,3 +38,11 @@
 - **t346** The two horsemen: what does the tooltip say of the south-east shore? And the scout has eaten 2 a turn for 30 turns with nothing to search near by: its last use is to look over the sea-side path to (19, -4); the Move there shows it.
 - **t347** 17 turns by land round the bay: the tooltip said so and I ordered it too fast. Stop them; from (14, -7) they turn west after 698, two days a turn: 161 at (4, -6). 698 at (5, -1) is hungry on 526's home; it holds to win it.
 - **t348** 698 is five turns from home, two turns hungry: its people settle here with clan 526, won. The horsemen take 161, then 166. The store has only 9; one more turn of levy and I raise again.
+- **t350** Two horsemen won two clans in two turns, five days' walk apart. They starve three turns from home, so one more, 535 at (2, 1), then disband. 19 food at home: two more horsemen now, the herds make them cheap in days.
+- **t352** One horseman left of 834, starving: home with it by disbanding. The new pair goes for 835 and 535 the same way, but turns for home with a turn of pack left.
+- **t353** The pair is within a turn of the store and the row says 835 is no longer on it. Two turns on, 14 food at home: 2 more horsemen to hold the capital's side and follow.
+- **t356** 535 won. 32 food buys four horsemen: four carry more than two, and pack animals behind them should do for riders what they did for 698. The pair in the west takes 523 or 858 next and settles there.
+- **t358** 845's last rider: disband him with 858. The four horsemen have 2.5 pack animals; one more turn at the store takes the rest and costs nothing, then west for 774 at (3, 2) and 523 at (0, 4).
+- **t360** 774 is a turn on. 16 food at home: two warriors to hold the capital cost 10 and nobody threatens it, so I save for four more riders.
+- **t362** 863 bought food with the salt I sent: 6 food in the pack at (3, 2), sixteen steps out. 523 at (1, 4) next. 26 food at home: three more riders to go after them with fresh packs.
+- **t364** 863 starves four turns from home with little won: beyond 16 steps riders cost more than they bring, so it settles there. Three clans live on the south-east shore, 10 steps off but 17 turns by land. Finding a nearer way is what the scout is for: a route from the capital to (19, -4).
