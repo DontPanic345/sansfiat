@@ -6,7 +6,7 @@
     "model": "sonnet",
     "effort": "medium",
     "points": 6,
-    "why": "Open 0, New 1, Miss 3, Reach 2. Every rule is written out and the ledger has an exact test, but a gift at settlements changes the AI's games, which only the retro maps show. About 25 files and 900 lines, counting the gift moved out of markets.rs and civs.rs twice, tests, pins and engine/AGENTS.md. Holds the one sweep, started early and waited on once."
+    "why": "Open 0, New 1, Miss 3, Reach 2. Every rule is written out and the ledger has an exact test, but a gift at settlements changes the AI's games, which only the retro maps show. About 25 files and 900 lines, counting the gift moved out of markets.rs and civs.rs twice, tests, pins and engine/AGENTS.md. Holds the one sweep, run on its own build only, since main's is saved."
   },
   {
     "id": "build-2",

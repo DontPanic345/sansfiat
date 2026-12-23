@@ -16,13 +16,15 @@ new `core/src/ledger.rs`. New view rows for stores go in a new `web/src/stores.r
 - **How much.** `Civ.gift` stays one number a turn, for the civ. Markets clear in id order. At each of the civ's
   markets the pool is `left x weight here / weight still to come`: `left` is the gift less what was given this turn,
   and a market's weight is the sum of `leaning::give`'s own weights over its clans (people, times `LEANING.starving` when
-  starving). So a store that can't give passes its part on. No new number.
+  starving). So a store that can't give passes its part on to the civ's later markets; what the last can't give stays
+  unspent. No new number.
 - **From what.** Each market's gift comes from the store there. `leaning::give` takes the store's tile in place of the
   civ's capital store.
 - **Units first.** `held_back(w, civ, tile)` is what a store keeps from giving: what the units that draw on it will take this
   turn, and at the capital at least `civs::keep`. A unit's draw is, for an army whose `units::store_line` ends there, its
-  pack's room and a turn's eating, at most what that line carries. A scout standing there draws a turn's eating, or with an
-  errand up to `SCOUT.out` of a pack. The capital posts to its market past the same amount.
+  pack's room and a turn's eating, at most what that line carries. A scout standing there draws what fills its pack to two turns' eating,
+  as `scout_turn` does, or with an errand to `SCOUT.out` of its pack. Never hold back a scout's whole pack: it is 38 food, and
+  on the eight maps that stopped nearly every gift an idle led civ gave. The capital posts to its market past the same amount.
 - `Civ.given`, `gifted` and `posted` keep their meaning, summed over the civ's markets; `given` starts each `trade` step at 0.
 - **`gift_reach(w, civ)`** counts the clans over all its markets. **`gift_places`** lists each: market, tile, clans there now,
   and food given there last turn (derived, `#[serde(skip)]`).
@@ -31,6 +33,8 @@ new `core/src/ledger.rs`. New view rows for stores go in a new `web/src/stores.r
   steps and the number of those clans.
 - The planner's `gift` (`units/ai.rs`) reads the clans over all its markets, by the same rule as now.
 - With the control `Config.gifts` off nothing is given, as now.
+- `relay/specs/552/probe/gift-prototype.diff` is these rules hacked into `markets.rs` to measure them (readings in `probe.md`): read it for
+  what they touch, and write yours clean.
 
 ## 2. The ledger (`ledger.rs`)
 
@@ -61,14 +65,15 @@ whatever came the turn before, and its text says so: `Red's last warriors at (q,
 - `SettlementFounded`: `Clan 317, daughter of clan 59, founds Red's settlement at (3, 4)`; with no parent, without the middle
   clause.
 - `settles` stays for `ClanSettled` alone. In the text view and the notes, `settle` as a verb for coming to live
-  somewhere becomes `live` (`cli/src/view_land.rs`, `settle.rs`'s refusals).
+  somewhere becomes `live` (`cli/src/view_land.rs`, `cli/src/view_orders.rs`, `settle.rs`'s refusals and `found`'s notes).
 - `outlook::home_words`: when the clan named is starving or its `fed_ratio` is under 1, add `; it is fed 78%, so people may
   leave it`.
 
 ## 5. Raising
 
 `units::raise_adds(w, civ, n, fighter, into, at)` returns the attack and defence the people raised would add, how many the
-store's obsidian arms and how much of each figure that is. It shares `arm`'s and `fight::might`'s own arithmetic, so it can't
+store's obsidian arms and how much of each figure that is. What they add is the army's strength after the raise less its strength
+before (`might` times its people), since `armed` is a share of the whole army; obsidian's part is that less the same raise with none. It shares `arm`'s and `fight::might`'s own arithmetic, so it can't
 drift. Obsidian arms warriors only.
 
 ## 6. What the views carry
@@ -87,9 +92,9 @@ line for each store of what filled and spent it; the army's pay. `cli/tests/play
   `core/stage/gift-at-a-settlement.json` in `stage_test.rs`'s `LIST`. A test file runs in seconds.
 - `gifts.md`: `probe/reach.rs` run with `ai` and `idle` on your build, beside `probe/reach.txt`. Its header says how; 30 s each.
   Remove it from `core/examples` afterwards.
-- `judge.md`: one `sansfiat sweep --judge --json` on `main`'s commit `495ff0a` (in a worktree outside the repo) and one on
-  yours, compared with `sansfiat judge --compare`. Start each in the background once the rules are in and go on working. It is a
-  report: give the old and new of every score that moved past its floor.
+- `judge.md`: one `sansfiat sweep --judge --json` on yours, compared by `sansfiat judge --compare` with main's, which is already in
+  `relay/specs/551/review-sweep.json.gz` (unzip it to `/tmp`; its Standings match main's to the digit). It takes about 7 minutes: start it in the
+  background once the rules are in and go on working. It is a report: give the old and new of every score that moved past its floor.
 - The digests move, so `SAVE_VERSION` goes to 45 with its pins (`cli/tests/save.rs`, `www/check.mjs`).
 - `www/play/feed.mjs`, `game.mjs`, `settle.mjs` and `www/check*.mjs` read the alerts and the founding line: update them.
 - `engine/AGENTS.md` names the new modules and stays under 8 KB.
@@ -105,8 +110,8 @@ your summary with the likely cause; don't tune numbers for it.
 A gift that reaches nobody names, on the page, the nearest market where clans that aren't the civ's trade.
 
 - **Step:** build-1 (the engine), build-2 (the page).
-- **Page:** `gift.mjs`: on a stage whose led civ has no visitor, the civ's Gift row names the market by its hex, the steps and the store they run from, and the clans there; clicking the map there selects that festival. Also seen on medium 9 as Red at the pick.
-- **Support:** `core/tests/gifts.rs`: the nearest of two markets is named from a settlement nearer than the capital; no such market says so. The text view gives the same words.
+- **Page:** `gift.mjs`: on a stage whose led civ has no visitor, the civ's Gift row names the market by its hex, the steps and the store they run from, and the clans there; clicking the map there selects that festival. Also seen on medium 9 as Red at the pick, where the market is at (18, -7), 4 steps from the capital, with 2 clans.
+- **Support:** `core/tests/gifts.rs`: the nearest of two markets is named from a settlement nearer than the capital; no such market says so (on the eight maps, every turn for 100, there is one). The text view gives the same words.
 - **Met:** the row itself names it, without the tooltip. Not met: only `reaches no clan`.
 
 ### AC3
@@ -125,7 +130,7 @@ A civ gives at every market where it has a store, now that a settlement's store 
 - **Step:** build-1, build-2.
 - **Page:** `gift.mjs`: a led civ with visitors at its capital and at a settlement; a turn ends and the Gift row gives what each place gave; both visiting clans' panels say they received a gift and lean to the civ.
 - **Support:** a stage test, `gift-at-a-settlement.json`; `core/tests/gifts.rs` on the split, the passing on and conservation; `gifts.md`, from `probe/reach.rs`: the turns with a clan to reach and the food given, on eight maps, before and after.
-- **Met:** a settlement's store pays its visitors, and on small 61288 and small 2 the food given on the AI rises. Not met: only the capital gives.
+- **Met:** a settlement's store pays its visitors, and on small 61288 and small 2 the food Red gives on the AI rises (the prototype: 0.03 to 0.21 a turn, and 0.00 to 0.46). The turns with a clan to reach may fall, since a clan given to joins. Not met: only the capital gives.
 
 ### D2
 
@@ -134,7 +139,7 @@ A store feeds its civ's units before it gives, and the view says what spent the 
 - **Step:** build-1, build-2.
 - **Page:** `store.mjs`: Keep at 0, a gift of 10 and a hungry army on a store with less than both; after the turn the army is fed and the gift gave only the rest, and the rows show it.
 - **Support:** `core/tests/gifts.rs`, at a capital and at a settlement; `core/tests/ledger.rs`; the text view's store lines.
-- **Met:** the army eats and the gift takes what is left. Not met: an army on a store goes hungry in a turn that store gave.
+- **Met:** the army eats and the gift takes what is left. Not met: an army goes hungry for food its store gave away: the store ends the turn with less than the army was short of, and its line could have carried it. An army that starves because it marched, or because its line carries too little, while its store still holds food, is not this fault.
 
 ### D3
 
@@ -151,7 +156,7 @@ The feed says "founds" when a daughter founds a settlement, and "settles" only f
 
 - **Step:** build-1.
 - **Page:** `settle.mjs`: the founding line reads `founds`, names the clan and its mother, and no line about it says `settles`.
-- **Support:** `core/tests/events.rs`; no other `settle` as a verb for coming to live in the page's or the view's words.
+- **Support:** `core/tests/events.rs`; no other `settle` as a verb for coming to live in the page's or the view's words, tooltips and notes included.
 - **Met:** both words are used as the line says. Not met: either crosses over.
 
 ### D5
@@ -159,6 +164,6 @@ The feed says "founds" when a daughter founds a settlement, and "settles" only f
 A raise shows the strength obsidian adds. The fill order shows greyed, with the reason, when the store holds no salt.
 
 - **Step:** build-1 (the numbers), build-2 (the page).
-- **Page:** `raise.mjs`: a capital with obsidian for one of two warriors: before Go the count shows the attack and defence they add and obsidian's part; after Go the army's Attack is that number. An army whose store holds no salt has a Pay row that reads `none` with the reason; with salt, and a market in reach that trades it, it says what it would be paid.
+- **Page:** `raise.mjs`: a capital with obsidian for one of two warriors: before Go the count shows the attack and defence they add and obsidian's part; after Go the army's Attack is that number. An army whose store holds no salt has a greyed Pay row that reads `none` with the reason; with salt, and a market in reach that trades it, it says what it would be paid.
 - **Support:** `core/tests/goods.rs`: the preview equals `fight::might` after the raise. The Fill order is gone since #356 (`spec.md`, decision 1).
 - **Met:** the preview and the army agree, and the Pay row gives the reason. Not met: the strength shows only after the raise, or salt's absence says nothing.

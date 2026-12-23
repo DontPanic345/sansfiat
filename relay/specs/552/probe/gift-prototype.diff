@@ -1,0 +1,152 @@
+diff --git a/engine/core/src/leaning.rs b/engine/core/src/leaning.rs
+index 3545750..0c44ab5 100644
+--- a/engine/core/src/leaning.rs
++++ b/engine/core/src/leaning.rs
+@@ -26,7 +26,7 @@ pub fn gift_leaning(g: f64, people: f64, starving: bool) -> f64 {
+ /// unaligned ones at its market), split in proportion to `v × people`. Each clan's share goes into
+ /// its entry of `kept` (what it keeps back from the clearing, so it eats it), and it leans
+ /// towards the civ for it. Returns the food given; nothing with no clan or no pool.
+-pub fn give(w: &mut World, civ: u32, ids: &[u32], kept: &mut [Basket], pool: f64) -> f64 {
++pub fn give(w: &mut World, civ: u32, ids: &[u32], kept: &mut [Basket], pool: f64, tile: usize) -> f64 {
+     let weight = |w: &World, id: u32| {
+         let c = &w.clans[&id];
+         if c.starving {
+@@ -39,7 +39,7 @@ pub fn give(w: &mut World, civ: u32, ids: &[u32], kept: &mut [Basket], pool: f64
+     if pool <= 0.0 || sum <= 0.0 || w.civs[&civ].is_out() {
+         return 0.0;
+     }
+-    let taken = take(&mut w.civs.get_mut(&civ).unwrap().store, pool);
++    let taken = take(&mut crate::settle::store_mut(w, civ, tile).unwrap().store, pool);
+     let given: f64 = taken.iter().sum();
+     for (i, &id) in ids.iter().enumerate() {
+         let share = weight(w, id) / sum;
+diff --git a/engine/core/src/markets.rs b/engine/core/src/markets.rs
+index 2f85456..997cd00 100644
+--- a/engine/core/src/markets.rs
++++ b/engine/core/src/markets.rs
+@@ -55,6 +55,33 @@ pub struct Market {
+     pub cleared: Vec<Cleared>,
+ }
+ 
++fn weight(w: &World, civ: u32, mid: u32) -> f64 {
++    w.clans.values().filter(|k| k.market == Some(mid) && k.civ != Some(civ)).map(|k| if k.starving { LEANING.starving * k.people } else { k.people }).sum()
++}
++fn part(w: &World, civ: u32, mid: u32) -> f64 {
++    if !w.config.gifts { return 0.0; }
++    let c = &w.civs[&civ];
++    let ms: Vec<u32> = std::iter::once(c.market).chain(settle::of(w, civ).map(|s| s.market)).filter(|&m| m >= mid).collect();
++    let all: f64 = ms.iter().map(|&m| weight(w, civ, m)).sum();
++    if all <= 0.0 { return 0.0; }
++    (c.gift - c.given).max(0.0) * weight(w, civ, mid) / all
++}
++pub fn draws(w: &World, civ: u32, tile: usize) -> f64 {
++    w.units.values().filter(|u| u.civ == civ).map(|u| {
++        if u.camp().is_some() {
++            match crate::units::store_line(w, u.id) {
++                Some((p, _, carry)) if p.last().copied().unwrap_or(u.home) == tile => ((crate::units::cap_of(u) - total(&u.store)).max(0.0) + u.eats()).min(carry),
++                _ => 0.0,
++            }
++        } else if u.home == tile {
++            let s = u.scout().unwrap();
++            let errand = (s.route.is_some() && !s.built) || s.dest.is_some_and(|d| d != u.home);
++            let want = if errand { (SCOUT.out * crate::units::cap_of(u)).max(u.eats()) } else { 2.0 * u.eats() };
++            (want - total(&u.store)).max(0.0)
++        } else { 0.0 }
++    }).sum()
++}
++
+ /// One clearing at a market: each row's net (what it bought, `+`, and sold, `-`) and the prices it cleared at.
+ #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+ pub struct Cleared {
+@@ -327,6 +354,7 @@ pub fn by_market(w: &World) -> BTreeMap<u32, Vec<u32>> {
+ pub fn trade(w: &mut World) {
+     for c in w.civs.values_mut() {
+         c.levied = 0.0;
++        c.given = 0.0;
+     }
+     for m in w.markets.values_mut() {
+         m.cleared.clear();
+@@ -334,6 +362,7 @@ pub fn trade(w: &mut World) {
+     w.traded.clear();
+     w.levied.clear();
+     w.settle_levied.clear();
++    w.gave.clear();
+     exchange::begin(w);
+     let index = by_market(w);
+     let mids: Vec<u32> = w.markets.keys().copied().collect();
+@@ -385,13 +414,13 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
+     let mut posted = 0.0;
+     if let Some(civ) = civ {
+         let capital = w.civs[&civ].capital;
+-        let spare = (settle::store(w, civ, capital).map_or(0.0, |s| total(&s.store)) - civs::keep(w, civ)).max(0.0);
++        let spare = (settle::store(w, civ, capital).map_or(0.0, |s| total(&s.store)) - civs::keep(w, civ).max(draws(w, civ, capital))).max(0.0);
+         // Gifts go to every clan there that isn't the civ's own: unaligned clans and rivals' alike.
+         let others: Vec<usize> = (0..ids.len()).filter(|&i| w.clans[&ids[i]].civ != Some(civ)).collect();
+-        let pool = if w.config.gifts { w.civs[&civ].gift.min(spare) } else { 0.0 };
++        let pool = part(w, civ, mid).min(spare);
+         let mut gifts: Vec<Basket> = others.iter().map(|&i| kept[i]).collect();
+         let other_ids: Vec<u32> = others.iter().map(|&i| ids[i]).collect();
+-        let given = leaning::give(w, civ, &other_ids, &mut gifts, pool);
++        let given = leaning::give(w, civ, &other_ids, &mut gifts, pool, capital);
+         for (&i, g) in others.iter().zip(gifts) {
+             kept[i] = g;
+         }
+@@ -409,9 +438,23 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
+             owners.push(exchange::Owner::Civ(civ));
+         }
+         let c = w.civs.get_mut(&civ).unwrap();
+-        c.given = given;
++        c.given += given;
+         c.gifted += given;
+         c.posted = posted;
++        w.gave.insert((civ, capital), given);
++    }
++    if let Some((civ, tile)) = settle::of_market(w, mid).map(|s| (s.civ, s.tile)).filter(|_| w.phase.playing() && civ.is_none()) {
++        let spare = (settle::store(w, civ, tile).map_or(0.0, |s| total(&s.store)) - draws(w, civ, tile)).max(0.0);
++        let others: Vec<usize> = (0..ids.len()).filter(|&i| w.clans[&ids[i]].civ != Some(civ)).collect();
++        let pool = part(w, civ, mid).min(spare);
++        let mut gifts: Vec<Basket> = others.iter().map(|&i| kept[i]).collect();
++        let other_ids: Vec<u32> = others.iter().map(|&i| ids[i]).collect();
++        let given = leaning::give(w, civ, &other_ids, &mut gifts, pool, tile);
++        for (&i, g) in others.iter().zip(gifts) { kept[i] = g; }
++        w.gave.entry((civ, tile)).and_modify(|v| *v += given).or_insert(given);
++        let c = w.civs.get_mut(&civ).unwrap();
++        c.given += given;
++        c.gifted += given;
+     }
+     let m = w.markets.get_mut(&mid).unwrap();
+     let c = clear(&brought, &worths, &m.prices, &Params::default());
+diff --git a/engine/core/src/units/ai.rs b/engine/core/src/units/ai.rs
+index 8daca84..55d69c0 100644
+--- a/engine/core/src/units/ai.rs
++++ b/engine/core/src/units/ai.rs
+@@ -172,7 +172,7 @@ fn feeds_one_more(w: &World, civ: u32, more: f64, store: usize) -> bool {
+ fn gift(w: &mut World, civ: u32, give: Give) {
+     let c = &w.civs[&civ];
+     let others: Vec<&crate::clans::Clan> =
+-        w.clans.values().filter(|k| k.market == Some(c.market) && k.civ != Some(civ)).collect();
++        w.clans.values().filter(|k| k.market.is_some_and(|m| m == c.market || settle::of(w, civ).any(|s| s.market == m)) && k.civ != Some(civ)).collect();
+     let contested = others.iter().any(|k| k.civ.is_some() || k.leaning.keys().any(|&o| o != civ));
+     let want = match (others.is_empty(), contested) {
+         (true, _) => 0.0,
+diff --git a/engine/core/src/world.rs b/engine/core/src/world.rs
+index 08d959a..50ffcc1 100644
+--- a/engine/core/src/world.rs
++++ b/engine/core/src/world.rs
+@@ -41,6 +41,8 @@ pub struct World {
+     /// Each clan's food traded per person this turn, as `trade` writes it (`judge_towns` reads it, no rule):
+     /// derived, not saved, and a clan at no market that cleared has none.
+     #[serde(skip)]
++    pub gave: BTreeMap<(u32, usize), f64>,
++    #[serde(skip)]
+     pub traded: BTreeMap<u32, f64>,
+     /// The food each clan paid in levy this turn, as `civs::levy` writes it (the views read it, no rule).
+     #[serde(skip)]
+@@ -207,6 +209,7 @@ impl World {
+             tiles,
+             clans: BTreeMap::new(),
+             sowers: Vec::new(),
++            gave: BTreeMap::new(),
+             traded: BTreeMap::new(),
+             levied: BTreeMap::new(),
+             markets: BTreeMap::new(),

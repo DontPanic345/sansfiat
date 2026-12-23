@@ -25,7 +25,7 @@ at laptop, wide and phone (`open`'s `size` in `play.mjs`) and keep each readable
 - **Attack** and **Defence** from the view's `attack` and `defence`; the page's own sum (`strengthOf`) goes.
 - **Raise...**: beside Go, `adds 2.0 attack, 2.0 defence; obsidian arms 1: 0.25 of it`, from `Sim.raiseAdds`, updated with the
   count and the kind. It holds at the capital, at a settlement and into an army.
-- **Pay**: what its civ pays it, or `none` with the view's reason.
+- **Pay**: what its civ pays it, or a greyed `none` with the view's reason in the row: it stands for D5's fill order.
 - **Cut off**: the line says what comes next: `Cut off: its line brings 0.8 of the 1.0 it eats; its pack lasts 2 turns, and its
   nearest store is 2 turns' march`.
 - **Move here** (the tile tooltip) and `Marching to`: days and turns. For an army the tooltip adds what its line would
@@ -42,6 +42,7 @@ at laptop, wide and phone (`open`'s `size` in `play.mjs`) and keep each readable
   before the trail, where the engine can give it; else the days and turns now.
 - **Signpost...** armed: a tile's tooltip gives what it would feed a daughter (`settle`'s worth, as the panel shows it after) or
   the engine's refusal. An armed click that is refused stays armed, and the refusal shows in the panel beside its hint.
+- `settle` as a verb for coming to live goes from the page's words: the Signpost and Founded tooltips in `panels-land.js`.
 - The alert box holds what build-1 flags; nothing on the page adds to it.
 
 ## 4. The scripts (`www/play/`), each staged through `../play-stage.mjs`, each failing on main
@@ -69,8 +70,8 @@ Leave the panel's button row where it is unless the fix is plain: build-3 judges
 A gift that reaches nobody names, on the page, the nearest market where clans that aren't the civ's trade.
 
 - **Step:** build-1 (the engine), build-2 (the page).
-- **Page:** `gift.mjs`: on a stage whose led civ has no visitor, the civ's Gift row names the market by its hex, the steps and the store they run from, and the clans there; clicking the map there selects that festival. Also seen on medium 9 as Red at the pick.
-- **Support:** `core/tests/gifts.rs`: the nearest of two markets is named from a settlement nearer than the capital; no such market says so. The text view gives the same words.
+- **Page:** `gift.mjs`: on a stage whose led civ has no visitor, the civ's Gift row names the market by its hex, the steps and the store they run from, and the clans there; clicking the map there selects that festival. Also seen on medium 9 as Red at the pick, where the market is at (18, -7), 4 steps from the capital, with 2 clans.
+- **Support:** `core/tests/gifts.rs`: the nearest of two markets is named from a settlement nearer than the capital; no such market says so (on the eight maps, every turn for 100, there is one). The text view gives the same words.
 - **Met:** the row itself names it, without the tooltip. Not met: only `reaches no clan`.
 
 ### AC3
@@ -98,7 +99,7 @@ A civ gives at every market where it has a store, now that a settlement's store 
 - **Step:** build-1, build-2.
 - **Page:** `gift.mjs`: a led civ with visitors at its capital and at a settlement; a turn ends and the Gift row gives what each place gave; both visiting clans' panels say they received a gift and lean to the civ.
 - **Support:** a stage test, `gift-at-a-settlement.json`; `core/tests/gifts.rs` on the split, the passing on and conservation; `gifts.md`, from `probe/reach.rs`: the turns with a clan to reach and the food given, on eight maps, before and after.
-- **Met:** a settlement's store pays its visitors, and on small 61288 and small 2 the food given on the AI rises. Not met: only the capital gives.
+- **Met:** a settlement's store pays its visitors, and on small 61288 and small 2 the food Red gives on the AI rises (the prototype: 0.03 to 0.21 a turn, and 0.00 to 0.46). The turns with a clan to reach may fall, since a clan given to joins. Not met: only the capital gives.
 
 ### D2
 
@@ -107,7 +108,7 @@ A store feeds its civ's units before it gives, and the view says what spent the 
 - **Step:** build-1, build-2.
 - **Page:** `store.mjs`: Keep at 0, a gift of 10 and a hungry army on a store with less than both; after the turn the army is fed and the gift gave only the rest, and the rows show it.
 - **Support:** `core/tests/gifts.rs`, at a capital and at a settlement; `core/tests/ledger.rs`; the text view's store lines.
-- **Met:** the army eats and the gift takes what is left. Not met: an army on a store goes hungry in a turn that store gave.
+- **Met:** the army eats and the gift takes what is left. Not met: an army goes hungry for food its store gave away: the store ends the turn with less than the army was short of, and its line could have carried it. An army that starves because it marched, or because its line carries too little, while its store still holds food, is not this fault.
 
 ### D3
 
@@ -123,7 +124,7 @@ An alert is the led civ's own trouble, or a rival's gain from its land. A rival'
 A raise shows the strength obsidian adds. The fill order shows greyed, with the reason, when the store holds no salt.
 
 - **Step:** build-1 (the numbers), build-2 (the page).
-- **Page:** `raise.mjs`: a capital with obsidian for one of two warriors: before Go the count shows the attack and defence they add and obsidian's part; after Go the army's Attack is that number. An army whose store holds no salt has a Pay row that reads `none` with the reason; with salt, and a market in reach that trades it, it says what it would be paid.
+- **Page:** `raise.mjs`: a capital with obsidian for one of two warriors: before Go the count shows the attack and defence they add and obsidian's part; after Go the army's Attack is that number. An army whose store holds no salt has a greyed Pay row that reads `none` with the reason; with salt, and a market in reach that trades it, it says what it would be paid.
 - **Support:** `core/tests/goods.rs`: the preview equals `fight::might` after the raise. The Fill order is gone since #356 (`spec.md`, decision 1).
 - **Met:** the preview and the army agree, and the Pay row gives the reason. Not met: the strength shows only after the raise, or salt's absence says nothing.
 

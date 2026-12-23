@@ -51,3 +51,22 @@ In #338 a claim brought a clan by itself, so claims are 77% and 83% of its order
 | Salt | 23 went to 0 on medium 9 | nothing says it was used keeping food and paying the army |
 
 `live.sh DIR` in this folder runs the driver's commands from stdin and prints only the lines that changed.
+
+## The gift's rules, run (spec-review; `probe/gift-prototype.diff` on `probe/reach.rs`, readings in `probe/gift-prototype-*.txt`)
+
+Food given a turn over 100 turns, every civ on the AI, main then prototype:
+
+| map, civ | main | prototype | turns it gave |
+|---|---|---|---|
+| small 61288 Red | 0.03 | 0.21 | 11 |
+| small 2 Red | 0.00 | 0.46 | 21 |
+| small 2 Blue | 0.00 | 0.04 | 2 |
+
+- The other civs give what they gave: none of them has a settlement by +100. Led and idle, the gift is as on main, but for medium 9 Blue (0.12 to 0.24).
+- The turns with a clan to reach fall (small 61288 Red 48 to 16, small 2 Red 35 to 22): a clan given to joins.
+- Holding back a scout's whole pack stopped nearly every gift from an idle led civ, so its draw is what `build-1.md` says.
+- An army was hungry in 17 army-turns in which its store gave. Each time the store still held 9 to 50 food at the end of the turn: the army had
+  marched, or its line carried too little. The gift never took food an army could have had.
+- When a gift reaches nobody there is always a market to name: 1 to 8 steps off at the pick, never missing in 100 turns on the eight maps, and the name
+  changes 1 to 8 times. At the pick it is no rival's capital market. Medium 9 Red's is (18, -7), 4 steps, 2 clans.
+- `relay/specs/551/review-sweep.json.gz` is main's sweep: its Standings at +100 on small 2, small 9 and medium 9 match a fresh run on this branch.

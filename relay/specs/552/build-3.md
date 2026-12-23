@@ -14,6 +14,9 @@ can say what each thing they did brought, and always has something worth doing n
 | `small-61288` | Gold | its capital fell at +27 to an idle player and at +11 in #338's first game: keep an army home |
 | `medium-9` | Red | herds, pack animals, horsemen, obsidian at (13, -9), and no visitors at the pick |
 
+A lever at a settlement (Raise…, its gifts) needs one: post signposts early where a daughter would live. No AI civ on medium 9 founds one
+by +100 on main, and Gold on small 61288 doesn't either.
+
 Each runs 100 turns past the pick through `www/play/live.mjs`. Start the page in the background with its own `--dir`, then
 `relay/specs/552/live.sh DIR` reads commands from stdin and prints only the lines that changed. Quote a tile named `#ID`. A capital that
 falls ends the game: keep that save as `<map>-first` if it taught you something, and start again from the pick.
@@ -45,7 +48,8 @@ Where a file passes 600 lines, split it as the easels did.
 
 - `play/`: for each game `<map>.json`, `<map>.live.jsonl` (never `.lines.jsonl`: `sansfiat judge` reads that name as its own),
   `<map>.notes.md`, and PNGs at the pick, about every 25 turns and at the end.
-- `play/levers.md`, `play/alerts.md`, `play/decisions.md`, as `checks.md` AC1, AC3 and AC4 say. Build the counts from the files with a small script.
+- `play/levers.md`, `play/alerts.md`, `play/decisions.md`, as `checks.md` AC1, AC3 and AC4 say. Build the counts from the files with a small script, kept as `play/count.py`:
+  the play step after you plays small 2 as Red and adds its row with it.
 - `canvas.md`: the faults ranked, each fixed (with its script) or left (with why), and before and after screenshots.
 - `notes.md`: what the next builder should know.
 
@@ -69,9 +73,9 @@ Every lever a player pulls on the page shows a result. The gift reaches clans at
 In a 100-turn page play on small 61288 and on a herds map, each lever the page offers shows a result there. In M5's play check (`relay/retro/m5/play.md`), the gift gave 0.0 all game, the store sat near 50, and the army, scout and guard levers showed no result.
 
 - **Step:** build-3.
-- **Page:** `play/levers.md`: a row for each lever on each map: the turn it was pulled, what the page showed, and a screenshot or the line in the `.live.jsonl`. The levers are Raise… (warriors, archers, horsemen, a scout; at the capital, at a settlement, into an army), Gift, Keep, Claim, Unclaim, Signpost… and its removal; an army's Move to…, Stop, Paint, Unpaint, Undeploy, Forage, Pillage, Resupply, Auto-forage, Auto-supply, Pack animals, Disband; a scout's Move to…, Route from…, Route to…, Clear route, Disband.
+- **Page:** `play/levers.md`: a row for each lever on each map: the turn it was pulled, what the page showed, and a screenshot or the line in the `.live.jsonl`. The levers are Raise… (warriors, archers, horsemen, a scout; at the capital, at a settlement, into an army), Gift, Keep, Claim, Unclaim, Signpost… and its removal; an army's Move to…, Stop, Paint and Unpaint (the guard), Undeploy, Forage, Pillage, Resupply, Auto-forage, Auto-supply, Pack animals, Disband; a scout's Move to…, Route from…, Route to…, Clear route, Disband.
 - **Support:** `buttons.mjs` presses each button staged; `results.mjs` holds the results build-2 adds.
-- **Met:** each row names a change on the page the lever caused, or the greyed button's reason and what would let it act. A lever the map never let act is pressed on the other map, and the row says so. Not met: a lever live and pressed with nothing shown, or a row with `inspect` as its evidence.
+- **Met:** each row names a change on the page the lever caused, or the greyed button's reason and what would let it act. A lever one map never let act is pressed on the other, and the row says so; one that neither let act is named as unproved in play, with its staged script beside it, for the review to weigh. Not met: a lever live and pressed with nothing shown, or a row with `inspect` as its evidence.
 
 ### AC3
 
@@ -86,10 +90,10 @@ The page says what spent the store this turn, and its alerts are only the led ci
 
 Orders a player gives per hundred turns, and levers pulled more than once, rise against that check and the page play in #338 (decisions).
 
-- **Step:** build-3.
-- **Page:** the logs of both saved games.
-- **Support:** `play/decisions.md`: turns, orders by kind, orders per 100, the same without claims, and levers pulled more than once, beside `probe.md`'s baselines, and `sansfiat judge` on each game.
-- **Met:** on small 61288 as Gold, more than 57.4 orders per 100 and more than 4 levers repeated; on medium 9, more than M5's 16.4 and 2. Each order has its reason in the notes. Not met: either figure at or below, or reached by orders the notes give no reason for. The number is reported as it falls.
+- **Step:** build-3 for its two games; the crew's play step for small 2 as Red, the map and civ of M5's check and of #338's play step.
+- **Page:** the logs of the three saved games.
+- **Support:** `play/decisions.md`: turns, orders by kind, orders per 100, the same without claims, and levers pulled more than once, beside `probe.md`'s baselines, counted as `sansfiat judge`'s `player orders` line counts, by its kinds. The play step's row is added by it or by the review.
+- **Met:** each game passes both figures of its own map and civ: small 61288 as Gold, more than 57.4 orders per 100 and more than 4 levers repeated; small 2 as Red, more than M5's 16.4 and 2 and more than #338's 101.0 and 3. Medium 9 has no earlier play, so it passes M5's 16.4 and 2. Each order has its reason in the notes. Not met: any of these at or below, or reached by orders the notes give no reason for. A game that passes one baseline and not the other is `partly`, said plainly. The rate without claims explains a figure and never replaces it.
 
 ### AC5
 

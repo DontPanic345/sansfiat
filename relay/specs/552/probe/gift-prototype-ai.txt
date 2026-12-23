@@ -1,0 +1,25 @@
+map civ | turns | others at capital, at any store (turns; mean clans) | settlement-turns | herd clans, animals at end | store: levy+trade+gift, spoil+cap, ai, units (mean a turn); given; store mean | people start-end
+small61288 Red 304 | 100 | 8 (0.1), 16 (0.2) | 136 | 15, 122 | 15.44, -3.36, -1.80, -10.17; 0.21; 30.1 | 77-140 | gave 11 turns, hungry on a giving store 0 (0 with a line that carries), joined 19
+small61288 Blue 305 | 100 | 4 (0.0), 4 (0.0) | 0 | 5, 76 | 9.79, -2.21, -0.65, -6.93; 0.03; 12.6 | 73-111 | gave 2 turns, hungry on a giving store 1 (0 with a line that carries), joined 6
+small61288 Gold 306 | 100 | 73 (0.7), 73 (0.7) | 0 | 11, 110 | 14.20, -1.12, -1.58, -11.58; 0.00; 5.8 | 60-77 | gave 0 turns, hungry on a giving store 0 (0 with a line that carries), joined 10
+small2 Red 453 | 100 | 0 (0.0), 22 (0.5) | 39 | 5, 73 | 9.68, -5.65, -0.50, -3.10; 0.46; 47.2 | 164-389 | gave 21 turns, hungry on a giving store 5 (2 with a line that carries), joined 11
+small2 Blue 454 | 100 | 0 (0.0), 8 (0.1) | 117 | 5, 70 | 6.59, -2.07, -0.68, -3.49; 0.04; 25.1 | 162-330 | gave 2 turns, hungry on a giving store 0 (0 with a line that carries), joined 8
+small2 Gold 455 | 64 | 4 (0.2), 4 (0.2) | 0 | 0, -0 | 10.23, -0.91, -1.05, -8.41; 0.00; 7.9 | 63--0 | gave 0 turns, hungry on a giving store 0 (0 with a line that carries), joined 8
+small3 Red 174 | 100 | 72 (0.9), 72 (0.9) | 0 | 12, 98 | 14.08, -1.78, -0.90, -11.36; 0.04; 7.9 | 60-161 | gave 1 turns, hungry on a giving store 0 (0 with a line that carries), joined 26
+small3 Blue 175 | 100 | 28 (0.3), 28 (0.3) | 0 | 6, 44 | 7.18, -1.27, -0.72, -5.28; 0.08; 5.4 | 27-34 | gave 3 turns, hungry on a giving store 1 (1 with a line that carries), joined 7
+small3 Gold 176 | 20 | 1 (0.3), 1 (0.3) | 0 | 0, -0 | 6.06, -1.20, -1.62, -3.73; 0.00; 5.4 | 23--0 | gave 0 turns, hungry on a giving store 0 (0 with a line that carries), joined 4
+small6 Red 410 | 47 | 22 (0.9), 22 (0.9) | 0 | 0, -0 | 18.79, -2.70, -2.02, -14.27; 0.00; 15.4 | 64--0 | gave 0 turns, hungry on a giving store 0 (0 with a line that carries), joined 7
+small6 Blue 411 | 100 | 27 (0.3), 27 (0.3) | 0 | 18, 165 | 18.54, -2.08, -1.43, -15.13; 0.00; 12.7 | 53-177 | gave 0 turns, hungry on a giving store 0 (0 with a line that carries), joined 26
+small6 Gold 412 | 100 | 85 (0.8), 85 (0.8) | 0 | 7, 61 | 17.07, -4.01, -0.70, -11.95; 0.04; 23.8 | 55-121 | gave 2 turns, hungry on a giving store 2 (2 with a line that carries), joined 15
+small9 Red 347 | 100 | 12 (0.1), 12 (0.1) | 0 | 8, 80 | 14.30, -1.84, -1.15, -11.32; 0.07; 10.2 | 58-84 | gave 4 turns, hungry on a giving store 3 (2 with a line that carries), joined 6
+small9 Blue 348 | 100 | 8 (0.1), 8 (0.1) | 0 | 17, 158 | 17.18, -3.96, -0.62, -12.44; 0.07; 28.2 | 36-183 | gave 4 turns, hungry on a giving store 1 (0 with a line that carries), joined 18
+small9 Gold 349 | 100 | 16 (0.2), 16 (0.2) | 0 | 7, 66 | 19.86, -2.77, -2.00, -14.93; 0.00; 9.3 | 80-154 | gave 0 turns, hungry on a giving store 0 (0 with a line that carries), joined 11
+medium8 Red 744 | 100 | 0 (0.0), 0 (0.0) | 0 | 12, 74 | 17.35, -5.85, -0.82, -10.77; 0.00; 41.4 | 82-375 | gave 0 turns, hungry on a giving store 0 (0 with a line that carries), joined 29
+medium8 Blue 745 | 100 | 0 (0.0), 0 (0.0) | 0 | 15, 127 | 4.71, -1.34, -0.90, -2.37; 0.00; 11.3 | 52-189 | gave 0 turns, hungry on a giving store 0 (0 with a line that carries), joined 18
+medium8 Gold 746 | 100 | 0 (0.0), 0 (0.0) | 0 | 0, -0 | 1.71, -0.58, -0.05, -1.13; 0.00; 4.0 | 57-121 | gave 0 turns, hungry on a giving store 0 (0 with a line that carries), joined 0
+medium9 Red 590 | 100 | 0 (0.0), 0 (0.0) | 0 | 20, 179 | 10.03, -1.05, -0.93, -8.16; 0.00; 3.2 | 68-136 | gave 0 turns, hungry on a giving store 0 (0 with a line that carries), joined 7
+medium9 Blue 591 | 100 | 0 (0.0), 0 (0.0) | 0 | 14, 194 | 19.89, -4.39, -0.60, -14.55; 0.00; 24.3 | 44-179 | gave 0 turns, hungry on a giving store 0 (0 with a line that carries), joined 10
+medium9 Gold 592 | 100 | 5 (0.1), 5 (0.1) | 0 | 10, 106 | 12.78, -1.52, -0.50, -10.87; 0.01; 2.3 | 45-128 | gave 1 turns, hungry on a giving store 0 (0 with a line that carries), joined 5
+large8 Red 1599 | 100 | 0 (0.0), 0 (0.0) | 0 | 2, 14 | 6.65, -1.43, -0.60, -4.72; 0.00; 7.6 | 84-152 | gave 0 turns, hungry on a giving store 0 (0 with a line that carries), joined 2
+large8 Blue 1600 | 100 | 0 (0.0), 0 (0.0) | 0 | 1, 5 | 6.44, -1.19, -0.45, -4.82; 0.00; 5.4 | 142-284 | gave 0 turns, hungry on a giving store 0 (0 with a line that carries), joined 29
+large8 Gold 1601 | 100 | 74 (2.3), 74 (2.3) | 0 | 6, 50 | 19.59, -5.49, -0.90, -12.81; 0.64; 38.2 | 85-202 | gave 27 turns, hungry on a giving store 4 (3 with a line that carries), joined 29

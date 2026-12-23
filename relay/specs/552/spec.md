@@ -19,16 +19,19 @@ are settled work with an exact done. What stays open is how a whole game feels o
 | build-2 | easel | the page: each lever's result, with a script each |
 | build-3 | canvas | the two played games, and the worst they show, fixed |
 
-**The crew's play step** plays medium 9 as Red (civ 1) through the page driver (`www/play/live.mjs`), not the text view,
-since the page is the piece. The same map and civ as build-3's herds game, so the two can be read side by side.
+**The crew's play step** plays small 2 as Red (civ 1), one map, through the page driver (`www/play/live.mjs` and `live.sh`), not the text
+view, since the page is the piece. That is the map and civ of M5's play check and of #338's play step, so AC4 is read there like for like, and
+the gift at settlements reaches clans there. It saves its files in `play/` as build-3's are named and adds its row to `play/decisions.md` with
+`play/count.py`. Red falls at +41 there to an idle player, so it keeps an army home.
 
 ## Settled
 
 1. **The gift** is one number a civ gives a turn, shared over the markets of its capital and its settlements by the people
    there who aren't the civ's, a starving clan's counting five times, as they do inside one market. What a store can't
-   give passes on to the next market. Each store gives from its own food.
+   give passes on to the civ's later markets. Each store gives from its own food.
 2. **Units before gifts.** A store holds back from the gift what its units will draw this turn; the capital also holds
-   back its keep. So a keep of 0 no longer gives away an army's food. The capital posts to its market only past the
+   back its keep. So a keep of 0 no longer gives away an army's food. A scout's draw is two turns' eating, or a quarter pack on an errand, never
+   its whole pack. The capital posts to its market only past the
    same amount; a settlement's store still posts nothing.
 3. **A gift that reaches nobody** names the market nearest any of the civ's stores where a clan that isn't the civ's
    trades, with the steps, the store they are counted from, and the clans there. A rival's market counts.
@@ -59,9 +62,10 @@ since the page is the piece. The same map and civ as build-3's herds game, so th
    since it waits for armies abroad.
 3. **The herds map** is medium 9, led as Red: 20 herding clans on the AI, and obsidian beside the capital.
 4. **Small 61288 is led as Gold**, the civ #338 led there, so AC4's comparison is on one map and civ.
-5. **AC4 is read three ways**: orders per 100 turns, orders without claims, and levers pulled more than once, against each
-   baseline. #338's small 2 play gave 101 orders per 100 with 83% of them claims, when a claim brought a clan by itself.
-   The verdict on #338 is against its small 61288 game (57.4 and 4 levers); the small 2 figure stands beside it.
+5. **AC4 is read on each earlier play's own map and civ.** "The page play in #338" is both of its games: small 61288 as Gold (57.4 orders per 100,
+   4 levers repeated) and its play step's small 2 as Red (101.0 and 3), the number #338 itself set beside its control. Build-3 plays the first and
+   the play step the second. 83% of the 101 were claims, when a claim brought a clan by itself, so that figure may not be passed; if it isn't, the
+   line is `partly` met and the review says why. Nobody pads orders to pass it.
 6. **A fall of another civ's capital, and a clan or tile the led civ wins, stop being alerts.** They are in the feed. The
    end of the game shows its own screen.
 
@@ -71,3 +75,8 @@ since the page is the piece. The same map and civ as build-3's herds game, so th
 - **Won far clans starve and shed people**: the cue before the win (settled 9). The rule that they starve is unchanged.
 
 Left: the mutants workflow, the two on herds, and the lone rider. Each asks for a rule or a permission.
+
+## What spec-review changed
+
+It ran the gift's rules as a prototype on the eight maps (`probe.md`, last section) and changed the plan where the run said so: the scout's draw,
+D2's fail line, the play step's map, AC4's reading, and one sweep in place of two.
