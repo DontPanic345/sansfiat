@@ -51,11 +51,12 @@ fails the test, so find them all: `grep -rn "store_mut" core/src`, and the direc
 
 | Event | Alert when |
 |---|---|
-| CampHungry, WarriorsStarved, CampCutOff, LineCut, ScoutHungry, ScoutStarved, PeopleLeft, ClanFreed, Retreated | its civ is me |
+| CampHungry, WarriorsStarved, CampCutOff, LineCut, ScoutHungry, ScoutStarved, ClanFreed, Retreated | its civ is me |
 | ScoutKilled, ClanLeft, ClaimTaken, SettlementTaken, ArmySurrendered, CapitalFell | its civ (the loser) is me |
 | Skirmish | either side is me |
 | ClanJoined | its civ is a rival and the clan's home is on my land (`claim::tile_civ`) |
-| everything else, GameOver included | never |
+| CapitalThreatened (build-3, `threat.rs`): rival armies two turns or less from my capital, stronger than what holds it | its civ is me |
+| everything else, GameOver and PeopleLeft (build-3) included | never |
 
 A trouble that goes on is still one alert, with one exception: a `WarriorsStarved` that leaves no army is an alert
 whatever came the turn before, and its text says so: `Red's last warriors at (q, r) starve: army 750 is gone`.

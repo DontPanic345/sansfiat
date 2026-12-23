@@ -33,3 +33,14 @@
 - The bottom panel's height follows its content, so the map resizes and rezooms under the pointer when a row wraps (seen
   painting a zone: the army panel grows a line on the first click). The new army rows make this likelier. For build-3's
   look at the panel as a whole.
+
+## build-3 (the page, played)
+
+- `play/count.py NAME…` counts a game in `play/` for `decisions.md`; the play step adds its small 2 row with it. It needs `cargo build --release`.
+- New: `core/src/threat.rs` (`CapitalThreatened`; numbers `THREAT` in `data/game.rs`), `settle::sites` and `Sim.sites()`, `units::to_trail`, `web/src/rules.rs`
+  (the free functions out of `lib.rs`), `www/screens/paint.js` (pure parts out of `play.js`). Scripts: `sight`, `route`, `threat`, `posts`, `words`.
+- None of it moves the digest: events, notes and outlook words are derived. `SAVE_VERSION` stays 45.
+- `units::turns` never returns on a path no walker can take. Give it a walkable path (`path_between`), never a route plan's.
+- Keep −1 and Keep +1 are gone from the page: `stepper Keep… N go`. Labels with brackets need quotes in `live.sh`; `key P` and `key U` paint.
+- After `load` nothing is selected: press the civ's chip first. Look at each command's answer: a refused `select` leaves the old panel up.
+- An army wins a clan by ending its turn on its home, two turn ends when a rival holds it. Two turns past its pack it should be on its way or disbanded.

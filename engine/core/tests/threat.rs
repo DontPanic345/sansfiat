@@ -12,11 +12,11 @@ fn a_stronger_army_near_the_capital_is_said_once_and_again_when_its_guard_leaves
     let (red, blue) = (ids[0], ids[1]);
     w.act(Action::ChooseCiv { civ: Some(red) }).unwrap();
     let cap = w.civs[&red].capital;
-    w.units.retain(|_, u| u.camp().is_none());
-    assert!(threat::on_capital(&w, red).is_empty(), "nobody near");
     let near = engine::land::neighbours(&w, cap).find(|&j| w.tiles[j].terrain == PLAINS).unwrap();
-    let guard = put_camp(&mut w, red, cap, 3.0);
-    let army = put_camp(&mut w, blue, near, 2.0);
+    let guard = put_camp(&mut w, red, cap);
+    let army = put_camp(&mut w, blue, near);
+    w.units.get_mut(&guard).unwrap().people = 3.0;
+    w.units.get_mut(&army).unwrap().people = 2.0;
     assert!(threat::on_capital(&w, red).is_empty(), "the guard is stronger");
     w.units.get_mut(&army).unwrap().people = 9.0;
     assert_eq!(threat::on_capital(&w, red).len(), 1);
