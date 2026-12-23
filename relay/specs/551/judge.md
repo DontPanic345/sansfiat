@@ -1,5 +1,43 @@
 # #551 judge
 
+## Review verdict — better
+
+Combat casualties lose their share of the pack train. On small 48 over 350 turns, the QA reproduction now finds zero army-turns more than half an animal over capacity in 1,407 army-turns. QA found 22. The settlement Raise button orders horsemen from its own market. The review bumps the save version to 44 because small 3's digest changes. QA's version 43 saves remain evidence at its commit.
+
+On the final page on medium 9, Red at turn 294 cannot raise a horseman because none of its clans keeps a herd. Its two warriors cover 41 ring tiles. Ten turns later two pack animals give them 150 tiles and a pack of 15, while the civ still shows 41 tiles. Red raises a rider. Returning the animals takes the foot army back to 41 tiles. The page reports no errors.
+
+The final paired sweep is in `review-sweep.json.gz`. The comparison below uses the archived main totals and #550 null floors, also given to `judge --compare` as excerpts because the earlier steps kept tables and discarded the original main JSON. The no-pack column still matches the main readings. The seven pregames end by centres, with zero panics or digest mismatches.
+
+| Score | Main | Final | Archived floor |
+|---|---:|---:|---:|
+| Standing, aligned share at +200 | 34.15% | 46.55% | 0.94 points |
+| Standing, leader | 16.88% | 27.11% | 0.06 points |
+| Doubt, lead changes | 8 | 27 | 0 |
+| Doubt, swings | 23 | 30 | 0 |
+| Doubt, spread | 12.01% | 23.36% | 0.98 points |
+| Decisions, orders per 100 turns | 88.3 | 128.1 | 10.6 |
+| Motion, clans changing hands | 302 | 677 | 3 |
+| Motion, people changing hands | 1,524 | 4,762 | 93 |
+| Motion, land changing hands | 1,090 | 2,104 | 162 |
+
+| Against pack off | Off | Final |
+|---|---:|---:|
+| Paired civs’ ring | 40.8 | 109.3 (17/17 gain) |
+| Paired civs’ claimed ring | 35.3 | 68.2 (16/17 gain) |
+| Claimed tiles taken | 178 | 323 |
+| Games ending early | 0 | 0 |
+| Hungry outside the bare capital ring | 456/1,525 (29.9%) | 586/2,867 (20.4%) |
+| Camps lost | 12 | 10 |
+| Starving clan-turns | 3.66% | 3.82% |
+
+Riders win 281 clans on seven maps and take 194 claimed tiles on six. Over the first 200 turns, hungry army-turns outside the capital ring fall from 30.7% to 19.8% while far army-turns rise from 1,332 to 2,498. Claimed tiles taken over the nineteen maps rise from 261 to 1,447. The first capital falls at +19 versus +7 on the retro maps and at +4 in both held-out runs.
+
+On QA’s twelve additional maps, all 31 pack-using civs gain ring tiles and 29 gain claimed ring tiles. Claimed tiles taken rise from 217 to 771 and early endings from zero to one. Camps lost rise from four to thirteen. On a new map, small 551, all three gain claimed ring tiles (mean 29.5 to 58.0), and riders take 60 of the 62 claimed tiles against zero for the control.
+
+The canvas caps led losses with two or four defenders at three of 21 on the retro maps. Pairs may win unaligned clans, three may raid, and the foot army targets capitals. With two warriors, two led capitals fall in each run. With four, three fall against one, first at +31. Held out, eight of 36 fall with two warriors against three. Replaying QA’s orders under the final combat rule still wins both games by conquest (+78 and +18). Feature Standing is 44.6% against idle’s 4.6%, general 49.2% against 11.3%.
+
+## Build-5 before the casualty fix
+
 Build-5's readings: the no-pack control in `sweep --judge`, and the harnesses on the finished engine. Nothing tuned.
 Pack control = this tree with `Config.pack` off (herds on, horsemen off). Main = the Main column of `relay/specs/550/judge.md`
 (herds off). The 550 Branch column (herds on, pack off, the same tree) matches this run's control to the digit on every
@@ -162,20 +200,3 @@ animals and horsemen (this run).
 - `engine/check.sh` passes after the last edit (exit 0; the run is in `/tmp/check.log`).
 - The text sweep (`sweep --judge`, 181 s) prints the `packs` block beside its control; its totals match the JSON (448 against 178, 17 of 17).
 - Digest mismatches: 0. Panics: 0. `pregame_by_centres`: 7 of 7 maps (the count of pre-games that end by their centres, not the limit; I did not check main's value).
-
-## Review at the QA commit
-
-The judge reads **better**. The comparison for this piece starts at the pack-off column above. QA checked that column against current main. The archived floors below come from #550's null run. The raw sweep JSON files are unavailable for a fresh compare.
-
-| Score | Main | Pack on | Archived floor |
-|---|---:|---:|---:|
-| Standing, aligned share at +200 | 34.15% | 44.39% | 0.94 points |
-| Doubt, lead changes | 8 | 13 | 0 |
-| Decisions, orders per 100 turns | 88.3 | 139.9 | 10.6 |
-| Motion, land changing hands | 1,090 | 2,064 | 162 |
-
-QA's led Gold beats idle by 40.0 points on medium 9 and 40.5 on small 6. On all seven maps the pregame reaches the pick by centres. Panics and digest mismatches stay at zero. The starving clan-turn rate rises 0.28 points. QA's twelve additional maps also show a cost in camps lost, 4 to 12.
-
-The canvas constrains how early capitals may fall and caps losses among led civs with two or four defenders at three of 21. These bounds shaped a planner rule: two riders may win unaligned clans, three may raid, and the foot army targets capitals. Players can still take an empty capital with one cut-off rider. The held-out two-warrior losses rise from three to seven of 36.
-
-After battle casualties, surviving armies can keep excess beasts and pay their keeping. QA records 22 such turns on small 48. QA's fix belongs at the combat loss, where the dead's share can leave with them. Changing losses changes the games measured above and needs paired sweeps. The settlement panel now offers the horsemen its store can raise.
