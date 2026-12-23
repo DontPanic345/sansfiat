@@ -61,7 +61,11 @@ export function giftRow(ctx, c) {
   const last = `last turn gave ${f1(c.given)}${places.length ? `: ${places.join(', ')}` : ''}`;
   const n = c.gift_reach;
   const mine = c.id === ctx.v.player;
-  const reach = n > 0 ? `now reaches ${plural(n, 'clan')}` : (mine && c.gift_words) || 'reaches no clan';
+  // A gift with someone to reach and nothing to give: the capital's store holds no more than Keep.
+  const held = foodOf(ctx, c.store);
+  const short = mine && c.gift > 0 && c.gift_places.some((p) => p.tile === c.capital && p.clans > 0) && held <= c.keep;
+  const why = !short ? '' : c.keep < 0.05 || held < 0.5 ? ', but the store is empty once its units have eaten' : `, but the store’s ${f1(held)} is under Keep’s ${f1(c.keep)}, so the capital gives nothing: lower Keep to give`;
+  const reach = n > 0 ? `now reaches ${plural(n, 'clan')}${why}` : (mine && c.gift_words) || 'reaches no clan';
   return {
     label: 'Gift',
     value: `${f1(c.gift)} a turn, ${last} · ${reach}`,

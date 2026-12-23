@@ -419,13 +419,21 @@ impl Sim {
         stores::raise_adds(&self.world, action).to_string()
     }
 
-    /// A civ's ring: every land tile its line can feed an army from, as JSON `[[tile, share], …]`, the share
-    /// the part of an army's days its line takes to feed it there (`units::ring`); empty for no civ or a
-    /// fallen one.
+    /// What a signpost of the led civ on `tile` would give (`stores::signpost`), as JSON.
     pub fn signpost(&self, tile: usize) -> String {
         stores::signpost(&self.world, tile).to_string()
     }
 
+    /// The tiles where a signpost of the led civ would draw a daughter (`settle::sites`), as JSON
+    /// `[[tile, worth], …]`, nearest first; empty when no civ is led.
+    pub fn sites(&self) -> String {
+        let sites = self.world.player.map_or_else(Vec::new, |civ| engine::settle::sites(&self.world, civ));
+        serde_json::to_string(&sites).unwrap()
+    }
+
+    /// A civ's ring: every land tile its line can feed an army from, as JSON `[[tile, share], …]`, the share
+    /// the part of an army's days its line takes to feed it there (`units::ring`); empty for no civ or a
+    /// fallen one.
     pub fn ring(&self, civ: u32) -> String {
         let pairs: Vec<(usize, f64)> = units::ring(&self.world, civ).into_iter().collect();
         serde_json::to_string(&pairs).unwrap()

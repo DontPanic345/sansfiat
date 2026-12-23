@@ -316,6 +316,13 @@ export class MapView {
     this.requestDraw();
   }
 
+  /** The tiles where an armed signpost would draw a daughter, `[[tile, worth], …]` nearest first, or null. */
+  setSites(sites) {
+    if (!sites && !this.sites) return;
+    this.sites = sites;
+    this.requestDraw();
+  }
+
   setHighlight(h) {
     this.highlight = h;
     this.requestDraw();

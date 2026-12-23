@@ -8,7 +8,7 @@
 //! inside the civ's ring (`units::ring`: an army's line feeds it there, whatever its size), so an
 //! army that ends its turn on it takes it. A claim alone brings no clan.
 
-use std::collections::VecDeque;
+use std::collections::{BTreeMap, VecDeque};
 
 use crate::civs;
 use crate::claim;
@@ -16,6 +16,9 @@ use crate::data::*;
 use crate::land::{neighbours, steps};
 use crate::units::{self, UnitKind};
 use crate::world::World;
+
+/// How many clans the reach line names after the soonest.
+const NEXT: usize = 2;
 
 /// The fewest new claim tiles that join a clan's home (b).
 #[derive(Clone, Debug, PartialEq)]
@@ -63,6 +66,8 @@ pub struct HomeTo {
 #[derive(Clone, Debug, PartialEq)]
 pub struct Reach {
     pub home: Option<HomeTo>,
+    /// The next clans' homes after it, `NEXT` at most.
+    pub next: Vec<HomeTo>,
     /// The clans its gift reaches (a).
     pub gift: usize,
     pub army: Option<ArmyTo>,
@@ -82,7 +87,7 @@ impl Reach {
 /// `civ`'s reach now.
 pub fn reach(w: &World, civ: u32) -> Reach {
     let Some(c) = w.civs.get(&civ).filter(|c| !c.is_out()) else {
-        return Reach { home: None, gift: 0, army: None, near_clan: None, near_rival: None };
+        return Reach { home: None, next: Vec::new(), gift: 0, army: None, near_clan: None, near_rival: None };
     };
     let cap = c.capital;
     let near_clan = w
@@ -92,8 +97,10 @@ pub fn reach(w: &World, civ: u32) -> Reach {
         .min_by_key(|k| (steps(w, cap, k.home), k.home, k.id))
         .map(|k| (k.id, k.home));
     let near_rival = rival_tiles(w, civ).into_iter().min_by_key(|&(t, _)| (steps(w, cap, t), t));
+    let mut homes = homes_to(w, civ).into_iter();
     Reach {
-        home: home_to(w, civ),
+        home: homes.next(),
+        next: homes.filter(|h| h.blocked_by.is_none()).take(NEXT).collect(),
         gift: crate::gifts::gift_reach(w, civ),
         army: army_to(w, civ),
         near_clan,
@@ -182,10 +189,15 @@ pub fn claim_to(w: &World, civ: u32) -> Option<ClaimTo> {
 /// stands on is blocked and comes last; then the soonest arrival, the one-turn clan on a tie, then the
 /// lower id. Nothing when the game is a no-fight control, which has no military capture.
 pub fn home_to(w: &World, civ: u32) -> Option<HomeTo> {
+    homes_to(w, civ).into_iter().next()
+}
+
+/// Every clan home an army of `civ`'s can act on, each with the army soonest there, in `home_to`'s order.
+pub fn homes_to(w: &World, civ: u32) -> Vec<HomeTo> {
     if !w.config.fight {
-        return None;
+        return Vec::new();
     }
-    let c = w.civs.get(&civ).filter(|c| !c.is_out())?;
+    let Some(c) = w.civs.get(&civ).filter(|c| !c.is_out()) else { return Vec::new() };
     let armies: Vec<(Option<u32>, usize)> = {
         let mut a: Vec<(Option<u32>, usize)> = w
             .units
@@ -199,7 +211,8 @@ pub fn home_to(w: &World, civ: u32) -> Option<HomeTo> {
         }
         a
     };
-    let mut best: Option<(bool, u32, u32, HomeTo)> = None;
+    let mut best: BTreeMap<u32, HomeTo> = BTreeMap::new();
+    let key = |h: &HomeTo| (h.blocked_by.is_some(), h.walk + h.ends, h.ends, h.clan);
     for (army, from) in armies {
         for k in w.clans.values().filter(|k| k.civ != Some(civ)) {
             let walk = if from == k.home {
@@ -214,14 +227,15 @@ pub fn home_to(w: &World, civ: u32) -> Option<HomeTo> {
                 .values()
                 .find(|u| u.civ != civ && u.kind() == UnitKind::Camp && u.people > 0.0 && u.home == k.home)
                 .map(|u| u.civ);
-            let key = (blocked_by.is_some(), walk + ends, ends, k.id);
-            if best.as_ref().is_none_or(|b| key < (b.0, b.1, b.2, b.3.clan)) {
-                let to = HomeTo { clan: k.id, home: k.home, army, from, walk, ends, blocked_by, rival: k.civ };
-                best = Some((key.0, key.1, key.2, to));
+            let to = HomeTo { clan: k.id, home: k.home, army, from, walk, ends, blocked_by, rival: k.civ };
+            if best.get(&k.id).is_none_or(|b| key(&to) < key(b)) {
+                best.insert(k.id, to);
             }
         }
     }
-    best.map(|b| b.3)
+    let mut homes: Vec<HomeTo> = best.into_values().collect();
+    homes.sort_by_key(key);
+    homes
 }
 
 /// The rival tile an army of `civ`'s could take (c): inside its ring, a rival capital first, else
@@ -281,7 +295,16 @@ pub fn reach_line(w: &World, civ: u32) -> String {
     }
     let mut parts = Vec::new();
     if let Some(h) = &r.home {
-        parts.push(home_words(w, h));
+        let next: Vec<String> = r
+            .next
+            .iter()
+            .map(|h| {
+                let whose = h.rival.map_or(String::new(), |o| format!(", {}'s,", name(o)));
+                format!("clan {}{whose} at {} in {}", h.clan, w.at(h.home), h.walk + h.ends)
+            })
+            .collect();
+        let or = if next.is_empty() { String::new() } else { format!("; or {}", next.join(", ")) };
+        parts.push(format!("{}{or}", home_words(w, h)));
     }
     if r.gift > 0 {
         parts.push(format!("the gift reaches {} at your markets", plural(r.gift, "clan")));
@@ -340,7 +363,7 @@ fn home_words(w: &World, h: &HomeTo) -> String {
         None => String::new(),
     };
     let on = format!("clan {} at {}", h.clan, w.at(h.home));
-    let blocked = match w.clans.get(&h.clan).filter(|k| k.starving || k.fed_ratio < 1.0) {
+    let blocked = match w.clans.get(&h.clan).filter(|k| k.starving || k.fed_ratio < 0.995) {
         Some(k) => format!("{blocked}; it is fed {:.0}%, so people may leave it", k.fed_ratio * 100.0),
         None => blocked,
     };

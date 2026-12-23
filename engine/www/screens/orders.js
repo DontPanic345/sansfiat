@@ -1,7 +1,7 @@
 // The armed map clicks of the play screen: a unit's Move to… (`'move'`), a scout's route start (`'start'`) and its
 // end (`'to'`), the right-click that moves the selected unit, the start mark on the map, and the tile tooltip's order
 // lines. The screen hands each call its host: {view (MapView), v (Sim.view()), order (sends an order), panelDraw
-// (redraws the panel)}.
+// (redraws the panel), sites (where a signpost would draw a daughter, `[[tile, worth], …]`)}.
 
 import { civOrder, f1, plural, routeWords, unitOrder } from '../panels.js';
 
@@ -29,10 +29,12 @@ export function startMark(v) {
   return u && u.kind === 'scout' ? { tile: routing.start, colour: v.civs[u.civ]?.color ?? '#fff' } : null;
 }
 
-/** Puts the start mark on the map and in `body.dataset.routeStart` (the start's tile, or empty). */
+/** Puts the start mark and an armed signpost's sites on the map, and the start in `body.dataset.routeStart` (the start's tile, or empty). */
 export function markStart(h) {
   const mark = startMark(h.v);
   h.view.setRouteStart(mark);
+  // While Signpost… is armed, the tiles where one would draw a daughter are lit.
+  h.view.setSites(routing.arm === 'signpost' ? h.sites() : null);
   document.body.dataset.routeStart = mark ? mark.tile : '';
 }
 

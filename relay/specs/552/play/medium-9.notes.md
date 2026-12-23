@@ -1,0 +1,40 @@
+- **t294** The Reach row names clan 88 two turns' march off, and Red has no army. I look at what Raise… offers.
+- **t294** Raise 3 warriors: enough to win clan 88 and come home; the nearest rival is 24 steps off, so the capital can stand open for a few turns.
+- **t294** The Raise… count let me choose 3 and to 10, and Go made 2, with nothing said (fault). Two still win a clan: army 596 goes to clan 88, as the Reach row says, by its home at (13, -11).
+- **t294** The army needs two turns. End them.
+- **t296** Clan 88 not yet mine: the army arrived this turn, and one turn end on its home wins it. The panel says 2 turns of pack and home 2 turns off, so stay one turn.
+- **t297** The Reach row names clan 102 at (9, -10), one turn from where 596 stands, with 3 turns of pack: take it on the way round, then home.
+- **t299** Won clans 88 and 102. The army is out of food; foraging fed it 1.9 of 2. Clan 97 is one step away, so take it too, foraging, then home. The store has 23 again: raise a second army of 2 for the south, where clan homes stand at (18, -7).
+- **t299** The panel shows clan homes at (18, -8), (20, -8), (15, -7), (13, -9) as other clans. I ask the tooltip which are not mine.
+- **t299** The Reach row now names three clans in 2 turns; 97 is one step from 596. 619 (fresh, 5 turns of pack) goes to clan 569 at (13, -9): an obsidian source is on its home, and blades make every later raise stronger.
+- **t300** Clan 97 won, but 596 is hungry now: a warrior starves at 3. It wins clan 112 next door in 2 turns by its festival, where the salt I pay it with buys food; then home. 619 is on its way to 569.
+- **t301** 596 starves next turn, three turns from home. Disbanding here sends its two people to a clan of mine instead of losing one; the store holds enough to raise two fresh ones at home. 619 goes on: clan 569 is won on this turn's end. The idle scout gets a route from the capital to (13, -9), the way every army west goes.
+- **t302** The route took 30.7 food out of the store to fill the scout's pack, and nothing said so before I clicked: no warriors can be raised now (fault). 619 won 569. It has 2 turns of pack and home is 2 turns off: home, to hold the capital and eat.
+- **t304** Store 10 again. Red's next clans: 527 at (13, -6), 142 at (21, -8) fed only 85%. Raise 2 more into 619: four warriors carry more and win the same clans without starving as soon.
+- **t306** Clan 527 won; pack 2 turns. Clans 543 at (12, -6) and 529 at (12, -4) are next door: 543 now. At home 17 food: raise 2 to hold and to go east.
+- **t308** Three clans in four turns with four warriors. 619 is out of food three turns from home: disband here, its people join my nearest clan, and a new pack at home costs what refilling this one would. 650 goes for clan 142 at (21, -8), the last one on my south shore.
+- **t310** 142 won: the south shore is mine. The store has 36, the most yet, and 650 has a turn of pack two turns from home: disband it there and raise 5 fresh at home for the clans west and north. Three clans won far out need a second store, so I look where a signpost would draw a daughter.
+- **t310** The lit tiles are far away, so I want the panel to list them (fixed, reloaded). 
+- **t310** All three lit tiles are far west, near clans that joined out there, 13 or more steps off: a settlement there would levy and raise its own armies. I post at (5, 3), the nearest. 676, five strong, goes for clan 7 at (16, -15), fed better than clan 1.
+- **t312** 676 stands at (19, -17), beside clan 1 at (19, -18): one turn for it, then 7. Store 34: raise 4 more at home for clan 251 at (14, -4) and 119, and to have someone near the capital.
+- **t313** Store 41: 5 more warriors at home for the south coast (clan 251 at (14, -4), clan 119 at (9, -3)); 676 takes clan 14 at (16, -17) on the way.
+- **t314** 14 won. 676's pack is nearly out, clan 7 at (16, -15) is a step away: last win of this march. 689, five fresh, starts for clan 251 on the south coast.
+- **t316** 676 won 1, 14, 7 and 572 in four turns and starves next turn: disband it among its winnings. Store 37: raise 6 for the next march, west to 358 at (11, -12) and beyond. 689 goes on to 251.
+- **t317** 698, six strong, goes west along the north shore to clan 358 at (11, -12); I switch its pack animals on first, since half my people herd now and animals carry its food. 689 has a turn's food two turns from home, and clan 119 is 2 turns on: disband it at 251.
+- **t318** With 4.6 pack animals 698's line carries 24 food a turn where six men alone carried some 10: this march need not end in a disband. Go on, and find what else the west holds. Red's capital is empty but no rival is within 24 steps.
+- **t320** 358 won and 698 is well fed at the end of a 10-step line. On to clan 30 at (12, -16), then 189 and 53 beyond it: all three are named in the row. 3 warriors at home from the 18 in store.
+- **t323** 30 won. 698's line still carries 8.2 against the 6 it eats, 13 steps out: on to clan 53 at (14, -18) and 189 at (13, -18) beside it.
+- **t326** 189 and 53 won, 16 steps from home and still fed: pack animals doubled this army's reach. Clans 65 at (16, -20) and 118 at (16, -21) are next to each other.
+- **t330** 118 won: 698 is 14 steps out. Every march north crosses the hills by (19, -14); the scout has sat idle eating 2 a turn. A route from the capital to (16, -15): if it lays trails there, my army's line gets shorter.
+- **t333** The Known route row says 8 trails, none to lay: the way is built already and the errand would only fill the scout's pack from an empty store. Clear the route. 715's three idle warriors eat 3 of a levy of 11: they go for 579 at (18, -17) and 555 at (17, -18), while 698 takes 36 at (20, -20).
+- **t334** 36 won: the north tip is Red's. 698 is hungry but its line carries 11 here, so a turn's rest feeds it; 715 goes on to 579.
+- **t335** 579 is 715's next turn, hungry 2: it wins the clan as it starves, so I disband it right after. 698 takes 555 at (17, -18). Raise 1 is all the store has; the capital has no rival within 22, so it waits.
+- **t337** The north is won out: the row's next clan is 7 turns off. Levy has stood at 11 since the pick though my people doubled, because the new clans go to other festivals: I need a second store where they live. I look at the lit tiles again.
+- **t337** No ground is free for a signpost now; the one at (5, 3) I check on the map.
+- **t337** A starving clan of nobody's lives on my signpost at (5, 3) now, so no daughter can go there: take the signpost down. 698 walks home with its six animals to eat and turn south, three turns.
+- **t338** 698 refills at home in two turns. 18 food: raise 3 more into it when it arrives, for the long way south-west to 119 at (9, -3).
+- **t341** Four turns to 119 with 27 food in the pack: march.
+- **t345** 119 won. 698's line still carries 9 against 6 here: on to 166 at (4, -2) and 526 at (5, -1), neighbours. At home 15 food: horsemen walk two days a turn and three clans live on the south-east shore, 10 steps off, so I see what two horsemen cost and reach.
+- **t346** The two horsemen: what does the tooltip say of the south-east shore? And the scout has eaten 2 a turn for 30 turns with nothing to search near by: its last use is to look over the sea-side path to (19, -4); the Move there shows it.
+- **t347** 17 turns by land round the bay: the tooltip said so and I ordered it too fast. Stop them; from (14, -7) they turn west after 698, two days a turn: 161 at (4, -6). 698 at (5, -1) is hungry on 526's home; it holds to win it.
+- **t348** 698 is five turns from home, two turns hungry: its people settle here with clan 526, won. The horsemen take 161, then 166. The store has only 9; one more turn of levy and I raise again.

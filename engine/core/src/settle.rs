@@ -271,6 +271,23 @@ pub fn worth(w: &World, tile: usize) -> f64 {
     site_value(w, 0, tile, CLAN.split_at / 2.0, &[0.0; N])
 }
 
+/// The tiles where a signpost of `civ` would draw a daughter as things stand: it may post there
+/// (`check_post`), the tile would feed her (`SETTLE.fed`), and she can walk there within `SETTLE.reach`
+/// from a home of the civ's clans. Nearest its capital or a settlement first, then the best fed.
+pub fn sites(w: &World, civ: u32) -> Vec<(usize, f64)> {
+    let homes: Vec<usize> = w.clans.values().filter(|k| k.civ == Some(civ)).map(|k| k.home).collect();
+    let mut sites: Vec<(usize, f64)> = cost_map(w, &homes, SETTLE.reach, |i| passable(w, i))
+        .into_keys()
+        .filter(|&t| w.tiles[t].claim.is_none() && check_post(w, civ, t).is_ok())
+        .map(|t| (t, worth(w, t)))
+        .filter(|&(_, v)| v > SETTLE.fed)
+        .collect();
+    let roots = roots(w, civ);
+    let near = |t: usize| roots.iter().map(|&r| steps(w, r, t)).min();
+    sites.sort_by(|a, b| near(a.0).cmp(&near(b.0)).then(b.1.total_cmp(&a.1)).then(a.0.cmp(&b.0)));
+    sites
+}
+
 /// Why a signpost on `tile` draws nobody, or `None` while it can draw a clan: a clan lives on the tile
 /// (`draw` skips it), a clan gathers it (a newcomer gets nothing from it), or its ground would feed a
 /// daughter under `SETTLE.fed`.

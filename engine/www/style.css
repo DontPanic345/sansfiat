@@ -101,7 +101,8 @@ button.link { background:none; border:0; padding:0 8px 0 0; color:var(--accent);
 button.link:hover { background:none; }
 
 /* the bottom panel: the selection's shape, across the map's width */
-#detail { flex:none; max-height:34%; overflow:auto; padding:6px 12px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:24px; align-content:start; border-top:1px solid var(--line); background:var(--panel); }
+/* One height whatever it says: a panel that grew and shrank with its rows moved the map under the pointer. */
+#detail { flex:none; height:34%; box-sizing:border-box; overflow:auto; padding:6px 12px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:24px; grid-template-rows:auto 1fr auto; border-top:1px solid var(--line); background:var(--panel); }
 #detail:empty { display:none; }
 #detail h2 { font-size:14px; margin:0 0 4px; display:flex; justify-content:space-between; align-items:center; }
 #detail p { margin:4px 0; }
@@ -116,7 +117,8 @@ button.link:hover { background:none; }
 #detail .list { margin:6px 0; }
 #detail .listrow { font-size:12px; }
 #detail .hint, #detail .refused { margin:4px 0; font-size:12px; }
-#detail .actions { margin-top:6px; display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center; padding-bottom:2px; }
+/* The button row stays in sight at the foot of the panel while what is above it scrolls. */
+#detail .actions { position:sticky; bottom:-6px; margin:6px -12px -6px; padding:6px 12px 8px; background:var(--panel); border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center; }
 #detail .actions > button, #detail .stepper > * { flex:none; }
 #detail .stepper { display:inline-flex; gap:4px 6px; align-items:center; }
 #detail .stepper input { width:64px; }
@@ -171,7 +173,7 @@ button.link:hover { background:none; }
   #bar.more-open .more-items { display:flex; }
   .more-items .menu .pop { right:auto; left:0; }
   #side { position:absolute; right:0; top:0; bottom:0; width:80vw; max-width:none; z-index:10; }
-  #detail { max-height:45%; display:block; }
+  #detail { height:45%; display:block; }
   #detail .actions button { padding:4px 8px; }
   #legend .items { grid-template-columns:repeat(2,auto); }
 }

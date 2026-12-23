@@ -549,10 +549,6 @@ pub fn levy(w: &mut World, mid: u32) {
         w.levied.insert(id, sum);
         paid_by.push((id, share < CIV.levy));
     }
-    let place = if settlement.is_some() { "a settlement's market" } else { "its market" };
-    if !paid_by.is_empty() {
-        w.note(civ, format!("collected its levy at {place}"));
-    }
     let name = w.civs[&civ].name.clone();
     let whose = if settlement.is_some() { format!("{name}'s settlement") } else { name };
     for (id, cut) in paid_by {

@@ -54,6 +54,7 @@ pub mod stage_fact;
 pub mod stage_spec;
 pub mod stage_test;
 pub mod stats;
+pub mod threat;
 pub mod towns;
 pub mod units;
 pub mod world;

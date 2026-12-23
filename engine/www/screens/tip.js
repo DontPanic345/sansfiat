@@ -48,10 +48,12 @@ export function makeTip(read) {
   function clanTip(i, id) {
     const { v } = read();
     const c = v.clans[id];
+    // Whose the clan is: a clan on a civ's land need not be that civ's.
+    const whose = c.civ == null ? 'no civ’s' : c.civ === v.player ? 'yours' : `${v.civs[c.civ]?.name ?? '?'}’s`;
     if (c.home !== i) return `Clan ${id}'s territory${clanRole(c, i).includes('route') ? ', on its festival route' : ''}`;
-    if (c.market == null) return `Clan ${id}'s home, no festival in reach`;
+    if (c.market == null) return `Clan ${id}'s home (${whose}), no festival in reach`;
     const here = c.routes.length === 0 || c.routes[0].path.length === 0;
-    return `Clan ${id}'s home, ${here ? `its festival ${c.market} is here` : `walks to festival ${c.market}`}`;
+    return `Clan ${id}'s home (${whose}), ${here ? `its festival ${c.market} is here` : `walks to festival ${c.market}`}`;
   }
 
   /** A worn tile's foods as shares, each with the cap it would have unworn. */

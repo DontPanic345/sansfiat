@@ -90,6 +90,9 @@ pub struct World {
     /// turn to the next is an alert once (`flag_alerts`).
     #[serde(skip)]
     pub candidates: Vec<(EventKind, u32)>,
+    /// The last turn the led civ's capital was threatened (`threat::warn`): derived, not saved.
+    #[serde(skip)]
+    pub threatened: Option<u32>,
     /// The tiles contested last turn (`units::fight`), so a fight that goes on is a `Skirmish` once.
     #[serde(default)]
     pub contested: Vec<usize>,
@@ -233,6 +236,7 @@ impl World {
             centres_seen: Vec::new(),
             notes: BTreeMap::new(),
             candidates: Vec::new(),
+            threatened: None,
             contested: Vec::new(),
             orders: BTreeMap::new(),
             picked: None,
@@ -352,6 +356,7 @@ impl World {
             (step.run)(self);
         }
         self.sweep_notes();
+        crate::threat::warn(self);
         self.flag_alerts(from);
         crate::ledger::close(self);
         self.turn += 1;
@@ -377,7 +382,7 @@ impl World {
     }
 
     /// The alert key of an event this turn: its kind and subject, when it is trouble the led civ must
-    /// hear of: its own losses, hunger, cut lines and fights, and a clan on its land that a rival wins.
+    /// hear of: its own losses, hunger, cut lines, fights and a threat to its capital, and a clan on its land that a rival wins.
     /// What the led civ gains, and what rivals do to each other, is no alert. `None` when watching.
     fn alert_key(&self, e: &Event) -> Option<(EventKind, u32)> {
         let me = self.player?;
@@ -396,6 +401,7 @@ impl World {
             | EventKind::ClaimTaken
             | EventKind::SettlementTaken
             | EventKind::ArmySurrendered
+            | EventKind::CapitalThreatened
             | EventKind::CapitalFell => e.civ == Some(me),
             EventKind::Skirmish => e.civ == Some(me) || e.other == Some(me),
             EventKind::ClanJoined => e.civ.is_some_and(|c| c != me) && self.on_my_land(me, e),

@@ -1,7 +1,7 @@
 // The land's panels: a festival's and a bare tile's shape (spec items 16, Festival and Tile). `panels.js`
 // reads these through `describe`.
 
-import { civName, civOrder, f2, hex, raiseOption, reasonsOf, tileKind } from './panels.js';
+import { civName, civOrder, f2, hex, raiseOption, reasonsOf, scoutOption, tileKind } from './panels.js';
 import { storeRows } from './panels-store.js';
 
 /** A festival's panel (spec item 16, Festival): its age, traders and activity, its prices in the tooltip, the
@@ -39,7 +39,7 @@ function raiseAt(ctx, s) {
     stepper: {
       options: [
         ...['warriors', 'horsemen'].map((fighter) => raiseOption(ctx, fighter, order({ kind: 'camp', fighter }))),
-        { label: 'a scout', cap: 10, make: order({ kind: 'scout' }) },
+        scoutOption(ctx, order({ kind: 'scout' })),
       ],
     },
   };

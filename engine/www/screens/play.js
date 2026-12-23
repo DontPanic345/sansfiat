@@ -90,6 +90,8 @@ export function init() {
     view,
   );
   new ResizeObserver(() => view.resize()).observe($('mapbox'));
+  // Open, the legend covers half the map of a laptop: it opens by itself on a wide window alone.
+  $('legend').open = matchMedia('(min-width: 1400px)').matches;
   $('legenditems').innerHTML = legendHtml(false);
   $('load').onchange = loadFile;
   $('zin').onclick = () => view.zoomBy(1.4);
@@ -523,7 +525,7 @@ function onFeed(item) {
 }
 
 /** What the armed clicks and the right-click need of this screen (orders.js). */
-const host = () => ({ view, v, order, panelDraw, check: (action) => sim.check(JSON.stringify(action)) });
+const host = () => ({ view, v, order, panelDraw, sites: () => JSON.parse(sim.sites()), check: (action) => sim.check(JSON.stringify(action)) });
 
 /** The bottom panel: what is selected, drawn by panel.js from the shape panels.js gives. */
 function panelDraw() {

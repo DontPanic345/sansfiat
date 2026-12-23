@@ -435,7 +435,6 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
     }
     exchange::apply_units(w, mid, &units, &c.after[ids.len()..rows]);
     if let (Some(civ), true) = (civ, posted > 0.0) {
-        w.note(civ, "posted its spare food to its market".to_string());
         let back = c.after[rows];
         let capital = w.civs[&civ].capital;
         ledger::with(w, civ, capital, ledger::Cause::Market, |a| crate::market::add(&mut a.store, &back));

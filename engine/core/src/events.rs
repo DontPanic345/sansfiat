@@ -60,6 +60,7 @@ pub enum EventKind {
     GameOver,
     SettlementFounded,
     SettlementTaken,
+    CapitalThreatened,
 }
 
 /// What brought a clan to a civ (`ClanJoined`, `ClanLeft`).
@@ -95,6 +96,8 @@ impl By {
 /// An `ArmySurrendered` is the army's civ (`civ`), the rival it joins (`other`), the army (`unit`), the
 /// clan it joined (`clan`) and the people (`amount`); a `CapitalFell` is the fallen civ and its taker;
 /// a `GameOver` is the winner (`civ`) and, for a fall, the civ that took the led civ's capital (`other`).
+/// A `CapitalThreatened` is the led civ, the rival (`other`), its nearest army (`unit`), that army's turns from the
+/// capital (`cost`) and the people of the rival's armies as near (`amount`).
 /// A `WarriorsStarved`'s `amount` is the people the army has left.
 /// `alert` marks the events the led civ must hear of as they start (`flag_alerts`); the page and
 /// the CLI read it from the JSON as they read the rest.
@@ -258,6 +261,7 @@ impl Event {
                 self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str()),
                 self.civ_name(w)
             ),
+            EventKind::CapitalThreatened => self.threat_words(w, &at),
             EventKind::GameOver => game_over(w),
             EventKind::PregameEnded => match &w.end {
                 Some(e) => {
@@ -293,6 +297,18 @@ impl Event {
     /// Whether this is the starving of an army's last warriors, which leaves no army.
     pub fn last_starved(&self) -> bool {
         self.kind == EventKind::WarriorsStarved && self.amount == Some(0.0)
+    }
+
+    /// A `CapitalThreatened` in words: who, how strong, how near, and what holds the capital.
+    fn threat_words(&self, w: &World, at: &str) -> String {
+        let by = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());
+        let turns = self.cost.unwrap_or(0.0) as u32;
+        format!(
+            "{by} can bring {:.1} people onto {}'s capital, more than hold it: its army at {at} is {turns} turn{} off",
+            self.amount.unwrap_or(0.0),
+            self.civ_name(w),
+            if turns == 1 { "" } else { "s" }
+        )
     }
 
     /// The name of the event's civ; civs never go away.

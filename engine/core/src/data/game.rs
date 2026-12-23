@@ -182,3 +182,13 @@ pub struct ReachRules {
 }
 
 pub const REACH: ReachRules = ReachRules { guard: 4.0 };
+
+pub struct ThreatRules {
+    /// Turns: a rival army this near the led civ's capital, or nearer, threatens it.
+    pub turns: u32,
+    /// Turns without a threat before the next one is news.
+    pub quiet: u32,
+}
+
+/// Two turns is a raise at the capital, or an army called back from the edge of its ring.
+pub const THREAT: ThreatRules = ThreatRules { turns: 2, quiet: 5 };

@@ -2,11 +2,13 @@
 // map. The shape comes from panels.js; this file only lays it out and wires its buttons. Shape:
 //
 //   { key, name, swatch?, doing, numbers: [{label, value, tip?}], list?: [{label, rows: [{select | centre, label, text?}], empty?}],
-//     reasons: [{turn, text}], buttons: [...], hint? }
+//     next?: [{label, value, tip?}], reasons: [{turn, text}], buttons: [...], hint? }
+//
+// `next` is what there is to do and to fear: numbers drawn over the reasons, at the top of the second column.
 //
 // A button is one of: {label, action} (sent through `order`, greyed with the engine's reason when refused),
 // {label, arm} (arms a map click), {label, paint} (P or U's mode), {label, stepper: {options: [{label, make(n),
-// cap, preview?(n)}]}} (opens a count in the row, with Go, Cancel and beside them the refusal or the preview). A button the kind can't take is left out of the shape.
+// cap, min?, start?, preview?(n), comes?(n), short?(max)}]}} (opens a count in the row, with Go, Cancel and beside them the refusal or the preview). A button the kind can't take is left out of the shape.
 //
 // A list row selects its `select`, or centres the map on its tile `centre`. `hooks`: {check(action) -> reason or '',
 // run(action), arm(kind), armed, paint(mode), painting, select(sel), centre(tile), pick({store, name})}.
@@ -47,7 +49,8 @@ let stepping = null;
 function most(hooks, option) {
   let n = 0;
   let why = '';
-  for (let k = 1; k <= option.cap; k++) {
+  const cap = Math.min(option.cap, option.comes?.(option.cap) || option.cap);
+  for (let k = 1; k <= cap; k++) {
     why = hooks.check(JSON.stringify(option.make(k)));
     if (why) break;
     n = k;
@@ -70,25 +73,24 @@ export function render(slot, shape, hooks) {
       TAG('button', { type: 'button', class: 'close', 'data-role': 'panel-close', 'aria-label': 'Close details', text: '×', onclick: () => hooks.select(null) }),
     ),
   );
-  // Two columns at laptop and wide: what it is (doing, numbers, lists) and why (reasons, hint, refusals).
+  // Two columns at laptop and wide: what it is (doing, numbers, lists) and why (what next, reasons, hint, refusals).
   const info = TAG('div', { class: 'info' });
   const aside = TAG('div', { class: 'aside' });
   slot.append(info, aside);
   if (shape.doing) info.append(TAG('p', { class: 'doing', 'data-role': 'doing', text: shape.doing }));
-  if (shape.numbers?.length) {
-    info.append(
-      TAG(
-        'div',
-        { class: 'numbers' },
-        shape.numbers.map((n) => {
-          const label = [TAG('span', { class: 'dim', text: n.label }), ' ', TAG('b', { text: String(n.value) })];
-          // A row that picks (a store's ware): a button, its state marked.
-          if (!n.pick) return TAG('span', { class: n.grey ? 'num grey' : 'num', 'data-role': 'number', 'data-label': n.label, title: n.tip || null }, ...label);
-          return TAG('button', { type: 'button', class: `num pick${n.picked ? ' picked' : ''}`, 'data-role': 'number', 'data-label': n.label, title: n.tip || null, 'aria-pressed': String(!!n.picked), onclick: () => hooks.pick(n.pick) }, ...label);
-        }),
-      ),
+  const numbers = (rows) =>
+    TAG(
+      'div',
+      { class: 'numbers' },
+      rows.map((n) => {
+        const label = [TAG('span', { class: 'dim', text: n.label }), ' ', TAG('b', { text: String(n.value) })];
+        // A row that picks (a store's ware): a button, its state marked.
+        if (!n.pick) return TAG('span', { class: n.grey ? 'num grey' : 'num', 'data-role': 'number', 'data-label': n.label, title: n.tip || null }, ...label);
+        return TAG('button', { type: 'button', class: `num pick${n.picked ? ' picked' : ''}`, 'data-role': 'number', 'data-label': n.label, title: n.tip || null, 'aria-pressed': String(!!n.picked), onclick: () => hooks.pick(n.pick) }, ...label);
+      }),
     );
-  }
+  if (shape.numbers?.length) info.append(numbers(shape.numbers));
+  if (shape.next?.length) aside.append(numbers(shape.next));
   for (const list of [].concat(shape.list ?? [])) {
     if (!list.rows.length && !list.empty) continue;
     const rows = list.rows.length
@@ -157,7 +159,7 @@ function stepper(shape, b, hooks, refused) {
       disabled: !ok,
       title: why || null,
       onclick: () => {
-        stepping = { key: shape.key, label: b.label, option: 0, n: 1 };
+        stepping = { key: shape.key, label: b.label, option: 0, n: b.stepper.options[0].start ?? 1 };
         hooks.redraw();
       },
     });
@@ -165,20 +167,22 @@ function stepper(shape, b, hooks, refused) {
   const opts = b.stepper.options;
   const option = opts[stepping.option] ?? opts[0];
   const { max } = most(hooks, option);
-  const n0 = Math.min(Math.max(1, stepping.n), Math.max(1, max));
+  const min = option.min ?? 1;
+  const n0 = Math.min(Math.max(min, stepping.n), Math.max(1, max));
   const go = TAG('button', { type: 'button', 'data-role': 'go', text: 'Go' });
   const note = TAG('span', { class: 'dim', 'data-role': 'note' });
-  const count = TAG('input', { type: 'number', 'data-role': 'count', min: 1, max: Math.max(1, max), value: n0, 'aria-label': `How many, for ${b.label}` });
+  const count = TAG('input', { type: 'number', 'data-role': 'count', min, max: Math.max(1, max), value: n0, 'aria-label': `How many, for ${b.label}` });
   // The count's order, or the engine's reason it is refused (greyed Go, and the reason beside it).
   const order = () => {
     const n = Math.floor(Number(count.value));
-    if (!(n >= 1 && n <= option.cap)) return { n, action: null, why: 'choose a count from 1' };
+    if (!(n >= min && n <= option.cap)) return { n, action: null, why: `choose a count from ${min} to ${option.cap}` };
+    if (n > max && max > 0 && option.comes && option.comes(n) < n) return { n, action: null, why: option.short(max) };
     const action = option.make(n);
     return { n, action, why: hooks.check(JSON.stringify(action)) };
   };
   const sync = () => {
     const { n, why } = order();
-    stepping.n = n >= 1 ? n : 1;
+    stepping.n = n >= min ? n : min;
     go.disabled = why !== '';
     go.title = why;
     note.textContent = why ? ` ${why}` : ` ${option.preview?.(n) ?? ''}`;
