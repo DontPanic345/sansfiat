@@ -60,6 +60,9 @@ pub enum Order {
     /// Set the camp's auto-forage and auto-supply.
     /// `{"type":"switches","unit":12,"forage":true,"supply":false}`
     Switches { unit: u32, forage: bool, supply: bool },
+    /// Put pack animals on the army's line, taken from the store it ends at, or send them back there as
+    /// food (`pack::load`). `{"type":"pack","unit":12,"on":true}`
+    Pack { unit: u32, on: bool },
     /// This turn's end: put the labour left on the line. `{"type":"resupply","unit":12}`
     Resupply { unit: u32 },
     /// This turn's end: forage the tile on the labour left. `{"type":"forage","unit":12}`
@@ -90,6 +93,7 @@ impl Order {
             Order::Move { .. } => "move",
             Order::Zone { .. } => "zone",
             Order::Switches { .. } => "switches",
+            Order::Pack { .. } => "pack",
             Order::Resupply { .. } => "resupply",
             Order::Forage { .. } => "forage",
             Order::Pillage { .. } => "pillage",
@@ -134,6 +138,12 @@ impl World {
                 units::zone_ok(self, u, tiles).map(|_| ())
             }
             Order::Switches { unit, .. } | Order::Resupply { unit } => army_feeds(self, civ, *unit).map(|_| ()),
+            Order::Pack { unit, .. } => {
+                if !self.config.pack {
+                    return Err("animals carry nothing in this game".to_string());
+                }
+                unit_of(self, civ, *unit, UnitKind::Camp).map(|_| ())
+            }
             Order::Forage { unit } => check_take(self, army_feeds(self, civ, *unit)?, false),
             Order::Pillage { unit } => check_take(self, army_feeds(self, civ, *unit)?, true),
             Order::Route { unit, from, to } => {
@@ -210,6 +220,10 @@ fn apply(w: &mut World, civ: u32, order: Order) {
                 units::UnitState::Scout(_) => {}
             }
         }
+        Order::Pack { unit, on } => {
+            let u = w.units.get_mut(&unit).expect("checked: a unit");
+            u.camp_mut().expect("checked: an army").packs = on;
+        }
         Order::Resupply { unit } => once(w, unit, Once::Resupply),
         Order::Forage { unit } => once(w, unit, Once::Forage),
         Order::Pillage { unit } => once(w, unit, Once::Pillage),
@@ -241,7 +255,8 @@ fn once(w: &mut World, unit: u32, which: Once) {
 
 /// Checks `Raise`: the army is on, `n` is at least one, the store it draws on (`units::raise_store`:
 /// army `into`'s, the one on `at`, else the capital) has a clan at its market able to give a person
-/// and can fill the packs of those that do. A camp's `into` (if any) is the civ's army with its line
+/// and can fill the packs of those that do (horsemen come from
+/// its herding clans, `units::riders`). A camp's `into` (if any) is the civ's army with its line
 /// not cut, and archers need forest.
 fn check_raise(
     w: &World,
@@ -272,7 +287,7 @@ fn check_raise(
         }
     }
     let store = units::raise_store(w, civ, into, at)?;
-    units::can_raise(w, civ, n, store).map(|_| ())
+    units::can_raise_fighter(w, civ, n, fighter, store).map(|_| ())
 }
 
 /// Checks `Disband`: at least one warrior.

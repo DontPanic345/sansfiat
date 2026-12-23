@@ -3,7 +3,7 @@
 
 use serde::{Deserialize, Deserializer, Serialize};
 
-use crate::data::{GOODS, N, OBSIDIAN, SALT};
+use crate::data::{Fighter, ANIMALS, GOODS, N, OBSIDIAN, SALT};
 use crate::lots::Lots;
 use crate::stage::Stage;
 use crate::units;
@@ -123,6 +123,16 @@ pub struct ArmySpec {
     pub people: f64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pack: Option<f64>,
+    /// Its pack animals (`Actor.beasts`).
+    #[serde(default)]
+    pub beasts: f64,
+    /// Whether it takes them from its store, as `Order::Pack` sets it.
+    #[serde(default)]
+    pub packs: bool,
+    /// What its people are (warriors by default). Horsemen are an army of their own beside the civ's
+    /// walkers (`Stage::army_of`), and take no mount from a clan.
+    #[serde(default)]
+    pub fighter: Fighter,
 }
 
 /// A worn trail on `at` when the stage is built: its traffic set to `walks` people-walks, and a trail
@@ -145,7 +155,7 @@ pub struct ScoutSpec {
     pub dest: Option<TileRef>,
 }
 
-/// A civ's store set to `food` grain when the stage is built (its other goods are dropped), with `salt` and
+/// A civ's store set to `food` grain and `animals` when the stage is built (its other goods are dropped), with `salt` and
 /// `obsidian` (each dug at the stage's first source of it, so its lots have a source). With `every_turn`, the
 /// stage's hand keeps it at `food` before every turn: the runner reads that, not `from_spec`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -159,6 +169,8 @@ pub struct StoreSpec {
     pub salt: f64,
     #[serde(default)]
     pub obsidian: f64,
+    #[serde(default)]
+    pub animals: f64,
 }
 
 /// A stage's data form: one JSON object builds the same stage in the CLI, the tests and the page.
@@ -328,7 +340,10 @@ impl Stage {
         for a in &spec.armies {
             let civ = *ids.get(a.civ).ok_or(format!("armies: there is no civ {}", a.civ))?;
             let tile = stage.tile(&a.at)?;
-            let id = stage.army(civ, tile, a.people);
+            let id = stage.army_of(civ, tile, a.people, a.fighter);
+            let u = stage.world.units.get_mut(&id).expect("the army");
+            u.actor.beasts = a.beasts;
+            u.camp_mut().expect("an army").packs = a.packs;
             if let Some(pack) = a.pack {
                 let u = stage.world.units.get_mut(&id).expect("the army");
                 u.actor.store = [0.0; N];
@@ -354,6 +369,7 @@ impl Stage {
             let c = stage.world.civs.get_mut(&civ).expect("the civ");
             c.actor.store = [0.0; N];
             c.actor.store[1] = st.food;
+            c.actor.store[ANIMALS] = st.animals;
             c.actor.lots = Lots::default();
             for (g, amount) in [(SALT, st.salt), (OBSIDIAN, st.obsidian)] {
                 let source = stage.world.tiles.iter().position(|t| t.source == Some(g));

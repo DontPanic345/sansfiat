@@ -30,6 +30,7 @@ pub(crate) struct Total {
     pub(crate) health: TotalHealth,
     pub(crate) fields_vs_control: TotalFields,
     pub(crate) herds_vs_control: crate::sweep_herds::TotalHerds,
+    pub(crate) packs_vs_control: crate::sweep_packs::TotalPacks,
     pub(crate) towns_vs_control: TotalTowns,
     pub(crate) settle_vs_control: crate::sweep_settle::TotalSettle,
     pub(crate) settling: crate::sweep_settling::TotalSettling,

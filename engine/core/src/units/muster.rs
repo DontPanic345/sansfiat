@@ -5,6 +5,7 @@
 //! `units` step, and re-exports these, so callers name them as before.
 
 use super::camp::CampState;
+use super::mounts::{dismount, horsemen, riders};
 use super::scout::ScoutState;
 use super::{name_of, pack_cap, Unit, UnitKind, UnitState, EPS};
 use crate::actors::Actor;
@@ -19,7 +20,7 @@ impl Unit {
     /// Takes `k` people (at most all) from the unit, an army's from every kind in proportion. Returns
     /// what came off each kind (a scout's as warriors). Every loss of an army's people
     /// goes through here or `take_kind`, so its stack sums to its people.
-    pub fn take_people(&mut self, k: f64) -> [f64; 2] {
+    pub fn take_people(&mut self, k: f64) -> [f64; Fighter::ALL.len()] {
         let people = self.actor.people;
         let k = k.clamp(0.0, people);
         let out = match &mut self.state {
@@ -30,7 +31,11 @@ impl Unit {
                 }
                 out
             }
-            _ => [k, 0.0],
+            _ => {
+                let mut scouts = [0.0; Fighter::ALL.len()];
+                scouts[Fighter::Warriors.index()] = k;
+                scouts
+            }
         };
         self.actor.people = (people - k).max(0.0);
         out
@@ -95,13 +100,36 @@ pub fn can_raise(w: &World, civ: u32, n: u32, store: usize) -> Result<Vec<u32>, 
             "no clan at that settlement's market has a person to spare".to_string()
         });
     }
-    if settle::store(w, civ, store).map_or(0.0, |s| total(&s.store)) + EPS < pack_cap(from.len() as f64) {
-        return Err(if capital {
-            "the store can't fill their packs".to_string()
-        } else {
-            "that settlement's store can't fill their packs".to_string()
-        });
+    filled(w, civ, pack_cap(from.len() as f64), store)?;
+    Ok(from)
+}
+
+/// `Ok` where `civ`'s store on `store` holds `need` food, the packs of those raised there.
+fn filled(w: &World, civ: u32, need: f64, store: usize) -> Result<(), String> {
+    if settle::store(w, civ, store).map_or(0.0, |s| total(&s.store)) + EPS >= need {
+        return Ok(());
     }
+    let capital = settle::seat(w, civ, store).is_some_and(|s| s.settlement.is_none());
+    Err(if capital {
+        "the store can't fill their packs".to_string()
+    } else {
+        "that settlement's store can't fill their packs".to_string()
+    })
+}
+
+/// The food the packs of `k` people of `fighter` take.
+fn packs(fighter: Fighter, k: f64) -> f64 {
+    pack_cap(k * fighter.rules().eats)
+}
+
+/// The clans up to `n` of `fighter` would come from at `civ`'s store on `store`: a horseman from a clan
+/// that can mount him (`mounts::riders`), anyone else as `can_raise`. `Err` says what is short.
+pub fn can_raise_fighter(w: &World, civ: u32, n: u32, fighter: Fighter, store: usize) -> Result<Vec<u32>, String> {
+    if fighter != Fighter::Horsemen {
+        return can_raise(w, civ, n, store);
+    }
+    let from = riders(w, civ, n, store)?;
+    filled(w, civ, packs(fighter, from.len() as f64), store)?;
     Ok(from)
 }
 
@@ -133,7 +161,7 @@ fn join(w: &mut World, civ: u32, k: f64, pack: Basket, fighter: Fighter, into: O
                 actor,
                 banked: 0.0,
                 hungry: 0,
-                state: UnitState::Camp(CampState::new(capital, [0.0; 2])),
+                state: UnitState::Camp(CampState::new(capital, [0.0; Fighter::ALL.len()])),
                 traded: None,
                 stall: None,
             };
@@ -168,7 +196,7 @@ pub(crate) fn make_camp(w: &mut World, civ: u32) -> u32 {
         actor: Actor::new(capital, 0.0),
         banked: 0.0,
         hungry: 0,
-        state: UnitState::Camp(CampState::new(capital, [0.0; 2])),
+        state: UnitState::Camp(CampState::new(capital, [0.0; Fighter::ALL.len()])),
         traded: None,
         stall: None,
     };
@@ -256,8 +284,10 @@ pub fn nearest_clan(w: &World, tile: usize) -> Option<u32> {
 /// fall: the people are the clan's again.
 pub fn give_up(w: &mut World, id: u32, clan: u32) {
     let Some(u) = w.units.remove(&id) else { return };
+    dismount(w, clan, horsemen(&u));
     if let Some(k) = w.clans.get_mut(&clan) {
         k.people += u.people;
+        k.actor.store[ANIMALS] += u.beasts;
         if w.config.exchange {
             let held = k.store;
             k.actor.lots.arrive(&held, &u.store, &u.lots);
@@ -290,8 +320,8 @@ pub fn surrender(w: &mut World, id: u32, by: u32) -> bool {
 }
 
 /// Raises up to `n` of `fighter` for `civ`, into army `into` or a new one at its store on `at` (the
-/// capital with none): one person from each of the `n` biggest clans able to give that go to the
-/// store's market, each with its share of the pack from that store. An army is added to from the
+/// capital with none): one person from each of the `n` clans `can_raise_fighter` names, each with his
+/// share of the pack from that store, and a horseman with his mount from that clan's herd. An army is added to from the
 /// store its line ends at. Archers make their bows on the army they join or make: it marches nothing
 /// the turn they are raised (`CampState.bows`). Returns how many.
 pub fn raise(
@@ -303,14 +333,20 @@ pub fn raise(
     at: Option<usize>,
 ) -> Result<u32, String> {
     let store = raise_store(w, civ, into, at)?;
-    let from = can_raise(w, civ, n, store)?;
+    let from = can_raise_fighter(w, civ, n, fighter, store)?;
     let k = from.len() as f64;
     let name = name_of(w, civ);
     for id in &from {
-        w.clans.get_mut(id).unwrap().people -= 1.0;
-        w.note(*id, format!("gave a person to {name}'s warriors"));
+        let clan = w.clans.get_mut(id).unwrap();
+        clan.people -= 1.0;
+        if fighter == Fighter::Horsemen {
+            clan.actor.store[ANIMALS] -= PACK.mount;
+            w.note(*id, format!("gave a person and an animal to {name}'s horsemen"));
+        } else {
+            w.note(*id, format!("gave a person to {name}'s warriors"));
+        }
     }
-    let pack = settle::store_mut(w, civ, store).map(|s| take(&mut s.store, pack_cap(k))).unwrap_or_default();
+    let pack = settle::store_mut(w, civ, store).map(|s| take(&mut s.store, packs(fighter, k))).unwrap_or_default();
     let id = join(w, civ, k, pack, fighter, into, store);
     arm(w, civ, store, id, k, fighter == Fighter::Warriors);
     if fighter == Fighter::Archers {
@@ -318,6 +354,10 @@ pub fn raise(
         let tile = w.units[&id].home;
         w.emit(Event::new(EventKind::ArchersRaised, tile).civ(civ).unit(id));
         w.note(id, format!("{k:.0} archers raised: its bows take this turn's labour"));
+    }
+    if fighter == Fighter::Horsemen {
+        let tile = w.units[&id].home;
+        w.emit(Event::new(EventKind::HorsemenRaised, tile).civ(civ).unit(id));
     }
     Ok(from.len() as u32)
 }
@@ -371,8 +411,12 @@ pub fn disband_kind(w: &mut World, id: u32, n: Option<u32>, fighter: Option<Figh
         share[g] = pack[g] * k / people;
         pack[g] -= share[g];
     }
+    // Those who leave take their share of the animals, and the riders among them their mounts.
+    let mounted = horsemen(&w.units[&id]);
+    let beasts = w.units[&id].beasts * k / people;
     {
         let u = w.units.get_mut(&id).unwrap();
+        u.actor.beasts -= beasts;
         match fighter {
             Some(f) => {
                 u.take_kind(f, k);
@@ -382,9 +426,14 @@ pub fn disband_kind(w: &mut World, id: u32, n: Option<u32>, fighter: Option<Figh
             }
         }
     }
+    let dismounted = mounted - horsemen(&w.units[&id]);
     let clan = home_clan(w, civ);
+    if let Some(clan) = clan {
+        dismount(w, clan, dismounted);
+    }
     if let Some(c) = clan.and_then(|id| w.clans.get_mut(&id)) {
         c.people += k;
+        c.actor.store[ANIMALS] += beasts;
         if w.config.exchange {
             let (held, lots) = (c.store, w.units[&id].lots.clone());
             c.actor.lots.arrive(&held, &share, &lots);
@@ -400,10 +449,19 @@ pub fn disband_kind(w: &mut World, id: u32, n: Option<u32>, fighter: Option<Figh
     let kind = if starved { EventKind::WarriorsStarved } else { EventKind::WarriorsDisbanded };
     w.emit(Event::new(kind, tile).civ(civ).unit(id).clan(clan));
     let home = clan.map_or_else(|| "they are lost".to_string(), |c| format!("they rejoin clan {c}"));
-    let text = if starved {
-        format!("lost {k:.0} warrior(s) to hunger; {home}")
+    let who = match fighter {
+        Some(f) => f.rules().name,
+        None => "warrior(s)",
+    };
+    let mounts = if fighter.is_none() && dismounted > EPS {
+        format!(", {dismounted:.1} of them horsemen with their mounts")
     } else {
-        format!("sent {k:.0} warrior(s) back; {home}")
+        String::new()
+    };
+    let text = if starved {
+        format!("lost {k:.0} {who}{mounts} to hunger; {home}")
+    } else {
+        format!("sent {k:.0} {who}{mounts} back; {home}")
     };
     w.note(id, text);
 }

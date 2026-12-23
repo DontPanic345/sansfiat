@@ -14,10 +14,13 @@
 
 mod ai;
 mod ai_clans;
+mod ai_land;
+mod ai_riders;
 mod camp;
 pub mod fight;
 mod forage;
 pub(crate) mod line;
+mod mounts;
 mod muster;
 mod paths;
 mod scout;
@@ -34,21 +37,24 @@ use crate::data::*;
 use crate::exchange::{Stall, UnitTrade};
 use crate::world::World;
 
-pub use ai::{ai, claim_plan, outweighs, plan, post, signpost_plan, signpost_sites, Decision, Give};
+pub use ai::{ai, outweighs, plan, post, Decision, Give};
+pub use ai_land::{claim_plan, signpost_plan, signpost_sites};
 pub use camp::{zone_cap, CampState};
 pub(crate) use camp::{zone_of, zone_ok};
 pub use line::{
-    cut_at, cut_by_rival, cut_off, line, line_from, past_reach, path_between, ring, ring_capital, route, store_choice,
-    store_line, store_of, turns,
+    cut_at, cut_by_rival, cut_off, line, line_from, past_reach, path_between, ring, ring_capital, ring_of, route,
+    store_choice, store_line, store_of, turns,
 };
 pub use scout::{doing_text, pack_turns, shut, store_walk, Doing, ScoutState};
 pub use search::{route_plan, search_view, Plan, SearchView};
 
 use camp::{camp_march, camp_turn, hold};
 use forage::room;
+pub(crate) use mounts::foot_army;
+pub use mounts::riders;
 pub(crate) use muster::make_camp;
 pub use muster::{
-    can_raise, disband, disband_kind, give_up, givers, givers_at, nearest_clan, raise, raise_scout,
+    can_raise, can_raise_fighter, disband, disband_kind, give_up, givers, givers_at, nearest_clan, raise, raise_scout,
     raise_scout_at_founding, raise_store, surrender,
 };
 use scout::scout_turn;
@@ -173,13 +179,15 @@ struct UnitFlat {
     #[serde(default)]
     built: bool,
     #[serde(default)]
-    stack: [f64; 2],
+    stack: [f64; Fighter::ALL.len()],
     #[serde(default)]
     still: u32,
     #[serde(default)]
     bows: bool,
     #[serde(default)]
     armed: f64,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    packs: bool,
     #[serde(default)]
     homing: bool,
     #[serde(default)]
@@ -229,6 +237,7 @@ impl From<Unit> for UnitFlat {
             still: camp.still,
             bows: camp.bows,
             armed: camp.armed,
+            packs: camp.packs,
             homing: scout.homing,
             back: scout.back,
             traded: u.traded,
@@ -259,6 +268,7 @@ impl From<UnitFlat> for Unit {
                 still: f.still,
                 bows: f.bows,
                 armed: f.armed,
+                packs: f.packs,
                 supply_store: None,
             }),
             UnitKind::Scout => UnitState::Scout(ScoutState {
@@ -302,10 +312,11 @@ fn scout_camp_fields() -> CampState {
         guard: Vec::new(),
         full: false,
         cut_by: None,
-        stack: [0.0; 2],
+        stack: [0.0; Fighter::ALL.len()],
         still: 0,
         bows: false,
         armed: 0.0,
+        packs: false,
         supply_store: None,
     }
 }
@@ -378,6 +389,33 @@ impl Unit {
     }
 }
 
+impl Unit {
+    /// The food its people eat a turn: an army's by kind (`FighterRules.eats`), a scout's one each.
+    pub fn eats(&self) -> f64 {
+        let more = self
+            .camp()
+            .map_or(0.0, |c| Fighter::ALL.iter().map(|f| c.stack[f.index()] * (f.rules().eats - 1.0)).sum::<f64>());
+        (self.people + more) * UNIT.food
+    }
+
+    /// Days it walks for a day's labour: the slowest of the kinds it has, since it marches together.
+    pub fn march(&self) -> f64 {
+        let slowest = self.camp().and_then(|c| {
+            Fighter::ALL.iter().filter(|f| c.stack[f.index()] > EPS).map(|f| f.rules().march).min_by(f64::total_cmp)
+        });
+        slowest.unwrap_or(1.0)
+    }
+
+    /// How much longer its food's walk is than a bare warrior's, a share: the food a person eats over
+    /// what they carry, against a bare warrior's. Under 1 with animals to lead. `ring_of` reads it.
+    pub fn stretch(&self) -> f64 {
+        if self.people <= EPS {
+            return 1.0;
+        }
+        self.eats() / (self.people * UNIT.food) * (Carrier::Warrior.base().load / self.carry(Carrier::Warrior).load)
+    }
+}
+
 pub(crate) const EPS: f64 = 1e-9;
 
 /// `civ`'s first army by id, if it has one.
@@ -399,8 +437,8 @@ pub fn pack_cap(people: f64) -> f64 {
 /// of its eating.
 pub fn cap_of(u: &Unit) -> f64 {
     match u.kind() {
-        UnitKind::Camp => u.people * u.carry(Carrier::Warrior).pack * UNIT.food,
-        UnitKind::Scout => u.people * u.carry(Carrier::Scout).pack * UNIT.food,
+        UnitKind::Camp => u.eats() * u.carry(Carrier::Warrior).pack,
+        UnitKind::Scout => u.eats() * u.carry(Carrier::Scout).pack,
     }
 }
 

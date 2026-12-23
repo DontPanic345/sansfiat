@@ -91,7 +91,7 @@ fn camp_reach(mut s: Stage) -> Reach {
             continue;
         }
         let Some((path, c)) = units::path_between(w, cap, i) else { continue };
-        *hist.entry(units::turns(w, &path, cap, 0.0)).or_insert(0usize) += 1;
+        *hist.entry(units::turns(w, &path, cap, 0.0, 1.0)).or_insert(0usize) += 1;
         tiles.push(i);
         cost += c / DAY;
         if let Some((_, carried)) = units::line_from(w, id, i) {

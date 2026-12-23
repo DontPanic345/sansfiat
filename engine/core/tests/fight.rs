@@ -13,7 +13,7 @@ use engine::units::fight::{self, Part};
 use engine::units::{self, UnitKind};
 use engine::{civs, EventKind, Order, World};
 
-/// Puts `civ`'s first army on `tile` with a stack of `stack` (warriors, archers), undeployed, its pack
+/// Puts `civ`'s first army on `tile` with a stack of `stack` (warriors, archers), no horsemen, undeployed, its pack
 /// full. Returns its id.
 fn army(w: &mut World, civ: u32, tile: usize, stack: [f64; 2]) -> u32 {
     let id = put_camp(w, civ, tile);
@@ -21,7 +21,7 @@ fn army(w: &mut World, civ: u32, tile: usize, stack: [f64; 2]) -> u32 {
     u.actor.people = stack[0] + stack[1];
     u.actor.store = [0.0, 50.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
     let c = u.camp_mut().unwrap();
-    c.stack = stack;
+    c.stack = [stack[0], stack[1], 0.0];
     c.guard = vec![1.0];
     c.dest = None;
     id
@@ -79,17 +79,17 @@ fn the_stack_sums_to_people_through_raise_join_disband_hunger_and_a_fight() {
         Order::Raise { n: 2, kind: UnitKind::Camp, fighter: Fighter::Warriors, into: Some(first), at: None },
     ))
     .unwrap();
-    assert_eq!(w.units[&first].camp().unwrap().stack, [w.units[&first].people, 0.0]);
+    assert_eq!(w.units[&first].camp().unwrap().stack, [w.units[&first].people, 0.0, 0.0]);
     assert!(w.units[&first].people > 3.0, "joined");
     sums(&w);
     // A mixed stack, then disbanding by kind and in proportion.
     {
         let u = camp_mut(&mut w, first);
         u.actor.people = 5.0;
-        u.camp_mut().unwrap().stack = [3.0, 2.0];
+        u.camp_mut().unwrap().stack = [3.0, 2.0, 0.0];
     }
     w.act(led_order(&w, Order::Disband { unit: first, n: Some(1), fighter: Some(Fighter::Archers) })).unwrap();
-    assert_eq!(w.units[&first].camp().unwrap().stack, [3.0, 1.0]);
+    assert_eq!(w.units[&first].camp().unwrap().stack, [3.0, 1.0, 0.0]);
     w.act(led_order(&w, Order::Disband { unit: first, n: Some(2), fighter: None })).unwrap();
     let s = w.units[&first].camp().unwrap().stack;
     assert!((s[0] - 1.5).abs() < 1e-9 && (s[1] - 0.5).abs() < 1e-9, "in proportion: {s:?}");
@@ -131,6 +131,19 @@ fn two_armies_lose_by_the_others_strength_and_the_weaker_retreats() {
     assert_eq!(kinds(&w, EventKind::Retreated), 1);
     assert_eq!(kinds(&w, EventKind::Skirmish), 1);
     assert_eq!(w.civs[&red].army.taken, 1, "the tile changed hands");
+}
+
+#[test]
+fn the_fallen_lose_their_share_of_the_pack_animals() {
+    let (mut w, ids, _) = led();
+    let tile = at_big(0, 5);
+    let red = army(&mut w, ids[0], tile, [10.0, 0.0]);
+    let blue = army(&mut w, ids[1], tile, [4.0, 0.0]);
+    camp_mut(&mut w, red).actor.beasts = 5.0;
+    camp_mut(&mut w, blue).actor.beasts = 4.0;
+    fight_with(&mut w, &[(tile, ids[1])]);
+    assert!((w.units[&red].beasts - w.units[&red].people / 2.0).abs() < 1e-9);
+    assert!((w.units[&blue].beasts - w.units[&blue].people).abs() < 1e-9);
 }
 
 #[test]
@@ -299,7 +312,7 @@ fn new_army(w: &mut World, civ: u32, tile: usize, stack: [f64; 2]) -> u32 {
     u.hungry = 0;
     u.banked = 0.0;
     let c = u.camp_mut().unwrap();
-    c.stack = stack;
+    c.stack = [stack[0], stack[1], 0.0];
     c.held = vec![tile];
     c.guard = vec![0.0];
     c.dest = None;

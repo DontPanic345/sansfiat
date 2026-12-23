@@ -24,6 +24,10 @@ pub(crate) fn digest(args: &[String]) -> Result<(), String> {
             config.exchange = false;
             continue;
         }
+        if flag == "--no-pack" {
+            config.pack = false;
+            continue;
+        }
         if flag == "--game" {
             game = Some(it.next().ok_or(format!("--game needs a file\n{USAGE}"))?.clone());
             continue;

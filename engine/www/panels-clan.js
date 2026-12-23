@@ -61,10 +61,11 @@ export function clanShape(ctx, k) {
     });
   }
   if (k.herd) {
-    const { animals, carries, took } = k.herd;
+    const { animals, carries, took, festival } = k.herd;
+    const borne = festival ? ` · its animals carry ${f1(festival[0])} of the ${f1(festival[1])} food it takes to its festival` : '';
     numbers.push({
       label: 'Herd',
-      value: `${f1(animals)} animals · land carries ${f1(carries)}`,
+      value: `${f1(animals)} animals · land carries ${f1(carries)}${borne}`,
       tip: `${f1(took)} animals taken into the harvest last turn. A herd breeds toward what its days and grass carry; the clan keeps half of that and eats what grows past it`,
     });
   }

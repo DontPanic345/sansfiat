@@ -5,9 +5,12 @@
 //! them; the automatic player's (`script::Auto`) is `World::act`, logged as a player's are. The
 //! planner has no order the player lacks.
 
-use super::line::{line_by, path_between, ring, store_of, turns};
+use super::ai_land;
+use super::ai_riders;
+use super::line::{line_by, path_between, ring_of, store_of, turns};
 use super::paths::{path_cached, reaches, within_march, Paths};
-use super::{camp, cap_of, cut_off, givers_at, pack_cap, room, zone_cap, zone_of, zone_ok, UnitKind, EPS};
+use super::{cut_off, foot_army, givers_at, pack_cap, room, zone_cap, zone_of, zone_ok, UnitKind, EPS};
+use crate::actors::Carrier;
 use crate::civs;
 use crate::claim;
 use crate::data::*;
@@ -30,7 +33,7 @@ pub type Give<'a> = &'a mut dyn FnMut(&mut World, u32, Decision) -> Result<(), S
 /// `civ`'s front: of its stores (its capital and settlements) and the rival capitals reachable by
 /// land, the pair fewest steps apart (ties to the capital, then the lower rival), as the store's
 /// tile and the way from it to that capital.
-fn front(w: &World, civ: u32, paths: &mut Paths) -> Option<(usize, Vec<usize>)> {
+pub(super) fn front(w: &World, civ: u32, paths: &mut Paths) -> Option<(usize, Vec<usize>)> {
     let stores = settle::roots(w, civ);
     let mut best: Option<(i32, usize, u32)> = None;
     let mut way = None;
@@ -111,30 +114,34 @@ fn plan_with(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
     if w.config.gifts {
         gift(w, civ, give);
     }
-    land(w, civ, give);
-    signposts(w, civ, give);
+    ai_land::land(w, civ, give);
+    ai_land::signposts(w, civ, give);
     if !w.config.army {
         return;
     }
     muster(w, civ, paths, give);
+    ai_riders::muster(w, civ, paths, give);
     let armies: Vec<u32> = w.units.values().filter(|u| u.civ == civ && u.camp().is_some()).map(|u| u.id).collect();
     for id in armies {
+        if w.config.pack && w.units.get(&id).and_then(|u| u.camp()).is_some_and(|c| !c.packs) {
+            let _ = give(w, civ, Decision::Order(Order::Pack { unit: id, on: true }));
+        }
         direct(w, civ, id, paths, give);
     }
 }
 
 /// The food `civ`'s mouths eat a turn: its armies' people.
-fn mouths(w: &World, civ: u32) -> f64 {
-    w.units.values().filter(|u| u.civ == civ && u.scout().is_none()).map(|u| u.people).sum::<f64>() * UNIT.food
+pub(super) fn mouths(w: &World, civ: u32) -> f64 {
+    w.units.values().filter(|u| u.civ == civ && u.scout().is_none()).map(|u| u.eats()).sum::<f64>()
 }
 
 /// The levy `civ`'s stores took this turn: the capital's and its settlements'.
-fn levied(w: &World, civ: u32) -> f64 {
+pub(super) fn levied(w: &World, civ: u32) -> f64 {
     w.civs[&civ].levied + settle::of(w, civ).filter_map(|s| w.settle_levied.get(&s.id)).sum::<f64>()
 }
 
 /// The food in `civ`'s stores: the capital's and its settlements'.
-fn stored(w: &World, civ: u32) -> f64 {
+pub(super) fn stored(w: &World, civ: u32) -> f64 {
     settle::store(w, civ, w.civs[&civ].capital).map_or(0.0, |s| total(&s.store))
         + settle::of(w, civ).map(|s| total(&s.store)).sum::<f64>()
 }
@@ -177,110 +184,12 @@ fn gift(w: &mut World, civ: u32, give: Give) {
     }
 }
 
-/// The land: the claim (`claim_plan`) is sent when it differs from the civ's, where `Config.claims`
-/// lets it claim.
-fn land(w: &mut World, civ: u32, give: Give) {
-    if claim::may_claim(w, civ) {
-        let want = claim_plan(w, civ);
-        if want != w.civs[&civ].claim {
-            let _ = give(w, civ, Decision::Order(Order::Claim { tiles: want }));
-        }
-    }
-}
-
-/// The signposts: a signpost none of the civ's clans has come to live on in `SETTLE.plan_stale` turns is removed; and every
-/// `SETTLE.plan_every` turns, while the civ keeps fewer than `SETTLE.signposts`, one is posted on the
-/// site the planner likes best (`signpost_plan`).
-fn signposts(w: &mut World, civ: u32, give: Give) {
-    if !settle::open(w) {
-        return;
-    }
-    let stale: Vec<usize> =
-        w.civs[&civ].signposts.iter().filter(|s| s.turn + SETTLE.plan_stale <= w.turn).map(|s| s.tile).collect();
-    for tile in stale {
-        let _ = give(w, civ, Decision::Order(Order::Unpost { tile }));
-    }
-    if !(w.turn + civ).is_multiple_of(SETTLE.plan_every) || w.civs[&civ].signposts.len() >= SETTLE.signposts {
-        return;
-    }
-    if let Some(tile) = signpost_plan(w, civ) {
-        let _ = give(w, civ, Decision::Order(Order::Signpost { tile }));
-    }
-}
-
-/// The sites the planner weighs for `civ`'s next signpost, best first: the tiles a signpost may stand
-/// on within `SETTLE.plan_range` steps of its capital or a settlement, at least `SETTLE.spacing` steps
-/// from its other signposts, that nobody holds and that a clan can walk to from one of those seats
-/// within `SETTLE.reach`, each with its worth as a site (`settle::worth`, above `SETTLE.fed`); ties to
-/// the nearer a seat and then the lower tile.
-pub fn signpost_sites(w: &World, civ: u32) -> Vec<(f64, usize)> {
-    let c = &w.civs[&civ];
-    let roots = settle::roots(w, civ);
-    let near = crate::land::cost_map(w, &roots, SETTLE.reach, |i| crate::land::passable(w, i));
-    let mut sites: Vec<(f64, usize)> = near
-        .keys()
-        .copied()
-        .filter(|&t| w.tiles[t].claim.is_none())
-        .filter(|&t| roots.iter().any(|&r| steps(w, r, t) <= SETTLE.plan_range))
-        .filter(|&t| c.signposts.iter().all(|s| steps(w, s.tile, t) >= SETTLE.spacing))
-        .filter(|&t| settle::check_post(w, civ, t).is_ok())
-        .map(|t| (settle::worth(w, t), t))
-        .filter(|&(v, _)| v > SETTLE.fed)
-        .collect();
-    let d = |t: usize| roots.iter().map(|&r| steps(w, r, t)).min();
-    sites.sort_by(|a, b| b.0.total_cmp(&a.0).then(d(a.1).cmp(&d(b.1))).then(a.1.cmp(&b.1)));
-    sites
-}
-
-/// The tile the planner would post `civ`'s next signpost on: the best of `signpost_sites`.
-pub fn signpost_plan(w: &World, civ: u32) -> Option<usize> {
-    signpost_sites(w, civ).first().map(|&(_, t)| t)
-}
-
 /// The people of `civ`'s armies.
-fn armed(w: &World, civ: u32) -> f64 {
+pub(super) fn armed(w: &World, civ: u32) -> f64 {
     w.units.values().filter(|u| u.civ == civ && u.camp().is_some()).map(|u| u.people).sum()
 }
 
-/// The claim the planner wants for `civ` this turn, from the one it has. It leaves the tiles a rival
-/// army holds or stands on (with `Config.fight` on). Its armies hold its land, `PLAN.hold` tiles a
-/// person: while they are enough for a wider claim it widens by `PLAN.widen` tiles: the land next
-/// to the claim, nobody's, nearest a clan's home it doesn't yet claim. Sorted, with the capital,
-/// connected to it.
-pub fn claim_plan(w: &World, civ: u32) -> Vec<usize> {
-    let c = &w.civs[&civ];
-    let rival: Vec<usize> = w
-        .units
-        .values()
-        .filter(|u| w.config.fight && u.civ != civ && u.camp().is_some())
-        .flat_map(|u| u.held().iter().copied().chain(std::iter::once(u.home)))
-        .collect();
-    let mut tiles: Vec<usize> = c.claim.iter().copied().filter(|t| !rival.contains(t)).collect();
-    if w.config.army && armed(w, civ) * PLAN.hold + EPS >= (tiles.len() + PLAN.widen) as f64 {
-        // The clans' homes the claim doesn't cover, whoever's they are.
-        let homes: Vec<usize> = w.clans.values().map(|k| k.home).filter(|h| tiles.binary_search(h).is_err()).collect();
-        let near = |t: usize| homes.iter().map(|&h| steps(w, t, h)).min();
-        let mut edge: Vec<(i32, i32, usize)> = tiles
-            .iter()
-            .flat_map(|&t| neighbours(w, t))
-            .filter(|&t| {
-                tiles.binary_search(&t).is_err()
-                    && TERRAIN[w.tiles[t].terrain].land
-                    && !rival.contains(&t)
-                    && civs::tile_civ(w, t).is_none()
-            })
-            .filter_map(|t| near(t).filter(|&d| d <= PLAN.widen_reach).map(|d| (d, steps(w, c.capital, t), t)))
-            .collect();
-        edge.sort_unstable();
-        edge.dedup();
-        tiles.extend(edge.into_iter().take(PLAN.widen).map(|(_, _, t)| t));
-    }
-    tiles.sort_unstable();
-    tiles.dedup();
-    claim::connected_part(w, civ, &tiles)
-}
-
-/// The army's size. A hungry army at a store of its civ, or stores that together can't feed the
+/// The foot army's size (the first army with no horsemen). A hungry army at a store of its civ, or stores that together can't feed the
 /// civ's mouths a turn, sends a warrior home. Else, while the civ can feed one more
 /// (`feeds_one_more`, with the new warrior's pack) and its army is under its cap, it raises one: into
 /// its army where its line isn't cut, from the store the line ends at; or a new army at its front
@@ -289,7 +198,7 @@ pub fn claim_plan(w: &World, civ: u32) -> Vec<usize> {
 /// on its land, and a party of `PLAN.party`, which can live off the land, while none is.
 fn muster(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
     let c = &w.civs[&civ];
-    let army = camp(w, civ).map(|u| (u.id, u.people, u.hungry, u.home));
+    let army = foot_army(w, civ).map(|u| (u.id, u.people, u.hungry, u.home));
     let starving = stored(w, civ) + EPS < mouths(w, civ);
     let stores = settle::roots(w, civ);
     if let Some((id, _, hungry, home)) = army {
@@ -301,12 +210,14 @@ fn muster(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
     let people: f64 = w.clans.values().filter(|k| k.civ == Some(civ)).map(|k| k.people).sum();
     let armed = army.map_or(0.0, |a| a.1);
     // A rival within a pack's march of a store, or on its land, is worth a full army; else a party.
-    let marches: Vec<_> = stores.iter().map(|&s| (s, within_march(w, s))).collect();
+    let marches: Vec<_> =
+        stores.iter().map(|&s| (s, within_march(w, s, PLAN.march, Fighter::Warriors.rules().march))).collect();
     let near =
         civs::alive(w).filter(|o| o.id != civ).any(|o| {
             marches.iter().any(|(s, r)| {
                 r.contains_key(&o.capital)
-                    && path_between(w, *s, o.capital).is_some_and(|(p, _)| turns(w, &p, *s, 0.0) <= PLAN.march)
+                    && path_between(w, *s, o.capital)
+                        .is_some_and(|(p, _)| turns(w, &p, *s, 0.0, Fighter::Warriors.rules().march) <= PLAN.march)
             })
         }) || w.units.values().any(|o| o.civ != civ && o.camp().is_some() && c.claim.binary_search(&o.home).is_ok());
     let cap = if near { PLAN.army * (people + armed) } else { PLAN.party.min(PLAN.army * (people + armed)) };
@@ -388,11 +299,15 @@ fn defence_at(w: &World, civ: u32, tile: usize) -> f64 {
 ///    when it outweighs it by `PLAN.edge`, else it stands across that army's line where its own line
 ///    feeds it, else it stands on its capital.
 /// 3. **Take a capital.** A rival's capital it outweighs (`outweighs`), no more than `PLAN.march`
-///    turns' walk away: it marches on it, and off again the turn it no longer outweighs it.
+///    turns' walk away: it marches on it, and off again the turn it no longer outweighs it. Horsemen
+///    leave capitals to the foot army.
 /// 4. **Hurt the nearest rival.** Of `PLAN.raid` people or more: a rival's land inside its ring
 ///    (`PLAN.reach`) whose defenders it outweighs, a clan's home or ground first: it marches there,
 ///    takes the tile by standing on it and pillages it; and a rival army abroad whose line it can stand across.
-/// 5. Else it stands at its post with a zone along its line home.
+/// 5. Else it stands at its post with a zone along its line home; horsemen wait at their store.
+///
+/// Horsemen raid rivals only as a party (`ai_riders::gathers`; a pair wins clans no civ has), land before
+/// clans, no farther than `ai_riders::reach`, and turn back while their pack feeds the ride (`turn_back`).
 fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     let Some(u) = w.units.get(&id) else { return };
     let (here, dest, people) = (u.home, u.dest(), u.people);
@@ -415,9 +330,14 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     if here != home && severed {
         return go(w, give, home, "a rival cuts its line: it marches home".to_string());
     }
+    let rides = ai_riders::rides(u);
+    let march = if rides { "rides" } else { "marches" };
+    if let Some(why) = if rides { ai_riders::turn_back(w, id, home, paths) } else { None } {
+        return go(w, give, home, why);
+    }
     let ground = civs::tile_civ(w, here);
     let home_ground = ground == Some(civ);
-    let low = total(&u.store) < PLAN.low * people * UNIT.food;
+    let low = total(&u.store) < PLAN.low * u.eats();
     if low && !home_ground && w.tiles[here].fallow == 0 && total(&w.tiles[here].stock) > EPS {
         if dest.is_some() {
             w.note(id, "its pack is low: it halts to live off the land".to_string());
@@ -438,10 +358,19 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     // An army sets out with its pack full: on its own land it waits for it. At its store it waits only
     // for food the store holds: one that can't fill the pack sets out with what it has, if that's
     // more than `PLAN.low` turns.
-    let (pack, full) = (total(&u.store), PLAN.packed * cap_of(u));
+    // Riders under way don't come back to fill it when the land they ride for changes.
+    // Full is a bare pack, so a deeper one with animals doesn't hold it home.
+    let (pack, full) = (total(&u.store), PLAN.packed * u.eats() * Carrier::Warrior.base().pack);
     let stocked = settle::store(w, civ, home).map_or(0.0, |s| total(&s.store)) + pack + EPS >= full;
-    let packed = pack + EPS >= full || (here == home && !stocked && !low);
-    let party = people <= PLAN.party + EPS;
+    let under_way = rides && dest.is_some_and(|d| d != home);
+    let packed = pack + EPS >= full || (here == home && !stocked && !low) || under_way;
+    let party = people <= PLAN.party + EPS && !rides;
+    // Turns' march it goes to win a clan.
+    let far = match (rides, party) {
+        (true, _) => ai_riders::reach(u),
+        (_, true) => PLAN.march.max(HOMES.party_walk),
+        _ => PLAN.march,
+    };
     if !w.config.fight {
         return stand(w, civ, id, paths, give);
     }
@@ -485,19 +414,29 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         return go(w, give, capital, "a rival army it can't beat is on its land: it stands on its capital".to_string());
     }
 
+    let gathers = ai_riders::gathers(w, id);
     // 3. Take a capital it outweighs.
     let prize = civs::alive(w)
-        .filter(|o| o.id != civ)
+        .filter(|o| o.id != civ && !rides)
         .filter_map(|o| {
             let p = path_cached(w, paths, here, o.capital)?;
-            (party || turns(w, &p, here, 0.0) <= PLAN.march || here == o.capital).then_some((p.len(), o.id, o.capital))
+            (party || turns(w, &p, here, 0.0, w.units[&id].march()) <= PLAN.march || here == o.capital).then_some((
+                p.len(),
+                o.id,
+                o.capital,
+            ))
         })
         .filter(|&(_, o, _)| outweighs(w, id, o))
         .min()
         .map(|(_, o, t)| (o, t));
     let fill = |w: &mut World, give: Give| {
         let name = settle::seat(w, civ, home).map_or_else(String::new, |s| s.name(w));
-        go(w, give, home, format!("fills its pack at {name} before it sets out"));
+        let why = format!("fills its pack at {name} before it sets out");
+        if here == home && dest.is_none() {
+            w.note(id, why);
+            return;
+        }
+        go(w, give, home, why);
     };
     if let Some((rival, t)) = prize {
         if !packed && home_ground && dest != Some(t) {
@@ -511,8 +450,18 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         return go(w, give, home, "it no longer outweighs the capital: it pulls back".to_string());
     }
 
-    // 3b. Win a clan: march to the best home and stand there through the turn ends that win it.
-    if let Some(g) = super::ai_clans::take(w, civ, id, strength, party) {
+    // 3b. Win a clan: march to the best home and stand there through the turn ends that win it. Riders
+    // take land first, and stay to win the clans whose home they took.
+    let on_clan = w.clans.values().any(|k| k.home == here && k.civ != Some(civ));
+    let on_theirs = ground.is_some_and(|c| c != civ) && dest.is_none() && w.tiles[here].fallow == 0;
+    let land_first =
+        rides && gathers.is_none() && !on_clan && (on_theirs || raid(w, civ, id, strength, party, paths).is_some());
+    let clan = if land_first || (gathers.is_some() && people.round() + EPS < RIDERS.free) {
+        None
+    } else {
+        super::ai_clans::take(w, civ, id, strength, far, gathers.is_some())
+    };
+    if let Some(g) = clan {
         if here == g.home {
             let text =
                 format!("holds the clan home at {} until its people are won ({:.0} there)", w.at(g.home), g.people);
@@ -521,11 +470,16 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         if !packed && home_ground && dest != Some(g.home) {
             return fill(w, give);
         }
-        return go(w, give, g.home, format!("marches to win the clans at {} ({:.0} people)", w.at(g.home), g.people));
+        return go(w, give, g.home, format!("{march} to win the clans at {} ({:.0} people)", w.at(g.home), g.people));
+    }
+
+    // Riders wait at their store for a party.
+    if let Some(why) = gathers {
+        return if here == home { hold(w, civ, id, give, why) } else { go(w, give, home, why) };
     }
 
     // 4. Hurt the nearest rival.
-    if people + EPS >= PLAN.raid {
+    if people + EPS >= PLAN.raid || rides {
         let abroad: Vec<u32> = w
             .units
             .values()
@@ -537,10 +491,10 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
                 if here == t && dest.is_none() {
                     return cut(w, civ, id, foe, give);
                 }
-                return go(w, give, t, format!("marches to {} to stand across a rival army's line", w.at(t)));
+                return go(w, give, t, format!("{march} to {} to stand across a rival army's line", w.at(t)));
             }
         }
-        if ground.is_some_and(|c| c != civ) && dest.is_none() && w.tiles[here].fallow == 0 {
+        if on_theirs {
             if room(&w.units[&id]) > EPS {
                 let _ = give(w, civ, Decision::Order(Order::Pillage { unit: id }));
             }
@@ -550,18 +504,22 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
             if !packed && home_ground && dest != Some(t) {
                 return fill(w, give);
             }
-            return go(w, give, t, format!("marches to {} to take a rival's land", w.at(t)));
+            return go(w, give, t, format!("{march} to {} to take a rival's land", w.at(t)));
         }
     }
 
-    // 5. Its post.
+    // 5. Its post, or its store for riders: their horses eat there, and the next ride is as quick from it.
+    if rides {
+        let why = "nothing its pack reaches is open to it: its horses wait at their store".to_string();
+        return if here == home { hold(w, civ, id, give, why) } else { go(w, give, home, why) };
+    }
     stand(w, civ, id, paths, give)
 }
 
 /// The rival land army `id` would take: a tile of a rival's land, not a capital and not the
 /// tile it stands on, whose defenders it outweighs by `PLAN.edge`; inside `civ`'s ring where its
 /// line takes no more than `PLAN.reach` of its days, or anywhere it can walk when it is a `party`,
-/// small enough to live off the land. The nearest, a rival clan's home counting two steps nearer
+/// small enough to live off the land, or within `ai_riders::reach` for horsemen. The nearest, a rival clan's home counting two steps nearer
 /// than its ground and that two nearer than bare land.
 fn raid(w: &World, civ: u32, id: u32, strength: f64, party: bool, paths: &mut Paths) -> Option<usize> {
     let from = w.units[&id].home;
@@ -571,13 +529,16 @@ fn raid(w: &World, civ: u32, id: u32, strength: f64, party: bool, paths: &mut Pa
         .filter(|k| k.civ.is_some_and(|c| c != civ))
         .flat_map(|k| k.territory.iter().map(move |&t| (t, t == k.home)))
         .collect();
-    let ring = ring(w, civ);
+    let ring = ring_of(w, id);
+    let rides = ai_riders::rides(&w.units[&id]);
+    let ride = rides.then(|| within_march(w, from, ai_riders::reach(&w.units[&id]), w.units[&id].march()));
     let mut tiles: Vec<(i32, usize)> = civs::alive(w)
         .filter(|o| o.id != civ)
         .flat_map(|o| claim::held(w, o.id).into_iter().filter(move |&t| t != o.capital))
         .filter(|&t| t != from && TERRAIN[w.tiles[t].terrain].land && w.tiles[t].fallow == 0)
         .filter(|&t| civs::tile_civ(w, t).is_some_and(|c| c != civ))
-        .filter(|t| party || ring.get(t).is_some_and(|&share| share <= PLAN.reach))
+        .filter(|t| ride.as_ref().is_none_or(|r| r.contains_key(t)))
+        .filter(|t| party || rides || ring.get(t).is_some_and(|&share| share <= PLAN.reach))
         .map(|t| {
             let kind = match (grounds.iter().any(|&(g, home)| g == t && home), grounds.iter().any(|&(g, _)| g == t)) {
                 (true, _) => 0,
@@ -664,7 +625,7 @@ fn stand(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
 fn post_zone(w: &mut World, civ: u32, id: u32, give: Give) {
     let u = &w.units[&id];
     let Some((p, _, carry)) = line_by(w, id, false) else { return };
-    let afford = carry * (1.0 - UNIT.guarding / UNIT.labour) + EPS >= u.people * UNIT.food;
+    let afford = carry * (1.0 - UNIT.guarding / UNIT.labour) + EPS >= u.eats();
     let stores = settle::roots(w, u.civ);
     let k = UNIT.zone.min(zone_cap(u).saturating_sub(1));
     let tiles: Vec<usize> =

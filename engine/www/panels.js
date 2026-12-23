@@ -6,6 +6,7 @@
 // {kind: 'tile', tile}. `ctx` is what the page knows: {v (Sim.view), model (model.js), layout, terrain,
 // goods, rules, sim, view (MapView), routing, outcome, painting}.
 
+import { campShape } from './panels-army.js';
 import { clanShape } from './panels-clan.js';
 import { festivalShape, settlementShape, tileShape } from './panels-land.js';
 import { wareRows } from './panels-goods.js';
@@ -131,8 +132,8 @@ export function clanRole(c, i) {
 
 export const hex = (ctx, i) => `${ctx.layout.q[i]}, ${ctx.layout.r[i]}`;
 export const civName = (ctx, id) => ctx.v.civs[id]?.name ?? '?';
-const unitName = (u) => { const k = u.kind === 'camp' ? 'army' : u.kind; return `${k[0].toUpperCase()}${k.slice(1)} ${u.id}`; };
-const pack = (u) => sum(u.store);
+export const unitName = (u) => { const k = u.kind === 'camp' ? 'army' : u.kind; return `${k[0].toUpperCase()}${k.slice(1)} ${u.id}`; };
+export const pack = (u) => sum(u.store);
 
 /** A store's food: its first `rules.foods` goods; salt and obsidian are not food. */
 export const foodOf = (ctx, store) => sum(store.slice(0, ctx.rules.foods));
@@ -149,7 +150,7 @@ export function reasonsOf(ctx, id) {
 }
 
 /** The other units on a unit's tile, as list rows that select them. */
-function unitsHere(u, ctx) {
+export function unitsHere(u, ctx) {
   return Object.values(ctx.v.units)
     .filter((o) => o.tile === u.tile && o.id !== u.id)
     .sort((a, b) => a.id - b.id)
@@ -169,130 +170,17 @@ function claimNumbers(ctx, civ) {
   ];
 }
 
-/** The army's people by kind and their strength, attacking and defending (hunger in, entrenchment apart), from
- *  the engine's rules (`Sim.rules`): each fighter's people times its attack or defence. */
-function strengthOf(ctx, u) {
-  const { rules } = ctx;
-  const hungry = u.hungry > 0 ? rules.fight.hungry : 1;
-  const stack = u.stack ?? [];
-  const attack = rules.fighters.reduce((a, f, k) => a + (stack[k] ?? 0) * f.attack * hungry, 0);
-  const defence = rules.fighters.reduce((a, f, k) => a + (stack[k] ?? 0) * f.defence * hungry, 0);
-  const bonus = Math.min(u.still * rules.fight.entrench, rules.fight.entrench_cap);
-  return { attack, defence, bonus, hungry };
-}
-
-/** The camp's panel (spec item 16, Camp; build-4: the army's fighters, strength, entrenchment and Raise…). */
-function campShape(ctx, u) {
-  const { v, sim, rules, routing, painting } = ctx;
-  const mine = u.civ === v.player;
-  const unitRows = unitsHere(u, ctx);
-  const owner = civName(ctx, u.civ);
-  const deployed = u.kind === 'camp' && u.territory.length > 1;
-  const capital = v.civs[u.civ]?.capital === u.tile;
-  const marching = u.dest != null;
-  const r = marching ? JSON.parse(sim.route(u.id)) : null;
-  let base;
-  // A camp cut off by a rival's land, hungry `fight.surrender` turns and not marching, surrenders whole.
-  const yields = u.cut_by != null && (u.dest == null || u.dest === u.tile) && rules.fight.surrender <= rules.hungry_turns;
-  if (u.hungry > 0 && yields) base = `Hungry ${plural(u.hungry, 'turn')}, cut off by ${civName(ctx, u.cut_by)}’s land: surrenders to ${civName(ctx, u.cut_by)} at ${rules.fight.surrender}`;
-  else if (u.hungry > 0) base = `Hungry ${plural(u.hungry, 'turn')}: loses a warrior at ${rules.hungry_turns}`;
-  else if (yields) base = `Cut off by ${civName(ctx, u.cut_by)}’s land: hungry ${rules.fight.surrender} turns standing here, it surrenders`;
-  else if (u.cut_at) base = `Cut off: ${civName(ctx, u.cut_at.by)}'s army holds its line at ${hex(ctx, u.cut_at.at)}`;
-  else if (u.cut_off) base = "Cut off: its line can't feed it";
-  else if (marching) base = `Marching to ${hex(ctx, u.dest)}${r ? `: ${plural(r.turns, 'turn')}` : ': no route'}`;
-  else if (deployed) base = `Holding ${u.territory.length} tiles round ${hex(ctx, u.tile)}`;
-  else if (capital) base = 'At the capital';
-  else base = `At ${hex(ctx, u.tile)}`;
-  const extra = [];
-  if (v.contested?.includes(u.tile)) extra.push(`Fighting at (${hex(ctx, u.tile)})`);
-  if (u.bows) extra.push('Making bows');
-  const doing = [...extra, base].join(' · ');
-
-  const line = u.cut_at
-    ? 'cut'
-    : u.line && u.line.path.length
-      ? `${plural(u.line.path.length, 'step')}, line ${f2(u.line.cost)} days, carries ${u.line.carry == null ? 'without limit' : `${f2(u.line.carry)} food a turn`}`
-      : u.line
-        ? 'at the capital'
-        : 'none';
-  const st = strengthOf(ctx, u);
-  const numbers = [
-    { label: 'Warriors', value: f2(u.stack?.[0] ?? u.people), tip: 'The warriors in this army' },
-    { label: 'Archers', value: f2(u.stack?.[1] ?? 0), tip: 'The archers in this army: weaker taking a tile, stronger holding one' },
-    { label: 'Attack', value: f2(st.attack), tip: `Strength taking a tile it doesn't hold: each fighter's people times its attack${st.hungry < 1 ? `, ×${rules.fight.hungry} while hungry` : ''}` },
-    { label: 'Defence', value: f2(st.defence), tip: `Strength holding a tile: each fighter's people times its defence${st.hungry < 1 ? `, ×${rules.fight.hungry} while hungry` : ''}` },
-    {
-      label: 'Entrenched',
-      value: u.still > 0 ? `${plural(u.still, 'turn')}, +${Math.round(100 * st.bonus)}%` : 'no',
-      tip: `Turns it has stood still; each turn adds ${Math.round(100 * rules.fight.entrench)}% to its defence, to ${Math.round(100 * rules.fight.entrench_cap)}%`,
-    },
-    ...(u.kind === 'camp'
-      ? [{ label: 'Armed', value: pct(u.armed ?? 0), tip: `The share of its people with an obsidian blade, which fights ×${rules.arms.edge} (taken at the store when raised; none for archers)` }]
-      : []),
-    { label: 'Pack', value: `${f2(pack(u))} of ${f2(u.pack_cap)}, ${plural(Math.round(u.food_turns), 'turn')} of food`, tip: 'Food it carries, and the turns that lasts' },
-    { label: 'Line', value: line, tip: 'Its line home: steps, the days it costs, and the food a turn it carries with all its labour' },
-    { label: 'Draws on', value: u.draws_on ? (u.draws_on.label === 'capital' ? 'its capital' : `its settlement at (${hex(ctx, u.draws_on.tile)})`) : 'none', tip: 'The store its line home ends at: its pay comes from here, and its food when no market feeds it cheaper' },
-    ...(u.buys_at ? [{ label: 'Buys at', value: `the festival at (${hex(ctx, u.buys_at.tile)}), ${f2(u.buys_at.food)} food waiting`, tip: 'Its line ends at this market: it buys food there with the wares its civ sends it' }] : []),
-  ];
-  if (u.kind === 'camp') {
-    const guard = u.guard.length ? u.guard.reduce((a, b) => a + b, 0) / u.guard.length : 0;
-    numbers.push({
-      label: 'Zone',
-      value: deployed ? `${u.territory.length} of ${u.zone_cap} tiles, holds ${u.held.length}, guard ${f2(guard)} a tile` : `not deployed (up to ${u.zone_cap} tiles)`,
-      tip: `Tiles of its zone, the most it may take, the tiles its warriors hold, and the guard on the least of them (${u.guard.length ? f2(Math.min(...u.guard)) : '0'})`,
-    });
-  }
-  const buttons = [];
-  if (mine) {
-    buttons.push({ label: 'Move to…', arm: 'move' });
-    if (marching) buttons.push({ label: 'Stop', action: unitOrder(u, { type: 'move', to: u.tile }) });
-    if (u.kind === 'camp') {
-      buttons.push({ label: 'Paint (P)', paint: 'paint' }, { label: 'Unpaint (U)', paint: 'unpaint' });
-    }
-    buttons.push({ label: 'Forage', action: unitOrder(u, { type: 'forage' }) });
-    buttons.push({ label: 'Pillage', action: unitOrder(u, { type: 'pillage' }) });
-    buttons.push({ label: 'Resupply', action: unitOrder(u, { type: 'resupply' }) });
-    buttons.push(...switchButtons(u));
-    if (deployed) buttons.push({ label: 'Undeploy', action: unitOrder(u, { type: 'zone', tiles: [] }) });
-    if (u.kind === 'camp') buttons.push(raiseInto(u, rules));
-    buttons.push(...disband(u, rules));
-  }
-  let hint = null;
-  if (routing.arm === 'move') hint = 'Click the map to move the army there; Esc cancels';
-  else if (painting === 'paint' || painting === 'unpaint') hint = 'Click or drag on the map; Esc stops';
-  else if (mine && !marching) hint = 'Right-click a tile to move the army there';
-  return {
-    name: `${owner}'s ${u.kind === 'camp' ? 'army' : u.kind} ${u.id}`,
-    swatch: v.civs[u.civ]?.color,
-    doing,
-    numbers,
-    list: unitRows.length ? [{ label: 'Units here', rows: unitRows }] : [],
-    reasons: reasonsOf(ctx, u.id),
-    buttons,
-    hint,
-  };
-}
-
 /** The two switches as the buttons show them (the camp and the scout share them). */
-function switchButtons(u) {
+export function switchButtons(u) {
   return [
     { label: `Auto-forage: ${u.auto_forage ? 'on' : 'off'}`, action: unitOrder(u, { type: 'switches', forage: !u.auto_forage, supply: u.auto_supply }) },
     { label: `Auto-supply: ${u.auto_supply ? 'on' : 'off'}`, action: unitOrder(u, { type: 'switches', forage: u.auto_forage, supply: !u.auto_supply }) },
   ];
 }
 
-/** Raise…: a count of warriors or archers into this army, each refused with the engine's reason (greyed). */
-function raiseInto(u) {
-  const into = (fighter) => (n) => civOrder(u.civ, { type: 'raise', kind: 'camp', fighter, into: u.id, n });
-  return {
-    label: 'Raise…',
-    stepper: { options: [{ label: 'warriors', cap: 10, make: into('warriors') }, { label: 'archers', cap: 10, make: into('archers') }] },
-  };
-}
-
 /** Disband…: a count of one kind the army has (an option per kind present), or of the people of a scout
  *  (`people`, shown from two people). Disband all is its own button and sends the whole unit, with no count. */
-function disband(u, rules = null) {
+export function disband(u, rules = null) {
   const options = [];
   if (rules) {
     rules.fighters.forEach((f, k) => {
@@ -389,7 +277,7 @@ function leaningRows(ctx, id) {
 
 /** A civ's panel (spec item 16, Civ): its Standing with the parts in the tooltip, its store, its gifts and
  *  keep, its claim, the leaning clans and its units. Only the player's civ has buttons. Raise… makes a new army
- *  at the capital (warriors or archers) or a scout (build-4). A fallen civ has no buttons. */
+ *  at the capital (warriors, archers or horsemen) or a scout. A fallen civ has no buttons. */
 function civShape(ctx, c) {
   const { v, rules, painting } = ctx;
   const mine = c.id === v.player;
@@ -450,6 +338,7 @@ function civShape(ctx, c) {
         options: [
           { label: 'warriors', cap: 10, make: (n) => civOrder(c.id, { type: 'raise', kind: 'camp', fighter: 'warriors', n }) },
           { label: 'archers', cap: 10, make: (n) => civOrder(c.id, { type: 'raise', kind: 'camp', fighter: 'archers', n }) },
+          { label: 'horsemen', cap: 10, make: (n) => civOrder(c.id, { type: 'raise', kind: 'camp', fighter: 'horsemen', n }) },
           { label: 'a scout', cap: 10, make: (n) => civOrder(c.id, { type: 'raise', n, kind: 'scout' }) },
         ],
       },

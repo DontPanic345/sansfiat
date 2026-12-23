@@ -11,6 +11,7 @@ use crate::data::{JUDGE, TERRAIN, UNIT};
 use crate::events::{By, EventKind};
 use crate::judge_fields::Fields;
 use crate::judge_herds::Herds;
+use crate::judge_pack::Pack;
 use crate::judge_ring::Supply;
 pub use crate::judge_scores::*;
 use crate::judge_towns::Towns;
@@ -154,6 +155,8 @@ pub struct Watch {
     fields: Fields,
     /// Herds, the animals and food they give, and the herders' reach (`judge_herds`).
     herds: Herds,
+    /// Pack animals and horsemen (`judge_pack`).
+    pack: Pack,
     /// Towns and the clans in them (`judge_towns`).
     towns: Towns,
     /// Signposts and settlements (`judge_settle`).
@@ -199,6 +202,7 @@ impl Watch {
             supply: Supply::pick(w),
             fields: Fields::pick(w),
             herds: Herds::pick(w),
+            pack: Pack::pick(w),
             towns: Towns::pick(w),
             settle: crate::judge_settle::Settle::pick(w),
             settling: crate::judge_settling::Settling::pick(w),
@@ -270,6 +274,7 @@ impl Watch {
         self.supply.turn(w);
         self.fields.turn(w);
         self.herds.turn(w);
+        self.pack.turn(w);
         self.towns.turn(w);
         self.settle.turn(w);
         self.settling.turn(w);
@@ -431,6 +436,7 @@ impl Watch {
             supply: self.supply.scores(),
             fields: self.fields.scores(),
             herds: self.herds.scores(&self.standing),
+            pack: self.pack.scores(),
             towns: self.towns.scores(),
             settle: self.settle.scores(),
             settling: self.settling.scores(),

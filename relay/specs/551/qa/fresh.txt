@@ -1,0 +1,11 @@
+set               ring    held   claim   taken    land    wins   clans    caps   ended   leads   swing   align   ordrs   hung%     far    far%   jfar%    out%    lost  starv%   beast    army   horse    herd   stoAn   store
+off              35.69   31.36     217       5    1663     111     248       2       0       9      45    0.35   79.47   17.89    1734   43.43   43.43   44.25       4    3.74       0    4.21       0   70.47    2.90   28.48
+on               97.01   54.62     686      26    3164     573     808       3       0      13      57    0.47  123.89   13.83    4129   21.89   21.89   18.84      12    4.35    3.54    5.08    1.73   86.33    0.57   15.05
+
+off            falls [16, 22]
+on             falls [10, 13, 31]
+off            horsemen: 0 army-turns, 0 off the post, 0 claimed tiles taken, 0 clans won
+on             horsemen: 4683 army-turns, 2429 off the post, 498 claimed tiles taken, 406 clans won
+
+on             ring, civs with pack animals: 41.7 -> 120.5, 30 of 30 more
+on             held, civs with pack animals: 36.1 -> 65.2, 28 of 30 more

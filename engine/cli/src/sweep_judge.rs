@@ -17,6 +17,7 @@ use crate::retro::{kept_camp, retro_maps, to_pick};
 use crate::sweep_fields::{map_fields, total_fields, MapFields};
 use crate::sweep_herds::{map_herds, total_herds, MapHerds};
 use crate::sweep_led::{map_led, total_led, LedGame};
+use crate::sweep_packs::{map_packs, total_packs, MapPacks};
 use crate::sweep_text::print_text;
 use crate::sweep_total::*;
 use crate::sweep_towns::{map_towns, settle, total_towns, MapTowns};
@@ -78,6 +79,9 @@ pub(crate) struct MapJudged {
     /// The same map with `Config.herds` off, and the run read against it (`sweep_herds`).
     pub(crate) no_herds: Scores,
     pub(crate) herds_vs_control: MapHerds,
+    /// The same map with `Config.pack` off, and the run read against it (`sweep_packs`).
+    pub(crate) no_pack: Scores,
+    pub(crate) packs_vs_control: MapPacks,
     /// The same map with `Config.towns` off, and the run read against it (`sweep_towns`).
     pub(crate) no_towns: Scores,
     pub(crate) towns_vs_control: MapTowns,
@@ -176,6 +180,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         Config { goods: false, ..base },
         Config { exchange: false, ..base },
         Config { herds: false, ..base },
+        Config { pack: false, ..base },
     ];
     let mut runs = played_all(&configs, draws).into_iter();
     let (w, watch) = runs.next().expect("the army run");
@@ -189,6 +194,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
     let (sourceless, sourceless_watch) = runs.next().expect("the control with no sources");
     let (exchange_off, exchange_off_watch) = runs.next().expect("the control with exchange off");
     let (herds_off, herds_off_watch) = runs.next().expect("the control with no herds");
+    let (pack_off, pack_off_watch) = runs.next().expect("the control with no pack animals");
     let civs: Vec<u32> = w.civs.keys().copied().collect();
     let kept = civs.iter().filter(|&&c| kept_camp(&w, c)).count() as u32;
     let people = |w: &World| stats::summary(w).people;
@@ -226,6 +232,8 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
     let trade_vs_control = crate::sweep_trade::map_trade(&scores, &no_exchange);
     let no_herds = herds_off_watch.scores(&herds_off, &civs);
     let herds_vs_control = map_herds(&scores, &no_herds);
+    let no_pack = pack_off_watch.scores(&pack_off, &civs);
+    let packs_vs_control = map_packs(&scores, &no_pack, &w, &pack_off, watch.pick());
     MapJudged {
         no_goods,
         goods_vs_control,
@@ -238,6 +246,8 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         fields_vs_control: map_fields(&scores, &no_fields),
         no_herds,
         herds_vs_control,
+        no_pack,
+        packs_vs_control,
         scores,
         no_claims,
         no_fight: calm_watch.scores(&calm, &civs),
@@ -351,6 +361,7 @@ fn total(maps: &[MapJudged], panics: usize) -> Total {
         },
         fields_vs_control: total_fields(maps),
         herds_vs_control: total_herds(maps),
+        packs_vs_control: total_packs(maps),
         towns_vs_control: total_towns(maps),
         settle_vs_control: crate::sweep_settle::total_settle(maps),
         settling: crate::sweep_settling::total_settling(maps),

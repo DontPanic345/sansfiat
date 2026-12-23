@@ -405,7 +405,7 @@ fn invade_capital(w: &mut World, red: u32, blue: u32, people: f64) -> usize {
     u.actor.people = people;
     u.actor.store = [0.0; N];
     let c = u.camp_mut().unwrap();
-    c.stack = [people, 0.0];
+    c.stack = [people, 0.0, 0.0];
     c.dest = None;
     w.civs.get_mut(&blue).unwrap().store = CIV.endowment;
     cap
@@ -459,7 +459,7 @@ fn a_capital_its_own_army_stands_on_does_not_fall() {
     let r = put_camp(&mut w, red, cap);
     let u = camp_mut(&mut w, r);
     u.actor.people = 1.0;
-    u.camp_mut().unwrap().stack = [1.0, 0.0];
+    u.camp_mut().unwrap().stack = [1.0, 0.0, 0.0];
     let holders = fight::army_holders(&w);
     fight::step(&mut w, &holders);
     assert!(!w.civs[&blue].is_out(), "its army is on the capital");

@@ -271,7 +271,18 @@ impl Stage {
     /// with no camp (a civ starts with none) gets an empty one at its capital first, which takes no
     /// people from its clans. Returns the camp's unit id.
     pub fn army(&mut self, civ: u32, i: usize, people: f64) -> u32 {
-        let id = match units::camp(&self.world, civ) {
+        self.army_of(civ, i, people, Fighter::Warriors)
+    }
+
+    /// `army`, of `fighter`: walkers move the civ's first army with no horsemen, any other kind its first
+    /// army with that kind, each made where there is none.
+    pub fn army_of(&mut self, civ: u32, i: usize, people: f64, fighter: Fighter) -> u32 {
+        let has = |u: &&Unit| u.civ == civ && u.camp().is_some_and(|c| c.stack[fighter.index()] > 0.0);
+        let found = match fighter {
+            Fighter::Warriors => units::foot_army(&self.world, civ),
+            _ => self.world.units.values().find(has),
+        };
+        let id = match found {
             Some(u) => u.id,
             None => units::make_camp(&mut self.world, civ),
         };
@@ -279,11 +290,11 @@ impl Stage {
         u.actor.home = i;
         u.actor.territory = vec![i];
         u.actor.people = people;
-        u.actor.store = crate::market::spread(units::pack_cap(people));
+        u.actor.store = crate::market::spread(units::pack_cap(people * fighter.rules().eats));
         let c = u.camp_mut().expect("a camp");
         c.held = vec![i];
-        c.stack = [0.0; 2];
-        c.stack[Fighter::Warriors.index()] = people;
+        c.stack = [0.0; Fighter::ALL.len()];
+        c.stack[fighter.index()] = people;
         c.dest = Some(i);
         id
     }

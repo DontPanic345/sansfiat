@@ -190,6 +190,7 @@ pub(crate) fn print_text(r: &Report) {
     );
     print_fields(r);
     crate::sweep_herds::print_herds(r);
+    crate::sweep_packs::print_packs(r);
     print_towns(r);
     crate::sweep_settling::print_settling(r);
     crate::sweep_settle::print_settle(r);

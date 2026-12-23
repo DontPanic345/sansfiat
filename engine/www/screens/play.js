@@ -212,9 +212,10 @@ function routes() {
   // The player's camp's line home, always faint; the selected clan's territory and route bright.
   const mineCamp = v.player != null ? Object.values(v.units).find((u) => u.civ === v.player && u.kind === 'camp') : null;
   view.setHomeLine(mineCamp?.line?.path.length ? [mineCamp.tile, ...mineCamp.line.path] : null);
-  // The ring of the civ an army or a civ is selected for: drawn, and read by the tile tooltip.
-  const ringCiv = selected?.kind === 'civ' ? selected.civ : selected?.kind === 'unit' && v.units[selected.id]?.kind === 'camp' ? v.units[selected.id].civ : null;
-  ringShares = ringCiv == null ? null : new Map(JSON.parse(sim.ring(ringCiv)));
+  // The ring of the selected army, or the selected civ's bare one: drawn, and read by the tile tooltip.
+  const army = selected?.kind === 'unit' && v.units[selected.id]?.kind === 'camp' ? v.units[selected.id] : null;
+  const ringCiv = selected?.kind === 'civ' ? selected.civ : army?.civ ?? null;
+  ringShares = ringCiv == null ? null : new Map(JSON.parse(army ? sim.ringOf(army.id) : sim.ring(ringCiv)));
   view.setRing(ringShares?.size ? { colour: v.civs[ringCiv]?.color ?? '#ffffff', shares: ringShares } : null);
   view.setFocus(selected?.kind === 'clan' ? selected.id : selected?.kind === 'tile' ? view.clanAt(selected.tile) : null);
   // A selected festival: its walkers' routes are drawn bright.

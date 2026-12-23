@@ -383,6 +383,20 @@ const CASES = {
   },
   'Raise…/warriors': async (kind) => (kind === 'civ' ? raiseCivKind('warriors', (u) => u.kind === 'camp') : raiseIntoCamp('warriors')),
   'Raise…/archers': async (kind) => (kind === 'civ' ? raiseCivKind('archers', (u) => u.kind === 'camp') : raiseIntoCamp('archers')),
+  // The staged game keeps no herd, so horsemen are refused with the engine's reason (packs.mjs raises one).
+  'Raise…/horsemen': async (kind) => {
+    await select(kind);
+    const r = await stepperGo('Raise…', { option: 'horsemen', n: 1 });
+    need(!r.pressed && /keeps a herd/.test(r.refused ?? ''), `Raise… horsemen is refused without a herd (${r.refused})`);
+  },
+  'Pack animals': async (kind) => {
+    await select(kind);
+    const before = (await unit(kind)).packs;
+    need(await press('Pack animals'), `Pack animals is pressed on the ${kind}`);
+    need((await unit(kind)).packs === !before, `the switch flips on the ${kind}`);
+    const now = (await shape()).buttons.find((b) => b.label.startsWith('Pack animals')).label;
+    need(now === `Pack animals: ${before ? 'off' : 'on'}`, `its label says so (${now})`);
+  },
   'Raise…/a scout': async () => raiseCivKind('a scout', (u) => u.kind === 'scout'),
   'Disband…/people': async (kind) => {
     await select(kind);

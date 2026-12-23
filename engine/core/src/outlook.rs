@@ -200,7 +200,7 @@ pub fn home_to(w: &World, civ: u32) -> Option<HomeTo> {
                 0
             } else {
                 let Some((path, _)) = units::path_between(w, from, k.home) else { continue };
-                units::turns(w, &path, from, 0.0)
+                units::turns(w, &path, from, 0.0, army.and_then(|id| w.units.get(&id)).map_or(1.0, |u| u.march()))
             };
             let ends = if k.civ.is_none() { 1 } else { 2 };
             let blocked_by = w

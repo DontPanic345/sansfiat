@@ -1,0 +1,170 @@
+{
+  "name": "horsemen-outmarch-walkers",
+  "claim": "Horsemen march further in a turn than walkers, and eat more.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    " ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "~ . . . . . . . . . . . . . ~",
+    " ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . . . . . . . . .",
+    ". . A . . . . . m . . . . B .",
+    " . . . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    },
+    {
+      "mark": "B"
+    }
+  ],
+  "people": 12,
+  "lead": 0,
+  "armies": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "A"
+      },
+      "people": 5,
+      "pack": 25
+    },
+    {
+      "civ": 0,
+      "at": {
+        "mark": "A"
+      },
+      "people": 5,
+      "pack": 25,
+      "fighter": "horsemen"
+    }
+  ],
+  "orders": [
+    {
+      "turn": 0,
+      "civ": 0,
+      "order": {
+        "type": "switches",
+        "unit": {
+          "camp": 0
+        },
+        "forage": false,
+        "supply": false
+      }
+    },
+    {
+      "turn": 0,
+      "civ": 0,
+      "order": {
+        "type": "move",
+        "unit": {
+          "camp": 0
+        },
+        "to": {
+          "mark": "m"
+        }
+      }
+    },
+    {
+      "turn": 0,
+      "civ": 0,
+      "order": {
+        "type": "switches",
+        "unit": {
+          "horsemen": 0
+        },
+        "forage": false,
+        "supply": false
+      }
+    },
+    {
+      "turn": 0,
+      "civ": 0,
+      "order": {
+        "type": "move",
+        "unit": {
+          "horsemen": 0
+        },
+        "to": {
+          "mark": "m"
+        }
+      }
+    }
+  ],
+  "turns": 2,
+  "holds": [
+    {
+      "at": 1,
+      "fact": {
+        "all": [
+          {
+            "armyAt": {
+              "civ": 0,
+              "at": {
+                "mark": "m"
+              },
+              "fighter": "horsemen"
+            }
+          },
+          {
+            "not": {
+              "armyAt": {
+                "civ": 0,
+                "at": {
+                  "mark": "m"
+                },
+                "fighter": "warriors"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 2,
+      "fact": {
+        "all": [
+          {
+            "armyPack": {
+              "civ": 0,
+              "fighter": "horsemen",
+              "lt": 8
+            }
+          },
+          {
+            "armyPack": {
+              "civ": 0,
+              "fighter": "warriors",
+              "gt": 8
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

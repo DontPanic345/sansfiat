@@ -119,7 +119,7 @@ pub fn pay_plan(w: &World, id: u32) -> Option<PayPlan> {
     if !w.config.exchange || u.kind() != UnitKind::Camp {
         return None;
     }
-    let eats = u.people * UNIT.food;
+    let eats = u.eats();
     let (path, cost, carry) = line::store_line(w, id)?;
     if carry + 1e-9 >= eats {
         return None;

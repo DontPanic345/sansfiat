@@ -1,0 +1,157 @@
+{"turn":250,"line":"view","result":"ok"}
+{"turn":250,"line":"note meant: learn the map and what moves Standing did: looking at the map and why on my civ and clan 345 before the first order surprised: gift reaches no clan; clan 345 trades at market 31 so only an army wins it","result":"noted"}
+{"turn":250,"line":"map","result":"ok"}
+{"turn":250,"line":"why 412","result":"ok"}
+{"turn":250,"line":"why 345","result":"ok"}
+{"turn":250,"line":"note meant: win clans with an army since my gift reaches nobody did: raise 1 warrior at capital to march on clan 345 surprised: nothing","result":"noted"}
+{"turn":250,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":250,"line":"note meant: win clan 345 did: move army to 90 and try pack animals to see what they need surprised: store holds no animals yet pack order is offered","result":"noted"}
+{"turn":250,"line":"{\"type\":\"pack\",\"unit\":416,\"on\":true}","result":"ok"}
+{"turn":250,"line":"{\"type\":\"move\",\"unit\":416,\"to\":90}","result":"ok"}
+{"turn":250,"line":"why 416","result":"ok"}
+{"turn":253,"line":"end 3","result":"ok"}
+{"turn":253,"line":"note meant: win more clans, and use horsemen which march further did: 416 to clan 3; raise 1 horseman to sweep north clans (220, 170, 253) surprised: horsemen offered as soon as clans took up herds; army 416 got 0 pack animals though packing on (store holds 0 animals)","result":"noted"}
+{"turn":253,"line":"{\"type\":\"move\",\"unit\":416,\"to\":111}","result":"ok"}
+{"turn":253,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":253,"line":"view","result":"ok"}
+{"turn":253,"line":"note meant: horseman north to clan 170 did: move 427 to 60 and end 1 surprised: capital held only by whatever stays there; 416 line says 18.7 days yet cut off","result":"noted"}
+{"turn":253,"line":"{\"type\":\"move\",\"unit\":427,\"to\":60}","result":"ok"}
+{"turn":254,"line":"end 1","result":"ok"}
+{"turn":254,"line":"why 416","result":"ok"}
+{"turn":254,"line":"note meant: chain clan captures, standing jumped 10.8->13.2 from 3 wins did: 416 to clan 6 town at 91, horsemen on north to 60, new horseman army east to 390 at 178; claim new homes so they pay levy surprised: armies cut off yet fed by festival buying","result":"noted"}
+{"turn":254,"line":"{\"type\":\"move\",\"unit\":416,\"to\":91}","result":"ok"}
+{"turn":254,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":254,"line":"view","result":"ok"}
+{"turn":254,"line":"note meant: new clans pay levy and lean to me did: claim out to their homes at 91 and 111; 429 east toward 178 surprised: nothing","result":"noted"}
+{"turn":254,"line":"{\"type\":\"claim\",\"tiles\":[25,26,27,28,29,43,44,45,46,47,48,49,62,63,64,65,66,67,68,69,82,83,84,85,86,87,88,89,90,91,103,104,105,106,107,108,109,110,111,112]}","result":"ok"}
+{"turn":254,"line":"{\"type\":\"move\",\"unit\":429,\"to\":178}","result":"ok"}
+{"turn":255,"line":"end 1","result":"ok"}
+{"turn":255,"line":"note meant: understand why horseman 427 went to (-5,6) when sent to (-13,3) did: why 427 and map surprised: 427 is 8 tiles east of its start, the opposite way from its destination","result":"noted"}
+{"turn":255,"line":"why 427","result":"ok"}
+{"turn":255,"line":"why 429","result":"ok"}
+{"turn":255,"line":"map","result":"ok"}
+{"turn":255,"line":"note meant: keep sweeping: every clan under an army joins, 6 joined in 5 turns did: 427 to clan 68, new horseman to clan 253 at 100 surprised: why says 60 is 43 steps away although it looked close; horse 427 went round by the east","result":"noted"}
+{"turn":255,"line":"{\"type\":\"move\",\"unit\":427,\"to\":287}","result":"ok"}
+{"turn":255,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":255,"line":"view","result":"ok"}
+{"turn":255,"line":"{\"type\":\"move\",\"unit\":434,\"to\":100}","result":"ok"}
+{"turn":255,"line":"why 434","result":"ok"}
+{"turn":256,"line":"end 1","result":"ok"}
+{"turn":256,"line":"note meant: sweep more unaligned clans with one-man horse armies did: 427 to clan 101, 429 to clan 386 at 205, 416 to clan 331 at 135, two new horse armies surprised: horses cut off with 30+ day lines still resupply; standing 18.4","result":"noted"}
+{"turn":256,"line":"{\"type\":\"move\",\"unit\":427,\"to\":229}","result":"ok"}
+{"turn":256,"line":"{\"type\":\"move\",\"unit\":429,\"to\":205}","result":"ok"}
+{"turn":256,"line":"{\"type\":\"move\",\"unit\":416,\"to\":135}","result":"ok"}
+{"turn":256,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":256,"line":"view","result":"ok"}
+{"turn":256,"line":"note meant: capture nearest unaligned clans did: 434 retarget to clan 385 one step off, 436 to 220 at 59, end 1 surprised: nothing","result":"noted"}
+{"turn":256,"line":"{\"type\":\"move\",\"unit\":434,\"to\":89}","result":"ok"}
+{"turn":256,"line":"{\"type\":\"move\",\"unit\":436,\"to\":59}","result":"ok"}
+{"turn":257,"line":"end 1","result":"ok"}
+{"turn":257,"line":"note meant: keep capturing, each army to its nearest unaligned clan did: 416->137, 427->285, 429->206, 434->132, raise a horse; hungry armies may still survive on forage surprised: a 1-man horse army wins a 7 person clan in one turn","result":"noted"}
+{"turn":257,"line":"{\"type\":\"move\",\"unit\":416,\"to\":137}","result":"ok"}
+{"turn":257,"line":"{\"type\":\"move\",\"unit\":427,\"to\":285}","result":"ok"}
+{"turn":257,"line":"{\"type\":\"move\",\"unit\":429,\"to\":206}","result":"ok"}
+{"turn":257,"line":"{\"type\":\"move\",\"unit\":434,\"to\":132}","result":"ok"}
+{"turn":257,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":258,"line":"end 1","result":"ok"}
+{"turn":258,"line":"note meant: keep capturing (clans joined 14, standing 24.2) did: 416->314, 427->316, 436->388, 429->290, 438->170, raise one more horse surprised: 436 sent to (-13,2) from the capital went east to (-5,6) again, so west of my capital is a long detour","result":"noted"}
+{"turn":258,"line":"{\"type\":\"move\",\"unit\":416,\"to\":211}","result":"ok"}
+{"turn":258,"line":"{\"type\":\"move\",\"unit\":427,\"to\":316}","result":"ok"}
+{"turn":258,"line":"{\"type\":\"move\",\"unit\":436,\"to\":260}","result":"ok"}
+{"turn":258,"line":"{\"type\":\"move\",\"unit\":429,\"to\":290}","result":"ok"}
+{"turn":258,"line":"{\"type\":\"move\",\"unit\":438,\"to\":60}","result":"ok"}
+{"turn":258,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":259,"line":"end 1","result":"ok"}
+{"turn":259,"line":"note meant: keep capturing, standing 26.0 did: 427->316 clan, 429->352, 436->233, 434->211, 441->59, raise 2 horses surprised: a hungry 1-man army disbanded at (-8,13) and its man rejoined the clan at my capital","result":"noted"}
+{"turn":259,"line":"{\"type\":\"move\",\"unit\":427,\"to\":314}","result":"ok"}
+{"turn":259,"line":"{\"type\":\"move\",\"unit\":429,\"to\":352}","result":"ok"}
+{"turn":259,"line":"{\"type\":\"move\",\"unit\":436,\"to\":233}","result":"ok"}
+{"turn":259,"line":"{\"type\":\"move\",\"unit\":434,\"to\":211}","result":"ok"}
+{"turn":259,"line":"{\"type\":\"move\",\"unit\":441,\"to\":59}","result":"ok"}
+{"turn":259,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":260,"line":"end 1","result":"ok"}
+{"turn":260,"line":"note meant: more clans; try pack animals now that store holds 0.4 animals did: pack on 448 and send to 253; 434->19, 429->55, 436->255, 438->236; raise a horse surprised: Red freed clan 188 from me; no clan farming any more, all herding","result":"noted"}
+{"turn":260,"line":"{\"type\":\"pack\",\"unit\":448,\"on\":true}","result":"ok"}
+{"turn":260,"line":"{\"type\":\"move\",\"unit\":448,\"to\":100}","result":"ok"}
+{"turn":260,"line":"{\"type\":\"move\",\"unit\":434,\"to\":239}","result":"ok"}
+{"turn":260,"line":"{\"type\":\"move\",\"unit\":429,\"to\":322}","result":"ok"}
+{"turn":260,"line":"{\"type\":\"move\",\"unit\":436,\"to\":292}","result":"ok"}
+{"turn":260,"line":"{\"type\":\"move\",\"unit\":438,\"to\":350}","result":"ok"}
+{"turn":260,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":261,"line":"end 1","result":"ok"}
+{"turn":261,"line":"note meant: more clans, standing 29.5 and climbing about 2 a turn did: 429->362, 436->187, 434->314, 438 on to 236, 441->188, raise a horse surprised: nothing; armies starving after winning does not matter much since the man rejoins","result":"noted"}
+{"turn":261,"line":"{\"type\":\"move\",\"unit\":429,\"to\":383}","result":"ok"}
+{"turn":261,"line":"{\"type\":\"move\",\"unit\":436,\"to\":354}","result":"ok"}
+{"turn":261,"line":"{\"type\":\"move\",\"unit\":434,\"to\":211}","result":"ok"}
+{"turn":261,"line":"{\"type\":\"move\",\"unit\":441,\"to\":316}","result":"ok"}
+{"turn":261,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":262,"line":"end 1","result":"ok"}
+{"turn":262,"line":"note meant: clear the cluster east of my horses; each capture is ~5 people did: 429->367, 436->349, 438->181, 448->74, 451->220, 457->170, raise two horses surprised: army pillaging Red land happens just by standing on it","result":"noted"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":429,\"to\":415}","result":"ok"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":436,\"to\":385}","result":"ok"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":438,\"to\":414}","result":"ok"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":448,\"to\":254}","result":"ok"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":451,\"to\":59}","result":"ok"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":457,\"to\":60}","result":"ok"}
+{"turn":262,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":262,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":263,"line":"end 1","result":"ok"}
+{"turn":263,"line":"note meant: keep capturing, 30 clans joined; rival clans seem takable too (Blue freed one from Red by an army) did: 429->367 at 416, 436->48, 438->453, 448->454, 461->253, 462->51, raise a horse surprised: nothing","result":"noted"}
+{"turn":263,"line":"{\"type\":\"move\",\"unit\":429,\"to\":416}","result":"ok"}
+{"turn":263,"line":"{\"type\":\"move\",\"unit\":436,\"to\":449}","result":"ok"}
+{"turn":263,"line":"{\"type\":\"move\",\"unit\":438,\"to\":447}","result":"ok"}
+{"turn":263,"line":"{\"type\":\"move\",\"unit\":448,\"to\":378}","result":"ok"}
+{"turn":263,"line":"{\"type\":\"move\",\"unit\":461,\"to\":100}","result":"ok"}
+{"turn":263,"line":"{\"type\":\"move\",\"unit\":462,\"to\":252}","result":"ok"}
+{"turn":263,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":263,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":264,"line":"end 1","result":"ok"}
+{"turn":264,"line":"note meant: capture the rest and test whether an army on a Red clan home wins that clan did: 436->367, 438->326, 448->Red clan 307 at 374, disband 441 before it surrenders to Red, two idle horses west, raise 2 surprised: an army surrendering hands its person to Red","result":"noted"}
+{"turn":264,"line":"{\"type\":\"move\",\"unit\":436,\"to\":416}","result":"ok"}
+{"turn":264,"line":"{\"type\":\"move\",\"unit\":438,\"to\":566}","result":"ok"}
+{"turn":264,"line":"{\"type\":\"move\",\"unit\":448,\"to\":374}","result":"ok"}
+{"turn":264,"line":"{\"type\":\"disband\",\"unit\":441}","result":"ok"}
+{"turn":264,"line":"{\"type\":\"move\",\"unit\":464,\"to\":55}","result":"ok"}
+{"turn":264,"line":"{\"type\":\"move\",\"unit\":465,\"to\":254}","result":"ok"}
+{"turn":264,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":264,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":265,"line":"end 1","result":"ok"}
+{"turn":265,"line":"note meant: test whether the Red capital can fall to my horses: they are passing 2 tiles from it on the way west did: 451 and 457 to Red capital 472, 461->74, 462->51, 436->183, 438->314, raise 2 surprised: horses sent west walked east across the whole map to within reach of Red capital; path length not shown when ordering","result":"noted"}
+{"turn":265,"line":"{\"type\":\"move\",\"unit\":451,\"to\":472}","result":"ok"}
+{"turn":265,"line":"{\"type\":\"move\",\"unit\":457,\"to\":472}","result":"ok"}
+{"turn":265,"line":"{\"type\":\"move\",\"unit\":461,\"to\":254}","result":"ok"}
+{"turn":265,"line":"{\"type\":\"move\",\"unit\":462,\"to\":252}","result":"ok"}
+{"turn":265,"line":"{\"type\":\"move\",\"unit\":436,\"to\":514}","result":"ok"}
+{"turn":265,"line":"{\"type\":\"move\",\"unit\":438,\"to\":211}","result":"ok"}
+{"turn":265,"line":"{\"type\":\"move\",\"unit\":475,\"to\":143}","result":"ok"}
+{"turn":265,"line":"{\"type\":\"move\",\"unit\":476,\"to\":280}","result":"ok"}
+{"turn":265,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":265,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":266,"line":"end 1","result":"ok"}
+{"turn":266,"line":"note meant: find out why Red dropped to 0 did: why 410 surprised: Red Standing is 0 the turn my lone horseman reached its capital","result":"noted"}
+{"turn":266,"line":"why 410","result":"ok"}
+{"turn":266,"line":"note meant: eliminate Blue the same way: Red fell to one horseman because no army stood on its capital did: 451 and 461 to Blue capital 755; others keep collecting unaligned incl. former Red clans; raise 2 surprised: a whole civ eliminated on turn 16 by one horseman raised from one clan","result":"noted"}
+{"turn":266,"line":"{\"type\":\"move\",\"unit\":451,\"to\":755}","result":"ok"}
+{"turn":266,"line":"{\"type\":\"move\",\"unit\":461,\"to\":755}","result":"ok"}
+{"turn":266,"line":"{\"type\":\"move\",\"unit\":448,\"to\":440}","result":"ok"}
+{"turn":266,"line":"{\"type\":\"move\",\"unit\":479,\"to\":60}","result":"ok"}
+{"turn":266,"line":"{\"type\":\"move\",\"unit\":480,\"to\":59}","result":"ok"}
+{"turn":266,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":266,"line":"{\"type\":\"raise\",\"n\":1,\"fighter\":\"horsemen\"}","result":"ok"}
+{"turn":267,"line":"end 1","result":"ok"}
+{"turn":268,"line":"end 1","result":"ok"}
+{"turn":268,"line":"note meant: check whether anything is still playable after the win did: try the offered move and end 1 surprised: a move and end are still listed although the game is over","result":"noted"}
+{"turn":268,"line":"{\"type\":\"move\",\"unit\":462,\"to\":249}","result":"refused: the game is over"}
+{"turn":269,"line":"end 1","result":"ok"}
+{"turn":269,"line":"note meant: reach 100 turns from the pick did: end 81, every other order is refused since the game is over so nothing in these turns can be steered surprised: end still advances a finished game","result":"noted"}
+{"turn":350,"line":"end 81","result":"ok"}
+{"turn":350,"line":"view","result":"ok"}
+{"turn":350,"line":"note checkpoint: standing 51.5 raising: clans won before the game ended at turn +18, then their own growth blocking: game over, every order refused next: nothing to try","result":"noted"}
+{"turn":350,"line":"note could not tell: army move: how many turns or steps a march takes before ordering it; west tiles near my capital were 43 steps and horses walked through Red land","result":"noted"}
+{"turn":350,"line":"note could not tell: horsemen: how far one marches in a turn compared with warriors, and whether the extra food was worth it","result":"noted"}
+{"turn":350,"line":"note could not tell: pack animals: when the order would actually load animals; the army said packing on with 0.0 animals while the store held 0.4 to 3.9","result":"noted"}
+{"turn":350,"line":"note could not tell: raise: whether the man taken and the man returned by a starving army changed my Standing at all","result":"noted"}
+{"turn":350,"line":"note could not tell: claim: why claimed new homes still paid no levy (they do not trade at my market) and what would change that","result":"noted"}
+{"turn":350,"line":"note could not tell: gift: who it could ever reach; it reached no clan all game","result":"noted"}
+{"turn":350,"line":"note could not tell: end: why a finished game still advances and moves Standing","result":"noted"}
+{"turn":350,"line":"view","result":"ok"}
