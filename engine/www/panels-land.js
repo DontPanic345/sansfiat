@@ -36,7 +36,7 @@ export function festivalShape(ctx, m) {
  *  adds to the festival's worth or takes from it. */
 function festivalFeast(ctx, m) {
   const days = m.feast_days;
-  if (!(m.feast >= 0.005 || days <= -0.05)) return [];
+  if (!(m.feast >= 0.005 || days <= -ctx.rules.beer.felt)) return [];
   const who = m.feast_by != null ? civName(ctx, m.feast_by) : 'No civ now';
   const beer = m.feast_given >= ctx.rules.beer.least ? `${f1(m.feast_given)} beer` : 'no beer last turn';
   return [{

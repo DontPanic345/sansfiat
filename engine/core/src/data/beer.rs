@@ -40,6 +40,8 @@ pub struct FeastRules {
     pub habit: f64,
     /// What each share of a feast short of what clans are used to takes off it.
     pub miss: f64,
+    /// Days a feast adds to its festival's worth, or takes off it, under which nobody speaks of it.
+    pub felt: f64,
     /// Food a person a turn a full feast is worth to a home on its tile.
     pub home: f64,
     /// Beer under which no feast is held.
@@ -60,6 +62,7 @@ pub const FEAST: FeastRules = FeastRules {
     far: 18.0 * DAY,
     habit: 0.95,
     miss: 1.0,
+    felt: 1.0 * DAY,
     home: 1.0,
     least: 0.05,
     quiet: 10,

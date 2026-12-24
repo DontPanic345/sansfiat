@@ -93,7 +93,7 @@ export function feastRow(ctx, c, places = c.feasts) {
   else if (!places.some((p) => p.clans > 0 && held(p) >= rules.beer.least)) last = 'no feast: no beer in the store';
   else last = 'no feast last turn: the store gives its beer next turn';
   // Clans that miss the beer weigh its market under one that never had any.
-  if (places.some((p) => p.clans > 0 && p.days <= -0.05)) last += ' · its clans miss the beer and may leave';
+  if (places.some((p) => p.clans > 0 && p.days <= -rules.beer.felt)) last += ' · its clans miss the beer and may leave';
   return {
     label: 'Feast',
     value: `${f1(c.beer)} beer a turn, ${last}`,

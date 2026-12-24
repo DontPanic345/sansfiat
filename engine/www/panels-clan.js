@@ -25,7 +25,7 @@ export function clanShape(ctx, k) {
   const { v, rules } = ctx;
   const civ = k.civ != null ? v.civs[k.civ] : null;
   const cost = k.routes.reduce((a, r) => a + r.cost, 0);
-  const feast = k.market != null && v.markets[k.market]?.feast >= 0.05;
+  const feast = k.market != null && v.markets[k.market]?.feast_days >= rules.beer.felt;
   const now = k.starving
     ? 'Starving'
     : k.market != null

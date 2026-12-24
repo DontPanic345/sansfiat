@@ -1,4 +1,35 @@
-# #553 judge: the beer control and the readings (build-4)
+# #553 judge
+
+## The merge verdict: better, with less doubt
+
+`sansfiat judge --compare` of main's own `sweep --judge --json` (the review ran it on main's head) and `judge.json.gz`. Main equals the
+branch's no-beer control on every map and every metric, but for the row beer adds to `trade.goods`. Neither run carries floors: these are #550's, one null
+run, so a floor of 0 is weak.
+
+| Score | Main | Branch | Change | Floor |
+|---|---|---|---|---|
+| Standing: civs' share of people at +200 | 0.4604 | 0.5370 | +0.0766 | 0.0094 |
+| Standing: leader's share at +200 | 0.2711 | 0.3001 | +0.0290 | 0.0006 |
+| Doubt: lead changes | 24 | 11 | −13 | 0 |
+| Doubt: swings | 33 | 38 | +5 | 0 |
+| Doubt: spread at +200 | 0.2337 | 0.2230 | −0.0107 | 0.0098 |
+| Decisions: AI orders in 100 turns | 130.8 | 154.4 | +23.6 | 10.6 |
+| Motion: clans changing hands | 694 | 845 | +151 | 3 |
+| Motion: people changing hands | 4697 | 5040 | +343 | 93 |
+| Motion: land changing hands | 2118 | 2628 | +510 | 162 |
+| Health: panics, digest mismatches | 0, 0 | 0, 0 | 0 | 0 |
+| Armies: camps lost | 9 | 8 | −1 | 2 |
+| Led civ's Standing over the idle one | 0.137 | 0.122 | −0.015 | 0.0094 |
+
+- **The question** (clans at a civ's markets, capital towns): clans 285 to 413, up on six of seven maps, down on small 9 (42 to 38). Towns 3 to 6, up on
+  small 6, small 9 and medium 9, level on the others.
+- **Mechanism.** 16 of 21 civs feast. Without the feast, beer gains nothing (`probe.md`), and a host that stops loses clans (`canvas.md`).
+- **Earlier pieces.** Pack animals still widen the ring for 19 of 20 civs measured (17 of 17 on main). Settlements founded go from 6 to 24, and
+  settlements standing at +200 from 6 to 21. The planner's led civ wins 7 of 21 games, 11 on main; it is ahead of idle in 16 on both.
+- **Does it pay the host?** (`review/host.rs`, small 304 to 331, one civ at a time pours 4 or 0 from the pick, 100 turns.) Pouring: 971 clans at its market
+  against 867, 1933 of its own against 1725, its share of people 1471 points summed against 1353, and 10 civs out against 13.
+
+# build-4's readings
 
 Built on b5def2c's sketch and build-3's tuning, with no number changed here. Run from `engine/`:
 

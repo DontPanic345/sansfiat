@@ -302,7 +302,7 @@ pub fn go(w: &mut World) {
             let text = match now {
                 Some(m) => {
                     let at = w.at(w.markets[&m].tile);
-                    let what = if w.markets[&m].feast > 0.0 { "feast" } else { "festival" };
+                    let what = if beer::held(&w.markets[&m]) { "feast" } else { "festival" };
                     match considered.iter().find(|x| x.0 == m) {
                         Some(x) => format!("went to the {what} at {at}: worth {:.1} to it", x.1),
                         None => format!("went to the {what} at {at}"),
@@ -316,7 +316,7 @@ pub fn go(w: &mut World) {
                     None => "stopped going to a festival: none is worth the walk".to_string(),
                 },
             };
-            let short = was.and_then(|m| w.markets.get(&m)).is_some_and(|m| beer::draw(m, 0.0) < 0.0);
+            let short = was.and_then(|m| w.markets.get(&m)).is_some_and(beer::missed);
             w.note(id, if short { format!("{text}; the beer ran short at its old one") } else { text });
         }
     }

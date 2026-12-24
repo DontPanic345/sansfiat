@@ -125,6 +125,16 @@ pub fn draw(m: &Market, cost: f64) -> f64 {
     FEAST.draw * (m.feast - FEAST.miss * missing) * (1.0 - cost / FEAST.far).max(0.0)
 }
 
+/// Whether clans speak of `m`'s feast: it adds `FEAST.felt` or more to the worth of going there.
+pub fn held(m: &Market) -> bool {
+    draw(m, 0.0) >= FEAST.felt
+}
+
+/// Whether clans miss the beer at `m`: running short, it takes `FEAST.felt` or more off the worth of going there.
+pub fn missed(m: &Market) -> bool {
+    draw(m, 0.0) <= -FEAST.felt
+}
+
 /// What `c`'s festival's feast is worth to a home on `home`, in food a person: most at the market's door
 /// and less with each step away.
 pub(crate) fn home_pull(w: &World, c: &Clan, home: usize) -> f64 {

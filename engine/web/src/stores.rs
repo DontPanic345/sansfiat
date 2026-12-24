@@ -83,6 +83,7 @@ pub(crate) fn beer_rules() -> Value {
         "worth": FEAST.worth,
         "far": FEAST.far,
         "least": FEAST.least,
+        "felt": FEAST.felt,
         "spoil": spoil(BEER),
         "food_spoil": spoil(engine::data::GRAIN),
         "brew_days": BREW.days,

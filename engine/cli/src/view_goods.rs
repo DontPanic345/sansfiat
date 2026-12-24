@@ -93,7 +93,7 @@ pub(crate) fn feast_words(w: &World, civ: u32) -> String {
         .collect();
     let missed = gifts::gift_places(w, civ)
         .iter()
-        .any(|p| at.contains_key(&p.market) && w.markets.get(&p.market).is_some_and(|m| beer::draw(m, 0.0) < 0.0));
+        .any(|p| at.contains_key(&p.market) && w.markets.get(&p.market).is_some_and(beer::missed));
     let missed = if missed { "; its clans miss the beer and may leave" } else { "" };
     let feasts = if feasts.is_empty() { "none".to_string() } else { feasts.join(", ") };
     format!("beer gift {:.1} a turn, held {:.1}, feasts last turn: {feasts}{missed}", c.beer, c.store[BEER].max(0.0))

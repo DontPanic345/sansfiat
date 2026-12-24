@@ -215,6 +215,9 @@ fn clans_get_used_to_a_feast_at_once_and_forget_it_slowly() {
         draws.push(beer::draw(&w.markets[&market], 0.0));
     }
     assert!(draws[..3].iter().any(|&d| d < 0.0), "a few turns after the last cup it is missed: {draws:?}");
+    // Never 0, but under a day nobody speaks of it.
+    let m = &w.markets[&market];
+    assert!(draws[79] < 0.0 && !beer::missed(m) && !beer::held(m));
     assert!(draws[79] > draws[9] && draws[79] > -0.05 * FEAST.draw, "and then forgotten: {draws:?}");
 }
 

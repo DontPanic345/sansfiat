@@ -38,3 +38,7 @@
   there, with fewer clans).
 - Doubling the beer gift adds little, as most stores run out. More beer would have to come from brewing (`BREW.hold`), which isn't tuned here.
 - `live.mjs stepper Raise 4 go` raises nobody and says nothing in the lines I read; `button "Raise…"` then `press 'button[data-role="go"]'` works.
+
+## review → later pieces
+- What a market's feast adds or takes never fades to exactly 0. Ask `beer::held` and `beer::missed` whether to speak of it, not `feast > 0`.
+- The AI pours 4 a turn whatever its store holds, so stores run dry and crowds come and go. The ideas issue has the question.
