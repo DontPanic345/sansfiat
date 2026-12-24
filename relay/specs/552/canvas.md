@@ -1,6 +1,6 @@
 # The page, played (build-3)
 
-Two games of a hundred turns past the pick, on the page alone: small 61288 as Gold, medium 9 as Red. The faults are ranked by what
+Row 13 is the review's. Two games of a hundred turns past the pick, on the page alone: small 61288 as Gold, medium 9 as Red. The faults are ranked by what
 they cost the player. "Before" is the build of `d4fd30e`; each script below fails on it (run there, five of five) and passes now.
 
 ## Fixed
@@ -19,6 +19,7 @@ they cost the player. "Before" is the build of `d4fd30e`; each script below fail
 | 10 | The map moved under the pointer when the panel's height changed | The panel keeps one height | `sight.mjs` |
 | 11 | A clan's tooltip didn't say whose it was; the open legend covered half the map | It says "(yours)", "(Red's)", "(no civ's)"; the legend opens by itself only on a wide window | `sight.mjs` |
 | 12 | "People leave for others" was an alert every few turns, with nothing to do about it; the Why list repeated the ledger | Feed only; the two repeated notes are gone | `threat.mjs`, `core/tests/alerts.rs` |
+| 13 | **Forage and Pillage stayed live on ground already stripped, and brought nothing, unsaid** (small 2, t351 and t337, the review's play) | Greyed with the turns the ground still rests; the Food in row says it | `words.mjs` |
 
 Before and after: `play/small-61288-t235.png` and `play/small-61288-t259.png` (the panel); `play/after-sight.png`, `after-route.png`, `after-threat.png`,
 `after-posts.png`, `after-words.png` (each fix, staged).

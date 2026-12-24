@@ -84,8 +84,9 @@ export function campShape(ctx, u) {
         : '';
       buttons.push({ label: 'Paint (P)', paint: 'paint', why: full }, { label: 'Unpaint (U)', paint: 'unpaint' });
     }
-    buttons.push({ label: 'Forage', action: unitOrder(u, { type: 'forage' }) });
-    buttons.push({ label: 'Pillage', action: unitOrder(u, { type: 'pillage' }) });
+    const idle = marching ? '' : restWords(u);
+    buttons.push({ label: 'Forage', action: unitOrder(u, { type: 'forage' }), idle });
+    buttons.push({ label: 'Pillage', action: unitOrder(u, { type: 'pillage' }), idle });
     buttons.push({ label: 'Resupply', action: unitOrder(u, { type: 'resupply' }) });
     buttons.push(...switchButtons(u));
     if (u.kind === 'camp') buttons.push({ label: `Pack animals: ${u.packs ? 'on' : 'off'}`, action: unitOrder(u, { type: 'pack', on: !u.packs }) });
@@ -144,6 +145,11 @@ function payRow(ctx, u) {
   return { label: 'Pay', value: `${wares.join(', ')} at the festival at (${hex(ctx, market.tile)})`, tip };
 }
 
+/** Why its tile gives no food: an army stripped it and it still rests; empty when it doesn't. */
+function restWords(u) {
+  return u.rests > 0 ? `this ground is stripped: nothing to take for ${plural(u.rests, 'more turn')}` : '';
+}
+
 /** What last turn put in its pack: from forage, pillage and its line. None before a turn has ended. */
 function cameRow(u) {
   if (!u.came) return [];
@@ -152,7 +158,7 @@ function cameRow(u) {
     [u.came.pillaged, 'pillaged'],
     [u.came.brought, 'its line brought'],
   ].filter(([x]) => x >= 0.05).map(([x, what]) => `${what} ${f1(x)}`);
-  return [{ label: 'Food in', value: `last turn: ${bits.join(', ') || 'nothing'}`, tip: 'What came into its pack: what it took from its tile and what its line carried' }];
+  return [{ label: 'Food in', value: `last turn: ${bits.join(', ') || 'nothing'}${u.rests > 0 ? `; ${restWords(u)}` : ''}`, tip: 'What came into its pack: what it took from its tile and what its line carried' }];
 }
 
 /** Raise…: a count of one kind into this army, each refused with the engine's reason (greyed). */

@@ -12,7 +12,7 @@
 //
 // A list row selects its `select`, or centres the map on its tile `centre`. `hooks`: {check(action) -> reason or '',
 // run(action), arm(kind), armed, paint(mode), painting, select(sel), centre(tile), pick({store, name})}.
-// A number row with `pick` is a button that picks that good (`picked` marks it); an action with `why` is greyed with it, as an arm or a paint button is; a number with `grey` reads dim.
+// A number row with `pick` is a button that picks that good (`picked` marks it); an action with `why` is greyed with it, as an arm or a paint button is, and one the rules allow is greyed with `idle`, why it would do nothing; a number with `grey` reads dim.
 //
 // Each part carries `data-role` for scripts (`window.game.ui()`): `panel` (with `data-key`), `panel-name`, `panel-close`,
 // `doing`, `number` and `list-row` (with `data-label`), `reason` (with `data-turn`), `action` (with `data-action`, the label's
@@ -132,7 +132,7 @@ export function render(slot, shape, hooks) {
       if (b.why) refused.push(`${b.label}: ${b.why}`);
       row.append(TAG('button', { type: 'button', ...role(b, 'paint', b.why), text: b.label, 'aria-pressed': String(hooks.painting === b.paint), disabled: !!b.why, title: b.why || null, onclick: () => hooks.paint(b.paint) }));
     } else if (b.action) {
-      const why = b.why ?? hooks.check(JSON.stringify(b.action));
+      const why = b.why ?? (hooks.check(JSON.stringify(b.action)) || b.idle || '');
       if (why) refused.push(`${b.label}: ${why}`);
       row.append(TAG('button', { type: 'button', ...role(b, 'order', why), text: b.label, disabled: why !== '', title: why || null, onclick: () => hooks.run(b.action) }));
     } else if (b.stepper) {

@@ -44,3 +44,9 @@
 - Keep −1 and Keep +1 are gone from the page: `stepper Keep… N go`. Labels with brackets need quotes in `live.sh`; `key P` and `key U` paint.
 - After `load` nothing is selected: press the civ's chip first. Look at each command's answer: a refused `select` leaves the old panel up.
 - An army wins a clan by ending its turn on its home, two turn ends when a rival holds it. Two turns past its pack it should be on its way or disbanded.
+
+## review
+
+- An army row has `rests`: the turn ends after this one its tile gives nothing. A button with `idle` is greyed with it when the rules allow the order but it would do nothing.
+- `list units` works in `live.mjs`; `list army` and `list camps` fail with a bare `Uncaught`.
+- A marching army's line brings little or nothing (its days go to the road), while the Line row says what all its labour would carry: read Food in beside it.

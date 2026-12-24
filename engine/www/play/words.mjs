@@ -1,6 +1,7 @@
 // The panel says what an order brings before it is given: a Raise… stepper stops at the people who can come, and says when
 // it makes a second army beside one; Keep… sets the keep in one order and the Gift row says when it stops the gift; and an
-// army that marches hungry says where it goes and that it surrenders if it stops on a rival's land. Exits non-zero on any miss.
+// army that marches hungry says where it goes and that it surrenders if it stops on a rival's land; and an army on ground
+// it has stripped has Forage greyed with the turns the ground rests, which are the turns it gives nothing. Exits non-zero on any miss.
 //   node www/play/words.mjs [--out DIR]
 import { mkdirSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -30,6 +31,17 @@ const SPEC = {
   armies: [{ civ: 0, at: { mark: 'n' }, people: 3, pack: 0 }],
   clans: [{ home: { mark: 'c' }, tiles: [{ mark: 'c' }, { mark: 'n' }], people: 6, civ: 1, market: 1 }, { home: { mark: 'v' }, tiles: [{ mark: 'v' }], people: 6, civ: 1, market: 0 }],
   stores: [{ civ: 0, food: 60 }],
+};
+// The led civ's army stands on open ground with grain on it and an empty pack.
+const STRIP = {
+  map: plains(8),
+  marks: marks(8, { A: [-4, 0], B: [5, 0], n: [-2, 0] }),
+  civs: [{ mark: 'A' }, { mark: 'B' }],
+  people: 12,
+  lead: 0,
+  armies: [{ civ: 0, at: { mark: 'n' }, people: 3, pack: 0 }],
+  stores: [{ civ: 0, food: 60 }],
+  food: [{ at: { mark: 'n' }, good: 1, amount: 6 }],
 };
 const page = await open('');
 try {
@@ -68,6 +80,30 @@ try {
   await page.eval(frames);
   const doing = (await page.panel()).doing;
   need(/Hungry \d turns/.test(doing) && doing.includes('it surrenders') && doing.includes('Marching to'), `the marching army says both (${doing})`);
+
+  await stage(page, STRIP);
+  const w = await page.eval('game.view()');
+  const id = Object.values(w.units).find((x) => x.civ === w.player && x.kind === 'camp').id;
+  const army = () => page.eval(`game.view().units[${id}]`);
+  const forage = async () => (await page.panel()).buttons.find((b) => b.label === 'Forage');
+  await page.select((await army()).tile, 'unit');
+  need(!(await forage()).disabled, 'Forage is live on fresh ground');
+  await page.button('Forage');
+  await page.button('End turn');
+  await page.eval(frames);
+  const { came: got, rests } = await army();
+  need(got.foraged > 0 && rests > 0, `the army strips the ground (${got.foraged.toFixed(1)} food), which rests ${rests} more turns`);
+  const b = await forage();
+  need(b.disabled && b.title.includes(`nothing to take for ${rests} more turn`), `Forage is greyed with the turns (${b.title})`);
+  need((await row(page, 'Food in')).includes('stripped'), `the Food in row says it (${await row(page, 'Food in')})`);
+  await page.shot(join(out, 'stripped.png'), 1);
+  let blank = 0;
+  for (; blank < 9 && (await forage()).disabled; blank++) {
+    await page.button('End turn');
+    await page.eval(frames);
+    need((await army()).came.foraged === 0, `turn ${blank + 1} of rest gives nothing`);
+  }
+  need(blank === rests, `Forage is live again after the ${rests} turns it said (${blank})`);
   for (const e of page.errors()) need(false, `page error: ${e}`);
 } catch (e) {
   need(false, e.stack ?? String(e));

@@ -51,3 +51,22 @@ The world changed only by `button`, `stepper`, `click`, `right`, `key`, `end` an
 and no `inspect` in either log. `load` reopens the same game's own save on a rebuilt page.
 On medium the page froze at t364 (`canvas.md`, 1): the 27 turns since the last save were pressed again from the log on a second page, and came to
 the same turn and Standing on every command, so the log holds them once.
+
+## Small 2 as Red (the review's play)
+
+What the two games above left unproved, or proved thinly, met here in play. Turns are the page's; `small-2.live.jsonl` holds each answer.
+
+| Lever | Turn | What the page showed |
+|---|---|---|
+| Signpost… | t309 | One tile lit, (-6, 2). At t339 "Clan 699, daughter of clan 624, founds Red's settlement at (-6, 2)" (`small-2-t340.png`) |
+| Raise… at a settlement | t345, t349, t354 | Horsemen from its own store: "raise 7.5" in its Spent row, a new army there |
+| Pack animals | t297; t345 | "none: no animals in the store" at the capital; at the settlement "4.2 of 6", and "animals 4.2" in its Spent row |
+| Pillage | t337 | Pressed on stripped ground: nothing, unsaid. Fixed (`canvas.md`, 13): greyed, "nothing to take for 4 more turns" (`small-2-pillage-rests.png`) |
+| Forage | t351 | The same fault and fix |
+| Raise… archers | t357 | Greyed: "you hold no forest to make bows on" |
+| Raise… horsemen | t295 | Greyed at the capital: "no clan at that store's market has an animal to spare" |
+| Gift | not pulled | It reached no clan all game. The row named the nearest market each turn, from the settlement once it stood: "9 steps from your settlement at (-6, 2)" |
+| Keep, Claim, Paint, switches | not pulled | Nothing called for them |
+
+Commands by kind: select 321, button 277, click 129, end 81, tip 63, stepper 54, list 52, look 12, shot 11, key 5, save 4, lead 1, ui 1. No `act`,
+`eval` or `inspect`. The last `load`s in the session check the fixes on copies of the save and are not in this log.

@@ -30,3 +30,17 @@ One `sansfiat sweep --judge --json` on build-1 (seven retro maps, every civ on t
 The likely cause of the fall in lead changes: a gift now comes from each store by the clans there, so which civ a visiting clan leans to differs from main's from early on, and every later turn with it. No number was tuned for it.
 
 The AI sets its gift more often (`setGift` 2.03 to 2.68 per 100 turns): it now sees clans at its settlements' markets too.
+
+# The review's verdict: not shown
+
+The sweep above still stands: no commit since build-1 moves the digest. It is every civ on the AI, where the piece's page changes play no part.
+
+| Played on the page | Before | Now | AI control's Standing | Idle |
+|---|---|---|---:|---:|
+| small 61288, Gold | 57.4 orders per 100, 4 levers | 115.8, 8 levers | 13.6% against 23.6% played | - |
+| small 2, Red | 101.0, 3 levers (#338); 16.4, 2 (M5) | 230.5, 5 levers | 33.1% against 61.8% played | falls at +41 |
+| medium 9, Red | none | 91.0, 7 levers | 10.9% against 20.5% played | - |
+
+Decisions rise on both maps that have an earlier play. The rise isn't shown to be this piece's: the earlier games predate #547, which made a march
+the way to win a clan, and marches and raises are 157 of small 2's 189 orders. Nobody played main as a control. On the AI, lead changes fall 27 to
+24 past a floor of 0 that rests on one null run.

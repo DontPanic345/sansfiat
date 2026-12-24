@@ -48,7 +48,7 @@ fn near_store(w: &World, u: &Unit) -> Option<Value> {
 }
 
 /// An army's `eats` (a turn), `came` (what its last turn put in its pack), `near_store`, `no_beasts`
-/// (why it leads no pack animals though told to), `attack` and `defence` (its whole strength, obsidian and hunger in, entrenchment out) and `pays`
+/// (why it leads no pack animals though told to), `rests` (the turn ends its tile lies stripped after this one), `attack` and `defence` (its whole strength, obsidian and hunger in, entrenchment out) and `pays`
 /// (`{market, wares}`, or `{none: reason}`).
 pub(crate) fn army_row(w: &World, u: &Unit, row: &mut Value) {
     if u.camp().is_none() {
@@ -58,6 +58,7 @@ pub(crate) fn army_row(w: &World, u: &Unit, row: &mut Value) {
     row["came"] = json!(w.came.get(&u.id));
     row["near_store"] = json!(near_store(w, u));
     row["no_beasts"] = json!(engine::pack::why_none(w, u.id));
+    row["rests"] = w.tiles[u.tile()].fallow.saturating_sub(1).into();
     let (attack, defence) = units::fight::total_might(u);
     row["attack"] = attack.into();
     row["defence"] = defence.into();

@@ -29,3 +29,8 @@ The table is `build-1.md`'s with two changes this step makes:
 
 Still a nuisance: `CampCutOff` comes on almost every planned march past the line's reach, when the pack lasts the way there. The panel gives
 the pack's turns; the alert doesn't. It is left: whether an army that means to live off its pack is in trouble is a rule's question.
+
+## Small 2 as Red (the review's play)
+
+104 alerts in 82 turns, all Red's own: hungry 42, cut off 30, starved 20, surrendered 5, fights 3, freed 2, retreated 1, capital threatened 1. The one capital
+alert (t328) was right and was answered by a raise. Hunger and a cut line are 72 of them, and most are marches meant to outrun their food.
