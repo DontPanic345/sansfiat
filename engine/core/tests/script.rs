@@ -55,6 +55,7 @@ fn the_script_logs_the_orders_it_gives() {
     assert!(orders.iter().any(|o| matches!(o, Order::Zone { .. })), "a Zone");
     assert!(orders.iter().any(|o| matches!(o, Order::Disband { .. })), "a Disband");
     assert!(w.log.iter().any(|a| matches!(a, Action::SetGift { .. })), "a SetGift");
+    assert!(w.log.iter().any(|a| matches!(a, Action::SetFeast { .. })), "a SetFeast");
     assert!(w.log.iter().any(|a| matches!(a, Action::SetKeep { .. })), "a SetKeep");
 }
 

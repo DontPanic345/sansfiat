@@ -110,7 +110,7 @@ fn the_days_a_herd_takes_follow_its_size() {
     let full = gathered(&reaps(&w, id, herding(0.5, carry)));
     let c = &w.clans[&id];
     let (_, yearly) = walks(&w, c.home, &c.territory);
-    let row = jobs(&w, 6.0, &[], &c.territory, &yearly, herding(0.5, 0.0), &[true; 4], false, 0.0);
+    let row = jobs(&w, 6.0, &[], &c.territory, &yearly, herding(0.5, 0.0), &[true; 4], false, 0.0, (0, 0.0));
     assert_eq!(row.get(Job::Herd).share, 0.5);
     assert!((none - without).abs() < EPS, "no animals, no days: {none} and {without}");
     assert!(full < half && half < none, "a bigger herd leaves less for gathering: {none} {half} {full}");

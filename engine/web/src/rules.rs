@@ -11,7 +11,7 @@ pub fn sizes() -> String {
     serde_json::to_string(&rows).unwrap()
 }
 
-/// The goods' names (the foods, then salt and obsidian), in the order of every basket, as JSON.
+/// The goods' names (the foods, then salt, obsidian and beer), in the order of every basket, as JSON.
 #[wasm_bindgen]
 pub fn goods() -> String {
     serde_json::to_string(&GOODS).unwrap()

@@ -18,7 +18,7 @@ the tuning build-3's, the sweep's control build-4's.
 | `hold` | 0.5 | beer a person past which a clan stops | `each` | 0.1 | beer a person for a full feast |
 | | | | `worth` | 3 | food a beer counts for in leaning |
 | | | | `memory` | 0.8 | how much of last turn's feast is kept |
-| | | | `draw` | 20 `DAY` | what a full feast adds to a festival's worth |
+| | | | `draw` | 15 `DAY` | what a full feast adds to a festival's worth |
 | | | | `home` | 1 | food a person a turn a full feast is worth to a home on its tile |
 | | | | `least` | 0.05 | beer under which no feast is held |
 | | | | `quiet` | 10 | turns without a feast before the next is news |

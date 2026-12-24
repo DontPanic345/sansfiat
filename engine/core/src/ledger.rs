@@ -20,6 +20,8 @@ pub struct Entry {
     /// Net of the clearing: what was posted and what came back.
     pub market: Basket,
     pub gift: Basket,
+    /// Beer drunk at the feast (`beer.rs`).
+    pub feast: Basket,
     pub armies: Basket,
     pub scouts: Basket,
     pub pay: Basket,
@@ -39,6 +41,7 @@ pub enum Cause {
     Levy,
     Market,
     Gift,
+    Feast,
     Armies,
     Scouts,
     Pay,
@@ -50,11 +53,12 @@ pub enum Cause {
 
 impl Entry {
     /// The causes by their names, in the order the views give them.
-    pub fn rows(&self) -> [(&'static str, &Basket); 10] {
+    pub fn rows(&self) -> [(&'static str, &Basket); 11] {
         [
             ("levy", &self.levy),
             ("market", &self.market),
             ("gift", &self.gift),
+            ("feast", &self.feast),
             ("armies", &self.armies),
             ("scouts", &self.scouts),
             ("pay", &self.pay),
@@ -79,6 +83,7 @@ impl Entry {
             Cause::Levy => &mut self.levy,
             Cause::Market => &mut self.market,
             Cause::Gift => &mut self.gift,
+            Cause::Feast => &mut self.feast,
             Cause::Armies => &mut self.armies,
             Cause::Scouts => &mut self.scouts,
             Cause::Pay => &mut self.pay,

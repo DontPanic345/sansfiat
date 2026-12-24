@@ -478,7 +478,7 @@ mod tests {
         w.clans.insert(id, c);
         settle::step(w);
         let sid = settle::at(w, t).expect("a settlement").id;
-        w.settlements.get_mut(&sid).unwrap().store = [40.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+        w.settlements.get_mut(&sid).unwrap().store = [40.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
         let army = stage.army(red, t, 3.0);
         let view = text(stage.world(), 0);
         let line = view.lines().find(|l| l.starts_with(&format!("  army {army} "))).expect("the army's line");

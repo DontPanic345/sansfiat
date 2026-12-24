@@ -3,6 +3,7 @@
 //! library finds barter exchange ratios with no money. The pre-game ends with centres far apart.
 
 pub mod actors;
+pub mod beer;
 pub mod civs;
 pub mod claim;
 pub mod clans;

@@ -56,8 +56,9 @@ pub struct Goods {
     scores: GoodsScores,
 }
 
+/// The goods dug at a source: salt and obsidian.
 fn wares() -> impl Iterator<Item = usize> {
-    (0..N).filter(|&g| !GOOD[g].eaten)
+    (0..N).filter(|&g| !GOOD[g].eaten && GOOD[g].dig > 0.0)
 }
 
 impl Goods {
@@ -80,7 +81,7 @@ impl Goods {
         }
         for m in w.markets.values().filter(|m| m.traders >= 2) {
             self.scores.festivals += 1;
-            self.scores.festivals_wares += (m.wares > 0.0) as u32;
+            self.scores.festivals_wares += wares().any(|g| m.ware[g] > 0.0) as u32;
             for (k, g) in wares().enumerate() {
                 self.scores.goods[k].festivals += (m.ware[g] > 0.0) as u32;
             }

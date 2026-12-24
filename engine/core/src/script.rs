@@ -1,7 +1,7 @@
 //! The scripted game: the engine's second player, run by `sansfiat digest --lead` and by the wasm
 //! build's `Sim::lead_orders` (`cross-build.mjs` checks the two agree).
 
-use crate::data::{Fighter, FOREST, HILLS, LEANING, REACH, UNIT};
+use crate::data::{Fighter, FEAST, FOREST, HILLS, LEANING, REACH, UNIT};
 use crate::world::{Action, Phase};
 use crate::{land, outlook, units, Order, World};
 
@@ -17,7 +17,7 @@ use crate::{land, outlook, units, Order, World};
 /// 4. If the player's camp has no `dest`: `Order::Move` to the first accepted of the other civs'
 ///    capitals in civ id order, then its own capital.
 /// 5. When `n == 60`: `Order::Disband { n: Some(1) }`, if there is a camp.
-/// 6. When `n == 10`: `SetGift` twice the default (`2 × LEANING.gift_default`); when `n == 50`:
+/// 6. When `n == 10`: `SetGift` twice the default (`2 × LEANING.gift_default`) and `SetFeast` twice its (`2 × FEAST.gift`); when `n == 50`:
 ///    `SetKeep { food: Some(5.0) }`; when `n == 70`: `SetKeep { food: None }`.
 /// 7. When `n == 2`: `Order::Route` for the scout from the capital to the first forest or hills tile by
 ///    index seven steps out (ignored when there is none).
@@ -114,6 +114,7 @@ impl Lead {
         }
         if n == 10 {
             let _ = w.act(Action::SetGift { food: 2.0 * LEANING.gift_default });
+            let _ = w.act(Action::SetFeast { beer: 2.0 * FEAST.gift });
         }
         if n == 50 {
             let _ = w.act(Action::SetKeep { food: Some(5.0) });

@@ -6,6 +6,7 @@
 use std::collections::BTreeMap;
 
 use crate::actors::{self, Route};
+use crate::beer;
 use crate::clans::Clan;
 use crate::data::*;
 use crate::fields;
@@ -96,7 +97,8 @@ pub struct Step {
 /// step has it. Each step is valued from its home by what its labour could reap (`reap::could_reap`):
 /// the territory with the new home in it, less the tiles another clan holds other than the home, trimmed
 /// to the radius, and the festival route priced from there, with what the clan's load at its festival
-/// would gain in trade from there (`markets::load_to`). A step is taken when it feeds the clan
+/// would gain in trade from there (`markets::load_to`) and what its festival's feast is worth there
+/// (`beer::home_pull`). A step is taken when it feeds the clan
 /// better than staying by `TOWN.margin`, the better of the two if both do. `None` when the rule does not apply (towns off, fields closed, neither
 /// a farmer nor on a shared home): the move step's own home step then runs.
 pub fn step(w: &World, prices: &mut Prices, c: &Clan, changed: &[usize]) -> Option<Step> {
@@ -107,7 +109,9 @@ pub fn step(w: &World, prices: &mut Prices, c: &Clan, changed: &[usize]) -> Opti
     }
     let value = |prices: &mut Prices, home: usize, territory: &[usize]| {
         let (routes, gain) = prices.routes(w, c, home);
-        reap::could_reap(w, c.id, c.people, &c.larder(), &routes, home, territory, Split::planned(c)) + gain / c.people
+        reap::could_reap(w, c.id, c.people, &c.larder(), &routes, home, territory, Split::planned(c))
+            + gain / c.people
+            + beer::home_pull(w, c, home)
     };
     // The territory from `home`: the changed territory with `home` in it, less the tiles another clan
     // holds other than the home, trimmed to the radius.

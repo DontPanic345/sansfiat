@@ -73,6 +73,8 @@ pub struct Reaped {
     pub change: f64,
     /// The animals the herd's land carries, at the share's full days.
     pub carry: f64,
+    /// The days worked at brewing (`Job::Brew`).
+    pub brewing: f64,
 }
 
 impl Reaped {
@@ -87,6 +89,7 @@ impl Reaped {
             herd: 0.0,
             change: 0.0,
             carry: 0.0,
+            brewing: 0.0,
         }
     }
 
@@ -200,7 +203,8 @@ fn reap_within(
             *g *= scale;
         }
     }
-    Reaped { dug: j.dug, dug_at: j.from, takes, grain, days, herd, change, carry }
+    let brewing = j.get(Job::Brew).work.iter().sum();
+    Reaped { dug: j.dug, dug_at: j.from, takes, grain, days, herd, change, carry, brewing }
 }
 
 /// Whether `territory` would harvest the clan's whole target this turn (`reap` scaled down to

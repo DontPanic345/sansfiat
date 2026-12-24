@@ -2,6 +2,7 @@
 //! unit, and a rule's reason is one `note` beside it. Every file's items are re-exported here, so
 //! `crate::data::X` names the same item whatever file it is in.
 
+mod beer;
 mod civs;
 mod clans;
 mod game;
@@ -12,6 +13,7 @@ mod map;
 mod pack;
 mod units;
 
+pub use self::beer::*;
 pub use self::civs::*;
 pub use self::clans::*;
 pub use self::game::*;

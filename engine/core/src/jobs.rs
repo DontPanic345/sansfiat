@@ -1,6 +1,7 @@
 //! The jobs a clan's days go to. After its walks, a clan's labour is split over its jobs, each a row of
 //! `Jobs`: gathering (the foods of the tiles it gathers), the field job (grain, `fields.rs`), the dig
-//! job (the salt and obsidian of the tiles with a source, `sources.rs`) and the herd job (`herds.rs`). A row is a job's share of the
+//! job (the salt and obsidian of the tiles with a source, `sources.rs`), the herd job (`herds.rs`) and the brew
+//! job (`beer.rs`). A row is a job's share of the
 //! days, its tiles and its days on each tile. What a job makes is made where its row is read: gathering
 //! in `reap::reap_within`, grain in `fields::sow`, and the dug goods here, from `GOOD[g].dig`. A new job is
 //! a `Job` variant, a row built here from its tiles and share, and what it makes.
@@ -20,6 +21,7 @@ pub enum Job {
     Fields,
     Dig,
     Herd,
+    Brew,
 }
 
 /// One job: its share of the days after the routes, its tiles (indices into the territory), and what its
@@ -72,7 +74,8 @@ pub fn of_clan(
     let c = w.clans.get(&id);
     let dig = !c.is_some_and(|c| c.starving);
     let nursing = c.map_or(0.0, |c| c.nursing);
-    jobs(w, people, routes, tiles, yearly, split, gathers, dig, nursing)
+    let brew = c.map_or((0, 0.0), |c| (c.home, c.brew));
+    jobs(w, people, routes, tiles, yearly, split, gathers, dig, nursing, brew)
 }
 
 /// The jobs of a clan's labour over `tiles` (its territory, with `yearly` walks): gathering at
@@ -82,6 +85,9 @@ pub fn of_clan(
 /// shares. A field tile is a tile with ground that yields: days are not sown on grain still wild. With no
 /// field tile, `fields` gives nothing and all labour gathers; with no source tile, or with `dig` off, there is
 /// no dig job. `nursing` days (its children's, `Clan.nursing`) come off its labour first, as its routes' do.
+/// `brew` is the clan's home and the days it means to brew (`Clan.brew`): the brew job's share is those days
+/// over what the routes leave, at most all of it, taken from every other job by their shares, on the home tile
+/// with no walk.
 #[allow(clippy::too_many_arguments)]
 pub fn jobs(
     w: &World,
@@ -93,6 +99,7 @@ pub fn jobs(
     gathers: &[bool],
     dig: bool,
     nursing: f64,
+    brew: (usize, f64),
 ) -> Jobs {
     let fk: Vec<usize> = (0..tiles.len())
         .filter(|&k| fields::ground(w, tiles[k]) > 0.0 && fields::yield_a_day(w, tiles[k]) > 0.0)
@@ -105,17 +112,42 @@ pub fn jobs(
     let hk: Vec<usize> =
         (0..tiles.len()).filter(|&k| split.herds > 0.0 && gathers[k] && herds::graze(w, tiles[k]) > 0.0).collect();
     let h = if hk.is_empty() { 0.0 } else { split.herds.min(1.0 - f) };
-    // Each job, its base share and its tiles. The dig job takes its share `d` out of every other's base.
-    let defs = [(Job::Gather, 1.0 - f - h, gk), (Job::Fields, f, fk), (Job::Dig, d, sk), (Job::Herd, h, hk)];
-    let shares = defs.each_ref().map(|&(job, base, _)| if job == Job::Dig { base } else { base - d * base });
+    let labour = (people * CLAN.work - nursing).max(0.0);
+    let (home, days) = brew;
+    let bk: Vec<usize> = if days > 0.0 && !tiles.is_empty() {
+        // A territory being weighed may not hold the clan's home: the days are spent either way.
+        vec![tiles.iter().position(|&t| t == home).unwrap_or(0)]
+    } else {
+        Vec::new()
+    };
+    let left = labour - routes.iter().map(|r| r.cost).sum::<f64>();
+    let b = if bk.is_empty() || left <= 0.0 { 0.0 } else { (days / left).min(1.0) };
+    // Each job, its base share and its tiles. The brew job takes its share `b` out of every other's, and the
+    // dig job its share `d` out of the rest.
+    let defs = [
+        (Job::Gather, 1.0 - f - h, gk),
+        (Job::Fields, f, fk),
+        (Job::Dig, d, sk),
+        (Job::Herd, h, hk),
+        (Job::Brew, b, bk),
+    ];
+    let shares = defs.each_ref().map(|&(job, base, _)| match job {
+        Job::Brew => base,
+        Job::Dig => base * (1.0 - b),
+        _ => (base - d * base) * (1.0 - b),
+    });
     let walks: Vec<Vec<f64>> = defs
         .iter()
         .map(|(job, _, k)| {
-            let weight = if *job == Job::Herd { HERD.walk } else { 1.0 };
+            let weight = match job {
+                Job::Herd => HERD.walk,
+                Job::Brew => 0.0,
+                _ => 1.0,
+            };
             k.iter().map(|&k| yearly[k] * weight).collect()
         })
         .collect();
-    let parts = actors::split(people, (people * CLAN.work - nursing).max(0.0), routes, &shares, &walks);
+    let parts = actors::split(people, labour, routes, &shares, &walks);
     let rows: Vec<Row> = defs
         .into_iter()
         .zip(shares)

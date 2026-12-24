@@ -47,6 +47,8 @@ fn centre_report_compares_with_the_mean_over_land() {
             wares: 0.0,
             ware: [0.0; engine::N],
             cleared: vec![],
+            feast: 0.0,
+            feasted: None,
         },
     );
     let ids: Vec<u32> = w.markets.keys().copied().collect();

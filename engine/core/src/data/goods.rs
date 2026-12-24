@@ -10,6 +10,8 @@ pub enum Use {
     /// Raises the strength of the warriors raised from the store it lies in, and is used up at the
     /// raising (`ARMS`).
     Arms,
+    /// Drunk at a feast (`beer.rs`).
+    Feast,
 }
 
 /// A row of the goods table. Eating, spoiling, `market::total` and the market's worth read it. The
@@ -36,7 +38,7 @@ const fn food(name: &'static str) -> Good {
 /// at a fifth of food's weight, and a store loses none of either but by using it. A day of work at a
 /// source gives 0.25 of obsidian and 0.75 of salt: a pan gives three times a hill, so enough salt reaches a
 /// civ's store to pay an army abroad.
-pub const GOOD: [Good; 8] = [
+pub const GOOD: [Good; 9] = [
     food("game"),
     food("grain"),
     food("fruit"),
@@ -45,6 +47,7 @@ pub const GOOD: [Good; 8] = [
     Good { name: "animals", weight: 0.5, spoil: 0.1, eaten: true, uses: Use::Food, dig: 0.0 },
     Good { name: "salt", weight: 0.2, spoil: 0.0, eaten: false, uses: Use::Keeps, dig: 0.75 },
     Good { name: "obsidian", weight: 0.2, spoil: 0.0, eaten: false, uses: Use::Arms, dig: 0.25 },
+    Good { name: "beer", weight: 0.5, spoil: 0.3, eaten: false, uses: Use::Feast, dig: 0.0 },
 ];
 pub const N: usize = GOOD.len();
 /// The goods' names, in the table's order.
@@ -91,6 +94,7 @@ pub const SHELLFISH: usize = 4;
 pub const ANIMALS: usize = 5;
 pub const SALT: usize = 6;
 pub const OBSIDIAN: usize = 7;
+pub const BEER: usize = 8;
 
 /// Where the goods that aren't eaten come from, and how a clan gathers them (`map.rs`, `reap::reap`).
 pub struct SourceRules {

@@ -90,8 +90,13 @@ fn a_festival_is_worth_its_gain_and_desire_less_the_walk() {
     let (w, id, mid) = grain_clan(1, 0.0, 0.4);
     let m = &w.markets[&mid];
     let c = &w.clans[&id];
-    let l =
-        load(m, &[0.0, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 5.0, walk_cost(1.0 * DAY, 1.0), Carrier::Clan.base().load);
+    let l = load(
+        m,
+        &[0.0, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        5.0,
+        walk_cost(1.0 * DAY, 1.0),
+        Carrier::Clan.base().load,
+    );
     let g = l.gain * CLAN.harvest_labour;
     assert!(g > 0.0);
     assert_eq!(l.walkers, 1.0, "the second load does not pay its walk");
@@ -118,7 +123,7 @@ fn a_clan_goes_where_the_trade_beats_the_walk_and_its_route_is_its_trip() {
     // Far enough that the walk costs more than the gain and the desire.
     let (mut w, id, _) = grain_clan(1, 0.0, 0.4);
     let m = w.markets.values().next().unwrap().clone();
-    let g = gain(&m, &[0.0, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 5.0, 0.2);
+    let g = gain(&m, &[0.0, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 5.0, 0.2);
     let k = ((g * CLAN.harvest_labour + MARKET.desire) / (2.0 * DAY)).floor() as i32 + 1;
     let (mut far, fid, _) = grain_clan(k, 0.0, 0.4);
     assert!(k < R);
@@ -217,7 +222,7 @@ fn carrying(people: f64, grain: f64, k: i32) -> (World, u32, u32) {
 fn a_clan_brings_each_load_whose_trade_beats_its_walkers_days_and_stops_at_the_first_that_does_not() {
     let (w, _, mid) = carrying(20.0, 40.0, 1);
     let m = &w.markets[&mid];
-    let b = [0.0, 40.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    let b = [0.0, 40.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
     let unit = Carrier::Clan.base().load;
     let mut last = 0.5;
     for walk in [0.0, 0.05, 0.2, 0.5, 1.0, 2.0, 6.0].map(|d| d * DAY) {
@@ -254,13 +259,16 @@ fn a_clan_brings_each_load_whose_trade_beats_its_walkers_days_and_stops_at_the_f
         "a long walk brings one load"
     );
     // A clan with no surplus brings its first load, whatever it has, and no more: on its festival's tile too.
-    let none = [0.0, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    let none = [0.0, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
     for walk in [0.0, 0.05 * DAY, 6.0 * DAY] {
         let l = load(m, &none, 20.0, walk, Carrier::Clan.base().load);
         assert_eq!((l.share * 20.0, l.walkers), (unit, 1.0), "the walker who goes anyway carries a load");
     }
     // One with less than a load brings all it has.
-    assert_eq!(load(m, &[0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 20.0, DAY, Carrier::Clan.base().load).share, 1.0);
+    assert_eq!(
+        load(m, &[0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 20.0, DAY, Carrier::Clan.base().load).share,
+        1.0
+    );
 }
 
 #[test]
@@ -278,7 +286,7 @@ fn a_clan_that_carries_more_pays_more_days_to_the_same_festival() {
     let c = &many.clans[&b];
     let l = load(
         &many.markets[&mid],
-        &[0.0, 250.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        &[0.0, 250.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
         20.0,
         one_walker,
         Carrier::Clan.base().load,

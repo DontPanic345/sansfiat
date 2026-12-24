@@ -16,7 +16,7 @@ tuned on, from 450 to 524 and from 3 to 7. Starving stays at main's level (`prob
 4. **The feast.** Each turn each of a civ's stores gives beer at its own market, up to `Civ.beer` (default 4). Every clan there
    drinks, by its people. A clan not the civ's leans to it as for a gift of `FEAST.worth` (3) food a beer.
 5. **The draw.** `Market.feast`, 0 to 1, is how full the cups were: beer given over a tenth of a beer a person, smoothed over turns
-   as `activity` is. A full feast is worth 20 days more to a clan choosing its festival. It is worth food to a clan
+   as `activity` is. A full feast is worth 15 days more to a clan choosing its festival. It is worth food to a clan
    choosing its home, most at the market's door and less with each step away.
 6. **The lever:** `Action::SetFeast { beer }`, and `Beer −1` and `Beer +1` on the civ's panel.
 7. **The feed** names a feast when one starts: "Gold holds a feast at (q, r): 9 clans drink its beer".

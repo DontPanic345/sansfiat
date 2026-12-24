@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
-use crate::data::ANIMALS;
+use crate::data::{ANIMALS, BEER};
 use crate::land::steps;
 use crate::stage::TileRef;
 use crate::stage_fact::{Cmp, Reader};
@@ -40,6 +40,20 @@ pub enum ClanFact {
         #[serde(flatten)]
         cmp: Cmp,
     },
+    /// The beer in its store.
+    Beer {
+        at: TileRef,
+        #[serde(flatten)]
+        cmp: Cmp,
+    },
+    /// The festival it goes to is civ `civ`'s capital market.
+    Market { at: TileRef, civ: usize },
+    /// The feast at the festival it goes to, 0 to 1 (`Market.feast`); 0 with no festival.
+    Feast {
+        at: TileRef,
+        #[serde(flatten)]
+        cmp: Cmp,
+    },
     /// Its breeding stock is larger than before the turn; false on turn 0.
     HerdRose { at: TileRef },
 }
@@ -56,6 +70,9 @@ impl ClanFact {
             | ClanFact::Reach { at, .. }
             | ClanFact::Fields { at, .. }
             | ClanFact::Leans { at, .. }
+            | ClanFact::Beer { at, .. }
+            | ClanFact::Market { at, .. }
+            | ClanFact::Feast { at, .. }
             | ClanFact::HerdRose { at } => at,
         }
     }
@@ -70,6 +87,14 @@ impl ClanFact {
             }
             ClanFact::Fields { cmp, .. } => cmp.holds(c.fields)?,
             ClanFact::Leans { civ, cmp, .. } => cmp.holds(c.leaning.get(&r.civ(*civ)?).copied().unwrap_or(0.0))?,
+            ClanFact::Beer { cmp, .. } => cmp.holds(c.store[BEER])?,
+            ClanFact::Market { civ, .. } => {
+                let id = r.civ(*civ)?;
+                c.market.is_some_and(|m| w.civs.get(&id).is_some_and(|k| k.market == m))
+            }
+            ClanFact::Feast { cmp, .. } => {
+                cmp.holds(c.market.and_then(|m| w.markets.get(&m)).map_or(0.0, |m| m.feast))?
+            }
             ClanFact::HerdRose { .. } => r.turn > 0 && r.stocks.get(&c.id).is_some_and(|&b| c.stock() > b + 1e-9),
         })
     }
@@ -77,6 +102,9 @@ impl ClanFact {
     pub(crate) fn words(&self, r: &Reader, w: &World) -> String {
         let clan = format!("the clan at {}", r.tile_words(self.at(), w));
         match self {
+            ClanFact::Beer { cmp, .. } => format!("{clan} has {} beer", cmp.words()),
+            ClanFact::Market { civ, .. } => format!("{clan} goes to {}'s capital market", r.civ_name(*civ, w)),
+            ClanFact::Feast { cmp, .. } => format!("the feast {clan} goes to is {}", cmp.words()),
             ClanFact::Animals { cmp, .. } => format!("{clan} has {} animals", cmp.words()),
             ClanFact::Reach { cmp, .. } => format!("{clan} reaches {} steps from home", cmp.words()),
             ClanFact::Leans { civ, cmp, .. } => format!("{clan} leans {} to {}", cmp.words(), r.civ_name(*civ, w)),

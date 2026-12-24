@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::actors;
 use crate::actors::{carriers, walk_cost, Carrier, Route};
+use crate::beer;
 use crate::civs;
 use crate::clans::{nutrition, surplus, Clan};
 use crate::data::*;
@@ -54,6 +55,12 @@ pub struct Market {
     /// saved: the judge reads it in the turn, so the exchange-off control has its trade group too.
     #[serde(skip)]
     pub cleared: Vec<Cleared>,
+    /// How full the cups at its feasts have been, 0 to 1, smoothed over turns (`beer.rs`).
+    #[serde(default, skip_serializing_if = "crate::settling::is_none")]
+    pub feast: f64,
+    /// The last turn a feast was held here.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub feasted: Option<u32>,
 }
 
 /// One clearing at a market: each row's net (what it bought, `+`, and sold, `-`) and the prices it cleared at.
@@ -71,10 +78,10 @@ pub fn reach(w: &World, tile: usize) -> BTreeMap<usize, f64> {
 
 /// What a clan wants from going to `m` besides trade, in labour: `MARKET.desire`, plus
 /// `company` for each clan that came last turn up to `company_cap`, plus `gather_bonus` with a
-/// surplus.
+/// surplus; and what its feast adds (`beer::draw`).
 pub fn desire(m: &Market, surplus: bool) -> f64 {
     let company = MARKET.company * m.traders.min(MARKET.company_cap) as f64;
-    MARKET.desire + company + if surplus { MARKET.gather_bonus } else { 0.0 }
+    MARKET.desire + company + if surplus { MARKET.gather_bonus } else { 0.0 } + beer::draw(m)
 }
 
 /// What a clan brings to a festival: the share of its food, the people who walk it there (one for each
@@ -292,9 +299,10 @@ pub fn go(w: &mut World) {
             let text = match now {
                 Some(m) => {
                     let at = w.at(w.markets[&m].tile);
+                    let what = if w.markets[&m].feast > 0.0 { "feast" } else { "festival" };
                     match considered.iter().find(|x| x.0 == m) {
-                        Some(x) => format!("went to the festival at {at}: worth {:.1} to it", x.1),
-                        None => format!("went to the festival at {at}"),
+                        Some(x) => format!("went to the {what} at {at}: worth {:.1} to it", x.1),
+                        None => format!("went to the {what} at {at}"),
                     }
                 }
                 None => match was.and_then(|m| considered.iter().find(|x| x.0 == m)) {
@@ -383,6 +391,8 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
         owners.push(exchange::Owner::Unit(u.id));
     }
     let rows = ids.len() + units.len();
+    // Before the food gift, so the store the capital keeps back is read with the beer drunk.
+    beer::feast(w, mid, ids);
     let civ = crate::civs::alive(w).find(|c| c.market == mid && w.phase.playing()).map(|c| c.id);
     let mut posted = 0.0;
     if let Some(civ) = civ {
@@ -647,6 +657,8 @@ pub fn raise(w: &mut World, tile: usize) -> u32 {
         wares: 0.0,
         ware: [0.0; N],
         cleared: Vec::new(),
+        feast: 0.0,
+        feasted: None,
     };
     w.markets.insert(id, m);
     id

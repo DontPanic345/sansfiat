@@ -3,7 +3,7 @@
 
 use serde::{Deserialize, Deserializer, Serialize};
 
-use crate::data::{Fighter, ANIMALS, GOODS, N, OBSIDIAN, SALT};
+use crate::data::{Fighter, ANIMALS, BEER, GOODS, N, OBSIDIAN, SALT};
 use crate::lots::Lots;
 use crate::stage::Stage;
 use crate::units;
@@ -35,6 +35,9 @@ pub struct ClanSpec {
     /// a herd at its start (`herds::start`). The notch moves the share after.
     #[serde(default)]
     pub herds: f64,
+    /// The beer in its store when the stage is built.
+    #[serde(default)]
+    pub beer: f64,
 }
 
 /// A signpost of civ `civ` (by its place in `civs`) on `at`, posted without the order's checks.
@@ -156,8 +159,8 @@ pub struct ScoutSpec {
 }
 
 /// A civ's store set to `food` grain and `animals` when the stage is built (its other goods are dropped), with `salt` and
-/// `obsidian` (each dug at the stage's first source of it, so its lots have a source). With `every_turn`, the
-/// stage's hand keeps it at `food` before every turn: the runner reads that, not `from_spec`.
+/// `obsidian` (each dug at the stage's first source of it, so its lots have a source) and `beer`. With `every_turn`, the
+/// stage's hand keeps it at `food` and `beer` before every turn: the runner reads that, not `from_spec`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct StoreSpec {
@@ -171,6 +174,8 @@ pub struct StoreSpec {
     pub obsidian: f64,
     #[serde(default)]
     pub animals: f64,
+    #[serde(default)]
+    pub beer: f64,
 }
 
 /// A stage's data form: one JSON object builds the same stage in the CLI, the tests and the page.
@@ -310,6 +315,7 @@ impl Stage {
             let tiles = k.tiles.iter().map(|r| stage.tile(r)).collect::<Result<Vec<_>, _>>()?;
             let id = stage.living_clan(home, &tiles, k.people);
             stage.world.clans.get_mut(&id).unwrap().fields = k.fields;
+            stage.world.clans.get_mut(&id).unwrap().store[BEER] = k.beer;
             if k.herds > 0.0 {
                 stage.world.clans.get_mut(&id).unwrap().herds = k.herds;
                 crate::herds::start(&mut stage.world, id);
@@ -370,6 +376,7 @@ impl Stage {
             c.actor.store = [0.0; N];
             c.actor.store[1] = st.food;
             c.actor.store[ANIMALS] = st.animals;
+            c.actor.store[BEER] = st.beer;
             c.actor.lots = Lots::default();
             for (g, amount) in [(SALT, st.salt), (OBSIDIAN, st.obsidian)] {
                 let source = stage.world.tiles.iter().position(|t| t.source == Some(g));

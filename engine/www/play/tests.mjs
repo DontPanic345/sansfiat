@@ -1,5 +1,5 @@
 // The Tests screen (#546): the stage tests core lists, one of them watched on its map and held to its
-// holds. Start's Tests button opens the list; the list has the eleven tests by name, the first named
+// holds. Start's Tests button opens the list; the list has every test by name, the first named
 // scout-crosses-a-pass with its claim. Choosing ring-starves-an-army draws its map (not blank), turn 0 of 9, every
 // hold pending; Step moves it a turn; Again and Play run it to the end: Passed, every hold held, and the page's state
 // says passed. A copy of it with its surrender hold moved from turn 9 to turn 8 fails at turn 8 and the result names
@@ -48,6 +48,8 @@ const NAMES = [
   'animals-widen-a-line',
   'horsemen-outmarch-walkers',
   'gift-at-a-settlement',
+  'beer-is-not-eaten',
+  'feast-draws-a-clan',
 ];
 const TEST = 'ring-starves-an-army';
 // The ring's surrender hold: by turn 9.

@@ -6,3 +6,15 @@
 - `home_pull` must apply to staying as well as to each step, as the sketch does: it is inside `homes::step`'s `value`.
 - Armies are never paid in beer: `exchange.rs` pays only a ware its market traded, and only civs' stores want beer.
 - A brewer at a civ's market shows 0 beer at the turn's end: the levy took it. Its Brews row is where it shows.
+
+## build-1 → later steps
+- The draw is `15 DAY` (the sketch's 20 labour units), not the 20 `DAY` the first briefs said (`stages.md`).
+- Readings (`stages.md`) are not `probe.md`'s on the retro maps: the finished rule reads above the sketch there.
+  Compare with `stages.md`'s bold rows. Nudging a number by a millionth moves atciv200 by up to 100: trust means.
+- build-2: `Clan.brew` is days, `Clan.brewed` the beer made (not in `inspect`'s JSON: derived). `Market.feast`,
+  `Market.feasted`, `Civ.beer` (left out of the JSON at the default), `Ledger`'s `feast` cause, `EventKind::FeastHeld`
+  (`civ`, `market`, `amount`). `feed.js` and `sounds.json` have no `feastHeld` entry yet; `wareRows` words beer as obsidian.
+- A clan plans its brewing before the harvest; if it reaps less, the days are spent and less beer is made.
+- Already so on main: a world read back from its JSON drifts unless floats parse exactly. `core`'s tests use
+  `serde_json`'s `float_roundtrip`; the game loads by replaying, so it isn't affected.
+- `judge_goods` counts only dug goods (salt, obsidian), so beer is not in its rows. build-4's beer group is its own.
