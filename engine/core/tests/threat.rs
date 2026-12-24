@@ -18,6 +18,9 @@ fn a_stronger_army_near_the_capital_is_said_once_and_again_when_its_guard_leaves
     w.units.get_mut(&guard).unwrap().people = 3.0;
     w.units.get_mut(&army).unwrap().people = 2.0;
     assert!(threat::on_capital(&w, red).is_empty(), "the guard is stronger");
+    let third = put_camp(&mut w, ids[2], near);
+    w.units.get_mut(&third).unwrap().people = 2.0;
+    assert!(threat::on_capital(&w, red).is_empty(), "rivals do not fight as one army");
     w.units.get_mut(&army).unwrap().people = 9.0;
     assert_eq!(threat::on_capital(&w, red).len(), 1);
     let said = |w: &engine::World| w.events.iter().filter(|e| e.kind == EventKind::CapitalThreatened).count();

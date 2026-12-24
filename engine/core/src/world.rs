@@ -434,7 +434,8 @@ impl World {
         let mut now = Vec::new();
         for i in from..self.events.len() {
             let Some(key) = self.alert_key(&self.events[i]) else { continue };
-            self.events[i].alert = !before.contains(&key) || self.events[i].last_starved();
+            self.events[i].alert =
+                !before.contains(&key) || self.events[i].last_starved() || key.0 == EventKind::CapitalThreatened;
             now.push(key);
         }
         self.candidates = now;

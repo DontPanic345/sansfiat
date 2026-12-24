@@ -205,7 +205,7 @@ fn a_gift_that_reaches_nobody_names_the_nearest_market_from_the_nearest_store() 
     let (mut w, red, t, _) = scene();
     assert_eq!(gifts::gift_reach(&w, red), 0);
     assert_eq!(gifts::gift_near(&w, red), None, "no market has a clan that isn't Red's");
-    assert!(gifts::reach_words(&w, red).contains("no market has"));
+    assert!(gifts::reach_words(&w, red).contains("no reachable market has"));
     // One market two steps from the settlement, one three from the capital and further from it.
     let near = markets::raise(&mut w, tile(1, 0));
     let far = markets::raise(&mut w, tile(-6, 3));

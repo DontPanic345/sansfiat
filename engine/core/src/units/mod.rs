@@ -46,7 +46,7 @@ pub use line::{
     store_choice, store_line, store_of, turns,
 };
 pub use scout::{doing_text, pack_turns, shut, store_walk, Doing, ScoutState};
-pub use search::{route_plan, search_view, to_trail, Plan, SearchView};
+pub use search::{route_plan, route_turns, search_view, to_trail, Plan, SearchView};
 
 use camp::{camp_march, camp_turn, hold};
 use forage::room;

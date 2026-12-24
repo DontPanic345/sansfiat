@@ -2,13 +2,15 @@
 //! the army on it. Said once as it starts (`EventKind::CapitalThreatened`), while there is still time to
 //! bring an army home or raise one. Derived: nothing here is saved, and no rule reads it.
 
+use std::collections::BTreeMap;
+
 use crate::data::THREAT;
 use crate::events::{Event, EventKind};
 use crate::units::{self, Unit, UnitKind};
 use crate::world::World;
 
 /// The rival armies `THREAT.turns` or fewer from `civ`'s capital, with the turns each needs, soonest first;
-/// empty unless their attack together is more than the defence of the civ's armies standing there.
+/// only armies whose own side can overcome the defence of the armies standing there.
 pub fn on_capital(w: &World, civ: u32) -> Vec<(u32, &Unit)> {
     let Some(cap) = w.civs.get(&civ).filter(|c| !c.is_out()).map(|c| c.capital) else { return Vec::new() };
     let camps = || w.units.values().filter(|u| u.kind() == UnitKind::Camp && u.people > 0.0);
@@ -23,12 +25,12 @@ pub fn on_capital(w: &World, civ: u32) -> Vec<(u32, &Unit)> {
         .filter(|&(turns, _)| turns <= THREAT.turns)
         .collect();
     near.sort_by_key(|&(turns, u)| (turns, u.id));
-    let attack: f64 = near.iter().map(|(_, u)| units::fight::might(u).0 * u.people).sum();
-    if attack > guard {
-        near
-    } else {
-        Vec::new()
+    let mut attacks = BTreeMap::new();
+    for (_, u) in &near {
+        *attacks.entry(u.civ).or_insert(0.0) += units::fight::might(u).0 * u.people;
     }
+    near.retain(|(_, u)| attacks[&u.civ] > guard);
+    near
 }
 
 /// At a turn's end: emits the led civ's threat, unless it was already threatened within `THREAT.quiet` turns

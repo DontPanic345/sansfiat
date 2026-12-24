@@ -304,7 +304,7 @@ impl Event {
         let by = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());
         let turns = self.cost.unwrap_or(0.0) as u32;
         format!(
-            "{by} can bring {:.1} people onto {}'s capital, more than hold it: its army at {at} is {turns} turn{} off",
+            "{by} can bring {:.1} people onto {}'s capital, enough to overcome its guard: its army at {at} is {turns} turn{} off",
             self.amount.unwrap_or(0.0),
             self.civ_name(w),
             if turns == 1 { "" } else { "s" }

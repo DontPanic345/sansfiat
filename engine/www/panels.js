@@ -400,8 +400,8 @@ function civShape(ctx, c) {
         ],
       },
     });
-    buttons.push({ label: 'Gift −1', action: { type: 'setGift', food: Math.max(0, c.gift - 1) } });
-    buttons.push({ label: 'Gift +1', action: { type: 'setGift', food: Math.min(rules.gift_max, c.gift + 1) } });
+    buttons.push({ label: 'Gift −1', why: c.gift <= 0 ? 'the gift is already zero' : null, action: { type: 'setGift', food: Math.max(0, c.gift - 1) } });
+    buttons.push({ label: 'Gift +1', why: c.gift >= rules.gift_max ? 'the gift is already at its limit' : null, action: { type: 'setGift', food: Math.min(rules.gift_max, c.gift + 1) } });
     buttons.push({ label: 'Keep…', stepper: { options: [keepOption(ctx, c)] } });
     if (c.keep_set != null) buttons.push({ label: 'Keep default', action: { type: 'setKeep', food: null } });
     buttons.push({ label: 'Claim (P)', paint: 'claim' }, { label: 'Unclaim (U)', paint: 'unclaim' });

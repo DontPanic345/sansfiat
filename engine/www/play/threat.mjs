@@ -41,7 +41,7 @@ try {
   await page.button('End turn');
   const first = await page.eval(threats);
   need(first.length === 1 && first[0].alert, `the threat is one alert (${first.length})`);
-  need(/can bring \d+\.\d people onto Red's capital, more than hold it: its army at \(-?\d+, -?\d+\) is \d turns? off/.test(first[0]?.text ?? ''), `it says who, how many and how soon (${first[0]?.text})`);
+  need(/can bring \d+\.\d people onto Red's capital, enough to overcome its guard: its army at \(-?\d+, -?\d+\) is \d turns? off/.test(first[0]?.text ?? ''), `it says who, how many and how soon (${first[0]?.text})`);
   await page.shot(join(out, 'threat.png'), 1);
   await page.button('End turn');
   need((await page.eval(threats)).length === 1, 'it is not said again while the guard stays');
@@ -53,7 +53,8 @@ try {
   for (let k = 0; k < 6 && (await page.data()).selected !== `unit:${guard.id}`; k++) await page.click(guard.tile);
   await page.button('Disband all');
   await page.button('End turn');
-  need((await page.eval(threats)).length === 2, 'it is said again once nobody holds the capital');
+  const again = await page.eval(threats);
+  need(again.length === 2 && again.every((e) => e.alert), 'it is said again once nobody holds the capital');
   need((await page.eval(`game.feed.items.filter((e) => e.kind === 'peopleLeft' && e.alert)`)).length === 0, 'people leaving is no alert');
   for (const e of page.errors()) need(false, `page error: ${e}`);
 } catch (e) {

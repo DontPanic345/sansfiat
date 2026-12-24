@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { open } from '../play.mjs';
-import { marks, plains, stage } from '../play-stage.mjs';
+import { grid, marks, stage } from '../play-stage.mjs';
 
 const args = process.argv.slice(2);
 const at = args.indexOf('--out');
@@ -23,14 +23,14 @@ const frames = 'new Promise((r) => requestAnimationFrame(() => requestAnimationF
 const row = async (page, label) => (await page.panel())?.numbers.find((n) => n.label === label)?.value ?? null;
 
 const stageTest = JSON.parse(readFileSync(fileURLToPath(new URL('../../core/stage/gift-at-a-settlement.json', import.meta.url)), 'utf8'));
-// A civ with no visitor at its market: the only clan of another civ trades at that civ's capital.
+// The nearer rival market lies across the sea. Only the longer walk reaches visitors.
 const NOBODY = {
-  map: plains(8),
-  marks: marks(8, { A: [-4, 0], B: [4, 0] }),
-  civs: [{ mark: 'A' }, { mark: 'B' }],
+  map: grid(8, (q) => q === -3 ? '~' : '.'),
+  marks: marks(8, { A: [-4, 0], B: [-2, 0], C: [-4, 5] }),
+  civs: [{ mark: 'A' }, { mark: 'B' }, { mark: 'C' }],
   people: 12,
   lead: 0,
-  clans: [{ home: { mark: 'B' }, tiles: [], people: 5, market: 1 }],
+  clans: [{ home: { mark: 'B' }, tiles: [], people: 5, market: 1 }, { home: { mark: 'C' }, tiles: [], people: 5, market: 2 }],
   stores: [{ civ: 0, food: 40 }],
 };
 
@@ -65,12 +65,16 @@ try {
   const c = await page.eval(`game.view().civs[${led}]`);
   const none = await row(page, 'Gift');
   console.log(`      ${none}`);
+  need(none.includes('(-4, 5), 5 steps from your capital'), 'the row skips the nearer market across the sea');
   const near = c.gift_near;
   const tile = near && (await page.eval(`(() => { const L = game.layout(); return [L.q[${near.tile}], L.r[${near.tile}]]; })()`));
   need(!!near && none.includes(`(${tile[0]}, ${tile[1]}), ${near.steps} steps from your capital: ${near.clans} clan`), 'the row names the market, the steps, the store and the clans there');
   await page.select(near.tile, 'festival');
   await page.eval(frames);
   need((await page.data()).selected === `festival:${near.market}`, 'a click on the map there selects that festival');
+  await page.select(home, 'civ');
+  for (let i = 0; i < Math.ceil(c.gift); i++) await page.button('Gift −1');
+  need((await page.panel()).buttons.some((b) => b.label === 'Gift −1' && b.disabled && /zero/.test(b.title)), 'the gift at zero greys its decrease with the reason');
   for (const e of page.errors()) need(false, `page error: ${e}`);
 } catch (e) {
   need(false, e.stack ?? String(e));

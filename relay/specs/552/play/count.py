@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 JUDGE = HERE.parents[3] / "engine/target/release/sansfiat"
 KINDS = [  # an alert's words, and its kind
-    (r"more than hold it", "CapitalThreatened"), (r"goes hungry", "CampHungry / ScoutHungry"),
+    (r"more than hold it|enough to overcome its guard", "CapitalThreatened"), (r"goes hungry", "CampHungry / ScoutHungry"),
     (r"disband from hunger|last warriors", "WarriorsStarved"), (r"cut off from its capital", "CampCutOff"),
     (r"line is cut by", "LineCut"), (r"people leave", "PeopleLeft"), (r"is freed from", "ClanFreed"),
     (r"retreats from", "Retreated"), (r"surrenders to", "ArmySurrendered"), (r"leaves .* for ", "ClanLeft"),

@@ -1,7 +1,6 @@
 //! The view's rows about stores and strength: each civ's gift and ledger, each settlement's ledger, an
 //! army's strength and pay, a scout's route in turns, and what a raise would add.
 
-use engine::data::UNIT;
 use engine::units::{self, Unit};
 use engine::{exchange, gifts, ledger, settle, Action, Order, World};
 use serde_json::{json, Value};
@@ -12,8 +11,10 @@ use serde_json::{json, Value};
 /// scouts, pay, raises, animals, spoiled, over}`).
 pub(crate) fn civ_row(w: &World, c: &engine::Civ, row: &mut Value) {
     row["gift_places"] = json!(gifts::gift_places(w, c.id));
-    row["gift_near"] = json!((gifts::gift_reach(w, c.id) == 0).then(|| gifts::gift_near(w, c.id)).flatten());
-    row["gift_words"] = json!((gifts::gift_reach(w, c.id) == 0).then(|| gifts::near_words(w, c.id)).flatten());
+    let empty = gifts::gift_reach(w, c.id) == 0;
+    let near = empty.then(|| gifts::gift_near(w, c.id)).flatten();
+    row["gift_near"] = json!(near);
+    row["gift_words"] = json!(empty.then(|| gifts::near_words(w, c.id, near)));
     row["ledger"] = json!(ledger::of(w, c.id, c.capital));
 }
 
@@ -73,7 +74,7 @@ pub(crate) fn way(w: &World, civ: u32, p: &Option<(Vec<usize>, f64)>) -> Option<
         // The trails the scout has still to lay on it, and those that lie on it.
         let to_lay = path.iter().filter(|&&t| units::to_trail(w, civ, t)).count();
         let laid = path.iter().filter(|&&t| w.tiles[t].trail).count();
-        json!({ "path": path, "cost": cost, "turns": (cost / UNIT.labour - 1e-9).ceil(), "to_lay": to_lay, "laid": laid })
+        json!({ "path": path, "cost": cost, "turns": units::route_turns(*cost), "to_lay": to_lay, "laid": laid })
     })
 }
 

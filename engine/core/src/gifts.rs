@@ -8,7 +8,7 @@ use serde::Serialize;
 
 use crate::civs;
 use crate::data::*;
-use crate::land::steps;
+use crate::land::{cost_map, grid};
 use crate::leaning;
 use crate::ledger;
 use crate::market::{total, Basket};
@@ -164,23 +164,37 @@ pub struct Near {
     pub clans: usize,
 }
 
-/// The market with a clan not `civ`'s, not one of its own markets, fewest hex steps from any of its
-/// stores; ties to the lower market id.
+/// The eligible market with the cheapest walk from any store. Ties go to the lower market id,
+/// then the first store. The steps shown are steps on that walk, including detours.
 pub fn gift_near(w: &World, civ: u32) -> Option<Near> {
     let mine = markets_of(w, civ);
-    let stores = settle::roots(w, civ);
-    w.markets
+    if mine.is_empty() {
+        return None;
+    }
+    let candidates: Vec<_> = w
+        .markets
         .values()
-        .filter(|m| !mine.iter().any(|&(x, _)| x == m.id))
+        .filter(|m| !mine.iter().any(|&(id, _)| id == m.id))
         .filter_map(|m| {
             let clans = others(w, civ, m.id).count();
-            if clans == 0 {
-                return None;
-            }
-            let (from, n) = stores.iter().map(|&s| (s, steps(w, s, m.tile))).min_by_key(|&(_, n)| n)?;
-            Some(Near { market: m.id, tile: m.tile, from, steps: n, clans })
+            (clans > 0).then_some((m, clans))
         })
-        .min_by_key(|n| (n.steps, n.market))
+        .collect();
+    if candidates.is_empty() {
+        return None;
+    }
+    let (_, market, from, tile, clans) = settle::roots(w, civ)
+        .into_iter()
+        .filter_map(|from| {
+            let costs = cost_map(w, &[from], f64::INFINITY, |i| units::line::walkable(w, i));
+            candidates
+                .iter()
+                .filter_map(|&(m, clans)| Some((grid(*costs.get(&m.tile)?), m.id, from, m.tile, clans)))
+                .min()
+        })
+        .min_by_key(|&(cost, market, ..)| (cost, market))?;
+    let (path, _) = units::path_between(w, from, tile)?;
+    Some(Near { market, tile, from, steps: path.len() as i32, clans })
 }
 
 /// What the gift reaches, in words: each place with its clans and what it was given, or with no clan
@@ -198,19 +212,21 @@ pub fn reach_words(w: &World, civ: u32) -> String {
         let clans = if reach == 1 { "1 clan".to_string() } else { format!("{reach} clans") };
         return format!("reaches {clans} ({})", places.join("; "));
     }
-    near_words(w, civ).unwrap_or_else(|| "reaches no clan: no market has a clan that isn't yours".to_string())
+    near_words(w, civ, gift_near(w, civ))
 }
 
 /// With a gift that reaches no clan, the nearest market where clans that aren't `civ`'s trade
 /// (`gift_near`), in words.
-pub fn near_words(w: &World, civ: u32) -> Option<String> {
-    let n = gift_near(w, civ)?;
+pub fn near_words(w: &World, civ: u32, near: Option<Near>) -> String {
+    let Some(n) = near else {
+        return "reaches no clan: no reachable market has a clan that isn't yours".to_string();
+    };
     let from = settle::seat(w, civ, n.from).map_or_else(String::new, |s| s.name(w).replace("its ", "your "));
-    Some(format!(
+    format!(
         "reaches no clan: the nearest market where clans that aren't yours trade is at {}, {} steps from {from}: {} clan{}",
         w.at(n.tile),
         n.steps,
         n.clans,
         if n.clans == 1 { "" } else { "s" }
-    ))
+    )
 }

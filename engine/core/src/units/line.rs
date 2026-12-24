@@ -18,7 +18,7 @@ use crate::settle;
 use crate::world::World;
 
 /// Whether a camp may walk onto tile `i`: passable land, or a built pass over a mountain.
-pub(super) fn walkable(w: &World, i: usize) -> bool {
+pub(crate) fn walkable(w: &World, i: usize) -> bool {
     passable(w, i) && (TERRAIN[w.tiles[i].terrain].land || w.tiles[i].trail)
 }
 

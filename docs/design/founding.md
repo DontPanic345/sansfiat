@@ -69,3 +69,4 @@ units; the rest of a civ comes in later pieces.
 9. A unit is raised at any store, capital or settlement, from the clans that go to its market, with a pack from it. Warriors added to an army come from the store its line ends at. A settlement's store feeds the units whose line ends there. (#354)
 
 ---
+10. A civ shares one gift across the markets of its capital and settlements by the people there who aren't its own, with greater weight for starving clans. Each store gives from its own food after keeping what its units need, so a gift can win clans without taking the army's food. (#552)

@@ -381,8 +381,8 @@ fn unit_line(w: &World, u: &Unit) -> String {
                 Some((from, to)) => {
                     let plan = units::route_plan(w, u.civ, from, to);
                     let cost = |p: &Option<(Vec<usize>, f64)>| {
-                        p.as_ref().map_or("none".to_string(), |(path, c)| {
-                            format!("{c:.1} days ({} turns)", units::turns(w, path, from, 0.0, 1.0))
+                        p.as_ref().map_or("none".to_string(), |(_, c)| {
+                            format!("{c:.1} days ({} turns)", units::route_turns(*c))
                         })
                     };
                     format!(
