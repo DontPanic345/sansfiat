@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use crate::civs::{self, Civ};
 use crate::claim;
 use crate::clans::{self, Clan};
-use crate::data::{Config, CIV, NOTES};
+use crate::data::{Config, CIV, FEAST, NOTES};
 use crate::events::{Event, EventKind};
 use crate::land;
 use crate::leaning;
@@ -158,6 +158,14 @@ pub enum Action {
     SetGift {
         food: f64,
     },
+    /// Set the most beer each of the civ's stores gives a turn at its market.
+    SetFeast {
+        beer: f64,
+    },
+}
+
+fn feast_range() -> String {
+    format!("give between 0 and {} beer a turn", FEAST.cap)
 }
 
 pub struct Step {
@@ -192,7 +200,7 @@ pub const TURN: &[Step] = &[
 /// The save format's version. Any change that moves a world's digest bumps it with the constants
 /// of `the_save_version_pins_the_rules`, so a save from before the change is refused, not replayed
 /// into a different world.
-pub const SAVE_VERSION: u32 = 45;
+pub const SAVE_VERSION: u32 = 47;
 
 /// What a save holds: enough to replay the world. A save without `version` reads as 0.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -249,7 +257,10 @@ impl World {
 
     /// Checks `action` against the world; `Err` says why it can't happen.
     pub fn validate(&self, action: &Action) -> Result<(), String> {
-        let player_acts = matches!(action, Action::Order { .. } | Action::SetKeep { .. } | Action::SetGift { .. });
+        let player_acts = matches!(
+            action,
+            Action::Order { .. } | Action::SetKeep { .. } | Action::SetGift { .. } | Action::SetFeast { .. }
+        );
         if matches!(self.phase, Phase::Over(_)) && player_acts {
             return Err("the game is over".to_string());
         }
@@ -273,6 +284,9 @@ impl World {
                 Err(format!("give between 0 and {} food a turn", CIV.store_cap))
             }
             Action::SetGift { .. } => units::leader(self).map(|_| ()),
+            Action::SetFeast { .. } if !self.config.beer => Err("this game has no beer".to_string()),
+            Action::SetFeast { beer } if !(0.0..=FEAST.cap).contains(beer) => Err(feast_range()),
+            Action::SetFeast { .. } => units::leader(self).map(|_| ()),
         }
     }
 
@@ -304,6 +318,10 @@ impl World {
                 let civ = self.player.expect("validated: the player leads a civ");
                 self.set_gift(civ, *food).expect("validated: the gift is in range");
             }
+            Action::SetFeast { beer } => {
+                let civ = self.player.expect("validated: the player leads a civ");
+                self.set_feast(civ, *beer).expect("validated: the beer is in range");
+            }
         }
         self.log.push(action);
         Ok(())
@@ -319,6 +337,19 @@ impl World {
         c.gift = food;
         self.count(civ, "setGift");
         self.note(civ, format!("set its gift to {food:.1} food a turn"));
+        Ok(())
+    }
+
+    /// Sets the most beer each of `civ`'s stores gives a turn at its market, between 0 and `FEAST.cap`:
+    /// `SetFeast`'s. Nothing is logged here.
+    pub fn set_feast(&mut self, civ: u32, beer: f64) -> Result<(), String> {
+        if !(0.0..=FEAST.cap).contains(&beer) {
+            return Err(feast_range());
+        }
+        let c = self.civs.get_mut(&civ).filter(|c| !c.is_out()).ok_or("that civ can't give")?;
+        c.beer = beer;
+        self.count(civ, "setFeast");
+        self.note(civ, format!("set its feast to {beer:.1} beer a turn"));
         Ok(())
     }
 

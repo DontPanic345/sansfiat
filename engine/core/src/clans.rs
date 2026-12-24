@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::actors::Carrier;
 use crate::actors::{self, Actor, Walks};
+use crate::beer;
 use crate::civs;
 use crate::data::*;
 use crate::dividing;
@@ -93,6 +94,12 @@ pub struct Clan {
     /// The days this turn's children cost it, out of its next harvest's labour (`CLAN.child_days`).
     #[serde(default, skip_serializing_if = "crate::settling::is_none")]
     pub nursing: f64,
+    /// The days it means to brew this turn (`beer::plan`), which the next `move` step's valuations spend too.
+    #[serde(default, skip_serializing_if = "crate::settling::is_none")]
+    pub brew: f64,
+    /// The beer it made this turn: derived, not saved.
+    #[serde(skip)]
+    pub brewed: f64,
     /// People born to it, and people it lost to crowding, this turn (`eat`): the judge's readings.
     #[serde(skip)]
     pub born: f64,
@@ -208,6 +215,8 @@ pub fn new_clan(id: u32, home: usize, people: f64) -> Clan {
         settled: false,
         settle_run: 0,
         nursing: 0.0,
+        brew: 0.0,
+        brewed: 0.0,
         born: 0.0,
         crowded: 0.0,
     }
@@ -235,6 +244,7 @@ pub fn harvest(w: &mut World) {
     // Pass one reaps every clan before any take or field total is written: each reads last turn's
     // `Tile.field` (the room `fields::room` leaves it) and the stock, and a clan gathers only its own
     // claims, so no two clans read one stock.
+    beer::plan(w);
     let mut reaps: Vec<(u32, Walks, Vec<f64>, reap::Reaped)> = Vec::new();
     for id in shuffled(w) {
         let c = &w.clans[&id];
@@ -298,7 +308,9 @@ pub fn harvest(w: &mut World) {
         let (larder, herd) = (c.larder(), c.stock());
         c.carry = reaped.carry;
         c.basket = std::array::from_fn(|f| larder[f] + food[f] + reaped.dug[f]);
+        beer::brew(c, reaped.brewing);
         if exchange {
+            beer::lots(c);
             // Each source's dig arrives in the clan's one place for its wares.
             let mut held = c.store;
             for &(tile, g, amount) in &reaped.dug_at {

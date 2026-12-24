@@ -61,6 +61,7 @@ pub enum EventKind {
     SettlementFounded,
     SettlementTaken,
     CapitalThreatened,
+    FeastHeld,
 }
 
 /// What brought a clan to a civ (`ClanJoined`, `ClanLeft`).
@@ -98,6 +99,7 @@ impl By {
 /// a `GameOver` is the winner (`civ`) and, for a fall, the civ that took the led civ's capital (`other`).
 /// A `CapitalThreatened` is the led civ, the rival (`other`), its nearest army (`unit`), that army's turns from the
 /// capital (`cost`) and the people of the rival's armies as near (`amount`).
+/// A `FeastHeld` is the civ that gives (`civ`), the market, and the clans there (`amount`).
 /// A `WarriorsStarved`'s `amount` is the people the army has left.
 /// `alert` marks the events the led civ must hear of as they start (`flag_alerts`); the page and
 /// the CLI read it from the JSON as they read the rest.
@@ -262,6 +264,7 @@ impl Event {
                 self.civ_name(w)
             ),
             EventKind::CapitalThreatened => self.threat_words(w, &at),
+            EventKind::FeastHeld => crate::beer::words(self.civ_name(w), &at, self.amount.unwrap_or(0.0)),
             EventKind::GameOver => game_over(w),
             EventKind::PregameEnded => match &w.end {
                 Some(e) => {

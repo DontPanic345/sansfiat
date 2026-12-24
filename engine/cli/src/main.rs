@@ -12,6 +12,7 @@ mod retro;
 mod run;
 mod story;
 mod sweep;
+mod sweep_beer;
 mod sweep_fields;
 mod sweep_goods;
 mod sweep_herds;
@@ -49,7 +50,7 @@ use story::story;
 use sweep::sweep;
 
 pub(crate) const USAGE: &str = "\
-sansfiat run [--seed N] [--turns N] [--radius N | --size small|medium|large] [--every N] [--save file.json] [--json | --events-json] [--no-events] [--why ID]   (--why prints the reasons of a clan, market, civ or unit, newest first)
+sansfiat run [--seed N] [--turns N] [--radius N | --size small|medium|large] [--every N] [--save file.json] [--json | --events-json] [--no-events] [--why ID] [--no-beer]   (--no-beer is the control with no beer; --why prints the reasons of a clan, market, civ or unit, newest first)
 sansfiat map [--seed N] [--radius N | --size small|medium|large]   (the map as text, with counts)
 sansfiat replay <file.json> [--json | --events-json] [--no-events]
 sansfiat play --game FILE [--seed N --size NAME [--civ K] [--no-fight]]   (a game a line at a time: the file is a save, resumed by each call; without --civ a new game prints the civs' cards; lines on stdin, the view after each accepted one; FILE.lines.jsonl records every line; --no-fight starts a new game with fighting off)
@@ -61,7 +62,7 @@ sansfiat sweep [seed ...] [--turns N] [--radius N | --size small|medium|large|al
 sansfiat sweep --judge [--json] [--floor [--nulls N]] [--solo]   (the retro maps, every civ on the AI: the army run twice, the --no-army, no-claims, no-fight, no-fields and no-herds controls, scored by the judge over 200 turns past the pick; --solo adds each civ claiming alone; --floor adds each metric's noise floor: the sweep N more times (default 1), each with one harmless extra roll at the pick, the largest change a metric took; a report, with no verdict)
 sansfiat sweep --after N [--maps retro | seed ... [--size NAME]] [--no-army] [--no-gifts] [--no-zone] [--no-claims] [--lever G]   (the camps and the clans: run to the pick, all on the AI, N turns on; per civ its camp, the clans that joined and the totals; --no-army, --no-gifts, --no-zone (AI camps paint no zone) and --no-claims (no civ claims land) are the controls; --lever G leads the lowest civ with gift G, its camp posted where the AI would; --maps retro is the seven maps)
 sansfiat bench [seed ...] [--turns N | --after N] [--radius N | --size NAME]   (--after N runs each seed to the pick, picks no civ and times N turns past it)
-sansfiat digest [--seed N] [--radius N | --size NAME] [--turns N] [--lead] [--state] | --game FILE   (prints turn and digest, from turn 0; --game replays a save and prints its turn and digest; --lead plays the scripted game: picks the first civ and gives orders; --state hashes the world without its log; --no-exchange turns exchange off and --no-pack animal carrying, the controls)
+sansfiat digest [--seed N] [--radius N | --size NAME] [--turns N] [--lead] [--state] | --game FILE   (prints turn and digest, from turn 0; --game replays a save and prints its turn and digest; --lead plays the scripted game: picks the first civ and gives orders; --state hashes the world without its log; --no-exchange turns exchange off, --no-pack animal carrying and --no-beer beer, the controls)
 sansfiat clear <file.json | ->   {\"baskets\": [{\"grain\": 4}, {\"fish\": 2}], \"prices\"?: {\"grain\": 1}}
 sansfiat goods";
 

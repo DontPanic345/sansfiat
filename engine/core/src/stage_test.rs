@@ -8,7 +8,7 @@ use crate::data::Fighter;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
 
-use crate::data::N;
+use crate::data::{BEER, N};
 use crate::stage::{Stage, StageSpec, TileRef};
 use crate::stage_clans;
 use crate::stage_fact::{store_food, Reader};
@@ -36,6 +36,9 @@ pub const LIST: &[(&str, &str)] = &[
     ("animals-widen-a-line", include_str!("../stage/animals-widen-a-line.json")),
     ("horsemen-outmarch-walkers", include_str!("../stage/horsemen-outmarch-walkers.json")),
     ("gift-at-a-settlement", include_str!("../stage/gift-at-a-settlement.json")),
+    ("beer-is-not-eaten", include_str!("../stage/beer-is-not-eaten.json")),
+    ("feast-draws-a-clan", include_str!("../stage/feast-draws-a-clan.json")),
+    ("a-dry-feast-loses-its-clan", include_str!("../stage/a-dry-feast-loses-its-clan.json")),
 ];
 
 /// A stage test. Its stage is `StageSpec`'s fields beside its own; `orders` are given before the
@@ -54,7 +57,7 @@ pub struct StageTest {
 }
 
 /// An order given by civ `civ` (an index into `civs`) before the turn after `turn` turns have
-/// ended. `order` is an `Order` as JSON, with its refs resolved when it is given: `{"mark": c}` and
+/// ended. `order` is an `Order` as JSON (or `{"type":"setFeast","beer":n}`, the civ's feast), with its refs resolved when it is given: `{"mark": c}` and
 /// `{"tile": i}` are tiles, `{"scout": k}`, `{"camp": k}` and `{"horsemen": k}` the ids of civ `k`'s scout, camp and
 /// horsemen.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -222,9 +225,16 @@ impl Run {
             let c = w.civs.get_mut(&id).ok_or("a kept store's civ is gone")?;
             c.actor.store = [0.0; N];
             c.actor.store[1] = st.food;
+            c.actor.store[BEER] = st.beer;
         }
         for o in self.test.orders.iter().filter(|o| o.turn == self.turn) {
             let id = self.civ(o.civ)?;
+            // A civ's feast is no unit's order: any civ's is set, led or not.
+            if o.order["type"] == "setFeast" {
+                let beer = o.order["beer"].as_f64().ok_or("setFeast needs beer")?;
+                w.set_feast(id, beer)?;
+                continue;
+            }
             let order: Order = serde_json::from_value(self.resolve(&o.order, w)?)
                 .map_err(|e| format!("turn {}: order: {e}", self.turn))?;
             if w.player == Some(id) {

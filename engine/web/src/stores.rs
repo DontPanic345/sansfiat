@@ -1,9 +1,12 @@
 //! The view's rows about stores and strength: each civ's gift and ledger, each settlement's ledger, an
 //! army's strength and pay, a scout's route in turns, and what a raise would add.
 
+use engine::data::{BEER, BREW, FEAST};
+use engine::markets::{self, Market};
 use engine::units::{self, Unit};
-use engine::{exchange, gifts, ledger, settle, Action, Order, World};
+use engine::{beer, exchange, gifts, ledger, settle, Action, Clan, Order, World};
 use serde_json::{json, Value};
+use std::collections::BTreeMap;
 
 /// A civ's `gift_places` (`[{market, tile, clans, given}]`, each market it gives at), `gift_near` (null when
 /// its gift reaches a clan, else `{market, tile, from, steps, clans}`, `gifts::gift_near`) and `ledger`: what
@@ -16,6 +19,76 @@ pub(crate) fn civ_row(w: &World, c: &engine::Civ, row: &mut Value) {
     row["gift_near"] = json!(near);
     row["gift_words"] = json!(empty.then(|| gifts::near_words(w, c.id, near)));
     row["ledger"] = json!(ledger::of(w, c.id, c.capital));
+    row["beer"] = c.beer.into();
+    row["feasts"] = feasts(w, c.id);
+}
+
+/// The beer `civ`'s store on `tile` gave to its feast last turn.
+fn given(w: &World, civ: u32, tile: usize) -> f64 {
+    (-ledger::of(w, civ, tile).feast[BEER]).max(0.0)
+}
+
+/// A civ's `feasts`, one per market it gives at: `[{market, tile, given (beer last turn), clans (who go
+/// there, all of whom drink), feast (0 to 1), days (what it adds to the market's worth beside it)}]`.
+fn feasts(w: &World, civ: u32) -> Value {
+    let at = markets::by_market(w);
+    gifts::gift_places(w, civ)
+        .iter()
+        .map(|p| {
+            json!({
+                "market": p.market,
+                "tile": p.tile,
+                "given": given(w, civ, p.tile),
+                "clans": at.get(&p.market).map_or(0, Vec::len),
+                "feast": w.markets.get(&p.market).map_or(0.0, |m| m.feast),
+                "days": w.markets.get(&p.market).map_or(0.0, |m| beer::draw(m, 0.0)),
+            })
+        })
+        .collect::<Vec<_>>()
+        .into()
+}
+
+/// Each festival with the clans that go to it, its `feast` (0 to 1), `feast_days` (what it adds to the
+/// festival's worth beside it, below 0 when the beer runs short), `feast_by` (the civ that gives there,
+/// else null) and `feast_given` (the beer that civ's store gave last turn).
+pub(crate) fn markets(w: &World) -> BTreeMap<u32, Value> {
+    let by_market = markets::by_market(w);
+    let row = |m: &Market| {
+        let mut row = json!(m);
+        row["clans"] = by_market.get(&m.id).cloned().unwrap_or_default().into();
+        let host = beer::host(w, m.id);
+        row["feast"] = m.feast.into();
+        row["feast_days"] = beer::draw(m, 0.0).into();
+        row["feast_by"] = host.map(|h| h.0).into();
+        row["feast_given"] = host.map_or(0.0, |(civ, tile)| given(w, civ, tile)).into();
+        row
+    };
+    w.markets.values().map(|m| (m.id, row(m))).collect()
+}
+
+/// A clan's `brew` last turn, `{days, beer, grain}`, or null when it made none.
+pub(crate) fn brew(k: &Clan) -> Value {
+    if k.brewed <= 0.0 {
+        return Value::Null;
+    }
+    json!({ "days": k.brew, "beer": k.brewed, "grain": k.brewed * BREW.grain })
+}
+
+/// The numbers the beer rows' tooltips quote.
+pub(crate) fn beer_rules() -> Value {
+    let spoil = |g: usize| engine::data::GOOD[g].spoil;
+    json!({
+        "cap": FEAST.cap,
+        "each": FEAST.each,
+        "worth": FEAST.worth,
+        "far": FEAST.far,
+        "least": FEAST.least,
+        "felt": FEAST.felt,
+        "spoil": spoil(BEER),
+        "food_spoil": spoil(engine::data::GRAIN),
+        "brew_days": BREW.days,
+        "brew_grain": BREW.grain,
+    })
 }
 
 /// Each settlement's panel with its `ledger`.

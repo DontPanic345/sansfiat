@@ -79,6 +79,11 @@ pub struct Config {
     /// after `ai`, and left out of `stats::digest` as `exchange` is.
     #[serde(default = "yes", skip_serializing_if = "is_true")]
     pub pack: bool,
+    /// Whether clans brew beer and civs give it at feasts (`beer.rs`): off is the control, in which nobody
+    /// brews, `SetFeast` is refused and no feast is held. Written only when off, after `pack`, and left out of
+    /// `stats::digest` as `exchange` is.
+    #[serde(default = "yes", skip_serializing_if = "is_true")]
+    pub beer: bool,
 }
 
 fn is_true(b: &bool) -> bool {
@@ -109,6 +114,7 @@ impl Default for Config {
             exchange: true,
             ai: true,
             pack: true,
+            beer: true,
         }
     }
 }

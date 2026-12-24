@@ -20,7 +20,7 @@ fn basket(food: f64, salt: f64, obsidian: f64) -> Basket {
 
 #[test]
 fn every_good_has_a_use_and_only_food_is_eaten() {
-    assert_eq!(GOODS, ["game", "grain", "fruit", "fish", "shellfish", "animals", "salt", "obsidian"]);
+    assert_eq!(GOODS, ["game", "grain", "fruit", "fish", "shellfish", "animals", "salt", "obsidian", "beer"]);
     for g in &GOOD {
         assert_eq!(g.eaten, g.uses == Use::Food, "{}", g.name);
     }

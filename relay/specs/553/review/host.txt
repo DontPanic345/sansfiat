@@ -1,0 +1,4 @@
+args 304 28 0 4 (small 304 to 331, 84 civs at most, 100 turns), run before the fix below
+gift 0    clans at market 867 own clans 1725 share sum 1352.9 starving sum 404.3 out 13 share above gift 0 in 0
+gift 4    clans at market 971 own clans 1933 share sum 1470.9 starving sum 415.4 out 10 share above gift 0 in 26
+moves to a market with feast > 0: 12232, of them feast < 0.01: 803; moves from a market with draw < 0: 1437, of them under a day: 181; market-turns with draw < 0: 5706, of them under a day: 1464

@@ -40,7 +40,7 @@ fn the_rows_share_the_days_and_the_dig_row_digs_its_days_times_the_good() {
     let w = s.world();
     assert!(ground(w, field) > 0.0, "the field tile has ground");
 
-    let j = jobs(w, 10.0, &[], &tiles, &yearly, HALF, &[true; 3], true, 0.0);
+    let j = jobs(w, 10.0, &[], &tiles, &yearly, HALF, &[true; 3], true, 0.0, (0, 0.0));
     let shares: f64 = j.rows.iter().map(|r| r.share).sum();
     assert!((shares - 1.0).abs() < EPS, "the shares make one: {shares}");
     assert_eq!(j.get(Job::Gather).tiles, vec![0, 1, 2], "gathering takes every tile");
@@ -55,6 +55,6 @@ fn the_rows_share_the_days_and_the_dig_row_digs_its_days_times_the_good() {
     assert!((j.from[0].2 - j.dug[SALT]).abs() < EPS);
     assert!(j.dug.iter().enumerate().all(|(g, &x)| g == SALT || x == 0.0), "only the source's good is dug");
 
-    let off = jobs(w, 10.0, &[], &tiles, &yearly, HALF, &[true; 3], false, 0.0);
+    let off = jobs(w, 10.0, &[], &tiles, &yearly, HALF, &[true; 3], false, 0.0, (0, 0.0));
     assert!(off.get(Job::Dig).tiles.is_empty() && off.dug.iter().all(|&x| x == 0.0), "dig off digs nothing");
 }

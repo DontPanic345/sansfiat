@@ -9,6 +9,7 @@ use serde::Serialize;
 use crate::civs::{alive, tile_civ};
 use crate::data::{JUDGE, TERRAIN, UNIT};
 use crate::events::{By, EventKind};
+use crate::judge_beer::Beer;
 use crate::judge_fields::Fields;
 use crate::judge_herds::Herds;
 use crate::judge_pack::Pack;
@@ -167,6 +168,8 @@ pub struct Watch {
     goods: crate::judge_goods::Goods,
     /// Who trades with whom (`judge_trade`).
     trade: crate::judge_trade::Trade,
+    /// Beer and the feasts (`judge_beer`).
+    beer: Beer,
 }
 
 impl Watch {
@@ -208,6 +211,7 @@ impl Watch {
             settling: crate::judge_settling::Settling::pick(w),
             goods: crate::judge_goods::Goods::pick(w),
             trade: crate::judge_trade::Trade::pick(w),
+            beer: Beer::pick(w),
         }
     }
 
@@ -280,6 +284,7 @@ impl Watch {
         self.settling.turn(w);
         self.goods.turn(w);
         self.trade.turn(w);
+        self.beer.turn(w);
 
         let now = self.turns();
         let mut festival = BTreeMap::new();
@@ -442,6 +447,7 @@ impl Watch {
             settling: self.settling.scores(),
             goods: self.goods.scores(),
             trade: self.trade.scores(),
+            beer: self.beer.scores(),
             end: self.end_scores(w),
         }
     }

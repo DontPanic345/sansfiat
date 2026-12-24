@@ -1,0 +1,45 @@
+[
+  {
+    "id": "build-1",
+    "title": "Beer, the brewing job, the feast and what it is worth to a clan, the control flag, two stage tests",
+    "part": "easel",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 0, New 1, Miss 3, Reach 2. Every rule and number is fixed and a running sketch is there to port, with readings to land near; days or grain lost between the job and the harvest would show only in games. The off run against main catches the rest. Spec-review found the two seams the sketch misses (home_toward's days, the feast's place before the kept row). About 35 files and 900 lines, counting the eight-number baskets in a dozen test files, pins and engine/AGENTS.md. Not a clay: the sketch settled the shape."
+  },
+  {
+    "id": "build-2",
+    "title": "Beer and the feast on the page and in the text view",
+    "part": "easel",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 2: rows, buttons and words are fixed, but whether the feast's mark reads on the map is judged by eye. New 1, Miss 1, Reach 2. Sonnet because it looks at its own drawing. About 18 files and 600 lines, counting feast.mjs, buttons.mjs, check.mjs and the legend."
+  },
+  {
+    "id": "build-3",
+    "title": "What a feast is worth: tuned in games",
+    "part": "canvas",
+    "model": "opus",
+    "effort": "low",
+    "points": 10,
+    "why": "Open 4, New 1, Miss 3, Reach 2. The starting numbers meet AC3 in the sketch, so what is open is the play: whether beer is a choice, whether seventeen clans in eight turns is too many, whether a feasting civ runs away. After the page, so it watches there. The harnesses read a setting in under half a minute, so it needs no long run. About 6 files and 250 lines."
+  },
+  {
+    "id": "build-4",
+    "title": "The no-beer control in the sweep, and the readings",
+    "part": "easel",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 3,
+    "why": "Open 0, New 1, Miss 1, Reach 1. Every measure is defined, judge_pack.rs and sweep_packs.rs are the pattern, and beer.rs gives the counts to match. After the canvas, because it measures the finished numbers. Holds the one long run, waited on once, and four short ones. About 9 files and 400 lines."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "Reads beer.rs and its callers cold against the Decided list, clans.md and farming.md, does checks.md on small 9's page, reads judge.md against probe.md, plays a feasting civ on a seed nobody ran, adds the ledger lines, and gives each owner line its verdict."
+  }
+]

@@ -131,10 +131,10 @@ impl Sim {
     /// clan in `clans` carries `leaning` (civ id to leaning; empty for a clan with a civ), `routes`
     /// (its festival route: `[{to, path, cost}]`, the path from home, so its walk is home then the path),
     /// `levied` (the food it paid in levy this turn, null when it paid none), `land` (the civ whose land
-    /// its home is on, or null), `fields` (its share of its days on fields), `plots` (`[[tile, days, grain]]`, its field tiles
+    /// its home is on, or null), `brew` (`stores::brew`), `fields` (its share of its days on fields), `plots` (`[[tile, days, grain]]`, its field tiles
     /// this turn, from `fields::plots`) and `herd` (`{animals, carries, took}`: its breeding stock, what its land
     /// carries and the animals its last harvest took; null with no herding share).
-    /// `markets` is `{id: market}`, each market with `clans` (the clans whose festival it is).
+    /// `markets` is `{id: market}`, the rows of `stores::markets`.
     /// `rules()` gives `join`, the leaning a clan joins a civ at, for the tints. `units` is the camps,
     /// `{id: camp}`, a camp being its engine fields (`kind`, `people` (warriors), `home`, `store` (the
     /// pack, a basket), `dest`, `banked`, `hungry`, `auto_forage`, `auto_supply`, `routes`, ...) and
@@ -325,22 +325,13 @@ impl Sim {
                         })
                     })
                     .into();
+                row["brew"] = stores::brew(k);
                 row["levied"] = w.levied.get(&k.id).copied().into();
                 row["land"] = engine::claim::tile_civ(w, k.home).into();
                 (k.id, row)
             })
             .collect();
-        // Each festival with the clans that go to it.
-        let by_market = markets::by_market(w);
-        let markets: BTreeMap<u32, serde_json::Value> = w
-            .markets
-            .values()
-            .map(|m| {
-                let mut row = serde_json::to_value(m).unwrap();
-                row["clans"] = by_market.get(&m.id).cloned().unwrap_or_default().into();
-                (m.id, row)
-            })
-            .collect();
+        let markets = stores::markets(w);
         // Each town: its festival's tile and market, and the clans living on the tile.
         let towns: Vec<serde_json::Value> = engine::towns::towns(w)
             .iter()

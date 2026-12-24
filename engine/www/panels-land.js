@@ -1,8 +1,8 @@
 // The land's panels: a festival's and a bare tile's shape (spec items 16, Festival and Tile). `panels.js`
 // reads these through `describe`.
 
-import { civName, civOrder, f2, hex, raiseOption, reasonsOf, scoutOption, tileKind } from './panels.js';
-import { storeRows } from './panels-store.js';
+import { civName, civOrder, f1, f2, hex, raiseOption, reasonsOf, scoutOption, tileKind } from './panels.js';
+import { feastRow, storeRows } from './panels-store.js';
 
 /** A festival's panel (spec item 16, Festival): its age, traders and activity, its prices in the tooltip, the
  *  clans going, and its walkers drawn on the map (by the view's focus). */
@@ -23,12 +23,27 @@ export function festivalShape(ctx, m) {
       { label: 'Age', value: v.turn - m.founded, tip: 'Turns since it formed' },
       { label: 'Traders', value: m.traders, tip: 'Traders at the festival' },
       { label: 'Activity', value: f2(m.activity), tip: 'How busy the festival is' },
+      ...festivalFeast(ctx, m),
       { label: 'Prices', value: `${f2(lo)}–${f2(hi)}`, tip: `Prices: ${prices.join(', ')}` },
     ],
     list: going.length ? [{ label: 'Clans going', rows: going }] : [],
     reasons: reasonsOf(ctx, m.id),
     buttons: [],
   };
+}
+
+/** A festival's Feast row, while its feast lasts or is missed: whose, the beer, how full the cups, and what it
+ *  adds to the festival's worth or takes from it. */
+function festivalFeast(ctx, m) {
+  const days = m.feast_days;
+  if (!(m.feast >= 0.005 || days <= -ctx.rules.beer.felt)) return [];
+  const who = m.feast_by != null ? civName(ctx, m.feast_by) : 'No civ now';
+  const beer = m.feast_given >= ctx.rules.beer.least ? `${f1(m.feast_given)} beer` : 'no beer last turn';
+  return [{
+    label: 'Feast',
+    value: `${who} · ${beer} · cups ${Math.round(100 * m.feast)}% full · ${days < 0 ? `−${f1(-days)} days: less than its clans are used to` : `+${f1(days)} days`}`,
+    tip: `How full the cups have been over the last turns, and the days that adds to what this festival is worth to a clan beside it. It adds less the longer the walk, and nothing at ${f1(ctx.rules.beer.far)} days there and back. Clans get used to a feast: one that runs short takes days off instead`,
+  }];
 }
 
 /** Raise at a settlement: the people come from the clans that go to its market, the pack from its store. */
@@ -107,6 +122,7 @@ export function settlementShape(ctx, s) {
     doing: `Founded turn ${s.founded}: ${s.clans.length} clan${s.clans.length === 1 ? '' : 's'}, ${f2(people)} people live here`,
     numbers: [
       ...storeRows(ctx, { store: s.store, cap: s.cap, ledger: s.ledger, tile: s.tile, always: false, tip: 'filled only by the levy at its market' }),
+      ...(v.civs[s.civ]?.feasts ?? []).filter((p) => p.tile === s.tile).map((p) => feastRow(ctx, v.civs[s.civ], [p])),
       { label: 'Levy', value: `${f2(s.levied)} this turn`, tip: `Food the civ's clans paid into this store at its market this turn` },
       { label: 'Land', value: `${s.land.length} tiles`, tip: "The part of the civ's claim nearer this settlement than the capital or another settlement; lit on the map" },
       { label: 'Founded', value: s.founded, tip: 'The turn a clan came to live here' },

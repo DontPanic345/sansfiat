@@ -221,10 +221,10 @@ pub fn digest(w: &World) -> String {
     fnv(&world_json(w))
 }
 
-/// The world's JSON as the digest reads it: the config's `exchange`, `ai` and `pack` switches left out when
+/// The world's JSON as the digest reads it: the config's `exchange`, `ai`, `pack` and `beer` switches left out when
 /// off, so the control (no lot written, no unit trading) digests as the world before exchange did.
 fn world_json(w: &World) -> String {
-    let off = [",\"pack\":false}", ",\"ai\":false}", ",\"exchange\":false}"];
+    let off = [",\"beer\":false}", ",\"pack\":false}", ",\"ai\":false}", ",\"exchange\":false}"];
     off.iter().fold(serde_json::to_string(w).unwrap(), |json, switch| json.replacen(switch, "}", 1))
 }
 
@@ -243,6 +243,9 @@ pub fn state_digest(w: &World) -> String {
         }
         if config.get("pack") == Some(&serde_json::Value::Bool(false)) {
             config.remove("pack");
+        }
+        if config.get("beer") == Some(&serde_json::Value::Bool(false)) {
+            config.remove("beer");
         }
     }
     fnv(&serde_json::to_string(&v).unwrap())

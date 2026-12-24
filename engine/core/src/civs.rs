@@ -48,6 +48,8 @@ pub struct Civ {
     pub keep: Option<f64>,
     /// The most food it gives a turn to unaligned clans at its market.
     pub gift: f64,
+    /// The most beer each of its stores gives a turn at its own market (`beer.rs`).
+    pub beer: f64,
     /// Food it posted to its market's clearing last turn.
     pub posted: f64,
     /// Food it gave last turn.
@@ -102,6 +104,14 @@ impl DerefMut for Civ {
     }
 }
 
+fn feast_gift() -> f64 {
+    FEAST.gift
+}
+
+fn is_feast_gift(beer: &f64) -> bool {
+    *beer == FEAST.gift
+}
+
 /// A civ's JSON: the fields a civ has always written, in that order. `store` is the actor's, and
 /// the civ's home is its `capital`, so the actor is built from those two when the civ is read.
 #[derive(Clone, Serialize, Deserialize)]
@@ -123,6 +133,8 @@ struct CivFlat {
     keep: Option<f64>,
     #[serde(default)]
     gift: f64,
+    #[serde(default = "feast_gift", skip_serializing_if = "is_feast_gift")]
+    beer: f64,
     #[serde(default)]
     posted: f64,
     #[serde(default)]
@@ -162,6 +174,7 @@ impl From<Civ> for CivFlat {
             army: c.army,
             keep: c.keep,
             gift: c.gift,
+            beer: c.beer,
             posted: c.posted,
             given: c.given,
             joined: c.joined,
@@ -192,6 +205,7 @@ impl From<CivFlat> for Civ {
             army: f.army,
             keep: f.keep,
             gift: f.gift,
+            beer: f.beer,
             posted: f.posted,
             given: f.given,
             joined: f.joined,
@@ -264,6 +278,7 @@ pub fn found(w: &mut World) {
             revealed: BTreeSet::new(),
             keep: None,
             gift: LEANING.gift_default,
+            beer: FEAST.gift,
             posted: 0.0,
             given: 0.0,
             joined: 0,

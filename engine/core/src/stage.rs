@@ -419,6 +419,9 @@ pub fn open_market(w: &mut World, tile: usize) -> u32 {
         wares: 0.0,
         ware: [0.0; N],
         cleared: Vec::new(),
+        feast: 0.0,
+        usual: 0.0,
+        feasted: None,
     };
     w.markets.insert(id, m);
     id

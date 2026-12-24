@@ -123,6 +123,7 @@ pub fn home_toward(w: &World, c: &Clan, territory: &[usize]) -> Option<usize> {
         &vec![true; territory.len()],
         false,
         c.nursing,
+        (c.home, c.brew),
     );
     let row = j.get(Job::Fields);
     let fields: Vec<usize> = row.tiles.iter().map(|&k| territory[k]).collect();

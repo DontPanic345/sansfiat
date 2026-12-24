@@ -280,7 +280,7 @@ fn fields_off_or_before_the_pick_keep_the_share_at_zero_and_reap_as_before() {
     notch(w, id);
     assert_eq!(w.clans[&id].fields, 0.0);
     let (_, yearly) = engine::reap::walks(w, f, &[f]);
-    let store = [1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    let store = [1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
     for share in [0.0, 0.5] {
         assert_eq!(
             reap(w, 0, 10.0, &store, &[], &[f], &yearly, Split { fields: share, ..Split::default() }, &[true]).takes,
@@ -305,7 +305,7 @@ fn fields_off_or_before_the_pick_keep_the_share_at_zero_and_reap_as_before() {
     let c = w.clans[&id].clone();
     let (_, yearly) = engine::reap::walks(w, c.home, &c.territory);
     let tiles = c.territory.clone();
-    for (pop, store) in [(10.0, [0.0; N]), (2.0, [0.0; N]), (40.0, [9.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])] {
+    for (pop, store) in [(10.0, [0.0; N]), (2.0, [0.0; N]), (40.0, [9.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])] {
         for share in [0.0, 0.5] {
             let got = reap(
                 w,

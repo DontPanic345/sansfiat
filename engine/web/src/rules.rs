@@ -11,14 +11,14 @@ pub fn sizes() -> String {
     serde_json::to_string(&rows).unwrap()
 }
 
-/// The goods' names (the foods, then salt and obsidian), in the order of every basket, as JSON.
+/// The goods' names (the foods, then salt, obsidian and beer), in the order of every basket, as JSON.
 #[wasm_bindgen]
 pub fn goods() -> String {
     serde_json::to_string(&GOODS).unwrap()
 }
 
 /// Rules the page needs to read the world, as JSON: `{tame_turns, players, unit_labour, unit_food,
-/// hungry_turns, store_cap, join, levy, gift_max, notes_shown, save_version, fighters, fight, foods (how many of `goods()` are foods, which come first), arms {edge, each}}`. `join` is the
+/// hungry_turns, store_cap, join, levy, gift_max, notes_shown, save_version, fighters, fight, foods (how many of `goods()` are foods, which come first), arms {edge, each}, beer (`stores::beer_rules`)}`. `join` is the
 /// leaning at which a clan joins a civ and `levy` the share of what it brings to market a civ's clan pays; `gift_max` is the most a civ can give a turn (its store cap);
 /// `notes_shown` is how many reasons the panel shows. `fighters` is `[{name, attack, defence}]` in
 /// `Fighter` order (strength per person attacking and defending); `fight` is `{entrench, entrench_cap,
@@ -49,6 +49,7 @@ pub fn rules() -> String {
         "signposts": SETTLE.signposts,
         "foods": FOODS.len(),
         "arms": { "edge": ARMS.edge, "each": ARMS.each },
+        "beer": crate::stores::beer_rules(),
     })
     .to_string()
 }

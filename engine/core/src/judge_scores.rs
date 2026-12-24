@@ -6,6 +6,7 @@ use std::collections::BTreeMap;
 use serde::Serialize;
 
 use crate::judge::CivLand;
+use crate::judge_beer::BeerScores;
 use crate::judge_fields::FieldScores;
 use crate::judge_herds::HerdScores;
 use crate::judge_pack::PackScores;
@@ -45,6 +46,9 @@ pub struct Scores {
     pub goods: crate::judge_goods::GoodsScores,
     /// Who trades with whom (`judge_trade`).
     pub trade: crate::judge_trade::TradeScores,
+    /// Beer and the feasts: the clans at civs' markets, the capitals that are towns, beer brewed and given, and
+    /// the feasts held (`judge_beer`).
+    pub beer: BeerScores,
     pub end: EndScores,
 }
 

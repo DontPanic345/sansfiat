@@ -125,7 +125,7 @@ pub fn spoil_keeping(store: &mut Basket, back: f64) -> f64 {
         let rate = match GOOD[g].uses {
             Use::Food => GOOD[g].spoil * (1.0 - spared),
             Use::Keeps => GOOD[g].spoil + (1.0 - GOOD[g].spoil) * used,
-            Use::Arms => GOOD[g].spoil,
+            Use::Arms | Use::Feast => GOOD[g].spoil,
         };
         let held_back = if GOOD[g].uses == Use::Keeps && salt > 0.0 { store[g] * back / salt } else { 0.0 };
         store[g] = held_back + (store[g] - held_back) * (1.0 - rate);
@@ -157,6 +157,7 @@ pub fn worths(b: &Basket, people: f64) -> Basket {
         Use::Food => 1.0,
         Use::Keeps => (loss / KEEPING.want_at).min(1.0),
         Use::Arms => TOOLS.want * (1.0 - tooled(b, people)),
+        Use::Feast => 0.0,
     })
 }
 
@@ -184,7 +185,7 @@ pub fn keeps_back(b: &Basket, people: f64) -> Basket {
         let want = match GOOD[g].uses {
             Use::Keeps => &mut need,
             Use::Arms => &mut tools,
-            Use::Food => return 0.0,
+            Use::Food | Use::Feast => return 0.0,
         };
         let kept = b[g].min(*want);
         *want -= kept;
@@ -210,6 +211,7 @@ pub fn civ_holds(cap: f64) -> Basket {
         Use::Food => f64::INFINITY,
         Use::Keeps => KEEPING.civ_turns * cap / KEEPING.keeps,
         Use::Arms => ARMS.hold,
+        Use::Feast => FEAST.cap,
     })
 }
 

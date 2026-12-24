@@ -58,3 +58,5 @@ fields better warriors than one that has to trade for blades.
 4. A good passes from one market to the next by a clan's festival, the levy into a store, and an army's pay from that store to the market its line ends at; clans don't walk to a second festival. (#356)
 
 ---
+5. Beer is grain a settled clan with fields can spare, brewed as a job. Nobody eats it and it spoils fast, so it is made to be given, not kept. (#553)
+6. A civ that gives beer at its market holds a feast there: everyone there drinks, clans not its own lean to it by more than the beer's weight in food, and it draws clans in reach, a rival's too, less the longer the walk. Clans get used to a feast and some leave when it runs short, so that giving is a choice. (#553)
