@@ -1,0 +1,36 @@
+[
+  {
+    "id": "build-1",
+    "title": "The engine: gifts at every store, the store's ledger, the alerts, the words and the text view",
+    "part": "easel",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 0, New 1, Miss 3, Reach 2. Every rule is written out and the ledger has an exact test, but a gift at settlements changes the AI's games, which only the retro maps show. About 25 files and 900 lines, counting the gift moved out of markets.rs and civs.rs twice, tests, pins and engine/AGENTS.md. Holds the one sweep, run on its own build only, since main's is saved."
+  },
+  {
+    "id": "build-2",
+    "title": "The page: every lever's result, with a script each",
+    "part": "easel",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 2: the rows and words are given, how they sit in the panel is judged by eye. New 1, Miss 1, Reach 2, as #551's page step scored. It looks at its own screenshots. About 18 files and 800 lines, counting the tooltip moved out of play.js twice and five new scripts. Apart from build-1 because it is another area and needs that step's view."
+  },
+  {
+    "id": "build-3",
+    "title": "The page played on two maps, and the worst of it fixed",
+    "part": "canvas",
+    "model": "opus",
+    "effort": "low",
+    "points": 10,
+    "why": "Open 4, New 1, Miss 3, Reach 2. What is worst in a whole game and how best to show it is found only by playing. The known faults are out of its way in the easels, and live.sh prints only what changed, so two games fit one session. About 12 files and 500 lines beside the plays; no sweep."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "Reads the piece cold against checks.md and the two plays."
+  }
+]

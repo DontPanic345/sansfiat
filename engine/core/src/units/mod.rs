@@ -39,14 +39,14 @@ use crate::world::World;
 
 pub use ai::{ai, outweighs, plan, post, Decision, Give};
 pub use ai_land::{claim_plan, signpost_plan, signpost_sites};
-pub use camp::{zone_cap, CampState};
+pub use camp::{zone_cap, Came, CampState};
 pub(crate) use camp::{zone_of, zone_ok};
 pub use line::{
     cut_at, cut_by_rival, cut_off, line, line_from, past_reach, path_between, ring, ring_capital, ring_of, route,
     store_choice, store_line, store_of, turns,
 };
 pub use scout::{doing_text, pack_turns, shut, store_walk, Doing, ScoutState};
-pub use search::{route_plan, search_view, Plan, SearchView};
+pub use search::{route_plan, route_turns, search_view, to_trail, Plan, SearchView};
 
 use camp::{camp_march, camp_turn, hold};
 use forage::room;
@@ -54,8 +54,8 @@ pub(crate) use mounts::foot_army;
 pub use mounts::riders;
 pub(crate) use muster::make_camp;
 pub use muster::{
-    can_raise, can_raise_fighter, disband, disband_kind, give_up, givers, givers_at, nearest_clan, raise, raise_scout,
-    raise_scout_at_founding, raise_store, surrender,
+    can_raise, can_raise_fighter, disband, disband_kind, give_up, givers, givers_at, nearest_clan, raise, raise_adds,
+    raise_scout, raise_scout_at_founding, raise_store, surrender, RaiseAdds,
 };
 use scout::scout_turn;
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

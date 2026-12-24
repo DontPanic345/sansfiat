@@ -235,14 +235,11 @@ async function disbandAll(kind) {
   need(Math.abs(got - u0.people) < 1e-9, `Disband all sends the ${word}'s ${u0.people} people to its clan (the clan gained ${got})`);
 }
 
-/** Keep ±1 as a player presses it: the civ's keep moves by one. */
-async function keepStep(label, step) {
+/** Keep… set to `n` food as a player does it: one order. */
+async function keepTo(n) {
   await select('civ');
-  if (step < 0) need(await press('Keep +1'), 'Keep +1 is pressed to set a keep to step down from');
-  const k0 = (await live()).v.civs[(await live()).me].keep;
-  need(await press(label), `${label} is pressed`);
-  const k1 = (await live()).v.civs[(await live()).me].keep;
-  need(Math.abs(k1 - (k0 + step)) < 1e-9, `${label} moves the keep by one (${k0} → ${k1})`);
+  need((await page.stepper('Keep…', { n, go: true })).go, `Keep… ${n} is pressed`);
+  await page.eval(frames);
 }
 
 const CASES = {
@@ -453,11 +450,12 @@ const CASES = {
     const g1 = (await live()).v.civs[(await live()).me].gift;
     need(Math.abs(g1 - (g0 + 1)) < 1e-9, `the gift moved up by one (${g0} → ${g1})`);
   },
-  'Keep −1': () => keepStep('Keep −1', -1),
-  'Keep +1': () => keepStep('Keep +1', 1),
+  'Keep…/food': async () => {
+    await keepTo(7);
+    need((await live()).v.civs[(await live()).me].keep === 7, 'Keep… sets the keep in one order');
+  },
   'Keep default': async () => {
-    await select('civ');
-    await press('Keep +1');
+    await keepTo(7);
     need((await live()).v.civs[(await live()).me].keep_set != null, 'the civ keeps a set amount');
     need(await press('Keep default'), 'Keep default is pressed');
     need((await live()).v.civs[(await live()).me].keep_set == null, 'Keep default clears it');
@@ -530,7 +528,7 @@ const PANELS = [
   { name: 'camp', sel: 'camp', kind: 'camp', setup: async () => {} },
   { name: 'camp, marching', sel: 'camp', kind: 'camp', setup: async () => { await page.command(T); await page.eval(frames); } },
   { name: 'camp, deployed', sel: 'camp', kind: 'camp', setup: async () => { await paintTile('Paint (P)', N); } },
-  { name: 'civ, keep set', sel: 'civ', kind: 'civ', setup: async () => { await press('Keep +1'); } },
+  { name: 'civ, keep set', sel: 'civ', kind: 'civ', setup: async () => { await keepTo(7); } },
   { name: 'tile, signposted', sel: 'post', kind: 'tile', spec: specPost, setup: async () => { await select('civ'); await armAndClick('Signpost…', POST); await select('post'); } },
   { name: 'scout', sel: 'scout', kind: 'scout', setup: async () => {} },
   { name: 'scout, moving', sel: 'scout', kind: 'scout', setup: async () => { await armAndClick('Move to…', T); } },

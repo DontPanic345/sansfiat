@@ -135,14 +135,13 @@ pub fn spoil_keeping(store: &mut Basket, back: f64) -> f64 {
 
 /// An actor's store at upkeep, whoever's it is: it spoils (`spoil_keeping`, with `back` held back from
 /// its keeping), then what is over `cap` is lost. Returns the goods lost to the cap.
-pub fn upkeep(actor: &mut Actor, back: f64, cap: f64) -> f64 {
+pub fn upkeep(actor: &mut Actor, back: f64, cap: f64) -> Basket {
     spoil_keeping(&mut actor.store, back);
     let all = total(&actor.store);
     if all > cap {
-        take(&mut actor.store, all - cap);
-        all - cap
+        take(&mut actor.store, all - cap)
     } else {
-        0.0
+        [0.0; N]
     }
 }
 

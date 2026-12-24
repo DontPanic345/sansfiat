@@ -11,6 +11,7 @@ use crate::civs;
 use crate::claim;
 use crate::data::*;
 use crate::events::{By, Event, EventKind};
+use crate::ledger;
 use crate::market::{take, Basket};
 use crate::world::World;
 
@@ -22,27 +23,28 @@ pub fn gift_leaning(g: f64, people: f64, starving: bool) -> f64 {
     v * LEANING.gift * libm::log(1.0 + g / (LEANING.gift_scale * people))
 }
 
-/// `civ` gives `pool` food from its store, in proportion to its goods, to the clans `ids` (the
-/// unaligned ones at its market), split in proportion to `v × people`. Each clan's share goes into
+/// What clan `c` counts for in a gift: its people, `LEANING.starving` times over when starving.
+pub fn weight(c: &crate::Clan) -> f64 {
+    if c.starving {
+        LEANING.starving * c.people
+    } else {
+        c.people
+    }
+}
+
+/// `civ` gives `pool` food from its store on `tile`, in proportion to its goods, to the clans `ids`
+/// (the ones at its market there that aren't its own), split in proportion to `v × people`. Each clan's share goes into
 /// its entry of `kept` (what it keeps back from the clearing, so it eats it), and it leans
 /// towards the civ for it. Returns the food given; nothing with no clan or no pool.
-pub fn give(w: &mut World, civ: u32, ids: &[u32], kept: &mut [Basket], pool: f64) -> f64 {
-    let weight = |w: &World, id: u32| {
-        let c = &w.clans[&id];
-        if c.starving {
-            LEANING.starving * c.people
-        } else {
-            c.people
-        }
-    };
-    let sum: f64 = ids.iter().map(|&id| weight(w, id)).sum();
+pub fn give(w: &mut World, civ: u32, ids: &[u32], kept: &mut [Basket], pool: f64, tile: usize) -> f64 {
+    let sum: f64 = ids.iter().map(|id| weight(&w.clans[id])).sum();
     if pool <= 0.0 || sum <= 0.0 || w.civs[&civ].is_out() {
         return 0.0;
     }
-    let taken = take(&mut w.civs.get_mut(&civ).unwrap().store, pool);
+    let taken = ledger::with(w, civ, tile, ledger::Cause::Gift, |a| take(&mut a.store, pool)).unwrap_or_default();
     let given: f64 = taken.iter().sum();
     for (i, &id) in ids.iter().enumerate() {
-        let share = weight(w, id) / sum;
+        let share = weight(&w.clans[&id]) / sum;
         for f in 0..N {
             kept[i][f] += taken[f] * share;
         }

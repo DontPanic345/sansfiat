@@ -1,4 +1,4 @@
-//! Alerts: the led civ's trouble, flagged once as it starts, and `PeopleLeft` for the people a civ's
+//! Alerts: the led civ's trouble, flagged once as it starts, and the feed's `PeopleLeft` for the people a civ's
 //! clans send to clans not of it.
 
 mod common;
@@ -51,7 +51,7 @@ fn a_led_camp_going_hungry_alerts_once_and_its_starving_once_per_loss() {
         about(&w, EventKind::WarriorsStarved, red).into_iter().filter(|e| e.unit == Some(camp)).collect();
     assert!(starved.len() >= 2, "warriors starve on more than one turn: {}", starved.len());
     assert!(starved[0].alert, "the first loss is an alert");
-    assert!(starved[1..].iter().all(|e| !e.alert), "the losses that follow are not");
+    assert!(starved[1..].iter().filter(|e| !e.last_starved()).all(|e| !e.alert), "the losses that follow are not");
 }
 
 #[test]
@@ -68,20 +68,101 @@ fn nothing_is_an_alert_when_watching() {
 }
 
 #[test]
-fn a_rival_clan_joining_alerts_and_the_players_does_not() {
+fn a_rival_clan_joining_alerts_only_from_the_led_civs_land() {
     let (mut w, ids, _) = three();
     let (red, blue) = (ids[0], ids[1]);
     w.act(Action::ChooseCiv { civ: Some(red) }).unwrap();
     let mine = put(&mut w, &[at_big(-2, 9)], 8.0);
     let theirs = put(&mut w, &[at_big(2, 9)], 8.0);
+    let near = put(&mut w, &[at_big(-1, 9)], 8.0);
     w.clans.get_mut(&mine).unwrap().leaning.insert(red, LEANING.join * 2.0);
     w.clans.get_mut(&theirs).unwrap().leaning.insert(blue, LEANING.join * 2.0);
+    w.clans.get_mut(&near).unwrap().leaning.insert(blue, LEANING.join * 2.0);
+    w.civs.get_mut(&red).unwrap().claim.push(at_big(-1, 9));
     w.events.clear();
     w.act(Action::EndTurn).unwrap();
-    let joined: Vec<&Event> = w.events.iter().filter(|e| e.kind == EventKind::ClanJoined).collect();
-    let by = |civ: u32| joined.iter().find(|e| e.civ == Some(civ)).expect("a clan joined it");
-    assert!(!by(red).alert, "the player's own clan joining is not an alert");
-    assert!(by(blue).alert, "a rival's clan joining is an alert");
+    let of = |clan: u32| w.events.iter().find(|e| e.kind == EventKind::ClanJoined && e.clan == Some(clan)).unwrap();
+    assert!(!of(mine).alert, "the player's own clan joining is not an alert");
+    assert!(!of(theirs).alert, "a rival's clan joining elsewhere goes to the feed");
+    assert!(of(near).alert, "a rival's clan joining from the led civ's land is an alert");
+}
+
+#[test]
+fn a_clan_won_from_the_led_civs_land_by_the_army_that_takes_the_tile_is_an_alert() {
+    let (mut w, ids, _) = three();
+    let (red, blue) = (ids[0], ids[1]);
+    w.act(Action::ChooseCiv { civ: Some(red) }).unwrap();
+    let tile = at_big(-1, 9);
+    let turn = w.turn;
+    let joined = Event::new(EventKind::ClanJoined, tile).civ(blue).clan(9);
+    assert!(!w.alerts_on(&joined), "a tile that was never mine");
+    let mut taken = Event::new(EventKind::ClaimTaken, tile).civ(red).other(blue);
+    taken.turn = turn;
+    w.events.push(taken);
+    let mut joined = joined;
+    joined.turn = turn;
+    assert!(w.alerts_on(&joined), "taken from me this turn, with the clan on it");
+}
+
+/// The table of `alert_key`: a kind, the event's civ and other civ (0 the led, 1 a rival, none), and
+/// whether it is an alert.
+#[test]
+fn each_row_of_the_alert_table() {
+    use EventKind::*;
+    let own = [
+        CampHungry,
+        WarriorsStarved,
+        CampCutOff,
+        LineCut,
+        ScoutHungry,
+        ScoutStarved,
+        ClanFreed,
+        Retreated,
+        ScoutKilled,
+        ClanLeft,
+        ClaimTaken,
+        SettlementTaken,
+        ArmySurrendered,
+        CapitalFell,
+        CapitalThreatened,
+    ];
+    let never = [PeopleLeft, GameOver, CampRaised, WarriorsDisbanded, CampForaged, SettlementFounded, MarketFormed];
+    let (mut w, ids, _) = three();
+    let (red, blue) = (ids[0], ids[1]);
+    w.act(Action::ChooseCiv { civ: Some(red) }).unwrap();
+    for kind in own.into_iter().chain(never) {
+        for (civ, other) in [(red, blue), (blue, red), (blue, blue)] {
+            let tile = w.civs[&red].capital;
+            let e = Event::new(kind, tile).civ(civ).other(other).unit(9).clan(9);
+            let want = own.contains(&kind) && civ == red;
+            assert_eq!(w.alerts_on(&e), want, "{kind:?} civ {civ} other {other}");
+        }
+    }
+    let tile = w.civs[&red].capital;
+    for (civ, other, want) in [(red, blue, true), (blue, red, true), (blue, blue, false)] {
+        assert_eq!(w.alerts_on(&Event::new(Skirmish, tile).civ(civ).other(other).unit(9)), want);
+    }
+    assert!(w.alerts_on(&Event::new(ClanJoined, tile).civ(blue).clan(9)), "a rival wins a clan on my land");
+    assert!(!w.alerts_on(&Event::new(ClanJoined, tile).civ(red).clan(9)), "my own gain");
+    let theirs = w.civs[&blue].capital;
+    assert!(!w.alerts_on(&Event::new(ClanJoined, theirs).civ(blue).clan(9)), "a rival's gain elsewhere");
+}
+
+#[test]
+fn the_last_warriors_starving_are_an_alert_whatever_came_the_turn_before() {
+    let (mut w, ids, _) = three();
+    let red = ids[0];
+    w.config.fight = false;
+    w.act(Action::ChooseCiv { civ: Some(red) }).unwrap();
+    starve_camp_on(&mut w, red, at_big(-5, 8));
+    let camp = camp_id(&w, red);
+    for _ in 0..UNIT.hungry_turns + 40 {
+        w.act(Action::EndTurn).unwrap();
+    }
+    assert!(!w.units.contains_key(&camp), "the army starved away");
+    let last = w.events.iter().rfind(|e| e.kind == EventKind::WarriorsStarved && e.unit == Some(camp)).unwrap();
+    assert!(last.alert && last.last_starved());
+    assert!(last.text(&w).contains("last warriors") && last.text(&w).ends_with(&format!("army {camp} is gone")));
 }
 
 /// Two civs' clans and a third, at market `mid`: a starving clan of `red` (4 people, half fed), a

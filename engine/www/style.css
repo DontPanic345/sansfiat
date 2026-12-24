@@ -101,7 +101,8 @@ button.link { background:none; border:0; padding:0 8px 0 0; color:var(--accent);
 button.link:hover { background:none; }
 
 /* the bottom panel: the selection's shape, across the map's width */
-#detail { flex:none; max-height:34%; overflow:auto; padding:6px 12px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:24px; align-content:start; border-top:1px solid var(--line); background:var(--panel); }
+/* One height whatever it says: a panel that grew and shrank with its rows moved the map under the pointer. */
+#detail { flex:none; height:min(34%, 240px); box-sizing:border-box; overflow:auto; padding:6px 12px; display:grid; grid-template-rows:auto minmax(0,1fr) auto; border-top:1px solid var(--line); background:var(--panel); }
 #detail:empty { display:none; }
 #detail h2 { font-size:14px; margin:0 0 4px; display:flex; justify-content:space-between; align-items:center; }
 #detail p { margin:4px 0; }
@@ -110,16 +111,18 @@ button.link:hover { background:none; }
 /* A row moves to the next line whole; only one wider than the panel's column breaks. */
 #detail .num { max-width:100%; }
 #detail .num b { font-variant-numeric:tabular-nums; }
+#detail .num.grey b { opacity:0.55; font-weight:normal; }
 #detail button.num { background:none; border:0; border-radius:3px; padding:0 3px; margin:0 -3px; color:inherit; font:inherit; text-decoration:underline dotted; cursor:pointer; }
 #detail button.num.picked { background:rgba(255,255,255,0.14); text-decoration:none; }
 #detail .list { margin:6px 0; }
 #detail .listrow { font-size:12px; }
 #detail .hint, #detail .refused { margin:4px 0; font-size:12px; }
-#detail .actions { margin-top:6px; display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center; padding-bottom:2px; }
+/* The button row stays in sight at the foot of the panel while what is above it scrolls. */
+#detail .actions { margin:6px -12px -6px; padding:6px 12px 8px; background:var(--panel); border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center; }
 #detail .actions > button, #detail .stepper > * { flex:none; }
 #detail .stepper { display:inline-flex; gap:4px 6px; align-items:center; }
 #detail .stepper input { width:64px; }
-#detail > h2, #detail > .actions { grid-column:1 / -1; }
+#detail .panel-body { overflow:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:24px; align-content:start; }
 #detail .aside > :first-child, #detail .info > :first-child { margin-top:0; }
 #detail .list { display:flex; flex-wrap:wrap; gap:0 10px; align-items:baseline; }
 #detail .why ul { max-height:3.2em; overflow:auto; }
@@ -170,7 +173,8 @@ button.link:hover { background:none; }
   #bar.more-open .more-items { display:flex; }
   .more-items .menu .pop { right:auto; left:0; }
   #side { position:absolute; right:0; top:0; bottom:0; width:80vw; max-width:none; z-index:10; }
-  #detail { max-height:45%; display:block; }
+  #detail { height:45%; }
+  #detail .panel-body { display:block; }
   #detail .actions button { padding:4px 8px; }
   #legend .items { grid-template-columns:repeat(2,auto); }
 }

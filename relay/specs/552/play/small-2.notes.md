@@ -1,0 +1,121 @@
+# Small 2, Red, played on the page by the review
+
+Seed 2, small, led as Red (civ 453; M5's and #338's map and seat), on 06015e6 through `live.mjs`. A note before each decision.
+
+- **t281** Three seats side by side at the pick: Red 21.5%, no rival army stands. The Reach row says an army won clans, and clan 10 at (-3, -12) is two turns off, 99% fed. The store's 10 is exactly two packs: raise 2 warriors.
+- **t282** Blue's one-man army is 16 steps off, about four turns, so the capital can stand empty for the three turns this takes: army 459 goes for clan 10. The scout is idle: I read what it can do.
+- **t282** Free clans lie thick past the hills to the east round the market at (-1, -6): 429, 401, 193, 88, 122. The idle scout looks for a trail there from the capital, to shorten every march and line east.
+- **t284** Clan 10 won, and Red is back in first. Six free clans live round the northern bay, a step or two apart: 459 goes on to 4 at (-1, -13), better fed than 1, with the pack it just refilled. Blue's army of 2 is 12 steps off and the capital is empty.
+- **t285** Clan 4 won. 459 has a turn of food left and home is three turns off: it can win one or two more before it starves, so it takes 18 at (0, -12), the biggest one step away. At home 15 food makes a second army of 3 for the east, where the scout's trail now runs.
+- **t285** The scout's route is built. 429, 401 and the rest are past it; the west is the other free ground, round the market at (-12, -2), so it looks for a way from the capital to clan 89 at (-11, 2).
+- **t286** 18 won. The page would not raise 3 last turn: two at most, since only two clans at my market have a person to spare. So 2, to go for 429 at (-3, -5).
+- **t286** 459 hungers from now; 7 at (1, -14) and 1 at (0, -15) are side by side two steps on, so it takes 7 and then 1 if it lasts, and disbands there: the people stay mine.
+- **t287** 7 won, 25.9% and first. 459 goes on to 1 next door, its last.
+- **t287** Army 480 is full and rested, the store holds 19: 480 goes east to 429 at (-3, -5) by the trail, and 2 warriors more hold the capital, since Gold's 4 are about.
+- **t288** 1 won. The north bay's last free clan, 292 at (3, -14), is one turn on; hunger costs a warrior at worst, a clan is worth it. Then 459 disbands.
+- **t288** The other free ground is the south-west round (-10, 0), five or six clans in a row: 487, rested, goes for 56 there, and two more warriors take its place at home. Gold's 4 are 18 steps off.
+- **t288** The scout's two trails are built. The road north the first army took costs 25 days a turn of line; a trail to (-3, -12) would feed the next army there.
+- **t289** 292 won and 469 won: Red 28.8%. Both 401 and 429 live at (-2, -5) now, so one step wins two clans: 480 goes there.
+- **t289** 459 loses one warrior next turn if it goes on, but 309 at (5, -14) is 4.8 people and one turn off, so it goes, and disbands there after.
+- **t289** The way north needs no trail to lay, so the scout has nothing to do there. It should look where the west army goes, over the hills to (-13, 1), before 487 needs its line.
+- **t290** 309 and 401 won, 30.9%. 459 is one hungry warrior behind six clans it won: disband it there.
+- **t290** 480 has a turn of food: 88 at (0, -6) is one march off and has 6.7 people, 122 lives next door to it.
+- **t290** 487 holds 1.3 turns of pack: 2 at (-13, 0), the first of the row in the south-west, one march off.
+- **t290** The scout took 23 food from the store to fill its pack, four warriors' worth, so nothing can be raised this turn. It has the food now: it builds its last route, then it goes.
+- **t291** Spent says scout 11.6 again: the whole levy, a warrior pair a turn, for a trail that saves two days. The scout disbands.
+- **t291** 487 goes to 39 at (-14, 1), one step, with nothing left in the pack; 480 to 122 at (0, -5), next door.
+- **t292** Won 39 and 122: 33.0% against Blue's 24.3. 480 turns back toward home by way of 193 at (-2, -4), free; 487 to 12 at (-14, 3), the fourth in its row.
+- **t293** Nothing foreign is near the capital and 492 is fresh and full there: it goes for 89 at (-11, 2) and 70 at (-9, 1), the two that 487 passed by. The store's 14 pays two warriors to hold the capital instead.
+- **t293** 487 has nothing in the pack but 19 at (-14, 7) is one march on with 5.7 people: go on, then disband there.
+- **t293** Every army starves past eight steps because it draws on the capital alone. A settlement would feed them and be a second place to give and raise: I look where a signpost would draw a daughter.
+- **t294** 193 and 19 won, 34.9%, sixteen clans by the army alone. The page says 487 surrenders to Gold at three hungry turns, so it disbands on ground of mine; 480 loses a man next turn with no free clan in one march, so it disbands too.
+- **t294** The Reach row names 483 at (-10, -1), on 492's own road: it stops there first, then goes on to 89.
+- **t294** 509 is rested and full: it goes to 325 at (-2, -10) and 367 at (-1, -9), the free pair between the bay and the hills. 14 food puts two more on the capital: Blue's 3.2 are 16 steps off.
+- **t295** 483 won. 492 goes on to 70 at (-9, 1), a turn off, then 89 beside it, with 1 turn of food.
+- **t295** 509 is four turns off its clans on foot. What lies past the hills wants riders: I read what horsemen cost and give before raising with the store's 16.
+- **t295** No clan at my market has a horse to spare, the page says. So 512 goes on foot to 265 at (-5, -1), 7 people, two marches off, and two warriors replace it at home.
+- **t296** 70 won, and one march on 89 at (-11, 2): 492 takes it and that empties the south-west but for what Gold holds.
+- **t296** Free clans still lie to the east in the hills at (-3, 0): 30's market, 379, 385, 386. 515, rested a turn, follows 512 there, and two more warriors take the capital.
+- **t297** 89 won. Next to it 125 at (-10, 4) is free and in no festival's reach; the tooltip says no line would feed it, but the last foraging did: 492 goes, its pack nearly empty.
+- **t297** The east is four free clans round the market at (-3, 0): 512 wins 265 now and 386 at (-2, -1) next, so 515 goes past it to 379 at (0, -1).
+- **t297** The way to 125 turns out four turns round the water, not the one it looks: 492 won five clans and has nothing to eat, so it disbands.
+- **t297** The clans still free are ten steps out and more, and packs run dry at six. 517 gets animals before it leaves, if the store has any.
+- **t298** 265 and 325 won, 37.8%. 509 is hungry a turn: 367 at (-1, -9), next door, then it is done. 512 to 386 at (-2, -1), the biggest of the hill clans.
+- **t298** The panel says why 517 has no animals: none in the store. It goes without, to 189 at (-5, 3), three turns; 521 has the capital, and two more warriors join the round.
+- **t299** 367 won; 509 has eaten nothing for two turns and nothing free lies within a turn, so it disbands there. 512 and 515 go on.
+- **t300** 386 won. 512 steps to 385 at (0, -3), 515 arrives at 379: that clears the hill market.
+- **t300** Three armies at home eat half the levy. Blue's capital is eight turns off with no line, too far for now. 525 goes to 262 at (2, -11), four turns and a four-turn pack; 521 to 120 at (-6, 5), five. 527 holds the capital.
+- **t301** 379 and 385 won: 41.2%, all of the hill market is Red's. Past it lie only Blue's clans, five turns through hills with empty packs, so 512 and 515 disband where they stand.
+- **t303** Gold's panel: its store is 0, and one army of 2 holds its capital while its 3.4 are off in Blue's country. A capital taken ends its game. Six turns' march, four turns of pack: 527, 539 and 543 go together, six warriors, so that three times the guard arrives even hungry. One warrior holds mine till the levy pays more.
+- **t303** 517 on 189's old ground found 189 gone; 120 at (-6, 5) is one march on and 488 lives beside it. 521 comes behind it.
+- **t304** I lost 517: the page had said 'stopped where a rival's land cuts its line, it surrenders', it was two turns hungry, and I sent it on. 521 is hungry too, so it doesn't follow: 548 at (-5, 2) is on open ground a turn off.
+- **t304** 525 at (2, -11) has nothing free nearer than five turns: the hills between are unscouted. It disbands. Behind them the north-east holds some fifteen free clans, the most left anywhere, so a scout is worth its food now: the store's 14 pays for one, to find the way to 348 at (4, -10).
+- **t305** 548 won. 521 is two turns hungry with the next clan two turns off: it disbands. The raid on Gold is four turns out: I look at what stands there before it goes past the last of my clans.
+- **t305** Gold's guard is 3.4 riders: attack 4.25, defence only 2.55. Six of mine even at half strength for hunger bring 3, and Gold's land on the way can be pillaged for food. They go on.
+- **t306** 11.7 in store: two warriors for the capital, which one man holds with Gold's 3.5 riders 14 steps off.
+- **t307** Gold's riders have left their capital for (-1, 3), and mine are at (-14, 8), two turns off and one turn hungry. Go on: an empty capital falls to one turn end. A raise at home keeps mine safe from the other 3.4.
+- **t308** The riders came back, 3.4 of them, defence 2.55. Mine are six next door, two turns hungry: they fight at half, 3. It is a coin toss for a whole civ against six people who would surrender anyway if they stop. The march is already ordered: in.
+- **t309** Gold is fallen to Red: the fight, the retreat and the capital are all in the feed. 527 pulled its food from Gold's store and is good for four turns; Gold's dozen clans stand free around it. 527 to 29 at (-9, 8), the remnants of 539 and 543, starving anyway, to 116 at (-14, 14) and 60 at (-11, 10).
+- **t309** The south-west has no store of mine within twenty steps. If the signpost lights anything there a settlement would feed the whole clearing up.
+- **t309** One tile is lit, (-6, 2), the shore halfway to Gold's old country: the post goes there. With Gold gone and Blue 19 steps off, five warriors at home are too many: 558 goes to 120 at (-6, 5) and 560 to 125 at (-10, 4), and the levy buys two in their place.
+- **t310** 29 and 60 won. Gold's old clans sit close together: 527, three turns of food, to 518 at (-11, 12); 543, half a man, still wins a clan by standing there, so 504 at (-13, 10).
+- **t311** 504 won. 543 goes one step to 187 at (-15, 11), 527 arrives at 518.
+- **t311** Blue has one army of 2 left, on its capital. What took Gold can take Blue: 568 and 574 wait a turn for a third pair, the store being 0.03 short of it, and go as six.
+- **t312** 187 and 518 won, 48.5%. 527 goes to 427 at (-12, 14) and 543 back to 116 at (-14, 14): the last two in the south-west corner.
+- **t312** Six warriors with full packs leave for Blue. Eight turns is past any pack, so they stop halfway on clan 386's ground at (-2, -1), where 512 foraged its fill, and go in from there. 550 alone holds home; Blue's only army is 19 steps off.
+- **t313** 427 won. 527 to 430 at (-8, 12), the next east; 543 is on its way to 116; 558 and 560 arrive. The store holds 14.6: two warriors join home.
+- **t314** Three more, 51.7%: over half the people of the world. 543 to 549 at (-14, 12), 527 to 562 at (-10, 14), 558 to 488 at (-6, 6), each a step or two on. Blue's army has left its capital for (3, -1).
+- **t315** 488 won, but 543 and half of 560 starved on their last marches. 583 at (-8, 4) is a turn off for the warrior left of 560, 370 at (-5, 7) for 558, and 527 has foraged: 562 moved, so it goes to 579 at (-12, 8).
+- **t315** The scout took 27 food in eleven turns, turned back for its pack once and revealed one tile of seven. That is five warriors not raised. It disbands; the north-east waits.
+- **t316** The halfway stop fed one army of the three, 1.6 food. Blue's capital stands empty and is still five turns away on nothing: they would lose a warrior a turn from the third. The raid is off and all three disband on my own ground. Foraging is one army to a tile: that was my mistake.
+- **t316** 558, hungry a turn, has 3 at (-4, 9) and 26 at (-5, 9) side by side one march on; 527's last warrior stands by 579 at (-12, 8).
+- **t316** Five warriors at home: 596 goes to 583 at (-8, 4), and to what is left round the old Gold shore after it.
+- **t317** 3 won. 558 to 26 at (-5, 9), its neighbour, on its last food. Two more warriors at home with the levy back to 15 a turn, and 600 follows 596 south, to 165 at (-9, 5).
+- **t318** 558 goes on if it can, to 172 at (-6, 9), next door; a lost warrior goes back to his clan. Home saves a turn's levy.
+- **t319** Blue's daughter founded a settlement at (4, -5): no army on it, one tile of land, a store. Taken, it would feed, raise and give for me on the far side of the hills, which my signpost can't. 616 goes by (0, -5), my clan 122's shore, where one army alone can forage; a second pair follows to (0, -3) next door.
+- **t319** 558's one man goes on to 335 at (-4, 7): fed now, he still wins clans.
+- **t320** 558 won 335 and goes to 134 at (-2, 7), away from Blue's 3 at (-4, 4). 596 is hungry at (-14, 8) and passes 613 at (-12, 8): it stops there first. 600 keeps on for 165.
+- **t321** 56.2%. Blue's only army, 3 people, is at (-4, 4), as far from its own land as from mine: the time to go east. 630 joins 616 and 626 by way of (0, -1); 636 and 550 hold home.
+- **t321** 596 takes 579 at (-10, 6), 558 takes 627 at (-3, 6), and 549 is left for 600 after 165.
+- **t322** 579 and 627 won. 596's last man goes to 599 at (-9, 3); 558's leaves Blue's 3 alone and goes for 368 at (-6, 10). 26 in store: two warriors raised, for the column east.
+- **t323** The tooltip says (4, -5), four steps from 616, is eight turns' march: a wall of hills with no known way over. That is what a scout is for: it goes to find and lay a pass from (0, -5) to (4, -5) while the three pairs wait and forage at the foot of it.
+- **t324** 368 won, 57.8%. 558 has one man and no food: the free clan round (0, 9) is three turns on, his last march. The scout thinks a pass of three turns is possible; the rest wait for it.
+- **t326** Blue's one army of 3 is home again and it raised 2 for the north-east, by the settlement I want: I need more than one pair there. 636 goes to stand at (-1, -6), next to the pass, and forages there.
+- **t328** Foraging does not hold two men to a tile: 630 starved on it and 626 lost one. 33 food at home, so I raise two warriors, and look whether any ground would take a signpost now, the post at (-6, 2) having drawn nobody in 19 turns.
+- **t328** No tile is lit. Two free clans are left on the west shore, 599 at (-9, 3) and 583 at (-8, 4), where three armies starved one march short: 644 goes with a full pack straight there, 665 and 550 keep home.
+- **t330** The alert that Blue could take my capital in two turns was right and is over: 671 answered it. The store is at 40 and spoils 4.9 a turn, so it goes into people. Every pair I sent died the same way, a warrior lost at three hungry turns, whatever its size, so a big army loses the same one: 665 grows to eight and goes for Blue's capital, empty again now.
+- **t331** Both of Blue's armies now stand on the settlement at (4, -5), and its capital at (3, 2) is empty. 665 goes, eight warriors, eight turns. The pairs at the pass have no more reason to stand hungry there: 616 and 636 disband on my own clans.
+- **t331** The scout's pass has grown from 14 to 21 days as it looked. The road that matters is the column's: from the capital to (3, 2).
+- **t332** 31.6 in store and spoiling: 671 grows by three to five behind the first column, for home now and to follow it if Blue comes back.
+- **t333** 599 has moved to (-10, 4): 644 turns to it, a march off. The scout is home for 15 food, and its road would be ready after the column has passed: it disbands.
+- **t334** Both Blue armies are back on the capital, six people dug in against my eight, who would come hungry. So 665 stops short, at Blue's nearest clan, 497 at (-1, 3): Blue's land feeds it by pillage, two turn ends bring the clan, and if Blue comes out it meets eight in the open.
+- **t336** Blue has split: 3 on 497's home, one step from my eight, the other 3 away at (2, 2). Eight at half for hunger is four, still the better side. In. 644 steps to 670 at (-10, 5).
+- **t337** The fight held the tile: 0.5 lost, 0.8 killed. The panel says three hungry turns behind Blue's land, 'surrenders to Blue at 3'. Pillage brought 4.4 and six and a half mouths eat 6.5, so three go home here and the rest can live on the land: Disband… 3, then Pillage.
+- **t337** 41 food at home and six on the capital: 671 takes on two more and the levy keeps filling behind it.
+- **t338** 1.9 left, starving, and it surrenders where it stands: I disband it before Blue gets it. Both Blue armies are hurt and out here at (-1, 3) and (0, 2), so 671 goes with eight, straight for the capital: they must walk back or lose it. Three more join 550 at home.
+- **t340** The post drew a daughter at last: 'Clan 699, daughter of clan 624, founds Red's settlement at (-6, 2)', 31 turns after I set it. The Gift row now counts from there, 9 steps. 671 is one turn's march away from it. I read what the settlement holds.
+- **t340** Blue is on its capital with 4.8 people dug in; my eight would come hungry and fight as four. The settlement lets them wait a turn's march out: 671 goes there, 550 grows by three at home, and the two go in together, fifteen.
+- **t341** Blue came out again: 3 at (-1, 3), 1.8 far south at (0, 10), nobody on the capital. 671 goes for the 3, on ground it can pillage; 550 with six marches straight for the capital behind it. The store keeps 36 for a guard.
+- **t342** Two more at home from the 33 in store. The columns march.
+- **t344** I lost 671, all eight, to the line the panel had carried since t334: 'stopped where a rival's land cuts its line, it surrenders'. I read one good pillage as enough to feed eight; it fed half. 550 does not repeat it: it turns south for the free clans on the far shore, 605 at (-8, 15) first, with a pack that lasts there.
+- **t345** 550 stands a step from a settlement with 27 food and eats nothing, since a marching army's days go to the road ('Food in last turn: nothing', 'Line 1 step, carries 42'). It goes back a step to fill its pack; the settlement keeps animals, so it leads pack animals from there. That is the difference the settlement makes.
+- **t346** The settlement fed 550 18.7, gave it animals and one rider, 722, all shown in its Spent row. A rider marches two days a turn, and one is enough to win a free clan: 722 goes for 181 at (-6, 14). 550 stays a turn to fill its pack, carried now by animals.
+- **t347** Blue's 3 are off at (4, -5) and its 1.8 at (1, 4): the capital is bare, and 550 has 15 food on animals for a five-turn road. Go. 706 and 709 move up to hold the settlement behind it, 719 keeps home and takes two more.
+- **t349** The rider won 181 in two turns where a pair on foot took five and starved. The next free clans are a turn's ride apart: 722 to 478 at (-2, 12). The settlement holds 16.9, enough for two more riders: to go for the south-east.
+- **t350** Blue ran its 4.8 back to the capital, and 550 has just freed two clans at (0, 2) by passing over them: the Reach row says one more turn end there wins both. It stops. It is one turn hungry behind Blue's land, so after that it leaves, not goes on: 671 taught me that.
+- **t350** 722 to 205 at (0, 13), a turn's ride; the pair of riders, 735, to 144 at (4, 10) with full packs.
+- **t351** 493 and 730 won, 205 too: 60.2%. 550 foraged the 6.0 it eats, so it isn't hungry any more. Blue's 4.8 stand next door at (1, 2) and come at me next: six fed and dug in are worth more standing than marching, so it holds and forages again.
+- **t351** 722 is two turns hungry: 184 at (2, 12), its last ride. 735 rides on for 144. The guard at home has 34 food behind it: three more.
+- **t352** FAULT: Forage was live, I pressed it, and nothing came in: 'Food in last turn: nothing'. The tile was stripped the turn before and rests; the panel never says so. 722 is lost to Blue's land as well, one rider.
+- **t352** 550 is one turn hungry, with Blue's 4.8 beside it and Blue's bare capital two turns on. It goes for the capital; if Blue gets back first I disband it before the third hungry turn, so there is nothing to surrender.
+- **t353** The fight cost me 1.1 and Blue 0.5: two turns from the capital, starving, against 4.3. As I said, 550 disbands before Blue can take it.
+- **t353** 144 won, 60.8%. 735 has two turns of food: 206 at (4, 9), then 207 at (2, 10). At the settlement 706 and 709 eat what would raise riders, so 706 goes for Blue's 721 at (-2, 4), three turns off.
+- **t355** 206 won. Now a strike that eats: 719, seven with blades and full packs, goes by the settlement to refill and take animals, and only then on to Blue's capital, whose armies are down to 2.7 and 1.6. Two new warriors hold mine.
+- **t355** 735, a turn hungry, to 207 at (2, 10). The new rider 748 goes round by the shore to 395 at (0, 15).
+- **t357** I ended a turn without looking and lost 735's two riders to the surrender the panel gave a turn before: my fault, not the page's. 748 stands on 750, which it freed in passing; the Reach row says one more turn end wins it, so it stops.
+- **t357** 41 in store and spoiling 4.9: 749 at home grows by three, bows this time, since it only has to hold.
+- **t358** No bows: 'you hold no forest to make bows on', the page says, so warriors. 719 filled up at the settlement, 27.5 of food, four turns for a five-turn road: seven against 2.7 at (2, 2) and 1.6 at (0, 6), apart. Go.
+- **t358** 748 has 1.6 of Blue beside it: away to 184 at (2, 12).
+- **t360** Blue is back on its capital, 4.3 people in two armies; seven with a third of them armed and food for a turn are still the better side. They go on, and 706 at (-2, 4) follows to 656's home at (-2, 3). 748 to 406 at (3, 11).
+- **t362** Blue marched out to (1, 2) as mine passed to (2, 2): its capital is empty and one turn away. In. 748 to 395 at (0, 15); 706 back to forage (-2, 4), out of the way.
+- **t363** Blue's capital fell the turn mine stood on it: 'You won. Yours is the last capital standing, on turn 363', 82 turns past the pick, at 61.8%. I don't play on: with no rival there is nothing left to decide, and turns with no reason in them would only move the count.

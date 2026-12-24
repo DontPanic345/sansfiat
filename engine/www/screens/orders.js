@@ -1,17 +1,18 @@
 // The armed map clicks of the play screen: a unit's Move to… (`'move'`), a scout's route start (`'start'`) and its
 // end (`'to'`), the right-click that moves the selected unit, the start mark on the map, and the tile tooltip's order
 // lines. The screen hands each call its host: {view (MapView), v (Sim.view()), order (sends an order), panelDraw
-// (redraws the panel)}.
+// (redraws the panel), sites (where a signpost would draw a daughter, `[[tile, worth], …]`)}.
 
-import { civOrder, f2, unitOrder } from '../panels.js';
+import { civOrder, f1, plural, routeWords, unitOrder } from '../panels.js';
 
 /** The selected unit's armed click: `arm` is 'move', 'start', 'to' or null; `start` is a route's start tile (or
  *  null); `unit` is the unit they belong to. */
-export const routing = { arm: null, start: null, unit: null };
+export const routing = { arm: null, start: null, unit: null, refusal: null };
 
 /** Forgets the armed click and the route's start, and takes `unit` as the one they belong to. */
 export function resetRouting(unit = null) {
   routing.arm = null;
+  routing.refusal = null;
   routing.start = null;
   routing.unit = unit;
 }
@@ -28,10 +29,12 @@ export function startMark(v) {
   return u && u.kind === 'scout' ? { tile: routing.start, colour: v.civs[u.civ]?.color ?? '#fff' } : null;
 }
 
-/** Puts the start mark on the map and in `body.dataset.routeStart` (the start's tile, or empty). */
+/** Puts the start mark and an armed signpost's sites on the map, and the start in `body.dataset.routeStart` (the start's tile, or empty). */
 export function markStart(h) {
   const mark = startMark(h.v);
   h.view.setRouteStart(mark);
+  // While Signpost… is armed, the tiles where one would draw a daughter are lit.
+  h.view.setSites(routing.arm === 'signpost' ? h.sites() : null);
   document.body.dataset.routeStart = mark ? mark.tile : '';
 }
 
@@ -46,6 +49,7 @@ export function syncArm(h) {
  *  leaves it armed, and Escape disarms (as a click off the map and a finished order do). */
 export function arm(kind, h) {
   routing.arm = kind;
+  routing.refusal = null;
   syncArm(h);
   h.panelDraw();
 }
@@ -60,6 +64,7 @@ export function clearStart(h) {
 /** Disarms the armed click (Escape). */
 export function disarm(h) {
   routing.arm = null;
+  routing.refusal = null;
   syncArm(h);
   h.panelDraw();
 }
@@ -81,7 +86,18 @@ export function armedPick(i, h) {
     return;
   }
   if (kind === 'signpost') {
-    if (h.v.player != null) h.order(civOrder(h.v.player, { type: 'signpost', tile: i }));
+    if (h.v.player == null) return;
+    const action = civOrder(h.v.player, { type: 'signpost', tile: i });
+    // Refused, the click stays armed and the panel says why.
+    routing.refusal = h.check(action) || null;
+    if (routing.refusal) {
+      routing.arm = kind;
+      syncArm(h);
+      h.panelDraw();
+    } else {
+      syncArm(h);
+      h.order(action);
+    }
     return;
   }
   const u = h.v.units[routing.unit];
@@ -103,6 +119,12 @@ export function orderTip(sim, u, i, v) {
   if (!u || u.civ !== v.player || (u.kind !== 'camp' && u.kind !== 'scout')) return [];
   const lines = [];
   const r = JSON.parse(sim.path(u.tile, i, u.id));
-  lines.push(r ? `Move here: ${f2(r.cost)} days, ${r.turns} turn${r.turns === 1 ? '' : 's'}` : 'No route');
+  lines.push(r ? `Move here: ${routeWords(r)}` : 'No route');
+  if (r && u.kind === 'camp') {
+    const line = JSON.parse(sim.lineFrom(u.id, i));
+    const carries = line?.carry == null ? 'without limit' : f1(line.carry);
+    lines.push(line ? `Its line would carry ${carries} there against the ${f1(line.eats)} it eats` : 'No line would reach it there');
+    lines.push(`Its pack lasts ${plural(Math.round(u.food_turns), 'turn')}`);
+  }
   return lines;
 }

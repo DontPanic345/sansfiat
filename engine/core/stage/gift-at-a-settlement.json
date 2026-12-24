@@ -1,0 +1,260 @@
+{
+  "name": "gift-at-a-settlement",
+  "claim": "A civ gives at its settlement's market as at its capital's: a clan that trades at each leans to it.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    " ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "~ ~ . . . . . . . . ~ ~ ~ ~ ~",
+    " ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . . . . . . . . .",
+    ". . A u . . . . s v . . . . .",
+    " . . . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    }
+  ],
+  "people": 8,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 0,
+      "amount": 60
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 1,
+      "amount": 60
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 2,
+      "amount": 60
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 3,
+      "amount": 60
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 4,
+      "amount": 60
+    },
+    {
+      "at": {
+        "mark": "u"
+      },
+      "good": 0,
+      "amount": 12
+    },
+    {
+      "at": {
+        "mark": "u"
+      },
+      "good": 1,
+      "amount": 12
+    },
+    {
+      "at": {
+        "mark": "u"
+      },
+      "good": 2,
+      "amount": 12
+    },
+    {
+      "at": {
+        "mark": "u"
+      },
+      "good": 3,
+      "amount": 12
+    },
+    {
+      "at": {
+        "mark": "u"
+      },
+      "good": 4,
+      "amount": 12
+    },
+    {
+      "at": {
+        "mark": "v"
+      },
+      "good": 0,
+      "amount": 12
+    },
+    {
+      "at": {
+        "mark": "v"
+      },
+      "good": 1,
+      "amount": 12
+    },
+    {
+      "at": {
+        "mark": "v"
+      },
+      "good": 2,
+      "amount": 12
+    },
+    {
+      "at": {
+        "mark": "v"
+      },
+      "good": 3,
+      "amount": 12
+    },
+    {
+      "at": {
+        "mark": "v"
+      },
+      "good": 4,
+      "amount": 12
+    }
+  ],
+  "clans": [
+    {
+      "home": {
+        "mark": "u"
+      },
+      "tiles": [
+        {
+          "mark": "u"
+        }
+      ],
+      "people": 6
+    },
+    {
+      "home": {
+        "mark": "v"
+      },
+      "tiles": [
+        {
+          "mark": "v"
+        }
+      ],
+      "people": 6
+    }
+  ],
+  "stores": [
+    {
+      "civ": 0,
+      "food": 60
+    }
+  ],
+  "orders": [],
+  "turns": 2,
+  "holds": [
+    {
+      "at": 1,
+      "fact": {
+        "all": [
+          {
+            "clan": {
+              "leans": {
+                "at": {
+                  "mark": "u"
+                },
+                "civ": 0,
+                "gt": 0
+              }
+            }
+          },
+          {
+            "clan": {
+              "leans": {
+                "at": {
+                  "mark": "v"
+                },
+                "civ": 0,
+                "gt": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "settlements": [
+    {
+      "civ": 0,
+      "at": {
+        "mark": "s"
+      },
+      "people": 8,
+      "food": 60
+    }
+  ]
+}

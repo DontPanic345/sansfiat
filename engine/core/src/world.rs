@@ -68,6 +68,12 @@ pub struct World {
     /// The levy each settlement's store took this turn, by settlement: derived, as `levied` is.
     #[serde(skip)]
     pub settle_levied: BTreeMap<u32, f64>,
+    /// What each store gained and lost by cause, last turn and this (`ledger.rs`): derived, not saved.
+    #[serde(skip)]
+    pub ledger: crate::ledger::Ledger,
+    /// What each camp's last turn put in its pack (`units::Came`): derived, not saved.
+    #[serde(skip)]
+    pub came: BTreeMap<u32, crate::units::Came>,
     /// Every action applied, in order.
     pub log: Vec<Action>,
     /// What happened, in order: derived from the turns, so not saved; a replay rebuilds it.
@@ -84,6 +90,10 @@ pub struct World {
     /// turn to the next is an alert once (`flag_alerts`).
     #[serde(skip)]
     pub candidates: Vec<(EventKind, u32)>,
+    /// The last turn the led civ's capital was threatened, and whether it stood empty then (`threat::warn`):
+    /// derived, not saved.
+    #[serde(skip)]
+    pub threatened: Option<(u32, bool)>,
     /// The tiles contested last turn (`units::fight`), so a fight that goes on is a `Skirmish` once.
     #[serde(default)]
     pub contested: Vec<usize>,
@@ -182,7 +192,7 @@ pub const TURN: &[Step] = &[
 /// The save format's version. Any change that moves a world's digest bumps it with the constants
 /// of `the_save_version_pins_the_rules`, so a save from before the change is refused, not replayed
 /// into a different world.
-pub const SAVE_VERSION: u32 = 44;
+pub const SAVE_VERSION: u32 = 45;
 
 /// What a save holds: enough to replay the world. A save without `version` reads as 0.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -220,11 +230,14 @@ impl World {
             units: BTreeMap::new(),
             settlements: BTreeMap::new(),
             settle_levied: BTreeMap::new(),
+            ledger: Default::default(),
+            came: BTreeMap::new(),
             log: Vec::new(),
             events: Vec::new(),
             centres_seen: Vec::new(),
             notes: BTreeMap::new(),
             candidates: Vec::new(),
+            threatened: None,
             contested: Vec::new(),
             orders: BTreeMap::new(),
             picked: None,
@@ -344,7 +357,9 @@ impl World {
             (step.run)(self);
         }
         self.sweep_notes();
+        crate::threat::warn(self);
         self.flag_alerts(from);
+        crate::ledger::close(self);
         self.turn += 1;
     }
 
@@ -362,9 +377,14 @@ impl World {
         });
     }
 
-    /// The alert key of an event this turn: its kind and subject, when it is trouble the led civ
-    /// must hear of (the camp's or scout's hunger and cut lines, a rival's clan joining, people
-    /// leaving the led civ's clans). `None` when watching.
+    /// Whether `e` would be an alert as it starts (the table of `alert_key`).
+    pub fn alerts_on(&self, e: &Event) -> bool {
+        self.alert_key(e).is_some()
+    }
+
+    /// The alert key of an event this turn: its kind and subject, when it is trouble the led civ must
+    /// hear of: its own losses, hunger, cut lines, fights and a threat to its capital, and a clan on its land that a rival wins.
+    /// What the led civ gains, and what rivals do to each other, is no alert. `None` when watching.
     fn alert_key(&self, e: &Event) -> Option<(EventKind, u32)> {
         let me = self.player?;
         let mine = match e.kind {
@@ -374,18 +394,17 @@ impl World {
             | EventKind::LineCut
             | EventKind::ScoutHungry
             | EventKind::ScoutStarved
-            | EventKind::PeopleLeft => e.civ == Some(me),
-            EventKind::ScoutKilled => e.civ == Some(me) || e.other == Some(me),
-            EventKind::ClanJoined => e.civ.is_some_and(|c| c != me),
-            EventKind::ClanFreed => e.civ == Some(me),
-            EventKind::ClanLeft | EventKind::ClaimTaken | EventKind::SettlementTaken => {
-                e.civ == Some(me) || e.other == Some(me)
-            }
-            // A skirmish on the led civ's land or by its army, its army's retreat, a tile it lost, a
-            // surrender it is party to, and any fallen capital.
-            EventKind::Skirmish | EventKind::ArmySurrendered => e.civ == Some(me) || e.other == Some(me),
-            EventKind::Retreated => e.civ == Some(me),
-            EventKind::CapitalFell | EventKind::GameOver => true,
+            | EventKind::ClanFreed
+            | EventKind::Retreated
+            | EventKind::ScoutKilled
+            | EventKind::ClanLeft
+            | EventKind::ClaimTaken
+            | EventKind::SettlementTaken
+            | EventKind::ArmySurrendered
+            | EventKind::CapitalThreatened
+            | EventKind::CapitalFell => e.civ == Some(me),
+            EventKind::Skirmish => e.civ == Some(me) || e.other == Some(me),
+            EventKind::ClanJoined => e.civ.is_some_and(|c| c != me) && self.on_my_land(me, e),
             _ => false,
         };
         if !mine {
@@ -394,15 +413,29 @@ impl World {
         Some((e.kind, e.unit.or(e.clan).or(e.civ)?))
     }
 
+    /// Whether `e`'s tile is `me`'s land, or was until a rival's army took it this turn: the army that
+    /// wins a clan from my land takes the tile it stands on in the same turn.
+    fn on_my_land(&self, me: u32, e: &Event) -> bool {
+        claim::tile_civ(self, e.tile) == Some(me)
+            || self
+                .events
+                .iter()
+                .rev()
+                .take_while(|x| x.turn == e.turn)
+                .any(|x| x.kind == EventKind::ClaimTaken && x.civ == Some(me) && x.tile == e.tile)
+    }
+
     /// Marks the alerts among the events from index `from`: a candidate (`alert_key`) is an alert
     /// unless the same kind about the same subject was a candidate last turn, so a trouble that
-    /// starts is one alert and not one a turn. Keeps this turn's candidates for the next.
+    /// starts is one alert and not one a turn. A starving army's last warriors are an alert whatever
+    /// came before. Keeps this turn's candidates for the next.
     fn flag_alerts(&mut self, from: usize) {
         let before = std::mem::take(&mut self.candidates);
         let mut now = Vec::new();
         for i in from..self.events.len() {
             let Some(key) = self.alert_key(&self.events[i]) else { continue };
-            self.events[i].alert = !before.contains(&key);
+            self.events[i].alert =
+                !before.contains(&key) || self.events[i].last_starved() || key.0 == EventKind::CapitalThreatened;
             now.push(key);
         }
         self.candidates = now;

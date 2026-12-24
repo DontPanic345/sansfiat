@@ -1,0 +1,10 @@
+import { readFileSync } from 'node:fs';
+const dir=`${process.cwd()}/engine`;
+const { initSync, Sim } = await import(`${dir}/www/pkg/web.js`);
+initSync({ module: readFileSync(`${dir}/www/pkg/web_bg.wasm`) });
+const sim=Sim.load(readFileSync('relay/specs/552/qa/medium8-t321.json','utf8')); const v=JSON.parse(sim.view());
+const c=v.civs[744]; console.log(c.gift_words, c.gift_near);
+const t=c.gift_near?.tile; console.log('to gift market', sim.path(c.capital,t,null)?.slice(0,80), 'to 1321', sim.path(c.capital,1321,null)?.slice(0,80), sim.check(JSON.stringify({type:'order',civ:744,order:{type:'move',unit:Object.values(v.units).find(u=>u.civ===744&&u.kind==='camp')?.id,to:1321}})));
+const clans=Object.values(v.clans); const r=Object.values(v.markets).filter(m=>m.id!==c.market&&clans.some(k=>k.market===m.id&&k.civ!==744)).map(m=>{const p=JSON.parse(sim.path(c.capital,m.tile,null)); return {tile:m.tile,days:p?.cost??null}}).sort((a,b)=>(a.days??1e9)-(b.days??1e9)); console.log('markets',r.length,'reachable',r.filter(x=>x.days!=null).length,JSON.stringify(r.slice(0,4)));
+const L=JSON.parse(sim.layout()); const h=(a,b)=>(Math.abs(L.q[a]-L.q[b])+Math.abs(L.r[a]-L.r[b])+Math.abs(L.q[a]+L.r[a]-L.q[b]-L.r[b]))/2;
+console.log('reachable by hex', r.filter(x=>x.days!=null).map(x=>({at:[L.q[x.tile],L.r[x.tile]],steps:h(c.capital,x.tile),days:+x.days.toFixed(1),walk:JSON.parse(sim.path(c.capital,x.tile,null)).path.length})).sort((a,b)=>a.steps-b.steps).slice(0,3));

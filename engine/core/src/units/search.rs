@@ -93,6 +93,12 @@ pub(super) fn needs_trail(w: &World, civ: u32, j: usize) -> bool {
     cut || t.river > 0
 }
 
+/// Whether a route of `civ`'s scout over tile `j` has a trail to lay there, as far as the civ knows: one
+/// that cuts its cost, or on an unrevealed tile one that may.
+pub fn to_trail(w: &World, civ: u32, j: usize) -> bool {
+    !w.tiles[j].trail && if revealed(w, civ, j) { needs_trail(w, civ, j) } else { may_trail(w, civ, j) }
+}
+
 /// The labour a trail on tile `j` still needs, or `None` where none can be built.
 pub(super) fn trail_left(w: &World, j: usize) -> Option<f64> {
     let t = &w.tiles[j];
@@ -107,6 +113,11 @@ pub struct Plan {
     pub known: Option<(Vec<usize>, f64)>,
     pub possible: Option<(Vec<usize>, f64)>,
     pub candidates: Vec<usize>,
+}
+
+/// Turns to walk a scout's planned route once its trails are laid, at a walker's pace.
+pub fn route_turns(cost: f64) -> u32 {
+    (cost / UNIT.labour - EPS).ceil() as u32
 }
 
 /// The route plan for `civ` from `from` to `to`: see `Plan`.

@@ -6,6 +6,7 @@
 use crate::actors::Carrier;
 use crate::data::*;
 use crate::events::{Event, EventKind};
+use crate::ledger;
 use crate::settle;
 use crate::units::{self, EPS};
 use crate::world::World;
@@ -51,9 +52,9 @@ pub(crate) fn load(w: &mut World, id: u32) {
         return;
     }
     let end = path.last().copied().unwrap_or(home);
-    let Some(store) = settle::store_mut(w, civ, end).map(|s| &mut s.store) else { return };
-    let moved = if on { (PACK.each * people - had).max(0.0).min(store[ANIMALS]) } else { -had };
-    store[ANIMALS] -= moved;
+    let Some(held) = settle::store(w, civ, end).map(|s| s.store[ANIMALS]) else { return };
+    let moved = if on { (PACK.each * people - had).max(0.0).min(held) } else { -had };
+    ledger::with(w, civ, end, ledger::Cause::Animals, |a| a.store[ANIMALS] -= moved);
     w.units.get_mut(&id).expect("the army").actor.beasts += moved;
     if !on {
         w.note(id, format!("sent {had:.1} pack animals back to the store"));
@@ -61,4 +62,25 @@ pub(crate) fn load(w: &mut World, id: u32) {
         w.note(id, format!("took {moved:.1} pack animals from the store"));
         w.emit(Event::new(EventKind::PackAnimals, home).civ(civ).unit(id));
     }
+}
+
+/// Why army `id`, told to pack, leads no animals: the reason `load` took none, or `None` when it leads
+/// some, isn't told to, or takes them as the turn ends.
+pub fn why_none(w: &World, id: u32) -> Option<&'static str> {
+    let u = w.units.get(&id)?;
+    if !u.camp().is_some_and(|c| c.packs) || u.beasts >= 0.05 {
+        return None;
+    }
+    if !w.config.pack {
+        return Some("pack animals are off in this game");
+    }
+    let Some((path, _, carry)) = units::store_line(w, id) else {
+        return Some("its line is cut: no store can send animals");
+    };
+    if carry + EPS < u.eats() {
+        return Some("its line can't carry a turn's food, so no animals walk to it");
+    }
+    let end = path.last().copied().unwrap_or(u.home);
+    let held = settle::store(w, u.civ, end).map_or(0.0, |s| s.store[ANIMALS]);
+    (held <= EPS).then_some("no animals in the store")
 }

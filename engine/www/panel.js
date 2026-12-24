@@ -2,19 +2,21 @@
 // map. The shape comes from panels.js; this file only lays it out and wires its buttons. Shape:
 //
 //   { key, name, swatch?, doing, numbers: [{label, value, tip?}], list?: [{label, rows: [{select | centre, label, text?}], empty?}],
-//     reasons: [{turn, text}], buttons: [...], hint? }
+//     next?: [{label, value, tip?}], reasons: [{turn, text}], buttons: [...], hint? }
+//
+// `next` is what there is to do and to fear: numbers drawn over the reasons, at the top of the second column.
 //
 // A button is one of: {label, action} (sent through `order`, greyed with the engine's reason when refused),
 // {label, arm} (arms a map click), {label, paint} (P or U's mode), {label, stepper: {options: [{label, make(n),
-// cap}]}} (opens a count in the row, with Go and Cancel). A button the kind can't take is left out of the shape.
+// cap, min?, start?, preview?(n), comes?(n), short?(max)}]}} (opens a count in the row, with Go, Cancel and beside them the refusal or the preview). A button the kind can't take is left out of the shape.
 //
 // A list row selects its `select`, or centres the map on its tile `centre`. `hooks`: {check(action) -> reason or '',
 // run(action), arm(kind), armed, paint(mode), painting, select(sel), centre(tile), pick({store, name})}.
-// A number row with `pick` is a button that picks that good (`picked` marks it); an action with `why` is greyed with it.
+// A number row with `pick` is a button that picks that good (`picked` marks it); an action with `why` is greyed with it, as an arm or a paint button is, and one the rules allow is greyed with `idle`, why it would do nothing; a number with `grey` reads dim.
 //
 // Each part carries `data-role` for scripts (`window.game.ui()`): `panel` (with `data-key`), `panel-name`, `panel-close`,
 // `doing`, `number` and `list-row` (with `data-label`), `reason` (with `data-turn`), `action` (with `data-action`, the label's
-// slug, `data-kind` arm|paint|order|stepper, and `data-why` when refused), and an open stepper's `count`, `option`, `go`, `cancel`.
+// slug, `data-kind` arm|paint|order|stepper, and `data-why` when refused), and an open stepper's `count`, `option`, `go`, `cancel`, `note`.
 
 const TAG = (tag, props = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -47,7 +49,8 @@ let stepping = null;
 function most(hooks, option) {
   let n = 0;
   let why = '';
-  for (let k = 1; k <= option.cap; k++) {
+  const cap = Math.min(option.cap, option.comes?.(option.cap) || option.cap);
+  for (let k = 1; k <= cap; k++) {
     why = hooks.check(JSON.stringify(option.make(k)));
     if (why) break;
     n = k;
@@ -58,6 +61,7 @@ function most(hooks, option) {
 /** Draws `shape` into `slot`; a null shape empties it (and so hides it, by CSS). */
 export function render(slot, shape, hooks) {
   if (!shape || (stepping && stepping.key !== shape.key)) stepping = null;
+  const scroll = slot.dataset.key === shape?.key ? slot.querySelector('.panel-body')?.scrollTop ?? 0 : 0;
   slot.replaceChildren();
   slot.dataset.role = 'panel';
   slot.dataset.key = shape?.key ?? '';
@@ -70,25 +74,25 @@ export function render(slot, shape, hooks) {
       TAG('button', { type: 'button', class: 'close', 'data-role': 'panel-close', 'aria-label': 'Close details', text: '×', onclick: () => hooks.select(null) }),
     ),
   );
-  // Two columns at laptop and wide: what it is (doing, numbers, lists) and why (reasons, hint, refusals).
+  // Two columns at laptop and wide: what it is (doing, numbers, lists) and why (what next, reasons, hint, refusals).
   const info = TAG('div', { class: 'info' });
   const aside = TAG('div', { class: 'aside' });
-  slot.append(info, aside);
+  const body = TAG('div', { class: 'panel-body' }, info, aside);
+  slot.append(body);
   if (shape.doing) info.append(TAG('p', { class: 'doing', 'data-role': 'doing', text: shape.doing }));
-  if (shape.numbers?.length) {
-    info.append(
-      TAG(
-        'div',
-        { class: 'numbers' },
-        shape.numbers.map((n) => {
-          const label = [TAG('span', { class: 'dim', text: n.label }), ' ', TAG('b', { text: String(n.value) })];
-          // A row that picks (a store's ware): a button, its state marked.
-          if (!n.pick) return TAG('span', { class: 'num', 'data-role': 'number', 'data-label': n.label, title: n.tip || null }, ...label);
-          return TAG('button', { type: 'button', class: `num pick${n.picked ? ' picked' : ''}`, 'data-role': 'number', 'data-label': n.label, title: n.tip || null, 'aria-pressed': String(!!n.picked), onclick: () => hooks.pick(n.pick) }, ...label);
-        }),
-      ),
+  const numbers = (rows) =>
+    TAG(
+      'div',
+      { class: 'numbers' },
+      rows.map((n) => {
+        const label = [TAG('span', { class: 'dim', text: n.label }), ' ', TAG('b', { text: String(n.value) })];
+        // A row that picks (a store's ware): a button, its state marked.
+        if (!n.pick) return TAG('span', { class: n.grey ? 'num grey' : 'num', 'data-role': 'number', 'data-label': n.label, title: n.tip || null }, ...label);
+        return TAG('button', { type: 'button', class: `num pick${n.picked ? ' picked' : ''}`, 'data-role': 'number', 'data-label': n.label, title: n.tip || null, 'aria-pressed': String(!!n.picked), onclick: () => hooks.pick(n.pick) }, ...label);
+      }),
     );
-  }
+  if (shape.numbers?.length) info.append(numbers(shape.numbers));
+  if (shape.next?.length) aside.append(numbers(shape.next));
   for (const list of [].concat(shape.list ?? [])) {
     if (!list.rows.length && !list.empty) continue;
     const rows = list.rows.length
@@ -113,7 +117,10 @@ export function render(slot, shape, hooks) {
     );
   }
   if (shape.hint) aside.append(TAG('p', { class: 'dim hint', text: shape.hint }));
-  if (!shape.buttons?.length) return;
+  if (!shape.buttons?.length) {
+    body.scrollTop = scroll;
+    return;
+  }
 
   const refused = [];
   const row = TAG('div', { class: 'actions', role: 'toolbar', 'aria-label': 'Actions' });
@@ -122,9 +129,10 @@ export function render(slot, shape, hooks) {
       if (b.why) refused.push(`${b.label}: ${b.why}`);
       row.append(TAG('button', { type: 'button', ...role(b, 'arm', b.why), text: b.label, 'aria-pressed': String(hooks.armed === b.arm), disabled: !!b.why, title: b.why || null, onclick: () => hooks.arm(b.arm) }));
     } else if (b.paint) {
-      row.append(TAG('button', { type: 'button', ...role(b, 'paint'), text: b.label, 'aria-pressed': String(hooks.painting === b.paint), onclick: () => hooks.paint(b.paint) }));
+      if (b.why) refused.push(`${b.label}: ${b.why}`);
+      row.append(TAG('button', { type: 'button', ...role(b, 'paint', b.why), text: b.label, 'aria-pressed': String(hooks.painting === b.paint), disabled: !!b.why, title: b.why || null, onclick: () => hooks.paint(b.paint) }));
     } else if (b.action) {
-      const why = b.why ?? hooks.check(JSON.stringify(b.action));
+      const why = b.why ?? (hooks.check(JSON.stringify(b.action)) || b.idle || '');
       if (why) refused.push(`${b.label}: ${why}`);
       row.append(TAG('button', { type: 'button', ...role(b, 'order', why), text: b.label, disabled: why !== '', title: why || null, onclick: () => hooks.run(b.action) }));
     } else if (b.stepper) {
@@ -133,6 +141,7 @@ export function render(slot, shape, hooks) {
   }
   slot.append(row);
   if (refused.length) aside.append(TAG('p', { class: 'dim refused', text: refused.join(' · ') }));
+  body.scrollTop = scroll;
 }
 
 /** A button's `data-` attributes: its role, its label's slug, its kind and the reason it is refused. */
@@ -156,7 +165,7 @@ function stepper(shape, b, hooks, refused) {
       disabled: !ok,
       title: why || null,
       onclick: () => {
-        stepping = { key: shape.key, label: b.label, option: 0, n: 1 };
+        stepping = { key: shape.key, label: b.label, option: 0, n: b.stepper.options[0].start ?? 1 };
         hooks.redraw();
       },
     });
@@ -164,23 +173,25 @@ function stepper(shape, b, hooks, refused) {
   const opts = b.stepper.options;
   const option = opts[stepping.option] ?? opts[0];
   const { max } = most(hooks, option);
-  const n0 = Math.min(Math.max(1, stepping.n), Math.max(1, max));
+  const min = option.min ?? 1;
+  const n0 = Math.min(Math.max(min, stepping.n), Math.max(1, max));
   const go = TAG('button', { type: 'button', 'data-role': 'go', text: 'Go' });
-  const note = TAG('span', { class: 'dim' });
-  const count = TAG('input', { type: 'number', 'data-role': 'count', min: 1, max: Math.max(1, max), value: n0, 'aria-label': `How many, for ${b.label}` });
+  const note = TAG('span', { class: 'dim', 'data-role': 'note' });
+  const count = TAG('input', { type: 'number', 'data-role': 'count', min, max: Math.max(1, max), value: n0, 'aria-label': `How many, for ${b.label}` });
   // The count's order, or the engine's reason it is refused (greyed Go, and the reason beside it).
   const order = () => {
     const n = Math.floor(Number(count.value));
-    if (!(n >= 1 && n <= option.cap)) return { n, action: null, why: 'choose a count from 1' };
+    if (!(n >= min && n <= option.cap)) return { n, action: null, why: `choose a count from ${min} to ${option.cap}` };
+    if (n > max && max > 0 && option.comes && option.comes(n) < n) return { n, action: null, why: option.short(max) };
     const action = option.make(n);
     return { n, action, why: hooks.check(JSON.stringify(action)) };
   };
   const sync = () => {
     const { n, why } = order();
-    stepping.n = n >= 1 ? n : 1;
+    stepping.n = n >= min ? n : min;
     go.disabled = why !== '';
     go.title = why;
-    note.textContent = why ? ` ${why}` : '';
+    note.textContent = why ? ` ${why}` : ` ${option.preview?.(n) ?? ''}`;
   };
   count.oninput = sync;
   go.onclick = () => {

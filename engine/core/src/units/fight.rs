@@ -44,6 +44,19 @@ pub fn entrenched(still: u32) -> f64 {
 /// hunger.
 pub fn might(u: &super::Unit) -> (f64, f64) {
     let Some(c) = u.camp() else { return (0.0, 0.0) };
+    let (attack, defence) = unentrenched(u);
+    (attack, defence * entrenched(c.still))
+}
+
+/// An army's strength, `might` times its people, with entrenchment left out of the defence.
+pub fn total_might(u: &super::Unit) -> (f64, f64) {
+    let (attack, defence) = unentrenched(u);
+    (attack * u.people, defence * u.people)
+}
+
+/// `might` without entrenchment.
+fn unentrenched(u: &super::Unit) -> (f64, f64) {
+    let Some(c) = u.camp() else { return (0.0, 0.0) };
     let sum: f64 = c.stack.iter().sum();
     let per = |f: fn(&FighterRules) -> f64| {
         if sum <= EPS {
@@ -54,7 +67,7 @@ pub fn might(u: &super::Unit) -> (f64, f64) {
     };
     let hungry = if u.hungry > 0 { FIGHT.hungry } else { 1.0 };
     let edge = 1.0 + (ARMS.edge - 1.0) * c.armed;
-    (per(|r| r.attack) * hungry * edge, per(|r| r.defence) * entrenched(c.still) * hungry * edge)
+    (per(|r| r.attack) * hungry * edge, per(|r| r.defence) * hungry * edge)
 }
 
 /// The people on each tile, by part: each army's split over the tiles it holds by its guard shares

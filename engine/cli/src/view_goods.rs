@@ -3,8 +3,8 @@
 
 use engine::data::{GOOD, N};
 use engine::lots::Lots;
-use engine::market::Basket;
-use engine::{settle, Unit, World, GOODS};
+use engine::market::{total, Basket};
+use engine::{ledger, settle, Unit, World, GOODS};
 
 /// A store's goods as its line lists them, `food 40.0, salt 0.0, …`, each to one decimal and never `-0.0`.
 pub(crate) fn stock(store: &Basket) -> String {
@@ -48,6 +48,34 @@ pub(crate) fn store_chains(w: &World, civ: u32, store: &Basket, lots: &Lots) -> 
         out += &format!("  {} {:.1}: {}\n", GOODS[g], store[g], parts.join("; "));
     }
     out
+}
+
+/// What filled and spent `civ`'s store on `tile` last turn, one line: each cause's food and wares, and
+/// the change they add up to. Nothing at the pick, before a turn is played, or for a store nothing touched.
+pub(crate) fn ledger_line(w: &World, civ: u32, tile: usize) -> String {
+    if w.picked == Some(w.turn) {
+        return String::new();
+    }
+    let entry = ledger::of(w, civ, tile);
+    let amounts = |b: &Basket| {
+        let mut parts = Vec::new();
+        if total(b).abs() >= 0.05 {
+            parts.push(format!("{:+.1} food", total(b)));
+        }
+        for g in (0..N).filter(|&g| !GOOD[g].eaten && b[g].abs() >= 0.005) {
+            parts.push(format!("{:+.2} {}", b[g], GOODS[g]));
+        }
+        parts.join(" ")
+    };
+    let rows: Vec<String> = entry
+        .rows()
+        .iter()
+        .filter_map(|(name, b)| Some(amounts(b)).filter(|a| !a.is_empty()).map(|a| format!("{name} {a}")))
+        .collect();
+    if rows.is_empty() {
+        return String::new();
+    }
+    format!("  last turn: {}; change {}\n", rows.join(", "), amounts(&entry.sum()))
 }
 
 /// A unit's pack wares, for its line: `, wares salt 0.50 and obsidian 0.20`, or nothing.

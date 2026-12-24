@@ -9,7 +9,7 @@
 import { campShape } from './panels-army.js';
 import { clanShape } from './panels-clan.js';
 import { festivalShape, settlementShape, tileShape } from './panels-land.js';
-import { wareRows } from './panels-goods.js';
+import { giftRow, storeRows } from './panels-store.js';
 
 export const f2 = (x) => (Math.round(x * 100) / 100).toString();
 const ZONES = ['', 'valley', 'sealed valley', 'neck'];
@@ -131,6 +131,11 @@ export function clanRole(c, i) {
 }
 
 export const hex = (ctx, i) => `${ctx.layout.q[i]}, ${ctx.layout.r[i]}`;
+/** Hex steps between two tiles. */
+const hexSteps = (ctx, a, b) => {
+  const [dq, dr] = [ctx.layout.q[a] - ctx.layout.q[b], ctx.layout.r[a] - ctx.layout.r[b]];
+  return (Math.abs(dq) + Math.abs(dr) + Math.abs(dq + dr)) / 2;
+};
 export const civName = (ctx, id) => ctx.v.civs[id]?.name ?? '?';
 export const unitName = (u) => { const k = u.kind === 'camp' ? 'army' : u.kind; return `${k[0].toUpperCase()}${k.slice(1)} ${u.id}`; };
 export const pack = (u) => sum(u.store);
@@ -156,6 +161,50 @@ export function unitsHere(u, ctx) {
     .sort((a, b) => a.id - b.id)
     .map((o) => ({ select: { kind: 'unit', id: o.id }, label: unitName(o), text: '' }));
 }
+
+/** A way of a route, or a march: its days and the turns a walker takes. */
+export const routeWords = (r) => `${f2(r.cost)} days, ${plural(r.turns, 'turn')}`;
+
+/** What a scout's route gains by its trails: those to lay, those that lie on it, or none. */
+function trailWords({ to_lay, laid }) {
+  if (to_lay > 0) return `${plural(to_lay, 'trail')} to lay${laid > 0 ? `, ${laid} on it` : ''}`;
+  return laid > 0 ? `${plural(laid, 'trail')} on it, none to lay` : 'open ground: no trail to lay, so it makes nothing nearer';
+}
+
+/** What an errand takes from the store: a scout at a store fills its pack before it sets out. */
+function fillWords(ctx, u) {
+  if (u.store_walk?.turns !== 0) return '';
+  const civ = ctx.v.civs[u.civ];
+  const st = ctx.v.settlements?.find((s) => s.tile === u.tile);
+  const takes = Math.min(u.pack_cap - pack(u), foodOf(ctx, (st ?? civ).store));
+  return takes >= 1 ? ` · it fills its pack first: ${f1(takes)} food from the store` : '';
+}
+
+/** What a raise order would add to an army's strength, in words (`Sim.raiseAdds`), or '' where it can't be made. */
+export function raisePreview(ctx, action) {
+  const a = JSON.parse(ctx.sim.raiseAdds(JSON.stringify(action)));
+  if (a.error) return '';
+  const of = a.obsidian_attack.toFixed(2) === a.obsidian_defence.toFixed(2)
+    ? `${f2(a.obsidian_attack)} of it`
+    : `${f2(a.obsidian_attack)} of the attack, ${f2(a.obsidian_defence)} of the defence`;
+  const arms = a.armed > 0.005 ? `; obsidian arms ${f2(a.armed)}: ${of}` : '';
+  return `adds ${f1(a.attack)} attack, ${f1(a.defence)} defence${arms}`;
+}
+
+/** How many of `n` people a raise order brings: the engine raises as many as the clans there can spare. */
+const comes = (ctx, make) => (n) => JSON.parse(ctx.sim.raiseAdds(JSON.stringify(make(n)))).people ?? 0;
+
+/** A Raise… stepper's option for a fighter: its order, how many come, and what `n` of them would add (`beside`
+ *  says what they join or stand beside). */
+export const raiseOption = (ctx, fighter, make, beside = '') => ({
+  label: fighter, cap: 10, make, comes: comes(ctx, make), short: SHORT, preview: (n) => `${raisePreview(ctx, make(n))}${beside}`,
+});
+
+/** A Raise… stepper's option for a scout. */
+export const scoutOption = (ctx, make) => ({ label: 'a scout', cap: 10, make, comes: comes(ctx, make), short: SHORT });
+
+/** Why no more than `max` can be raised, when the clans are what is short. */
+const SHORT = (max) => `${max} at most: no other clan at this market has a person to spare`;
 
 /** The claim's count, from the model: every claimed tile is the civ's land. */
 function claimNumbers(ctx, civ) {
@@ -212,8 +261,8 @@ function scoutShape(ctx, u) {
       value: u.store_walk ? `${hex(ctx, u.store_walk.tile)}, ${plural(u.store_walk.turns, 'turn')} away` : 'none within reach',
       tip: 'The nearest store of its civ and the walk there; it walks there when its pack holds no more than the walk and two turns over',
     },
-    { label: 'Known route', value: plan?.known ? `${f2(plan.known.cost)} days` : 'none', tip: 'The days of the route over the tiles the player has seen' },
-    { label: 'Possible route', value: plan?.possible ? `${f2(plan.possible.cost)} days` : 'none', tip: 'The days of the cheapest route if the unrevealed tiles are as they could be' },
+    { label: 'Known route', value: plan?.known ? `${routeWords(plan.known)} · ${trailWords(plan.known)}` : 'none', tip: 'The days of the route over the tiles the player has seen, and the trails the scout lays on it: on forest, hills and mountain passes, never on open ground' },
+    { label: 'Possible route', value: plan?.possible ? routeWords(plan.possible) : 'none', tip: 'The days of the cheapest route if the unrevealed tiles are as they could be' },
     {
       label: 'Unrevealed',
       value: search ? `${search.next.length} to check${left.length ? `; ${left.length} left` : ''}` : 'none',
@@ -228,11 +277,11 @@ function scoutShape(ctx, u) {
     buttons.push(...disband(u));
   }
   let hint = null;
-  if (routing.arm === 'move') hint = 'Click the map for where the scout goes; Esc cancels';
-  else if (routing.arm === 'start') hint = "Click the map for the route's start; Esc cancels";
-  else if (routing.arm === 'to') hint = `Click the map for the route's end (from (${hex(ctx, routing.start ?? u.tile)})); Esc cancels`;
+  if (routing.arm === 'move') hint = `Click the map for where the scout goes; Esc cancels${fillWords(ctx, u)}`;
+  else if (routing.arm === 'start') hint = "Click the map for the route's start; Esc cancels" + fillWords(ctx, u);
+  else if (routing.arm === 'to') hint = `Click the map for the route's end (from (${hex(ctx, routing.start ?? u.tile)})); Esc cancels${fillWords(ctx, u)}`;
   else if (routing.start != null) hint = `Route from (${hex(ctx, routing.start)}): now Route to…`;
-  else if (outcome === 'found') hint = 'Last route: found.';
+  else if (outcome === 'found' && u.route) hint = 'Last route: found.';
   else if (outcome === 'nopath') hint = 'Last route: no route can exist.';
   const list = [];
   const unitRows = unitsHere(u, ctx);
@@ -275,6 +324,18 @@ function leaningRows(ctx, id) {
     });
 }
 
+/** Keep…'s count: any keep up to the store's cap in one order, and what it would leave to give and post now. */
+function keepOption(ctx, c) {
+  const held = foodOf(ctx, c.store);
+  return {
+    label: 'food', cap: ctx.rules.store_cap, min: 0, start: Math.round(c.keep), make: (food) => ({ type: 'setKeep', food }),
+    preview: (n) => `the store holds ${f1(held)}: ${f1(Math.max(0, held - n))} past it to give and post`,
+  };
+}
+
+/** The lit tiles the panel lists while Signpost… is armed. */
+const SITES_SHOWN = 5;
+
 /** A civ's panel (spec item 16, Civ): its Standing with the parts in the tooltip, its store, its gifts and
  *  keep, its claim, the leaning clans and its units. Only the player's civ has buttons. Raise… makes a new army
  *  at the capital (warriors, archers or horsemen) or a scout. A fallen civ has no buttons. */
@@ -297,7 +358,6 @@ function civShape(ctx, c) {
   const civs = Object.values(v.civs).length;
   const posture = c.besieged ? '; besieged' : c.pressed ? '; its capital is pressed' : '';
   const doing = `${mine ? `You lead ${c.name}: ` : ''}Standing ${pct(s.total)}, ${ORD(s.rank)} of ${civs}${posture}`;
-  const stored = heldGoods(ctx, c.store);
   const numbers = [
     { label: 'Standing', value: pct(s.total), tip: 'The people of its clans and units, as a share of everyone. Unaligned clans count toward everyone and to no civ' },
     { label: 'People', value: f2(c.people), tip: 'The people in its clans' },
@@ -308,46 +368,41 @@ function civShape(ctx, c) {
     },
     { label: 'Settled', value: `${c.living.settled} of ${c.clans} clans`, tip: 'Its clans that have settled to farm; each still gathers some of its days' },
     { label: 'Clans', value: c.clans, tip: 'Clans it holds' },
-    {
-      label: 'Store',
-      value: `${f2(foodOf(ctx, c.store))} of ${rules.store_cap}`,
-      tip: `${stored.join(', ') || 'Empty'}${c.lost > 0.005 ? `; lost ${f2(c.lost)} last turn` : ''}`,
-    },
-    ...wareRows(ctx, c.store, true, 'its store', c.capital),
-    {
-      label: 'Last turn',
-      value: `kept ${f2(c.keep)} · posted ${f2(c.posted)}`,
-      tip: 'Food kept in its store and posted to festivals last turn; the gift row says what was given',
-    },
+    ...storeRows(ctx, { store: c.store, cap: rules.store_cap, ledger: c.ledger, tile: c.capital, always: true, tip: c.lost > 0.005 ? `lost ${f2(c.lost)} last turn` : '' }),
     { label: 'Joined', value: c.joined, tip: 'Clans joined since founding' },
     ...claimNumbers(ctx, c.id),
-    giftRow(c),
+    giftRow(ctx, c),
+  ];
+  // What there is to do and to fear, said before the counts: beside them, at the top of the panel.
+  const next = [
     ...(c.reach_line ? [{ label: 'Reach', value: c.reach_line, tip: 'What you can order now that brings a clan or a rival’s land: an army that wins a clan on its home, the gift, an army that ends its turn on a rival’s tile' }] : []),
     ...(c.capital_line ? [{ label: 'Capital', value: c.capital_line, tip: 'A rival army that ends its turn on your capital with no army of yours there takes it, and you lose' }] : []),
+  ];
+  numbers.push(
     {
       label: 'Keep',
-      value: `${f2(c.keep)}${c.keep_set == null ? ` (not set: the default, a full pack for its camps, ${f2(c.keep)} now)` : ''}`,
+      value: `${f2(c.keep)}${c.keep_set == null ? ' (not set: a full pack for its camps)' : ''}: gifts and the market take only what the store holds past it`,
       tip: 'The food the civ keeps in its store out of posting and gifts; unset, it is a full pack for its camps and moves as they do',
     },
-  ];
+  );
   const buttons = [];
   if (mine) {
+    const scouts = (n) => civOrder(c.id, { type: 'raise', n, kind: 'scout' });
+    // An army already home: its own Raise… adds to it, this one stands a second beside it.
+    const home = Object.values(v.units).find((u) => u.civ === c.id && u.kind === 'camp' && u.tile === c.capital);
+    const beside = home ? `; a new army beside army ${home.id}: to add to that one, press its own Raise…` : '; a new army';
     buttons.push({
       label: 'Raise…',
       stepper: {
         options: [
-          { label: 'warriors', cap: 10, make: (n) => civOrder(c.id, { type: 'raise', kind: 'camp', fighter: 'warriors', n }) },
-          { label: 'archers', cap: 10, make: (n) => civOrder(c.id, { type: 'raise', kind: 'camp', fighter: 'archers', n }) },
-          { label: 'horsemen', cap: 10, make: (n) => civOrder(c.id, { type: 'raise', kind: 'camp', fighter: 'horsemen', n }) },
-          { label: 'a scout', cap: 10, make: (n) => civOrder(c.id, { type: 'raise', n, kind: 'scout' }) },
+          ...['warriors', 'archers', 'horsemen'].map((fighter) => raiseOption(ctx, fighter, (n) => civOrder(c.id, { type: 'raise', kind: 'camp', fighter, n }), beside)),
+          scoutOption(ctx, scouts),
         ],
       },
     });
-    buttons.push({ label: 'Gift −1', action: { type: 'setGift', food: Math.max(0, c.gift - 1) } });
-    buttons.push({ label: 'Gift +1', action: { type: 'setGift', food: Math.min(rules.gift_max, c.gift + 1) } });
-    const base = c.keep;
-    buttons.push({ label: 'Keep −1', action: { type: 'setKeep', food: Math.max(0, base - 1) } });
-    buttons.push({ label: 'Keep +1', action: { type: 'setKeep', food: base + 1 } });
+    buttons.push({ label: 'Gift −1', why: c.gift <= 0 ? 'the gift is already zero' : null, action: { type: 'setGift', food: Math.max(0, c.gift - 1) } });
+    buttons.push({ label: 'Gift +1', why: c.gift >= rules.gift_max ? 'the gift is already at its limit' : null, action: { type: 'setGift', food: Math.min(rules.gift_max, c.gift + 1) } });
+    buttons.push({ label: 'Keep…', stepper: { options: [keepOption(ctx, c)] } });
     if (c.keep_set != null) buttons.push({ label: 'Keep default', action: { type: 'setKeep', food: null } });
     buttons.push({ label: 'Claim (P)', paint: 'claim' }, { label: 'Unclaim (U)', paint: 'unclaim' });
     const posts = (v.signposts ?? []).filter((s) => s.civ === c.id).length;
@@ -358,13 +413,25 @@ function civShape(ctx, c) {
   const unitRows = units.map((u) => ({ select: { kind: 'unit', id: u.id }, label: unitName(u), text: `(${hex(ctx, u.tile)})` }));
   let hint = null;
   if (painting === 'claim' || painting === 'unclaim') hint = 'Click or drag on the map; Esc stops';
-  else if (ctx.routing.arm === 'signpost') hint = 'Click the map where the signpost stands; Esc cancels';
+  else if (ctx.routing.arm === 'signpost') {
+    const sites = ctx.view?.sites ?? [];
+    const lit = sites.length
+      ? `${plural(sites.length, 'lit tile')} would draw a daughter`
+      : 'no tile your clans can walk to would feed a daughter now: other clans gather them';
+    hint = `Click the map where the signpost stands: ${lit}; Esc cancels${ctx.routing.refusal ? ` · Not there: ${ctx.routing.refusal}` : ''}`;
+  }
+  // Choosing a signpost's tile, the panel is the choice: the lit tiles, each a link that centres the map on it.
+  const siting = mine && ctx.routing.arm === 'signpost';
+  const siteRows = (ctx.view?.sites ?? []).slice(0, SITES_SHOWN).map(([tile, worth]) => ({
+    centre: tile, label: `(${hex(ctx, tile)})`, text: `feeds her ${Math.round(100 * Math.min(worth, 1))}%, ${plural(hexSteps(ctx, c.capital, tile), 'step')} from your capital`,
+  }));
   return {
     name: c.name,
     swatch: c.color,
     doing,
-    numbers,
-    list: [
+    numbers: siting ? [] : numbers,
+    next: siting ? [] : next,
+    list: siting ? [{ label: 'Lit tiles', rows: siteRows, empty: 'None now.' }] : [
       { label: 'Leaning clans', rows: leaningRows(ctx, c.id), empty: `No clan leans towards ${c.name} yet.` },
       { label: `Units (${units.length})`, rows: unitRows, empty: 'No units.' },
     ],
@@ -372,18 +439,6 @@ function civShape(ctx, c) {
     buttons,
     hint,
   };
-}
-
-/** The Gift row: the gift, the clans it reaches now, what it gave and what was left unspent. */
-function giftRow(c) {
-  const left = Math.max(0, c.gift - c.given);
-  const n = c.gift_reach;
-  const reach = n === 0 ? 'reaches no clan' : `reaches ${n} clan${n === 1 ? '' : 's'}`;
-  let tip = 'Food a turn given to clans not its own at its market, which draws them to lean to the civ. ';
-  if (n === 0) tip += 'It reaches no clan: no clan at your market is not already yours, and a gift reaches only clans that trade there.';
-  else if (left > 0.005) tip += `It left ${f1(left)} unspent: the store held less than keep plus gift.`;
-  else tip += 'The whole gift was given.';
-  return { label: 'Gift', value: `${f1(c.gift)} a turn · ${reach} · gave ${f1(c.given)} · left ${f1(left)}`, tip };
 }
 
 /** The panel's shape for a selection, or null if it is gone. */

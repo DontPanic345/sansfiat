@@ -94,6 +94,8 @@ try {
   await page.button('Move to…');
   await page.eval(frames);
   need((await page.eval('document.body.dataset.armed')) === 'move', 'Move to… arms the scout’s move');
+  const told = /Move here: [\d.]+ days, (\d+) turns?/.exec(await tipAt(page, TARGET));
+  need(!!told, `Move here gives days and turns (${told?.[0]})`);
   await page.click(TARGET);
   await page.eval(frames);
   let s = await scoutOf(page, scout);
@@ -108,6 +110,7 @@ try {
   for (; turns < 40 && (await scoutOf(page, scout)).tile !== TARGET; turns++) await page.button('End turn');
   s = await scoutOf(page, scout);
   need(s.tile === TARGET, `the scout stands at ${TARGET} after ${turns} turns`);
+  need(turns === Number(told?.[1]), `it arrives in the turns the tooltip said (${told?.[1]})`);
   p = await page.panel();
   need(/^(Idle|Walking|Waiting)/.test(p.doing), `the doing line is the engine's words once it stands there (${p.doing})`);
 
@@ -127,6 +130,11 @@ try {
   need(JSON.stringify(s.route) === JSON.stringify([cap, TARGET]), `Route to… sets the route from the start to ${TARGET} (${JSON.stringify(s.route)})`);
   need((await page.eval('document.body.dataset.routeStart')) === '', 'the start mark clears once the route is sent');
   need(await page.eval('!!game.map.plan && !!game.map.plan.known'), 'the known path is drawn');
+  p = await page.panel();
+  for (const label of ['Known route', 'Possible route']) {
+    const value = p.numbers.find((n) => n.label === label)?.value;
+    need(/^[\d.]+ days, \d+ turns?( · .*(trails? (to lay|on it)|no trail to lay).*)?$/.test(value ?? ''), `${label} gives days and turns (${value})`);
+  }
 
   // Clear route clears it.
   await page.button('Clear route');

@@ -14,9 +14,10 @@ use crate::clans::{nutrition, surplus, Clan};
 use crate::data::*;
 use crate::events::{Event, EventKind};
 use crate::exchange;
+use crate::gifts;
 use crate::homes;
 use crate::land::{cost_map, passable, path};
-use crate::leaning;
+use crate::ledger;
 use crate::market::{clear, demand, take, total, wares, Basket, Params, FOOD_WORTH};
 use crate::reach::{self, Scratch};
 use crate::settle;
@@ -327,6 +328,7 @@ pub fn by_market(w: &World) -> BTreeMap<u32, Vec<u32>> {
 pub fn trade(w: &mut World) {
     for c in w.civs.values_mut() {
         c.levied = 0.0;
+        c.given = 0.0;
     }
     for m in w.markets.values_mut() {
         m.cleared.clear();
@@ -385,21 +387,11 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
     let mut posted = 0.0;
     if let Some(civ) = civ {
         let capital = w.civs[&civ].capital;
-        let spare = (settle::store(w, civ, capital).map_or(0.0, |s| total(&s.store)) - civs::keep(w, civ)).max(0.0);
-        // Gifts go to every clan there that isn't the civ's own: unaligned clans and rivals' alike.
-        let others: Vec<usize> = (0..ids.len()).filter(|&i| w.clans[&ids[i]].civ != Some(civ)).collect();
-        let pool = if w.config.gifts { w.civs[&civ].gift.min(spare) } else { 0.0 };
-        let mut gifts: Vec<Basket> = others.iter().map(|&i| kept[i]).collect();
-        let other_ids: Vec<u32> = others.iter().map(|&i| ids[i]).collect();
-        let given = leaning::give(w, civ, &other_ids, &mut gifts, pool);
-        for (&i, g) in others.iter().zip(gifts) {
-            kept[i] = g;
-        }
-        if given > 0.0 {
-            w.note(civ, format!("gave food to {} clan(s) at its market that are not its own", others.len()));
-        }
+        let spare = gifts::spare(w, civ, capital);
+        let given = gifts::give(w, civ, mid, capital, ids, &mut kept[..ids.len()], spare);
         let rest = (spare - given).max(0.0);
-        let basket = take(&mut settle::store_mut(w, civ, capital).expect("a capital's store").store, rest);
+        let basket = ledger::with(w, civ, capital, ledger::Cause::Market, |a| take(&mut a.store, rest))
+            .expect("a capital's store");
         posted = total(&basket);
         if posted > 0.0 {
             brought.push(basket);
@@ -408,10 +400,10 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
             worths.push(actors::civ_worths(&store, CIV.store_cap));
             owners.push(exchange::Owner::Civ(civ));
         }
-        let c = w.civs.get_mut(&civ).unwrap();
-        c.given = given;
-        c.gifted += given;
-        c.posted = posted;
+        w.civs.get_mut(&civ).unwrap().posted = posted;
+    } else if let Some((civ, tile)) = settle::of_market(w, mid).filter(|_| w.phase.playing()).map(|s| (s.civ, s.tile)) {
+        let spare = gifts::spare(w, civ, tile);
+        gifts::give(w, civ, mid, tile, ids, &mut kept[..ids.len()], spare);
     }
     let m = w.markets.get_mut(&mid).unwrap();
     let c = clear(&brought, &worths, &m.prices, &Params::default());
@@ -443,12 +435,9 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
     }
     exchange::apply_units(w, mid, &units, &c.after[ids.len()..rows]);
     if let (Some(civ), true) = (civ, posted > 0.0) {
-        w.note(civ, "posted its spare food to its market".to_string());
         let back = c.after[rows];
-        let store = &mut w.civs.get_mut(&civ).unwrap().store;
-        for f in 0..N {
-            store[f] += back[f];
-        }
+        let capital = w.civs[&civ].capital;
+        ledger::with(w, civ, capital, ledger::Cause::Market, |a| crate::market::add(&mut a.store, &back));
         // Trade leaning: the food a person a clan gained in the clearing, its own clans included.
         if c.cleared {
             for (i, id) in ids.iter().enumerate() {

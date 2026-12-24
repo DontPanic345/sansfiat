@@ -260,7 +260,11 @@ async function hold(page) {
 
   // Paint the ring with P, a click a tile, and U's counterpart Escape to stop.
   await page.key('p');
-  for (const t of plan.ring) await page.click(t);
+  // A paint click redraws the panel, which may resize the map: wait for it, as a player sees it, before the next.
+  for (const t of plan.ring) {
+    await page.click(t);
+    await page.eval(frames);
+  }
   await page.key('Escape');
   const painted = await mine();
   need(painted.zone.length >= plan.ring.length + 1, `the ring is painted (zone ${painted.zone.length} tiles)`);

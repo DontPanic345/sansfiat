@@ -1,8 +1,8 @@
 // The land's panels: a festival's and a bare tile's shape (spec items 16, Festival and Tile). `panels.js`
 // reads these through `describe`.
 
-import { civName, civOrder, f2, foodOf, heldGoods, hex, reasonsOf, tileKind } from './panels.js';
-import { wareRows } from './panels-goods.js';
+import { civName, civOrder, f2, hex, raiseOption, reasonsOf, scoutOption, tileKind } from './panels.js';
+import { storeRows } from './panels-store.js';
 
 /** A festival's panel (spec item 16, Festival): its age, traders and activity, its prices in the tooltip, the
  *  clans going, and its walkers drawn on the map (by the view's focus). */
@@ -32,15 +32,14 @@ export function festivalShape(ctx, m) {
 }
 
 /** Raise at a settlement: the people come from the clans that go to its market, the pack from its store. */
-function raiseAt(s) {
-  const at = (extra) => (n) => civOrder(s.civ, { type: 'raise', n, at: s.tile, ...extra });
+function raiseAt(ctx, s) {
+  const order = (extra) => (n) => civOrder(s.civ, { type: 'raise', n, at: s.tile, ...extra });
   return {
     label: 'Raise…',
     stepper: {
       options: [
-        { label: 'warriors', cap: 10, make: at({ kind: 'camp', fighter: 'warriors' }) },
-        { label: 'horsemen', cap: 10, make: at({ kind: 'camp', fighter: 'horsemen' }) },
-        { label: 'a scout', cap: 10, make: at({ kind: 'scout' }) },
+        ...['warriors', 'horsemen'].map((fighter) => raiseOption(ctx, fighter, order({ kind: 'camp', fighter }))),
+        scoutOption(ctx, order({ kind: 'scout' })),
       ],
     },
   };
@@ -83,7 +82,7 @@ export function tileShape(ctx, sel) {
   let reasons = [];
   if (post) {
     const ago = v.turn - post.turn;
-    numbers.push({ label: 'Signpost', value: `${civName(ctx, post.civ)}'s, posted ${ago} turn${ago === 1 ? '' : 's'} ago`, tip: 'A place named for a clan to settle' });
+    numbers.push({ label: 'Signpost', value: `${civName(ctx, post.civ)}'s, posted ${ago} turn${ago === 1 ? '' : 's'} ago`, tip: 'A place named for a clan to live' });
     numbers.push({
       label: 'Worth',
       value: `${Math.round(100 * Math.min(post.worth, 1))}%`,
@@ -100,8 +99,6 @@ export function tileShape(ctx, sel) {
 export function settlementShape(ctx, s) {
   const { v } = ctx;
   const clanRows = (ids) => ids.map((id) => ({ select: { kind: 'clan', id }, label: `Clan ${id}`, text: `${f2(v.clans[id]?.people ?? 0)} people` }));
-  const total = foodOf(ctx, s.store);
-  const stored = heldGoods(ctx, s.store);
   const people = s.clans.reduce((a, id) => a + (v.clans[id]?.people ?? 0), 0);
   const name = civName(ctx, s.civ);
   return {
@@ -109,18 +106,17 @@ export function settlementShape(ctx, s) {
     swatch: v.civs[s.civ]?.color,
     doing: `Founded turn ${s.founded}: ${s.clans.length} clan${s.clans.length === 1 ? '' : 's'}, ${f2(people)} people live here`,
     numbers: [
-      { label: 'Store', value: `${f2(total)} of ${f2(s.cap)}`, tip: `${stored.join(', ') || 'Empty'}: filled only by the levy at its market` },
-      ...wareRows(ctx, s.store, false, 'its store', s.tile),
+      ...storeRows(ctx, { store: s.store, cap: s.cap, ledger: s.ledger, tile: s.tile, always: false, tip: 'filled only by the levy at its market' }),
       { label: 'Levy', value: `${f2(s.levied)} this turn`, tip: `Food the civ's clans paid into this store at its market this turn` },
       { label: 'Land', value: `${s.land.length} tiles`, tip: "The part of the civ's claim nearer this settlement than the capital or another settlement; lit on the map" },
-      { label: 'Founded', value: s.founded, tip: 'The turn a clan settled here' },
+      { label: 'Founded', value: s.founded, tip: 'The turn a clan came to live here' },
     ],
     list: [
       { label: 'Clans living here', rows: clanRows(s.clans), empty: 'No clan lives here.' },
       { label: 'Clans coming to its market', rows: clanRows(s.traders), empty: 'No clan comes to its market.' },
     ],
     reasons: reasonsOf(ctx, s.id),
-    buttons: s.civ === v.player ? [raiseAt(s)] : [],
+    buttons: s.civ === v.player ? [raiseAt(ctx, s)] : [],
   };
 }
 

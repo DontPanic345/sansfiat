@@ -1,5 +1,5 @@
 // A civ in the page (touch point 20): the bar's chip selects it; its panel has Standing with its parts in the
-// tooltip, its store and its claim's count; Raise… raises warriors and a scout; Gift + and −, and Keep, move
+// tooltip, its store and its claim's count; Raise… raises warriors and a scout; Gift + and −, and Keep…, move
 // their numbers; P paints the claim and U unpaints it, and the border and counts show; an unaligned clan
 // leans to the civ within 30 turns of a raised gift. A staged game on a plains map: the led civ's store holds 50
 // grain (its packs fill at once), and an unaligned clan lives out at K, at the civ's market.
@@ -83,9 +83,9 @@ try {
   need((await page.eval(`game.view().civs[${civ}].gift`)) === gift0 + 1, 'Gift + raises the gift');
   await page.button('Gift −1');
   need((await page.eval(`game.view().civs[${civ}].gift`)) === gift0, 'Gift − lowers it back');
-  const keep0 = await page.eval(`game.view().civs[${civ}].keep`);
-  await page.button('Keep +1');
-  need((await page.eval(`game.view().civs[${civ}].keep`)) > keep0, 'Keep + sets the keep');
+  const keep0 = Math.round(await page.eval(`game.view().civs[${civ}].keep`));
+  await page.stepper('Keep…', { n: keep0 + 5, go: true });
+  need((await page.eval(`game.view().civs[${civ}].keep`)) === Math.round(keep0 + 5), 'Keep… sets the keep in one order');
   await page.button('Keep default');
   need((await page.eval(`game.view().civs[${civ}].keep_set`)) == null, 'Keep default clears the keep');
 

@@ -166,13 +166,17 @@ fn feeds_one_more(w: &World, civ: u32, more: f64, store: usize) -> bool {
         && !givers_at(w, civ, store).is_empty()
 }
 
-/// The gift: `PLAN.gift_contested` a turn while a clan at its festival is a rival's or leans to one
+/// The gift: `PLAN.gift_contested` a turn while a clan at one of its festivals is a rival's or leans to one
 /// (a rival gives there too, or holds its home), the default while only unaligned clans come, and
 /// nothing when nobody but its own does.
 fn gift(w: &mut World, civ: u32, give: Give) {
     let c = &w.civs[&civ];
-    let others: Vec<&crate::clans::Clan> =
-        w.clans.values().filter(|k| k.market == Some(c.market) && k.civ != Some(civ)).collect();
+    let markets = crate::gifts::markets_of(w, civ);
+    let others: Vec<&crate::clans::Clan> = w
+        .clans
+        .values()
+        .filter(|k| k.civ != Some(civ) && k.market.is_some_and(|m| markets.iter().any(|&(x, _)| x == m)))
+        .collect();
     let contested = others.iter().any(|k| k.civ.is_some() || k.leaning.keys().any(|&o| o != civ));
     let want = match (others.is_empty(), contested) {
         (true, _) => 0.0,

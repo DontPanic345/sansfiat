@@ -5,20 +5,24 @@
 import { MapView } from '../map/view.js';
 import { build } from '../model.js';
 import { Feed } from '../feed.js';
-import { f2, hex, keyOf, tileOf, alive, candidates, describe, subjectOf, tileKind, marketOn, clanRole, unitOrder } from '../panels.js';
+import { keyOf, tileOf, alive, candidates, describe, subjectOf, unitOrder } from '../panels.js';
 import * as panel from '../panel.js';
 import { flowOf } from '../panels-goods.js';
 import { app } from '../app.js';
 import { autosave } from '../save.js';
 import { legendHtml } from '../legend.js';
+import { lineOf, paintedClaim, paintedZone, planOf } from './paint.js';
 import * as bar from '../bar.js';
 import { Pick } from './pick.js';
-import { routing, resetRouting, routeDone, arm, disarm, clearStart, armedPick, onCommand, orderTip, markStart } from './orders.js';
+import { routing, resetRouting, routeDone, arm, disarm, clearStart, armedPick, onCommand, markStart } from './orders.js';
+import { makeTip } from './tip.js';
 
 const $ = (id) => document.getElementById(id);
 const RATES = { slow: 1, normal: 4, fast: 20 };
 
 let view = null;
+/** The tile tooltip (tip.js), reading the play screen's state. */
+const tip = makeTip(() => ({ v, sim, layout, model, view, ringShares, selected, ctx: ctx() }));
 let feed = null;
 let pick = null;
 let sim = null;
@@ -36,9 +40,7 @@ let loopTimer = null;
 let last = 0;
 let acc = 0;
 let country = false; // View → Hidden country: the closed-country outlines, their names and legend rows
-/** 'paint', 'unpaint' (a camp's zone), 'claim', 'unclaim' (the player's civ's claim) or null: what a
- *  left press and drag on the map do. */
-let painting = null;
+let painting = null; // what a press and drag on the map paint (`setPainting`), or null
 let good = null; // {store, name}: the store's good whose chains the map shows (a click on its ware row), or null
 
 /** Builds the map, the feed, the pick and the bar, once, before the first screen shows. */
@@ -51,8 +53,8 @@ export function init() {
     onPick,
     onCommand: (i) => onCommand(i, host()),
     onPaint,
-    onHover: showTip,
-    onHoverEnd: hideTip,
+    onHover: (i, x, y) => tip.show(i, x, y),
+    onHoverEnd: () => tip.hide(),
   });
   feed = new Feed({
     list: $('feed'),
@@ -87,6 +89,8 @@ export function init() {
     view,
   );
   new ResizeObserver(() => view.resize()).observe($('mapbox'));
+  // Open, the legend covers half the map of a laptop: it opens by itself on a wide window alone.
+  $('legend').open = matchMedia('(min-width: 1400px)').matches;
   $('legenditems').innerHTML = legendHtml(false);
   $('load').onchange = loadFile;
   $('zin').onclick = () => view.zoomBy(1.4);
@@ -198,8 +202,7 @@ function markChips() {
   bar.update({ v, model, selectedCiv: selected?.kind === 'civ' ? selected.civ : null });
 }
 
-/** Hands the map the player's camps' routes (the selected one drawn firmly, the rest faint), and the
- *  selected camp's line home. */
+/** Hands the map the player's camps' routes (the selected one firm, the rest faint) and the selected unit's line. */
 function routes() {
   const out = [];
   for (const u of Object.values(v.units)) {
@@ -218,30 +221,11 @@ function routes() {
   ringShares = ringCiv == null ? null : new Map(JSON.parse(army ? sim.ringOf(army.id) : sim.ring(ringCiv)));
   view.setRing(ringShares?.size ? { colour: v.civs[ringCiv]?.color ?? '#ffffff', shares: ringShares } : null);
   view.setFocus(selected?.kind === 'clan' ? selected.id : selected?.kind === 'tile' ? view.clanAt(selected.tile) : null);
-  // A selected festival: its walkers' routes are drawn bright.
   view.setFocusMarket(selected?.kind === 'festival' ? selected.id : null);
-  // The picked good's chains into its store.
   view.setFlow(flowOf(ctx()));
-  const camp = selected?.kind === 'unit' ? v.units[selected.id] : null;
-  if (camp?.kind === 'scout') {
-    // A scout draws no line: its walk to its store is drawn where an army's line is.
-    view.setLine(camp.store_walk?.path.length ? { tiles: [camp.tile, ...camp.store_walk.path], colour: '#f2dca4' } : null);
-  } else if (camp && camp.cut_at) {
-    // Cut by held ground: the line it would have, drawn to the tile where it stops, marked.
-    const stop = camp.cut_at.path.indexOf(camp.cut_at.at);
-    view.setLine({ tiles: [camp.tile, ...camp.cut_at.path.slice(0, stop + 1)], colour: lineColour(camp), cut: camp.cut_at.at });
-  } else {
-    view.setLine(camp && camp.line && camp.line.path.length ? { tiles: [camp.tile, ...camp.line.path], colour: lineColour(camp) } : null);
-  }
-  // The selected scout's route, from where its search starts: known and possible.
-  const scout = selected?.kind === 'unit' ? v.units[selected.id] : null;
-  if (scout?.plan) {
-    const [from] = scout.route;
-    const tilesFrom = (p) => (p ? [from, ...p.path] : null);
-    view.setPlan({ known: tilesFrom(scout.plan.known), possible: tilesFrom(scout.plan.possible) });
-  } else {
-    view.setPlan(null);
-  }
+  const u = selected?.kind === 'unit' ? v.units[selected.id] : null;
+  view.setLine(lineOf(u, app.data.RULES.unit_food));
+  view.setPlan(planOf(u));
 }
 
 /** Picks the store's good `pick` ({store, name}) to show its chains, or clears the pick when it is the one picked. */
@@ -520,7 +504,7 @@ function onFeed(item) {
 }
 
 /** What the armed clicks and the right-click need of this screen (orders.js). */
-const host = () => ({ view, v, order, panelDraw });
+const host = () => ({ view, v, order, panelDraw, sites: () => JSON.parse(sim.sites()), check: (action) => sim.check(JSON.stringify(action)) });
 
 /** The bottom panel: what is selected, drawn by panel.js from the shape panels.js gives. */
 function panelDraw() {
@@ -554,72 +538,17 @@ function setPainting(mode) {
   panelDraw();
 }
 
-/** The tiles of `zone` (a Set holding `home`) still connected to `home` through each other. */
-function pruneZone(zone, home) {
-  const keep = new Set([home]);
-  const todo = [home];
-  while (todo.length) {
-    const i = todo.pop();
-    for (let d = 0; d < 6; d++) {
-      const j = view.nb[i * 6 + d];
-      if (j >= 0 && zone.has(j) && !keep.has(j)) {
-        keep.add(j);
-        todo.push(j);
-      }
-    }
-  }
-  return keep;
-}
-
-/** A painted tile: added to the selected camp's zone, or in unpaint mode taken out with whatever is
- *  then no longer connected to the camp (paint-army's prune). The zone goes to the engine at once;
- *  a refusal says why under the panel. */
+/** A painted tile: the selected camp's zone or the led civ's claim with it, sent to the engine at once; a refusal says why
+ *  under the panel (`paint.js`). */
 function onPaint(i) {
   if (painting === 'claim' || painting === 'unclaim') {
-    onPaintClaim(i);
+    const tiles = paintedClaim(view.nb, v.civs[v.player], i, painting, (t) => app.data.TERRAIN[layout.terrain[t]].land);
+    if (tiles) order({ type: 'order', civ: v.player, order: { type: 'claim', tiles } });
     return;
   }
   const u = selected?.kind === 'unit' ? v.units[selected.id] : null;
-  if (!painting || !u || u.civ !== v.player || i === u.tile) return;
-  let zone = new Set(u.territory);
-  if (painting === 'paint') {
-    if (zone.has(i)) return;
-    zone.add(i);
-  } else {
-    if (!zone.has(i)) return;
-    zone.delete(i);
-    zone = pruneZone(zone, u.tile);
-  }
-  order(unitOrder(u, { type: 'zone', tiles: [...zone].filter((t) => t !== u.tile).sort((a, b) => a - b) }));
-}
-
-/** A painted tile of the claim: added (land only, the engine says why not), or in unclaim mode taken
- *  out with whatever is then no longer connected to the capital. The claim goes to the engine at once,
- *  as the zone does. */
-function onPaintClaim(i) {
-  const c = v.civs[v.player];
-  if (!c || i === c.capital) return;
-  let claim = new Set(c.claim);
-  if (painting === 'claim') {
-    if (claim.has(i) || !app.data.TERRAIN[layout.terrain[i]].land) return;
-    claim.add(i);
-  } else {
-    if (!claim.has(i)) return;
-    claim.delete(i);
-    claim = pruneZone(claim, c.capital);
-  }
-  claim.add(c.capital);
-  order({ type: 'order', civ: v.player, order: { type: 'claim', tiles: [...claim].filter((t) => t !== c.capital).sort((a, b) => a - b) } });
-}
-
-/** A camp's line home, coloured by how much of its labour the line takes to feed it: green where a
- *  turn's food is cheap to carry, amber halfway, red when it is cut off. The thresholds are the
- *  page's to tune. */
-function lineColour(u) {
-  const t = u.cut_off ? 1 : u.line.carry == null ? 0 : Math.min(1, (u.people * app.data.RULES.unit_food) / u.line.carry);
-  // Green (120) at 0, amber (40) at a half, red (0) at 1.
-  const hue = t < 0.5 ? 120 - (80 * t) / 0.5 : 40 - (40 * (t - 0.5)) / 0.5;
-  return `hsl(${hue} 85% 55%)`;
+  const tiles = painting && u?.civ === v.player ? paintedZone(view.nb, u, i, painting) : null;
+  if (tiles) order(unitOrder(u, { type: 'zone', tiles }));
 }
 
 // ---- keys ------------------------------------------------------------------------------------
@@ -660,117 +589,6 @@ function keys(e) {
     default: return;
   }
   e.preventDefault();
-}
-
-// ---- the tooltip -----------------------------------------------------------------------------
-
-let tipTimer = null;
-let tipTile = -2;
-let tipAt = [0, 0];
-
-function hideTip() {
-  clearTimeout(tipTimer);
-  tipTimer = null;
-  tipTile = -2;
-  $('tip').hidden = true;
-}
-
-function showTip(i, x, y) {
-  tipAt = [x, y];
-  if (i < 0 || !v) {
-    hideTip();
-    return;
-  }
-  const tip = $('tip');
-  if (!tip.hidden) {
-    // Already up: follow the cursor and keep the text current.
-    if (i !== tipTile) fillTip(i);
-    placeTip();
-    return;
-  }
-  if (i !== tipTile) {
-    clearTimeout(tipTimer);
-    tipTile = i;
-    tipTimer = setTimeout(() => {
-      fillTip(i);
-      tip.hidden = false;
-      placeTip();
-    }, 350);
-  }
-}
-
-/** What a held tile says of its clan: a home names the festival its clan walks to. */
-function clanTip(i, id) {
-  const c = v.clans[id];
-  if (c.home !== i) return `Clan ${id}'s territory${clanRole(c, i).includes('route') ? ', on its festival route' : ''}`;
-  if (c.market == null) return `Clan ${id}'s home, no festival in reach`;
-  const here = c.routes.length === 0 || c.routes[0].path.length === 0;
-  return `Clan ${id}'s home, ${here ? `its festival ${c.market} is here` : `walks to festival ${c.market}`}`;
-}
-
-/** A worn tile's foods as shares, each with the cap it would have unworn. */
-function wearTip(i) {
-  const w = v.wear.find(([t]) => t === i);
-  if (!w) return [];
-  const [, worn, unworn] = w;
-  return app.data.GOODS.flatMap((g, f) => {
-    const pct = Math.round(100 * worn[f]);
-    return pct > 0 ? [`${g} worn ${pct}%, unworn cap ${f2(unworn[f])}`] : [];
-  });
-}
-
-const isHearth = (i) => {
-  const tame = v.tame.find(([t]) => t === i);
-  return layout.wild_grain[i] > 0 && tame && tame[1] >= app.data.RULES.tame_turns;
-};
-
-function fillTip(i) {
-  const { TERRAIN } = app.data;
-  tipTile = i;
-  const h = view.clanAt(i);
-  // The tile's (q, r), as refusals, the feed and the reach line name tiles.
-  const lines = [`<b>${tileKind(ctx(), i)}</b> (${hex(ctx(), i)})`];
-  if (layout.terrain[i] !== 0 && TERRAIN[layout.terrain[i]].land) {
-    lines.push(h ? clanTip(i, h) : 'Held by nobody');
-    for (const u of model.holders(i)) lines.push(`Held by ${v.civs[u.civ]?.name ?? '?'}'s army`);
-    if (ringShares?.size) {
-      const share = ringShares.get(i);
-      lines.push(share !== undefined && share < 1 ? `Ring: its line takes ${Math.round(100 * share)}% of an army's days here` : "Past the ring: its line can't feed an army here");
-    }
-    lines.push(`Fertility ${f2(layout.fertility[i])}`);
-    if (layout.source?.[i]) lines.push(`Source of ${layout.source[i]}`);
-    lines.push(...wearTip(i));
-  }
-  const civ = sim.tile_civ(i);
-  if (civ >= 0 && v.civs[civ]) {
-    const c = v.civs[civ];
-    const name = `<i class="sw" style="background:${c.color}"></i>${c.name}`;
-    lines.push(c.capital === i ? `${name}'s capital` : `${name}'s land`);
-  }
-  const here = Object.values(v.units).filter((u) => u.tile === i);
-  if (here.length) {
-    const names = here.map((u) => `${v.civs[u.civ]?.name ?? '?'} ${u.kind} ${u.id}${u.hungry ? ' (hungry)' : ''}`);
-    lines.push(names.slice(0, 4).join('<br>') + (names.length > 4 ? `<br>and ${names.length - 4} more` : ''));
-  }
-  const m = marketOn(ctx(), i);
-  if (m) lines.push(`Market ${m.id}${v.end && v.end.centres.includes(m.id) ? ' (centre)' : ''}`);
-  const town = v.towns?.find((t) => t.tile === i);
-  if (town) lines.push(`Town: ${town.clans.length} clans at the festival`);
-  if (isHearth(i)) lines.push('Hearth');
-  const u = selected && selected.kind === 'unit' ? v.units[selected.id] : null;
-  lines.push(...orderTip(sim, u, i, v));
-  $('tip').innerHTML = lines.join('<br>');
-}
-
-function placeTip() {
-  const tip = $('tip');
-  const [x, y] = tipAt;
-  const w = tip.offsetWidth, h = tip.offsetHeight;
-  let left = x + 16, top = y + 16;
-  if (left + w > window.innerWidth - 4) left = x - w - 12;
-  if (top + h > window.innerHeight - 4) top = y - h - 12;
-  tip.style.left = `${Math.max(4, left)}px`;
-  tip.style.top = `${Math.max(4, top)}px`;
 }
 
 /** The ctx the selection panel and the tooltips read the world through. */
