@@ -1,0 +1,1290 @@
+{"turn":249,"line":"view","result":"ok"}
+{"turn":249,"line":"map","result":"ok"}
+{"turn":249,"line":"why 220","result":"ok"}
+{"turn":249,"line":"why 306","result":"ok"}
+{"turn":249,"line":"why 162","result":"ok"}
+{"turn":249,"line":"note meant: start the feast lever and take the first clan did: set beer gift to its maximum 20 so any beer the levy brings is feasted, raise 2 warriors (store 10, 5 each) to walk onto clan 220, which is 2 turns away and unaligned surprised: the gift default already says beer gift 4.0 a turn though I set nothing; no clan paid levy","result":"noted"}
+{"turn":249,"line":"{\"type\":\"setFeast\",\"beer\":20}","result":"ok"}
+{"turn":249,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":249,"line":"note meant: win clan 220 did: march army 353 to its home at 548 and end 3 turns, nothing else can act on an army in the march surprised: nothing","result":"noted"}
+{"turn":249,"line":"{\"type\":\"move\",\"unit\":353,\"to\":548}","result":"ok"}
+{"turn":252,"line":"end 3","result":"ok"}
+{"turn":252,"line":"note meant: take more unaligned clans, the fastest way to people did: army 353 to clan 356 (1 turn away), and raise a second small army since the levy brought 15 food; each army on a home wins a clan surprised: clan 220 joined at once on an army ending on it; salt arrived from a market festival; beer still 0","result":"noted"}
+{"turn":252,"line":"{\"type\":\"move\",\"unit\":353,\"to\":578}","result":"ok"}
+{"turn":252,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":252,"line":"why 306","result":"ok"}
+{"turn":252,"line":"why 353","result":"ok"}
+{"turn":252,"line":"view","result":"ok"}
+{"turn":252,"line":"note meant: second army takes a big nearby unaligned clan while 353 takes 356 did: move 365 to clan 224 (6.8 people) at tile 274, end 2 turns (both are in march, gift already reaches clan 354 which leans 0.47) surprised: keep doubled to 20 with the second army; clan 306 fields show 0 and it is starving","result":"noted"}
+{"turn":252,"line":"{\"type\":\"move\",\"unit\":365,\"to\":274}","result":"ok"}
+{"turn":254,"line":"end 2","result":"ok"}
+{"turn":254,"line":"note meant: keep winning clans with each army did: 353 to clan 143; raise 2 warriors as a third army for the southern unaligned clans and march it to clan 194 at 525 surprised: the feast ran at my own capital market only, drinking mostly my own clans; army 353 reads cut off but resupplied next turn","result":"noted"}
+{"turn":254,"line":"{\"type\":\"move\",\"unit\":353,\"to\":656}","result":"ok"}
+{"turn":254,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":254,"line":"view","result":"ok"}
+{"turn":254,"line":"why 361","result":"ok"}
+{"turn":254,"line":"note meant: third army toward the southern clans did: march 374 to clan 194 at 525 and end 2 turns while the other two reach their clans; Red army is 23 steps off so the capital can be empty for now surprised: keep rose to 30 with three armies","result":"noted"}
+{"turn":254,"line":"{\"type\":\"move\",\"unit\":374,\"to\":525}","result":"ok"}
+{"turn":256,"line":"end 2","result":"ok"}
+{"turn":256,"line":"note meant: multiply clan captures: one warrior seems enough to win a clan, and each army takes one per visit did: raise three 1-warrior armies (15.9 food, 5 each), send 365 to clan 8, 353 to clan 179 surprised: two clans joined in two turns and people went from 41 to 50; armies read cut off yet are resupplied; gift gave 0 because my clans are fed","result":"noted"}
+{"turn":256,"line":"{\"type\":\"move\",\"unit\":365,\"to\":194}","result":"ok"}
+{"turn":256,"line":"{\"type\":\"move\",\"unit\":353,\"to\":703}","result":"ok"}
+{"turn":256,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":256,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":256,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":256,"line":"view","result":"ok"}
+{"turn":256,"line":"note meant: each army onto a different unaligned clan, biggest near first did: 383 to clan 375 at 302, 384 to clan 381 at 333 (both left-behind clans beside my capital), 385 to clan 221 at 629, 365 to clan 224 at 303, 374 to clan 238 at 606; end 2 turns as they are all marches surprised: clan 224 moved off the tile I marched to; new unaligned clans 375 and 381 appeared on my own land","result":"noted"}
+{"turn":256,"line":"{\"type\":\"move\",\"unit\":383,\"to\":302}","result":"ok"}
+{"turn":256,"line":"{\"type\":\"move\",\"unit\":384,\"to\":333}","result":"ok"}
+{"turn":256,"line":"{\"type\":\"move\",\"unit\":385,\"to\":629}","result":"ok"}
+{"turn":256,"line":"{\"type\":\"move\",\"unit\":365,\"to\":303}","result":"ok"}
+{"turn":256,"line":"{\"type\":\"move\",\"unit\":374,\"to\":606}","result":"ok"}
+{"turn":258,"line":"end 2","result":"ok"}
+{"turn":258,"line":"view","result":"ok"}
+{"turn":258,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 353->clan 230(unaligned,5.9,d2); 365->clan 389(unaligned,4.3,d2); 374->clan 168(Red,7.5,d11); raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: four more clans joined on arrival and people jumped to 67; war wins clans far faster than the gift [standing Gold 16.3 Red 11.9 Blue 10.5; 6 armies; threat ('Red', 2.6, 24)]","result":"noted"}
+{"turn":258,"line":"{\"type\":\"move\",\"unit\":353,\"to\":746}","result":"ok"}
+{"turn":258,"line":"{\"type\":\"move\",\"unit\":365,\"to\":275}","result":"ok"}
+{"turn":258,"line":"{\"type\":\"move\",\"unit\":374,\"to\":752}","result":"ok"}
+{"turn":258,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":258,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":259,"line":"end 1","result":"ok"}
+{"turn":259,"line":"view","result":"ok"}
+{"turn":259,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 365->clan 341(unaligned,5.7,d1); 353->clan 168(Red,7.5,d6); 383->clan 354(unaligned,4.3,d3); 374->clan 6(Red,6.4,d11); 384->clan 111(unaligned,11.5,d13); 385->clan 113(unaligned,11.5,d15); 396->clan 114(unaligned,11.4,d16); 397->clan 330(Gold,9.2,d25); end 1 surprised: see the standing and threat figures in brackets [standing Gold 17.0 Blue 14.1 Red 12.1; 8 armies; threat ('Gold', 9.0, 23)]","result":"noted"}
+{"turn":259,"line":"{\"type\":\"move\",\"unit\":365,\"to\":246}","result":"ok"}
+{"turn":259,"line":"{\"type\":\"move\",\"unit\":353,\"to\":752}","result":"ok"}
+{"turn":259,"line":"{\"type\":\"move\",\"unit\":383,\"to\":216}","result":"ok"}
+{"turn":259,"line":"{\"type\":\"move\",\"unit\":374,\"to\":642}","result":"ok"}
+{"turn":259,"line":"{\"type\":\"move\",\"unit\":384,\"to\":441}","result":"ok"}
+{"turn":259,"line":"{\"type\":\"move\",\"unit\":385,\"to\":473}","result":"ok"}
+{"turn":259,"line":"{\"type\":\"move\",\"unit\":396,\"to\":377}","result":"ok"}
+{"turn":259,"line":"{\"type\":\"move\",\"unit\":397,\"to\":209}","result":"ok"}
+{"turn":260,"line":"end 1","result":"ok"}
+{"turn":260,"line":"view","result":"ok"}
+{"turn":260,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 365->clan 398(unaligned,4.1,d2); 374->clan 293(Gold,9.6,d13); raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: see the standing and threat figures in brackets [standing Gold 19.0 Blue 15.0 Red 0.0; 8 armies; threat ('Gold', 9.0, 24)]","result":"noted"}
+{"turn":260,"line":"{\"type\":\"move\",\"unit\":365,\"to\":193}","result":"ok"}
+{"turn":260,"line":"{\"type\":\"move\",\"unit\":374,\"to\":716}","result":"ok"}
+{"turn":260,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":260,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":261,"line":"end 1","result":"ok"}
+{"turn":261,"line":"why 347","result":"ok"}
+{"turn":261,"line":"why 348","result":"ok"}
+{"turn":261,"line":"view","result":"ok"}
+{"turn":261,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 365->clan 8(unaligned,4.1,d1); 374->clan 300(unaligned,5.4,d2); 383->clan 393(unaligned,2.7,d1); 407->clan 80(Gold,10.0,d25); 408->clan 68(unaligned,10.3,d17); raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: Red fell to Gold in turn 9-10 (why 347 says its capital had no army on it); its clans are now free for the taking, and my own feast reached 13 clans [standing Gold 19.2 Blue 15.5 Red 0.0; 9 armies; threat ('Gold', 1.9, 23)]","result":"noted"}
+{"turn":261,"line":"{\"type\":\"move\",\"unit\":365,\"to\":194}","result":"ok"}
+{"turn":261,"line":"{\"type\":\"move\",\"unit\":374,\"to\":769}","result":"ok"}
+{"turn":261,"line":"{\"type\":\"move\",\"unit\":383,\"to\":244}","result":"ok"}
+{"turn":261,"line":"{\"type\":\"move\",\"unit\":407,\"to\":236}","result":"ok"}
+{"turn":261,"line":"{\"type\":\"move\",\"unit\":408,\"to\":503}","result":"ok"}
+{"turn":261,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":261,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":262,"line":"end 1","result":"ok"}
+{"turn":262,"line":"view","result":"ok"}
+{"turn":262,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 385->clan 253(unaligned,4.5,d1); 365->clan 252(unaligned,6.0,d2); 407->clan 113(unaligned,12.1,d13); 383->clan 80(Gold,10.0,d20); 416->clan 97(unaligned,10.2,d16); 417->clan 188(unaligned,8.0,d14); raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: see the standing and threat figures in brackets [standing Gold 19.6 Blue 15.8 Red 0.0; 10 armies; threat ('Gold', 9.0, 24)]","result":"noted"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":385,\"to\":707}","result":"ok"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":365,\"to\":145}","result":"ok"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":407,\"to\":473}","result":"ok"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":383,\"to\":236}","result":"ok"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":416,\"to\":472}","result":"ok"}
+{"turn":262,"line":"{\"type\":\"move\",\"unit\":417,\"to\":282}","result":"ok"}
+{"turn":262,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":262,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":263,"line":"end 1","result":"ok"}
+{"turn":263,"line":"view","result":"ok"}
+{"turn":263,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 365->clan 19(unaligned,7.4,d4); 385->clan 161(unaligned,4.3,d2); 396->clan 300(unaligned,5.2,d4); 417->clan 111(unaligned,12.3,d13); 425->clan 114(unaligned,12.1,d16); 426->clan 276(unaligned,10.4,d17); raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: see the standing and threat figures in brackets [standing Gold 18.3 Blue 16.9 Red 0.0; 11 armies; threat ('Gold', 9.0, 25)]","result":"noted"}
+{"turn":263,"line":"{\"type\":\"move\",\"unit\":365,\"to\":80}","result":"ok"}
+{"turn":263,"line":"{\"type\":\"move\",\"unit\":385,\"to\":750}","result":"ok"}
+{"turn":263,"line":"{\"type\":\"move\",\"unit\":396,\"to\":769}","result":"ok"}
+{"turn":263,"line":"{\"type\":\"move\",\"unit\":417,\"to\":441}","result":"ok"}
+{"turn":263,"line":"{\"type\":\"move\",\"unit\":425,\"to\":377}","result":"ok"}
+{"turn":263,"line":"{\"type\":\"move\",\"unit\":426,\"to\":256}","result":"ok"}
+{"turn":263,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":263,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":264,"line":"end 1","result":"ok"}
+{"turn":264,"line":"view","result":"ok"}
+{"turn":264,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 396->clan 115(unaligned,3.8,d1); 385->clan 411(unaligned,5.1,d2); 430->clan 188(unaligned,8.0,d14); 431->clan 175(unaligned,9.5,d17); raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: see the standing and threat figures in brackets [standing Blue 17.6 Gold 17.3 Red 0.0; 12 armies; threat ('Gold', 9.0, 25)]","result":"noted"}
+{"turn":264,"line":"{\"type\":\"move\",\"unit\":396,\"to\":768}","result":"ok"}
+{"turn":264,"line":"{\"type\":\"move\",\"unit\":385,\"to\":731}","result":"ok"}
+{"turn":264,"line":"{\"type\":\"move\",\"unit\":430,\"to\":282}","result":"ok"}
+{"turn":264,"line":"{\"type\":\"move\",\"unit\":431,\"to\":410}","result":"ok"}
+{"turn":264,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":264,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":265,"line":"end 1","result":"ok"}
+{"turn":265,"line":"view","result":"ok"}
+{"turn":265,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 385->clan 168(unaligned,5.1,d1); 430->clan 330(Gold,12.3,d24); 437->clan 186(Gold,10.5,d24); 438->clan 80(Gold,10.0,d25); raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: I now lead on standing (18.3 vs Gold 16.2); single warriors far from home starve and vanish, but each had won a clan first [standing Blue 18.3 Gold 16.2 Red 0.0; 11 armies; threat ('Gold', 9.0, 25)]","result":"noted"}
+{"turn":265,"line":"{\"type\":\"move\",\"unit\":385,\"to\":752}","result":"ok"}
+{"turn":265,"line":"{\"type\":\"move\",\"unit\":430,\"to\":209}","result":"ok"}
+{"turn":265,"line":"{\"type\":\"move\",\"unit\":437,\"to\":235}","result":"ok"}
+{"turn":265,"line":"{\"type\":\"move\",\"unit\":438,\"to\":236}","result":"ok"}
+{"turn":265,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":265,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":266,"line":"end 1","result":"ok"}
+{"turn":266,"line":"view","result":"ok"}
+{"turn":266,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 385->clan 301(unaligned,3.6,d1); 426->clan 192(unaligned,5.1,d4); 441->clan 276(unaligned,11.4,d17); 442->clan 16(unaligned,10.6,d18); raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: see the standing and threat figures in brackets [standing Blue 19.4 Gold 15.8 Red 0.0; 13 armies; threat ('Gold', 9.0, 24)]","result":"noted"}
+{"turn":266,"line":"{\"type\":\"move\",\"unit\":385,\"to\":751}","result":"ok"}
+{"turn":266,"line":"{\"type\":\"move\",\"unit\":426,\"to\":583}","result":"ok"}
+{"turn":266,"line":"{\"type\":\"move\",\"unit\":441,\"to\":256}","result":"ok"}
+{"turn":266,"line":"{\"type\":\"move\",\"unit\":442,\"to\":229}","result":"ok"}
+{"turn":266,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":266,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":267,"line":"end 1","result":"ok"}
+{"turn":267,"line":"view","result":"ok"}
+{"turn":267,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 385->clan 113(unaligned,13.4,d11); 426->clan 68(unaligned,12.1,d12); 438->clan 192(unaligned,5.1,d5); 447->clan 80(Gold,10.0,d25); 448->clan 151(unaligned,7.8,d13); raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: see the standing and threat figures in brackets [standing Blue 19.6 Gold 15.9 Red 0.0; 13 armies; threat ('Gold', 9.0, 24)]","result":"noted"}
+{"turn":267,"line":"{\"type\":\"move\",\"unit\":385,\"to\":473}","result":"ok"}
+{"turn":267,"line":"{\"type\":\"move\",\"unit\":426,\"to\":503}","result":"ok"}
+{"turn":267,"line":"{\"type\":\"move\",\"unit\":438,\"to\":583}","result":"ok"}
+{"turn":267,"line":"{\"type\":\"move\",\"unit\":447,\"to\":236}","result":"ok"}
+{"turn":267,"line":"{\"type\":\"move\",\"unit\":448,\"to\":311}","result":"ok"}
+{"turn":267,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":267,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":268,"line":"end 1","result":"ok"}
+{"turn":268,"line":"view","result":"ok"}
+{"turn":268,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 426->clan 115(unaligned,3.6,d1); 425->clan 68(unaligned,12.5,d9); 437->clan 111(unaligned,13.7,d12); 441->clan 97(unaligned,12.2,d12); 442->clan 114(unaligned,13.5,d15); 451->clan 186(Gold,10.4,d24); 452->clan 276(unaligned,11.4,d17); raise 1 new warrior army; raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: see the standing and threat figures in brackets [standing Blue 20.4 Gold 16.1 Red 0.0; 13 armies; threat ('Gold', 9.0, 24)]","result":"noted"}
+{"turn":268,"line":"{\"type\":\"move\",\"unit\":426,\"to\":768}","result":"ok"}
+{"turn":268,"line":"{\"type\":\"move\",\"unit\":425,\"to\":503}","result":"ok"}
+{"turn":268,"line":"{\"type\":\"move\",\"unit\":437,\"to\":441}","result":"ok"}
+{"turn":268,"line":"{\"type\":\"move\",\"unit\":441,\"to\":472}","result":"ok"}
+{"turn":268,"line":"{\"type\":\"move\",\"unit\":442,\"to\":377}","result":"ok"}
+{"turn":268,"line":"{\"type\":\"move\",\"unit\":451,\"to\":235}","result":"ok"}
+{"turn":268,"line":"{\"type\":\"move\",\"unit\":452,\"to\":256}","result":"ok"}
+{"turn":268,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":268,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":268,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":269,"line":"end 1","result":"ok"}
+{"turn":269,"line":"view","result":"ok"}
+{"turn":269,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 430->clan 68(unaligned,14.9,d9); 438->clan 113(unaligned,14.0,d13); 447->clan 192(unaligned,5.1,d5); 448->clan 330(Gold,12.3,d24); 453->clan 16(unaligned,12.0,d18); 454->clan 32(unaligned,12.5,d19); 455->clan 80(Gold,10.0,d25); raise 1 new warrior army; raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: see the standing and threat figures in brackets [standing Blue 20.1 Gold 16.3 Red 0.0; 13 armies; threat ('Gold', 9.0, 24)]","result":"noted"}
+{"turn":269,"line":"{\"type\":\"move\",\"unit\":430,\"to\":503}","result":"ok"}
+{"turn":269,"line":"{\"type\":\"move\",\"unit\":438,\"to\":473}","result":"ok"}
+{"turn":269,"line":"{\"type\":\"move\",\"unit\":447,\"to\":583}","result":"ok"}
+{"turn":269,"line":"{\"type\":\"move\",\"unit\":448,\"to\":209}","result":"ok"}
+{"turn":269,"line":"{\"type\":\"move\",\"unit\":453,\"to\":229}","result":"ok"}
+{"turn":269,"line":"{\"type\":\"move\",\"unit\":454,\"to\":230}","result":"ok"}
+{"turn":269,"line":"{\"type\":\"move\",\"unit\":455,\"to\":236}","result":"ok"}
+{"turn":269,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":269,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":269,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":270,"line":"end 1","result":"ok"}
+{"turn":270,"line":"view","result":"ok"}
+{"turn":270,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 437->clan 300(unaligned,5.2,d2); 447->clan 68(unaligned,15.1,d11); 448->clan 111(unaligned,14.2,d12); 451->clan 175(unaligned,15.0,d15); 457->clan 330(Gold,12.3,d25); 458->clan 186(Gold,10.3,d24); 459->clan 151(unaligned,7.8,d13); raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: see the standing and threat figures in brackets [standing Blue 20.4 Gold 16.5 Red 0.0; 14 armies; threat ('Gold', 9.0, 24)]","result":"noted"}
+{"turn":270,"line":"{\"type\":\"move\",\"unit\":437,\"to\":769}","result":"ok"}
+{"turn":270,"line":"{\"type\":\"move\",\"unit\":447,\"to\":503}","result":"ok"}
+{"turn":270,"line":"{\"type\":\"move\",\"unit\":448,\"to\":441}","result":"ok"}
+{"turn":270,"line":"{\"type\":\"move\",\"unit\":451,\"to\":410}","result":"ok"}
+{"turn":270,"line":"{\"type\":\"move\",\"unit\":457,\"to\":209}","result":"ok"}
+{"turn":270,"line":"{\"type\":\"move\",\"unit\":458,\"to\":235}","result":"ok"}
+{"turn":270,"line":"{\"type\":\"move\",\"unit\":459,\"to\":311}","result":"ok"}
+{"turn":270,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":270,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":271,"line":"end 1","result":"ok"}
+{"turn":271,"line":"view","result":"ok"}
+{"turn":271,"line":"view","result":"ok"}
+{"turn":271,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 441->clan 300(unaligned,8.1,d2); 442->clan 68(unaligned,15.2,d9); 452->clan 97(unaligned,13.9,d11); 447->clan 113(unaligned,14.3,d13); 454->clan 114(unaligned,14.1,d15); 459->clan 32(unaligned,12.4,d19); 463->clan 276(unaligned,11.4,d17); 464->clan 124(unaligned,10.6,d19); raise 1 new warrior army; raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: the far-east armies are starving on a long march, while the biggest free clans (13-15 people) sit in the centre 16 steps from home; I now weight by size so armies go there [standing Blue 20.7 Gold 16.5 Red 0.0; 14 armies; threat ('Gold', 9.0, 24)]","result":"noted"}
+{"turn":271,"line":"{\"type\":\"move\",\"unit\":441,\"to\":769}","result":"ok"}
+{"turn":271,"line":"{\"type\":\"move\",\"unit\":442,\"to\":503}","result":"ok"}
+{"turn":271,"line":"{\"type\":\"move\",\"unit\":452,\"to\":472}","result":"ok"}
+{"turn":271,"line":"{\"type\":\"move\",\"unit\":447,\"to\":473}","result":"ok"}
+{"turn":271,"line":"{\"type\":\"move\",\"unit\":454,\"to\":377}","result":"ok"}
+{"turn":271,"line":"{\"type\":\"move\",\"unit\":459,\"to\":230}","result":"ok"}
+{"turn":271,"line":"{\"type\":\"move\",\"unit\":463,\"to\":256}","result":"ok"}
+{"turn":271,"line":"{\"type\":\"move\",\"unit\":464,\"to\":152}","result":"ok"}
+{"turn":271,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":271,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":271,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":272,"line":"end 1","result":"ok"}
+{"turn":272,"line":"view","result":"ok"}
+{"turn":272,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 453->clan 68(unaligned,15.3,d11); 467->clan 16(unaligned,11.5,d18); 468->clan 151(unaligned,7.8,d13); 469->clan 188(unaligned,7.9,d14); raise 1 new warrior army; raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: see the standing and threat figures in brackets [standing Blue 21.0 Gold 16.5 Red 0.0; 15 armies; threat ('Gold', 9.0, 24)]","result":"noted"}
+{"turn":272,"line":"{\"type\":\"move\",\"unit\":453,\"to\":503}","result":"ok"}
+{"turn":272,"line":"{\"type\":\"move\",\"unit\":467,\"to\":229}","result":"ok"}
+{"turn":272,"line":"{\"type\":\"move\",\"unit\":468,\"to\":311}","result":"ok"}
+{"turn":272,"line":"{\"type\":\"move\",\"unit\":469,\"to\":282}","result":"ok"}
+{"turn":272,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":272,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":272,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":273,"line":"end 1","result":"ok"}
+{"turn":273,"line":"view","result":"ok"}
+{"turn":273,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 451->clan 68(unaligned,15.4,d9); 457->clan 111(unaligned,14.7,d12); 458->clan 113(unaligned,14.7,d12); 459->clan 175(unaligned,15.3,d14); 464->clan 330(Gold,12.3,d23); 453->clan 264(unaligned,7.3,d7); 467->clan 186(Gold,10.1,d24); 474->clan 124(unaligned,10.9,d19); 475->clan 16(unaligned,9.1,d18); 476->clan 134(Gold,7.7,d25); raise 1 new warrior army; raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: see the standing and threat figures in brackets [standing Blue 21.3 Gold 16.3 Red 0.0; 16 armies; threat ('Gold', 9.0, 24)]","result":"noted"}
+{"turn":273,"line":"{\"type\":\"move\",\"unit\":451,\"to\":503}","result":"ok"}
+{"turn":273,"line":"{\"type\":\"move\",\"unit\":457,\"to\":441}","result":"ok"}
+{"turn":273,"line":"{\"type\":\"move\",\"unit\":458,\"to\":473}","result":"ok"}
+{"turn":273,"line":"{\"type\":\"move\",\"unit\":459,\"to\":410}","result":"ok"}
+{"turn":273,"line":"{\"type\":\"move\",\"unit\":464,\"to\":209}","result":"ok"}
+{"turn":273,"line":"{\"type\":\"move\",\"unit\":453,\"to\":753}","result":"ok"}
+{"turn":273,"line":"{\"type\":\"move\",\"unit\":467,\"to\":235}","result":"ok"}
+{"turn":273,"line":"{\"type\":\"move\",\"unit\":474,\"to\":152}","result":"ok"}
+{"turn":273,"line":"{\"type\":\"move\",\"unit\":475,\"to\":229}","result":"ok"}
+{"turn":273,"line":"{\"type\":\"move\",\"unit\":476,\"to\":293}","result":"ok"}
+{"turn":273,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":273,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":273,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":274,"line":"end 1","result":"ok"}
+{"turn":274,"line":"view","result":"ok"}
+{"turn":274,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 454->clan 68(unaligned,15.6,d9); 455->clan 97(unaligned,15.4,d10); 463->clan 114(unaligned,14.6,d14); 469->clan 192(unaligned,5.1,d4); 476->clan 276(unaligned,11.3,d17); 481->clan 80(Gold,10.0,d25); 482->clan 32(unaligned,9.8,d19); 483->clan 188(unaligned,7.9,d14); raise 1 new warrior army; raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: see the standing and threat figures in brackets [standing Blue 21.4 Gold 16.3 Red 0.0; 17 armies; threat ('Gold', 9.0, 24)]","result":"noted"}
+{"turn":274,"line":"{\"type\":\"move\",\"unit\":454,\"to\":503}","result":"ok"}
+{"turn":274,"line":"{\"type\":\"move\",\"unit\":455,\"to\":472}","result":"ok"}
+{"turn":274,"line":"{\"type\":\"move\",\"unit\":463,\"to\":377}","result":"ok"}
+{"turn":274,"line":"{\"type\":\"move\",\"unit\":469,\"to\":583}","result":"ok"}
+{"turn":274,"line":"{\"type\":\"move\",\"unit\":476,\"to\":256}","result":"ok"}
+{"turn":274,"line":"{\"type\":\"move\",\"unit\":481,\"to\":236}","result":"ok"}
+{"turn":274,"line":"{\"type\":\"move\",\"unit\":482,\"to\":230}","result":"ok"}
+{"turn":274,"line":"{\"type\":\"move\",\"unit\":483,\"to\":282}","result":"ok"}
+{"turn":274,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":274,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":274,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":275,"line":"end 1","result":"ok"}
+{"turn":275,"line":"view","result":"ok"}
+{"turn":275,"line":"note meant: win one more clan with each army and add armies as the levy pays for them did: 459->clan 68(unaligned,15.7,d9); 467->clan 97(unaligned,16.1,d11); 468->clan 164(unaligned,6.3,d6); 474->clan 186(Gold,9.8,d22); 475->clan 151(unaligned,7.8,d11); 485->clan 134(Gold,7.7,d25); 486->clan 19(unaligned,7.4,d16); 487->clan 314(Gold,7.4,d25); raise 1 new warrior army; raise 1 new warrior army; raise 1 new warrior army; end 1 surprised: see the standing and threat figures in brackets [standing Blue 21.8 Gold 16.7 Red 0.0; 17 armies; threat ('Gold', 9.0, 24)]","result":"noted"}
+{"turn":275,"line":"{\"type\":\"move\",\"unit\":459,\"to\":503}","result":"ok"}
+{"turn":275,"line":"{\"type\":\"move\",\"unit\":467,\"to\":472}","result":"ok"}
+{"turn":275,"line":"{\"type\":\"move\",\"unit\":468,\"to\":612}","result":"ok"}
+{"turn":275,"line":"{\"type\":\"move\",\"unit\":474,\"to\":235}","result":"ok"}
+{"turn":275,"line":"{\"type\":\"move\",\"unit\":475,\"to\":311}","result":"ok"}
+{"turn":275,"line":"{\"type\":\"move\",\"unit\":485,\"to\":293}","result":"ok"}
+{"turn":275,"line":"{\"type\":\"move\",\"unit\":486,\"to\":80}","result":"ok"}
+{"turn":275,"line":"{\"type\":\"move\",\"unit\":487,\"to\":158}","result":"ok"}
+{"turn":275,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":275,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":275,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":276,"line":"end 1","result":"ok"}
+{"turn":276,"line":"map","result":"ok"}
+{"turn":276,"line":"why 463","result":"ok"}
+{"turn":276,"line":"note meant: open a short road to the big free clans south of the mountains did: send the scout to build a route from my capital to clan country at 377 (-1,2); why 463 showed that march is 42 to 53 steps though the hex gap is 16, so armies starve going round the east surprised: the view never showed march lengths; I only learned them from why on a dying army","result":"noted"}
+{"turn":276,"line":"{\"type\":\"route\",\"unit\":351,\"from\":361,\"to\":377}","result":"ok"}
+{"turn":276,"line":"why 351","result":"ok"}
+{"turn":277,"line":"end 1","result":"ok"}
+{"turn":277,"line":"why 351","result":"ok"}
+{"turn":277,"line":"view","result":"ok"}
+{"turn":277,"line":"view","result":"ok"}
+{"turn":277,"line":"note meant: stop losing people to starvation did: disband every army that is marching a 40-50 step road it cannot eat through (lines cut, several already died), keep one guard at home and army 467 which is 1 turn from clan 300 surprised: armies 463 and 464 starved to death on roads the map draws as short","result":"noted"}
+{"turn":277,"line":"note meant: take the last clan in reach did: march 467 onto clan 300 and end 3 turns while the scout builds the route south surprised: the scout took 38 food from the store in one turn","result":"noted"}
+{"turn":277,"line":"{\"type\":\"disband\",\"unit\":468}","result":"ok"}
+{"turn":277,"line":"{\"type\":\"disband\",\"unit\":469}","result":"ok"}
+{"turn":277,"line":"{\"type\":\"disband\",\"unit\":474}","result":"ok"}
+{"turn":277,"line":"{\"type\":\"disband\",\"unit\":475}","result":"ok"}
+{"turn":277,"line":"{\"type\":\"disband\",\"unit\":476}","result":"ok"}
+{"turn":277,"line":"{\"type\":\"disband\",\"unit\":481}","result":"ok"}
+{"turn":277,"line":"{\"type\":\"disband\",\"unit\":482}","result":"ok"}
+{"turn":277,"line":"{\"type\":\"disband\",\"unit\":483}","result":"ok"}
+{"turn":277,"line":"{\"type\":\"disband\",\"unit\":485}","result":"ok"}
+{"turn":277,"line":"{\"type\":\"disband\",\"unit\":486}","result":"ok"}
+{"turn":277,"line":"{\"type\":\"disband\",\"unit\":487}","result":"ok"}
+{"turn":277,"line":"{\"type\":\"disband\",\"unit\":497}","result":"ok"}
+{"turn":277,"line":"{\"type\":\"disband\",\"unit\":498}","result":"ok"}
+{"turn":277,"line":"{\"type\":\"move\",\"unit\":467,\"to\":769}","result":"ok"}
+{"turn":280,"line":"end 3","result":"ok"}
+{"turn":280,"line":"view","result":"ok"}
+{"turn":280,"line":"note meant: learn which clans are a short march away before raising more armies did: give army 496 a move to each free or Gold clan in turn and read the march length in why, without ending a turn surprised: standing gap with Gold closed to half a point while I was disbanding","result":"noted"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":118}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":167}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":371}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":525}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":76}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":56}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":311}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":583}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":282}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":282}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":148}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":80}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":472}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":441}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":377}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":409}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":612}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":531}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":472}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":503}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":473}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":410}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":560}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":256}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":532}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":256}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":378}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":127}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":176}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":229}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":127}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":41}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":533}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":127}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":316}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":127}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":151}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":443}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":42}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":230}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":177}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":769}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":230}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":258}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":258}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":258}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":258}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":258}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":129}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":129}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":590}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":349}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":445}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":642}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":179}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":537}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":447}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":383}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":155}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":753}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":565}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":261}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":233}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":132}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":538}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":644}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":207}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":291}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":567}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":417}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":385}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":110}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":67}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":510}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":235}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":735}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":235}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":235}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":235}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":263}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":235}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":235}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":594}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":182}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":481}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":568}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":646}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":715}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":511}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":183}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":236}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":293}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":209}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":596}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":355}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":737}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":694}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":541}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":210}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":135}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":294}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":570}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":513}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":717}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":777}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":542}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":185}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":325}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":51}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":71}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":453}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":739}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":696}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":326}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":778}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":161}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":697}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":797}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":760}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":485}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":240}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":187}","result":"ok"}
+{"turn":280,"line":"why 496","result":"ok"}
+{"turn":280,"line":"view","result":"ok"}
+{"turn":280,"line":"note meant: collect the western free clans, the only ones a short march away did: raise 7 one-warrior armies from the 52 stored food surprised: march lengths vary from 9 steps west to 36 or more south for the same map distance","result":"noted"}
+{"turn":280,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":280,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":280,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":280,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":280,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":280,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":280,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":280,"line":"view","result":"ok"}
+{"turn":280,"line":"note meant: take those clans did: send one warrior to each western free clan surprised: nothing","result":"noted"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":496,\"to\":167}","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":517,\"to\":118}","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":518,\"to\":76}","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":519,\"to\":56}","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":520,\"to\":148}","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":521,\"to\":80}","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":522,\"to\":41}","result":"ok"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":523,\"to\":42}","result":"ok"}
+{"turn":282,"line":"end 2","result":"ok"}
+{"turn":282,"line":"view","result":"ok"}
+{"turn":282,"line":"note meant: keep collecting western free clans and keep them brewing at home did: no new moves; end 2 (nothing else can act while armies march) surprised: Gold passed me by a fraction as my armies came home; feast beer is now 8 a turn [standing Gold 20.9 Blue 20.6 Red 0.0, 8 armies, store 53]","result":"noted"}
+{"turn":284,"line":"end 2","result":"ok"}
+{"turn":284,"line":"view","result":"ok"}
+{"turn":284,"line":"note meant: keep collecting western free clans and keep them brewing at home did: 496->83, 517->125; end 2 (nothing else can act while armies march) surprised: Gold passed me by a fraction as my armies came home; feast beer is now 8 a turn [standing Blue 22.9 Gold 21.9 Red 0.0, 8 armies, store 55]","result":"noted"}
+{"turn":284,"line":"{\"type\":\"move\",\"unit\":496,\"to\":129}","result":"ok"}
+{"turn":284,"line":"{\"type\":\"move\",\"unit\":517,\"to\":128}","result":"ok"}
+{"turn":286,"line":"end 2","result":"ok"}
+{"turn":286,"line":"view","result":"ok"}
+{"turn":286,"line":"note meant: keep collecting western free clans and keep them brewing at home did: 519->4, 520->366, 522->2; end 2 (nothing else can act while armies march) surprised: Gold passed me by a fraction as my armies came home; feast beer is now 8 a turn [standing Blue 25.1 Gold 22.4 Red 0.0, 5 armies, store 55]","result":"noted"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":519,\"to\":127}","result":"ok"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":520,\"to\":151}","result":"ok"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":522,\"to\":42}","result":"ok"}
+{"turn":288,"line":"end 2","result":"ok"}
+{"turn":288,"line":"note meant: protect the capital now that Gold armies are 16 steps away, and use food that has no other sink did: raise 8 warriors as one guard army that stays at home surprised: Gold nearly caught me (25.0 to my 25.4) while my western warriors starved on the way; the gift still reaches nobody","result":"noted"}
+{"turn":288,"line":"{\"type\":\"raise\",\"n\":8}","result":"ok"}
+{"turn":291,"line":"end 3","result":"ok"}
+{"turn":291,"line":"view","result":"ok"}
+{"turn":291,"line":"view","result":"ok"}
+{"turn":291,"line":"note meant: learn which clans are a short march away before raising more armies did: give army 551 a move to each free or Gold clan in turn and read the march length in why, without ending a turn surprised: standing gap with Gold closed to half a point while I was disbanding","result":"noted"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":371}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":525}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":311}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":583}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":282}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":282}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":441}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":409}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":612}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":531}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":377}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":472}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":377}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":472}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":503}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":473}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":410}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":560}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":532}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":346}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":256}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":256}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":127}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":176}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":229}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":127}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":533}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":347}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":127}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":151}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":443}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":443}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":177}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":152}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":230}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":230}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":129}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":129}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":590}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":349}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":445}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":642}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":179}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":154}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":537}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":447}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":383}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":155}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":565}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":733}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":261}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":132}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":538}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":754}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":644}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":207}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":291}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":234}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":567}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":417}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":385}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":110}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":67}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":480}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":208}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":735}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":263}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":594}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":568}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":646}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":715}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":511}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":418}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":236}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":293}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":158}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":596}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":355}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":737}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":694}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":541}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":210}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":135}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":570}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":513}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":717}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":777}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":542}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":238}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":185}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":51}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":71}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":453}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":739}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":696}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":326}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":778}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":796}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":161}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":186}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":697}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":760}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":390}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":551,\"to\":240}","result":"ok"}
+{"turn":291,"line":"why 551","result":"ok"}
+{"turn":291,"line":"note meant: see whether a bigger food gift draws any of the 3 foreign clans at the far market, and let the scout finish its route did: set gift to 20 and end 3 turns; no free clan is within 25 steps so armies cannot raise standing until the road is built surprised: Gold passed me again (27.3 to 25.7); clans rose to 43 and farming to 70 people","result":"noted"}
+{"turn":291,"line":"{\"type\":\"setGift\",\"food\":20}","result":"ok"}
+{"turn":294,"line":"end 3","result":"ok"}
+{"turn":294,"line":"why 348","result":"ok"}
+{"turn":294,"line":"view","result":"ok"}
+{"turn":294,"line":"note meant: learn which clans are a short march away before raising more armies did: give army 551 a move to each free or Gold clan in turn and read the march length in why, without ending a turn surprised: standing gap with Gold closed to half a point while I was disbanding","result":"noted"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":371}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":525}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":311}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":583}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":282}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":282}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":441}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":409}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":612}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":531}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":377}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":472}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":377}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":472}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":503}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":473}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":410}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":560}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":532}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":346}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":256}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":256}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":127}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":176}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":229}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":127}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":533}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":347}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":127}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":151}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":443}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":443}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":177}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":152}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":230}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":230}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":129}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":129}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":590}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":349}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":413}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":642}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":537}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":447}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":383}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":155}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":565}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":733}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":261}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":132}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":538}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":754}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":644}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":291}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":234}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":207}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":567}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":417}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":385}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":110}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":67}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":480}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":735}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":157}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":263}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":594}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":208}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":568}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":646}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":715}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":511}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":418}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":236}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":293}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":596}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":355}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":737}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":694}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":541}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":210}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":135}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":570}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":513}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":717}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":542}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":238}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":185}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":51}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":71}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":453}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":739}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":696}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":778}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":326}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":796}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":161}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":186}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":697}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":760}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":551,\"to\":485}","result":"ok"}
+{"turn":294,"line":"why 551","result":"ok"}
+{"turn":294,"line":"note meant: stop paying food into a gift nobody takes and let the scout finish the road did: set gift to 0 and end 4 turns while the store refills for armies; the road already cut marches from 25 steps to 13 surprised: the scout took 53 food in one turn to fill its pack, emptying the store; gift posted 20 and gave 0","result":"noted"}
+{"turn":294,"line":"{\"type\":\"setGift\",\"food\":0}","result":"ok"}
+{"turn":298,"line":"end 4","result":"ok"}
+{"turn":298,"line":"view","result":"ok"}
+{"turn":298,"line":"note meant: learn march lengths to the big central Gold clans now the road exists did: give army 551 a move to each free or Gold clan in turn and read the march length in why, without ending a turn surprised: Gold jumped to 33.6 by taking the big central clans near (2,0)","result":"noted"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":371}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":525}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":311}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":583}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":282}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":282}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":409}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":612}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":531}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":472}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":441}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":377}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":377}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":472}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":503}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":560}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":532}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":346}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":473}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":410}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":256}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":256}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":127}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":176}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":229}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":127}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":533}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":347}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":127}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":151}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":443}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":152}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":152}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":230}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":230}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":258}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":129}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":129}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":590}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":349}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":413}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":642}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":537}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":447}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":383}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":155}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":565}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":261}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":233}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":233}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":132}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":538}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":754}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":644}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":291}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":567}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":417}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":385}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":110}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":67}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":480}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":735}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":157}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":263}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":594}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":208}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":182}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":568}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":646}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":715}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":511}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":209}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":236}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":293}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":596}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":694}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":541}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":324}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":210}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":135}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":355}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":570}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":513}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":717}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":542}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":483}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":238}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":325}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":51}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":71}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":453}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":739}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":696}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":778}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":326}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":796}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":161}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":186}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":697}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":760}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":485}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":240}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":551,\"to\":390}","result":"ok"}
+{"turn":298,"line":"why 551","result":"ok"}
+{"turn":298,"line":"view","result":"ok"}
+{"turn":298,"line":"note meant: take the big free clans the new road brought to 7-8 steps, and strike at Gold, whose capital is now 18 steps away and whose army is off far from it did: raise three single warriors for clans 6, 53 and 38 and a separate army of 7 to march on the Gold capital; the guard of 8 stays home surprised: the road cut marches from 25 steps to 7 for the eastern clans; Gold is at 33.6 to my 27.8","result":"noted"}
+{"turn":298,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":298,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":298,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":298,"line":"{\"type\":\"raise\",\"n\":7}","result":"ok"}
+{"turn":298,"line":"note meant: send each to its target did: three singles onto the free clans, the 7 onto the Gold capital; end 3 turns surprised: nothing","result":"noted"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":577,\"to\":642}","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":578,\"to\":568}","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":579,\"to\":537}","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":580,\"to\":235}","result":"ok"}
+{"turn":298,"line":"why 580","result":"ok"}
+{"turn":301,"line":"end 3","result":"ok"}
+{"turn":301,"line":"note meant: use the army my probe left marching and keep a guard did: send army 551, which my march-length probe left walking with a destination set so it is now at (1,7) about 7 hexes from the Gold capital, onto that capital; raise a new guard of 8 at home surprised: the guard had marched away because the last probed move order stayed in force; it is hungry 7 turns with 3 of 8 left","result":"noted"}
+{"turn":301,"line":"{\"type\":\"move\",\"unit\":551,\"to\":235}","result":"ok"}
+{"turn":301,"line":"{\"type\":\"raise\",\"n\":8}","result":"ok"}
+{"turn":301,"line":"why 551","result":"ok"}
+{"turn":304,"line":"end 3","result":"ok"}
+{"turn":304,"line":"why 551","result":"ok"}
+{"turn":304,"line":"view","result":"ok"}
+{"turn":304,"line":"view","result":"ok"}
+{"turn":304,"line":"view","result":"ok"}
+{"turn":304,"line":"view","result":"ok"}
+{"turn":304,"line":"view","result":"ok"}
+{"turn":304,"line":"why 348","result":"ok"}
+{"turn":304,"line":"why 349","result":"ok"}
+{"turn":304,"line":"note checkpoint: standing 36.2 raising: single warriors winning clans, then taking the undefended Gold capital blocking: nothing, the game ended at turn +55 (25-turn checkpoints at +25 and +50 were missed) next: none, game over","result":"noted"}
+{"turn":304,"line":"note could not tell: beer gift and feast: how much of any clan joining or leaning came from the feast, how many of the clans at it were not mine, and what a short feast cost","result":"noted"}
+{"turn":304,"line":"note could not tell: food gift: why it gave 0 to the foreign clans in reach, and what \"posted\" means","result":"noted"}
+{"turn":304,"line":"note could not tell: armies: march length in steps (only why showed it, after ordering), whether a march would outlast its pack, and how strong a capital militia is","result":"noted"}
+{"turn":304,"line":"note could not tell: scout route: which way the road would run, what it would save for armies, and how much store food the scout would take to fill its pack","result":"noted"}
+{"turn":304,"line":"note could not tell: claim, signpost, keep: I never used claim or signpost or setKeep; the view did not show what each would add to Standing","result":"noted"}
+{"turn":304,"line":"view","result":"ok"}
