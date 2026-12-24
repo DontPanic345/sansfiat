@@ -295,6 +295,14 @@ for (const k of Object.values(v.clans)) {
     assert.ok(x > 0 && Number.isFinite(x), 'a leaning is a positive number');
   }
 }
+assert.ok(RULES.beer.cap > 0 && RULES.beer.draw > 0 && RULES.beer.spoil > RULES.beer.food_spoil, 'the beer rows quote their numbers');
+for (const c of civs) {
+  assert.equal(c.beer, 4, 'a civ starts giving 4 beer a turn');
+  for (const f of c.feasts) assert.ok(f.market != null && f.given >= 0 && f.clans >= 0 && f.feast >= 0 && f.feast <= 1, 'a feast row');
+}
+for (const k of Object.values(v.clans)) assert.ok(k.brew === null || (k.brew.beer > 0 && k.brew.grain > 0 && k.brew.days > 0), 'a clan brews some or none');
+for (const m of Object.values(v.markets)) assert.ok(m.feast >= 0 && m.feast <= 1 && m.feast_given >= 0, 'a festival carries its feast');
+assert.notEqual(sim.check('{"type":"setFeast","beer":3}'), '', 'no beer before a civ is led');
 assert.notEqual(sim.check('{"type":"setGift","food":3}'), '', 'no gift before a civ is led');
 assert.notEqual(sim.check('{"type":"setKeep","food":5}'), '', 'no keep before a civ is led');
 
@@ -324,6 +332,8 @@ assert.ok(sim.check(ordered({ type: 'clearRoute', unit: scout.id })) === '', 'a 
 // The leader sets its gift and keep; a gift is refused above the store's cap, or below nothing.
 assert.equal(sim.check('{"type":"setGift","food":3}'), '', 'a leader can set its gift');
 assert.equal(sim.check('{"type":"setKeep","food":5}'), '', 'a leader can set its keep');
+assert.equal(sim.check('{"type":"setFeast","beer":3}'), '', 'a leader can set its beer');
+assert.notEqual(sim.check(`{"type":"setFeast","beer":${RULES.beer.cap + 1}}`), '', 'beer above the cap is refused');
 assert.notEqual(sim.check(`{"type":"setGift","food":${RULES.gift_max + 1}}`), '', 'a gift above the cap is refused');
 assert.notEqual(sim.check('{"type":"setGift","food":-1}'), '', 'a negative gift is refused');
 assert.notEqual(sim.check('{"type":"setKeep","food":-1}'), '', 'a negative keep is refused');

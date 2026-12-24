@@ -450,6 +450,20 @@ const CASES = {
     const g1 = (await live()).v.civs[(await live()).me].gift;
     need(Math.abs(g1 - (g0 + 1)) < 1e-9, `the gift moved up by one (${g0} → ${g1})`);
   },
+  'Beer −1': async () => {
+    await select('civ');
+    const g0 = (await live()).v.civs[(await live()).me].beer;
+    need(await press('Beer −1'), 'Beer −1 is pressed');
+    const g1 = (await live()).v.civs[(await live()).me].beer;
+    need(Math.abs(g1 - (g0 - 1)) < 1e-9, `the beer gift moved down by one (${g0} → ${g1})`);
+  },
+  'Beer +1': async () => {
+    await select('civ');
+    const g0 = (await live()).v.civs[(await live()).me].beer;
+    need(await press('Beer +1'), 'Beer +1 is pressed');
+    const g1 = (await live()).v.civs[(await live()).me].beer;
+    need(Math.abs(g1 - (g0 + 1)) < 1e-9, `the beer gift moved up by one (${g0} → ${g1})`);
+  },
   'Keep…/food': async () => {
     await keepTo(7);
     need((await live()).v.civs[(await live()).me].keep === 7, 'Keep… sets the keep in one order');

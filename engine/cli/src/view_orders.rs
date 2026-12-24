@@ -2,7 +2,7 @@
 //! JSON. A raise also says the food its packs take and what its store holds, and one that can't be
 //! made says why.
 
-use engine::data::{Fighter, CIV, SETTLE};
+use engine::data::{Fighter, CIV, FEAST, SETTLE};
 use engine::market::total;
 use engine::units::{self, UnitKind};
 use engine::{settle, Action, Order, World};
@@ -206,7 +206,10 @@ pub(crate) fn legal(w: &World, me: u32) -> String {
         out += "  {\"type\":\"setKeep\",\"food\":<0 or more, or null for the camp's full pack>}\n";
     }
     if w.validate(&Action::SetGift { food: 0.0 }).is_ok() {
-        out += &format!("  {{\"type\":\"setGift\",\"food\":<0 to {:.0}>}}\n", CIV.store_cap);
+        out += &format!(
+            "  {{\"type\":\"setGift\",\"food\":<0 to {:.0}>}}  or  {{\"type\":\"setFeast\",\"beer\":<0 to {:.0}>}}\n",
+            CIV.store_cap, FEAST.cap
+        );
     }
     out += "  end [N]: end N turns (1 by default)\n";
     out

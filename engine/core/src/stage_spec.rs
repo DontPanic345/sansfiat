@@ -31,6 +31,9 @@ pub struct ClanSpec {
     /// The share of the clan's days to fields (`Clan.fields`) when the stage is built; the notch moves it after.
     #[serde(default)]
     pub fields: f64,
+    /// Whether it is settled (`Clan.settled`) when the stage is built.
+    #[serde(default)]
+    pub settled: bool,
     /// The share of the clan's days its herd takes (`Clan.herds`) when the stage is built; above 0 it has
     /// a herd at its start (`herds::start`). The notch moves the share after.
     #[serde(default)]
@@ -316,6 +319,7 @@ impl Stage {
             let id = stage.living_clan(home, &tiles, k.people);
             stage.world.clans.get_mut(&id).unwrap().fields = k.fields;
             stage.world.clans.get_mut(&id).unwrap().store[BEER] = k.beer;
+            stage.world.clans.get_mut(&id).unwrap().settled = k.settled;
             if k.herds > 0.0 {
                 stage.world.clans.get_mut(&id).unwrap().herds = k.herds;
                 crate::herds::start(&mut stage.world, id);

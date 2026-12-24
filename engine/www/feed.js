@@ -57,6 +57,7 @@ export const KINDS = {
   settlementFounded: { icon: '⌂', color: '#8fd18f', label: 'Settlements founded' },
   capitalThreatened: { icon: '⚠', color: '#ff2a2a', label: 'Capital threatened' },
   settlementTaken: { icon: '▣', color: '#ff2a2a', label: 'Settlements taken' },
+  feastHeld: { icon: '♨', color: '#f2b01e', label: 'Feasts' },
 };
 /** Rare, important kinds: the last ones trimmed from the DOM. */
 const PINNED = new Set(['centreFormed', 'pregameEnded', 'civFounded']);

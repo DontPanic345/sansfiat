@@ -9,7 +9,7 @@
 import { campShape } from './panels-army.js';
 import { clanShape } from './panels-clan.js';
 import { festivalShape, settlementShape, tileShape } from './panels-land.js';
-import { giftRow, storeRows } from './panels-store.js';
+import { feastRow, giftRow, storeRows } from './panels-store.js';
 
 export const f2 = (x) => (Math.round(x * 100) / 100).toString();
 const ZONES = ['', 'valley', 'sealed valley', 'neck'];
@@ -372,6 +372,7 @@ function civShape(ctx, c) {
     { label: 'Joined', value: c.joined, tip: 'Clans joined since founding' },
     ...claimNumbers(ctx, c.id),
     giftRow(ctx, c),
+    feastRow(ctx, c),
   ];
   // What there is to do and to fear, said before the counts: beside them, at the top of the panel.
   const next = [
@@ -402,6 +403,8 @@ function civShape(ctx, c) {
     });
     buttons.push({ label: 'Gift −1', why: c.gift <= 0 ? 'the gift is already zero' : null, action: { type: 'setGift', food: Math.max(0, c.gift - 1) } });
     buttons.push({ label: 'Gift +1', why: c.gift >= rules.gift_max ? 'the gift is already at its limit' : null, action: { type: 'setGift', food: Math.min(rules.gift_max, c.gift + 1) } });
+    buttons.push({ label: 'Beer −1', why: c.beer <= 0 ? 'the beer gift is already zero' : null, action: { type: 'setFeast', beer: Math.max(0, c.beer - 1) } });
+    buttons.push({ label: 'Beer +1', why: c.beer >= rules.beer.cap ? 'the beer gift is already at its limit' : null, action: { type: 'setFeast', beer: Math.min(rules.beer.cap, c.beer + 1) } });
     buttons.push({ label: 'Keep…', stepper: { options: [keepOption(ctx, c)] } });
     if (c.keep_set != null) buttons.push({ label: 'Keep default', action: { type: 'setKeep', food: null } });
     buttons.push({ label: 'Claim (P)', paint: 'claim' }, { label: 'Unclaim (U)', paint: 'unclaim' });

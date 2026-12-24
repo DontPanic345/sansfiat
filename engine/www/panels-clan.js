@@ -25,10 +25,11 @@ export function clanShape(ctx, k) {
   const { v, rules } = ctx;
   const civ = k.civ != null ? v.civs[k.civ] : null;
   const cost = k.routes.reduce((a, r) => a + r.cost, 0);
+  const feast = k.market != null && v.markets[k.market]?.feast >= 0.05;
   const now = k.starving
     ? 'Starving'
     : k.market != null
-      ? `Walks to festival ${k.market}`
+      ? `Walks to ${feast ? 'the feast at ' : ''}festival ${k.market}`
       : 'No festival in reach';
   const farmer = k.fields >= rules.field.farmer - 1e-9;
   const herder = !!k.herd && k.herds >= rules.herd.herder - 1e-9;
@@ -60,6 +61,10 @@ export function clanShape(ctx, k) {
       tip: `Days a turn on fields, and the grain they yielded${each.length ? `: ${each.join('; ')}` : ''}`,
     });
   }
+  if (k.brew) {
+    const { beer, grain, days } = k.brew;
+    numbers.push({ label: 'Brews', value: `${f1(beer)} beer from ${f1(grain)} grain · ${f1(days)} days`, tip: 'Beer it brewed last turn, from grain past what it eats in full, and the days that took from its other work' });
+  }
   if (k.herd) {
     const { animals, carries, took, festival } = k.herd;
     const borne = festival ? ` · its animals carry ${f1(festival[0])} of the ${f1(festival[1])} food it takes to its festival` : '';
@@ -83,7 +88,12 @@ export function clanShape(ctx, k) {
   // Its larder: the store without its breeding stock, which the Herd row counts.
   const larder = (k.store ?? []).map((x, g) => (k.herd && ctx.goods[g] === 'animals' ? 0 : x));
   const held = heldGoods(ctx, larder);
-  if (held.length) numbers.push({ label: 'Store', value: `${f2(foodOf(ctx, larder))} food`, tip: `What the clan holds: ${held.join(', ')}` });
+  if (held.length) {
+    const beer = ctx.goods.indexOf('beer');
+    const food = heldGoods(ctx, larder.map((x, g) => (g === beer ? 0 : x)));
+    const apart = larder[beer] > 0.005 ? `; and beer ${f2(larder[beer])}, which isn’t food` : '';
+    numbers.push({ label: 'Store', value: `${f2(foodOf(ctx, larder))} food`, tip: `What the clan holds: ${food.join(', ') || 'no food'}${apart}` });
+  }
   numbers.push(...wareRows(ctx, larder, false, 'its store'));
   if (k.market != null) numbers.push({ label: 'Route', value: `${f2(cost)} days a turn`, tip: `Days a turn to walk to festival ${k.market}` });
   numbers.push({ label: 'Leanings', value: leans.length ? leans.join(', ') : 'none', tip: `Shares of the joining line (${rules.join}) for each civ` });

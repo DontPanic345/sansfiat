@@ -30,6 +30,7 @@ export function legendHtml(country) {
     [sw('background:#f2dca4;border:0;height:3px;margin:5px 0'), 'trail'],
     [sw('background:#ffd400;width:9px;height:9px;margin:2px 4px;border-color:#3a2c00'), 'tamed grain (a yellow square on the tile)'],
     [sw('background:transparent;border:2px solid #fff;border-radius:50%;width:12px;height:12px;margin:1px 3px'), 'market'],
+    [sw('background:#e08a2c;border:2px solid #1d0f05;border-top:4px solid #fffbea;border-radius:3px 3px 6px 6px;width:10px;height:12px;margin:1px 4px'), 'feast: a jar at its market, larger when fuller'],
     [sw('background:transparent;border:3px solid #ffc800;border-radius:50%;width:14px;height:14px;margin:0 2px'), 'centre'],
     [sw('background:hsl(120,70%,55%);clip-path:polygon(50% 0,100% 100%,0 100%);width:12px;height:12px;margin:1px 3px'), 'clan that gathers (a tent, its cloth in its civ\'s colour)'],
     [sw('background:linear-gradient(#2a1a0a,#2a1a0a) 50% 100%/4px 4px no-repeat,hsl(120,70%,55%);clip-path:polygon(50% 0,100% 100%,0 100%);width:12px;height:12px;margin:1px 3px'), 'settled clan (a hearth: a tent by its fire)'],

@@ -133,7 +133,7 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     let reaches = engine::gifts::reach_words(w, me);
     out += &format!(
         "keep {:.1} in force ({set}); gift {:.1} a turn, the most {:.0}, {reaches}: gave {:.1}, left {:.1}; last turn \
-         posted {:.1}; since founding gave {:.1}, clans joined {}; ",
+         posted {:.1}; since founding gave {:.1}, clans joined {}; {}; ",
         civs::keep(w, me),
         c.gift,
         CIV.store_cap,
@@ -141,7 +141,8 @@ pub(crate) fn text(w: &World, since: usize) -> String {
         (c.gift - c.given).max(0.0),
         c.posted,
         c.gifted,
-        c.joined
+        c.joined,
+        crate::view_goods::feast_words(w, me)
     );
 
     out +=
@@ -179,7 +180,7 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     for k in clans.iter().take(CLANS_NAMED) {
         let home = if claim::tile_civ(w, k.home) == Some(me) { "on your land" } else { "off your land" };
         out += &format!(
-            "  clan {} at {}: {:.1} people, {}, fed {:.2}{}{}, {home}, {}\n",
+            "  clan {} at {}: {:.1} people, {}, fed {:.2}{}{}{}, {home}, {}\n",
             k.id,
             tile(w, k.home),
             k.people,
@@ -187,6 +188,7 @@ pub(crate) fn text(w: &World, since: usize) -> String {
             k.fed_ratio,
             fields_text(w, k),
             herd_text(k),
+            crate::view_goods::brew_text(k),
             levy_text(w, k)
         );
     }
@@ -220,11 +222,12 @@ pub(crate) fn text(w: &World, since: usize) -> String {
             None => "trades at no market, so your gift doesn't reach it".to_string(),
         };
         out += &format!(
-            "  clan {id} at {}, {:.1} people{}{}: {}; {trades}\n",
+            "  clan {id} at {}, {:.1} people{}{}{}: {}; {trades}\n",
             tile(w, k.home),
             k.people,
             fields_text(w, k),
             herd_text(k),
+            crate::view_goods::brew_text(k),
             legs.join(", ")
         );
     }

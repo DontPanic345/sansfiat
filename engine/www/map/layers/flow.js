@@ -3,14 +3,14 @@
 // with no good picked.
 export const name = 'flow';
 
-const COLOUR = { salt: '#f4f7fa', obsidian: '#0a0a0c' };
+const COLOUR = { salt: '#f4f7fa', obsidian: '#0a0a0c', beer: '#f2b01e' };
 
 export function draw(ctx, model, view) {
   const flow = view.flow;
   if (!flow || !flow.chains.length) return;
   const px = 1 / view.k;
   const colour = COLOUR[flow.good] ?? '#ffffff';
-  // Obsidian is nearly black: its chain is edged light; salt's is edged dark.
+  // Obsidian is nearly black: its chain is edged light; the others' are edged dark.
   const edge = flow.good === 'obsidian' ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.8)';
   const path = (tiles) => {
     ctx.beginPath();
