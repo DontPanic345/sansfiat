@@ -18,3 +18,14 @@
 - Already so on main: a world read back from its JSON drifts unless floats parse exactly. `core`'s tests use
   `serde_json`'s `float_roundtrip`; the game loads by replaying, so it isn't affected.
 - `judge_goods` counts only dug goods (salt, obsidian), so beer is not in its rows. build-4's beer group is its own.
+
+## build-2 → later steps
+- Page proof is `page.md`; `www/play/feast.mjs` stages it. A staged clan can be `settled` (`ClanSpec.settled`).
+- The page's "days" are the engine's labour units, as its Route and Fields rows are: a beer reads 0.67 days (`0.5 * DAY`)
+  and a full feast +20 days (`15 * DAY`).
+- The Feast row's "n clans drank" counts who goes to the market at the turn's end, so it can differ from the feed's
+  count by a clan that split or came since.
+- build-3: in Gold's small 9 no starving clan holds beer (the sketch's 425 does); watched, clans 477, 503, 517 do.
+  With the beer gift at 0, Gold falls at +22 to Red with no army raised.
+- build-3: the jar (`map/layers/feasts.js`) sits over the capital's centre ring at whole-map zoom; it reads, and is
+  large beside the clans there.

@@ -25,7 +25,7 @@ const row = async (page, label) => (await page.panel())?.numbers.find((n) => n.l
 const food = (mark, amount) => [0, 1, 2, 3, 4].map((good) => ({ at: { mark }, good, amount }));
 const STAGE = {
   map: grid(7, (q, r) => (q === 3 || Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) === 7 ? '~' : '.')),
-  marks: marks(7, { A: [-4, 0], w: [-4, 2], u: [0, 0], B: [5, 0] }),
+  marks: marks(7, { A: [-4, 0], w: [-4, 2], u: [0, 0], B: [5, 0], s: [0, -5] }),
   civs: [{ mark: 'A' }, { mark: 'B' }],
   people: 8,
   lead: 0,
@@ -95,6 +95,22 @@ try {
   const p = await page.panel();
   need(p.doing.toLowerCase().includes(`walks to the feast at festival ${market}`), `its panel says it walks there (${p.doing})`);
   need(p.reasons.some((r) => /went to the feast/.test(r)), `and its reasons name the feast (${p.reasons.join(' | ')})`);
+  await page.eval(`document.querySelector('#feed li[data-kind="feastHeld"] button').click()`);
+  need((await page.data()).selected === `festival:${market}`, 'a click on the feast in the feed selects its market');
+
+  await page.select(cap, 'civ');
+  await page.eval(`[...document.querySelectorAll('.num')].find((n) => n.firstElementChild?.textContent.trim() === 'Beer').click()`);
+  need((await page.data()).good === `${cap}:beer`, 'a click on the Beer row picks beer');
+  need((await page.eval('game.map.flow?.chains.length ?? 0')) > 0, 'and the map draws where it was brewed');
+
+  // A settlement feasts on its own beer: the same stage with one, and a brewer's store to fill it by levy.
+  await stage(page, { ...STAGE, settlements: [{ civ: 0, at: { mark: 's' }, people: 8, food: 30 }], clans: [STAGE.clans[0]] });
+  const s = await page.eval('game.view().settlements[0].tile');
+  for (let i = 0; i < 8 && !(await page.data()).selected?.startsWith('settlement:'); i++) await page.click(s);
+  await page.button('End turn');
+  await page.button('End turn');
+  const own = await row(page, 'Feast');
+  need(/4\.0 beer a turn/.test(own?.value ?? ''), `a settlement has a Feast row (${own?.value})`);
   for (const e of page.errors()) need(false, `page error: ${e}`);
 } catch (e) {
   need(false, e.stack ?? String(e));

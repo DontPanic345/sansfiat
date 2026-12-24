@@ -11,7 +11,7 @@ export function draw(ctx, model, view) {
   for (const m of Object.values(model.v.markets)) {
     if (!(m.feast >= LEAST) || !view.onScreen(m.tile)) continue;
     // Half the jar's height: a share of a hex, and no smaller than shows zoomed out.
-    const s = Math.max(0.42, px * 10) * (0.8 + 0.5 * m.feast);
+    const s = Math.max(0.42, px * 12) * (0.8 + 0.5 * m.feast);
     jar(ctx, view.px[m.tile] + 0.8, view.py[m.tile] - 1.1, s, px);
   }
 }
