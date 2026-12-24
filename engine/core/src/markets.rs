@@ -58,6 +58,9 @@ pub struct Market {
     /// How full the cups at its feasts have been, 0 to 1, smoothed over turns (`beer.rs`).
     #[serde(default, skip_serializing_if = "crate::settling::is_none")]
     pub feast: f64,
+    /// The feast clans are used to here, 0 to 1 (`beer.rs`).
+    #[serde(default, skip_serializing_if = "crate::settling::is_none")]
+    pub usual: f64,
     /// The last turn a feast was held here.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feasted: Option<u32>,
@@ -78,10 +81,10 @@ pub fn reach(w: &World, tile: usize) -> BTreeMap<usize, f64> {
 
 /// What a clan wants from going to `m` besides trade, in labour: `MARKET.desire`, plus
 /// `company` for each clan that came last turn up to `company_cap`, plus `gather_bonus` with a
-/// surplus; and what its feast adds (`beer::draw`).
+/// surplus. What its feast adds is `beer::draw`.
 pub fn desire(m: &Market, surplus: bool) -> f64 {
     let company = MARKET.company * m.traders.min(MARKET.company_cap) as f64;
-    MARKET.desire + company + if surplus { MARKET.gather_bonus } else { 0.0 } + beer::draw(m)
+    MARKET.desire + company + if surplus { MARKET.gather_bonus } else { 0.0 }
 }
 
 /// What a clan brings to a festival: the share of its food, the people who walk it there (one for each
@@ -215,7 +218,7 @@ pub fn festival_costs(w: &World, s: &mut Scratch, home: usize) -> Vec<Festival> 
 
 /// What `clan` would make of going to each festival whose route from its home costs at most
 /// `MARKET.reach_walk`, in id order: the festival's id, its worth (what its `load` there gains × harvest_labour +
-/// desire − route cost) and the route's cost, the walk times the load's walkers.
+/// desire + its feast's draw − route cost) and the route's cost, the walk times the load's walkers.
 pub fn worths(w: &World, clan: &Clan) -> Vec<(u32, f64, f64)> {
     let festivals = festival_costs(w, &mut Scratch::new(w), clan.home);
     worths_from(w, clan, &festivals)
@@ -235,7 +238,7 @@ fn worths_from(w: &World, clan: &Clan, festivals: &[Festival]) -> Vec<(u32, f64,
             let load = load_to(w, clan, m.id, f.cost);
             let cost = walk_cost(f.cost, 1.0) * load.walkers;
             let pull = if Some(m.id) == capital || of_settlement(m.id) { CIV.pull } else { 0.0 };
-            (m.id, load.gain * CLAN.harvest_labour + desire(m, surplus) + pull - cost, cost)
+            (m.id, load.gain * CLAN.harvest_labour + desire(m, surplus) + beer::draw(m, cost) + pull - cost, cost)
         })
         .collect()
 }
@@ -313,7 +316,8 @@ pub fn go(w: &mut World) {
                     None => "stopped going to a festival: none is worth the walk".to_string(),
                 },
             };
-            w.note(id, text);
+            let short = was.and_then(|m| w.markets.get(&m)).is_some_and(|m| beer::draw(m, 0.0) < 0.0);
+            w.note(id, if short { format!("{text}; the beer ran short at its old one") } else { text });
         }
     }
 }
@@ -658,6 +662,7 @@ pub fn raise(w: &mut World, tile: usize) -> u32 {
         ware: [0.0; N],
         cleared: Vec::new(),
         feast: 0.0,
+        usual: 0.0,
         feasted: None,
     };
     w.markets.insert(id, m);

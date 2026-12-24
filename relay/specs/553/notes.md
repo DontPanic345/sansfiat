@@ -29,3 +29,12 @@
   With the beer gift at 0, Gold falls at +22 to Red with no army raised.
 - build-3: the jar (`map/layers/feasts.js`) sits over the capital's centre ring at whole-map zoom; it reads, and is
   large beside the clans there.
+
+## build-3 → later steps
+- Readings and the reasons are in `canvas.md`; compare build-4's rows with its bold row, not `stages.md`'s.
+- `beer::draw(m, cost)` is no longer in `markets::desire`: it fades with the route's cost. `Market.usual` is what clans are used to. The view has `feast_days` on a
+  festival and `days` on a civ's `feasts`, both below 0 when the beer runs short.
+- Starving is +0.41 on the retro seven, near the half-point bound: the 24 held-out maps could go over it. If they do, `far` is the number to lower (16 reads +0.07
+  there, with fewer clans).
+- Doubling the beer gift adds little, as most stores run out. More beer would have to come from brewing (`BREW.hold`), which isn't tuned here.
+- `live.mjs stepper Raise 4 go` raises nobody and says nothing in the lines I read; `button "Raise…"` then `press 'button[data-role="go"]'` works.

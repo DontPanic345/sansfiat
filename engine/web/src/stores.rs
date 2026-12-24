@@ -29,7 +29,7 @@ fn given(w: &World, civ: u32, tile: usize) -> f64 {
 }
 
 /// A civ's `feasts`, one per market it gives at: `[{market, tile, given (beer last turn), clans (who go
-/// there, all of whom drink), feast (0 to 1)}]`.
+/// there, all of whom drink), feast (0 to 1), days (what it adds to the market's worth beside it)}]`.
 fn feasts(w: &World, civ: u32) -> Value {
     let at = markets::by_market(w);
     gifts::gift_places(w, civ)
@@ -41,13 +41,15 @@ fn feasts(w: &World, civ: u32) -> Value {
                 "given": given(w, civ, p.tile),
                 "clans": at.get(&p.market).map_or(0, Vec::len),
                 "feast": w.markets.get(&p.market).map_or(0.0, |m| m.feast),
+                "days": w.markets.get(&p.market).map_or(0.0, |m| beer::draw(m, 0.0)),
             })
         })
         .collect::<Vec<_>>()
         .into()
 }
 
-/// Each festival with the clans that go to it, its `feast` (0 to 1), `feast_by` (the civ that gives there,
+/// Each festival with the clans that go to it, its `feast` (0 to 1), `feast_days` (what it adds to the
+/// festival's worth beside it, below 0 when the beer runs short), `feast_by` (the civ that gives there,
 /// else null) and `feast_given` (the beer that civ's store gave last turn).
 pub(crate) fn markets(w: &World) -> BTreeMap<u32, Value> {
     let by_market = markets::by_market(w);
@@ -56,6 +58,7 @@ pub(crate) fn markets(w: &World) -> BTreeMap<u32, Value> {
         row["clans"] = by_market.get(&m.id).cloned().unwrap_or_default().into();
         let host = beer::host(w, m.id);
         row["feast"] = m.feast.into();
+        row["feast_days"] = beer::draw(m, 0.0).into();
         row["feast_by"] = host.map(|h| h.0).into();
         row["feast_given"] = host.map_or(0.0, |(civ, tile)| given(w, civ, tile)).into();
         row
@@ -78,7 +81,7 @@ pub(crate) fn beer_rules() -> Value {
         "cap": FEAST.cap,
         "each": FEAST.each,
         "worth": FEAST.worth,
-        "draw": FEAST.draw,
+        "far": FEAST.far,
         "least": FEAST.least,
         "spoil": spoil(BEER),
         "food_spoil": spoil(engine::data::GRAIN),

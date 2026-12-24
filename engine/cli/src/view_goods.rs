@@ -1,6 +1,7 @@
 //! The text view's goods: a store's wares as chains (where each lot was dug and the markets it changed hands at),
 //! a unit's pack wares, a civ's feasts and a clan's brewing.
 
+use engine::beer;
 use engine::data::{BEER, BREW, FEAST, GOOD, N};
 use engine::lots::Lots;
 use engine::market::{total, Basket};
@@ -90,8 +91,12 @@ pub(crate) fn feast_words(w: &World, civ: u32) -> String {
             (given >= FEAST.least).then(|| format!("{given:.1} at {} to {clans} clan(s)", w.at(p.tile)))
         })
         .collect();
+    let missed = gifts::gift_places(w, civ)
+        .iter()
+        .any(|p| at.contains_key(&p.market) && w.markets.get(&p.market).is_some_and(|m| beer::draw(m, 0.0) < 0.0));
+    let missed = if missed { "; its clans miss the beer and may leave" } else { "" };
     let feasts = if feasts.is_empty() { "none".to_string() } else { feasts.join(", ") };
-    format!("beer gift {:.1} a turn, held {:.1}, feasts last turn: {feasts}", c.beer, c.store[BEER].max(0.0))
+    format!("beer gift {:.1} a turn, held {:.1}, feasts last turn: {feasts}{missed}", c.beer, c.store[BEER].max(0.0))
 }
 
 /// What a clan brewed last turn, for its line: `, brews 2.9 beer from 2.9 grain`, or nothing.

@@ -50,6 +50,7 @@ const NAMES = [
   'gift-at-a-settlement',
   'beer-is-not-eaten',
   'feast-draws-a-clan',
+  'a-dry-feast-loses-its-clan',
 ];
 const TEST = 'ring-starves-an-army';
 // The ring's surrender hold: by turn 9.

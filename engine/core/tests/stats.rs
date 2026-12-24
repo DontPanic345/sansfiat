@@ -48,6 +48,7 @@ fn centre_report_compares_with_the_mean_over_land() {
             ware: [0.0; engine::N],
             cleared: vec![],
             feast: 0.0,
+            usual: 0.0,
             feasted: None,
         },
     );

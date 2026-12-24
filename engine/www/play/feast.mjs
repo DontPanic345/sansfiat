@@ -1,6 +1,6 @@
 // Beer and the feast on the page: a settled clan brews and its panel says so; with `Beer −1` pressed to 0 no
 // feast is named and the clan stays away; with `Beer +1` the feed names the feast, the civ's Feast row says who
-// drank, the map marks the festival, its panel has a Feast row, and the clan that comes says it walks there.
+// drank (and, with the beer stopped again, that its clans miss it), the map marks the festival, its panel has a Feast row, and the clan that comes says it walks there.
 // Exits non-zero when any of these is missing.   node www/play/feast.mjs [--out DIR]
 import { mkdirSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -102,6 +102,16 @@ try {
   await page.eval(`[...document.querySelectorAll('.num')].find((n) => n.firstElementChild?.textContent.trim() === 'Beer').click()`);
   need((await page.data()).good === `${cap}:beer`, 'a click on the Beer row picks beer');
   need((await page.eval('game.map.flow?.chains.length ?? 0')) > 0, 'and the map draws where it was brewed');
+
+  // Stop the beer and its clans miss it: the civ's row and the festival's say so.
+  await page.select(cap, 'civ');
+  for (let i = 0; i < 4; i++) await page.button('Beer −1');
+  for (let i = 0; i < 4; i++) await page.button('End turn');
+  const dry = await row(page, 'Feast');
+  need(/its clans miss the beer and may leave/.test(dry?.value ?? ''), `a feast stopped is missed (${dry?.value})`);
+  await page.select(tile, 'festival');
+  const missed = await row(page, 'Feast');
+  need(/−\d+\.\d days: less than its clans are used to/.test(missed?.value ?? ''), `and the festival's row says what that takes off (${missed?.value})`);
 
   // A settlement feasts on its own beer: the same stage with one, and a brewer's store to fill it by levy.
   await stage(page, { ...STAGE, settlements: [{ civ: 0, at: { mark: 's' }, people: 8, food: 30 }], clans: [STAGE.clans[0]] });

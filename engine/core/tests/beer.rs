@@ -11,7 +11,7 @@ use engine::market::take;
 use engine::markets::worths;
 use engine::reap::{self, Split};
 use engine::stage::Stage;
-use engine::{clans, fields, markets, stats, Config, World};
+use engine::{beer, clans, fields, markets, stats, Config, World};
 
 /// A led civ on bare plains whose own clan, on its capital, farms a tame floodplain there, has settled and
 /// holds `grain`. Returns the world, the civ and the clan.
@@ -182,10 +182,40 @@ fn a_feast_adds_its_draw_to_a_festivals_worth() {
     let market = w.civs[&civ].market;
     let worth = |w: &World| worths(w, &w.clans[&id]).iter().find(|x| x.0 == market).unwrap().1;
     let plain = worth(&w);
-    w.markets.get_mut(&market).unwrap().feast = 1.0;
-    assert!((worth(&w) - plain - FEAST.draw).abs() < 1e-9);
-    w.markets.get_mut(&market).unwrap().feast = 0.0;
-    assert_eq!(worth(&w), plain);
+    let mut with = |feast: f64, usual: f64| {
+        let m = w.markets.get_mut(&market).unwrap();
+        (m.feast, m.usual) = (feast, usual);
+        (worth(&w), w.markets[&market].clone())
+    };
+    // The clan lives beside the market, so it walks nothing.
+    assert!((with(1.0, 1.0).0 - plain - FEAST.draw).abs() < 1e-9);
+    assert_eq!(with(0.0, 0.0).0, plain);
+    // Short of what clans are used to, it is worth less than a market that never held one.
+    assert!((with(0.0, 0.5).0 - plain + 0.5 * FEAST.miss * FEAST.draw).abs() < 1e-9);
+    // It fades with the walk, to nothing.
+    let m = with(1.0, 1.0).1;
+    assert!((beer::draw(&m, FEAST.far / 2.0) - FEAST.draw / 2.0).abs() < 1e-9);
+    assert_eq!(beer::draw(&m, FEAST.far * 1.5), 0.0);
+}
+
+#[test]
+fn clans_get_used_to_a_feast_at_once_and_forget_it_slowly() {
+    let (mut w, civ, _) = stranger(FEAST.cap);
+    let market = w.civs[&civ].market;
+    w.civs.get_mut(&civ).unwrap().beer = FEAST.cap;
+    for _ in 0..3 {
+        w.civs.get_mut(&civ).unwrap().actor.store[BEER] = FEAST.cap;
+        markets::trade(&mut w);
+        assert!(beer::draw(&w.markets[&market], 0.0) > 0.0);
+    }
+    w.civs.get_mut(&civ).unwrap().beer = 0.0;
+    let mut draws = Vec::new();
+    for _ in 0..80 {
+        markets::trade(&mut w);
+        draws.push(beer::draw(&w.markets[&market], 0.0));
+    }
+    assert!(draws[..3].iter().any(|&d| d < 0.0), "a few turns after the last cup it is missed: {draws:?}");
+    assert!(draws[79] > draws[9] && draws[79] > -0.05 * FEAST.draw, "and then forgotten: {draws:?}");
 }
 
 #[test]

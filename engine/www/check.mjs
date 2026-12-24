@@ -295,13 +295,13 @@ for (const k of Object.values(v.clans)) {
     assert.ok(x > 0 && Number.isFinite(x), 'a leaning is a positive number');
   }
 }
-assert.ok(RULES.beer.cap > 0 && RULES.beer.draw > 0 && RULES.beer.spoil > RULES.beer.food_spoil, 'the beer rows quote their numbers');
+assert.ok(RULES.beer.cap > 0 && RULES.beer.far > 0 && RULES.beer.spoil > RULES.beer.food_spoil, 'the beer rows quote their numbers');
 for (const c of civs) {
   assert.equal(c.beer, 4, 'a civ starts giving 4 beer a turn');
   for (const f of c.feasts) assert.ok(f.market != null && f.given >= 0 && f.clans >= 0 && f.feast >= 0 && f.feast <= 1, 'a feast row');
 }
 for (const k of Object.values(v.clans)) assert.ok(k.brew === null || (k.brew.beer > 0 && k.brew.grain > 0 && k.brew.days > 0), 'a clan brews some or none');
-for (const m of Object.values(v.markets)) assert.ok(m.feast >= 0 && m.feast <= 1 && m.feast_given >= 0, 'a festival carries its feast');
+for (const m of Object.values(v.markets)) assert.ok(m.feast >= 0 && m.feast <= 1 && m.feast_given >= 0 && Number.isFinite(m.feast_days), 'a festival carries its feast');
 assert.notEqual(sim.check('{"type":"setFeast","beer":3}'), '', 'no beer before a civ is led');
 assert.notEqual(sim.check('{"type":"setGift","food":3}'), '', 'no gift before a civ is led');
 assert.notEqual(sim.check('{"type":"setKeep","food":5}'), '', 'no keep before a civ is led');
@@ -500,7 +500,7 @@ for (const e of JSON.parse(sim.events(0))) assert.ok(e.text.length > 0 && KINDS.
 
 // A save carries its version, and one without it is refused with a reason that names the version.
 const save = JSON.parse(sim.save());
-assert.equal(save.version, 46, 'a save carries its version');
+assert.equal(save.version, 47, 'a save carries its version');
 assert.doesNotThrow(() => Sim.load(JSON.stringify(save)), 'a save of this build loads');
 const { version, ...unversioned } = save;
 assert.throws(() => Sim.load(JSON.stringify(unversioned)), /version/, 'a save without a version fails, naming it');
@@ -541,7 +541,7 @@ await import('./check-stage.mjs');
 // The stage door: a test built from its file and stepped to the end passes; a copy whose surrender hold
 // with its surrender hold by turn 8 fails there, at turn 8, with the hold's words (the verdict is core's).
 const TESTS = JSON.parse(Sim.tests());
-assert.deepEqual(TESTS.map((t) => t.name), ['scout-crosses-a-pass', 'scout-slips-a-fresh-zone', 'ring-starves-an-army', 'zones-meet-and-skirmish', 'zone-blocks-a-march', 'entrenched-camp-holds', 'ringed-army-breaks-out', 'siege-and-fall', 'army-takes-and-cuts-a-claim', 'settlement-founded-and-fed', 'line-finds-another-store', 'army-wins-a-clan', 'nobody-wins-a-shared-home', 'herd-grows-to-its-grass', 'herder-holds-wide-land', 'animals-widen-a-line', 'horsemen-outmarch-walkers', 'gift-at-a-settlement', 'beer-is-not-eaten', 'feast-draws-a-clan'], 'the list in order');
+assert.deepEqual(TESTS.map((t) => t.name), ['scout-crosses-a-pass', 'scout-slips-a-fresh-zone', 'ring-starves-an-army', 'zones-meet-and-skirmish', 'zone-blocks-a-march', 'entrenched-camp-holds', 'ringed-army-breaks-out', 'siege-and-fall', 'army-takes-and-cuts-a-claim', 'settlement-founded-and-fed', 'line-finds-another-store', 'army-wins-a-clan', 'nobody-wins-a-shared-home', 'herd-grows-to-its-grass', 'herder-holds-wide-land', 'animals-widen-a-line', 'horsemen-outmarch-walkers', 'gift-at-a-settlement', 'beer-is-not-eaten', 'feast-draws-a-clan', 'a-dry-feast-loses-its-clan'], 'the list in order');
 const playTest = (json) => {
   const t = Sim.stage_test(json);
   assert.equal(t.staged(), true, 'a test is a staged game');

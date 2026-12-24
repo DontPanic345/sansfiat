@@ -32,16 +32,17 @@ export function festivalShape(ctx, m) {
   };
 }
 
-/** A festival's Feast row, while its feast lasts: whose, the beer, how full the cups, and what it adds to the
- *  walk. */
+/** A festival's Feast row, while its feast lasts or is missed: whose, the beer, how full the cups, and what it
+ *  adds to the festival's worth or takes from it. */
 function festivalFeast(ctx, m) {
-  if (!(m.feast >= 0.005)) return [];
+  const days = m.feast_days;
+  if (!(m.feast >= 0.005 || days <= -0.05)) return [];
   const who = m.feast_by != null ? civName(ctx, m.feast_by) : 'No civ now';
   const beer = m.feast_given >= ctx.rules.beer.least ? `${f1(m.feast_given)} beer` : 'no beer last turn';
   return [{
     label: 'Feast',
-    value: `${who} · ${beer} · cups ${Math.round(100 * m.feast)}% full · +${f1(ctx.rules.beer.draw * m.feast)} days`,
-    tip: 'How full the cups have been over the last turns, and the days that adds to what this festival is worth to a clan choosing its walk',
+    value: `${who} · ${beer} · cups ${Math.round(100 * m.feast)}% full · ${days < 0 ? `−${f1(-days)} days: less than its clans are used to` : `+${f1(days)} days`}`,
+    tip: `How full the cups have been over the last turns, and the days that adds to what this festival is worth to a clan beside it. It adds less the longer the walk, and nothing at ${f1(ctx.rules.beer.far)} days there and back. Clans get used to a feast: one that runs short takes days off instead`,
   }];
 }
 

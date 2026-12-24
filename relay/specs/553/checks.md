@@ -31,6 +31,7 @@ On the page, a civ gives beer at a market, the feed names the feast, and clans w
 - **Step:** build-1, shown by build-2, weighed by build-3.
 - **Page:** leave the beer gift at its default. By about +2 the feed names Gold's feast at its capital. Select festival 346 each turn to +9: its Feast row and its list of clans going. Screenshot the festival routes at +1 and +9. Select one that came: it walks to festival 346, and its reasons name the feast. Then the page's control to +9.
 - **Support:** the stage test `feast-draws-a-clan`; `watch.rs`; `www/play/feast.mjs`, which presses `Beer +1` and `Beer −1` and sees the feast start and stop.
+- **build-3:** the same reads 20 at +9 and 21 at +12; stop the gift and it falls from 23 to 15 in ten turns.
 - **Met:** by +12 at least five more clans walk to 346 than in the control (sketch: 17 against 1), and those that came name the feast. build-3 may slow the arrival, not undo it. Not met: they come without the feast too, or the feed is silent.
 
 ## AC3
@@ -75,7 +76,7 @@ Clans weigh a market with a feast as a festival worth the walk.
 
 - **Step:** build-1, weighed by build-3.
 - **Page:** as AC2: a clan that came to 346 says in its reasons what the festival was worth to it, with the feast in it.
-- **Support:** `core/tests/beer.rs`: `markets::worths` of a festival rises by the draw with a full feast and by nothing with none. `feast-draws-a-clan`: a clan that walks to no festival, or a nearer one, walks to the feast.
+- **Support:** `core/tests/beer.rs`: `markets::worths` of a festival rises by the draw with a full feast (to a clan beside it, less with the walk), by nothing with none, and falls when the feast is short of what clans are used to. `a-dry-feast-loses-its-clan`. `feast-draws-a-clan`: a clan that walks to no festival, or a nearer one, walks to the feast.
 - **Met:** the feast is a term in the worth every clan weighs. Not met: clans are sent, or only the civ's own are drawn.
 
 ## D5

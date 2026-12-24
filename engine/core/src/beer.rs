@@ -1,8 +1,8 @@
 //! Beer and the feast. A settled clan with fields brews beer from the grain it can spare (`plan` its days
 //! before the harvest, `brew` the beer after it). A civ gives beer at its markets from the store there
 //! (`feast`), everyone there drinks, and the clans that aren't its own lean to it. A market's feast
-//! (`Market.feast`, 0 to 1) draws clans to it (`draw`) and homes near it (`home_pull`). With `Config.beer`
-//! off nobody brews and no civ gives beer.
+//! (`Market.feast`, 0 to 1) draws clans to it, and one that runs short drives them off (`draw`); it draws
+//! homes near it (`home_pull`). With `Config.beer` off nobody brews and no civ gives beer.
 
 use crate::civs;
 use crate::clans::{nutrition, Clan};
@@ -71,9 +71,11 @@ pub fn host(w: &World, mid: u32) -> Option<(u32, usize)> {
 
 /// The feast at market `mid` among the clans `ids`, as it clears: the civ's store there gives up to
 /// `Civ.beer`, everyone there drinks by their people, the clans that aren't the civ's lean to it, and the
-/// market's feast moves toward how full the cups were.
+/// market's feast moves toward how full the cups were. What clans are used to there follows it up at once and
+/// down slowly.
 pub(crate) fn feast(w: &mut World, mid: u32, ids: &[u32]) {
     let m = w.markets.get_mut(&mid).expect("a market that clears");
+    m.usual = m.feast.max(m.usual * FEAST.habit);
     m.feast *= FEAST.memory;
     if !w.phase.playing() || !w.config.beer {
         return;
@@ -115,9 +117,12 @@ pub(crate) fn words(civ: &str, at: &str, clans: f64) -> String {
     format!("{civ} holds a feast at {at}: {clans:.0} {drink} its beer")
 }
 
-/// What `m`'s feast adds to its worth as a festival, in days.
-pub fn draw(m: &Market) -> f64 {
-    FEAST.draw * m.feast
+/// What `m`'s feast adds to its worth as a festival, in days, to a clan whose route there and back costs
+/// `cost`: less the longer the walk, nothing from `FEAST.far`. A feast short of what clans are used to there
+/// (`Market.usual`) is worth less by what is missing, and takes from the festival's worth when most of it is.
+pub fn draw(m: &Market, cost: f64) -> f64 {
+    let missing = (m.usual - m.feast).max(0.0);
+    FEAST.draw * (m.feast - FEAST.miss * missing) * (1.0 - cost / FEAST.far).max(0.0)
 }
 
 /// What `c`'s festival's feast is worth to a home on `home`, in food a person: most at the market's door

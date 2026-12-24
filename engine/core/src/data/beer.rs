@@ -17,7 +17,7 @@ pub const BREW: BrewRules = BrewRules {
     days: 0.5 * DAY,
     grain: 1.0,
     hold: 0.5,
-    note: "Tried on the seven retro maps and twelve others (relay/specs/553/probe.md). A clan stops at what it holds \
+    note: "Tried on the seven retro maps and twelve others (relay/specs/553/probe.md): what is brewed is not what limits a feast. A clan stops at what it holds \
            long before brewing takes much of its days: about 7% of them.",
 };
 
@@ -32,8 +32,14 @@ pub struct FeastRules {
     pub worth: f64,
     /// How much of last turn's feast is kept.
     pub memory: f64,
-    /// Days a full feast adds to a festival's worth.
+    /// Days a full feast adds to its festival's worth, to a clan that lives beside it.
     pub draw: f64,
+    /// Days of walk to the festival and back at which a feast adds nothing.
+    pub far: f64,
+    /// How much of what clans are used to at a market lasts a turn.
+    pub habit: f64,
+    /// What each share of a feast short of what clans are used to takes off it.
+    pub miss: f64,
     /// Food a person a turn a full feast is worth to a home on its tile.
     pub home: f64,
     /// Beer under which no feast is held.
@@ -49,12 +55,16 @@ pub const FEAST: FeastRules = FeastRules {
     cap: 20.0,
     each: 0.1,
     worth: 3.0,
-    memory: 0.8,
-    draw: 15.0 * DAY,
+    memory: 0.65,
+    draw: 35.0 * DAY,
+    far: 18.0 * DAY,
+    habit: 0.95,
+    miss: 1.0,
     home: 1.0,
     least: 0.05,
     quiet: 10,
-    note:
-        "Tried on the seven retro maps and twelve others (relay/specs/553/probe.md). The draw, 15 days, brings clans \
-           to a civ's markets; the home pull is what makes a capital a town.",
+    note: "Tried on the seven retro maps and twelve others (relay/specs/553/canvas.md). The draw brings clans to a \
+           civ's markets and the home pull makes a capital a town. The draw fades with the walk because clans that \
+           walk eight days or more to a feast starve. Missing beer counts because without it a host that stops giving \
+           keeps its clans; at 2 it loses nearly all of them. A faster memory brings a dozen clans in one turn.",
 };
