@@ -1,0 +1,45 @@
+[
+  {
+    "id": "build-1",
+    "title": "One row type for the clearing in its own file, the trading job, the cut, the control flag, two stage tests",
+    "part": "clay",
+    "model": "opus",
+    "effort": "low",
+    "points": 10,
+    "why": "Open 2, New 3, Miss 3, Reach 2. The sketch settled the rule and shows AC3 can hold, but not the state, the cut, or how to do it within 5% of main's turn when the sketch takes 30%. Two areas in one session because the trader's two rows are what the row type is for; the first is committed alone, digest for digest. About 25 files and 1,300 lines, counting the moved clearing twice, the stage spec's fields, pins and engine/AGENTS.md."
+  },
+  {
+    "id": "build-2",
+    "title": "Routes, moving goods and cuts on the page and in the text view",
+    "part": "kiln",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 2: rows, words and the layer are fixed, but whether moving marks read on the map is judged by eye. New 1, Miss 1, Reach 2. The clock is new to the map and could slow panning, so the brief bounds it and pan.mjs checks it. About 16 files and 650 lines, counting trade.mjs, check.mjs and the legend."
+  },
+  {
+    "id": "build-3",
+    "title": "What a route is worth: tuned on real maps",
+    "part": "glaze",
+    "model": "opus",
+    "effort": "low",
+    "points": 10,
+    "why": "Open 4, New 1, Miss 3, Reach 2. The starting numbers meet AC3's direction in the sketch; open are starving, routes dropped within ten turns, whether anyone lives by trade, and how it plays. After the page, so it watches there. The harness reads a setting in under a minute, so it holds no long run. About 8 files and 300 lines."
+  },
+  {
+    "id": "build-4",
+    "title": "The no-trade control in the sweep, and the readings",
+    "part": "kiln",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 3,
+    "why": "Open 0, New 1, Miss 1, Reach 1. Every measure is defined, sweep_beer.rs is the pattern and trade.rs gives counts to match. After the glaze, because it measures the finished numbers. One long run, waited on once, and three short ones. About 8 files and 400 lines."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "Reads trading.rs and the clearing cold against the Decided list, clans.md, actors.md and goods.md, does checks.md on small 2's page, reads judge.md against probe.md, plays a civ whose clans trade on a seed nobody ran, rewrites goods.md's Decided 4, and gives each owner line its verdict."
+  }
+]
