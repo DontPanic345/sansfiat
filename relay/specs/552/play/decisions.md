@@ -16,8 +16,9 @@ The first three rows are `probe.md`'s baselines. The next play adds a row.
 | small 61288, Gold | 16 | 0 | 7 | 0 | 51 | 4 | 22 | 1 | 3 | 4 | 1 | 0 | 0 | 0 | 8 |
 | medium 9, Red | 0 | 1 | 14 | 1 | 45 | 3 | 15 | 0 | 4 | 0 | 0 | 1 | 4 | 1 | 2 |
 
-**AC4 is met on both maps.** Small rises from 57.4 to 115.8 orders per 100 turns and from 4 to 8 levers; medium from 16.4 to
-91.0 and from 2 to 7 (its baseline is the M5 play on small 2, as the spec names it). Without claims small goes from 12.9 to 100.0.
+**Review: AC4 is partly met.** On small 61288, orders per hundred turns rise from 57.4 to 115.8 and repeated levers from four to eight.
+Without claims the rate rises from 12.9 to 100.0. Medium 9 has no earlier page play on that map. Small 2 as Red still lacks the game
+needed to compare the M5 and #338 rates of 16.4 and 101.0 and their two and three repeated levers.
 
 What the number is made of: marches and raises are 73 of small's 117 orders and 60 of medium's 91. The loop is one loop: raise, march
 to a free clan, win it, disband there or starve. Seven of medium's orders (four switches, two zone orders, one forage) are levers

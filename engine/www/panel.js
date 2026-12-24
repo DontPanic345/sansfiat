@@ -61,6 +61,7 @@ function most(hooks, option) {
 /** Draws `shape` into `slot`; a null shape empties it (and so hides it, by CSS). */
 export function render(slot, shape, hooks) {
   if (!shape || (stepping && stepping.key !== shape.key)) stepping = null;
+  const scroll = slot.dataset.key === shape?.key ? slot.querySelector('.panel-body')?.scrollTop ?? 0 : 0;
   slot.replaceChildren();
   slot.dataset.role = 'panel';
   slot.dataset.key = shape?.key ?? '';
@@ -76,7 +77,8 @@ export function render(slot, shape, hooks) {
   // Two columns at laptop and wide: what it is (doing, numbers, lists) and why (what next, reasons, hint, refusals).
   const info = TAG('div', { class: 'info' });
   const aside = TAG('div', { class: 'aside' });
-  slot.append(info, aside);
+  const body = TAG('div', { class: 'panel-body' }, info, aside);
+  slot.append(body);
   if (shape.doing) info.append(TAG('p', { class: 'doing', 'data-role': 'doing', text: shape.doing }));
   const numbers = (rows) =>
     TAG(
@@ -115,7 +117,10 @@ export function render(slot, shape, hooks) {
     );
   }
   if (shape.hint) aside.append(TAG('p', { class: 'dim hint', text: shape.hint }));
-  if (!shape.buttons?.length) return;
+  if (!shape.buttons?.length) {
+    body.scrollTop = scroll;
+    return;
+  }
 
   const refused = [];
   const row = TAG('div', { class: 'actions', role: 'toolbar', 'aria-label': 'Actions' });
@@ -136,6 +141,7 @@ export function render(slot, shape, hooks) {
   }
   slot.append(row);
   if (refused.length) aside.append(TAG('p', { class: 'dim refused', text: refused.join(' · ') }));
+  body.scrollTop = scroll;
 }
 
 /** A button's `data-` attributes: its role, its label's slug, its kind and the reason it is refused. */
