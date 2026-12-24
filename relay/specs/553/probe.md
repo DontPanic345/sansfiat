@@ -66,3 +66,29 @@ Capitals fallen, of 21 led civs: with two warriors 3 with no beer and 4 with it;
 
 Clan 318 brews 0.6 to 5.7 beer a turn. With no army, the feasting Gold falls between +12 and +20, and the one that keeps
 its beer between +20 and +30: raise warriors when playing it on.
+
+## Spec-review: 24 small maps nobody had run (seeds 40 to 63)
+
+| Setting | capT200 | capTurns | alive | atciv200 | share% | atcivAvg | caphomes | starve% | people | joined |
+|---|---|---|---|---|---|---|---|---|---|---|
+| no beer (main) | 9 | 7.5 | 55 | 835 | 25.4 | 775 | 68 | 4.77 | 18623 | 1165 |
+| **the start** | 13 | 12.4 | 57 | 1055 | 32.1 | 974 | 79 | 5.21 | 18031 | 1423 |
+| brewed, never given | 5 | 3.5 | 57 | 802 | 24.1 | 765 | 61 | 4.84 | 18107 | 1061 |
+
+The gain is real and is the feast's, not the brewing's. Starving rises by 0.44 points here, just inside build-3's half point.
+
+More settings on the seven retro maps (the start and the control read as in the first table):
+
+| Setting | capT200 | capTurns | alive | atciv200 | atcivAvg | starve% |
+|---|---|---|---|---|---|---|
+| gift 1 | 3 | 3.4 | 17 | 343 | 299 | 4.22 |
+| gift 8 | 6 | 5.1 | 17 | 399 | 353 | 4.74 |
+| brewing at most 0.09, 0.11 or all of its days | 5 | 5.5 | 16 | 365 | 311 | 4.43 |
+| at most 0.03 of its days | 7 | 7.1 | 19 | 442 | 362 | 4.98 |
+| hold 1 | 3 | 4.0 | 16 | 332 | 323 | 4.79 |
+
+- The cap on brewing days (0.1) never binds; `hold` does. The plan drops the cap.
+- Over six retro maps (all but large 8): beer traded at a market in 7 market-turns, so the levy is what fills a civ's cups; no army was ever
+  paid in beer. A map has 10 to 126 clan-turns of a starving clan that holds beer.
+- Small 9, led Gold, gift 0: clan 425 starves at +17 and +18 with no food, its beer going 0.92 to 0.64, which is spoiling alone.
+  Watched: clan 463 at +31 and +32, 445 at +46, 499 at +47.

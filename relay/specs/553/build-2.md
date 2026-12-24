@@ -30,7 +30,7 @@ existing lines. New code goes in `view_goods.rs`, since `view.rs` is near 500 li
 
 - **`www/play/feast.mjs`**, in `all.mjs`: a staged game with a brewer and a clan in reach of the capital. `Beer −1` to 0: no feast in the feed, and the clan stays away. `Beer +1`: the feed names the feast, the Feast row says who drank, the map has the mark, and the clan's panel says it walks there. Also the Brews row and the Beer row's tooltip.
 - `www/play/buttons.mjs` presses both buttons and checks the gift moved. `check.mjs` covers the rows' data.
-- **Small 9, leading Gold**, with `live.mjs`: do the Page lines of AC1, AC2 and D3 in `checks.md`, and record what you saw, with the turns, in `relay/specs/553/page.md`. Screenshots at laptop and phone go in `page/`: Gold's panel, clan 318's, the festival's, and the map at +1 and +9. Look at each. Run the default game and its control at once, in two `--dir`s.
+- **Small 9, leading Gold**, with `live.mjs`: do the Page lines of AC1, AC2 and D3 in `checks.md`, the hungry clan that keeps its beer among them, and record what you saw, with the turns, in `relay/specs/553/page.md`. Screenshots at laptop and phone go in `page/`: Gold's panel, clan 318's, the festival's, and the map at +1 and +9. Look at each. Run the default game and its control at once, in two `--dir`s.
 - `engine/check.sh` passes: background it and wait with one call. Update `engine/AGENTS.md` within its 8 KB.
 
 **Yours from `checks.md`**:

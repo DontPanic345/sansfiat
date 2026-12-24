@@ -2,15 +2,16 @@
 
 **Question.** Does a feast move clans to a civ's markets and turn capitals into towns? In a sketch on main, yes. On the seven
 retro maps clans at a civ's markets at +200 go from 285 to 365 and capital towns from 3 to 5; on twelve maps nothing was
-tuned on, from 450 to 524 and from 3 to 7. Starving stays at main's level (`probe.md`; the sketch is `probe.diff`).
+tuned on, from 450 to 524 and from 3 to 7. Starving stays at main's level (`probe.md`; the sketch is `probe.diff`). Spec-review ran it on 24 more small maps: 835 to 1055, and 9 to 13.
 
 ## What the piece delivers
 
 1. **Beer**, the ninth row of `GOOD`: weight 0.5, spoils 0.3 a turn against a food's 0.1, not eaten, `Use::Feast`.
-2. **Brewing**, a row in the jobs table (`Job::Brew`), for a settled clan with fields that isn't starving. It takes up to a tenth of
-   the clan's days, half a day a beer, and turns one grain into one beer. It uses only spare grain: past what the clan eats in full
+2. **Brewing**, a row in the jobs table (`Job::Brew`), for a settled clan with fields that isn't starving. It takes half a day
+   a beer and turns one grain into one beer, until the clan holds half a beer a person: at most about a fourteenth of its days. It uses only spare grain: past what the clan eats in full
    (`CLAN.diet_share`), and only as much as leaves it fed.
-3. **Beer reaches a civ** by the levy, as salt does, up to a cap a store, and at its capital's market, where the store buys it.
+3. **Beer reaches a civ** by the levy, as salt does, up to a cap a store. Its capital's market can buy it too, as it buys salt, but in the
+   sketch hardly ever does (7 market-turns over six maps): its own brewers fill its cups.
    No clan wants beer to keep, so a clan at no civ's market holds a little and it spoils.
 4. **The feast.** Each turn each of a civ's stores gives beer at its own market, up to `Civ.beer` (default 4). Every clan there
    drinks, by its people. A clan not the civ's leans to it as for a gift of `FEAST.worth` (3) food a beer.
@@ -58,4 +59,4 @@ No open idea belongs to this goal, so none is taken.
 ## What the review runs
 
 - `checks.md`, line by line, on the page at small 9.
-- `judge.md` (build-4) against `probe.md`. No second sweep unless the review changes a rule.
+- `judge.md` (build-4) against `probe.md`, the 24 maps nothing was tuned on among it. No second sweep unless the review changes a rule.

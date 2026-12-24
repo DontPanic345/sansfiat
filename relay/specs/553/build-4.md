@@ -21,12 +21,12 @@ Build first, then start the long one in the background and wait for it with one 
 
 Then, when it has ended, so they don't share its cores:
 
-- `beer.rs` with `off on`, and again with `SMALL=12`: 20 s each. Its header says how.
+- `beer.rs` with `off on`, again with `SMALL=12` (20 s each), and with `FROM=40 SMALL=24` (40 s), the maps no step tuned on. Its header says how.
 - `relay/specs/551/led.rs` with `w.config.beer` where it sets `pack`, `off on`: 30 s.
 
 Write `relay/specs/553/judge.md`:
 
-- each bound of AC3 in `checks.md`, its reading, and whether it holds: the seven maps, the twelve, and the 19 together;
+- each bound of AC3 in `checks.md`, its reading, and whether it holds: the seven maps, the twelve, the 19 together, and the 24;
 - the Goal's count: civs that held a feast, of 21, and their turns;
 - the per-map table beside the control, and the totals beside `probe.md`;
 - the general scores beside the control's: Standing, lead changes, swings, spread, orders, clans and land changing hands, starving; panics and digest mismatches; led civs that fall;

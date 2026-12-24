@@ -18,7 +18,9 @@ A settled clan with fields brews beer from grain as a job. Beer keeps a little a
 On the page, a settled clan with fields brews beer, the store shows it, and it spoils faster than grain and isn't eaten against hunger.
 
 - **Step:** build-1, shown by build-2.
-- **Page:** press `Beer −1` to 0 at the pick. End two turns. Clan 318's panel has a Brews row with the beer made and the grain it took. Gold's Beer row is above 0 and its tooltip says how much spoiled. Read the store with `inspect` for beer and for food at one turn: beer's spoiled share is about three times food's in the ledger. A settled clan at no civ's market shows beer in its own store.
+- **Page:** press `Beer −1` to 0 at the pick. End two turns. Clan 318's panel has a Brews row with the beer made and the grain it took. Gold's Beer row is above 0 and its tooltip says how much spoiled. Read the store with `inspect` for beer and for food at one turn: beer's spoiled share is three times food's or more in the ledger (salt in the store spares food, not beer). A settled clan at no civ's market shows beer in its own store.
+  Then a hungry clan that holds beer, in the same game (sketch: clan 425 at +17 and +18, fed 0.49 and 0.57, with no food left): over the turn its beer falls by three tenths, 0.92 to 0.64, and no more.
+  Find one each turn by `game.inspect` over the clans: starving, beer above 0.05. If Gold's game has none, watch small 9 with no civ led (sketch: from +31, clans 463, 445, 499).
 - **Support:** `core/tests/beer.rs`; the stage test `beer-is-not-eaten`: a starving clan with beer in its store starves, and its beer has only spoiled.
 - **Met:** all four seen: brewed, in the store, spoiling faster, still there beside a hungry clan. Not met: a clan's Fed share rises with beer, or the store counts beer as food.
 
@@ -29,7 +31,7 @@ On the page, a civ gives beer at a market, the feed names the feast, and clans w
 - **Step:** build-1, shown by build-2, weighed by build-3.
 - **Page:** leave the beer gift at its default. By about +2 the feed names Gold's feast at its capital. Select festival 346 each turn to +9: its Feast row and its list of clans going. Screenshot the festival routes at +1 and +9. Select one that came: it walks to festival 346, and its reasons name the feast. Then the page's control to +9.
 - **Support:** the stage test `feast-draws-a-clan`; `watch.rs`; `www/play/feast.mjs`, which presses `Beer +1` and `Beer −1` and sees the feast start and stop.
-- **Met:** ten or more clans walk to 346 by +9 (sketch: 17), and in the control only its own clan does. Not met: they come without the feast too, or the feed is silent.
+- **Met:** by +12 at least five more clans walk to 346 than in the control (sketch: 17 against 1), and those that came name the feast. build-3 may slow the arrival, not undo it. Not met: they come without the feast too, or the feed is silent.
 
 ## AC3
 
@@ -37,8 +39,8 @@ In the sweep, against the control with no beer, capital towns and clans at a civ
 
 - **Step:** build-3 makes it hold; build-4 measures it.
 - **Page:** small 9 watched with no civ led, at +200: Gold's or Blue's capital reads as a town, its panel naming the clans that live there.
-- **Support:** `judge.md`: both counts at +200 on the seven retro maps beside the control in the same sweep (sketch: 5 against 3, 365 against 285), their means over the 200 turns (5.5 against 2.0, 311 against 236), and both from `beer.rs` with `SMALL=12` (7 against 3, 524 against 450). The civ stores holding salt or obsidian, beside the control's.
-- **Met:** both counts at +200 are above the control's on the seven maps, **and** on the 19 maps together, **and** both means over the turns are above it on each set. Not met: either is at or under the control's, or it rises at +200 and not over the turns.
+- **Support:** `judge.md`: both counts at +200 on the seven retro maps beside the control in the same sweep (sketch: 5 against 3, 365 against 285), their means over the 200 turns (5.5 against 2.0, 311 against 236), and both from `beer.rs` with `SMALL=12` (7 against 3, 524 against 450). The same from `beer.rs` with `FROM=40 SMALL=24`, 24 maps no step tunes on (sketch: 13 against 9, 1055 against 835; over the turns 12.4 against 7.5, 974 against 775). The civ stores holding salt or obsidian, beside the control's.
+- **Met:** both counts at +200 are above the control's on the seven maps, **and** on the 19 maps together, **and** both means over the turns are above it on each set, the 24 among them. Not met: either is at or under the control's, or it rises at +200 and not over the turns.
 
 ## D1
 
@@ -56,7 +58,7 @@ Brewing is a row in C's jobs table, open to a clan with fields.
 - **Step:** build-1.
 - **Page:** a settled clan's panel has a Brews row with its days; a gathering clan's has none.
 - **Support:** `core/tests/beer.rs`: `Jobs` has a `Brew` row whose days come out of the clan's other jobs; none for a clan that hasn't settled, has no fields or is starving.
-- **Met:** the row is in the table and its days are spent. Not met: beer is made beside the table, or for no days.
+- **Met:** the row is in the table and its days are spent. Not met: beer is made beside the table, or for no days, or `fields::home_toward` reckons a clan's days without it.
 
 ## D3
 

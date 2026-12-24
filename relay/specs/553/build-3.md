@@ -16,7 +16,7 @@ Read `capTurns` and both map sets before believing a change: neighbouring settin
 
 Play small 9 as Gold, with an army, for about 60 turns, and watch another map with no civ led.
 
-1. **Is giving beer a choice?** A player should see clans come when the beer flows and drift off when it stops, within a few turns, and should have a reason to hold beer back or give more. At the start every civ gives 4 and most spend all they get, so the lever may do nothing upward. If so, find what makes it matter.
+1. **Is giving beer a choice?** A player should see clans come when the beer flows and drift off when it stops, within a few turns, and should have a reason to hold beer back or give more. At the start every civ gives 4 and most spend all they get, so the lever may do nothing upward. If so, find what makes it matter. In the sketch a gift of 1, 4 and 8 gives 299, 311 and 353 clans at civs' markets over the turns: more beer does draw more, where a store has it.
 2. **Is the arrival too much?** In the sketch, Gold's market goes from 1 clan to 17 in eight turns. A feast should pull, not empty every other market at once. The clans that come should have a walk they can afford: watch some of them for hunger.
 3. **Does the town stand?** Clans that come to live at the capital should stay there, feed themselves and not be crushed by crowding.
 4. **Does it run away?** One civ that feasts first may drain the others: on small 3 it took both. A lead a rival can answer with beer of its own is the game; one it can't is a fault.
@@ -28,7 +28,9 @@ Play small 9 as Gold, with an army, for about 60 turns, and watch another map wi
 - Starving clan-turns within half a point of the control's on each set, and led civs' falls no more than two above the control's of 21.
 - AC2's page check on small 9 still passes.
 
-No sweep and no long runs: build-4 takes those. Write `canvas.md`: the settings you tried with their rows, the games you watched and what
+A clan that brews less reads no worse (`probe.md`, Spec-review): what is brewed is not what limits a feast.
+
+No sweep and no long runs: build-4 takes those, with `beer.rs` on maps 40 to 63. Don't run or tune on those: they are the check on your numbers. Write `canvas.md`: the settings you tried with their rows, the games you watched and what
 changed your mind, and the numbers you leave. Update each `note` in `data/beer.rs`. If a digest moves, bump `SAVE_VERSION` once with its pins. `engine/check.sh` passes: background it and wait with one call.
 
 **Yours from `checks.md`**:
