@@ -12,6 +12,7 @@ mod retro;
 mod run;
 mod story;
 mod sweep;
+mod sweep_beer;
 mod sweep_fields;
 mod sweep_goods;
 mod sweep_herds;

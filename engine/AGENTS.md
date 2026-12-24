@@ -6,7 +6,7 @@ actions, with a CLI and a wasm page as its two front ends. Build what `docs/desi
 ```
 ./check.sh                                   # every check CI runs, in order
 cargo run -p sansfiat -- map | run | sweep | play | story | judge | replay | bench | digest   # USAGE in cli/src/main.rs
-cargo run -p sansfiat -- sweep --judge [--json] [--floor] [--solo]   # the retro maps beside their controls (no fields, no herds), and the led games: a report
+cargo run -p sansfiat -- sweep --judge [--json] [--floor] [--solo]   # the retro maps beside controls (no fields, herds or beer), and the led games: a report
 cargo run -p sansfiat -- play --game g.json [--seed N --size NAME [--civ K]]   # a line at a time; g.lines.jsonl records it
 cargo run -p sansfiat -- judge g.json [--json]   # a played game beside the same map on the AI
 cargo run -p sansfiat -- judge --compare a.json b.json [--all]   # two sweep reports: each change against its noise floor

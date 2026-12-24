@@ -10,7 +10,7 @@ use crate::sources;
 use crate::world::World;
 
 /// Less than this of a good in a store is not counted as holding it.
-const HELD: f64 = 0.01;
+pub(crate) const HELD: f64 = 0.01;
 
 /// One good that isn't eaten.
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
@@ -57,7 +57,7 @@ pub struct Goods {
 }
 
 /// The goods dug at a source: salt and obsidian.
-fn wares() -> impl Iterator<Item = usize> {
+pub(crate) fn wares() -> impl Iterator<Item = usize> {
     (0..N).filter(|&g| !GOOD[g].eaten && GOOD[g].dig > 0.0)
 }
 

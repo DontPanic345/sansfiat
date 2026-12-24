@@ -19,6 +19,7 @@ pub mod homes;
 pub mod inspect;
 pub mod jobs;
 pub mod judge;
+pub mod judge_beer;
 pub mod judge_fields;
 pub mod judge_goods;
 pub mod judge_herds;
