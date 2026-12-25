@@ -138,3 +138,4 @@ kept unless this file changes them.
 
 ---
 7. After founding, land no longer makes a clan anyone's: a civ wins a clan by an army that ends a turn on its home with no other civ's army there, which makes an unaligned clan its own and a rival's unaligned, so a rival's clan takes two turn ends, in a row or apart. A scout wins nothing. A won clan stays its civ's after the army leaves, and a freed clan leans and joins by gifts and trade like any unaligned clan. This replaces 2, so Standing is won by sending people, not by painting land. (#547)
+8. After founding, a clan still goes to one festival to gather with other clans. It can spend working days carrying goods to a second market, and a rival that blocks the way cuts that trade. (#554)

@@ -88,10 +88,8 @@ fn sound(w: &World, t: &Trip) {
     assert!(w.clans.values().all(|c| c.basket.iter().all(|&v| v >= -1e-12)));
     assert!(weight(&t.offer) <= t.capacity + 1e-9, "out {} of {}", weight(&t.offer), t.capacity);
     assert!(weight(&t.back) <= t.capacity + 1e-9, "back {} of {}", weight(&t.back), t.capacity);
-    if !w.markets[&t.to].cleared.is_empty() {
-        let r = row(w, t.to, Owner::Clan(t.clan));
-        assert_eq!((r.from, r.brought, r.net), (Some(t.from), t.offer, t.net()));
-    }
+    let r = row(w, t.to, Owner::Clan(t.clan));
+    assert_eq!((r.from, r.brought, r.net), (Some(t.from), t.offer, t.net()));
 }
 
 fn near(a: &Basket, b: &Basket) {

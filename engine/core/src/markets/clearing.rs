@@ -282,10 +282,11 @@ fn clear_at(
     m.ware = c.volume;
     m.traders = ids.len();
     m.activity = MARKET.fade * m.activity + (1.0 - MARKET.fade) * ids.len() as f64;
-    if c.cleared {
+    // Owners still attend when nobody buys. Their rows then have zero net.
+    if !rows.is_empty() {
         let settled = rows.iter().zip(&c.after).zip(crossed).enumerate().map(|(i, ((row, after), crossed))| Settled {
             owner: row.owner,
-            from: visiting.iter().position(|v| v.0 == i).map(|k| visits[&members.visiting[k]].from),
+            from: i.checked_sub(first).and_then(|k| members.visiting.get(k)).map(|id| visits[id].from),
             brought: row.brought,
             kept: row.kept,
             worth: row.worth,

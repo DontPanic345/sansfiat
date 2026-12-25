@@ -617,7 +617,7 @@ pub(crate) fn record(w: &mut World, trips: &BTreeMap<u32, Trip>) {
         let rate = t.realised / t.days;
         t.rate = if t.turns == 0 { rate } else { TRADING.smooth * t.rate + (1.0 - TRADING.smooth) * rate };
         t.paid = t.days;
-        t.full = (weight(&bought).max(weight(&sold)) / trip.capacity).clamp(0.02, 1.0);
+        t.full = (weight(&bought).max(weight(&sold)) / trip.capacity).min(1.0);
         t.turns += 1;
     }
 }
@@ -654,6 +654,20 @@ mod tests {
         go(&mut long);
         assert_eq!(short.clans[&a].trade, 1.0);
         assert!(long.clans[&b].trade < 1.0, "{}", long.clans[&b].trade);
+    }
+
+    #[test]
+    fn an_empty_trip_has_no_load_to_scale_up_from_earlier_earnings() {
+        let (mut w, id) = after(12.0, 40.0);
+        let t = w.clans[&id].trading.as_ref().unwrap();
+        let trip =
+            Trip { clan: id, from: t.home, to: t.market, capacity: 1.0, days: t.days, offer: [0.0; N], back: [0.0; N] };
+        record(&mut w, &BTreeMap::from([(id, trip)]));
+        let t = w.clans[&id].trading.as_ref().unwrap();
+        assert!(t.rate > 0.0);
+        assert_eq!(learned(t, t.days * 2.0), 0.0);
+        go(&mut w);
+        assert!(w.clans[&id].trading.is_none());
     }
 
     #[test]
