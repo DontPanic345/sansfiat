@@ -10,224 +10,254 @@
  ],
  [
   "ok",
-  "selected clan:682"
+  "selected clan:134"
  ],
  [
-  "panel clan:682 at turn 337",
+  "panel clan:134 at turn 300",
   {
    "numbers": {
     "Civ": "Blue",
-    "People": "3.66",
-    "Fed": "106%",
-    "Territory": "3 tiles",
+    "People": "6.45",
+    "Fed": "80%",
+    "Territory": "4 tiles",
     "Lives by": "herding",
-    "Herd": "6.1 animals · land carries 12.2 · its animals carry 2.2 of the 3.3 food it takes to its festival",
+    "Herd": "4.4 animals · land carries 42.0",
     "Levy": "none",
-    "Store": "2.77 food",
-    "Salt": "10.31",
-    "Route": "10 days a turn",
-    "Leanings": "Blue 21%",
-    "Days": "gathering 6.1 · herding 0.3 · trading 0.7",
-    "Trades": "festival 236 → 35 · 10% of its working days (0.7 days)",
-    "Carries": "up to 0.16 weight each way",
-    "Offered": "salt 0.13",
-    "Brought back": "game 0.02, grain 0.05, fruit 0.03, fish 0.05, shellfish 0.02",
-    "Sale": "sold salt 0.13 · bought game 0.02, grain 0.05, fruit 0.03, fish 0.05, shellfish 0.02",
-    "Net return": "0.12 food this turn, 0.17 a day · 0.17 a day over its trips",
-    "Share because": "the markets suggest 1.02 food for these days"
+    "Store": "0 food",
+    "Salt": "24.74",
+    "Obsidian": "0.06",
+    "Route": "0 days a turn",
+    "Leanings": "Blue 94%",
+    "Days": "gathering 28.3 · herding 0.2 · trading 1.5",
+    "Trades": "festival 35 → 36 · 5% of its working days (1.5 days)",
+    "Carries": "up to 0.32 weight each way",
+    "Offered": "salt 1.6",
+    "Brought back": "game 0.01, fruit 0.01, fish 0.13, shellfish 0.06, animals 0.01, obsidian 0.04",
+    "Sale": "sold salt 1.6 · bought game 0.01, fruit 0.01, fish 0.13, shellfish 0.06, animals 0.01, obsidian 0.04",
+    "Net return": "0.4 food this turn, 0.27 a day · 0.27 a day over its trips",
+    "Share because": "the markets suggest 0.36 food for these days",
+    "Last route": "ended turn 295: it no longer paid"
    },
    "lists": [
     {
      "label": "Trades between",
      "rows": [
-      "Festival 236",
-      "Festival 35"
+      "Festival 35",
+      "Festival 36"
      ]
     }
    ]
   }
  ],
  [
-  "clan 682",
+  "clan 134",
   {
-   "turn": 337,
-   "clan": 682,
+   "turn": 300,
+   "clan": 134,
    "civ": 454,
-   "festival": 236,
-   "share": 0.1,
+   "festival": 35,
+   "share": 0.05,
    "worked": {
     "brew": 0,
     "dig": 0,
     "fields": 0,
-    "gather": 6.056312104705959,
-    "herd": 0.3004081954106286,
-    "trade": 0.7063022555685097
+    "gather": 28.34811081872267,
+    "herd": 0.24708763097123826,
+    "trade": 1.5050104447207322
    },
    "route": {
-    "home": 236,
-    "far": 35,
+    "home": 35,
+    "far": 36,
     "path": [
-     544,
-     514,
-     483,
-     451,
-     418,
-     417,
-     416,
-     415,
-     414,
-     381,
-     350
+     350,
+     349,
+     318,
+     288,
+     259,
+     231,
+     204,
+     179,
+     155
     ],
-    "days": 0.706,
-    "daysThereAndBack": 26.667,
+    "days": 1.505,
+    "daysThereAndBack": 20,
     "offered": {
-     "salt": 0.134
+     "salt": 1.599
     },
     "back": {
-     "game": 0.016,
-     "grain": 0.053,
-     "fruit": 0.025,
-     "fish": 0.045,
-     "shellfish": 0.018
+     "game": 0.01,
+     "fruit": 0.013,
+     "fish": 0.127,
+     "shellfish": 0.057,
+     "animals": 0.013,
+     "obsidian": 0.036
     },
-    "foodThisTurn": 0.12,
-    "foodADay": 0.17,
-    "expected": 1.021,
+    "foodThisTurn": 0.403,
+    "foodADay": 0.268,
+    "expected": 0.36,
     "learned": false
    },
    "rows": [
     {
      "market": 35,
-     "role": "visitor",
-     "net": {
-      "game": 0.016,
-      "grain": 0.053,
-      "fruit": 0.025,
-      "fish": 0.045,
-      "shellfish": 0.018,
-      "salt": -0.134
-     },
-     "brought": {
-      "salt": 0.134
-     },
-     "kept": {
-      "animals": 0.576,
-      "salt": 49.871
-     },
-     "crossed": {
-      "salt": 0.133
-     }
-    },
-    {
-     "market": 236,
      "role": "home",
      "net": {
-      "game": 0.16,
-      "grain": 0.114,
-      "fruit": 0.004,
-      "fish": 3.909,
-      "shellfish": 1.866,
-      "salt": -39.269
+      "salt": -1.364
      },
      "brought": {
-      "salt": 49.871
+      "salt": 27.699
      },
      "kept": {
-      "game": 0.016,
-      "grain": 0.053,
-      "fruit": 0.025,
-      "fish": 0.045,
-      "shellfish": 0.018,
-      "animals": 0.576
+      "game": 0.074,
+      "grain": 4.162,
+      "fruit": 0.18,
+      "fish": 0.96,
+      "shellfish": 0.48,
+      "obsidian": 0.025
      },
      "crossed": {}
+    },
+    {
+     "market": 36,
+     "role": "visitor",
+     "net": {
+      "game": 0.01,
+      "fruit": 0.013,
+      "fish": 0.127,
+      "shellfish": 0.057,
+      "animals": 0.013,
+      "salt": -1.599,
+      "obsidian": 0.036
+     },
+     "brought": {
+      "salt": 1.599
+     },
+     "kept": {
+      "game": 0.074,
+      "grain": 4.163,
+      "fruit": 0.18,
+      "fish": 0.96,
+      "shellfish": 0.48,
+      "salt": 24.735,
+      "obsidian": 0.025
+     },
+     "crossed": {
+      "salt": 1.599
+     }
     }
    ],
-   "cut": null
+   "cut": {
+    "by": null,
+    "from": 35,
+    "path": [
+     350,
+     381,
+     413,
+     445,
+     444,
+     475,
+     505
+    ],
+    "tile": null,
+    "to": 114,
+    "turn": 295,
+    "why": "unprofitable"
+   }
   }
  ],
  [
   "ok",
-  "Gold claims 161,186,212,239,267,296,325,355,386,418 at turn 337 with the claim control"
+  "Gold claims 179,205,204 at turn 300 with the claim control"
  ],
  [
   "ok",
-  "selected clan:682"
+  "selected clan:134"
  ],
  [
-  "panel clan:682 at turn 338",
+  "panel clan:134 at turn 301",
   {
    "numbers": {
     "Civ": "Blue",
-    "People": "3.66",
+    "People": "6.45",
     "Fed": "80%",
-    "Territory": "3 tiles",
+    "Territory": "4 tiles",
     "Lives by": "herding",
-    "Herd": "6.7 animals · land carries 15.6",
+    "Herd": "5.4 animals · land carries 42.0 · its animals carry 3.4 of the 5.4 food it takes to its festival",
     "Levy": "none",
-    "Route": "6 days a turn",
-    "Leanings": "Blue 20%",
-    "Days": "gathering 10.2 · herding 0.9",
-    "Last cut": "turn 337 at (0, 10) by Gold’s land"
+    "Store": "0 food",
+    "Obsidian": "0.06",
+    "Route": "0 days a turn",
+    "Leanings": "Blue 91%",
+    "Days": "gathering 29.8 · herding 0.3",
+    "Last cut": "turn 300 at (-7, 6) by Gold’s land"
    },
    "lists": []
   }
  ],
  [
-  "clan 682",
+  "clan 134",
   {
-   "turn": 338,
-   "clan": 682,
+   "turn": 301,
+   "clan": 134,
    "civ": 454,
-   "festival": 236,
+   "festival": 35,
    "share": 0,
    "worked": {
     "brew": 0,
     "dig": 0,
     "fields": 0,
-    "gather": 10.201368519826739,
-    "herd": 0.8626002516511755,
+    "gather": 29.782493198728922,
+    "herd": 0.31771569568572144,
     "trade": 0
    },
    "rows": [
     {
-     "market": 236,
+     "market": 35,
      "role": "home",
      "net": {
-      "game": 0.048,
-      "fish": -0.574,
-      "shellfish": 0.375,
-      "salt": -10.311
+      "game": 0.026,
+      "grain": -0.267,
+      "fruit": 0.128,
+      "fish": 0.066,
+      "shellfish": 0.047,
+      "salt": -24.735
      },
      "brought": {
-      "fish": 2.368,
-      "shellfish": 0.4,
-      "salt": 10.311
+      "game": 0.011,
+      "grain": 0.381,
+      "fruit": 0.016,
+      "fish": 0.088,
+      "shellfish": 0.044,
+      "salt": 24.735
      },
-     "kept": {},
+     "kept": {
+      "game": 0.113,
+      "grain": 3.788,
+      "fruit": 0.164,
+      "fish": 0.872,
+      "shellfish": 0.436,
+      "obsidian": 0.055
+     },
      "crossed": {}
     }
    ],
    "cut": {
     "by": 455,
-    "from": 236,
+    "from": 35,
     "path": [
-     544,
-     514,
-     483,
-     451,
-     418,
-     417,
-     416,
-     415,
-     414,
-     381,
-     350
+     350,
+     349,
+     318,
+     288,
+     259,
+     231,
+     204,
+     179,
+     155
     ],
-    "tile": 418,
-    "to": 35,
-    "turn": 337,
+    "tile": 204,
+    "to": 36,
+    "turn": 300,
     "why": "cut"
    }
   }
@@ -235,8 +265,8 @@
  [
   "far market tile and holder",
   {
-   "far": 350,
-   "civ": 454
+   "far": 155,
+   "civ": 455
   }
  ],
  [
@@ -245,11 +275,11 @@
  ],
  [
   "ok",
-  "none of the claimed tiles is the clan's own ground (452,453,484)"
+  "none of the claimed tiles is the clan's own ground (349,350,351,381)"
  ],
  [
   "ok",
-  "the route is cut at tile 418"
+  "the route is cut at tile 204"
  ],
  [
   "ok",
@@ -266,287 +296,333 @@
  ],
  [
   "ok",
-  "selected clan:682"
+  "selected clan:134"
  ],
  [
-  "panel clan:682 at turn 337",
+  "panel clan:134 at turn 300",
   {
    "numbers": {
     "Civ": "Blue",
-    "People": "3.66",
-    "Fed": "106%",
-    "Territory": "3 tiles",
+    "People": "6.45",
+    "Fed": "80%",
+    "Territory": "4 tiles",
     "Lives by": "herding",
-    "Herd": "6.1 animals · land carries 12.2 · its animals carry 2.2 of the 3.3 food it takes to its festival",
+    "Herd": "4.4 animals · land carries 42.0",
     "Levy": "none",
-    "Store": "2.77 food",
-    "Salt": "10.31",
-    "Route": "10 days a turn",
-    "Leanings": "Blue 21%",
-    "Days": "gathering 6.1 · herding 0.3 · trading 0.7",
-    "Trades": "festival 236 → 35 · 10% of its working days (0.7 days)",
-    "Carries": "up to 0.16 weight each way",
-    "Offered": "salt 0.13",
-    "Brought back": "game 0.02, grain 0.05, fruit 0.03, fish 0.05, shellfish 0.02",
-    "Sale": "sold salt 0.13 · bought game 0.02, grain 0.05, fruit 0.03, fish 0.05, shellfish 0.02",
-    "Net return": "0.12 food this turn, 0.17 a day · 0.17 a day over its trips",
-    "Share because": "the markets suggest 1.02 food for these days"
+    "Store": "0 food",
+    "Salt": "24.74",
+    "Obsidian": "0.06",
+    "Route": "0 days a turn",
+    "Leanings": "Blue 94%",
+    "Days": "gathering 28.3 · herding 0.2 · trading 1.5",
+    "Trades": "festival 35 → 36 · 5% of its working days (1.5 days)",
+    "Carries": "up to 0.32 weight each way",
+    "Offered": "salt 1.6",
+    "Brought back": "game 0.01, fruit 0.01, fish 0.13, shellfish 0.06, animals 0.01, obsidian 0.04",
+    "Sale": "sold salt 1.6 · bought game 0.01, fruit 0.01, fish 0.13, shellfish 0.06, animals 0.01, obsidian 0.04",
+    "Net return": "0.4 food this turn, 0.27 a day · 0.27 a day over its trips",
+    "Share because": "the markets suggest 0.36 food for these days",
+    "Last route": "ended turn 295: it no longer paid"
    },
    "lists": [
     {
      "label": "Trades between",
      "rows": [
-      "Festival 236",
-      "Festival 35"
+      "Festival 35",
+      "Festival 36"
      ]
     }
    ]
   }
  ],
  [
-  "clan 682",
+  "clan 134",
   {
-   "turn": 337,
-   "clan": 682,
+   "turn": 300,
+   "clan": 134,
    "civ": 454,
-   "festival": 236,
-   "share": 0.1,
+   "festival": 35,
+   "share": 0.05,
    "worked": {
     "brew": 0,
     "dig": 0,
     "fields": 0,
-    "gather": 6.056312104705959,
-    "herd": 0.3004081954106286,
-    "trade": 0.7063022555685097
+    "gather": 28.34811081872267,
+    "herd": 0.24708763097123826,
+    "trade": 1.5050104447207322
    },
    "route": {
-    "home": 236,
-    "far": 35,
+    "home": 35,
+    "far": 36,
     "path": [
-     544,
-     514,
-     483,
-     451,
-     418,
-     417,
-     416,
-     415,
-     414,
-     381,
-     350
+     350,
+     349,
+     318,
+     288,
+     259,
+     231,
+     204,
+     179,
+     155
     ],
-    "days": 0.706,
-    "daysThereAndBack": 26.667,
+    "days": 1.505,
+    "daysThereAndBack": 20,
     "offered": {
-     "salt": 0.134
+     "salt": 1.599
     },
     "back": {
-     "game": 0.016,
-     "grain": 0.053,
-     "fruit": 0.025,
-     "fish": 0.045,
-     "shellfish": 0.018
+     "game": 0.01,
+     "fruit": 0.013,
+     "fish": 0.127,
+     "shellfish": 0.057,
+     "animals": 0.013,
+     "obsidian": 0.036
     },
-    "foodThisTurn": 0.12,
-    "foodADay": 0.17,
-    "expected": 1.021,
+    "foodThisTurn": 0.403,
+    "foodADay": 0.268,
+    "expected": 0.36,
     "learned": false
    },
    "rows": [
     {
      "market": 35,
-     "role": "visitor",
-     "net": {
-      "game": 0.016,
-      "grain": 0.053,
-      "fruit": 0.025,
-      "fish": 0.045,
-      "shellfish": 0.018,
-      "salt": -0.134
-     },
-     "brought": {
-      "salt": 0.134
-     },
-     "kept": {
-      "animals": 0.576,
-      "salt": 49.871
-     },
-     "crossed": {
-      "salt": 0.133
-     }
-    },
-    {
-     "market": 236,
      "role": "home",
      "net": {
-      "game": 0.16,
-      "grain": 0.114,
-      "fruit": 0.004,
-      "fish": 3.909,
-      "shellfish": 1.866,
-      "salt": -39.269
+      "salt": -1.364
      },
      "brought": {
-      "salt": 49.871
+      "salt": 27.699
      },
      "kept": {
-      "game": 0.016,
-      "grain": 0.053,
-      "fruit": 0.025,
-      "fish": 0.045,
-      "shellfish": 0.018,
-      "animals": 0.576
+      "game": 0.074,
+      "grain": 4.162,
+      "fruit": 0.18,
+      "fish": 0.96,
+      "shellfish": 0.48,
+      "obsidian": 0.025
      },
      "crossed": {}
+    },
+    {
+     "market": 36,
+     "role": "visitor",
+     "net": {
+      "game": 0.01,
+      "fruit": 0.013,
+      "fish": 0.127,
+      "shellfish": 0.057,
+      "animals": 0.013,
+      "salt": -1.599,
+      "obsidian": 0.036
+     },
+     "brought": {
+      "salt": 1.599
+     },
+     "kept": {
+      "game": 0.074,
+      "grain": 4.163,
+      "fruit": 0.18,
+      "fish": 0.96,
+      "shellfish": 0.48,
+      "salt": 24.735,
+      "obsidian": 0.025
+     },
+     "crossed": {
+      "salt": 1.599
+     }
     }
    ],
-   "cut": null
+   "cut": {
+    "by": null,
+    "from": 35,
+    "path": [
+     350,
+     381,
+     413,
+     445,
+     444,
+     475,
+     505
+    ],
+    "tile": null,
+    "to": 114,
+    "turn": 295,
+    "why": "unprofitable"
+   }
   }
  ],
  [
   "ok",
-  "selected clan:682"
+  "selected clan:134"
  ],
  [
-  "panel clan:682 at turn 338",
+  "panel clan:134 at turn 301",
   {
    "numbers": {
     "Civ": "Blue",
-    "People": "3.66",
-    "Fed": "80%",
-    "Territory": "3 tiles",
+    "People": "6.45",
+    "Fed": "81%",
+    "Territory": "4 tiles",
     "Lives by": "herding",
-    "Herd": "6.4 animals · land carries 15.6",
+    "Herd": "5.6 animals · land carries 42.0 · its animals carry 0.6 of the 0.9 food it takes to its festival",
     "Levy": "none",
     "Store": "0 food",
-    "Salt": "37.42",
-    "Route": "6 days a turn",
-    "Leanings": "Blue 20%",
-    "Days": "gathering 8.7 · herding 0.7 · trading 1.7",
-    "Trades": "festival 236 → 35 · 15% of its working days (1.7 days)",
-    "Carries": "up to 0.37 weight each way",
-    "Offered": "salt 1.49",
-    "Brought back": "game 0.03, grain 0.12, fruit 0.05, fish 0.1, shellfish 0.04, salt 0.09",
-    "Sale": "sold salt 1.4 · bought game 0.03, grain 0.12, fruit 0.05, fish 0.1, shellfish 0.04",
-    "Net return": "0.29 food this turn, 0.18 a day · 0.17 a day over its trips",
-    "Share because": "the markets suggest 0.82 food for these days"
+    "Salt": "23.03",
+    "Obsidian": "0.1",
+    "Route": "0 days a turn",
+    "Leanings": "Blue 91%",
+    "Days": "gathering 28.3 · herding 0.3 · trading 1.5",
+    "Trades": "festival 35 → 36 · 5% of its working days (1.5 days)",
+    "Carries": "up to 0.36 weight each way",
+    "Offered": "salt 1.79",
+    "Brought back": "game 0.01, fruit 0.02, fish 0.12, shellfish 0.06, obsidian 0.05",
+    "Sale": "sold salt 1.79 · bought game 0.01, fruit 0.02, fish 0.12, shellfish 0.06, obsidian 0.05",
+    "Net return": "0.44 food this turn, 0.29 a day · 0.28 a day over its trips",
+    "Share because": "the markets suggest 0.37 food for these days",
+    "Last route": "ended turn 295: it no longer paid"
    },
    "lists": [
     {
      "label": "Trades between",
      "rows": [
-      "Festival 236",
-      "Festival 35"
+      "Festival 35",
+      "Festival 36"
      ]
     }
    ]
   }
  ],
  [
-  "clan 682",
+  "clan 134",
   {
-   "turn": 338,
-   "clan": 682,
+   "turn": 301,
+   "clan": 134,
    "civ": 454,
-   "festival": 236,
-   "share": 0.15,
+   "festival": 35,
+   "share": 0.05,
    "worked": {
     "brew": 0,
     "dig": 0,
     "fields": 0,
-    "gather": 8.671163241852728,
-    "herd": 0.7332102139034992,
-    "trade": 1.6595953157216874
+    "gather": 28.293368538792475,
+    "herd": 0.3018299109014354,
+    "trade": 1.5050104447207322
    },
    "route": {
-    "home": 236,
-    "far": 35,
+    "home": 35,
+    "far": 36,
     "path": [
-     544,
-     514,
-     483,
-     451,
-     418,
-     417,
-     416,
-     415,
-     414,
-     381,
-     350
+     350,
+     349,
+     318,
+     288,
+     259,
+     231,
+     204,
+     179,
+     155
     ],
-    "days": 1.66,
-    "daysThereAndBack": 26.667,
+    "days": 1.505,
+    "daysThereAndBack": 20,
     "offered": {
-     "salt": 1.491
+     "salt": 1.787
     },
     "back": {
-     "game": 0.032,
-     "grain": 0.124,
-     "fruit": 0.053,
-     "fish": 0.103,
-     "shellfish": 0.041,
-     "salt": 0.093
+     "game": 0.013,
+     "fruit": 0.019,
+     "fish": 0.119,
+     "shellfish": 0.057,
+     "animals": 0.003,
+     "obsidian": 0.047
     },
-    "foodThisTurn": 0.295,
-    "foodADay": 0.172,
-    "expected": 0.817,
+    "foodThisTurn": 0.443,
+    "foodADay": 0.276,
+    "expected": 0.366,
     "learned": false
    },
    "rows": [
     {
      "market": 35,
-     "role": "visitor",
-     "net": {
-      "game": 0.032,
-      "grain": 0.124,
-      "fruit": 0.053,
-      "fish": 0.103,
-      "shellfish": 0.041,
-      "salt": -1.398
-     },
-     "brought": {
-      "salt": 1.491
-     },
-     "kept": {
-      "fish": 2.368,
-      "shellfish": 0.4,
-      "salt": 8.82
-     },
-     "crossed": {
-      "salt": 1.389
-     }
-    },
-    {
-     "market": 236,
      "role": "home",
      "net": {
-      "game": 0.01,
-      "grain": -0.108,
-      "fruit": -0.046,
-      "fish": -1.055,
-      "shellfish": 0.17,
-      "salt": 28.511
+      "game": 0.026,
+      "grain": -0.268,
+      "fruit": 0.127,
+      "fish": 0.066,
+      "shellfish": 0.047,
+      "salt": 0.081
      },
      "brought": {
-      "game": 0.032,
-      "grain": 0.124,
-      "fruit": 0.053,
-      "fish": 2.471,
-      "shellfish": 0.441,
-      "salt": 8.913
+      "game": 0.011,
+      "grain": 0.381,
+      "fruit": 0.016,
+      "fish": 0.088,
+      "shellfish": 0.044,
+      "salt": 24.735
      },
-     "kept": {},
+     "kept": {
+      "game": 0.113,
+      "grain": 3.788,
+      "fruit": 0.164,
+      "fish": 0.872,
+      "shellfish": 0.436,
+      "obsidian": 0.055
+     },
      "crossed": {}
+    },
+    {
+     "market": 36,
+     "role": "visitor",
+     "net": {
+      "game": 0.013,
+      "fruit": 0.019,
+      "fish": 0.119,
+      "shellfish": 0.057,
+      "animals": 0.003,
+      "salt": -1.787,
+      "obsidian": 0.047
+     },
+     "brought": {
+      "salt": 1.787
+     },
+     "kept": {
+      "game": 0.15,
+      "grain": 3.901,
+      "fruit": 0.307,
+      "fish": 1.026,
+      "shellfish": 0.527,
+      "salt": 23.029,
+      "obsidian": 0.055
+     },
+     "crossed": {
+      "salt": 1.787
+     }
     }
    ],
-   "cut": null
+   "cut": {
+    "by": null,
+    "from": 35,
+    "path": [
+     350,
+     381,
+     413,
+     445,
+     444,
+     475,
+     505
+    ],
+    "tile": null,
+    "to": 114,
+    "turn": 295,
+    "why": "unprofitable"
+   }
   }
  ],
  [
   "far market tile and holder",
   {
-   "far": 350,
-   "civ": 454
+   "far": 155,
+   "civ": 455
   }
  ],
  [
@@ -555,7 +631,7 @@
  ],
  [
   "ok",
-  "none of the claimed tiles is the clan's own ground (452,453,484)"
+  "none of the claimed tiles is the clan's own ground (349,350,351,381)"
  ],
  [
   "ok",
@@ -569,141 +645,139 @@
  ],
  [
   "ok",
-  "selected clan:292"
+  "selected clan:306"
  ],
  [
-  "panel clan:292 at turn 285",
+  "panel clan:306 at turn 284",
   {
    "numbers": {
-    "Civ": "None (unaligned)",
-    "People": "5.34",
-    "Fed": "103%",
-    "Territory": "2 tiles",
-    "Lives by": "gathering",
-    "Fields": "1 tile · 1.3 days · 1.3 grain",
-    "Store": "4.23 food",
-    "Salt": "1.63",
-    "Obsidian": "0.01",
-    "Route": "4 days a turn",
-    "Leanings": "none",
-    "Days": "digging 0.8 · fields 1.6 · gathering 14.3 · trading 4.2",
-    "Trades": "festival 33 → 34 · 20% of its working days (4.2 days)",
-    "Carries": "up to 0.45 weight each way",
-    "Offered": "salt 2.24",
-    "Brought back": "fish 0.01, salt 0.61",
-    "Sale": "sold salt 1.63 · bought fish 0.01",
-    "Net return": "-1.75 food this turn, -0.42 a day · -0.04 a day over its trips",
-    "Share because": "the markets suggest 5.23 food for these days"
+    "Civ": "Blue",
+    "People": "6.8",
+    "Fed": "100%",
+    "Territory": "3 tiles",
+    "Lives by": "herding",
+    "Herd": "7.0 animals · land carries 43.5 · its animals carry 3.0 of the 4.5 food it takes to its festival",
+    "Levy": "none",
+    "Store": "5.06 food",
+    "Salt": "8.32",
+    "Route": "3.74 days a turn",
+    "Leanings": "Blue 91%",
+    "Days": "gathering 24.9 · herding 0.3 · trading 2.8",
+    "Trades": "festival 291 → 114 · 10% of its working days (2.8 days)",
+    "Carries": "up to 0.61 weight each way",
+    "Offered": "salt 0.82",
+    "Brought back": "game 0.03, grain 0.44, fruit 0.01, fish 0.11, shellfish 0.02",
+    "Sale": "sold salt 0.82 · bought game 0.03, grain 0.44, fruit 0.01, fish 0.11, shellfish 0.02",
+    "Net return": "0.59 food this turn, 0.21 a day · 0.18 a day over its trips",
+    "Share because": "the markets suggest 0.49 food for these days"
    },
    "lists": [
     {
      "label": "Trades between",
      "rows": [
-      "Festival 33",
-      "Festival 34"
+      "Festival 291",
+      "Festival 114"
      ]
     }
    ]
   }
  ],
  [
-  "clan 292",
+  "clan 306",
   {
-   "turn": 285,
-   "clan": 292,
-   "civ": null,
-   "festival": 33,
-   "share": 0.2,
+   "turn": 284,
+   "clan": 306,
+   "civ": 454,
+   "festival": 291,
+   "share": 0.1,
    "worked": {
     "brew": 0,
-    "dig": 0.8362674757341243,
-    "fields": 1.5889082038948361,
-    "gather": 14.300173835053524,
-    "herd": 0,
-    "trade": 4.181337378670621
+    "dig": 0,
+    "fields": 0,
+    "gather": 24.86082493036905,
+    "herd": 0.31969777296114815,
+    "trade": 2.7978358559255776
    },
    "route": {
-    "home": 33,
-    "far": 34,
+    "home": 291,
+    "far": 114,
     "path": [
-     427,
-     395,
-     362,
-     330,
-     300,
-     271,
-     272,
-     244
+     621,
+     594,
+     567,
+     538,
+     508,
+     477,
+     476,
+     475,
+     505
     ],
-    "days": 4.181,
-    "daysThereAndBack": 18.667,
+    "days": 2.798,
+    "daysThereAndBack": 24,
     "offered": {
-     "salt": 2.24
+     "salt": 0.821
     },
     "back": {
-     "grain": 0.004,
-     "fish": 0.011,
-     "shellfish": 0.004,
-     "salt": 0.612
+     "game": 0.03,
+     "grain": 0.445,
+     "fruit": 0.009,
+     "fish": 0.11,
+     "shellfish": 0.018
     },
-    "foodThisTurn": -1.747,
-    "foodADay": -0.041,
-    "expected": 5.226,
+    "foodThisTurn": 0.586,
+    "foodADay": 0.181,
+    "expected": 0.492,
     "learned": false
    },
    "rows": [
     {
-     "market": 33,
-     "role": "home",
-     "net": {
-      "game": 0.098,
-      "grain": -0.161,
-      "fruit": 0.123,
-      "fish": 0.321,
-      "shellfish": 0.44,
-      "salt": -0.807
-     },
-     "brought": {
-      "game": 0.006,
-      "grain": 0.235,
-      "fish": 0.808,
-      "shellfish": 0.124,
-      "salt": 4.137
-     },
-     "kept": {
-      "game": 0.042,
-      "grain": 1.585,
-      "fish": 5.452,
-      "shellfish": 0.836,
-      "salt": 0.375,
-      "obsidian": 0.014
-     },
-     "crossed": {}
-    },
-    {
-     "market": 34,
+     "market": 114,
      "role": "visitor",
      "net": {
-      "grain": 0.004,
-      "fish": 0.011,
-      "shellfish": 0.004,
-      "salt": -1.628
+      "game": 0.03,
+      "grain": 0.445,
+      "fruit": 0.009,
+      "fish": 0.11,
+      "shellfish": 0.018,
+      "salt": -0.821
      },
      "brought": {
-      "salt": 2.24
+      "salt": 0.821
      },
      "kept": {
-      "game": 0.147,
-      "grain": 1.659,
-      "fruit": 0.123,
-      "fish": 6.58,
-      "shellfish": 1.4,
-      "salt": 1.465,
-      "obsidian": 0.014
+      "game": 0.141,
+      "grain": 8.338,
+      "fish": 1.794,
+      "shellfish": 0.898,
+      "salt": 48.65
      },
      "crossed": {
-      "salt": 0.832
+      "salt": 0.821
      }
+    },
+    {
+     "market": 291,
+     "role": "home",
+     "net": {
+      "game": 0.028,
+      "grain": 0.446,
+      "fruit": 0.053,
+      "fish": 0.431,
+      "shellfish": 0.211,
+      "salt": -39.795
+     },
+     "brought": {
+      "salt": 48.151
+     },
+     "kept": {
+      "game": 0.171,
+      "grain": 8.783,
+      "fruit": 0.009,
+      "fish": 1.903,
+      "shellfish": 0.916,
+      "salt": 0.499
+     },
+     "crossed": {}
     }
    ],
    "cut": null
@@ -711,150 +785,306 @@
  ],
  [
   "ok",
-  "clan 292 resells salt at 34"
+  "clan 306 resells salt at 114"
  ],
  [
   "ok",
-  "selected festival:34"
+  "selected festival:114"
  ],
  [
-  "panel festival:34 at turn 285",
+  "panel festival:114 at turn 284",
   {
    "numbers": {
-    "Age": "266",
-    "Traders": "4",
-    "Activity": "14.68",
-    "Prices": "0.02–5.49"
+    "Age": "240",
+    "Traders": "13",
+    "Activity": "21.15",
+    "Prices": "0.38–2.74"
    },
    "lists": [
     {
      "label": "Clans going",
      "rows": [
-      "Clan 10",
-      "Clan 18",
-      "Clan 24"
+      "Clan 118",
+      "Clan 127",
+      "Clan 162",
+      "Clan 247",
+      "Clan 423",
+      "Clan 432",
+      "Clan 459",
+      "Clan 460",
+      "Clan 461",
+      "Clan 462",
+      "Clan 463",
+      "Clan 464"
      ]
     },
     {
      "label": "Trading here",
      "rows": [
-      "Clan 1",
-      "Clan 292",
-      "Clan 325"
+      "Clan 134",
+      "Clan 299",
+      "Clan 306",
+      "Clan 368"
      ]
     }
    ]
   }
  ],
  [
-  "clearing at 34",
+  "clearing at 114",
   [
    {
     "owner": {
-     "clan": 7
+     "clan": 118
     },
     "from": null,
+    "net": {
+     "game": 0.1,
+     "grain": 2.147,
+     "fruit": 0.043,
+     "fish": -0.985,
+     "shellfish": -0.27,
+     "salt": 0.427
+    },
+    "crossed": {}
+   },
+   {
+    "owner": {
+     "clan": 127
+    },
+    "from": null,
+    "net": {
+     "game": 0.062,
+     "grain": 0.5,
+     "fruit": 0.034,
+     "fish": -0.06,
+     "shellfish": -0.172
+    },
+    "crossed": {}
+   },
+   {
+    "owner": {
+     "clan": 162
+    },
+    "from": null,
+    "net": {
+     "game": 0.049,
+     "grain": -0.589,
+     "fruit": 0.02,
+     "fish": -0.092,
+     "shellfish": 0.042,
+     "salt": 0.201
+    },
+    "crossed": {}
+   },
+   {
+    "owner": {
+     "clan": 238
+    },
+    "from": null,
+    "net": {},
+    "crossed": {}
+   },
+   {
+    "owner": {
+     "clan": 247
+    },
+    "from": null,
+    "net": {
+     "game": 0.045,
+     "grain": -0.467,
+     "fruit": 0.021,
+     "fish": -0.156,
+     "shellfish": 0.044,
+     "salt": 0.209
+    },
+    "crossed": {}
+   },
+   {
+    "owner": {
+     "clan": 423
+    },
+    "from": null,
+    "net": {
+     "game": 0.05,
+     "grain": -0.725,
+     "fruit": 0.02,
+     "fish": -0.014,
+     "shellfish": 0.04,
+     "salt": 0.193
+    },
+    "crossed": {}
+   },
+   {
+    "owner": {
+     "clan": 432
+    },
+    "from": null,
+    "net": {
+     "game": -0.421,
+     "grain": -1.699,
+     "fruit": 0.071,
+     "fish": 0.897,
+     "shellfish": 0.147,
+     "salt": 0.236
+    },
+    "crossed": {}
+   },
+   {
+    "owner": {
+     "clan": 459
+    },
+    "from": null,
+    "net": {
+     "game": -0.105,
+     "grain": -0.025,
+     "fruit": 0.026,
+     "fish": -0.015,
+     "shellfish": 0.054
+    },
+    "crossed": {}
+   },
+   {
+    "owner": {
+     "clan": 460
+    },
+    "from": null,
+    "net": {
+     "game": 0.003,
+     "grain": -0.839,
+     "fruit": 0.021,
+     "fish": 0.266,
+     "shellfish": 0.044,
+     "salt": -0.067
+    },
+    "crossed": {}
+   },
+   {
+    "owner": {
+     "clan": 461
+    },
+    "from": null,
+    "net": {
+     "game": 0.096,
+     "grain": 1.064,
+     "fruit": 0.036,
+     "fish": -0.5,
+     "shellfish": -0.144,
+     "salt": 0.027
+    },
+    "crossed": {}
+   },
+   {
+    "owner": {
+     "clan": 462
+    },
+    "from": null,
+    "net": {
+     "game": 0.056,
+     "grain": 1.481,
+     "fruit": -0.353,
+     "fish": -0.078,
+     "shellfish": 0.094,
+     "salt": 0.449
+    },
+    "crossed": {}
+   },
+   {
+    "owner": {
+     "clan": 463
+    },
+    "from": null,
+    "net": {
+     "game": 0.001,
+     "grain": -0.881,
+     "fruit": 0.021,
+     "fish": 0.259,
+     "shellfish": 0.042,
+     "salt": -0.002
+    },
+    "crossed": {}
+   },
+   {
+    "owner": {
+     "clan": 464
+    },
+    "from": null,
+    "net": {
+     "game": 0.005,
+     "grain": -0.828,
+     "fruit": 0.021,
+     "fish": 0.268,
+     "shellfish": 0.044,
+     "salt": -0.088
+    },
+    "crossed": {}
+   },
+   {
+    "owner": {
+     "clan": 134
+    },
+    "from": 35,
     "net": {
      "game": 0.011,
-     "grain": 0.148,
-     "fruit": 0.011,
-     "fish": -0.399,
-     "shellfish": 0.079,
-     "salt": -5.949
+     "grain": 0.165,
+     "fruit": 0.003,
+     "fish": 0.041,
+     "shellfish": 0.007,
+     "salt": -0.305
     },
     "crossed": {
-     "salt": 5.949
+     "salt": 0.305
     }
    },
    {
     "owner": {
-     "clan": 10
+     "clan": 299
     },
-    "from": null,
+    "from": 291,
     "net": {
-     "game": -0.004,
-     "grain": 0.382,
-     "fruit": 0.029,
-     "fish": -0.408,
-     "shellfish": -0.299,
-     "salt": 10.894
-    },
-    "crossed": {}
-   },
-   {
-    "owner": {
-     "clan": 18
-    },
-    "from": null,
-    "net": {
-     "game": 0.019,
-     "grain": 0.266,
-     "fruit": 0.02,
-     "fish": -0.782,
-     "shellfish": 0.098,
-     "salt": -2.192
+     "game": 0.015,
+     "grain": 0.218,
+     "fruit": 0.004,
+     "fish": 0.054,
+     "shellfish": 0.009,
+     "salt": -0.403
     },
     "crossed": {
-     "salt": 2.192
+     "salt": 0.403
     }
    },
    {
     "owner": {
-     "clan": 24
+     "clan": 306
     },
-    "from": null,
+    "from": 291,
     "net": {
-     "game": -0.026,
-     "grain": -0.804,
-     "fruit": -0.061,
-     "fish": 1.57,
-     "shellfish": 0.117
+     "game": 0.03,
+     "grain": 0.445,
+     "fruit": 0.009,
+     "fish": 0.11,
+     "shellfish": 0.018,
+     "salt": -0.821
     },
-    "crossed": {}
+    "crossed": {
+     "salt": 0.821
+    }
    },
    {
     "owner": {
-     "clan": 1
+     "clan": 368
     },
-    "from": 33,
+    "from": 35,
     "net": {
-     "grain": 0.001,
-     "fish": 0.002,
+     "game": 0.002,
+     "grain": 0.031,
+     "fruit": 0.001,
+     "fish": 0.008,
      "shellfish": 0.001,
-     "salt": -0.297
+     "salt": -0.057
     },
     "crossed": {
-     "salt": 0.297
-    }
-   },
-   {
-    "owner": {
-     "clan": 292
-    },
-    "from": 33,
-    "net": {
-     "grain": 0.004,
-     "fish": 0.011,
-     "shellfish": 0.004,
-     "salt": -1.628
-    },
-    "crossed": {
-     "salt": 0.832
-    }
-   },
-   {
-    "owner": {
-     "clan": 325
-    },
-    "from": 33,
-    "net": {
-     "grain": 0.002,
-     "fish": 0.006,
-     "shellfish": 0.002,
-     "salt": -0.828
-    },
-    "crossed": {
-     "salt": 0.411
+     "salt": 0.005
     }
    }
   ]
@@ -865,25 +1095,35 @@
  ],
  [
   "ok",
-  "selected festival:33"
+  "selected festival:291"
  ],
  [
-  "panel festival:33 at turn 285",
+  "panel festival:291 at turn 284",
   {
    "numbers": {
-    "Age": "266",
-    "Traders": "4",
-    "Activity": "5.8",
-    "Prices": "0.49–1.93"
+    "Age": "197",
+    "Traders": "14",
+    "Activity": "14.18",
+    "Prices": "0.04–4.35"
    },
    "lists": [
     {
      "label": "Clans going",
      "rows": [
-      "Clan 1",
-      "Clan 4",
-      "Clan 292",
-      "Clan 325"
+      "Clan 230",
+      "Clan 243",
+      "Clan 252",
+      "Clan 270",
+      "Clan 284",
+      "Clan 286",
+      "Clan 289",
+      "Clan 299",
+      "Clan 302",
+      "Clan 303",
+      "Clan 306",
+      "Clan 351",
+      "Clan 353",
+      "Clan 369"
      ]
     }
    ]
@@ -891,80 +1131,76 @@
  ],
  [
   "ok",
-  "selected clan:10"
+  "selected clan:462"
  ],
  [
-  "panel clan:10 at turn 285",
+  "panel clan:462 at turn 284",
   {
    "numbers": {
-    "Civ": "None (unaligned)",
-    "People": "4.6",
-    "Fed": "86%",
-    "Territory": "2 tiles",
+    "Civ": "Blue",
+    "People": "6.74",
+    "Fed": "127%",
+    "Territory": "1 tiles",
     "Lives by": "gathering",
-    "Store": "0 food",
-    "Salt": "10.89",
-    "Obsidian": "0.06",
-    "Route": "6 days a turn",
-    "Leanings": "none",
-    "Days": "gathering 15.5",
-    "Last route": "ended turn 284: it no longer paid"
+    "Levy": "none",
+    "Store": "2.95 food",
+    "Route": "13.33 days a turn",
+    "Leanings": "Blue 91%",
+    "Days": "gathering 14.6"
    },
    "lists": []
   }
  ],
  [
-  "clan 10 salt lots",
+  "clan 462 salt lots",
   [
    {
     "good": 6,
     "markets": [
-     33,
-     33,
-     33,
-     33,
-     34
+     291,
+     291,
+     291,
+     291,
+     291,
+     114
     ],
-    "share": 0.3278455033017698,
-    "source": 364
+    "share": 0.48974094099077864,
+    "source": 697
    },
    {
     "good": 6,
     "markets": [
-     33,
-     33,
-     33,
-     33,
-     34
+     35,
+     35,
+     35,
+     35,
+     35,
+     114
     ],
-    "share": 0.2919129327015759,
-    "source": 490
+    "share": 0.22216640108946736,
+    "source": 235
    },
    {
     "good": 6,
     "markets": [
-     33,
-     33,
-     33,
-     33,
-     33,
-     34
+     291,
+     291,
+     291,
+     291,
+     291,
+     114
     ],
-    "share": 0.21997959401972675,
-    "source": 364
+    "share": 0.22002255190406078,
+    "source": 740
    },
    {
     "good": 6,
     "markets": [
-     33,
-     33,
-     33,
-     33,
-     33,
-     34
+     114,
+     114
     ],
-    "share": 0.16026196997692754,
-    "source": 490
+    "share": 0.06807010601569324,
+    "source": 506
    }
   ]
  ],
@@ -973,33 +1209,33 @@
   "selected clan:134"
  ],
  [
-  "panel clan:134 at turn 285",
+  "panel clan:134 at turn 284",
   {
    "numbers": {
     "Civ": "None (unaligned)",
     "People": "5.36",
-    "Fed": "92%",
+    "Fed": "91%",
     "Territory": "4 tiles",
     "Lives by": "gathering",
     "Store": "0 food",
-    "Salt": "30.95",
+    "Salt": "29.02",
     "Route": "0 days a turn",
-    "Leanings": "Blue 12%",
-    "Days": "gathering 21.3 · trading 3.8",
-    "Trades": "festival 35 → 451 · 15% of its working days (3.8 days)",
-    "Carries": "up to 0.33 weight each way",
-    "Offered": "salt 0.56",
-    "Brought back": "game 0.01, grain 0.22, fruit 0.01, fish 0.07, shellfish 0.02",
-    "Sale": "sold salt 0.56 · bought game 0.01, grain 0.22, fruit 0.01, fish 0.07, shellfish 0.02",
-    "Net return": "0.32 food this turn, 0.09 a day · 0.09 a day over its trips",
-    "Share because": "the markets suggest 1.94 food for these days"
+    "Leanings": "none",
+    "Days": "gathering 22.5 · trading 2.5",
+    "Trades": "festival 35 → 114 · 10% of its working days (2.5 days)",
+    "Carries": "up to 0.23 weight each way",
+    "Offered": "salt 0.3",
+    "Brought back": "game 0.01, grain 0.17, fish 0.04, shellfish 0.01",
+    "Sale": "sold salt 0.3 · bought game 0.01, grain 0.17, fish 0.04, shellfish 0.01",
+    "Net return": "0.23 food this turn, 0.09 a day · 0.09 a day over its trips",
+    "Share because": "the markets suggest 0.18 food for these days"
    },
    "lists": [
     {
      "label": "Trades between",
      "rows": [
       "Festival 35",
-      "Festival 451"
+      "Festival 114"
      ]
     }
    ]
@@ -1008,46 +1244,46 @@
  [
   "clan 134",
   {
-   "turn": 285,
+   "turn": 284,
    "clan": 134,
    "civ": null,
    "festival": 35,
-   "share": 0.15,
+   "share": 0.1,
    "worked": {
     "brew": 0,
     "dig": 0,
     "fields": 0,
-    "gather": 21.25931876209986,
+    "gather": 22.509866924576322,
     "herd": 0,
-    "trade": 3.7516444874293877
+    "trade": 2.501096324952925
    },
    "route": {
     "home": 35,
-    "far": 451,
+    "far": 114,
     "path": [
      350,
      381,
      413,
      445,
-     476,
-     506
+     444,
+     475,
+     505
     ],
-    "days": 3.752,
-    "daysThereAndBack": 22.667,
+    "days": 2.501,
+    "daysThereAndBack": 22,
     "offered": {
-     "salt": 0.558
+     "salt": 0.305
     },
     "back": {
-     "game": 0.009,
-     "grain": 0.221,
-     "fruit": 0.008,
-     "fish": 0.074,
-     "shellfish": 0.015,
-     "animals": 0.004
+     "game": 0.011,
+     "grain": 0.165,
+     "fruit": 0.003,
+     "fish": 0.041,
+     "shellfish": 0.007
     },
-    "foodThisTurn": 0.322,
-    "foodADay": 0.087,
-    "expected": 1.942,
+    "foodThisTurn": 0.227,
+    "foodADay": 0.091,
+    "expected": 0.183,
     "learned": false
    },
    "rows": [
@@ -1055,12 +1291,12 @@
      "market": 35,
      "role": "home",
      "net": {
-      "game": 0.027,
-      "grain": -0.288,
-      "fruit": 0.101,
-      "fish": 0.065,
-      "shellfish": 0.051,
-      "salt": 0.175
+      "game": 0.028,
+      "grain": -0.285,
+      "fruit": 0.104,
+      "fish": 0.06,
+      "shellfish": 0.049,
+      "salt": -0.046
      },
      "brought": {
       "game": 0.024,
@@ -1068,7 +1304,7 @@
       "fruit": 0.019,
       "fish": 0.102,
       "shellfish": 0.051,
-      "salt": 31.267
+      "salt": 29.312
      },
      "kept": {
       "game": 0.2,
@@ -1081,30 +1317,29 @@
      "crossed": {}
     },
     {
-     "market": 451,
+     "market": 114,
      "role": "visitor",
      "net": {
-      "game": 0.009,
-      "grain": 0.221,
-      "fruit": 0.008,
-      "fish": 0.074,
-      "shellfish": 0.015,
-      "animals": 0.004,
-      "salt": -0.558
+      "game": 0.011,
+      "grain": 0.165,
+      "fruit": 0.003,
+      "fish": 0.041,
+      "shellfish": 0.007,
+      "salt": -0.305
      },
      "brought": {
-      "salt": 0.558
+      "salt": 0.305
      },
      "kept": {
-      "game": 0.251,
-      "grain": 3.862,
-      "fruit": 0.281,
-      "fish": 1.025,
-      "shellfish": 0.531,
-      "salt": 30.947
+      "game": 0.252,
+      "grain": 3.865,
+      "fruit": 0.284,
+      "fish": 1.02,
+      "shellfish": 0.529,
+      "salt": 29.025
      },
      "crossed": {
-      "salt": 0.558
+      "salt": 0.305
      }
     }
    ],
@@ -1121,8 +1356,9 @@
      381,
      413,
      445,
-     476,
-     506
+     444,
+     475,
+     505
     ],
     "cut": null,
     "bright": true
@@ -1136,32 +1372,32 @@
     {
      "good": "salt",
      "dir": 1,
-     "x": 3.814,
-     "y": 8.702
+     "x": 4.03,
+     "y": 8.327
     },
     {
      "good": "salt",
      "dir": 1,
-     "x": 5.979,
-     "y": 4.952
+     "x": 4.896,
+     "y": 3.827
     },
     {
      "good": "game",
      "dir": -1,
-     "x": 5.712,
-     "y": 4.798
+     "x": 4.63,
+     "y": 3.673
     },
     {
      "good": "game",
      "dir": -1,
-     "x": 3.547,
-     "y": 8.548
+     "x": 3.764,
+     "y": 8.173
     },
     {
      "good": "grain",
      "dir": -1,
-     "x": 5.279,
-     "y": 5.548
+     "x": 4.413,
+     "y": 4.952
     },
     {
      "good": "grain",
@@ -1170,114 +1406,90 @@
      "y": 9.298
     },
     {
-     "good": "fruit",
+     "good": "fish",
      "dir": -1,
-     "x": 4.846,
-     "y": 6.298
-    },
-    {
-     "good": "fruit",
-     "dir": -1,
-     "x": 2.681,
-     "y": 10.048
+     "x": 5.063,
+     "y": 6.077
     },
     {
      "good": "fish",
+     "dir": -1,
+     "x": 5.929,
+     "y": 1.423
+    },
+    {
+     "good": "shellfish",
      "dir": -1,
      "x": 4.413,
      "y": 7.048
     },
     {
-     "good": "fish",
-     "dir": -1,
-     "x": 6.578,
-     "y": 3.298
-    },
-    {
      "good": "shellfish",
      "dir": -1,
-     "x": 3.98,
-     "y": 7.798
-    },
-    {
-     "good": "shellfish",
-     "dir": -1,
-     "x": 6.145,
-     "y": 4.048
+     "x": 5.279,
+     "y": 2.548
     }
    ],
    [
     {
      "good": "salt",
      "dir": 1,
-     "x": 4.247,
-     "y": 7.952
+     "x": 4.55,
+     "y": 7.427
     },
     {
      "good": "salt",
      "dir": 1,
-     "x": 6.412,
-     "y": 4.202
+     "x": 5.416,
+     "y": 2.927
     },
     {
      "good": "game",
      "dir": -1,
-     "x": 5.279,
-     "y": 5.548
+     "x": 4.283,
+     "y": 4.727
     },
     {
      "good": "game",
      "dir": -1,
-     "x": 3.114,
-     "y": 9.298
+     "x": 3.244,
+     "y": 9.073
     },
     {
      "good": "grain",
      "dir": -1,
-     "x": 4.846,
-     "y": 6.298
+     "x": 4.933,
+     "y": 5.852
     },
     {
      "good": "grain",
      "dir": -1,
-     "x": 2.681,
-     "y": 10.048
-    },
-    {
-     "good": "fruit",
-     "dir": -1,
-     "x": 4.413,
-     "y": 7.048
-    },
-    {
-     "good": "fruit",
-     "dir": -1,
-     "x": 6.578,
-     "y": 3.298
+     "x": 2.595,
+     "y": 10.198
     },
     {
      "good": "fish",
      "dir": -1,
-     "x": 3.98,
-     "y": 7.798
+     "x": 4.543,
+     "y": 6.823
     },
     {
      "good": "fish",
      "dir": -1,
-     "x": 6.145,
-     "y": 4.048
+     "x": 5.409,
+     "y": 2.323
     },
     {
      "good": "shellfish",
      "dir": -1,
-     "x": 3.547,
-     "y": 8.548
+     "x": 3.894,
+     "y": 7.948
     },
     {
      "good": "shellfish",
      "dir": -1,
-     "x": 5.712,
-     "y": 4.798
+     "x": 4.76,
+     "y": 3.448
     }
    ]
   ]
@@ -1293,106 +1505,80 @@
  [
   "overview",
   {
-   "routes": 14
+   "routes": 9
   }
  ],
  [
-  "clan 175",
+  "clan 19",
   {
-   "turn": 296,
-   "clan": 175,
+   "turn": 290,
+   "clan": 19,
    "civ": null,
-   "festival": 273,
-   "share": 0.2,
+   "festival": 32,
+   "share": 0.05,
    "worked": {
     "brew": 0,
     "dig": 0,
     "fields": 0,
-    "gather": 17.528670507788668,
+    "gather": 25.44569787067096,
     "herd": 0,
-    "trade": 4.382167626947167
+    "trade": 1.3392472563511033
    },
    "route": {
-    "home": 273,
-    "far": 291,
+    "home": 32,
+    "far": 31,
     "path": [
-     758,
-     738,
-     717,
-     694,
-     671,
-     646,
-     621
+     44,
+     43,
+     42,
+     41,
+     40,
+     39,
+     38,
+     57,
+     77,
+     76
     ],
-    "days": 4.382,
-    "daysThereAndBack": 12.667,
+    "days": 1.339,
+    "daysThereAndBack": 20,
     "offered": {
-     "salt": 1.292
+     "salt": 0.006
     },
     "back": {
-     "game": 0.015,
-     "grain": 0.262,
-     "fruit": 0.011,
-     "fish": 0.27,
-     "shellfish": 0.103,
-     "animals": 0.054,
-     "salt": 0.004
+     "game": 0.005,
+     "grain": 0.097,
+     "fish": 0.026,
+     "shellfish": 0.004,
+     "animals": 0.002
     },
-    "foodThisTurn": 0.572,
-    "foodADay": 0.126,
-    "expected": 1.084,
+    "foodThisTurn": 0.135,
+    "foodADay": 0.1,
+    "expected": 0.108,
     "learned": false
    },
    "rows": [
     {
-     "market": 273,
-     "role": "home",
-     "net": {
-      "game": -0.029,
-      "grain": -0.515,
-      "fruit": -0.237,
-      "fish": 0.665,
-      "shellfish": 0.317,
-      "salt": 1.344
-     },
-     "brought": {
-      "game": 0.072,
-      "grain": 1.015,
-      "fruit": 0.31,
-      "salt": 3.016
-     },
-     "kept": {
-      "game": 0.146,
-      "grain": 2.06,
-      "fruit": 0.629
-     },
-     "crossed": {}
-    },
-    {
-     "market": 291,
+     "market": 31,
      "role": "visitor",
      "net": {
-      "game": 0.015,
-      "grain": 0.262,
-      "fruit": 0.011,
-      "fish": 0.27,
-      "shellfish": 0.103,
-      "animals": 0.054,
-      "salt": -1.288
+      "game": 0.005,
+      "grain": 0.097,
+      "fish": 0.026,
+      "shellfish": 0.004,
+      "animals": 0.002,
+      "salt": -0.006
      },
      "brought": {
-      "salt": 1.292
+      "salt": 0.006
      },
      "kept": {
-      "game": 0.189,
-      "grain": 2.56,
-      "fruit": 0.702,
-      "fish": 0.665,
-      "shellfish": 0.317,
-      "salt": 3.069
+      "game": 0.112,
+      "fish": 4.44,
+      "shellfish": 2.165,
+      "salt": 0.659
      },
      "crossed": {
-      "salt": 1.288
+      "salt": 0.006
      }
     }
    ],
@@ -1400,102 +1586,74 @@
   }
  ],
  [
-  "clan 175",
+  "clan 19",
   {
-   "turn": 297,
-   "clan": 175,
+   "turn": 291,
+   "clan": 19,
    "civ": null,
-   "festival": 273,
-   "share": 0.25,
+   "festival": 32,
+   "share": 0.05,
    "worked": {
     "brew": 0,
     "dig": 0,
     "fields": 0,
-    "gather": 16.433128601051877,
+    "gather": 25.44569787067096,
     "herd": 0,
-    "trade": 5.477709533683958
+    "trade": 1.3392472563511033
    },
    "route": {
-    "home": 273,
-    "far": 291,
+    "home": 32,
+    "far": 31,
     "path": [
-     758,
-     738,
-     717,
-     694,
-     671,
-     646,
-     621
+     44,
+     43,
+     42,
+     41,
+     40,
+     39,
+     38,
+     57,
+     77,
+     76
     ],
-    "days": 5.478,
-    "daysThereAndBack": 12.667,
+    "days": 1.339,
+    "daysThereAndBack": 20,
     "offered": {
-     "salt": 2.026
+     "salt": 0.006
     },
     "back": {
-     "game": 0.019,
-     "grain": 0.349,
-     "fruit": 0.013,
-     "fish": 0.326,
-     "shellfish": 0.122,
-     "animals": 0.059,
-     "salt": 0.012
+     "game": 0.005,
+     "grain": 0.099,
+     "fish": 0.025,
+     "shellfish": 0.004
     },
-    "foodThisTurn": 0.724,
-    "foodADay": 0.128,
-    "expected": 0.691,
+    "foodThisTurn": 0.134,
+    "foodADay": 0.1,
+    "expected": 0.134,
     "learned": true
    },
    "rows": [
     {
-     "market": 273,
-     "role": "home",
-     "net": {
-      "game": -0.027,
-      "grain": -0.491,
-      "fruit": -0.232,
-      "fish": 0.687,
-      "shellfish": 0.328,
-      "salt": 1.343
-     },
-     "brought": {
-      "game": 0.071,
-      "grain": 1.007,
-      "fruit": 0.307,
-      "salt": 3.073
-     },
-     "kept": {
-      "game": 0.147,
-      "grain": 2.068,
-      "fruit": 0.632
-     },
-     "crossed": {}
-    },
-    {
-     "market": 291,
+     "market": 31,
      "role": "visitor",
      "net": {
-      "game": 0.019,
-      "grain": 0.349,
-      "fruit": 0.013,
-      "fish": 0.326,
-      "shellfish": 0.122,
-      "animals": 0.059,
-      "salt": -2.013
+      "game": 0.005,
+      "grain": 0.099,
+      "fish": 0.025,
+      "shellfish": 0.004,
+      "salt": -0.006
      },
      "brought": {
-      "salt": 2.026
+      "salt": 0.006
      },
      "kept": {
-      "game": 0.191,
-      "grain": 2.584,
-      "fruit": 0.707,
-      "fish": 0.687,
-      "shellfish": 0.328,
-      "salt": 2.39
+      "game": 0.112,
+      "fish": 4.44,
+      "shellfish": 2.165,
+      "salt": 0.653
      },
      "crossed": {
-      "salt": 2.013
+      "salt": 0.006
      }
     }
    ],
@@ -1503,102 +1661,78 @@
   }
  ],
  [
-  "clan 175",
+  "clan 19",
   {
-   "turn": 298,
-   "clan": 175,
+   "turn": 292,
+   "clan": 19,
    "civ": null,
-   "festival": 273,
-   "share": 0.3,
+   "festival": 32,
+   "share": 0.1,
    "worked": {
     "brew": 0,
     "dig": 0,
     "fields": 0,
-    "gather": 15.337586694315082,
+    "gather": 24.106450614319858,
     "herd": 0,
-    "trade": 6.57325144042075
+    "trade": 2.6784945127022066
    },
    "route": {
-    "home": 273,
-    "far": 291,
+    "home": 32,
+    "far": 31,
     "path": [
-     758,
-     738,
-     717,
-     694,
-     671,
-     646,
-     621
+     44,
+     43,
+     42,
+     41,
+     40,
+     39,
+     38,
+     57,
+     77,
+     76
     ],
-    "days": 6.573,
-    "daysThereAndBack": 12.667,
+    "days": 2.678,
+    "daysThereAndBack": 20,
     "offered": {
-     "salt": 1.223
+     "salt": 0.025
     },
     "back": {
-     "game": 0.023,
-     "grain": 0.456,
-     "fruit": 0.015,
-     "fish": 0.369,
-     "shellfish": 0.136,
-     "animals": 0.068,
-     "salt": 0.002
+     "game": 0.01,
+     "grain": 0.195,
+     "fruit": 0.001,
+     "fish": 0.048,
+     "shellfish": 0.008,
+     "animals": 0.01
     },
-    "foodThisTurn": 0.947,
-    "foodADay": 0.133,
-    "expected": 0.841,
+    "foodThisTurn": 0.272,
+    "foodADay": 0.1,
+    "expected": 0.251,
     "learned": true
    },
    "rows": [
     {
-     "market": 273,
-     "role": "home",
-     "net": {
-      "game": -0.03,
-      "grain": -0.546,
-      "fruit": -0.253,
-      "fish": 0.724,
-      "shellfish": 0.345,
-      "salt": 1.341
-     },
-     "brought": {
-      "game": 0.078,
-      "grain": 1.104,
-      "fruit": 0.337,
-      "salt": 2.403
-     },
-     "kept": {
-      "game": 0.14,
-      "grain": 1.971,
-      "fruit": 0.602
-     },
-     "crossed": {}
-    },
-    {
-     "market": 291,
+     "market": 31,
      "role": "visitor",
      "net": {
-      "game": 0.023,
-      "grain": 0.456,
-      "fruit": 0.015,
-      "fish": 0.369,
-      "shellfish": 0.136,
-      "animals": 0.068,
-      "salt": -1.221
+      "game": 0.01,
+      "grain": 0.195,
+      "fruit": 0.001,
+      "fish": 0.048,
+      "shellfish": 0.008,
+      "animals": 0.01,
+      "salt": -0.025
      },
      "brought": {
-      "salt": 1.223
+      "salt": 0.025
      },
      "kept": {
-      "game": 0.187,
-      "grain": 2.529,
-      "fruit": 0.686,
-      "fish": 0.724,
-      "shellfish": 0.345,
-      "salt": 2.521
+      "game": 0.112,
+      "fish": 4.44,
+      "shellfish": 2.165,
+      "salt": 0.628
      },
      "crossed": {
-      "salt": 1.221
+      "salt": 0.025
      }
     }
    ],
@@ -1606,101 +1740,78 @@
   }
  ],
  [
-  "clan 175",
+  "clan 19",
   {
-   "turn": 299,
-   "clan": 175,
+   "turn": 293,
+   "clan": 19,
    "civ": null,
-   "festival": 273,
-   "share": 0.35,
+   "festival": 32,
+   "share": 0.1,
    "worked": {
     "brew": 0,
     "dig": 0,
     "fields": 0,
-    "gather": 14.242044787578292,
+    "gather": 24.106450614319858,
     "herd": 0,
-    "trade": 7.668793347157541
+    "trade": 2.6784945127022066
    },
    "route": {
-    "home": 273,
-    "far": 291,
+    "home": 32,
+    "far": 31,
     "path": [
-     758,
-     738,
-     717,
-     694,
-     671,
-     646,
-     621
+     44,
+     43,
+     42,
+     41,
+     40,
+     39,
+     38,
+     57,
+     77,
+     76
     ],
-    "days": 7.669,
-    "daysThereAndBack": 12.667,
+    "days": 2.678,
+    "daysThereAndBack": 20,
     "offered": {
-     "salt": 3.842
+     "salt": 0.019
     },
     "back": {
-     "game": 0.017,
-     "grain": 0.293,
-     "fruit": 0.009,
-     "fish": 0.241,
-     "shellfish": 0.093,
-     "animals": 0.043,
-     "salt": 0.044
+     "game": 0.01,
+     "grain": 0.188,
+     "fruit": 0.001,
+     "fish": 0.05,
+     "shellfish": 0.011,
+     "animals": 0.015
     },
-    "foodThisTurn": -0.192,
-    "foodADay": 0.085,
-    "expected": 1.018,
+    "foodThisTurn": 0.275,
+    "foodADay": 0.101,
+    "expected": 0.176,
     "learned": true
    },
    "rows": [
     {
-     "market": 273,
-     "role": "home",
-     "net": {
-      "game": -0.032,
-      "grain": -0.611,
-      "fruit": -0.245,
-      "fish": 0.645,
-      "shellfish": 0.308,
-      "salt": 1.341
-     },
-     "brought": {
-      "game": 0.074,
-      "grain": 1.109,
-      "fruit": 0.317,
-      "salt": 2.5
-     },
-     "kept": {
-      "game": 0.144,
-      "grain": 2.178,
-      "fruit": 0.622
-     },
-     "crossed": {}
-    },
-    {
-     "market": 291,
+     "market": 31,
      "role": "visitor",
      "net": {
-      "game": 0.017,
-      "grain": 0.293,
-      "fruit": 0.009,
-      "fish": 0.241,
-      "shellfish": 0.093,
-      "animals": 0.043,
-      "salt": -3.797
+      "game": 0.01,
+      "grain": 0.188,
+      "fruit": 0.001,
+      "fish": 0.05,
+      "shellfish": 0.011,
+      "animals": 0.015,
+      "salt": -0.019
      },
      "brought": {
-      "salt": 3.842
+      "salt": 0.019
      },
      "kept": {
-      "game": 0.186,
-      "grain": 2.677,
-      "fruit": 0.694,
-      "fish": 0.645,
-      "shellfish": 0.308
+      "game": 0.082,
+      "fish": 3.24,
+      "shellfish": 1.565,
+      "salt": 0.609
      },
      "crossed": {
-      "salt": 3.797
+      "salt": 0.019
      }
     }
    ],
@@ -1708,81 +1819,77 @@
   }
  ],
  [
-  "clan 175",
+  "clan 19",
   {
-   "turn": 300,
-   "clan": 175,
+   "turn": 294,
+   "clan": 19,
    "civ": null,
-   "festival": 273,
-   "share": 0.3,
+   "festival": 32,
+   "share": 0.05,
    "worked": {
     "brew": 0,
     "dig": 0,
     "fields": 0,
-    "gather": 15.337586694315082,
+    "gather": 12.547004470933862,
     "herd": 0,
-    "trade": 6.57325144042075
+    "trade": 0.6603686563649402
    },
    "route": {
-    "home": 273,
-    "far": 291,
+    "home": 32,
+    "far": 31,
     "path": [
-     758,
-     738,
-     717,
-     694,
-     671,
-     646,
-     621
+     44,
+     43,
+     42,
+     41,
+     40,
+     39,
+     38,
+     57,
+     77,
+     76
     ],
-    "days": 6.573,
-    "daysThereAndBack": 12.667,
-    "offered": {},
-    "back": {},
-    "foodThisTurn": 0,
-    "foodADay": 0.06,
-    "expected": 0.655,
+    "days": 0.66,
+    "daysThereAndBack": 20,
+    "offered": {
+     "salt": 0.001
+    },
+    "back": {
+     "game": 0.002,
+     "grain": 0.046,
+     "fish": 0.013,
+     "shellfish": 0.003,
+     "animals": 0.003
+    },
+    "foodThisTurn": 0.067,
+    "foodADay": 0.101,
+    "expected": 0.066,
     "learned": true
    },
    "rows": [
     {
-     "market": 273,
-     "role": "home",
+     "market": 31,
+     "role": "visitor",
      "net": {
-      "game": -0.038,
-      "grain": -0.681,
-      "fruit": -0.317,
-      "fish": 0.906,
-      "shellfish": 0.432,
-      "salt": 1.341
+      "game": 0.002,
+      "grain": 0.046,
+      "fish": 0.013,
+      "shellfish": 0.003,
+      "animals": 0.003,
+      "salt": -0.001
      },
      "brought": {
-      "game": 0.103,
-      "grain": 1.447,
-      "fruit": 0.442,
-      "salt": 0.044
+      "salt": 0.001
      },
      "kept": {
-      "game": 0.115,
-      "grain": 1.628,
-      "fruit": 0.497
+      "game": 0.082,
+      "fish": 3.24,
+      "shellfish": 1.565,
+      "salt": 0.303
      },
-     "crossed": {}
-    },
-    {
-     "market": 291,
-     "role": "visitor",
-     "net": {},
-     "brought": {},
-     "kept": {
-      "game": 0.18,
-      "grain": 2.394,
-      "fruit": 0.623,
-      "fish": 0.906,
-      "shellfish": 0.432,
-      "salt": 1.386
-     },
-     "crossed": {}
+     "crossed": {
+      "salt": 0.001
+     }
     }
    ],
    "cut": null
@@ -1790,36 +1897,36 @@
  ],
  [
   "ok",
-  "selected clan:175"
+  "selected clan:19"
  ],
  [
-  "panel clan:175 at turn 300",
+  "panel clan:19 at turn 294",
   {
    "numbers": {
     "Civ": "None (unaligned)",
-    "People": "4.7",
-    "Fed": "89%",
-    "Territory": "2 tiles",
+    "People": "3.25",
+    "Fed": "100%",
+    "Territory": "4 tiles",
     "Lives by": "gathering",
-    "Store": "0 food",
-    "Salt": "1.39",
+    "Store": "1.06 food",
+    "Salt": "0.19",
     "Route": "0 days a turn",
     "Leanings": "none",
-    "Days": "gathering 15.3 · trading 6.6",
-    "Trades": "festival 273 → 291 · 30% of its working days (6.6 days)",
-    "Carries": "up to 1.04 weight each way",
+    "Days": "gathering 12.5 · trading 0.7",
+    "Trades": "festival 32 → 31 · 5% of its working days (0.7 days)",
+    "Carries": "up to 0.07 weight each way",
     "Offered": "nothing",
-    "Brought back": "nothing",
-    "Sale": "sold nothing · bought nothing",
-    "Net return": "0 food this turn, 0 a day · 0.06 a day over its trips",
-    "Share because": "its returns suggest 0.66 food for these days"
+    "Brought back": "grain 0.05, fish 0.01",
+    "Sale": "sold nothing · bought grain 0.05, fish 0.01",
+    "Net return": "0.07 food this turn, 0.1 a day · 0.1 a day over its trips",
+    "Share because": "its returns suggest 0.07 food for these days"
    },
    "lists": [
     {
      "label": "Trades between",
      "rows": [
-      "Festival 273",
-      "Festival 291"
+      "Festival 32",
+      "Festival 31"
      ]
     }
    ]
@@ -1830,103 +1937,91 @@
   [
    {
     "kind": "clan",
-    "id": 173,
-    "tile": 295,
+    "id": 654,
+    "tile": 44,
     "good": "salt",
-    "amount": 12.387081138388307,
-    "source": 419,
+    "amount": 0.3715705477420031,
+    "source": 422,
     "markets": [
      236,
-     258,
-     258,
-     258,
-     258,
-     258
+     32
     ]
    },
    {
     "kind": "clan",
-    "id": 682,
+    "id": 654,
+    "tile": 44,
+    "good": "salt",
+    "amount": 0.28866656337828794,
+    "source": 419,
+    "markets": [
+     236,
+     32
+    ]
+   },
+   {
+    "kind": "clan",
+    "id": 579,
+    "tile": 166,
+    "good": "salt",
+    "amount": 0.27805547959495847,
+    "source": 364,
+    "markets": [
+     33,
+     33,
+     450
+    ]
+   },
+   {
+    "kind": "clan",
+    "id": 834,
     "tile": 474,
     "good": "salt",
-    "amount": 0.24560643595631482,
-    "source": 419,
-    "markets": [
-     236,
-     236,
-     236,
-     236,
-     35,
-     639
-    ]
-   },
-   {
-    "kind": "clan",
-    "id": 679,
-    "tile": 533,
-    "good": "salt",
-    "amount": 0.19864555414799226,
-    "source": 419,
-    "markets": [
-     236,
-     236,
-     236,
-     236,
-     35,
-     639
-    ]
-   },
-   {
-    "kind": "clan",
-    "id": 679,
-    "tile": 533,
-    "good": "salt",
-    "amount": 0.18466058894158488,
+    "amount": 0.19811823436986023,
     "source": 422,
     "markets": [
      236,
      236,
      236,
      236,
-     35,
-     639
+     236,
+     671
     ]
    },
    {
     "kind": "clan",
-    "id": 708,
-    "tile": 155,
+    "id": 813,
+    "tile": 443,
     "good": "salt",
-    "amount": 0.15575270849500347,
+    "amount": 0.1486690298822343,
     "source": 422,
     "markets": [
-     35,
-     35,
-     36,
-     36,
-     36,
-     36
+     236,
+     671
     ]
    }
   ]
  ],
  [
   "ok",
-  "selected clan:173"
+  "selected clan:654"
  ],
  [
-  "panel clan:173 at turn 481",
+  "panel clan:654 at turn 481",
   {
    "numbers": {
     "Civ": "None (unaligned)",
-    "People": "6.04",
+    "People": "6.64",
     "Fed": "100%",
-    "Territory": "5 tiles",
-    "Lives by": "gathering",
+    "Territory": "4 tiles",
+    "Lives by": "herding",
+    "Herd": "6.0 animals · land carries 12.0 · its animals carry 3.8 of the 5.8 food it takes to its festival",
     "Store": "0 food",
-    "Salt": "38",
-    "Leanings": "none",
-    "Days": "gathering 28.2"
+    "Salt": "0.66",
+    "Route": "0 days a turn",
+    "Leanings": "Blue 1%",
+    "Days": "gathering 29.4 · herding 1.5",
+    "Last route": "ended turn 452: it no longer paid"
    },
    "lists": []
   }
@@ -1936,35 +2031,131 @@
   {
    "at": {
     "q": 0,
-    "r": 11,
+    "r": 14,
     "terrain": "coast",
-    "tile": 419
+    "tile": 422
    },
-   "civ": 455,
-   "claim": 602,
+   "civ": 454,
+   "claim": 184,
    "events": [
     {
      "alert": false,
      "civ": null,
-     "clan": 202,
-     "kind": "clanMerged",
+     "clan": 798,
+     "kind": "clanStarving",
      "market": null,
-     "other": 167,
-     "text": "Clan 202 merges into clan 167",
-     "tile": 419,
-     "turn": 106,
+     "other": null,
+     "text": "Clan 798 is starving",
+     "tile": 422,
+     "turn": 396,
      "unit": null
     },
     {
      "alert": false,
      "civ": null,
-     "clan": 202,
+     "clan": 205,
+     "kind": "clanDivided",
+     "market": null,
+     "other": 798,
+     "text": "Clan 205 divides; clan 798 makes its home at (0, 14)",
+     "tile": 422,
+     "turn": 394,
+     "unit": null
+    },
+    {
+     "alert": false,
+     "civ": null,
+     "clan": 205,
      "kind": "clanStarving",
      "market": null,
      "other": null,
-     "text": "Clan 202 is starving",
-     "tile": 419,
-     "turn": 104,
+     "text": "Clan 205 is starving",
+     "tile": 422,
+     "turn": 244,
+     "unit": null
+    },
+    {
+     "alert": false,
+     "civ": null,
+     "clan": 205,
+     "kind": "clanStarving",
+     "market": null,
+     "other": null,
+     "text": "Clan 205 is starving",
+     "tile": 422,
+     "turn": 235,
+     "unit": null
+    },
+    {
+     "alert": false,
+     "civ": null,
+     "clan": 205,
+     "kind": "clanStarving",
+     "market": null,
+     "other": null,
+     "text": "Clan 205 is starving",
+     "tile": 422,
+     "turn": 233,
+     "unit": null
+    },
+    {
+     "alert": false,
+     "civ": null,
+     "clan": 205,
+     "kind": "clanStarving",
+     "market": null,
+     "other": null,
+     "text": "Clan 205 is starving",
+     "tile": 422,
+     "turn": 231,
+     "unit": null
+    },
+    {
+     "alert": false,
+     "civ": null,
+     "clan": 205,
+     "kind": "clanStarving",
+     "market": null,
+     "other": null,
+     "text": "Clan 205 is starving",
+     "tile": 422,
+     "turn": 223,
+     "unit": null
+    },
+    {
+     "alert": false,
+     "civ": null,
+     "clan": 205,
+     "kind": "clanStarving",
+     "market": null,
+     "other": null,
+     "text": "Clan 205 is starving",
+     "tile": 422,
+     "turn": 217,
+     "unit": null
+    },
+    {
+     "alert": false,
+     "civ": null,
+     "clan": 205,
+     "kind": "clanStarving",
+     "market": null,
+     "other": null,
+     "text": "Clan 205 is starving",
+     "tile": 422,
+     "turn": 128,
+     "unit": null
+    },
+    {
+     "alert": false,
+     "civ": null,
+     "clan": 153,
+     "kind": "clanDivided",
+     "market": null,
+     "other": 205,
+     "text": "Clan 153 divides; clan 205 makes its home at (0, 14)",
+     "tile": 422,
+     "turn": 68,
      "unit": null
     }
    ],
@@ -1985,47 +2176,47 @@
    },
    "state": {
     "cap": [
-     1.0973916251058085,
+     1.5,
      0,
      0,
-     4.4,
-     3.261008279028031,
+     6,
+     4.5,
      0,
      0,
      0,
      0
     ],
-    "claim": 602,
+    "claim": 184,
     "fallow": 0,
-    "fertility": 1.1,
+    "fertility": 1.5,
     "field": 0,
     "flood": false,
     "flow": null,
-    "held": 374,
+    "held": 424,
     "lake": false,
     "pass": false,
     "q": 0,
-    "r": 11,
+    "r": 14,
     "river": 0,
     "source": 6,
     "span": null,
     "stock": [
-     0.3837060334709451,
+     0.04541350238998586,
      0,
      0,
-     3.278278457516793,
-     2.4452286083141628,
+     1.7999999991794435,
+     0.8999999973519656,
      0,
      0,
      0,
      0
     ],
     "take": [
-     0.13129187447095836,
+     0.04541350238998586,
      0,
      0,
-     1.1217215424832072,
-     0.8366786536857747,
+     1.799999999179444,
+     0.8999999973519658,
      0,
      0,
      0,
@@ -2033,17 +2224,17 @@
     ],
     "tame": 0,
     "terrain": 1,
-    "traffic": 48.62465452282351,
+    "traffic": 71.36825599324818,
     "trail": false,
     "trail_cost": 1,
     "trail_work": 0,
     "unheld": 0,
     "unworn": [
-     1.1,
+     1.5,
      0,
      0,
-     4.4,
-     3.3,
+     6,
+     4.5,
      0,
      0,
      0,
@@ -2051,11 +2242,11 @@
     ],
     "used": false,
     "wear": [
-     0.0023712499038106094,
      0,
      0,
      0,
-     0.011815673021808713,
+     0,
+     0,
      0,
      0,
      0,

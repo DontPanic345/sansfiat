@@ -18,9 +18,7 @@ pub struct TradingRules {
     pub learn: u32,
     /// Turns a clan waits after dropping a route before it takes up another.
     pub rest: u32,
-    /// The most of a ware's last supply at home a clan reckons it can buy to carry.
-    pub buy: f64,
-    /// The most of its food a clan reckons on spending there.
+    /// The most of the food it brings to its own festival that a trader bids for wares to carry on.
     pub purse: f64,
     /// The most food a unit of a ware is reckoned to fetch.
     pub price_cap: f64,
@@ -34,18 +32,18 @@ pub struct TradingRules {
 pub const TRADING: TradingRules = TradingRules {
     reach: 20.0 * DAY,
     notch: 0.05,
-    margin: 0.02,
+    margin: 0.002,
     stay: 1.15,
     trust: 0.7,
     learn: 5,
-    rest: 10,
-    buy: 0.1,
+    rest: 3,
     purse: 0.1,
     price_cap: 5.0,
     smooth: 0.7,
     full: 0.9,
-    note: "The sketch's start (relay/specs/554/probe.md). The nearest markets are 16 to 45 days apart there and back, \
-           so a reach of 20 keeps a walk to a neighbour; a share moves a notch as fields do; an estimate is \
-           trusted at 0.7 and replaced after 5 returns; a dropped route rests 10 turns, so it isn't taken up \
-           again the next turn.",
+    note: "relay/specs/554/glaze.md has what was tried. The nearest markets are 16 to 45 days apart there and back, \
+           so a reach of 20 keeps a walk to a neighbour; a share moves a notch as fields do; a notch of a clan of \
+           eight's days brings about 0.11 food, 0.014 a person, so the margin is well under that; an estimate is \
+           trusted at 0.7 and replaced after 5 returns; a dropped route rests 3 turns, so it isn't taken up again \
+           the next turn and a clan with new wares soon is.",
 };

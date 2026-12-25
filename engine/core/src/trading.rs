@@ -16,10 +16,11 @@ use crate::data::*;
 use crate::events::{Event, EventKind};
 use crate::exchange;
 use crate::jobs::Job;
-use crate::land::{cost_map, neighbours, path, step_cost};
+use crate::land::{path, step_cost};
 use crate::market::{spread, total, weight, Basket};
 use crate::markets::clearing::{Trip, Visit};
 use crate::markets::{self, Market};
+use crate::reach::{self, Scratch};
 use crate::reap::{self, Split};
 use crate::units::line;
 use crate::world::World;
@@ -126,39 +127,49 @@ fn wares() -> impl Iterator<Item = usize> {
     (0..N).filter(|&g| !GOOD[g].eaten && GOOD[g].uses != Use::Feast)
 }
 
-/// The food walkers who carry `weight` each way are estimated to make between `a` and `b`, by a clan holding `own`
-/// spare wares and `food`: out, those and what it could buy at `a`; back, wares bought at `b` with what they fetched.
-fn returns(a: &Market, b: &Market, own: &Basket, weight: f64, food: f64) -> f64 {
-    let (mut out, mut back) = (weight, weight);
-    let (mut got, mut purse) = (0.0, 0.0);
+/// The food walkers who carry `weight` each way are estimated to make between `a` and `b`, by a clan with `own`
+/// spare wares: out, those; back, what they fetch, as food or as wares dearer at `a`. What they fetch counts only
+/// as far as the walkers can carry it home.
+fn returns(a: &Market, b: &Market, own: &Basket, weight: f64) -> f64 {
+    let sizes = [0.25, 0.5, 1.0];
+    // Out: the room left, the food's worth fetched, and what the wares sold were worth at home.
+    let (mut out, mut purse, mut spent) = (weight, 0.0, 0.0);
     for g in wares() {
-        let buy = (TRADING.buy * a.supply[g]).min(TRADING.purse * food / price(a, g, 0.0).max(1e-3));
-        let (mut top, mut q0) = (0.0, 0.0);
-        for x in [0.25, 0.5, 1.0] {
-            let q = x * (own[g] + buy).min(out / GOOD[g].weight);
-            let v = q * (price(b, g, q) - price(a, g, 0.0));
+        let here = price(a, g, 0.0);
+        let (mut top, mut sold, mut fetched) = (0.0, 0.0, 0.0);
+        for x in sizes {
+            let q = x * own[g].min(out / GOOD[g].weight);
+            let got = q * price(b, g, q);
+            let v = got.min(weight - purse) - q * here;
             if v > top {
-                (top, q0) = (v, q);
+                (top, sold, fetched) = (v, q, got);
             }
         }
-        got += top;
-        out -= q0 * GOOD[g].weight;
-        purse += q0 * price(b, g, q0);
+        out = (out - sold * GOOD[g].weight).max(0.0);
+        purse += fetched;
+        spent += sold * here;
     }
+    // Back: wares worth more at home than the food they displace, and food in the room they leave.
+    let (mut room, mut goods) = (weight, 0.0);
     for g in wares() {
-        let (mut top, mut q0) = (0.0, 0.0);
-        for x in [0.25, 0.5, 1.0] {
-            let q = x * (0.5 * b.supply[g]).min(back / GOOD[g].weight).min(purse / price(b, g, 0.0).max(1e-3));
-            let v = q * (price(a, g, q) - price(b, g, -q));
-            if v > top {
-                (top, q0) = (v, q);
+        let mut top = purse.min(room);
+        let mut best = None;
+        for x in sizes {
+            let q = x * (0.5 * b.supply[g]).min(room / GOOD[g].weight).min(purse / price(b, g, 0.0).max(1e-3));
+            let (paid, worth) = (q * price(b, g, -q), q * price(a, g, q));
+            let v = worth + (purse - paid).min(room - q * GOOD[g].weight);
+            if paid <= purse && v > top {
+                top = v;
+                best = Some((q, paid, worth));
             }
         }
-        got += top;
-        back -= q0 * GOOD[g].weight;
-        purse -= q0 * price(b, g, -q0);
+        if let Some((q, paid, worth)) = best {
+            purse -= paid;
+            room = (room - q * GOOD[g].weight).max(0.0);
+            goods += worth;
+        }
     }
-    got * TRADING.trust
+    goods + purse.min(room) - spent
 }
 
 /// What the route has shown `days` would bring: loads that weren't full would have gone with fewer days and
@@ -186,44 +197,84 @@ fn worths(c: &Clan, other: &Market) -> Basket {
     })
 }
 
-/// The markets a walk from tile `from` reaches within reach, by id, with its cost one way: over walkable ground
-/// no rival of `civ` holds (`line::may_cross`; an unaligned clan minds nobody's), the market's own tile excepted,
-/// as a line's ends are. A rival civ's market is none of `civ`'s. `sites` is each market by its tile.
-fn near(w: &World, from: usize, civ: Option<u32>, sites: &BTreeMap<usize, u32>) -> BTreeMap<u32, f64> {
-    let most = TRADING.reach / 2.0;
-    let open = |i: usize| civ.map_or_else(|| line::walkable(w, i), |v| line::may_cross(w, v, i));
-    let costs = cost_map(w, &[from], most, open);
-    let mut out = BTreeMap::new();
-    let mut reach = |mid: u32, cost: f64| {
-        let at = out.entry(mid).or_insert(cost);
-        *at = f64::min(*at, cost);
-    };
-    for (&tile, &cost) in &costs {
-        if let Some(&mid) = sites.get(&tile).filter(|_| tile != from) {
-            reach(mid, cost);
+/// The wares `c` can count on carrying: what it holds past what it will keep back once its harvest has filled its
+/// larder (`actors::keeps_back`).
+fn spare(c: &Clan) -> Basket {
+    let mut full = c.larder();
+    full[GRAIN] += (CLAN.surplus_target * c.people - total(&full)).max(0.0);
+    let keep = actors::keeps_back(&full, c.people);
+    std::array::from_fn(|g| if GOOD[g].eaten { 0.0 } else { (full[g] - keep[g]).max(0.0) })
+}
+
+/// What each good is worth to trader `c` at its own festival `a`: a ware dearer at `b` is worth holding out to
+/// sell there, and worth buying up to one load's sale there (`capacity`), for at most `TRADING.purse` of the food
+/// it brings. The worth is the one at which `market::demand` asks for that much at the last clearing's prices.
+fn bids(w: &World, c: &Clan, a: &Market, b: &Market, capacity: f64) -> Basket {
+    let (own, resale) = (actors::worths(&c.basket, c.people), worths(c, b));
+    let brought = markets::clan_row(w, c, a.id).brought;
+    let foods = || (0..N).filter(|&g| GOOD[g].eaten && a.goods.contains(&g));
+    let n = foods().count().max(1) as f64;
+    let unit = if foods().next().is_some() { foods().map(|g| a.prices[g]).sum::<f64>() / n } else { 1.0 };
+    let food = total(&brought);
+    std::array::from_fn(|g| {
+        if resale[g] <= own[g] {
+            return own[g];
         }
-        if civ.is_none() {
-            continue;
+        let p = a.prices[g] / unit;
+        let sells = (capacity / price(b, g, 0.0).max(1e-3)).min(capacity / GOOD[g].weight);
+        let buys = (sells - brought[g]).max(0.0).min(TRADING.purse * food / p);
+        let left = food - buys * p;
+        if left <= 0.0 {
+            return resale[g];
         }
-        for j in neighbours(w, tile) {
-            let Some(&mid) = sites.get(&j).filter(|_| !costs.contains_key(&j) && line::walkable(w, j)) else {
-                continue;
-            };
-            if let Some(step) = step_cost(w, tile, j).filter(|s| cost + s <= most + 1e-9) {
-                reach(mid, cost + step);
+        (p * (n * (brought[g] + buys) / left).sqrt()).clamp(own[g], resale[g])
+    })
+}
+
+/// Who holds each tile (`civs::holder`), read once for a turn's searches.
+type Ground = Vec<Option<u32>>;
+
+fn ground(w: &World) -> Ground {
+    let mut out: Ground = (0..w.tiles.len()).map(|i| civs::tile_civ(w, i)).collect();
+    let mut held = vec![false; out.len()];
+    for u in w.units.values() {
+        for &i in u.held() {
+            if !std::mem::replace(&mut held[i], true) {
+                out[i] = Some(u.civ);
             }
         }
     }
-    if let Some(v) = civ {
-        out.retain(|&m, _| !exchange::rival(w, v, m));
-    }
     out
+}
+
+/// The markets a walk reaches, by id, each with its cost one way and its tiles after the first.
+type Reached = BTreeMap<u32, (f64, Vec<usize>)>;
+
+/// The markets a walk from tile `from` reaches within reach: over walkable ground no rival of `civ` holds
+/// (`line::may_cross`, read from `ground`; an unaligned clan minds nobody's), the market's own tile excepted, as a
+/// line's ends are. A rival civ's market is none of `civ`'s. `sites` is each market by its tile.
+fn near(
+    w: &World,
+    s: &mut Scratch,
+    ground: &Ground,
+    from: usize,
+    civ: Option<u32>,
+    sites: &BTreeMap<usize, u32>,
+) -> Reached {
+    let open = |i: usize| line::walkable(w, i) && civ.is_none_or(|v| ground[i].is_none_or(|h| h == v));
+    let ends: Vec<usize> = sites
+        .iter()
+        .filter(|&(&i, &m)| i != from && line::walkable(w, i) && civ.is_none_or(|v| !exchange::rival(w, v, m)))
+        .map(|(&i, _)| i)
+        .collect();
+    let found = reach::settle_over(w, s, from, TRADING.reach / 2.0, &ends, open);
+    found.into_iter().map(|(i, way)| (sites[&i], way)).collect()
 }
 
 /// The markets a clan of `civ` (or of none) at tile `from` may trade to, by id, with the walk's cost one way.
 pub fn reached(w: &World, from: usize, civ: Option<u32>) -> BTreeMap<u32, f64> {
     let sites = w.markets.values().map(|m| (m.tile, m.id)).collect();
-    near(w, from, civ, &sites)
+    near(w, &mut Scratch::new(w), &ground(w), from, civ, &sites).into_iter().map(|(m, (cost, _))| (m, cost)).collect()
 }
 
 /// The walk from `from` to `to`, its first tile `from`: the cheapest `near` reckons.
@@ -245,7 +296,14 @@ fn blocked(w: &World, civ: u32, t: &Trading) -> Option<(usize, u32)> {
 }
 
 /// The end of a route that the ground, the markets or the clan's own festival have made impossible.
-fn broken(w: &World, c: &Clan, t: &Trading, reached: Option<&BTreeMap<u32, f64>>) -> Option<Why> {
+fn broken(
+    w: &World,
+    s: &mut Scratch,
+    ground: &Ground,
+    c: &Clan,
+    t: &Trading,
+    reached: Option<&Reached>,
+) -> Option<Why> {
     if c.market != Some(t.home) {
         return Some(Why::Changed);
     }
@@ -260,7 +318,7 @@ fn broken(w: &World, c: &Clan, t: &Trading, reached: Option<&BTreeMap<u32, f64>>
     }
     // Out of reach: cut, if a way within reach is there with nobody's ground minded.
     let sites = BTreeMap::from([(w.markets[&t.market].tile, t.market)]);
-    let open = near(w, w.markets[&t.home].tile, None, &sites).contains_key(&t.market);
+    let open = near(w, s, ground, w.markets[&t.home].tile, None, &sites).contains_key(&t.market);
     Some(if open && c.civ.is_some() { Why::Cut } else { Why::Changed })
 }
 
@@ -316,17 +374,29 @@ struct Choice {
     learned: bool,
 }
 
-/// Whether `choose` weighs routes for `c` this turn: it has labour free, and is not resting or starving with no route.
+/// Whether `choose` weighs routes for `c` this turn: it has labour free and wares to carry, and is not resting
+/// or starving with no route.
 fn weighs(c: &Clan) -> bool {
     let left = c.people * CLAN.work - c.nursing - c.actor.trip();
     let free = left - c.brew.min(left.max(0.0));
-    free > 0.0 && !(c.trade <= 0.0 && (c.rest > 0 || c.starving))
+    free > 0.0 && !(c.trade <= 0.0 && (c.rest > 0 || c.starving)) && !none(&spare(c))
+}
+
+/// Whether a market that could be in reach of festival `home` pays more than it does for one of `c`'s spare
+/// wares: with none, no route can pay (`returns`), and there is nothing to search for.
+fn dearer(w: &World, s: &Scratch, c: &Clan, home: u32) -> bool {
+    let (own, a) = (spare(c), &w.markets[&home]);
+    wares().filter(|&g| own[g] > 0.0).any(|g| {
+        let here = price(a, g, 0.0);
+        let near = |b: &Market| s.could_reach(w, a.tile, b.tile, TRADING.reach / 2.0);
+        w.markets.values().any(|b| price(b, g, 0.0) > here && near(b))
+    })
 }
 
 /// The share of days and the second market that feed clan `c` best, when one adds to what its land would:
 /// each market in reach at a notch more, the same and a notch less of the current share, the most promising
 /// weighed against the land.
-fn choose(w: &World, c: &Clan, home: u32, reached: &BTreeMap<u32, f64>) -> Option<Choice> {
+fn choose(w: &World, c: &Clan, home: u32, reached: &Reached) -> Option<Choice> {
     if !weighs(c) {
         return None;
     }
@@ -334,24 +404,25 @@ fn choose(w: &World, c: &Clan, home: u32, reached: &BTreeMap<u32, f64>) -> Optio
     let free = left - c.brew.min(left.max(0.0));
     let load = markets::walker_load(w, c);
     let store = c.larder();
-    let keep = actors::keeps_back(&store, c.people);
-    let own: Basket = std::array::from_fn(|g| (store[g] - keep[g]).max(0.0));
+    let own = spare(c);
     let n = TRADING.notch;
     let mut shares = vec![(c.trade + n).min(1.0), c.trade, c.trade - n];
     shares.retain(|&s| s >= n - 1e-9);
     shares.dedup();
     let a = &w.markets[&home];
     let mut options: Vec<Choice> = Vec::new();
-    for (&market, &one_way) in reached.iter().filter(|(&m, _)| m != home) {
+    for (&market, &(one_way, _)) in reached.iter().filter(|(&m, _)| m != home) {
         let cost = walk_cost(one_way, 1.0);
         let route = c.trading.as_ref().filter(|t| t.market == market);
         let read = route.filter(|t| t.turns >= TRADING.learn);
         let stay = if route.is_some() { TRADING.stay } else { 1.0 };
         for &share in &shares {
             let days = share * free;
+            let shown = returns(a, &w.markets[&market], &own, days / cost * load);
+            // What a route has brought counts while its markets and the clan's wares still show it.
             let food = match read {
-                Some(t) => learned(t, days),
-                None => returns(a, &w.markets[&market], &own, days / cost * load, total(&store)) * stay,
+                Some(t) => learned(t, days).min(shown),
+                None => shown * TRADING.trust * stay,
             };
             if food > 0.0 {
                 options.push(Choice { share, market, cost, food, learned: read.is_some() });
@@ -389,18 +460,20 @@ pub(crate) fn go(w: &mut World) {
         return;
     }
     let sites: BTreeMap<usize, u32> = w.markets.values().map(|m| (m.tile, m.id)).collect();
+    let (ground, mut scratch) = (ground(w), Scratch::new(w));
     // One search serves every clan of a civ at a festival.
-    let mut searched: BTreeMap<(u32, Option<u32>), BTreeMap<u32, f64>> = BTreeMap::new();
+    let mut searched: BTreeMap<(u32, Option<u32>), Reached> = BTreeMap::new();
     let ids: Vec<u32> = w.clans.keys().copied().collect();
     for id in ids {
         let c = &w.clans[&id];
         let (home, civ) = (c.market, c.civ);
         // The search is only read by a route that is held or weighed this turn.
-        if let Some(home) = home.filter(|_| c.trading.is_some() || weighs(c)) {
-            searched.entry((home, civ)).or_insert_with(|| near(w, w.markets[&home].tile, civ, &sites));
+        if let Some(h) = home.filter(|&h| c.trading.is_some() || (weighs(c) && dearer(w, &scratch, c, h))) {
+            let tile = w.markets[&h].tile;
+            searched.entry((h, civ)).or_insert_with(|| near(w, &mut scratch, &ground, tile, civ, &sites));
         }
         let reached = home.and_then(|h| searched.get(&(h, civ)));
-        if let Some(why) = c.trading.as_ref().and_then(|t| broken(w, c, t, reached)) {
+        if let Some(why) = c.trading.as_ref().and_then(|t| broken(w, &mut scratch, &ground, c, t, reached)) {
             end(w, id, why);
             // A new festival is a new pair, weighed at once; a route lost any other way costs the turn.
             if why != Why::Changed {
@@ -419,15 +492,16 @@ pub(crate) fn go(w: &mut World) {
             }
             continue;
         };
-        take(w, id, home, o);
+        let walk = &searched[&(home, civ)][&o.market].1;
+        let path = std::iter::once(w.markets[&home].tile).chain(walk.iter().copied()).collect();
+        take(w, id, home, o, path);
     }
 }
 
-/// Puts clan `id` on the chosen route, keeping what it has learnt where the pair is the same.
-fn take(w: &mut World, id: u32, home: u32, o: Choice) {
+/// Puts clan `id` on the chosen route, walked over `path`, keeping what it has learnt where the pair is the same.
+fn take(w: &mut World, id: u32, home: u32, o: Choice, path: Vec<usize>) {
     let c = &w.clans[&id];
-    let (from, to) = (w.markets[&home].tile, w.markets[&o.market].tile);
-    let Some(path) = walk(w, c.civ, from, to) else { return };
+    let to = w.markets[&o.market].tile;
     let old = c.trading.as_ref().filter(|t| t.home == home && t.market == o.market);
     let fresh = old.is_none();
     let (was, share) = (c.trade, o.share);
@@ -482,7 +556,7 @@ pub(crate) fn start(w: &mut World, id: u32, market: u32, share: f64, rate: f64) 
     let (from, to) = (w.markets[&home].tile, w.markets[&market].tile);
     let path = walk(w, c.civ, from, to).ok_or("route: no way there")?;
     let cost = path.windows(2).filter_map(|p| step_cost(w, p[0], p[1])).sum();
-    take(w, id, home, Choice { cost: walk_cost(cost, 1.0), ..choice });
+    take(w, id, home, Choice { cost: walk_cost(cost, 1.0), ..choice }, path);
     let t = w.clans.get_mut(&id).unwrap().trading.as_mut().ok_or("route: not taken")?;
     (t.rate, t.turns, t.full) = (rate, TRADING.learn, 1.0);
     Ok(())
@@ -514,7 +588,7 @@ pub(crate) fn visits(w: &World) -> BTreeMap<u32, Visit> {
             days: t.days,
             gain: std::array::from_fn(|g| price(b, g, 0.0) - price(a, g, 0.0)),
             worth: worths(c, a),
-            worth_home: worths(c, b),
+            worth_home: bids(w, c, a, b, t.days / t.cost * t.load),
         };
         out.insert(c.id, visit);
     }
@@ -572,10 +646,10 @@ mod tests {
 
     #[test]
     fn the_same_proceeds_for_more_days_bring_less_a_day_and_change_the_choice() {
-        let (mut short, a) = after(60.0, 30.0);
-        let (mut long, b) = after(60.0, 3000.0);
+        let (mut short, a) = after(12.0, 40.0);
+        let (mut long, b) = after(12.0, 4000.0);
         let rate = |w: &World, id: u32| w.clans[&id].trading.as_ref().unwrap().rate;
-        assert!((rate(&short, a) - 2.0).abs() < 1e-9 && (rate(&long, b) - 0.02).abs() < 1e-9);
+        assert!((rate(&short, a) - 0.3).abs() < 1e-9 && (rate(&long, b) - 0.003).abs() < 1e-9);
         go(&mut short);
         go(&mut long);
         assert_eq!(short.clans[&a].trade, 1.0);
@@ -591,5 +665,40 @@ mod tests {
         assert_eq!(learned(&t, 7.5), 30.0);
         t.full = 1.0;
         assert_eq!(learned(&t, 60.0), 120.0);
+    }
+
+    #[test]
+    fn a_route_is_worth_no_more_than_its_walkers_carry_home() {
+        let (w, id) = after(12.0, 40.0);
+        let t = w.clans[&id].trading.as_ref().unwrap();
+        let (a, b) = (&w.markets[&t.home], &w.markets[&t.market]);
+        let mut own = [0.0; N];
+        own[SALT] = 40.0;
+        for weight in [0.5, 1.0, 2.0] {
+            let got = returns(a, b, &own, weight);
+            assert!(got > 0.5 * weight && got <= weight, "{got} food on {weight}");
+        }
+        assert_eq!(returns(a, b, &[0.0; N], 2.0), 0.0, "nothing to carry out");
+    }
+
+    /// A trader with no wares, and no spare food to keep, bids at a festival with plenty for no more than a load's
+    /// sale and a purse's worth (`market::demand`).
+    #[test]
+    fn a_trader_bids_for_no_more_than_it_can_carry_on() {
+        let (mut w, id) = after(12.0, 40.0);
+        let t = w.clans[&id].trading.clone().unwrap();
+        w.clans.get_mut(&id).unwrap().basket = std::array::from_fn(|g| if GOOD[g].eaten { 1.5 } else { 0.0 });
+        let a = w.markets.get_mut(&t.home).unwrap();
+        a.goods = vec![GAME, GRAIN, FRUIT, FISH, SHELLFISH, SALT];
+        (a.prices, a.supply[SALT]) = ([1.0; N], 100.0);
+        let (c, a, b) = (&w.clans[&id], &w.markets[&t.home], &w.markets[&t.market]);
+        let brought = markets::clan_row(&w, c, a.id).brought;
+        let asks = |worth: &Basket| crate::market::demand(&brought, &a.prices, &a.goods, worth)[SALT];
+        for capacity in [0.1, 1.0, 100.0] {
+            let bid = asks(&bids(&w, c, a, b, capacity));
+            assert!(bid > 0.0 && bid <= capacity / price(b, SALT, 0.0) + 1e-9, "{bid} on {capacity}");
+            assert!(bid <= TRADING.purse * total(&brought) + 1e-9, "{bid}");
+        }
+        assert!(asks(&worths(c, b)) > TRADING.purse * total(&brought), "its resale worth alone would ask for more");
     }
 }

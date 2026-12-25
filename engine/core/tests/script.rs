@@ -35,7 +35,7 @@ fn two_leads_on_equal_worlds_end_equal() {
 #[test]
 fn the_script_logs_the_orders_it_gives() {
     // A seed whose led civ lives the 80 turns, so the script reaches every order it has.
-    let mut w = seeded(8);
+    let mut w = seeded(5);
     let mut lead = Lead::default();
     for _ in 0..80 {
         lead.orders(&mut w);

@@ -13,10 +13,10 @@ const out = fileURLToPath(new URL('page/', import.meta.url));
 mkdirSync(out, { recursive: true });
 
 // Turns past the pick, ids and tiles, found on this engine.
-const CUT = { turn: 56, clan: 682, claim: [161, 186, 212, 239, 267, 296, 325, 355, 386, 418] };
-const SALE = { turn: 4, seller: 292, home: 33, far: 34, buyer: 10 };
-const SHARE = { clan: 175, turns: [15, 16, 17, 18, 19] };
-const DRAWN = { turn: 4, clan: 134 };
+const CUT = { turn: 19, clan: 134, claim: [179, 205, 204] };
+const SALE = { turn: 3, seller: 306, home: 291, far: 114, buyer: 462 };
+const SHARE = { clan: 19, turns: [9, 10, 11, 12, 13] };
+const DRAWN = { turn: 3, clan: 134 };
 const GOODS = ['game', 'grain', 'fruit', 'fish', 'shellfish', 'animals', 'salt', 'obsidian', 'beer'];
 
 const log = [];

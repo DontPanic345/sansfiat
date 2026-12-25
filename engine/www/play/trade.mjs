@@ -95,13 +95,17 @@ try {
     const nearer = ma.filter((m, i) => gap(mb[i], end) < gap(m, end)).length;
     need(nearer > ma.length / 2, `and they move ${dir > 0 ? 'out to the second market' : 'home'} (${nearer} of ${ma.length})`);
   }
-  const lit = await page.eval(`(() => {
-    game.map.flowClock = 1000; game.map.drawNow();
-    const m = game.map.flowDrawn.marks.find((m) => m.good === 6 && m.dir === 1), c = game.map.canvas, s = game.map.k * game.map.dpr;
-    const x = Math.round((m.x - game.map.cx) * s + c.width / 2), y = Math.round((m.y - game.map.cy) * s + c.height / 2);
-    return Array.from(c.getContext('2d').getImageData(x, y, 1, 1).data);
-  })()`);
-  need(lit[0] > 200 && lit[1] > 200 && lit[2] > 200, `a salt mark is painted on the canvas: ${lit.slice(0, 3)}`);
+  // A mark can pass under a tent or an army: on its way out it must be seen.
+  const lit = await page.eval(`[1000, 1100, 1200, 1300, 1400].flatMap((t) => {
+    game.map.flowClock = t; game.map.drawNow();
+    const c = game.map.canvas, s = game.map.k * game.map.dpr;
+    return game.map.flowDrawn.marks.filter((m) => m.good === 6 && m.dir === 1).map((m) => {
+      const x = Math.round((m.x - game.map.cx) * s + c.width / 2), y = Math.round((m.y - game.map.cy) * s + c.height / 2);
+      return Array.from(c.getContext('2d').getImageData(x, y, 1, 1).data.slice(0, 3));
+    });
+  })`);
+  await page.eval('game.map.flowClock = 1000; game.map.drawNow();');
+  need(lit.some((rgb) => rgb.every((v) => v > 200)), `a salt mark is painted on the canvas: ${lit.join(' / ')}`);
   await page.shot(join(out, 'trade.png'), 1);
   const flowBox = () => page.eval("(() => { const d = document.getElementById('v-flow'); d.click(); return d.checked; })()");
   need((await flowBox()) === false, 'View’s Flow of trade goes off');

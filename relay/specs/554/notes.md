@@ -17,3 +17,8 @@
 - The panels read trade from `Sim.inspect` for the selection (`rows`, `worked`, `trader`, `tradeShare`), so the view carries nothing new.
 - On the cut stages led as Blue (lead 1), Blue falls at turn 2, so trade.mjs claims before the first turn.
 - `route_end` is the last route lost: a later end that isn't a cut takes the last cut off the panel.
+
+## build-5 → review
+- Readings, alternatives and turn cost are in `glaze.md`; the replay is `page.md`. Four of the seven sweep maps were used in tuning (small 2, 3, 6, 9).
+- `cargo build -p engine --example X -p sansfiat` builds only the example: build the binary on its own before comparing digests or a bench.
+- What is left of the turn cost is `trading::near`, one search a festival a turn, and the clearing's repeat rounds (`clear_within`).

@@ -250,6 +250,17 @@ fn clear_at(
     rows.extend(host);
 
     let c = clear_within(&mut rows, &visiting, &w.markets[&mid].prices);
+    // What each owner would use: a trader's bid to sell on elsewhere is no want of this market's.
+    let uses: Vec<Basket> = rows
+        .iter()
+        .map(|r| match r.owner {
+            Owner::Clan(id) if visits.contains_key(&id) => {
+                let c = &w.clans[&id];
+                actors::worths(&c.basket, c.people)
+            }
+            _ => r.worth,
+        })
+        .collect();
     let crossed = exchange::crossed(w, mid, &rows, &c.after);
     let m = w.markets.get_mut(&mid).unwrap();
     if c.cleared {
@@ -263,8 +274,7 @@ fn clear_at(
     }
     if w.config.trade && w.config.exchange {
         let brought: Vec<Basket> = rows.iter().map(|r| r.brought).collect();
-        let worths: Vec<Basket> = rows.iter().map(|r| r.worth).collect();
-        (m.supply, m.want) = trading::market_figures(&brought, &worths);
+        (m.supply, m.want) = trading::market_figures(&brought, &uses);
     }
     let volume: f64 = c.volume.iter().sum();
     m.volume = volume;
