@@ -1,9 +1,9 @@
 //! The scripted game: the engine's second player, run by `sansfiat digest --lead` and by the wasm
 //! build's `Sim::lead_orders` (`cross-build.mjs` checks the two agree).
 
-use crate::data::{Fighter, FOREST, HILLS, LEANING, UNIT};
+use crate::data::{Fighter, FOREST, HILLS, LEANING, REACH_GUARD, UNIT};
 use crate::world::{Action, Phase};
-use crate::{land, units, Order, World};
+use crate::{land, outlook, units, Order, World};
 
 /// The scripted game, between turns and before each `EndTurn`. `pick` is the turn `ChooseCiv` was
 /// acted, and `n` the turns since. Each order is the led civ's `Action::Order`; its camp or scout is
@@ -138,5 +138,25 @@ impl Auto {
             units::Decision::Order(order) => w.act(Action::Order { civ, order }),
             units::Decision::Gift(food) => w.act(Action::SetGift { food }),
         });
+    }
+}
+
+/// The Reach player raises one warrior for an understaffed capital guard, then orders what the
+/// Reach line names for winning a clan.
+pub struct Reach;
+
+impl Reach {
+    pub fn orders(w: &mut World) {
+        let (Phase::Main, Some(me)) = (w.phase, w.player) else { return };
+        let guard = outlook::capital_guard(w, me);
+        let fighter = Fighter::Warriors;
+        if guard.is_none_or(|u| u.camp().expect("the guard is an army").stack[fighter.index()] < REACH_GUARD) {
+            let order =
+                Order::Raise { n: 1, kind: units::UnitKind::Camp, fighter, into: guard.map(|u| u.id), at: None };
+            let _ = w.act(Action::Order { civ: me, order });
+        }
+        if let Some(clan) = outlook::reach(w, me).army_clan {
+            let _ = w.act(Action::Order { civ: me, order: clan.order });
+        }
     }
 }

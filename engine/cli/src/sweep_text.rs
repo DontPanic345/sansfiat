@@ -68,6 +68,10 @@ pub(crate) fn print_text(r: &Report) {
             format!(", winner {}", m.names.get(&o.winner).cloned().unwrap_or_else(|| format!("civ {}", o.winner)))
         });
         println!(
+            "        clan motion (all-AI / no army): {}",
+            crate::clan_motion::by_civ(&s.motion.civs, &m.no_army_clans)
+        );
+        println!(
             "        end: {}{winner}; no fight: {}; capitals fallen {} ({})",
             ended(&s.end),
             ended(&m.no_fight.end),
@@ -76,24 +80,18 @@ pub(crate) fn print_text(r: &Report) {
         );
         let claimed = civ_means(&l.civs_200);
         println!(
-            "        claims: on land at +200 {:.3}; per civ at +200 claimed {claimed:.1}; no claims: lead changes {}, spread +200 {:.3}",
-            s.standing.on_land_200.unwrap_or(0.0),
+            "        claims: per civ at +200 claimed {claimed:.1}; no claims: lead changes {}, spread +200 {:.3}",
             m.no_claims.doubt.lead_changes,
             m.no_claims.doubt.spread_200.unwrap_or(0.0),
         );
         if let Some(gains) = &m.solo {
-            let parts: Vec<String> = gains
-                .iter()
-                .map(|g| format!("civ {} {:+.4} (clans {:+.4}, land {:+.4})", g.civ, g.gain, g.clans, g.land))
-                .collect();
+            let parts: Vec<String> =
+                gains.iter().map(|g| format!("civ {} {:+.4} (clans {:+.4})", g.civ, g.gain, g.clans)).collect();
             println!("        solo: {}", parts.join("; "));
         }
     }
     let t = &r.total;
-    println!(
-        "total standing: top at +200 {:.3}, aligned at +200 {:.3}, on land at +200 {:.3}",
-        t.standing.top_200, t.standing.aligned_200, t.standing.on_land_200
-    );
+    println!("total standing: top at +200 {:.3}, aligned at +200 {:.3}", t.standing.top_200, t.standing.aligned_200);
     println!(
         "total doubt: lead changes {} on {} maps, spread +100 {:.3} +200 {:.3}, swings {}; no claims: lead changes {} on {} maps",
         t.doubt.lead_changes,
@@ -121,6 +119,10 @@ pub(crate) fn print_text(r: &Report) {
         t.motion.land_joins,
         f64::from(t.motion.land_wait) / f64::from(t.motion.land_joins.max(1)),
         t.motion.claim_taken
+    );
+    println!(
+        "total clan motion (all-AI / no army): {}",
+        crate::clan_motion::beside(&t.motion.clans, &t.motion.no_army_clans)
     );
     let l = &t.land;
     let f = |v: Option<f64>| v.map_or("-".to_string(), |v| format!("{v:.2}"));
@@ -168,8 +170,8 @@ pub(crate) fn print_text(r: &Report) {
     );
     if let Some(s) = &t.solo {
         println!(
-            "total solo: gain {:+.4} (clans {:+.4}, land {:+.4}) per civ over {} civs; above {} of {} civs by more than {}",
-            s.gain, s.clans, s.land, s.civs, s.above, s.civs, JUDGE.solo_above
+            "total solo: gain {:+.4} (clans {:+.4}) per civ over {} civs; above {} of {} civs by more than {}",
+            s.gain, s.clans, s.civs, s.above, s.civs, JUDGE.solo_above
         );
     }
     let a = &t.armies;

@@ -6,20 +6,19 @@
 use std::collections::BTreeMap;
 
 use super::line::{path_between, walkable};
-use crate::data::*;
-use crate::land::{cost_map, step_cost};
+use crate::land::{neighbours, step_cost};
 use crate::world::World;
 
 /// The planner's caches for one turn: the paths it has found by their ends, and the tiles
 /// reachable by land from each start.
 #[derive(Default)]
-pub(super) struct Paths {
+pub(crate) struct Paths {
     paths: BTreeMap<(usize, usize), Option<Vec<usize>>>,
-    reach: BTreeMap<usize, Vec<bool>>,
+    reach: Vec<Option<usize>>,
 }
 
 impl Paths {
-    pub(super) fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self::default()
     }
 }
@@ -29,34 +28,38 @@ pub(super) fn path_cached(w: &World, paths: &mut Paths, from: usize, to: usize) 
     paths.paths.entry((from, to)).or_insert_with(|| path_between(w, from, to).map(|(p, _)| p)).clone()
 }
 
-/// Whether `path_between(from, to)` finds a path: `to` is `from`, or reachable from it by the steps
-/// `path_between` takes (a flood fill from `from`, found once in `paths`).
-pub(super) fn reaches(w: &World, paths: &mut Paths, from: usize, to: usize) -> bool {
-    to == from || paths.reach.entry(from).or_insert_with(|| flood(w, from))[to]
+/// Whether a walk is possible. Passable tiles in the same connected component share a label
+/// for the turn. River crossings change the cost of a step without changing which steps exist.
+pub(crate) fn reaches(w: &World, paths: &mut Paths, from: usize, to: usize) -> bool {
+    if to == from {
+        return true;
+    }
+    if !walkable(w, to) {
+        return false;
+    }
+    if paths.reach.is_empty() {
+        paths.reach.resize(w.tiles.len(), None);
+    }
+    if paths.reach[to].is_none() {
+        flood(w, to, &mut paths.reach);
+    }
+    let target = paths.reach[to];
+    if walkable(w, from) {
+        paths.reach[from] == target
+    } else {
+        neighbours(w, from).any(|t| paths.reach[t] == target && step_cost(w, from, t).is_some())
+    }
 }
 
-/// The tiles a march of `PLAN.march` turns from `from` can reach, with their cost. `turns` walks at
-/// most `UNIT.labour` of step cost a turn, so a tile past this bound is past the march. The slack
-/// keeps float rounding from dropping one at the edge.
-pub(super) fn within_march(w: &World, from: usize) -> BTreeMap<usize, f64> {
-    let bound = (PLAN.march as f64 * UNIT.labour) * 1.001 + 1e-6;
-    cost_map(w, &[from], bound, |i| walkable(w, i))
-}
-
-/// The tiles reachable from `from` over the steps `path_between` takes: from `i` into a neighbour
-/// `j` when `step_cost(i, j)` is a step and `j` is walkable. `path_by` has no cost cap, so the flood
-/// reaches what the search does.
-fn flood(w: &World, from: usize) -> Vec<bool> {
-    let mut seen = vec![false; w.tiles.len()];
+fn flood(w: &World, from: usize, labels: &mut [Option<usize>]) {
     let mut todo = vec![from];
-    seen[from] = true;
+    labels[from] = Some(from);
     while let Some(i) = todo.pop() {
-        for j in crate::land::neighbours(w, i) {
-            if !seen[j] && step_cost(w, i, j).is_some() && walkable(w, j) {
-                seen[j] = true;
+        for j in neighbours(w, i) {
+            if labels[j].is_none() && walkable(w, j) && step_cost(w, i, j).is_some() {
+                labels[j] = Some(from);
                 todo.push(j);
             }
         }
     }
-    seen
 }

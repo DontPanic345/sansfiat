@@ -15,6 +15,7 @@ pub mod hex;
 pub mod homes;
 pub mod inspect;
 pub mod judge;
+mod judge_clans;
 pub mod judge_fields;
 pub mod judge_goods;
 pub mod judge_ring;
@@ -47,6 +48,7 @@ pub mod stage_test;
 pub mod stats;
 pub mod towns;
 pub mod units;
+mod won;
 pub mod world;
 
 pub use actors::{Actor, Route};

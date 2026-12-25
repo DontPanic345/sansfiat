@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 
 use serde::Serialize;
 
-use crate::judge::CivLand;
+use crate::judge::{CivLand, ClanMotion};
 use crate::judge_fields::FieldScores;
 use crate::judge_ring::SupplyScores;
 use crate::judge_towns::TownScores;
@@ -143,8 +143,6 @@ pub struct StandingScores {
     pub top_200: Option<f64>,
     /// The civs' Standing summed at +200: the share of the world in any civ.
     pub aligned_200: Option<f64>,
-    /// The share of the world in unaligned clans on some civ's held land at +200.
-    pub on_land_200: Option<f64>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -152,10 +150,8 @@ pub struct CivStanding {
     pub id: u32,
     pub at_100: Option<f64>,
     pub at_200: Option<f64>,
-    /// At +200, the part of `at_200` from the civ's clans and units, and from unaligned clans on its
-    /// held land.
+    /// The share of the world's people in the civ's clans and units at +200.
     pub clans_200: Option<f64>,
-    pub land_200: Option<f64>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -217,4 +213,6 @@ pub struct MotionScores {
     pub land_wait: u32,
     /// Tiles of claims a rival's unit took (`ClaimTaken`).
     pub claim_taken: u32,
+    /// Clan wins and losses from events, by civ.
+    pub civs: BTreeMap<u32, ClanMotion>,
 }

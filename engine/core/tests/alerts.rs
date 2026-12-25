@@ -84,6 +84,26 @@ fn a_rival_clan_joining_alerts_and_the_players_does_not() {
     assert!(by(blue).alert, "a rival's clan joining is an alert");
 }
 
+#[test]
+fn a_freed_clan_alerts_the_civ_it_left() {
+    let (mut setup, ids, _) = three();
+    let (red, blue) = (ids[0], ids[1]);
+    setup.config.ai = false;
+    let home = at_big(-3, 0);
+    let clan = put(&mut setup, &[home], 6.0);
+    setup.clans.get_mut(&clan).unwrap().civ = Some(red);
+    put_camp(&mut setup, blue, home);
+
+    for (player, alert) in [(red, true), (blue, false)] {
+        let mut w = setup.clone();
+        w.act(Action::ChooseCiv { civ: Some(player) }).unwrap();
+        w.act(Action::EndTurn).unwrap();
+        let freed = about(&w, EventKind::ClanFreed, blue);
+        assert_eq!(freed.len(), 1);
+        assert_eq!((freed[0].other, freed[0].clan, freed[0].alert), (Some(red), Some(clan), alert));
+    }
+}
+
 /// Two civs' clans and a third, at market `mid`: a starving clan of `red` (4 people, half fed), a
 /// rich clan of `blue`, and a rich clan of `red` (for the people who stay in the civ). Returns the
 /// starving clan's id and the rich clans' ids.

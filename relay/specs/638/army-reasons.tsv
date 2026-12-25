@@ -1,0 +1,215 @@
+map	after pick	state turn	civ	army	q	r	destination tile	note turn	latest reason
+small 2	20	301	Gold	468	-11	10	69	300	defends clan 196: it can reach its home before the rival wins it
+small 2	20	301	Gold	472	-13	12		300	holds its capital against rival army #542
+small 2	20	301	Red	474	-7	-4		300	stands at its post at (-7, -4)
+small 2	20	301	Gold	476	-10	11		300	posted at (-10, 11), on the way to its nearest rival or its farthest clan
+small 2	20	301	Blue	482	2	2	506	300	fills its pack at its capital before it sets out
+small 2	20	301	Gold	483	-10	11		300	stands at its post at (-10, 11)
+small 2	20	301	Red	491	-7	-4		300	stands at its post at (-7, -4)
+small 2	20	301	Gold	492	-10	11		300	stands at its post at (-10, 11)
+small 2	20	301	Red	499	-7	-4		300	stands at its post at (-7, -4)
+small 2	20	301	Red	514	-7	-4		300	stands at its post at (-7, -4)
+small 2	20	301	Red	518	-7	-4		300	stands at its post at (-7, -4)
+small 2	20	301	Blue	520	0	2		300	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	20	301	Blue	533	0	2	506	300	its pack is low and the land here is bare: it marches home
+small 2	20	301	Blue	542	-7	6	69	300	marches on Gold's capital at (-13, 12): it outweighs it
+small 2	40	321	Gold	468	-10	11		320	stands at its post at (-10, 11)
+small 2	40	321	Gold	472	-10	11		320	stands at its post at (-10, 11)
+small 2	40	321	Red	474	-7	-4		320	stands at its post at (-7, -4)
+small 2	40	321	Gold	476	-10	11		320	stands at its post at (-10, 11)
+small 2	40	321	Gold	483	-10	11		320	stands at its post at (-10, 11)
+small 2	40	321	Red	491	-7	-4		320	stands at its post at (-7, -4)
+small 2	40	321	Gold	492	-10	11		320	stands at its post at (-10, 11)
+small 2	40	321	Red	499	-7	-4		320	stands at its post at (-7, -4)
+small 2	40	321	Red	514	-7	-4		320	stands at its post at (-7, -4)
+small 2	40	321	Red	518	-7	-4		320	stands at its post at (-7, -4)
+small 2	40	321	Blue	520	3	2		320	fills its pack at its capital before it sets out
+small 2	40	321	Blue	533	0	2		320	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	40	321	Blue	542	2	2	506	320	fills its pack at its capital before it sets out
+small 2	40	321	Blue	558	0	2		320	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	40	321	Blue	562	3	2		320	hungry: it marches home
+small 2	60	341	Gold	468	-10	11		340	stands at its post at (-10, 11)
+small 2	60	341	Gold	472	-10	11		340	stands at its post at (-10, 11)
+small 2	60	341	Red	474	-7	-4		340	stands at its post at (-7, -4)
+small 2	60	341	Gold	476	-10	11		340	stands at its post at (-10, 11)
+small 2	60	341	Gold	483	-10	11		340	stands at its post at (-10, 11)
+small 2	60	341	Red	491	-7	-4		340	stands at its post at (-7, -4)
+small 2	60	341	Gold	492	-10	11		340	stands at its post at (-10, 11)
+small 2	60	341	Red	499	-7	-4		340	stands at its post at (-7, -4)
+small 2	60	341	Red	514	-7	-4		340	stands at its post at (-7, -4)
+small 2	60	341	Red	518	-7	-4		340	stands at its post at (-7, -4)
+small 2	60	341	Blue	520	-1	3	285	340	marches to (-4, 3) to take a rival's land
+small 2	60	341	Blue	533	0	2		340	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	60	341	Blue	542	3	2		340	hungry: it marches home
+small 2	60	341	Blue	558	2	2	506	340	fills its pack at its capital before it sets out
+small 2	60	341	Blue	562	0	2		340	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	80	361	Gold	468	-10	11		360	stands at its post at (-10, 11)
+small 2	80	361	Gold	472	-10	11		360	stands at its post at (-10, 11)
+small 2	80	361	Red	474	-7	-4		360	stands at its post at (-7, -4)
+small 2	80	361	Gold	476	-10	11		360	stands at its post at (-10, 11)
+small 2	80	361	Gold	483	-10	11		360	stands at its post at (-10, 11)
+small 2	80	361	Red	491	-7	-4		360	stands at its post at (-7, -4)
+small 2	80	361	Gold	492	-10	11		360	stands at its post at (-10, 11)
+small 2	80	361	Red	499	-7	-4		360	stands at its post at (-7, -4)
+small 2	80	361	Red	514	-7	-4		360	stands at its post at (-7, -4)
+small 2	80	361	Red	518	-7	-4		360	stands at its post at (-7, -4)
+small 2	80	361	Blue	520	3	2		360	fills its pack at its capital before it sets out
+small 2	80	361	Blue	533	3	2		360	hungry: it marches home
+small 2	80	361	Blue	542	3	2		360	hungry: it marches home
+small 2	80	361	Blue	558	0	2		360	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	80	361	Blue	562	2	2	506	360	fills its pack at its capital before it sets out
+small 2	100	381	Gold	468	-13	11	69	380	fills its pack at its capital before it sets out
+small 2	100	381	Gold	472	-10	11		380	stands at its post at (-10, 11)
+small 2	100	381	Red	474	-6	-2		380	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	100	381	Gold	476	-10	11		380	stands at its post at (-10, 11)
+small 2	100	381	Gold	483	-10	11		380	stands at its post at (-10, 11)
+small 2	100	381	Red	491	-6	-2		380	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	100	381	Gold	492	-10	11		380	stands at its post at (-10, 11)
+small 2	100	381	Blue	520	3	2		380	hungry: it marches home
+small 2	100	381	Blue	533	0	2		380	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	100	381	Blue	558	0	2		380	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	100	381	Blue	562	0	2		380	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	100	381	Blue	626	2	2	506	380	fills its pack at its capital before it sets out
+small 2	100	381	Red	629	-6	-2		380	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	100	381	Red	630	-6	-2		380	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	100	381	Red	632	-5	0		380	posted at (-5, 0), on the way to its nearest rival or its farthest clan
+small 2	120	401	Gold	468	-13	12		400	hungry: it marches home
+small 2	120	401	Gold	472	-10	11		400	stands at its post at (-10, 11)
+small 2	120	401	Red	474	-5	1	228	400	defends clan 523: it can reach its home before the rival wins it
+small 2	120	401	Gold	476	-10	11		400	stands at its post at (-10, 11)
+small 2	120	401	Gold	483	-10	11		400	stands at its post at (-10, 11)
+small 2	120	401	Red	491	-5	0		400	posted at (-5, 0), on the way to its nearest rival or its farthest clan
+small 2	120	401	Gold	492	-10	11		400	stands at its post at (-10, 11)
+small 2	120	401	Blue	520	2	2	506	400	fills its pack at its capital before it sets out
+small 2	120	401	Blue	533	2	2	506	400	fills its pack at its capital before it sets out
+small 2	120	401	Blue	558	0	2		400	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	120	401	Blue	562	3	2		400	hungry: it marches home
+small 2	120	401	Red	629	-5	0		400	posted at (-5, 0), on the way to its nearest rival or its farthest clan
+small 2	120	401	Red	630	-5	0		400	posted at (-5, 0), on the way to its nearest rival or its farthest clan
+small 2	120	401	Red	632	-5	0		400	posted at (-5, 0), on the way to its nearest rival or its farthest clan
+small 2	140	421	Gold	468	-13	12		420	fills its pack at its capital before it sets out
+small 2	140	421	Gold	472	-10	11		420	posted at (-10, 11), on the way to its nearest rival or its farthest clan
+small 2	140	421	Red	474	-5	1	535	420	marches to free clan 154: its home can be held for both turns
+small 2	140	421	Gold	476	-10	11		420	stands at its post at (-10, 11)
+small 2	140	421	Gold	483	-10	11		420	stands at its post at (-10, 11)
+small 2	140	421	Red	491	-5	-1	223	420	it no longer outweighs the capital: it pulls back
+small 2	140	421	Gold	492	-10	11		420	stands at its post at (-10, 11)
+small 2	140	421	Blue	520	0	2		420	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	140	421	Blue	533	0	2		420	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	140	421	Blue	558	0	2		420	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	140	421	Blue	562	3	2		420	hungry: it marches home
+small 2	140	421	Red	629	-5	-1	223	420	it no longer outweighs the capital: it pulls back
+small 2	140	421	Red	630	-5	-1	223	420	it no longer outweighs the capital: it pulls back
+small 2	140	421	Red	632	-5	-1	223	420	it no longer outweighs the capital: it pulls back
+small 2	140	421	Blue	651	0	2		420	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	160	441	Gold	468	-10	11		440	posted at (-10, 11), on the way to its nearest rival or its farthest clan
+small 2	160	441	Gold	472	-10	11		440	stands at its post at (-10, 11)
+small 2	160	441	Red	474	-6	-2		440	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	160	441	Gold	476	-10	11		440	stands at its post at (-10, 11)
+small 2	160	441	Red	491	-6	-2		440	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	160	441	Blue	533	3	2		440	fills its pack at its capital before it sets out
+small 2	160	441	Blue	558	0	2		440	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	160	441	Blue	562	0	2		440	posted at (0, 2), on the way to its nearest rival or its farthest clan
+small 2	160	441	Red	629	-6	-2		440	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	160	441	Red	630	-6	-2		440	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	160	441	Red	632	-6	-2		440	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	160	441	Blue	661	3	2		440	hungry: it marches home
+small 2	160	441	Blue	662	3	2		440	hungry: it marches home
+small 2	160	441	Gold	668	-10	11		440	stands at its post at (-10, 11)
+small 2	160	441	Gold	672	-10	11		440	stands at its post at (-10, 11)
+small 2	180	461	Gold	468	-7	14		460	stands at its post at (-7, 14)
+small 2	180	461	Red	474	-6	-2	312	460	defends clan 648: it can reach its home before the rival wins it
+small 2	180	461	Gold	476	-7	14		460	stands at its post at (-7, 14)
+small 2	180	461	Red	491	-6	-2		460	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	180	461	Blue	533	-1	4		460	fills its pack at its settlement at (-1, 4) before it sets out
+small 2	180	461	Blue	558	-1	4		460	fills its pack at its settlement at (-1, 4) before it sets out
+small 2	180	461	Red	629	-6	-2		460	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	180	461	Red	630	-6	-2		460	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	180	461	Red	632	-6	-2		460	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	180	461	Blue	661	-1	4		460	fills its pack at its settlement at (-1, 4) before it sets out
+small 2	180	461	Blue	662	-1	4		460	fills its pack at its settlement at (-1, 4) before it sets out
+small 2	180	461	Gold	709	-7	14		460	stands at its post at (-7, 14)
+small 2	180	461	Gold	711	-8	14	212	460	posted at (-7, 14), on the way to its nearest rival or its farthest clan
+small 2	180	461	Gold	713	-10	12	212	460	posted at (-7, 14), on the way to its nearest rival or its farthest clan
+small 2	200	481	Gold	468	-13	13	69	480	holds its capital against rival army #533
+small 2	200	481	Red	474	-6	-2		480	hungry: it marches home
+small 2	200	481	Gold	476	-7	14		480	stands at its post at (-7, 14)
+small 2	200	481	Red	491	-6	-2		480	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	200	481	Blue	533	-4	4	69	480	marches on Gold's capital at (-13, 12): it outweighs it
+small 2	200	481	Blue	558	-4	4	69	480	marches on Gold's capital at (-13, 12): it outweighs it
+small 2	200	481	Red	629	-6	-2		480	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	200	481	Red	630	-6	-2		480	fills its pack at its settlement at (-6, -2) before it sets out
+small 2	200	481	Red	632	-6	4		480	its pack is low: it forages at (-6, 4) before leaving again
+small 2	200	481	Blue	661	-1	4		480	fills its pack at its settlement at (-1, 4) before it sets out
+small 2	200	481	Gold	709	-7	14		480	stands at its post at (-7, 14)
+small 2	200	481	Gold	711	-7	14		480	stands at its post at (-7, 14)
+small 2	200	481	Blue	715	-1	4		480	fills its pack at its settlement at (-1, 4) before it sets out
+small 2	200	481	Gold	720	-7	14		480	posted at (-7, 14), on the way to its nearest rival or its farthest clan
+small 2	200	481	Blue	724	-1	4		480	fills its pack at its settlement at (-1, 4) before it sets out
+medium 8	20	300	Red	755	9	10	276	299	marches to free clan 109: its home can be held for both turns
+medium 8	20	300	Red	765	8	10	1064	299	posted at (5, 11), on the way to its nearest rival or its farthest clan
+medium 8	20	300	Red	771	8	8		299	hungry: it marches home
+medium 8	20	300	Gold	798	-14	17		299	stands at its post at (-14, 17)
+medium 8	20	300	Red	810	0	17		299	its pack is low: it forages at (0, 17) before leaving again
+medium 8	20	300	Red	811	5	15		299	forages at (5, 15) before continuing to clan 778
+medium 8	40	320	Red	755	6	15		319	forages at (6, 15) before continuing to clan 778
+medium 8	40	320	Red	765	5	11		319	stands at its post at (5, 11)
+medium 8	40	320	Red	771	5	11		319	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	40	320	Red	810	8	10	344	319	marches to free clan 468: its home can be held for both turns
+medium 8	40	320	Red	811	5	11		319	stands at its post at (5, 11)
+medium 8	60	340	Red	755	9	11	1184	339	hungry: it marches home
+medium 8	60	340	Red	765	5	11		339	stands at its post at (5, 11)
+medium 8	60	340	Red	771	5	11		339	stands at its post at (5, 11)
+medium 8	60	340	Red	810	5	11		339	stands at its post at (5, 11)
+medium 8	60	340	Red	811	5	11		339	stands at its post at (5, 11)
+medium 8	80	360	Red	755	13	7		359	hungry: it marches home
+medium 8	80	360	Red	765	13	7		359	hungry: it marches home
+medium 8	80	360	Red	771	5	11		359	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	80	360	Red	810	5	11		359	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	80	360	Red	811	11	7	1015	359	marches to win clan 495: 7.5 people, 4 turns away
+medium 8	100	380	Red	755	4	3	1096	379	marches to win clan 332: 7.2 people, 2 turns away
+medium 8	100	380	Red	765	5	11		379	stands at its post at (5, 11)
+medium 8	100	380	Red	771	5	11		379	stands at its post at (5, 11)
+medium 8	100	380	Red	810	5	11		379	stands at its post at (5, 11)
+medium 8	100	380	Red	900	5	11		379	stands at its post at (5, 11)
+medium 8	120	400	Red	755	13	7		399	hungry: it marches home
+medium 8	120	400	Red	765	5	11		399	stands at its post at (5, 11)
+medium 8	120	400	Red	771	5	11		399	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	120	400	Red	810	5	11		399	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	120	400	Red	900	5	11		399	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	140	420	Red	755	4	3	1096	419	marches to win clan 332: 7.2 people, 2 turns away
+medium 8	140	420	Red	765	5	11		419	stands at its post at (5, 11)
+medium 8	140	420	Red	771	5	11		419	stands at its post at (5, 11)
+medium 8	140	420	Red	810	5	11		419	stands at its post at (5, 11)
+medium 8	140	420	Red	900	5	11		419	stands at its post at (5, 11)
+medium 8	140	420	Gold	920	-14	17		419	posted at (-14, 17), on the way to its nearest rival or its farthest clan
+medium 8	160	440	Red	755	13	7		439	hungry: it marches home
+medium 8	160	440	Red	765	5	11		439	stands at its post at (5, 11)
+medium 8	160	440	Red	771	5	11		439	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	160	440	Red	810	5	11		439	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	160	440	Red	900	5	11		439	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	160	440	Gold	920	-14	17		439	stands at its post at (-14, 17)
+medium 8	160	440	Gold	928	-14	17		439	stands at its post at (-14, 17)
+medium 8	160	440	Gold	929	-14	17		439	stands at its post at (-14, 17)
+medium 8	160	440	Gold	932	-14	17		439	posted at (-14, 17), on the way to its nearest rival or its farthest clan
+medium 8	160	440	Gold	934	-15	15	149	439	marches to win clan 544: 21.9 people, 7 turns away
+medium 8	180	460	Red	755	10	5	1368	459	fills its pack at its settlement at (13, 7) before it sets out
+medium 8	180	460	Red	765	5	11		459	stands at its post at (5, 11)
+medium 8	180	460	Red	771	5	11		459	stands at its post at (5, 11)
+medium 8	180	460	Red	810	5	11		459	stands at its post at (5, 11)
+medium 8	180	460	Red	900	5	11		459	stands at its post at (5, 11)
+medium 8	180	460	Gold	920	-14	17		459	stands at its post at (-14, 17)
+medium 8	180	460	Gold	928	-14	17		459	stands at its post at (-14, 17)
+medium 8	180	460	Gold	929	-14	17		459	stands at its post at (-14, 17)
+medium 8	180	460	Gold	932	-14	17		459	stands at its post at (-14, 17)
+medium 8	180	460	Gold	934	-14	17		459	stands at its post at (-14, 17)
+medium 8	200	480	Red	755	4	5	1368	479	hungry: it marches home
+medium 8	200	480	Red	765	5	11		479	stands at its post at (5, 11)
+medium 8	200	480	Red	771	5	11		479	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	200	480	Red	810	5	11		479	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	200	480	Red	900	5	11		479	deployed over 2 tiles, its warriors spreading to hold them
+medium 8	200	480	Gold	920	-14	17		479	stands at its post at (-14, 17)
+medium 8	200	480	Gold	928	-14	17		479	stands at its post at (-14, 17)
+medium 8	200	480	Gold	929	-14	17		479	stands at its post at (-14, 17)
+medium 8	200	480	Gold	932	-13	14	149	479	marches to win clan 544: 23.3 people, 7 turns away
+medium 8	200	480	Gold	934	-14	17		479	stands at its post at (-14, 17)

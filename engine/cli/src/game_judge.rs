@@ -284,6 +284,7 @@ fn print_game(j: &GameJudged, game: &Watch, control: &Watch) {
         gm.claim_taken,
         cm.claim_taken
     );
+    println!("clan motion (game / control): {}", crate::clan_motion::by_civ(&gm.civs, &cm.civs));
     let (gf, cf) = (&j.game.fight, &j.control.fight);
     let civs: Vec<String> = gf
         .civs

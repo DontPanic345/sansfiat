@@ -64,7 +64,9 @@ fn subject(w: &World, id: u32) -> Option<Value> {
         let civ = w.civs.get(&u.civ).map(|c| c.name.clone());
         (u.kind().name(), u.actor.home, json!(u), json!({ "civ": u.civ, "civName": civ }))
     } else if let Some(c) = w.clans.get(&id) {
-        ("clan", c.actor.home, json!(c), json!({ "civ": civs::tile_civ(w, c.actor.home) }))
+        let state = json!(c);
+        let extra = json!({ "land": civs::tile_civ(w, c.actor.home), "civ": state["civ"], "freed": state["freed"] });
+        ("clan", c.actor.home, state, extra)
     } else if let Some(c) = w.civs.get(&id) {
         let units: Vec<u32> = w.units.values().filter(|u| u.civ == id).map(|u| u.id).collect();
         ("civ", c.capital, json!(c), json!({ "name": c.name, "units": units }))

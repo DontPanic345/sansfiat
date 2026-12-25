@@ -161,3 +161,6 @@ pub struct JudgeRules {
 }
 
 pub const JUDGE: JudgeRules = JudgeRules { lead_margin: 0.005, sample: 10, flip_window: 10, solo_above: 0.005 };
+
+/// Warriors the Reach player keeps at its capital, as in the m5 Reach control.
+pub const REACH_GUARD: f64 = 4.0;

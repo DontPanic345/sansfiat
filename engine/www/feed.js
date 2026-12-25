@@ -37,6 +37,7 @@ export const KINDS = {
   scoutHungry: { icon: '!', color: '#ffb347', label: 'Scout hungry' },
   scoutKilled: { icon: '✕', color: '#d64545', label: 'Scout killed' },
   scoutStarved: { icon: '✕', color: '#ff7b72', label: 'Scout starved' },
+  clanFreed: { icon: '⇢', color: '#ffb347', label: 'Clans freed' },
   clanJoined: { icon: '✚', color: '#3a9d5d', label: 'Clan joined' },
   deployed: { icon: '⬡', color: '#9ecbff', label: 'Army deployed' },
   held: { icon: '⬢', color: '#9ecbff', label: 'Zone held' },

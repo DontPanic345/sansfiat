@@ -1,0 +1,102 @@
+{
+  "name": "army-wins-a-clan",
+  "claim": "An army alone on a clan's home wins it: an unaligned clan at the end of the turn, a rival's in two turns, and it stays won after the army leaves; a claim over a clan's home wins nobody.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ . . . . . . . ~",
+    "     ~ . . . . . . . . ~",
+    "    ~ . . . . . . . . . ~",
+    "   ~ . . . . . . . . . . ~",
+    "  ~ . . . . . . . . . . . ~",
+    " ~ . . . . . . . . . . . . ~",
+    "~ . . . . . . . . . . . . . ~",
+    " ~ . . . . . . . . . . . . ~",
+    "  ~ . . . . . . . . . . . ~",
+    "   ~ . . . . . . . . . . ~",
+    "    ~ . . . . . . . . . ~",
+    "     ~ . . . . . . . . ~",
+    "      ~ . . . . . . . ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . . . . . . . . .",
+    ". . . A R U V . . . . B . . .",
+    " . . . C . . G . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {"mark": "A"},
+    {"mark": "B"}
+  ],
+  "people": 18,
+  "lead": 0,
+  "clans": [
+    {"home": {"mark": "U"}, "tiles": [], "people": 6},
+    {"home": {"mark": "V"}, "tiles": [], "people": 6, "civ": 1, "market": 1},
+    {"home": {"mark": "C"}, "tiles": [], "people": 6}
+  ],
+  "food": [
+    {"at": {"mark": "A"}, "good": 0, "amount": 40},
+    {"at": {"mark": "A"}, "good": 1, "amount": 40},
+    {"at": {"mark": "A"}, "good": 2, "amount": 40},
+    {"at": {"mark": "A"}, "good": 3, "amount": 40},
+    {"at": {"mark": "A"}, "good": 4, "amount": 40},
+    {"at": {"mark": "B"}, "good": 0, "amount": 40},
+    {"at": {"mark": "B"}, "good": 1, "amount": 40},
+    {"at": {"mark": "B"}, "good": 2, "amount": 40},
+    {"at": {"mark": "B"}, "good": 3, "amount": 40},
+    {"at": {"mark": "B"}, "good": 4, "amount": 40},
+    {"at": {"mark": "U"}, "good": 0, "amount": 40},
+    {"at": {"mark": "U"}, "good": 1, "amount": 40},
+    {"at": {"mark": "U"}, "good": 2, "amount": 40},
+    {"at": {"mark": "U"}, "good": 3, "amount": 40},
+    {"at": {"mark": "U"}, "good": 4, "amount": 40},
+    {"at": {"mark": "V"}, "good": 0, "amount": 40},
+    {"at": {"mark": "V"}, "good": 1, "amount": 40},
+    {"at": {"mark": "V"}, "good": 2, "amount": 40},
+    {"at": {"mark": "V"}, "good": 3, "amount": 40},
+    {"at": {"mark": "V"}, "good": 4, "amount": 40},
+    {"at": {"mark": "C"}, "good": 0, "amount": 40},
+    {"at": {"mark": "C"}, "good": 1, "amount": 40},
+    {"at": {"mark": "C"}, "good": 2, "amount": 40},
+    {"at": {"mark": "C"}, "good": 3, "amount": 40},
+    {"at": {"mark": "C"}, "good": 4, "amount": 40}
+  ],
+  "armies": [
+    {"at": {"mark": "R"}, "civ": 0, "people": 4}
+  ],
+  "stores": [
+    {"civ": 0, "food": 60},
+    {"civ": 1, "food": 60}
+  ],
+  "orders": [
+    {"turn": 0, "civ": 0, "order": {"type": "claim", "tiles": [{"mark": "A"}, {"mark": "R"}, {"mark": "C"}]}},
+    {"turn": 0, "civ": 0, "order": {"type": "move", "unit": {"camp": 0}, "to": {"mark": "U"}}},
+    {"turn": 1, "civ": 0, "order": {"type": "move", "unit": {"camp": 0}, "to": {"mark": "V"}}},
+    {"turn": 2, "civ": 0, "order": {"type": "move", "unit": {"camp": 0}, "to": {"mark": "G"}}},
+    {"turn": 3, "civ": 0, "order": {"type": "move", "unit": {"camp": 0}, "to": {"mark": "V"}}},
+    {"turn": 4, "civ": 0, "order": {"type": "move", "unit": {"camp": 0}, "to": {"mark": "G"}}}
+  ],
+  "turns": 7,
+  "holds": [
+    {"every": {"all": [{"landOf": {"civ": 0, "at": {"mark": "C"}}}, {"clanCiv": {"civ": null, "at": {"mark": "C"}}}]}},
+    {"at": 1, "fact": {"all": [{"armyAt": {"civ": 0, "at": {"mark": "U"}}}, {"clanCiv": {"civ": 0, "at": {"mark": "U"}}}, {"clanCiv": {"civ": 1, "at": {"mark": "V"}}}, {"events": {"kind": "clanJoined", "at": {"mark": "U"}, "clan": {"mark": "U"}, "civ": 0, "eq": 1}}]}},
+    {"at": 2, "fact": {"all": [{"armyAt": {"civ": 0, "at": {"mark": "V"}}}, {"clanCiv": {"civ": null, "at": {"mark": "V"}}}, {"clanFreed": {"civ": 0, "at": {"mark": "V"}}}, {"events": {"kind": "clanFreed", "at": {"mark": "V"}, "clan": {"mark": "V"}, "civ": 0, "eq": 1, "other": 1}}]}},
+    {"at": 3, "fact": {"all": [{"armyAt": {"civ": 0, "at": {"mark": "G"}}}, {"clanCiv": {"civ": null, "at": {"mark": "V"}}}, {"clanFreed": {"civ": 0, "at": {"mark": "V"}}}]}},
+    {"at": 4, "fact": {"all": [{"armyAt": {"civ": 0, "at": {"mark": "V"}}}, {"clanCiv": {"civ": 0, "at": {"mark": "V"}}}, {"clanFreed": {"civ": null, "at": {"mark": "V"}}}, {"events": {"kind": "clanJoined", "at": {"mark": "V"}, "clan": {"mark": "V"}, "civ": 0, "eq": 1}}]}},
+    {"at": 5, "fact": {"all": [{"armyAt": {"civ": 0, "at": {"mark": "G"}}}, {"clanCiv": {"civ": 0, "at": {"mark": "U"}}}, {"clanCiv": {"civ": 0, "at": {"mark": "V"}}}]}},
+    {"at": 6, "fact": {"all": [{"armyAt": {"civ": 0, "at": {"mark": "G"}}}, {"clanCiv": {"civ": 0, "at": {"mark": "U"}}}, {"clanCiv": {"civ": 0, "at": {"mark": "V"}}}]}},
+    {"at": 7, "fact": {"all": [{"armyAt": {"civ": 0, "at": {"mark": "G"}}}, {"clanCiv": {"civ": 0, "at": {"mark": "U"}}}, {"clanCiv": {"civ": 0, "at": {"mark": "V"}}}]}}
+  ]
+}

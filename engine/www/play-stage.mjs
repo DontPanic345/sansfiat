@@ -147,3 +147,28 @@ export const PLACE_STATES = `(() => {
   m.drawNow();
   return 'set';
 })()`;
+
+/** Red can march to U and then V. Blue's capital is on an island. W is in reach of a zone at V. */
+export const WON = {
+  map: grid(8, (q, r) => {
+    const edge = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) === 8;
+    const aroundBlue = Math.max(Math.abs(q - 7), Math.abs(r + 5), Math.abs(q + r - 2)) === 1;
+    return edge || aroundBlue ? '~' : '.';
+  }),
+  marks: marks(8, { A: [-5, 0], B: [7, -5], R: [-4, 0], U: [-2, 0], V: [-1, 0], W: [-1, 1], S: [-4, 3], X: [0, 0] }),
+  civs: [{ mark: 'A' }, { mark: 'B' }],
+  people: 18,
+  lead: 0,
+  armies: [{ civ: 0, at: { mark: 'R' }, people: 8 }, { civ: 1, at: { mark: 'B' }, people: 7 }],
+  scouts: [{ civ: 0, at: { mark: 'S' }, pack: 40 }],
+  clans: [
+    { home: { mark: 'U' }, tiles: [], people: 6 },
+    { home: { mark: 'V' }, tiles: [], people: 6, civ: 1, market: 1 },
+    { home: { mark: 'W' }, tiles: [], people: 6 },
+    { home: { mark: 'S' }, tiles: [], people: 6 },
+    { home: { mark: 'X' }, tiles: [], people: 6 },
+  ],
+  stores: [{ civ: 0, food: 60 }, { civ: 1, food: 60 }],
+  food: ['A', 'B', 'U', 'V', 'W', 'S', 'X'].flatMap((mark) =>
+    [0, 1, 2, 3, 4].map((good) => ({ at: { mark }, good, amount: 40 }))),
+};

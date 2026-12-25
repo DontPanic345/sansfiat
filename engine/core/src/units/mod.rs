@@ -13,12 +13,13 @@
 //! the queries and the `units` step are here.
 
 mod ai;
+mod ai_clans;
 mod camp;
 pub mod fight;
 mod forage;
 pub(crate) mod line;
 mod muster;
-mod paths;
+pub(crate) mod paths;
 mod scout;
 mod search;
 
@@ -423,6 +424,17 @@ pub fn step(w: &mut World) {
     }
     let ids: Vec<u32> = w.units.keys().copied().collect();
     let camps: Vec<u32> = ids.iter().copied().filter(|id| w.units[id].kind() == UnitKind::Camp).collect();
+    // Keep each watched army's intention at the top of its panel after the turn's field reports.
+    let intentions: Vec<_> = camps
+        .iter()
+        .filter_map(|&id| {
+            if !w.config.ai || Some(w.units[&id].civ) == w.player {
+                return None;
+            }
+            let note = w.notes.get(&id)?.last()?;
+            (note.turn == w.turn).then(|| (id, note.text.clone()))
+        })
+        .collect();
     let holders = fight::army_holders(w);
     let before = scout::held_before(w);
     let rivals: BTreeMap<usize, Vec<u32>> = fight::presence(w)
@@ -441,6 +453,11 @@ pub fn step(w: &mut World) {
             }
             Some(UnitKind::Scout) => scout_turn(w, id, &before),
             None => {}
+        }
+    }
+    for (id, text) in intentions {
+        if w.units.contains_key(&id) {
+            w.note(id, text);
         }
     }
 }

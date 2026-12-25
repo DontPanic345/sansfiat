@@ -26,11 +26,11 @@ const need = (ok, msg) => {
 };
 const frames = 'new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))';
 
-// Radius 8: the led civ's capital at A (-4, 0), the rival's at B (4, 0), and the unaligned clan's home at K (0, 3).
+// Radius 8: the led civ's capital at A (-4, 0), the rival's at B (4, 0), and the unaligned clan's home at K (-2, 0).
 const R = 8;
 const SPEC = {
   map: plains(R),
-  marks: marks(R, { A: [-4, 0], B: [4, 0], K: [0, 3] }),
+  marks: marks(R, { A: [-4, 0], B: [4, 0], K: [-2, 0] }),
   civs: [{ mark: 'A' }, { mark: 'B' }],
   people: 12,
   lead: 0,
@@ -56,7 +56,7 @@ try {
 
   // Standing with who it counts in the tooltip, and the claim's counts.
   const standing = p.numbers.find((n) => n.label === 'Standing');
-  need(standing && /clans and units/i.test(standing.tip) && /home is on its land/.test(standing.tip), 'Standing says whose people it counts in its tooltip');
+  need(standing && /aligned clans and units/i.test(standing.tip) && !/land/i.test(standing.tip), 'Standing says whose people it counts in its tooltip');
   const claimedRow = p.numbers.find((n) => n.label === 'Claimed');
   need(claimedRow && /nobody standing on it/.test(claimedRow.tip) && /rival army/.test(claimedRow.tip), 'the panel shows Claimed, and its tooltip says what a claim is');
 
@@ -90,19 +90,22 @@ try {
   need((await page.eval(`game.view().civs[${civ}].keep_set`)) == null, 'Keep default clears the keep');
 
   // P paints the claim from the capital's neighbour; the border and the counts show it.
-  // A free land tile next to the claim, so the claim stays connected to the capital.
-  const nb = await page.eval(`(() => { const m = game.map, c = game.view().civs[${civ}];
-    const out = new Set();
-    for (const t of c.claim) for (let d = 0; d < 6; d++) { const j = m.nb[t * 6 + d]; if (j >= 0 && m.land[j] && !c.claim.includes(j)) out.add(j); }
-    return [...out].sort((a, b) => a - b).slice(0, 1); })()`);
-  need(nb.length === 1, 'the claim has a free land neighbour to paint');
+  const clan = await page.eval('Object.values(game.view().clans).find((k) => k.civ === null)');
+  need(clan != null, 'an unaligned clan lives beside the claim');
+  const inspect = () => page.eval(`game.inspect('#${clan.id}')`);
+  const standings = () => page.eval(`game.view().civs[${civ}].standing`);
+  const beforeClaim = await standings();
   const claimed = () => page.eval(`game.view().civs[${civ}].claim.length`);
   const c0 = await claimed();
   await page.key('p');
   need((await page.eval("document.body.dataset.painting")) === 'claim', 'P arms the claim while the civ is selected');
-  await page.click(nb[0]);
+  await page.click(clan.home);
   await page.eval(frames);
   need((await claimed()) === c0 + 1, `a click paints the claim (${c0} → ${await claimed()})`);
+  const claimedClan = await inspect();
+  need(claimedClan.land === civ && claimedClan.civ === null && claimedClan.freed === null,
+    'claiming the tile leaves its clan unaligned, with separate land and civ in inspect');
+  need((await standings()) === beforeClaim, 'the claim leaves Standing unchanged');
   const border = await page.eval(`game.border(${civ})`);
   need(!!border, 'the civ’s border is drawn');
   p = await page.panel();
@@ -110,7 +113,7 @@ try {
   await page.key('Escape');
   await page.key('u');
   need((await page.eval("document.body.dataset.painting")) === 'unclaim', 'U arms the unclaim while the civ is selected');
-  await page.click(nb[0]);
+  await page.click(clan.home);
   await page.eval(frames);
   need((await claimed()) === c0, 'a click while unclaiming takes the tile out of the claim');
   await page.key('Escape');

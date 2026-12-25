@@ -35,6 +35,33 @@ fn founding_with_no_centre_clan_makes_the_biggest_near_clan_the_civ_and_moves_no
     assert_eq!(w.units.values().filter(|u| u.kind() == UnitKind::Camp).count(), 0);
 }
 
+#[test]
+fn an_army_acts_on_every_clan_at_its_home_in_id_order_and_leaves_the_rest_of_its_zone_alone() {
+    let (mut w, ids, _) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    let (home, zone) = (at_big(-3, 0), at_big(-2, 0));
+    let unit = put_camp(&mut w, red, home);
+    w.units.get_mut(&unit).unwrap().territory.push(zone);
+    let first = put(&mut w, &[home], 6.0);
+    let second = put(&mut w, &[home], 6.0);
+    w.clans.get_mut(&second).unwrap().civ = Some(blue);
+    let away = put(&mut w, &[zone], 6.0);
+    let win = engine::world::TURN.iter().find(|s| s.name == "win").unwrap().run;
+    w.events.clear();
+
+    win(&mut w);
+    assert_eq!(w.clans[&first].civ, Some(red));
+    assert_eq!((w.clans[&second].civ, w.clans[&second].freed), (None, Some(red)));
+    assert_eq!(w.clans[&away].civ, None);
+    assert_eq!(w.events.iter().map(|e| e.clan.unwrap()).collect::<Vec<_>>(), vec![first, second]);
+    assert_eq!(w.events[0].by, Some(engine::events::By::Army));
+
+    win(&mut w);
+    assert_eq!((w.clans[&second].civ, w.clans[&second].freed), (Some(red), None));
+    assert_eq!(w.clans[&away].civ, None);
+    assert_eq!(w.events.len(), 3, "the clan already aligned produces no new event");
+}
+
 fn pack_total(people: f64) -> f64 {
     people * Actor::carry(Carrier::Warrior).pack * UNIT.food
 }

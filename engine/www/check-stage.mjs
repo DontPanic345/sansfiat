@@ -141,9 +141,8 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   const plain = describe(ctxOf(sim)(view), sel);
   assert.ok(!plain.numbers.some((n) => n.label === 'Fields'), 'a clan with no share has no Fields row');
   assert.ok(plain.doing && !plain.doing.startsWith('Farms'), 'a clan with no share does not farm');
-  // Whose the clan is and what it pays: its civ by name, and the levy it paid.
-  const civName = view.civs[led].name;
-  assert.equal(plain.numbers.find((n) => n.label === 'Civ')?.value, civName, 'the clan panel names the clan\'s civ');
+  // Whose the clan is and what it pays.
+  assert.equal(plain.numbers.find((n) => n.label === 'Civ')?.value, 'Yours since founding', 'the clan panel names the led civ and the reason');
   const paid = JSON.parse(JSON.stringify(view));
   paid.clans[clan.id].levied = 0.42;
   paid.clans[clan.id].market = view.civs[led].market;
@@ -154,7 +153,7 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   loose.clans[clan.id].civ = null;
   loose.clans[clan.id].leaning = {};
   const none = describe(ctxOf(sim)(loose), sel);
-  assert.equal(none.numbers.find((n) => n.label === 'Civ')?.value, 'None', 'a clan of no civ says so');
+  assert.equal(none.numbers.find((n) => n.label === 'Civ')?.value, 'Unaligned', 'a clan of no civ says so');
   assert.ok(!none.numbers.some((n) => n.label === 'Levy'), 'and has no Levy row');
   const farmed = JSON.parse(JSON.stringify(view));
   farmed.clans[clan.id].fields = 0.2;
@@ -312,7 +311,8 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   };
   let { cap, reach } = rows(SPEC);
   assert.match(cap?.value ?? '', /^held by your army, 4\.6 warriors; /, `the Capital row names its guard: ${cap?.value}`);
-  assert.ok(reach?.value, 'the Reach row is always there');
+  assert.match(reach?.value ?? '', /raise a warrior to win clan/, 'Reach names a raise while the army guards the capital');
+  assert.match(reach?.tip ?? '', /an army that ends its turn on a clan’s home/, 'Reach explains how the army wins a clan');
   ({ cap } = rows({ ...SPEC, armies: [{ civ: 1, at: { mark: 'B' }, people: 3 }] }));
   assert.match(cap.value, /^no army of yours on it: a rival army that ends its turn there takes it, and the game; \S+'s army of 3\.0 is \d+ steps away$/, `with no guard it says what that means: ${cap.value}`);
   // An army cut off by a rival's land says it surrenders, not that hunger thins it.

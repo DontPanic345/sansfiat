@@ -1,6 +1,8 @@
 //! What happened in a turn: the events, their wording, and how one is made. A rule makes an event
 //! with `Event::new(kind, tile)` and its subject's setters, and records it with `World::emit`.
 
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 use crate::over::Why;
@@ -42,6 +44,7 @@ pub enum EventKind {
     ScoutKilled,
     ScoutRaised,
     ClanJoined,
+    ClanFreed,
     Deployed,
     Held,
     LineCut,
@@ -62,8 +65,8 @@ pub enum EventKind {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum By {
-    /// Its home is on the civ's land.
-    Land,
+    /// The civ's army stood alone on its home.
+    Army,
     /// Most of its leaning came from the civ's gifts.
     Gift,
     /// Most of its leaning came from trade at the civ's market.
@@ -74,7 +77,7 @@ impl By {
     /// The reason as the feed and a clan's notes word it, for the civ named `civ`.
     pub fn words(self, civ: &str) -> String {
         match self {
-            By::Land => format!("its home is on {civ}'s land"),
+            By::Army => format!("won by {civ}'s army standing on its home"),
             By::Gift => format!("won by {civ}'s gifts"),
             By::Trade => format!("won by trade at {civ}'s market"),
         }
@@ -83,7 +86,8 @@ impl By {
 
 /// Something that happened in a turn. `tile` is where; `other` is the daughter of a division, a
 /// zone's size (`Deployed`, `Held`), the civ whose army cut a line (`LineCut`), the civ a clan left
-/// for (`ClanLeft`, whose `civ` is the one it left) or the civ whose unit took a tile (`ClaimTaken`,
+/// for (`ClanLeft`, whose `civ` is the one it left), the civ a clan was freed from
+/// (`ClanFreed`, whose `civ` freed it), or the civ whose unit took a tile (`ClaimTaken`,
 /// whose `civ` is the one that lost it) or fought it (`Skirmish`, `Retreated`); `unit` is for units, and `amount` is the tiles lost.
 /// An `ArmySurrendered` is the army's civ (`civ`), the rival it joins (`other`), the army (`unit`), the
 /// clan it joined (`clan`) and the people (`amount`); a `CapitalFell` is the fallen civ and its taker;
@@ -203,6 +207,11 @@ impl Event {
                 let by = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());
                 format!("{}'s army's line is cut by {by}'s army", self.civ_name(w))
             }
+            EventKind::ClanFreed => {
+                let from = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());
+                let by = self.civ_name(w);
+                format!("Clan {clan} is freed from {from} by {by}'s army: one more turn makes it {by}'s")
+            }
             EventKind::ClanLeft => {
                 let to = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());
                 let why = self.by.map_or(String::new(), |b| format!(": {}", b.words(to)));
@@ -252,6 +261,31 @@ impl Event {
                 None => "The pre-game ends".to_string(),
             },
         }
+    }
+}
+
+/// The latest allegiance change of each living clan, for the text and page views.
+pub fn clan_allegiance(w: &World) -> BTreeMap<u32, &Event> {
+    w.events
+        .iter()
+        .filter(|e| matches!(e.kind, EventKind::ClanJoined | EventKind::ClanLeft | EventKind::ClanFreed))
+        .filter_map(|e| e.clan.filter(|id| w.clans.contains_key(id)).map(|id| (id, e)))
+        .collect()
+}
+
+impl Event {
+    /// The cause of joining `civ`, if this event records it.
+    pub fn clan_join(&self, civ: u32) -> Option<By> {
+        match self.kind {
+            EventKind::ClanJoined if self.civ == Some(civ) => self.by,
+            EventKind::ClanLeft if self.other == Some(civ) => self.by,
+            _ => None,
+        }
+    }
+
+    /// Whether this event records the clan's current freed state.
+    pub fn clan_freed(&self, freer: Option<u32>) -> bool {
+        self.kind == EventKind::ClanFreed && freer.is_some() && self.civ == freer
     }
 }
 

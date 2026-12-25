@@ -1,0 +1,54 @@
+[
+  {
+    "id": "build-1",
+    "title": "The rule: a clan won by the army on its home, Standing without land, two stage tests",
+    "part": "easel",
+    "model": "haiku",
+    "effort": "high",
+    "points": 4,
+    "why": "Open 0 (spec.md's The rule gives the step, the field, the events, the removals and both stage tests' pictures), New 1 (adapted from claim::step and leaning::come), Miss 1 (the stage tests and core tests it writes; check.sh catches the pins and page scripts the rule moves), Reach 2 (a step every turn runs, and Standing). An easel at 4: Haiku high. The risk is breadth, not difficulty: many tests and pins assumed a claim brings a clan, and the brief says how to turn each. About 18 files, 750 lines: won.rs (~90), events, clans, dividing, leaning, orders, claim, settle, civs (~90), stats and its readers in judge, sweep_text, sweep_total, web lib (~50), inspect (~5), stage_fact (~30), two stage tests (~400 of JSON), new core tests (~120), existing tests and pins re-cut (~150)."
+  },
+  {
+    "id": "build-2",
+    "title": "The views: the Reach line's army, the text view, the clan panel and feed, won.mjs",
+    "part": "easel",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 3,
+    "why": "Open 0 (the Reach key, the words and the panel lines are in spec.md), New 1 (outlook's claim part rewritten as an army part; won.mjs adapted from the touch-point scripts), Miss 1 (won.mjs and a CLI test it writes), Reach 1 (the view, the text view and the page read it). An easel at 3: Haiku medium. About 11 files, 550 lines: outlook.rs (~120), view.rs and view_land.rs (~80), web lib.rs (~30), model.js, panels.js, the feed (~80), won.mjs (~200), play-stage.mjs (~40), a CLI test (~30)."
+  },
+  {
+    "id": "build-3",
+    "title": "The judge: the Reach player, story reach, the sweep's fourth control, clan motion",
+    "part": "easel",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 2,
+    "why": "Open 0 (the player's two rules and the row's four columns are written out), New 1 (script::Reach adapted from Auto and reach.py; the fourth run adapted from the idle control), Miss 1 (a staged test of the player and a CLI test), Reach 0 (the CLI and a script the AI never runs). An easel at 2: Haiku medium; one story game of 2 s, no sweep. About 8 files, 450 lines: script.rs (~70), story.rs and main.rs (~60), sweep_led.rs (~120), a judge module for clan motion (~80), game_judge and sweep_text lines (~40), tests (~80)."
+  },
+  {
+    "id": "build-4",
+    "title": "The AI wins and defends clans",
+    "part": "canvas",
+    "model": "opus",
+    "effort": "medium",
+    "points": 12,
+    "why": "Open 4 (which clans to take and defend is judged by watching the AI on the retro maps beside the Reach player), New 3 (nothing in the planner chooses targets among many or raises several armies for them), Miss 3 (only games on the real maps show it), Reach 2 (the ai step every turn, every AI civ). A canvas at 12: Opus medium, holding the piece's one unsettled part. Its readings are single games (2 s each), no sweep. About 4 files, 500 lines: ai.rs or a new units/ai_clans.rs (~350), PLAN in data/units.rs (~40), tests (~80), canvas.md."
+  },
+  {
+    "id": "build-5",
+    "title": "The readings: the sweep against the base, each line's support, the page on small 2",
+    "part": "easel",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 2,
+    "why": "An assistant after the canvas, holding the long runs the canvas's brief forbids; called an easel since it is settled groundwork for the review. Open 0 (every reading is named with its file), New 1 (a reading script and a page script adapted from live.mjs), Miss 1 (the page script it writes exits non-zero on a miss), Reach 0 (no engine code). Haiku medium; it waits on two sweeps of about 4 minutes and a base build, which is its cost. About 6 files, 450 lines: readings.py (~150), page-small2.mjs (~200), readings.md, page.md, two gzipped JSONs."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "A rule every turn runs, the score the game is played for, and the AI rewritten for it: Opus medium reads the piece cold against the design and checks.md, presses won.mjs and page-small2.mjs, reads canvas.md and readings.md, may run the sweep once, adds the Decided lines to clans.md and war.md, and writes the PR's Standing and doubt beside the base's."
+  }
+]
