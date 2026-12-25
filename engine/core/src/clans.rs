@@ -45,10 +45,10 @@ pub struct Clan {
     pub walkers: f64,
     /// The civ it belongs to, once founding has made civs; its daughters belong too.
     pub civ: Option<u32>,
+    /// Army release on the current completed turn.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub freed: Option<crate::allegiance::Freed>,
-    /// How far an unaligned clan leans towards each civ (civ id to leaning); empty once it
-    /// belongs to one.
+    /// How far the clan leans towards each civ (civ id to leaning).
     #[serde(default)]
     pub leaning: BTreeMap<u32, f64>,
     /// The part of each leaning that gifts bought (`leaning::give`); it fades with the leaning.

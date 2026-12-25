@@ -7,7 +7,7 @@ export function panelCtxFor(sim, { rules, terrain, goods }) {
     v: view,
     model: {
       claims: new Map(),
-      standing: new Map(Object.values(view.civs).map((c) => [c.id, { total: 0, clans: 0, land: 0, rank: 1 }])),
+      standing: new Map(Object.values(view.civs).map((c) => [c.id, { total: 0, rank: 1 }])),
       holders: () => [],
       clanAt: () => null,
       fieldAt: () => null,

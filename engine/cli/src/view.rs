@@ -13,7 +13,7 @@ use crate::view_land::{claim_lines, claim_orders, settle_lines};
 /// The largest clans the view names.
 const CLANS_NAMED: usize = 5;
 /// The unaligned clans in reach it names, the strongest leaning first.
-const REACH_NAMED: usize = 8;
+const REACH_NAMED: usize = 4;
 /// The events about the led civ the feed shows, the newest first.
 const FEED_SHOWN: usize = 12;
 
@@ -62,6 +62,7 @@ fn levy_text(w: &World, k: &Clan) -> String {
 /// Whether event `e` is about civ `me`: its civ, one of its units, or one of its clans.
 fn about(w: &World, me: u32, e: &Event) -> bool {
     e.civ == Some(me)
+        || (e.kind == engine::EventKind::ClanFreed && e.other == Some(me))
         || e.unit.is_some_and(|u| w.units.get(&u).is_some_and(|x| x.civ == me))
         || e.clan.is_some_and(|k| w.clans.get(&k).is_some_and(|c| c.civ == Some(me)))
 }
@@ -174,7 +175,7 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     }
 
     out += &town_lines(w, me);
-    out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}, or at once when your claim covers their home; a gift reaches only those that trade there):\n", LEANING.join);
+    out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}; a gift reaches only those that trade there):\n", LEANING.join);
     let reach = w.markets.get(&c.market).map(|m| markets::in_reach(w, m.tile).0).unwrap_or_default();
     let mut loose: Vec<(f64, u32)> = reach
         .iter()

@@ -368,7 +368,7 @@ fn a_small_seed_runs_a_hundred_turns_past_the_pick_with_leanings_rising_and_a_fo
         w.run(1);
         civ_leaned |= w.clans.values().any(|c| c.civ.is_some() && !c.leaning.is_empty());
     }
-    // Every clan leans, a civ's own clans included: one on its civ's land leans to it (`lean`).
+    // Founding and market credit leave aligned clans with leanings.
     assert!(civ_leaned, "a civ clan leans too");
     // No gift on this seed: a civ keeps its army's food back from gifts (`civs::keep`), and its store
     // is short, so there is seldom food over the keep to give. The rest of the check is the forced join.

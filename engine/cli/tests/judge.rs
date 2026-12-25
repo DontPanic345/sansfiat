@@ -22,7 +22,7 @@ fn sweep_judge_json_has_the_claim_groups_and_keys() {
         assert!(civs.iter().all(|c| c["claimed"].is_u64() && c["held"].is_u64() && c["guard"].is_f64()), "{m}");
         let solo = m["solo"].as_array().expect("the solo runs, with --solo");
         assert_eq!(solo.len(), 3, "one solo run per civ");
-        assert!(solo.iter().all(|s| s["gain"].is_f64() && s["clans"].is_f64() && s["land"].is_f64()), "{m}");
+        assert!(solo.iter().all(|s| s["gain"].is_f64() && s.get("land").is_none()), "{m}");
         assert!(m["end"]["early"].is_boolean() && m["end"]["capitals_fallen"].is_u64(), "{m}");
         assert!(m["end"]["ranks"].is_object() && m["no_fight"]["end"]["over"]["why"].is_string(), "{m}");
         assert!(m["no_fight"]["end"]["over"]["turn"].is_u64(), "{m}");

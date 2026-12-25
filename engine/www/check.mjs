@@ -203,11 +203,15 @@ for (const c of civs) {
   assert.equal(sim.tile_civ(c.capital), c.id, 'a capital belongs to its civ');
   assert.equal(v.clans[Object.keys(v.clans).find((id) => v.clan_civ.some(([k, k2]) => k === Number(id) && k2 === c.id))].civ, c.id);
 }
-// Standing: each in [0, 1], the sum at most 1, and the parts add up.
+// Standing: each in [0, 1], the sum at most 1, and aligned people plus units count.
 {
   let sum = 0;
+  const people = [...Object.values(v.clans), ...Object.values(v.units)];
+  const all = people.reduce((n, k) => n + k.people, 0);
   for (const c of civs) {
-    for (const key of ['standing']) assert.ok(c[key] >= 0 && c[key] <= 1, `${key} is in [0, 1]`);
+    assert.ok(c.standing >= 0 && c.standing <= 1, 'Standing is in [0, 1]');
+    const mine = people.filter((k) => k.civ === c.id).reduce((n, k) => n + k.people, 0);
+    assert.ok(Math.abs(c.standing - mine / all) < 1e-12, 'Standing matches aligned people and units');
     sum += c.standing;
   }
   assert.ok(sum <= 1 + 1e-9, 'the Standings sum to at most 1');
