@@ -10,65 +10,36 @@ Claim adds (-3, -5). After End turn clan 429 still has pale cloth, an Unaligned 
 
 Army 468 arrived at clan 2 on turn 284. The cloth is Red and inspect gives civ 453. Panel “Civ Yours: won by your army on turn 284”. Feed “Clan 2 joins Red: won by Red's army standing on its home”. [Arrival](page-small2-won.png).
 
-Army 468 stops at (-6, -4) on turn 290 to forage and then resumes its march.
+Army 468 stops at (-6, -2) on turn 291 to forage and then resumes its march.
 
-Army 468 stops at (-6, -3) on turn 292 to forage and then resumes its march.
+Army 468 stops at (-5, 1) on turn 293 to forage and then resumes its march.
 
-Army 468 stops at (-5, 0) on turn 294 to forage and then resumes its march.
+Army 468 stops at (-3, 4) on turn 296 to forage and then resumes its march.
 
-**Miss.** The input was expected to not match the regular expression /^(FAILED:|PAGE ERROR:|error line:)/m. Input:
+Army 468 stops at (1, 3) on turn 298 to forage and then resumes its march.
 
-'FAILED: no enabled button "Stop"; the page shows: Red 26.9%you, Blue 29.6%▲, Gold 9.7%, End turn, Play, New game, Save to file, Load a file…, Standing so far, Feed (32), +, −, fit, Show feed, ×, Move to…, Paint (P), Unpaint (U), Forage, Pillage (disabled), Resupply, Auto-forage: on, Auto-supply: on, Raise… (disabled), Disband all\n' +
-  'turn 298 · Main game · Standing: Red 26.9%you; Blue 29.6%▲; Gold 9.7%\n' +
-  "panel: Red's army 468 — Hungry 2 turns, cut off by Blue’s land: surrenders to Blue at 3\n" +
-  '  Warriors 0.56\n' +
-  '  Archers 0\n' +
-  '  Attack 0.28\n' +
-  '  Defence 0.28\n' +
-  '  Entrenched no\n' +
-  '  Armed 0.0%\n' +
-  '  Pack 0 of 2.8, 0 turns of food\n' +
-  '  Line 16 steps, line 54 days, carries 0.15 food a turn\n' +
-  '  Draws on its capital\n' +
-  '  Zone not deployed (up to 1 tiles)\n' +
-  '  because 297 · pillages at (-2, 4)\n' +
-  "  because 297 · fought Blue's army at (-1, 4): strength 0.4 against 1.2; lost 0.24, killed 0.08; retreats to (-2, 4)\n" +
-  '  because 297 · arrived at (-1, 4)\n' +
-  '  because 296 · went hungry: its pack covered 65% of its need\n' +
-  "  because 296 · fought Blue's army at (-4, 4): strength 1.0 against 1.0; lost 0.20, killed 0.20; holds it\n" +
-  "  buttons: [Move to…] [Paint (P)] [Unpaint (U)] [Forage] [Pillage — greyed: there is nothing to pillage here: it isn't a rival's land] [Resupply] [Auto-forage: on] [Auto-supply: on] [Raise… — greyed: its line is cut: raise at a store] [Disband all]\n" +
-  "  refused: Pillage: there is nothing to pillage here: it isn't a rival's land · Raise…: its line is cut: raise at a store\n" +
-  '  hint: Right-click a tile to move the army there\n' +
-  "ALERT: 297 ·✚! Clan 189 joins Blue: won by Blue's army standing on its home\n" +
-  "ALERT: 297 ·▧! Blue's land at (-2, 4) is taken by Red's army: 1 tile(s) lost\n" +
-  "ALERT: 297 ·←! Red's army retreats from (-1, 4) before Blue\n" +
-  'ALERT: 297 ·⚔! Blue and Red fight at (-1, 4)\n' +
-  "ALERT: 296 ·✚! Clan 493 joins Gold: won by Gold's army standing on its home\n" +
-  "ALERT: 296 ·!! Red's army at (-4, 4) goes hungry\n" +
-  'ALERT: 296 ·⚔! Red and Blue fight at (-4, 4)\n' +
-  "ALERT: 295 ·✚! Clan 512 joins Gold: won by Gold's army standing on its home\n" +
-  "ALERT: 295 ·⇢! Clan 493 is freed from Red by Gold's army: one more turn makes it Gold's\n" +
-  "ALERT: 294 ·✚! Clan 509 joins Gold: won by Gold's army standing on its home\n" +
-  "ALERT: 291 ·✂! Red's army at (-6, -3) is cut off from its capital\n" +
-  "ALERT: 290 ·✚! Clan 461 joins Blue: won by Blue's army standing on its home\n" +
-  "ALERT: 289 ·✚! Clan 494 joins Gold: won by Gold's army standing on its home\n" +
-  "ALERT: 288 ·⇢! Clan 494 is freed from Red by Gold's army: one more turn makes it Gold's\n" +
-  "ALERT: 288 ·✚! Clan 430 joins Gold: won by Gold's gifts\n" +
-  "ALERT: 287 ·✚! Clan 489 joins Gold: won by Gold's army standing on its home\n" +
-  "ALERT: 287 ·✚! Clan 461 joins Gold: won by Gold's army standing on its home\n" +
-  "ALERT: 286 ·✚! Clan 482 joins Gold: won by Gold's army standing on its home\n" +
-  "ALERT: 286 ·✚! Clan 260 joins Blue: won by Blue's army standing on its home\n" +
-  "ALERT: 286 ·✚! Clan 181 joins Gold: won by Gold's army standing on its home\n" +
-  "ALERT: 286 ·!! Red's army at (-7, -5) goes hungry\n" +
-  "ALERT: 285 ·⇢! Clan 482 is freed from Red by Gold's army: one more turn makes it Gold's\n" +
-  "ALERT: 285 ·⇢! Clan 476 is freed from Red by Gold's army: one more turn makes it Gold's\n" +
-  "ALERT: 285 ·✚! Clan 461 joins Blue: won by Blue's army standing on its home\n" +
-  "ALERT: 285 ·✚! Clan 415 joins Blue: won by Blue's army standing on its home\n" +
-  "ALERT: 285 ·✚! Clan 284 joins Blue: won by Blue's army standing on its home\n" +
-  "ALERT: 284 ·✚! Clan 243 joins Blue: won by Blue's army standing on its home\n" +
-  "ALERT: 284 ·✚! Clan 120 joins Gold: won by Gold's army standing on its home\n" +
-  "ALERT: 283 ·✚! Clan 252 joins Blue: won by Blue's army standing on its home\n" +
-  "ALERT: 283 ·✚! Clan 125 joins Gold: won by Gold's army standing on its home\n" +
-  "ALERT: 282 ·✚! Clan 315 joins Blue: won by Blue's army standing on its home\n" +
-  "ALERT: 282 ·✚! Clan 19 joins Gold: won by Gold's army standing on its home"
+Army 468 stops at (0, 3) on turn 300 to forage and then resumes its march.
 
+Army 468 stops at (2, 4) on turn 303 to forage and then resumes its march.
+
+Army 468 stops at (3, 4) on turn 305 to forage and then resumes its march.
+
+Army 468 stops at (7, 2) on turn 308 to forage and then resumes its march.
+
+At 309, clan 284 at (8, 2) has civ null, freed 453 and pale cloth. Panel “Civ Freed by you: one more turn with an army on its home makes it yours”. Feed “Clan 284 is freed from Blue by Red's army: one more turn makes it Red's”. Text view “clan 284 at 646 (8, 2), 4.2 people: freed by you on turn 309: an army of yours ending a turn on its home makes it yours; civ 453 0.00, civ 454 0.00, civ 455 0.00; trades at market 291, so your gift doesn't reach it”. [Freed turn](page-small2-freed.png).
+
+On turn 310 clan 284 joins Red by army. Inspect gives civ 453 and freed null.
+
+The warrior left clan 2 on turn 285. At turn 296, after ten further End turns, the clan still belongs to Red and no army is on its home.
+
+Turn 311 Standing is 29.5%. 279.374 people in 37 aligned clans and 2.115 in 2 units, over 953.738 people. Tooltip reads “Standing 29.5%: the people of Red's clans and units, as a share of everyone; 1st of 3; click to select your civ”.
+
+## Watch, turns 281–341
+
+Blue army 467 at +1 shows “because 281 · marches to win clan 315: 7.8 people, 2 turns away”. On its arrival clan 315's cloth is Blue and inspect says civ 454.
+
+Red (453) has 6 army wins and 0 freeings in the feed. “Clan 429 joins Red: won by Red's army standing on its home”.
+
+Blue (454) has 8 army wins and 2 freeings in the feed. “Clan 315 joins Blue: won by Blue's army standing on its home” and “Clan 502 is freed from Gold by Blue's army: one more turn makes it Blue's”.
+
+Gold (455) has 9 army wins and 3 freeings in the feed. “Clan 125 joins Gold: won by Gold's army standing on its home” and “Clan 494 is freed from Blue by Gold's army: one more turn makes it Gold's”.

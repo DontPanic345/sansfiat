@@ -197,7 +197,7 @@ async function led(command, read, dir) {
         const stock = tile.state.stock.reduce((a, b) => a + b, 0);
         if (tile.state.fallow <= 1 && stock > 1.25) {
           await select(army);
-          if (camp.dest !== null) await command('button', 'Stop');
+          if ((await inspect(army)).state.dest != null) await command('button', 'Stop');
           const order = await feedArmy(tile);
           await command('end');
           const unit = await inspect(army);
@@ -207,7 +207,7 @@ async function led(command, read, dir) {
           rested = true;
         }
       }
-      if (!rested && camp.dest === null) await move(target);
+      if (!rested && camp.dest == null) await move(target);
       await command('end');
       const unit = await inspect(army);
       await observe(unit, target);
@@ -231,10 +231,10 @@ async function led(command, read, dir) {
   await select(army);
   await command('button', 'Resupply');
   await command('end');
-  const rival = await inspect(233);
+  const rival = await inspect(284);
   assert.equal(rival.civ, blue, JSON.stringify(rival.at));
   assert.notEqual(rival.at.tile, start.civs[blue].capital);
-  const freed = await march(rival, 3);
+  const freed = await march(rival, 2);
   const reading = await inspect(rival.id);
   assert.deepEqual([reading.civ, reading.freed], [null, red]);
   const freedPanel = clanWords(await select(rival.id));
