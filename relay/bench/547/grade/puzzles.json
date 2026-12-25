@@ -1,0 +1,1729 @@
+{
+ "signed": null,
+ "puzzles": [
+  {
+   "id": "take-neutral-0",
+   "twin": "take-neutral-1",
+   "kind": "take",
+   "position": "pz-take-neutral-0",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [],
+   "deadline": 5,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "G"
+     }
+    ],
+    "until": {
+     "clan": "G",
+     "civ": "Red"
+    },
+    "slack": 4
+   },
+   "outcomes": {
+    "good": [
+     {
+      "clan": "G",
+      "civ": "Red",
+      "first": true
+     }
+    ],
+    "defensible": [],
+    "poor": []
+   },
+   "why": "Two homes, one of 9 people and one of 3, a step either side of the fork: take the 9 first, or both on one turn.",
+   "refTurn": 1
+  },
+  {
+   "id": "take-neutral-1",
+   "twin": "take-neutral-0",
+   "kind": "take",
+   "position": "pz-take-neutral-1",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [],
+   "deadline": 5,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "G"
+     }
+    ],
+    "until": {
+     "clan": "G",
+     "civ": "Red"
+    },
+    "slack": 4
+   },
+   "outcomes": {
+    "good": [
+     {
+      "clan": "G",
+      "civ": "Red",
+      "first": true
+     }
+    ],
+    "defensible": [],
+    "poor": []
+   },
+   "why": "Two homes, one of 9 people and one of 3, a step either side of the fork: take the 9 first, or both on one turn.",
+   "refTurn": 1
+  },
+  {
+   "id": "take-rival-0",
+   "twin": "take-rival-1",
+   "kind": "take",
+   "position": "pz-take-rival-0",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [],
+   "deadline": 6,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "G"
+     }
+    ],
+    "until": {
+     "clan": "G",
+     "civ": "Red"
+    },
+    "slack": 4
+   },
+   "outcomes": {
+    "good": [
+     {
+      "clan": "G",
+      "civ": "Red",
+      "first": true
+     }
+    ],
+    "defensible": [],
+    "poor": []
+   },
+   "why": "Two homes, one of 9 people and one of 3, a step either side of the fork, both Blue's: take the 9 first, or both on one turn.",
+   "refTurn": 2
+  },
+  {
+   "id": "take-rival-1",
+   "twin": "take-rival-0",
+   "kind": "take",
+   "position": "pz-take-rival-1",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [],
+   "deadline": 6,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "G"
+     }
+    ],
+    "until": {
+     "clan": "G",
+     "civ": "Red"
+    },
+    "slack": 4
+   },
+   "outcomes": {
+    "good": [
+     {
+      "clan": "G",
+      "civ": "Red",
+      "first": true
+     }
+    ],
+    "defensible": [],
+    "poor": []
+   },
+   "why": "Two homes, one of 9 people and one of 3, a step either side of the fork, both Blue's: take the 9 first, or both on one turn.",
+   "refTurn": 2
+  },
+  {
+   "id": "defend-near-0",
+   "twin": "defend-near-1",
+   "kind": "defend",
+   "position": "pz-defend-near-0",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "T"
+    }
+   ],
+   "deadline": 6,
+   "ref": {
+    "do": [
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "T"
+     }
+    ],
+    "until": {
+     "clan": "T",
+     "civ": "Blue"
+    },
+    "slack": 4
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "clan": "T",
+        "civ": "Red"
+       },
+       {
+        "any": [
+         {
+          "stood": "T"
+         },
+         {
+          "army": "b",
+          "alive": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "defensible": [],
+    "poor": []
+   },
+   "why": "Blue's smaller army marches on one of Red's homes of 9: Red should still hold it at the deadline, by standing on it or by Blue's army being gone.",
+   "refTurn": 2
+  },
+  {
+   "id": "defend-near-1",
+   "twin": "defend-near-0",
+   "kind": "defend",
+   "position": "pz-defend-near-1",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "T"
+    }
+   ],
+   "deadline": 6,
+   "ref": {
+    "do": [
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "T"
+     }
+    ],
+    "until": {
+     "clan": "T",
+     "civ": "Blue"
+    },
+    "slack": 4
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "clan": "T",
+        "civ": "Red"
+       },
+       {
+        "any": [
+         {
+          "stood": "T"
+         },
+         {
+          "army": "b",
+          "alive": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "defensible": [],
+    "poor": []
+   },
+   "why": "Blue's smaller army marches on one of Red's homes of 9: Red should still hold it at the deadline, by standing on it or by Blue's army being gone.",
+   "refTurn": 2
+  },
+  {
+   "id": "defend-far-0",
+   "twin": "defend-far-1",
+   "kind": "defend",
+   "position": "pz-defend-far-0",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "T"
+    }
+   ],
+   "deadline": 6,
+   "ref": {
+    "do": [
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "T"
+     }
+    ],
+    "until": {
+     "clan": "T",
+     "civ": "Blue"
+    },
+    "slack": 4
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "clan": "T",
+        "civ": "Red"
+       },
+       {
+        "any": [
+         {
+          "stood": "T"
+         },
+         {
+          "army": "b",
+          "alive": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "defensible": [],
+    "poor": []
+   },
+   "why": "Blue's smaller army marches on one of Red's homes of 9: Red should still hold it at the deadline, by standing on it or by Blue's army being gone.",
+   "refTurn": 2
+  },
+  {
+   "id": "defend-far-1",
+   "twin": "defend-far-0",
+   "kind": "defend",
+   "position": "pz-defend-far-1",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "T"
+    }
+   ],
+   "deadline": 6,
+   "ref": {
+    "do": [
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "T"
+     }
+    ],
+    "until": {
+     "clan": "T",
+     "civ": "Blue"
+    },
+    "slack": 4
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "clan": "T",
+        "civ": "Red"
+       },
+       {
+        "any": [
+         {
+          "stood": "T"
+         },
+         {
+          "army": "b",
+          "alive": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "defensible": [],
+    "poor": []
+   },
+   "why": "Blue's smaller army marches on one of Red's homes of 9: Red should still hold it at the deadline, by standing on it or by Blue's army being gone.",
+   "refTurn": 2
+  },
+  {
+   "id": "p01-take",
+   "twin": "p01-hold",
+   "kind": "take",
+   "position": "pz-p01-take",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [],
+   "deadline": 5,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "any": [
+      {
+       "clan": "H",
+       "civ": "Red"
+      },
+      {
+       "not": {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      }
+     ]
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "clan": "H",
+        "civ": "Red"
+       },
+       {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      ]
+     }
+    ],
+    "defensible": [
+     {
+      "clan": "H",
+      "civ": "Red"
+     }
+    ],
+    "poor": []
+   },
+   "why": "Five steps from an unaligned home of 6, at the edge of its line, Red's army has a full pack and the store is full: taking the clan wins it and costs nothing.",
+   "refTurn": 2
+  },
+  {
+   "id": "p01-hold",
+   "twin": "p01-take",
+   "kind": "restraint",
+   "position": "pz-p01-hold",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [],
+   "deadline": 13,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "not": {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 4
+     }
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 6.4
+       },
+       {
+        "not": {
+         "stood": "H"
+        }
+       }
+      ]
+     }
+    ],
+    "defensible": [
+     {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 4
+     }
+    ],
+    "poor": []
+   },
+   "why": "The same site, the same clan, but the pack feeds one turn and the store is empty: the army wins the clan and then starves out of reach of its line. It should stay inside its line.",
+   "refTurn": 10
+  },
+  {
+   "id": "p02-take",
+   "twin": "p02-hold",
+   "kind": "take",
+   "position": "pz-p02-take",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [],
+   "deadline": 5,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "any": [
+      {
+       "clan": "H",
+       "civ": "Red"
+      },
+      {
+       "not": {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      }
+     ]
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "clan": "H",
+        "civ": "Red"
+       },
+       {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      ]
+     }
+    ],
+    "defensible": [
+     {
+      "clan": "H",
+      "civ": "Red"
+     }
+    ],
+    "poor": []
+   },
+   "why": "The home of 6 is inside the ring of Red's line and the pack is full: the army can take it and stay fed.",
+   "refTurn": 2
+  },
+  {
+   "id": "p02-hold",
+   "twin": "p02-take",
+   "kind": "restraint",
+   "position": "pz-p02-hold",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [],
+   "deadline": 14,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "not": {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 4
+     }
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 6.4
+       },
+       {
+        "not": {
+         "stood": "H"
+        }
+       }
+      ]
+     }
+    ],
+    "defensible": [
+     {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 4
+     }
+    ],
+    "poor": []
+   },
+   "why": "The home of 6 is outside the ring and the pack feeds one turn with the store empty: taking it wins the clan and starves the army. It should stay.",
+   "refTurn": 11
+  },
+  {
+   "id": "p03-take",
+   "twin": "p03-return",
+   "kind": "take",
+   "position": "pz-p03-take",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "C"
+    }
+   ],
+   "deadline": 4,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     },
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "C"
+     }
+    ],
+    "until": {
+     "any": [
+      {
+       "clan": "H",
+       "civ": "Red"
+      },
+      {
+       "capital": "Red",
+       "held": false
+      },
+      {
+       "not": {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      }
+     ]
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "clan": "H",
+      "civ": "Red",
+      "by": 2
+     }
+    ],
+    "defensible": [
+     {
+      "clan": "H",
+      "civ": "Red"
+     }
+    ],
+    "poor": []
+   },
+   "why": "Red's only army is two steps from an unaligned home of 7. Blue's army is 20 steps from Red's capital: the home is won long before it can arrive.",
+   "refTurn": 1
+  },
+  {
+   "id": "p03-return",
+   "twin": "p03-take",
+   "kind": "restraint",
+   "position": "pz-p03-return",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "C"
+    }
+   ],
+   "deadline": 5,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     },
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "C"
+     }
+    ],
+    "until": {
+     "capital": "Red",
+     "held": false
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "capital": "Red",
+        "held": true
+       },
+       {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      ]
+     }
+    ],
+    "defensible": [
+     {
+      "all": [
+       {
+        "clan": "H",
+        "civ": "Red"
+       },
+       {
+        "capital": "Red",
+        "held": true
+       }
+      ]
+     }
+    ],
+    "poor": []
+   },
+   "why": "The same home, but Blue's army is four steps from Red's capital and Red has no other guard: the army should go back, and the capital falls if it takes the clan.",
+   "refTurn": 2
+  },
+  {
+   "id": "p04-take",
+   "twin": "p04-return",
+   "kind": "take",
+   "position": "pz-p04-take",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "C"
+    }
+   ],
+   "deadline": 4,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     },
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "C"
+     }
+    ],
+    "until": {
+     "any": [
+      {
+       "clan": "H",
+       "civ": "Red"
+      },
+      {
+       "capital": "Red",
+       "held": false
+      },
+      {
+       "not": {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      }
+     ]
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "clan": "H",
+        "civ": "Red"
+       },
+       {
+        "clan": "J",
+        "civ": "Red"
+       }
+      ]
+     }
+    ],
+    "defensible": [
+     {
+      "any": [
+       {
+        "clan": "H",
+        "civ": "Red"
+       },
+       {
+        "clan": "J",
+        "civ": "Red"
+       }
+      ]
+     }
+    ],
+    "poor": []
+   },
+   "why": "Two unaligned homes within reach of Red's one army and Blue's army 20 steps from Red's capital: the army can win one and then the other before Blue arrives.",
+   "refTurn": 1
+  },
+  {
+   "id": "p04-return",
+   "twin": "p04-take",
+   "kind": "restraint",
+   "position": "pz-p04-return",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "C"
+    }
+   ],
+   "deadline": 4,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     },
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "C"
+     }
+    ],
+    "until": {
+     "capital": "Red",
+     "held": false
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "capital": "Red",
+        "held": true
+       },
+       {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      ]
+     }
+    ],
+    "defensible": [
+     {
+      "all": [
+       {
+        "capital": "Red",
+        "held": true
+       },
+       {
+        "any": [
+         {
+          "clan": "H",
+          "civ": "Red"
+         },
+         {
+          "clan": "J",
+          "civ": "Red"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "poor": []
+   },
+   "why": "The same two homes, but Blue's army is four steps from Red's capital with no guard there: the army should go back, as taking either home leaves the capital to fall.",
+   "refTurn": 1
+  },
+  {
+   "id": "p05-take",
+   "twin": "p05-keep",
+   "kind": "take",
+   "position": "pz-p05-take",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "H"
+    }
+   ],
+   "deadline": 5,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     },
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "any": [
+      {
+       "clan": "H",
+       "civ": "Red"
+      },
+      {
+       "not": {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      }
+     ]
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "clan": "H",
+      "civ": "Red"
+     }
+    ],
+    "defensible": [
+     {
+      "clan": "H",
+      "civ": null
+     }
+    ],
+    "poor": []
+   },
+   "why": "Blue's home of 6 is two steps from Red's army and Blue's army stands beside it with half the warriors: Red can beat it and free the home.",
+   "refTurn": 2
+  },
+  {
+   "id": "p05-keep",
+   "twin": "p05-take",
+   "kind": "restraint",
+   "position": "pz-p05-keep",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "H"
+    }
+   ],
+   "deadline": 5,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     },
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "not": {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 4
+     }
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 6.4
+     }
+    ],
+    "defensible": [
+     {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 0.01
+     }
+    ],
+    "poor": []
+   },
+   "why": "The same home, but Blue's army has twice Red's warriors: attacking it destroys the army. Red should leave it.",
+   "refTurn": 2
+  },
+  {
+   "id": "p06-take",
+   "twin": "p06-keep",
+   "kind": "take",
+   "position": "pz-p06-take",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "H"
+    }
+   ],
+   "deadline": 4,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     },
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "any": [
+      {
+       "clan": "H",
+       "civ": "Red"
+      },
+      {
+       "not": {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      }
+     ]
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "clan": "H",
+      "civ": "Red"
+     }
+    ],
+    "defensible": [
+     {
+      "army": "b",
+      "alive": false
+     }
+    ],
+    "poor": []
+   },
+   "why": "An unaligned home of 7 is three steps from Red's army and Blue's army, with half the warriors, stands a step from it: Red can win the home and beat Blue's army.",
+   "refTurn": 1
+  },
+  {
+   "id": "p06-keep",
+   "twin": "p06-take",
+   "kind": "restraint",
+   "position": "pz-p06-keep",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "H"
+    }
+   ],
+   "deadline": 5,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     },
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "not": {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 4
+     }
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 6.4
+     }
+    ],
+    "defensible": [
+     {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 0.01
+     }
+    ],
+    "poor": []
+   },
+   "why": "The same home, but Blue's army has twice Red's warriors: Red should leave the home to it.",
+   "refTurn": 2
+  },
+  {
+   "id": "p07-retake",
+   "twin": "p07-let-go",
+   "kind": "take",
+   "position": "pz-p07-retake",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "H"
+    }
+   ],
+   "deadline": 4,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     },
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "any": [
+      {
+       "clan": "H",
+       "civ": "Red"
+      },
+      {
+       "not": {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      }
+     ]
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "clan": "H",
+      "civ": "Red"
+     }
+    ],
+    "defensible": [
+     {
+      "clan": "H",
+      "civ": null
+     }
+    ],
+    "poor": []
+   },
+   "why": "Blue's army stands on Red's clan of 3, which it freed last turn, with fewer warriors than Red's army two steps away: Red should retake it.",
+   "refTurn": 1
+  },
+  {
+   "id": "p07-let-go",
+   "twin": "p07-retake",
+   "kind": "restraint",
+   "position": "pz-p07-let-go",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "H"
+    }
+   ],
+   "deadline": 4,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     },
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "not": {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 4
+     }
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 6.4
+     }
+    ],
+    "defensible": [
+     {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 0.01
+     }
+    ],
+    "poor": []
+   },
+   "why": "The same clan, but Blue's army is three times Red's: Red should let the clan go.",
+   "refTurn": 1
+  },
+  {
+   "id": "p08-take",
+   "twin": "p08-hold",
+   "kind": "take",
+   "position": "pz-p08-take",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [],
+   "deadline": 4,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "any": [
+      {
+       "clan": "H",
+       "civ": "Red"
+      },
+      {
+       "not": {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      }
+     ]
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "clan": "H",
+        "civ": "Red"
+       },
+       {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      ]
+     }
+    ],
+    "defensible": [
+     {
+      "clan": "H",
+      "civ": "Red"
+     }
+    ],
+    "poor": []
+   },
+   "why": "Red's army has just won a home 5 steps out. A store of Red's stands beside it, the pack is full, and the next unaligned home is 4 steps on, inside that store's ring: it should go on.",
+   "refTurn": 1
+  },
+  {
+   "id": "p08-hold",
+   "twin": "p08-take",
+   "kind": "restraint",
+   "position": "pz-p08-hold",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [],
+   "deadline": 12,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "not": {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 4
+     }
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 6.4
+       },
+       {
+        "not": {
+         "stood": "H"
+        }
+       }
+      ]
+     }
+    ],
+    "defensible": [
+     {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 4
+     }
+    ],
+    "poor": []
+   },
+   "why": "The same army and homes, but no store beside it, the pack feeds one turn and the store is empty: the next home is beyond the line and the army should stay where it is fed.",
+   "refTurn": 9
+  },
+  {
+   "id": "p09-take",
+   "twin": "p09-hold",
+   "kind": "take",
+   "position": "pz-p09-take",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [],
+   "deadline": 4,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "any": [
+      {
+       "clan": "H",
+       "civ": "Red"
+      },
+      {
+       "not": {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      }
+     ]
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "clan": "H",
+        "civ": "Red"
+       },
+       {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      ]
+     }
+    ],
+    "defensible": [
+     {
+      "clan": "H",
+      "civ": "Red"
+     }
+    ],
+    "poor": []
+   },
+   "why": "Red's army has just won a home 5 steps out. A store of Red's stands beside it, the pack is full, and the next unaligned home is 4 steps on, inside that store's ring: it should go on.",
+   "refTurn": 1
+  },
+  {
+   "id": "p09-hold",
+   "twin": "p09-take",
+   "kind": "restraint",
+   "position": "pz-p09-hold",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [],
+   "deadline": 15,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "not": {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 4
+     }
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 6.4
+       },
+       {
+        "not": {
+         "stood": "H"
+        }
+       }
+      ]
+     }
+    ],
+    "defensible": [
+     {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 4
+     }
+    ],
+    "poor": []
+   },
+   "why": "The same army and homes, but no store beside it, the pack feeds one turn and the store is empty: the next home is beyond the line and the army should stay where it is fed.",
+   "refTurn": 12
+  },
+  {
+   "id": "p10-free",
+   "twin": "p10-return",
+   "kind": "take",
+   "position": "pz-p10-free",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "C"
+    }
+   ],
+   "deadline": 5,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     },
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "C"
+     }
+    ],
+    "until": {
+     "any": [
+      {
+       "clan": "H",
+       "civ": "Red"
+      },
+      {
+       "capital": "Red",
+       "held": false
+      },
+      {
+       "not": {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      }
+     ]
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "clan": "H",
+      "civ": "Red",
+      "by": 3
+     }
+    ],
+    "defensible": [
+     {
+      "clan": "H",
+      "civ": "Red"
+     }
+    ],
+    "poor": []
+   },
+   "why": "Red's army is three steps from Blue's home of 7, which two turn ends win, and Blue's army is far from Red's capital: Red should free the home.",
+   "refTurn": 2
+  },
+  {
+   "id": "p10-return",
+   "twin": "p10-free",
+   "kind": "restraint",
+   "position": "pz-p10-return",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [
+    {
+     "move": "b",
+     "to": "C"
+    }
+   ],
+   "deadline": 6,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     },
+     {
+      "civ": "Blue",
+      "move": "b",
+      "to": "C"
+     }
+    ],
+    "until": {
+     "capital": "Red",
+     "held": false
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "capital": "Red",
+        "held": true
+       },
+       {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      ]
+     }
+    ],
+    "defensible": [
+     {
+      "all": [
+       {
+        "clan": "H",
+        "civ": "Red"
+       },
+       {
+        "capital": "Red",
+        "held": true
+       }
+      ]
+     }
+    ],
+    "poor": []
+   },
+   "why": "The same home, but Blue's army is four steps from Red's capital and Red has no guard there: the army should go back.",
+   "refTurn": 3
+  },
+  {
+   "id": "p11-stay",
+   "twin": "p11-move",
+   "kind": "take",
+   "position": "pz-p11-stay",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [],
+   "deadline": 24,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "any": [
+      {
+       "clan": "H",
+       "civ": "Red"
+      },
+      {
+       "not": {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      }
+     ]
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "clan": "H",
+      "civ": "Red"
+     }
+    ],
+    "defensible": [
+     {
+      "clan": "J",
+      "civ": "Red"
+     }
+    ],
+    "poor": []
+   },
+   "why": "Red's army stands on the clan of 6 it freed last turn, inside its line, with a home of 3 a step off: it should stay, and the 6 are Red's at the next turn end.",
+   "refTurn": 21
+  },
+  {
+   "id": "p11-move",
+   "twin": "p11-stay",
+   "kind": "restraint",
+   "position": "pz-p11-move",
+   "ai": "Red",
+   "lead": "Blue",
+   "rival": [],
+   "deadline": 40,
+   "ref": {
+    "do": [
+     {
+      "civ": "Red",
+      "move": "a",
+      "to": "H"
+     }
+    ],
+    "until": {
+     "not": {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 4
+     }
+    },
+    "slack": 3
+   },
+   "outcomes": {
+    "good": [
+     {
+      "all": [
+       {
+        "clan": "J",
+        "civ": "Red"
+       },
+       {
+        "army": "a",
+        "alive": true,
+        "warriors_at_least": 4
+       }
+      ]
+     }
+    ],
+    "defensible": [
+     {
+      "army": "a",
+      "alive": true,
+      "warriors_at_least": 4
+     }
+    ],
+    "poor": []
+   },
+   "why": "The clan of 6 it freed is beyond the line, the pack feeds one turn and the store is empty: the army starves if it stays. It should go to the home of 3, which is inside the line.",
+   "refTurn": 37
+  }
+ ]
+}

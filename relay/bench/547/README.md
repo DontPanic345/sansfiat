@@ -26,6 +26,13 @@ reads what the build does in the game, never how it is written.
 
 ## The grader
 
+**The `grade` workflow grades each head** (`relay/grade/README.md`): one run builds the head, checks every
+owner line by script (engine rules, page checks in headless Chrome, 30 decision puzzles, matches against the
+base commit's planner), reads `grade.py` and D7 as supporting numbers, and has a model do only two things,
+a blind code review and a look at the page's screenshots, both reported apart and not counted. It replaces
+the page session (`grade-page.md`), the model watch of the AI (P10) and the judged moments
+(`judge-moments.md`). The text below is how the checks were first drawn; the workflow is what grades.
+
 A piece is proved on the page, so the page checks are the grade, and the rest supports them.
 Each owner line, Decided and Acceptance criteria alike, has a page check and, where the world
 can be read, checks across the retro maps. A line's page check decides it, and its support can

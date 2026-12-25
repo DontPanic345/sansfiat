@@ -1,0 +1,87 @@
+{
+  "base": "fe5fe53",
+  "maps": [
+    [
+      "small",
+      2
+    ],
+    [
+      "small",
+      3
+    ],
+    [
+      "small",
+      6
+    ],
+    [
+      "small",
+      9
+    ],
+    [
+      "medium",
+      8
+    ],
+    [
+      "medium",
+      9
+    ],
+    [
+      "large",
+      8
+    ]
+  ],
+  "baseTests": [
+    "scout-crosses-a-pass",
+    "scout-slips-a-fresh-zone",
+    "ring-starves-an-army",
+    "zones-meet-and-skirmish",
+    "zone-blocks-a-march",
+    "entrenched-camp-holds",
+    "ringed-army-breaks-out",
+    "siege-and-fall",
+    "army-takes-and-cuts-a-claim",
+    "settlement-founded-and-fed",
+    "line-finds-another-store"
+  ],
+  "matches": {
+    "salts": [0, 1, 2, 3],
+    "after": 200,
+    "probe": "bench547",
+    "rival": "bench547rival"
+  },
+  "verdicts": {
+    "puzzles": 0.61
+  },
+  "patch": [
+    "engine",
+    "docs/design",
+    ":!engine/www/assets"
+  ],
+  "lines": {
+    "Goal": "As a player, I win a clan by sending a warrior to stand on its home, and I can see on the page and in the text view which civ each clan belongs to and when one more turn will make a freed clan mine. The AI wins and defends clans the same way.",
+    "AC1": "An army that ends its turn alone on an unaligned clan's home makes the clan its civ's.",
+    "AC2": "An army alone on a rival's clan makes it unaligned on the first turn and its own on the second.",
+    "AC3": "An aligned clan stays its civ's after the army leaves.",
+    "AC4": "Claiming land alone no longer makes a clan anyone's.",
+    "AC5": "A tile two civs' armies stand on, and a scout, align nobody.",
+    "AC6": "Standing counts aligned clans and units, not land.",
+    "AC7": "The rules are shown on one or two stage tests.",
+    "D1": "At the end of a turn, a civ's army on a clan's home tile, with no army of another civ on that tile, acts on every clan living there. An unaligned clan becomes that civ's. A rival's clan becomes unaligned. So winning a rival's clan takes two turns, either both turns in a row or with time between them. A clan of the army's own civ stays as it is. Only the army's own tile counts, not the rest of its zone. A scout aligns nobody.",
+    "D2": "A clan stays aligned after the army leaves. It changes only when a rival's army stands on it, when it leans and joins as below, or when its civ falls.",
+    "D3": "A clan whose home is on a civ's land is no longer that civ's because of it, and no longer changes civ with its tile. This replaces clans.md Decided 2 (#352) and war.md Decided 4.",
+    "D4": "Leaning stays as clans.md Decided 3 has it. An unaligned clan leans by gifts and trade at a civ's market and joins the civ it leans to most, wherever its home is. That includes a clan an army just made unaligned.",
+    "D5": "Standing is the people of a civ's aligned clans and of its units, over the people of every clan and unit. Unaligned clans on a civ's land no longer count (the `land` part of `stats::standing_parts` goes). Units still count, so raising an army neither wins nor loses Standing (vision #101).",
+    "D6": "The AI and its planner (`units/ai.rs`) play by the new rule, and makes clever strategic decisions about which clans to take and which to defend.",
+    "D7": "The page and the text view show each clan's civ. A rival's clan that a warrior made unaligned this turn shows that one more turn makes it yours. `game.inspect` gives a clan's civ, and the civ that made it unaligned.",
+    "D8": "`sweep --judge` runs the Reach player as a fourth control. Each civ's row gives its Standing and place beside the AI's, idle's and the piece's."
+  },
+  "synonyms": {
+    "one more turn": [
+      "one more turn",
+      "next turn",
+      "another turn",
+      "turn more",
+      "makes it yours"
+    ]
+  }
+}

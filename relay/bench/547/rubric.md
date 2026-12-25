@@ -1,5 +1,8 @@
 # The #547 benchmark: the page checks
 
+**The `grade` workflow grades each head by these checks, by script** (`relay/grade/README.md`; the checks are in
+`grade/rules.json`, P1 to P12). No model session runs them, and P10 is read by the puzzles and the matches.
+
 A piece is proved on the page. These checks are the grade; `grade.py`'s readings on the seven
 retro maps and its staged trials support them. The list joins two drafts written apart,
 `drafts/rubric-opus.md` and `drafts/rubric-astra.md`; the last section says what each brought.
