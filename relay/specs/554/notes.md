@@ -25,5 +25,5 @@
 
 ## Review → milestone fixes
 
-- QA’s trace-sized offers and empty departures remain reproducible after the job-share fix. On medium 9, `review/prices.txt` records 241 empty offers in 1,856 paid trips. Obsidian clears outside 0.01–100 on 671 market-turns with trading and five with it off. Investigate the capacity-constrained clearing and the balance a clan can actually load after household keeping, levy and the earlier market. A change to what the panel rounds would leave both causes intact.
+- **Extreme prices (QA's fix).** A floor on what a visitor carries doesn't do it: `review/crumbs.txt` has 0.005, 0.0005 and 0.00001 of a load, and each breaks the fair small sale in `core/tests/trading.rs`. Look at `market::clear`, where √-utility lets the last crumb of a ware buy a full load, and at `exchange::pay_plan`, which values an army's pay at that price.
 - The route search shares paths by festival and allegiance. Its price prefilter still scans all markets per eligible clan and the gift distribution searches its market’s rows once per recipient. Profile these on the larger maps before changing the reach of a route or how often clans can choose.

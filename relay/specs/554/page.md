@@ -1,6 +1,6 @@
 # #554 the page, on the tuned rule
 
-Small 2, replayed through +200 on review commit 874e9af. `node relay/specs/554/replay.mjs` (after `engine/build-web.sh`) replays it, asserts each step, and writes
+Small 2, replayed through +200 on review commit 55a43b8. `node relay/specs/554/replay.mjs` (after `engine/build-web.sh`) replays it, asserts each step, and writes
 `page/readings.json` (every panel, row and mark) and the shots. `engine/www/play/trade.mjs` (in all.mjs) has the staged checks. Turns below are
 the page's; the pick is 281. The replay's turns, ids and claim are constants at its top.
 
@@ -10,8 +10,8 @@ Clan 134 goes to festival 35 (tile 350) and trades at festival 36 (tile 155), ov
 
 | | share | days | offered | back | worth that turn, in food |
 |---|---:|---:|---|---|---:|
-| Turn 300 | 5% | 1.51 | salt 1.60 | 0.22 of foods and animals, obsidian 0.04 | 0.40 |
-| 301, no order | 5% | 1.51 | salt 1.79 | 0.21 of foods and animals, obsidian 0.05 | 0.44 |
+| Turn 300 | 5% | 1.51 | salt 1.60 | 0.20 of foods and animals, obsidian 0.03 | 0.37 |
+| 301, no order | 5% | 1.51 | salt 1.80 | 0.22 of foods and animals, obsidian 0.05 | 0.47 |
 | 301, after the claim | 0 | 0 | nothing | nothing | 0 |
 
 The order, at 300 with Claim (P): tiles 179, 205, 204. None is clan 134's ground (349, 350, 351, 381), and it stays Blue's at festival 35.
@@ -23,7 +23,7 @@ The route ends `cut` at tile 204 by Gold: feed item, red dashes on the old path,
 - **Flow (turn 284, clan 134, 35 → 114):** salt 0.30 out, four foods back, 2.5 days (10%), 0.23 food. Marks at clock 1000 and 1400 in
   readings.json; `flow-t1000`, `flow-t1400`, `flow-off`, `overview` (9 routes). `flow-phone` is the same turn at 390 × 844, taken by hand, not by the replay:
   the route, its marks and the panel read, and the panel scrolls.
-- **A traced resale (turn 284):** clan 306 (festival 291) sells 0.82 salt at festival 114, all of it last traded elsewhere, for 0.61 food.
+- **A traced resale (turn 284):** clan 306 (festival 291) sells 0.82 salt at festival 114, all of it last traded elsewhere, for 0.59 food.
   The clearing's rows balance good by good. Clan 462 (festival 114) buys there and its lots read source 697 → market 291 → market 114.
 - **A share decision (clan 19, 32 → 31, 20 days there and back):**
 

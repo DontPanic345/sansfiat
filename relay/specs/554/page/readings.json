@@ -21,10 +21,10 @@
     "Fed": "80%",
     "Territory": "4 tiles",
     "Lives by": "herding",
-    "Herd": "4.4 animals · land carries 42.0",
+    "Herd": "4.5 animals · land carries 42.0 · its animals carry 2.2 of the 3.8 food it takes to its festival",
     "Levy": "none",
     "Store": "0 food",
-    "Salt": "24.74",
+    "Salt": "4.75",
     "Obsidian": "0.06",
     "Route": "0 days a turn",
     "Leanings": "Blue 94%",
@@ -32,10 +32,10 @@
     "Trades": "festival 35 → 36 · 5% of its working days (1.5 days)",
     "Carries": "up to 0.32 weight each way",
     "Offered": "salt 1.6",
-    "Brought back": "game 0.01, fruit 0.01, fish 0.13, shellfish 0.06, animals 0.01, obsidian 0.04",
-    "Sale": "sold salt 1.6 · bought game 0.01, fruit 0.01, fish 0.13, shellfish 0.06, animals 0.01, obsidian 0.04",
-    "Net return": "0.4 food this turn, 0.27 a day · 0.27 a day over its trips",
-    "Share because": "the markets suggest 0.36 food for these days",
+    "Brought back": "game 0.01, fruit 0.01, fish 0.12, shellfish 0.05, animals 0.01, obsidian 0.03",
+    "Sale": "sold salt 1.6 · bought game 0.01, fruit 0.01, fish 0.12, shellfish 0.05, animals 0.01, obsidian 0.03",
+    "Net return": "0.37 food this turn, 0.25 a day · 0.25 a day over its trips",
+    "Share because": "the markets suggest 0.3 food for these days",
     "Last route": "ended turn 295: it no longer paid"
    },
    "lists": [
@@ -85,16 +85,16 @@
      "salt": 1.599
     },
     "back": {
-     "game": 0.01,
-     "fruit": 0.013,
-     "fish": 0.127,
-     "shellfish": 0.057,
-     "animals": 0.013,
-     "obsidian": 0.036
+     "game": 0.009,
+     "fruit": 0.012,
+     "fish": 0.119,
+     "shellfish": 0.052,
+     "animals": 0.011,
+     "obsidian": 0.034
     },
-    "foodThisTurn": 0.403,
-    "foodADay": 0.268,
-    "expected": 0.36,
+    "foodThisTurn": 0.374,
+    "foodADay": 0.249,
+    "expected": 0.301,
     "learned": false
    },
    "rows": [
@@ -102,10 +102,15 @@
      "market": 35,
      "role": "home",
      "net": {
-      "salt": -1.364
+      "game": 0.006,
+      "grain": 0.017,
+      "fruit": 0.023,
+      "fish": 0.026,
+      "shellfish": 0.015,
+      "salt": -21.363
      },
      "brought": {
-      "salt": 27.699
+      "salt": 27.714
      },
      "kept": {
       "game": 0.074,
@@ -113,7 +118,7 @@
       "fruit": 0.18,
       "fish": 0.96,
       "shellfish": 0.48,
-      "obsidian": 0.025
+      "obsidian": 0.024
      },
      "crossed": {}
     },
@@ -121,25 +126,25 @@
      "market": 36,
      "role": "visitor",
      "net": {
-      "game": 0.01,
-      "fruit": 0.013,
-      "fish": 0.127,
-      "shellfish": 0.057,
-      "animals": 0.013,
+      "game": 0.009,
+      "fruit": 0.012,
+      "fish": 0.119,
+      "shellfish": 0.052,
+      "animals": 0.011,
       "salt": -1.599,
-      "obsidian": 0.036
+      "obsidian": 0.034
      },
      "brought": {
       "salt": 1.599
      },
      "kept": {
-      "game": 0.074,
-      "grain": 4.163,
-      "fruit": 0.18,
-      "fish": 0.96,
-      "shellfish": 0.48,
-      "salt": 24.735,
-      "obsidian": 0.025
+      "game": 0.08,
+      "grain": 4.18,
+      "fruit": 0.203,
+      "fish": 0.986,
+      "shellfish": 0.495,
+      "salt": 4.752,
+      "obsidian": 0.024
      },
      "crossed": {
       "salt": 1.599
@@ -151,15 +156,17 @@
     "from": 35,
     "path": [
      350,
-     381,
-     413,
-     445,
-     444,
-     475,
-     505
+     349,
+     318,
+     288,
+     259,
+     231,
+     204,
+     179,
+     155
     ],
     "tile": null,
-    "to": 114,
+    "to": 36,
     "turn": 295,
     "why": "unprofitable"
    }
@@ -179,13 +186,14 @@
    "numbers": {
     "Civ": "Blue",
     "People": "6.45",
-    "Fed": "80%",
+    "Fed": "84%",
     "Territory": "4 tiles",
     "Lives by": "herding",
-    "Herd": "5.4 animals · land carries 42.0 · its animals carry 3.4 of the 5.4 food it takes to its festival",
+    "Herd": "5.7 animals · land carries 42.0 · its animals carry 2.9 of the 4.6 food it takes to its festival",
     "Levy": "none",
     "Store": "0 food",
-    "Obsidian": "0.06",
+    "Salt": "4.75",
+    "Obsidian": "0.05",
     "Route": "0 days a turn",
     "Leanings": "Blue 91%",
     "Days": "gathering 29.8 · herding 0.3",
@@ -206,8 +214,8 @@
     "brew": 0,
     "dig": 0,
     "fields": 0,
-    "gather": 29.782493198728922,
-    "herd": 0.31771569568572144,
+    "gather": 29.778248696009918,
+    "herd": 0.32196019840472706,
     "trade": 0
    },
    "rows": [
@@ -215,28 +223,27 @@
      "market": 35,
      "role": "home",
      "net": {
-      "game": 0.026,
-      "grain": -0.267,
-      "fruit": 0.128,
-      "fish": 0.066,
-      "shellfish": 0.047,
-      "salt": -24.735
+      "game": 0.16,
+      "grain": -1.84,
+      "fruit": 0.821,
+      "fish": 0.165,
+      "shellfish": 0.171
      },
      "brought": {
-      "game": 0.011,
-      "grain": 0.381,
-      "fruit": 0.016,
-      "fish": 0.088,
-      "shellfish": 0.044,
-      "salt": 24.735
+      "game": 0.096,
+      "grain": 3.231,
+      "fruit": 0.139,
+      "fish": 0.744,
+      "shellfish": 0.372,
+      "salt": 4.752
      },
      "kept": {
-      "game": 0.113,
-      "grain": 3.788,
-      "fruit": 0.164,
-      "fish": 0.872,
-      "shellfish": 0.436,
-      "obsidian": 0.055
+      "game": 0.028,
+      "grain": 0.938,
+      "fruit": 0.041,
+      "fish": 0.216,
+      "shellfish": 0.108,
+      "obsidian": 0.052
      },
      "crossed": {}
     }
@@ -307,10 +314,10 @@
     "Fed": "80%",
     "Territory": "4 tiles",
     "Lives by": "herding",
-    "Herd": "4.4 animals · land carries 42.0",
+    "Herd": "4.5 animals · land carries 42.0 · its animals carry 2.2 of the 3.8 food it takes to its festival",
     "Levy": "none",
     "Store": "0 food",
-    "Salt": "24.74",
+    "Salt": "4.75",
     "Obsidian": "0.06",
     "Route": "0 days a turn",
     "Leanings": "Blue 94%",
@@ -318,10 +325,10 @@
     "Trades": "festival 35 → 36 · 5% of its working days (1.5 days)",
     "Carries": "up to 0.32 weight each way",
     "Offered": "salt 1.6",
-    "Brought back": "game 0.01, fruit 0.01, fish 0.13, shellfish 0.06, animals 0.01, obsidian 0.04",
-    "Sale": "sold salt 1.6 · bought game 0.01, fruit 0.01, fish 0.13, shellfish 0.06, animals 0.01, obsidian 0.04",
-    "Net return": "0.4 food this turn, 0.27 a day · 0.27 a day over its trips",
-    "Share because": "the markets suggest 0.36 food for these days",
+    "Brought back": "game 0.01, fruit 0.01, fish 0.12, shellfish 0.05, animals 0.01, obsidian 0.03",
+    "Sale": "sold salt 1.6 · bought game 0.01, fruit 0.01, fish 0.12, shellfish 0.05, animals 0.01, obsidian 0.03",
+    "Net return": "0.37 food this turn, 0.25 a day · 0.25 a day over its trips",
+    "Share because": "the markets suggest 0.3 food for these days",
     "Last route": "ended turn 295: it no longer paid"
    },
    "lists": [
@@ -371,16 +378,16 @@
      "salt": 1.599
     },
     "back": {
-     "game": 0.01,
-     "fruit": 0.013,
-     "fish": 0.127,
-     "shellfish": 0.057,
-     "animals": 0.013,
-     "obsidian": 0.036
+     "game": 0.009,
+     "fruit": 0.012,
+     "fish": 0.119,
+     "shellfish": 0.052,
+     "animals": 0.011,
+     "obsidian": 0.034
     },
-    "foodThisTurn": 0.403,
-    "foodADay": 0.268,
-    "expected": 0.36,
+    "foodThisTurn": 0.374,
+    "foodADay": 0.249,
+    "expected": 0.301,
     "learned": false
    },
    "rows": [
@@ -388,10 +395,15 @@
      "market": 35,
      "role": "home",
      "net": {
-      "salt": -1.364
+      "game": 0.006,
+      "grain": 0.017,
+      "fruit": 0.023,
+      "fish": 0.026,
+      "shellfish": 0.015,
+      "salt": -21.363
      },
      "brought": {
-      "salt": 27.699
+      "salt": 27.714
      },
      "kept": {
       "game": 0.074,
@@ -399,7 +411,7 @@
       "fruit": 0.18,
       "fish": 0.96,
       "shellfish": 0.48,
-      "obsidian": 0.025
+      "obsidian": 0.024
      },
      "crossed": {}
     },
@@ -407,25 +419,25 @@
      "market": 36,
      "role": "visitor",
      "net": {
-      "game": 0.01,
-      "fruit": 0.013,
-      "fish": 0.127,
-      "shellfish": 0.057,
-      "animals": 0.013,
+      "game": 0.009,
+      "fruit": 0.012,
+      "fish": 0.119,
+      "shellfish": 0.052,
+      "animals": 0.011,
       "salt": -1.599,
-      "obsidian": 0.036
+      "obsidian": 0.034
      },
      "brought": {
       "salt": 1.599
      },
      "kept": {
-      "game": 0.074,
-      "grain": 4.163,
-      "fruit": 0.18,
-      "fish": 0.96,
-      "shellfish": 0.48,
-      "salt": 24.735,
-      "obsidian": 0.025
+      "game": 0.08,
+      "grain": 4.18,
+      "fruit": 0.203,
+      "fish": 0.986,
+      "shellfish": 0.495,
+      "salt": 4.752,
+      "obsidian": 0.024
      },
      "crossed": {
       "salt": 1.599
@@ -437,15 +449,17 @@
     "from": 35,
     "path": [
      350,
-     381,
-     413,
-     445,
-     444,
-     475,
-     505
+     349,
+     318,
+     288,
+     259,
+     231,
+     204,
+     179,
+     155
     ],
     "tile": null,
-    "to": 114,
+    "to": 36,
     "turn": 295,
     "why": "unprofitable"
    }
@@ -461,24 +475,24 @@
    "numbers": {
     "Civ": "Blue",
     "People": "6.45",
-    "Fed": "81%",
+    "Fed": "87%",
     "Territory": "4 tiles",
     "Lives by": "herding",
-    "Herd": "5.6 animals · land carries 42.0 · its animals carry 0.6 of the 0.9 food it takes to its festival",
+    "Herd": "5.7 animals · land carries 42.0 · its animals carry 3.2 of the 4.9 food it takes to its festival",
     "Levy": "none",
     "Store": "0 food",
-    "Salt": "23.03",
+    "Salt": "2.95",
     "Obsidian": "0.1",
     "Route": "0 days a turn",
     "Leanings": "Blue 91%",
     "Days": "gathering 28.3 · herding 0.3 · trading 1.5",
     "Trades": "festival 35 → 36 · 5% of its working days (1.5 days)",
     "Carries": "up to 0.36 weight each way",
-    "Offered": "salt 1.79",
-    "Brought back": "game 0.01, fruit 0.02, fish 0.12, shellfish 0.06, obsidian 0.05",
-    "Sale": "sold salt 1.79 · bought game 0.01, fruit 0.02, fish 0.12, shellfish 0.06, obsidian 0.05",
-    "Net return": "0.44 food this turn, 0.29 a day · 0.28 a day over its trips",
-    "Share because": "the markets suggest 0.37 food for these days",
+    "Offered": "salt 1.8",
+    "Brought back": "game 0.01, fruit 0.02, fish 0.13, shellfish 0.06, obsidian 0.05",
+    "Sale": "sold salt 1.8 · bought game 0.01, fruit 0.02, fish 0.13, shellfish 0.06, obsidian 0.05",
+    "Net return": "0.47 food this turn, 0.31 a day · 0.27 a day over its trips",
+    "Share because": "the markets suggest 0.35 food for these days",
     "Last route": "ended turn 295: it no longer paid"
    },
    "lists": [
@@ -504,8 +518,8 @@
     "brew": 0,
     "dig": 0,
     "fields": 0,
-    "gather": 28.293368538792475,
-    "herd": 0.3018299109014354,
+    "gather": 28.28933626120942,
+    "herd": 0.3058621884844907,
     "trade": 1.5050104447207322
    },
    "route": {
@@ -525,19 +539,19 @@
     "days": 1.505,
     "daysThereAndBack": 20,
     "offered": {
-     "salt": 1.787
+     "salt": 1.801
     },
     "back": {
      "game": 0.013,
-     "fruit": 0.019,
-     "fish": 0.119,
-     "shellfish": 0.057,
+     "fruit": 0.02,
+     "fish": 0.127,
+     "shellfish": 0.06,
      "animals": 0.003,
-     "obsidian": 0.047
+     "obsidian": 0.049
     },
-    "foodThisTurn": 0.443,
-    "foodADay": 0.276,
-    "expected": 0.366,
+    "foodThisTurn": 0.471,
+    "foodADay": 0.268,
+    "expected": 0.346,
     "learned": false
    },
    "rows": [
@@ -545,28 +559,27 @@
      "market": 35,
      "role": "home",
      "net": {
-      "game": 0.026,
-      "grain": -0.268,
-      "fruit": 0.127,
-      "fish": 0.066,
-      "shellfish": 0.047,
-      "salt": 0.081
+      "game": 0.16,
+      "grain": -1.84,
+      "fruit": 0.821,
+      "fish": 0.165,
+      "shellfish": 0.171
      },
      "brought": {
-      "game": 0.011,
-      "grain": 0.381,
-      "fruit": 0.016,
-      "fish": 0.088,
-      "shellfish": 0.044,
-      "salt": 24.735
+      "game": 0.096,
+      "grain": 3.231,
+      "fruit": 0.139,
+      "fish": 0.744,
+      "shellfish": 0.372,
+      "salt": 4.752
      },
      "kept": {
-      "game": 0.113,
-      "grain": 3.788,
-      "fruit": 0.164,
-      "fish": 0.872,
-      "shellfish": 0.436,
-      "obsidian": 0.055
+      "game": 0.028,
+      "grain": 0.938,
+      "fruit": 0.041,
+      "fish": 0.216,
+      "shellfish": 0.108,
+      "obsidian": 0.052
      },
      "crossed": {}
     },
@@ -575,27 +588,27 @@
      "role": "visitor",
      "net": {
       "game": 0.013,
-      "fruit": 0.019,
-      "fish": 0.119,
-      "shellfish": 0.057,
+      "fruit": 0.02,
+      "fish": 0.127,
+      "shellfish": 0.06,
       "animals": 0.003,
-      "salt": -1.787,
-      "obsidian": 0.047
+      "salt": -1.801,
+      "obsidian": 0.049
      },
      "brought": {
-      "salt": 1.787
+      "salt": 1.801
      },
      "kept": {
-      "game": 0.15,
-      "grain": 3.901,
-      "fruit": 0.307,
-      "fish": 1.026,
-      "shellfish": 0.527,
-      "salt": 23.029,
-      "obsidian": 0.055
+      "game": 0.284,
+      "grain": 2.329,
+      "fruit": 1.001,
+      "fish": 1.125,
+      "shellfish": 0.651,
+      "salt": 2.951,
+      "obsidian": 0.052
      },
      "crossed": {
-      "salt": 1.787
+      "salt": 1.801
      }
     }
    ],
@@ -604,15 +617,17 @@
     "from": 35,
     "path": [
      350,
-     381,
-     413,
-     445,
-     444,
-     475,
-     505
+     349,
+     318,
+     288,
+     259,
+     231,
+     204,
+     179,
+     155
     ],
     "tile": null,
-    "to": 114,
+    "to": 36,
     "turn": 295,
     "why": "unprofitable"
    }
