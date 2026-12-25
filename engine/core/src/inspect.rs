@@ -7,6 +7,7 @@ use serde_json::{json, Map, Value};
 use crate::data::{INSPECT, TERRAIN};
 use crate::events::Event;
 use crate::hex::Hex;
+use crate::markets::clearing::Owner;
 use crate::{civs, map, World};
 
 /// What a query asks about: a subject by id (every id comes from `World::next_id`, so an id names
@@ -93,7 +94,24 @@ fn clan_extra(w: &World, c: &crate::clans::Clan) -> Value {
         .enumerate()
         .map(|(j, &d)| (format!("{:?}", crate::jobs::ALL[j]).to_lowercase(), d.into()))
         .collect();
+    // The rows this clan posted in the last clearing, one a market, and the share of its working days on trade.
+    let rows: Vec<Value> = w
+        .markets
+        .values()
+        .flat_map(|m| m.cleared.iter().flat_map(|c| &c.rows).map(move |r| (m, r)))
+        .filter(|(_, r)| r.owner == Owner::Clan(c.id))
+        .map(|(m, r)| {
+            let role = if r.from.is_some() { "visitor" } else { "home" };
+            let mut row = json!(r);
+            merge(&mut row, json!({ "market": m.id, "tile": m.tile, "role": role }));
+            row
+        })
+        .collect();
+    let days: f64 = c.worked.iter().sum();
+    let trade_share = if days > 0.0 { c.worked[crate::jobs::Job::Trade as usize] / days } else { 0.0 };
     json!({
+        "rows": rows,
+        "tradeShare": trade_share,
         "worked": worked,
         "trader": crate::trading::trader(c),
         "civ": c.civ,

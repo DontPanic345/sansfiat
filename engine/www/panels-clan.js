@@ -2,6 +2,7 @@
 
 import { civName, f1, f2, foodOf, heldGoods, hex, plural, reasonsOf, shareWords, sum } from './panels.js';
 import { wareRows } from './panels-goods.js';
+import { clanTrade } from './panels-trade.js';
 
 /** Why clan `k` is `civ`'s, or of no civ, from its own record: its founding, its freed provenance, or
  *  nothing known. Allegiance is never read off the tile: the tile only says where the clan's home is. */
@@ -97,10 +98,14 @@ export function clanShape(ctx, k) {
   numbers.push(...wareRows(ctx, larder, false, 'its store'));
   if (k.market != null) numbers.push({ label: 'Route', value: `${f2(cost)} days a turn`, tip: `Days a turn to walk to festival ${k.market}` });
   numbers.push({ label: 'Leanings', value: leans.length ? leans.join(', ') : 'none', tip: `Shares of the joining line (${rules.join}) for each civ` });
+  const trade = clanTrade(ctx, k);
+  numbers.push(...trade.numbers);
+  if (trade.trader) numbers.find((n) => n.label === 'Lives by').value = 'trading';
   return {
+    list: trade.list,
     name: `Clan ${k.id}`,
     swatch: civ?.color,
-    doing,
+    doing: trade.trader ? `${trade.doing}; ${then}` : trade.doing ? `${doing}; ${trade.doing}` : doing,
     numbers,
     reasons: reasonsOf(ctx, k.id),
     buttons: [],

@@ -10,3 +10,10 @@
 ## build-2 → builders
 - Readings and what the page reads are in `job.md`. Churn and hunger are the glaze's first questions.
 - `engine/AGENTS.md` has 34 bytes spare.
+
+## build-3 → builders
+- **For build-5:** at turn 285 clan 292 sells 1.63 salt at festival 34 for about 0.02 food and reads −1.7 food for the trip, after expecting 5.2 (page/readings.json): the estimate and the clearing are far apart.
+- **For the glaze:** overview routes and marks are thin on a whole small map; a cut's cross is drawn under clans and places, as a line's is; a trader's panel scrolls.
+- The panels read trade from `Sim.inspect` for the selection (`rows`, `worked`, `trader`, `tradeShare`), so the view carries nothing new.
+- On the cut stages led as Blue (lead 1), Blue falls at turn 2, so trade.mjs claims before the first turn.
+- `route_end` is the last route lost: a later end that isn't a cut takes the last cut off the panel.

@@ -78,6 +78,8 @@ export class MapView {
     this.homeLine = null; // the led civ's camp's line home as tile lists, drawn faint at all times
     this.plan = null; // {known, possible}: the selected scout's route as tile lists from its start, or null
     this.flow = null; // {good, store, chains}: the picked good's chains into its store, or null (layers/flow.js)
+    this.flowClock = null; // ms that freeze the goods on the routes, or null while they move (map/flow-anim.js)
+    this.flowDrawn = { routes: [], marks: [] }; // what the flow layer last drew of the routes
     this.routeStart = null; // {tile, colour}: the ring where a scout's route begins, while it is being set, or null
     this.revealed = new Uint8Array(0); // 1 where the led civ has revealed the tile
     this.work = []; // [tile, labour, need]: trails under way
