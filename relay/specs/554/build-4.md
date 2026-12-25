@@ -1,36 +1,13 @@
-# #554 build-4 (kiln): the no-trade control and the readings
+# Build 4 · Kiln · Count what crosses
 
-Add the no-trade control to `sweep --judge`, run it once, and write down what it says. Tune nothing. A missed bound is a finding: report it as it reads.
+Build the judge and take the broad readings for the glaze. Keep the clay's shape; where it fails make the smallest fix and record it. Every run here measures the assembled job before tuning. The review runs the sweep on tuned code.
 
-## What to build
+- In core/src/judge_trade.rs use the existing definition of a trade (one row with any absolute net above MOVED). Count a seller once per clearing if the positive sold amount of salt or obsidian traced to a last market different from this one exceeds MOVED; first sales, lots last sold here and unsold returns contribute zero. Take this from incoming lots. Also report ware-selling rows, cross volume and volume sold. Preserve trade.scores' other meanings. Include a tiny hand-counted clearing with food-only trades, repeated market and mixed lots. Report numerator and denominator over +1…+200 and at +200 itself. Aggregate counts before division; absent trades have denominator zero. Check the larger pooled share both over the watch and at +200.
+- Add routes_vs_control in cli/src/sweep_routes.rs using sweep_beer.rs and sweep_judge.rs. From independent world creation, same seed, every civ AI, only Config.trade off. Exchange and lots stay on. Existing exchange control stays. For both worlds show each good's judge_goods.mean_steps_200, map and equal-map mean; crossing shares; count trading clans and true full-time traders, cuts and reroutes. Read the existing distinct stores holding either good and foreign-market army-turns. Count distinct camp IDs carrying obsidian in the pack during the watch (separate from armed warriors). Keep the historical 2/7/21 quoted in AC3 beside current main, not as a target. Summarise joins, starving/clan-turns, Standing, motion, people, capitals lost and judge health.
+- Record route lifetimes by continuous (clan, near market, far market) spells. Label still-open spells at +200 as censored. Distinguish empty offers, unsold returns, returning gains, cuts, switches and no longer paying. Record examples of hunger and far-market lean and the realised value per day for the glaze. Use one run on small 2 for these details. Keep diagnostics out of CI.
+- Run the assembled sweep once; save `relay/specs/554/judge-before.md` with counts and map table. Check the no-trade control and build-1’s refactor-only revision against 263a1d2 (normal and state digests, AI and scripted lead on the retro maps, see specs/340/digests.sh). Report parity separately from sweep health. Alternate five release large 8 benchmarks per build with main, exclusive cores, median ms/turn (target within 5% of main). Record any mismatch and fix its cause.
+- Hand a short single-game or saved-turn replay to build-5 for experimenting with actual job choices. Record its invocation in judge-before.md. Include a final sweep/report command for review so the same counts can be read with the tuned rules. The extra 24-map sets in probe.md are context and do not add acceptance gates. Run engine/check.sh once on the finished change.
 
-1. **`core/src/judge_trade.rs`**: the trade group gains, from the pick to +200:
-   - rows that sold a ware, and of those the rows that sold some last traded at another market, at +200 and over the turns; the same by amount (`Cleared`'s crossing, from build-1);
-   - clans trading on a route and traders (`trading::trader`), a mean turn and at +200; routes started, cut, and the median turns one lasted.
-   `relay/specs/554/trade.rs` counts the first: match it.
-2. **`cli/src/sweep_routes.rs`**, on the pattern of `sweep_beer.rs`: each map also run with `Config.trade` off. `routes_vs_control` holds, per map and in total, each number above beside the control's, with: mean steps from source at +200 for salt and obsidian, civ stores holding either, armies carrying obsidian, army-turns fed at a foreign market, clans joined, starving clan-turns, people and capitals fallen. The text prints each beside its control, with no verdict. `sweep_trade.rs` stays the exchange-off control.
-3. A test that the group counts what a small staged world holds, and that a map run twice gives the same group. `engine/AGENTS.md` names the control, within its 8 KB.
-
-## The runs
-
-Build first. Start the long one in the background and wait for it with one call (`timeout 590 tail --pid=PID -f /dev/null`, again if it hasn't ended):
-
-- `engine/target/release/sansfiat sweep --judge --json > /tmp/judge.json`, once, with a timeout of 20 minutes.
-
-When it has ended, so they don't share its cores, `trade.rs off on` three times: the seven maps, `SMALL=24` (20 to 43) and `FROM=60 SMALL=24` (60 to 83, which no step tuned on).
-
-Write `relay/specs/554/judge.md`:
-
-- each bound of AC3 in `checks.md`, its reading and whether it holds, on the seven maps, on 20 to 43 and on 60 to 83;
-- AC3's figures for main beside today's: civ stores holding salt or obsidian, armies carrying obsidian, army-turns fed at a foreign market;
-- clans trading, traders, routes cut, and the per-map table beside the control;
-- the general scores beside the control's: Standing, lead changes, swings, land and clans changing hands, starving; panics and digest mismatches;
-- anything that moved against the piece, plainly.
-
-`engine/check.sh` passes: run it after the readings, in the background, and wait with one call.
-
-**Yours from `checks.md`** (you measure; build-3 made it hold):
+## Owner lines
 
 - AC3: In the sweep, against the control with trade off, goods are found further from their source at +200, and a larger share of trades cross from one market to another (motion). On main, 2 civ stores hold salt or obsidian, 7 armies carry obsidian, and 21 army-turns in 1,400 are fed at a foreign market.
-
-Commit as `#554 build-4: the trade control and the readings`.

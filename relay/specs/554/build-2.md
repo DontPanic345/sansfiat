@@ -1,40 +1,21 @@
-# #554 build-2 (kiln): trade on the page
+# Build 2 · Kiln · Pay the trading days and walk the route
 
-Show trading routes, the goods on them and what cuts them, on the page and in the text view. build-1 made the rule (`core/src/trading.rs`); read its result and `clay.md`.
-Keep its shape. Where it doesn't hold, make the smallest fix that works and record it as a decision. Change no number: one that looks wrong is a line in `notes.md` for build-3.
+Build on build-1’s clearing and the contracts in `clay.md`. Keep the clay’s shape; where it fails make the smallest fix and record it. Use the working port in `probe.diff` for estimates and share trials, with the corrections in `spec-review.md`. This step owns the rule and two registered stage tests. Build-3 owns the views, build-4 measures and build-5 tunes.
 
-## The view
+- Add the Trade row to `jobs.rs` and its work to `reap.rs`. Use the job's actual days after nursing, festival walks and brewing. Charge trade once. No job output from trading. All positive discretionary working days going to Trade makes a trader (ordinary numeric tolerance only). Count any brewing or productive job against that. Expose actual days by job, traded baskets, estimated/realised return, return per day and reason for the share, for the turn just worked. The clan may trade on a turn its gathering share is zero.
+- `core/src/trading.rs` holds the job choice, active market pair, path, walk cost, carry, smoothed return, age and last cut. Data in `data/trading.rs` with the reason beside each rule. Start with the sketch’s reach 20 DAY round trip, notch .05, margin .02, stay 1.15, trust .7, learn 5 turns, rest 10, buy/purse .1, price cap 5 and .7/.3 smoothing. Use the price from the market’s last brought supply and food-weighted worth as in the sketch. Estimate the opportunity, then compare adjacent shares with what working the land would feed. Once learned, use feasible net returns at the primary festival’s valuations per **actual day**. No growth from repeatedly carrying unsold stock. Share bounded searches and prices by origin market and civ, look up destinations on reached tiles, and avoid a world-wide scan per clan or a full clan clone per trial.
+- In `markets::go` after primary festivals are chosen, only after the pick, choose at most one different market. A starving clan may keep a paying route. A civ's founding clan still attends its pinned festival. No second people transfer, levy, gift or feast. Apply the normal trade leaning calculation to each participating clan row at a posting capital, from nutrition actually gained, once. Make a focused test of a visiting clan's gain, no gain and no civ posting. Use common walk cost, existing pack-aware clan load and fractional walkers. Credit trail traffic from the primary festival over the trading path for walkers who make the trip.
+- Use the previous pair and current land at **go**, before charging days, harvest or trade. Search over line-walkable interior ground (`units/line.rs`, `civs::holder`); include line endpoint exceptions without letting a rival market end the trip (`exchange::rival`). Unaligned clans ignore ownership, still respecting terrain. Check detours within reach. A true cut cancels this turn’s trade and records the old pair/path, interior tile and holder, with a clickable RouteCut event. Distinguish rival host, market loss, allegiance or primary festival change and an unprofitable route. When markets::fade removes either endpoint, clear dangling job and path references before the next view/save. Reset the history on a different pair; never draw or settle the previous baskets on a new route.
+- Keep native and wasm saves replayable. `Config.trade` defaults on, `--no-trade` on run and digest, hidden from both digest paths when off. Preserve existing exchange-off and pack-off meanings. Start control worlds with their flags before founding. Market estimates needed next turn are saved only when the rule uses them. Leave diagnostic clearing records derived.
+- Register `rival-land-cuts-a-route` and `trading-makes-no-goods` in core/stage. Stage facts go in `stage_clans.rs` (stage_fact.rs is over 600). In the first, establish an actual sale between eligible markets, apply a legal interior claim, prove zero days/load and mark the tile; the unclaimed branch keeps trading. Include a reachable detour stage variation for the page. In the second, ordinary buyers and sellers trade, the full-share clan occupies productive land, every productive job including brewing gets zero, and the bought food is supplied by another row. Test a mixed share, a 95% share, all remaining days after some brewing, and no working days: none is a trader. Also compare route and line on identical terrain including held-ground overrides, neutrality and endpoint exceptions. Check that equal proceeds for more days lower the return a day and change the choice after learning.
+- Bump SAVE_VERSION and refresh affected pins when the default world changes. Split new market work into markets/clearing.rs or trading.rs; keep engine/AGENTS.md under 8 KiB. Write the stage names and one seeded on/off smoke observation in `relay/specs/554/job.md`. Run engine/check.sh once. Build-4 owns the long readings and timing.
 
-A clan row gets `trading`: `{market, path, share, days, out, back, returned, trader}`, or null, `path` running from its festival's tile to the far market's; and `cut`: `{market, path, at, by, turn}`, or null.
-A market row gets `traders_far`, the clans that trade there from another festival. New code goes in `web/src/stores.rs`: `lib.rs` is 553 lines. `rules()` gets the numbers the tooltips quote.
+## Owner lines
 
-## The page
-
-1. **The flow layer** (`www/map/layers/flow.js`, which today draws a picked good's chains and still does):
-   - every trading route, thin and faint, from market to market;
-   - the selected clan's, or those of the selected market, bright;
-   - goods moving along the bright ones: small marks in the good's colour, one side of the line going out and the other coming back. The most of a load in food is one food colour. More marks for more goods, a few at most.
-   - A route cut in the last ten turns: its old path dashed, with the cross `layers/lines.js` draws at the barred tile.
-   The marks need a clock: the page draws on demand today (`map/view.js`, `redraw`). Run frames only while a bright route is on screen, draw the marks over the cached map rather than redrawing it, and stop when nothing is selected or the page is hidden. With the reader's reduced motion set, the marks stand still. `window.game` offers a way to hold the clock at a time, so a shot is the same twice.
-2. **A clan's panel** (`panels-clan.js`): a **Trades** row, only when it trades or was just cut: "to festival 291 · 3.1 salt out · 2.7 food back · 20% of its days". The tooltip gives the route's days and what it has returned a turn. Cut: "cut: Blue's land at (q, r) lies across its route to 291". A trader's "Lives by" is "trading: a trader".
-3. **A festival's panel**: a **Traders** row: the clans that come from another market.
-4. **The feed**: `RouteCut`, as `LineCut` is worded and shown. A click centres on the barred tile.
-5. The legend names the route and the moving goods.
-
-## The text view
-
-A clan's line says what it trades and where, or what cut it. `view_clans.rs`; the view at the pick stays under its 90 lines (`cli/tests/play.rs`).
-
-## Proof
-
-- **`www/play/trade.mjs`**, in `all.mjs`, on a stage with build-1's spec fields: a clan takes up a route; its Trades row and `inspect` agree; the flow layer draws from one market's tile to the other's; the marks are elsewhere half a second later; the led civ claims the only way across, through the page's own claim control, and the next turn the cross, the row and the feed say so; a clan at a full share reads "Trader" and reaps nothing.
-- `pan.mjs` still passes, with a route selected too. `check.mjs` covers the new rows.
-- **Small 2** with `live.mjs`: the Page lines of AC1, AC2, D1 and D4 in `checks.md`. `who.rs` finds the clans and turns. Write what you saw in `relay/specs/554/page.md`, with shots at laptop and phone in `page/`: a trading clan selected (two, half a second apart), its festival, a cut, and the whole map with nothing selected. Look at each. If the faint routes make the whole map harder to read, thin them.
-- `engine/check.sh` passes: background it and wait with one call. `engine/AGENTS.md` stays within 8 KB.
-
-**Yours from `checks.md`**:
-
-- AC1: On the page, the flow layer draws a trading clan's route between two markets, and goods move along it.
+- Goal: A clan's days split into named jobs, and trading is one of them: a route between two markets that carries the clan's spare wares out and what it values more back, and produces nothing. A clan that trades with all its people is a trader. A rival's land across its route cuts it, as it cuts a line.
 - AC2: On the page and in a stage test, a rival's land across a route cuts it, and trading makes no goods.
-
-Commit as `#554 build-2: trade on the page`.
+- AC3: In the sweep, against the control with trade off, goods are found further from their source at +200, and a larger share of trades cross from one market to another (motion). On main, 2 civ stores hold salt or obsidian, 7 armies carry obsidian, and 21 army-turns in 1,400 are fed at a foreign market.
+- D1: The clearing builds every row one way: one row per owner, with what it brought, what it kept and its worth. A clan is listed in every market its routes reach, so a trader sits in two (`relay/retro/m5/architecture.md` §4.3). The clearing moves to its own file.
+- D2: Trading is a row in the jobs table. Its share follows what the route returns a day, like any job.
+- D3: A route is cut as a line is, by a rival's land across it.
+- D4: A clan's second festival is a trading route. This ends `goods.md`'s #356 clause that clans don't walk to a second festival. The review rewrites that line.

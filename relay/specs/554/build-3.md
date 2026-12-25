@@ -1,28 +1,20 @@
-# #554 build-3 (glaze): what a route is worth
+# Build 3 · Kiln · Follow a load on the page
 
-The rule runs, the page shows it, and AC3's direction holds at the starting numbers. Tune what a route is worth until trade is worth watching and costs the world little. You may change the rule and the page.
-Read `probe.md`, `clay.md` and `page.md` first.
+Build the views on the job and clearing in clay.md and job.md. Keep that shape. Make the smallest fix where it fails and record it. Use build-5 for changes to the value of a route.
 
-## What to work on
+- Extend `web/src/stores.rs` and the clan view (use a clan view module if needed). Show each active job by name with actual days, trading share of working days, both festival IDs, path, capacity, offered/returned baskets, net return per day, reason for the share and the last cut with turn and holder. Give `core/src/inspect.rs` the derived rows of the actual clearing. Each festival panel lists the clan once with its role. Preserve the store good picks. Extend `www/panels-clan.js` and `cli/src/view_clans.rs`. Full share reads Trader; a rounded mixed share does not. Name a recent cut separately from a currently active route.
+- In `www/map/layers/flow.js` draw routes from the **primary festival tile** to the far market. The core path excludes the start. Preserve lot chains and the Flow layer toggle. Show ordinary routes faintly and selected ones clearly, animating only the goods actually carried, in both directions. Leave a cut marked on the previous path and centre on its barred tile from the feed. Pause motion for a hidden page, inactive layer and reduced motion. Keep pan, zoom and redraw in register. Put animation code in its own map module if view.js would grow past 600 lines. Make the animation clock sampleable for reproducible screenshots.
+- Add the short staged UI checks to www/play/all.mjs. Select a full-time clan, inspect its zero production and actual sale, press Flow, exercise the claim control, cut feed click and detour. Check displayed data against same-turn inspect and check the drawn endpoints/marks with two clock samples at a fixed camera. Per-turn UI observations have to come from the final allocation.
+- Add a replay script under `relay/specs/554/` using the existing play/live page machinery for the real-map checks in checks.md. Run small 2 watching all three and leading Gold. See spec-review.md for the two distinct starting points. Record a legal claim and the same game without it: both endpoints stay eligible, no detour in reach, same clan/allegiance, only the unclaimed route delivers. If the built rule moves the action, find and record the actual turn/claim on a retro map. Inspect a traced sale, select its counterparty and both markets. Include a reproducible before/after view of a share decision. Save commands, IDs, turn, loads, days, counterparty nets and shots in `relay/specs/554/page.md` and `page/`. Keep the long seeded replay out of all.mjs. Review replays it on the final engine.
+- Run engine/check.sh once. The glaze judges the appearance on the final numbers.
 
-1. **Starving.** The sketch raises starving clan-turns by about 0.45 of a point on 24 small maps and 1.1 on the seven retro ones. A clan that trades should eat better for it. Find who starves: the trader, those it buys from, or a clan whose days went to a route that didn't pay. Aim for no more than 0.3 over the control on the 24. If trade can't do that, say why and what it costs.
-2. **Dropping routes.** On small 2 the sketch starts 664 routes in 200 turns, most lasting under ten. A route on the map should mean something: aim for a median life of ten turns or more.
-3. **Traders.** No clan in the sketch gives more than 0.40 of its days. See whether one with a good place, between a salt pan and markets with none, or with a herd to carry, can live by trade in an ordinary game. Don't force it: the rule is that days go where they return most. Write down the count.
-4. **Leaning.** build-1 made a trader lean to the civ whose market it trades at, which nobody has measured. Check that no civ gathers clans from across the map by it.
-5. **Feel.** Lead Blue on small 2 for sixty turns with `live.mjs`. Do routes tell you anything? Can you cut a rival's, and does it hurt them? Do the moving goods read at the zoom you play at? Change what doesn't work.
+## Owner lines
 
-The numbers are `TRADE` in `core/src/data/trading.rs`. The harness is `relay/specs/554/trade.rs`: the seven maps in about 20 s, `SMALL=24` in about 35 s. It takes no sweep. One game's figures are noise: of settings that differ little, starving reads half a point apart on the seven maps, so choose by the 24 (seeds 20 to 43). **Don't run seeds 60 to 83**: build-4 and the review keep them unseen.
-
-## What proves it
-
-- AC3's bounds in `checks.md`, on the seven maps and on 20 to 43.
-- `relay/specs/554/glaze.md`: the settings tried, with a bold row for the one you chose and why; the five points above; the game you led.
-- `sansfiat bench --size large 8 --after 50` still at most 5% over `263a1d2`, if you changed what a turn weighs.
-- The tests, stage tests and `trade.mjs` moved by a new number are retuned, not loosened. `engine/check.sh` passes: background it, wait with one call. `SAVE_VERSION` and its pins move once.
-
-**Yours from `checks.md`**:
-
+- Goal: A clan's days split into named jobs, and trading is one of them: a route between two markets that carries the clan's spare wares out and what it values more back, and produces nothing. A clan that trades with all its people is a trader. A rival's land across its route cuts it, as it cuts a line.
+- AC1: On the page, the flow layer draws a trading clan's route between two markets, and goods move along it.
+- AC2: On the page and in a stage test, a rival's land across a route cuts it, and trading makes no goods.
 - AC3: In the sweep, against the control with trade off, goods are found further from their source at +200, and a larger share of trades cross from one market to another (motion). On main, 2 civ stores hold salt or obsidian, 7 armies carry obsidian, and 21 army-turns in 1,400 are fed at a foreign market.
+- D1: The clearing builds every row one way: one row per owner, with what it brought, what it kept and its worth. A clan is listed in every market its routes reach, so a trader sits in two (`relay/retro/m5/architecture.md` §4.3). The clearing moves to its own file.
 - D2: Trading is a row in the jobs table. Its share follows what the route returns a day, like any job.
-
-Commit as `#554 build-3: what a route is worth`.
+- D3: A route is cut as a line is, by a rival's land across it.
+- D4: A clan's second festival is a trading route. This ends `goods.md`'s #356 clause that clans don't walk to a second festival. The review rewrites that line.
