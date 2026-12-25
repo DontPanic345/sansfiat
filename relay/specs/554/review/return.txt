@@ -1,0 +1,42 @@
+Medium 9, watched, clan 100. Both runs play QA's rule through turn 327.
+In the second run only, record() uses the review's measured load from that turn's clearing onward.
+On turn 328 both have spent 6.011 days and earned nothing. Compare the next decision.
+After a route ends, a fresh trial estimates from market offers for its first five trips.
+323 no route
+324 0.05 60-26 age=1 observations=1 paid=1.102 full=0.996473166 rate=0.116988 realised=0.128933307 offer=0.000063209
+325 0.10 60-26 age=2 observations=2 paid=2.404 full=0.993863561 rate=0.112419 realised=0.244645334 offer=0.001220753
+326 0.15 60-26 age=3 observations=3 paid=3.906 full=0.996101143 rate=0.094496 realised=0.205770592 offer=0.004924813
+327 0.20 60-26 age=4 observations=4 paid=4.808 full=0.999695693 rate=0.067687 realised=0.024678492 offer=0.012169067
+328 0.25 60-26 age=5 observations=5 paid=6.011 full=0.020000000 rate=0.047381 realised=0.000000000 offer=0.000000000
+329 0.30 60-26 age=6 observations=6 paid=7.213 full=0.020000000 rate=0.033167 realised=0.000000000 offer=0.000000000
+330 0.35 60-26 age=7 observations=7 paid=8.415 full=0.020000000 rate=0.023217 realised=0.000000000 offer=0.000000000
+331 0.35 60-26 age=8 observations=8 paid=8.415 full=0.020000000 rate=0.016252 realised=0.000000000 offer=0.000000000
+332 0.35 60-26 age=9 observations=9 paid=8.415 full=0.020000000 rate=0.011376 realised=0.000000000 offer=0.000000000
+333 0.35 60-26 age=10 observations=10 paid=8.415 full=0.020000000 rate=0.007963 realised=0.000000000 offer=0.000000000
+334 0.35 60-26 age=11 observations=11 paid=8.415 full=0.020000000 rate=0.005574 realised=0.000000000 offer=0.000000000
+335 0.35 60-26 age=12 observations=12 paid=8.415 full=0.020000000 rate=0.003902 realised=0.000000000 offer=0.000000000
+336 0.35 60-26 age=13 observations=13 paid=8.415 full=0.020000000 rate=0.002731 realised=0.000000000 offer=0.000000000
+337 0.35 60-26 age=14 observations=14 paid=8.415 full=0.020000000 rate=0.001912 realised=0.000000000 offer=0.000000000
+338 0.35 60-26 age=15 observations=15 paid=7.564 full=0.020000000 rate=0.001338 realised=0.000000000 offer=0.000000000
+339 0.40 60-26 age=16 observations=16 paid=8.644 full=0.020000000 rate=0.000937 realised=0.000000000 offer=0.000000000
+340 0.45 60-26 age=17 observations=17 paid=9.840 full=0.020000000 rate=0.000656 realised=0.000000000 offer=0.000000000
+
+With the correction from turn 327
+323 no route
+324 0.05 60-26 age=1 observations=1 paid=1.102 full=0.996473166 rate=0.116988 realised=0.128933307 offer=0.000063209
+325 0.10 60-26 age=2 observations=2 paid=2.404 full=0.993863561 rate=0.112419 realised=0.244645334 offer=0.001220753
+326 0.15 60-26 age=3 observations=3 paid=3.906 full=0.996101143 rate=0.094496 realised=0.205770592 offer=0.004924813
+327 0.20 60-26 age=4 observations=4 paid=4.808 full=0.999695693 rate=0.067687 realised=0.024678492 offer=0.012169067
+328 0.25 60-26 age=5 observations=5 paid=6.011 full=0.000000000 rate=0.047381 realised=0.000000000 offer=0.000000000
+329 no route
+330 no route
+331 no route
+332 no route
+333 0.05 60-26 age=1 observations=1 paid=1.202 full=0.994057400 rate=0.005896 realised=0.007087875 offer=0.000000000
+334 0.10 60-26 age=2 observations=2 paid=2.204 full=0.000000000 rate=0.004127 realised=0.000000000 offer=0.000000000
+335 0.15 60-26 age=3 observations=3 paid=3.606 full=0.000000000 rate=0.002889 realised=0.000000000 offer=0.000000000
+336 0.20 60-26 age=4 observations=4 paid=5.208 full=0.000000000 rate=0.002022 realised=0.000000000 offer=0.000000000
+337 0.15 60-26 age=5 observations=5 paid=3.606 full=0.000000000 rate=0.001416 realised=0.000000000 offer=0.000000000
+338 no route
+339 no route
+340 no route

@@ -1,6 +1,6 @@
 # #554 the page, on the tuned rule
 
-Small 2, on build-5's engine. `node relay/specs/554/replay.mjs` (after `engine/build-web.sh`) replays it, asserts each step, and writes
+Small 2, replayed through +200 on review commit 874e9af. `node relay/specs/554/replay.mjs` (after `engine/build-web.sh`) replays it, asserts each step, and writes
 `page/readings.json` (every panel, row and mark) and the shots. `engine/www/play/trade.mjs` (in all.mjs) has the staged checks. Turns below are
 the page's; the pick is 281. The replay's turns, ids and claim are constants at its top.
 
@@ -38,4 +38,4 @@ The route ends `cut` at tile 204 by Gold: feed item, red dashes on the old path,
   Five returns in, it trusts what the route has brought and adds a notch. Then what its salt would still fetch falls (0.66 left at 290, 0.30 at
   294), so it expects less and gives the notch back. The walk costs the same throughout.
 - **At +200 (turn 481):** clan 654 (home 44) holds 0.66 salt dug at tiles 422 and 419, last traded at markets 236 then 32. No civ or settlement
-  store holds a material two-market lot. The two distance means are the review's to read.
+  store holds a material two-market lot. The seven-map distances are in judge.md.

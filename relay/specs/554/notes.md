@@ -22,3 +22,8 @@
 - Readings, alternatives and turn cost are in `glaze.md`; the replay is `page.md`. Four of the seven sweep maps were used in tuning (small 2, 3, 6, 9).
 - `cargo build -p engine --example X -p sansfiat` builds only the example: build the binary on its own before comparing digests or a bench.
 - What is left of the turn cost is `trading::near`, one search a festival a turn, and the clearing's repeat rounds (`clear_within`).
+
+## Review → milestone fixes
+
+- QA’s trace-sized offers and empty departures remain reproducible after the job-share fix. On medium 9, `review/prices.txt` records 241 empty offers in 1,856 paid trips. Obsidian clears outside 0.01–100 on 671 market-turns with trading and five with it off. Investigate the capacity-constrained clearing and the balance a clan can actually load after household keeping, levy and the earlier market. A change to what the panel rounds would leave both causes intact.
+- The route search shares paths by festival and allegiance. Its price prefilter still scans all markets per eligible clan and the gift distribution searches its market’s rows once per recipient. Profile these on the larger maps before changing the reach of a route or how often clans can choose.

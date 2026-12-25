@@ -1580,6 +1580,28 @@
      "crossed": {
       "salt": 0.006
      }
+    },
+    {
+     "market": 32,
+     "role": "home",
+     "net": {},
+     "brought": {
+      "game": 0.032,
+      "grain": 0.027,
+      "fish": 1.233,
+      "shellfish": 0.599,
+      "animals": 0.001,
+      "salt": 0.547
+     },
+     "kept": {
+      "game": 0.085,
+      "grain": 0.07,
+      "fish": 3.234,
+      "shellfish": 1.57,
+      "animals": 0.002,
+      "salt": 0.111
+     },
+     "crossed": {}
     }
    ],
    "cut": null
@@ -1655,6 +1677,26 @@
      "crossed": {
       "salt": 0.006
      }
+    },
+    {
+     "market": 32,
+     "role": "home",
+     "net": {},
+     "brought": {
+      "game": 0.032,
+      "grain": 0.027,
+      "fish": 1.233,
+      "shellfish": 0.599,
+      "salt": 0.541
+     },
+     "kept": {
+      "game": 0.085,
+      "grain": 0.072,
+      "fish": 3.232,
+      "shellfish": 1.57,
+      "salt": 0.111
+     },
+     "crossed": {}
     }
    ],
    "cut": null
@@ -1734,6 +1776,28 @@
      "crossed": {
       "salt": 0.025
      }
+    },
+    {
+     "market": 32,
+     "role": "home",
+     "net": {},
+     "brought": {
+      "game": 0.033,
+      "grain": 0.053,
+      "fish": 1.221,
+      "shellfish": 0.591,
+      "animals": 0.003,
+      "salt": 0.503
+     },
+     "kept": {
+      "game": 0.089,
+      "grain": 0.142,
+      "fish": 3.267,
+      "shellfish": 1.582,
+      "animals": 0.007,
+      "salt": 0.125
+     },
+     "crossed": {}
     }
    ],
    "cut": null
@@ -1813,6 +1877,27 @@
      "crossed": {
       "salt": 0.019
      }
+    },
+    {
+     "market": 32,
+     "role": "home",
+     "net": {},
+     "brought": {
+      "game": 0.033,
+      "grain": 0.068,
+      "fish": 1.199,
+      "shellfish": 0.574,
+      "animals": 0.005,
+      "salt": 0.609
+     },
+     "kept": {
+      "game": 0.058,
+      "grain": 0.119,
+      "fish": 2.091,
+      "shellfish": 1.001,
+      "animals": 0.01
+     },
+     "crossed": {}
     }
    ],
    "cut": null
@@ -1890,6 +1975,28 @@
      "crossed": {
       "salt": 0.001
      }
+    },
+    {
+     "market": 32,
+     "role": "home",
+     "net": {},
+     "brought": {
+      "game": 0.036,
+      "grain": 0.02,
+      "fish": 1.394,
+      "shellfish": 0.672,
+      "animals": 0.001,
+      "salt": 0.091
+     },
+     "kept": {
+      "game": 0.048,
+      "grain": 0.026,
+      "fish": 1.859,
+      "shellfish": 0.896,
+      "animals": 0.002,
+      "salt": 0.212
+     },
+     "crossed": {}
     }
    ],
    "cut": null
