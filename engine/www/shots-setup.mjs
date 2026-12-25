@@ -11,6 +11,7 @@ import { LINEUP, CLANS, CLAN_STATES, PLACES, PLACE_STATES } from './shots-views.
  */
 const CAMERA = `(view) => {
   const m = game.map, M = m.byName.mountain, n = m.px.length, l = m.l;
+  m.flowClock = 0; // the goods on a route stand still (map/flow-anim.js)
   const classOf = (i) => {
     const ds = [];
     for (let d = 0; d < 6; d++) { const j = m.nb[i * 6 + d]; if (j >= 0 && m.l.terrain[j] === M) ds.push(d); }

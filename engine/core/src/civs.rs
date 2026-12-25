@@ -15,6 +15,7 @@ use crate::land::{cost_map, is_hearth, passable, path, steps};
 use crate::ledger;
 use crate::lots::Lots;
 use crate::market::{add, take, total, Basket};
+use crate::markets::clearing::{Owner, Row};
 use crate::markets::reach;
 use crate::units::{self, Counters};
 use crate::world::{Phase, World};
@@ -574,6 +575,19 @@ pub fn levy(w: &mut World, mid: u32) {
         };
         w.note(id, text);
     }
+}
+
+/// `civ`'s row in the clearing at its capital's market: `spare` food taken out of its store there, against what
+/// the store still holds. `None` when it takes none.
+pub(crate) fn post(w: &mut World, civ: u32, spare: f64) -> Option<Row> {
+    let capital = w.civs[&civ].capital;
+    let brought =
+        ledger::with(w, civ, capital, ledger::Cause::Market, |a| take(&mut a.store, spare)).expect("a capital's store");
+    let c = w.civs.get_mut(&civ).unwrap();
+    c.posted = total(&brought);
+    let kept = c.store;
+    let worth = crate::actors::civ_worths(&kept, CIV.store_cap);
+    (c.posted > 0.0).then_some(Row { owner: Owner::Civ(civ), brought, kept, worth })
 }
 
 /// The `civs` step, after eating: each civ's own clan is checked, its store spoils and what is

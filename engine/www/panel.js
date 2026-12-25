@@ -1,7 +1,7 @@
 // The bottom panel: one component that draws a selection's shape (spec item 15) into the slot under the
 // map. The shape comes from panels.js; this file only lays it out and wires its buttons. Shape:
 //
-//   { key, name, swatch?, doing, numbers: [{label, value, tip?}], list?: [{label, rows: [{select | centre, label, text?}], empty?}],
+//   { key, name, swatch?, doing, numbers: [{label, value, tip?}], list?: [{label, rows: [{select | centre, label, text?, tip?}], empty?}],
 //     next?: [{label, value, tip?}], reasons: [{turn, text}], buttons: [...], hint? }
 //
 // `next` is what there is to do and to fear: numbers drawn over the reasons, at the top of the second column.
@@ -97,7 +97,7 @@ export function render(slot, shape, hooks) {
     if (!list.rows.length && !list.empty) continue;
     const rows = list.rows.length
       ? list.rows.map((r) =>
-          TAG('div', { class: 'listrow' }, TAG('button', { type: 'button', class: 'link', 'data-role': 'list-row', 'data-label': r.label, 'data-list': list.label, text: r.label, onclick: () => (r.centre != null ? hooks.centre(r.centre) : hooks.select(r.select)) }), r.text ? TAG('span', { class: 'dim', text: ` ${r.text}` }) : null),
+          TAG('div', { class: 'listrow' }, TAG('button', { type: 'button', class: 'link', 'data-role': 'list-row', 'data-label': r.label, 'data-list': list.label, title: r.tip || null, text: r.label, onclick: () => (r.centre != null ? hooks.centre(r.centre) : hooks.select(r.select)) }), r.text ? TAG('span', { class: 'dim', text: ` ${r.text}` }) : null),
         )
       : [TAG('p', { class: 'dim', text: list.empty })];
     info.append(TAG('div', { class: 'list' }, TAG('span', { class: 'dim', text: list.label }), rows));

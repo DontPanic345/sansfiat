@@ -1,5 +1,5 @@
 // Winning a clan on the page (#547, build-3): the real small 2 opening, Red leads, the AI plays the rest. At the pick Red raises
-// one warrior at its capital (166), marches it by Move to… onto clan 60's home (111, Gold's) and ends turns on the page. The army
+// one warrior at its capital (166), marches it by Move to… onto clan 60's home (111) and ends turns on the page. The army
 // wins clan 19 on its home by +4 (on the way) and frees clan 60 at +6; at +7 Gold's army wins it back. Checks at each point the
 // world, the panel's text, the visible feed and `game.inspect`: the release's panel says who freed the clan and that one more turn here makes it Red's, the feed holds the
 // release, and the next turn the fresh cue is gone and the feed says who won the clan. Writes release-panel.png and release-feed.png to --out.
@@ -55,7 +55,7 @@ try {
   need(army && army.tile === CAPITAL, `the warrior makes army ${army?.id} at the capital ${CAPITAL}`);
   if (!army) throw new Error('no army raised');
 
-  // March by Move to… onto clan 29's home, then end turns.
+  // March by Move to… onto the clan's home, then end turns.
   await selectKey(page, `unit:${army.id}`, army.tile);
   await page.button('Move to…');
   await page.click(HOME);
@@ -72,7 +72,7 @@ try {
   const c189 = await clan(CLAN_WON);
   need(c189?.civ === me, `clan ${CLAN_WON} is Red's by army at turn ${PICK_TURN + 4} (civ ${c189?.civ})`);
 
-  // +6: Red's army stands alone on clan 60's home and frees it from Gold. The panel says who freed it and that one more turn
+  // +6: Red's army stands alone on the clan's home and frees it. The panel says who freed it and that one more turn
   // there makes it Red's, and the feed holds the release.
   await page.button('End turn');
   await page.button('End turn');

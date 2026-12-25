@@ -105,6 +105,21 @@ pub struct Clan {
     pub born: f64,
     #[serde(skip)]
     pub crowded: f64,
+    /// The share of its days, after its walks and brewing, that go to its trading route (`trading.rs`).
+    #[serde(default, skip_serializing_if = "crate::settling::is_none")]
+    pub trade: f64,
+    /// Turns before it may take up a route again, after dropping one.
+    #[serde(default, skip_serializing_if = "crate::settling::is_zero")]
+    pub rest: u32,
+    /// Its trading route, from its festival to a second market.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub trading: Option<crate::trading::Trading>,
+    /// How its last route ended.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub route_end: Option<crate::trading::RouteEnd>,
+    /// The days each job took at the last harvest, by `jobs::Job`: derived, not saved.
+    #[serde(skip)]
+    pub worked: [f64; crate::jobs::JOBS],
 }
 
 impl Clan {
@@ -219,6 +234,11 @@ pub fn new_clan(id: u32, home: usize, people: f64) -> Clan {
         brewed: 0.0,
         born: 0.0,
         crowded: 0.0,
+        trade: 0.0,
+        rest: 0,
+        trading: None,
+        route_end: None,
+        worked: [0.0; crate::jobs::JOBS],
     }
 }
 
@@ -309,6 +329,7 @@ pub fn harvest(w: &mut World) {
         c.carry = reaped.carry;
         c.basket = std::array::from_fn(|f| larder[f] + food[f] + reaped.dug[f]);
         beer::brew(c, reaped.brewing);
+        c.worked = reaped.worked;
         if exchange {
             beer::lots(c);
             // Each source's dig arrives in the clan's one place for its wares.
@@ -322,6 +343,7 @@ pub fn harvest(w: &mut World) {
         // The herd stays behind, bred and less what the harvest took.
         c.store[ANIMALS] = (herd + reaped.change - reaped.herd).max(0.0);
         c.sown = sown;
+        crate::trading::walked(w, id);
     }
     fields::index_sowers(w);
 }

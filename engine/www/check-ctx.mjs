@@ -16,7 +16,7 @@ export function panelCtxFor(sim, { rules, terrain, goods }) {
     terrain,
     goods,
     rules,
-    sim: { notes: (id) => sim.notes(id), route: (id) => sim.route(id), tile: (i) => sim.tile(i), tile_civ: (i) => sim.tile_civ(i) },
+    sim: { notes: (id) => sim.notes(id), route: (id) => sim.route(id), tile: (i) => sim.tile(i), tile_civ: (i) => sim.tile_civ(i), inspect: (t) => sim.inspect(t) },
     view: null,
     routing: { arm: null, start: null, unit: null },
     outcome: null,

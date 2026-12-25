@@ -1,0 +1,2 @@
+medium:9 trade=true: route-turns 1856 offered-nothing 241; market-turns 10423, salt price past 100x 3957 obsidian 671; widest salt 1000000000000x (+3 market 350), obsidian 1000000000000x (+23 market 428)
+medium:9 trade=false: route-turns 0 offered-nothing 0; market-turns 10285, salt price past 100x 2464 obsidian 5; widest salt 1000000000000x (+46 market 27), obsidian 266x (+53 market 187)

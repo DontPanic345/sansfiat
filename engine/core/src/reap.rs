@@ -39,12 +39,14 @@ pub struct Split {
     /// The most the herd takes (`Clan.herds`); it takes less while smaller than its land carries.
     pub herds: f64,
     pub head: Head,
+    /// The share to trading (`Clan.trade`).
+    pub trade: f64,
 }
 
 impl Split {
     /// `clan`'s shares, weighing the steady herd.
     pub fn planned(clan: &Clan) -> Split {
-        Split { fields: clan.fields, herds: clan.herds, head: Head::Steady }
+        Split { fields: clan.fields, herds: clan.herds, head: Head::Steady, trade: clan.trade }
     }
 
     /// `clan`'s shares with the herd it has.
@@ -75,6 +77,8 @@ pub struct Reaped {
     pub carry: f64,
     /// The days worked at brewing (`Job::Brew`).
     pub brewing: f64,
+    /// The days each job takes, by `Job` (`jobs::Jobs.days`).
+    pub worked: [f64; jobs::JOBS],
 }
 
 impl Reaped {
@@ -90,6 +94,7 @@ impl Reaped {
             change: 0.0,
             carry: 0.0,
             brewing: 0.0,
+            worked: [0.0; jobs::JOBS],
         }
     }
 
@@ -204,7 +209,8 @@ fn reap_within(
         }
     }
     let brewing = j.get(Job::Brew).work.iter().sum();
-    Reaped { dug: j.dug, dug_at: j.from, takes, grain, days, herd, change, carry, brewing }
+    let worked = j.days;
+    Reaped { dug: j.dug, dug_at: j.from, takes, grain, days, herd, change, carry, brewing, worked }
 }
 
 /// Whether `territory` would harvest the clan's whole target this turn (`reap` scaled down to
@@ -244,7 +250,8 @@ pub(crate) fn worth(
     let food = reaped.food();
     // What its sources would give, whatever it holds, reckoned in food (`SOURCE.worth`).
     let could = if w.config.goods && territory.iter().any(|&t| w.tiles[t].source.is_some()) {
-        jobs::of_clan(w, id, people, routes, territory, &yearly, Split::default(), &gathers).dug.iter().sum::<f64>()
+        let dig = Split { trade: split.trade, ..Split::default() };
+        jobs::of_clan(w, id, people, routes, territory, &yearly, dig, &gathers).dug.iter().sum::<f64>()
     } else {
         0.0
     };

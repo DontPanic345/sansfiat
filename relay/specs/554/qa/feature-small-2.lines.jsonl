@@ -1,0 +1,334 @@
+{"turn":281,"line":"note meant: learn the board did: map and why on clans and markets before the first order surprised: your gift reaches no clan (nearest foreign market 4 steps off)","result":"noted"}
+{"turn":281,"line":"map","result":"ok"}
+{"turn":281,"line":"why 196","result":"ok"}
+{"turn":281,"line":"why 29","result":"ok"}
+{"turn":281,"line":"why 67","result":"ok"}
+{"turn":281,"line":"why 19","result":"ok"}
+{"turn":281,"line":"note meant: win unaligned clans did: raise one warrior unit to march on clan 19 and others nearby surprised: clans 29 and 67 are ours but pay no levy since they do not trade at the capital","result":"noted"}
+{"turn":281,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":281,"line":"view","result":"ok"}
+{"turn":281,"line":"note meant: win clan 19 did: march army 459 to (-14,7) surprised: nothing","result":"noted"}
+{"turn":281,"line":"{\"type\":\"move\",\"unit\":459,\"to\":44}","result":"ok"}
+{"turn":281,"line":"note meant: arrive on clan 19 home did: end 3 turns; 2 to march and 1 end on home, no other order raises Standing as store is only 5 and gift reaches no clan surprised: nothing","result":"noted"}
+{"turn":284,"line":"end 3","result":"ok"}
+{"turn":284,"line":"view","result":"ok"}
+{"turn":284,"line":"note meant: see whether my clans trade did: why on salt and market clans surprised: clans took up herding in one turn; salt provenance repeats the same festival name six times","result":"noted"}
+{"turn":284,"line":"why 29","result":"ok"}
+{"turn":284,"line":"why 187","result":"ok"}
+{"turn":284,"line":"why 440","result":"ok"}
+{"turn":284,"line":"why 196","result":"ok"}
+{"turn":284,"line":"why 29","result":"ok"}
+{"turn":284,"line":"why 187","result":"ok"}
+{"turn":284,"line":"why 440","result":"ok"}
+{"turn":284,"line":"note meant: win clan 12 and hold the capital did: march army 459 to clan 12 and raise a second army to guard the capital (Red army 11 steps off, store 26) surprised: nothing","result":"noted"}
+{"turn":284,"line":"{\"type\":\"move\",\"unit\":459,\"to\":40}","result":"ok"}
+{"turn":284,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":284,"line":"note meant: take clan 12 did: end 2 turns, one to march and one on home; no other order available raises Standing meanwhile surprised: nothing","result":"noted"}
+{"turn":286,"line":"end 2","result":"ok"}
+{"turn":286,"line":"why 12","result":"ok"}
+{"turn":286,"line":"view","result":"ok"}
+{"turn":286,"line":"note meant: more clans and a safe capital did: reinforce guard 473 with a warrior against Blue at 2 turns, raise a third army for clan 479 on my land, send 459 to clan 2 surprised: unaligned clan 479 appeared on my land with -0.0 days","result":"noted"}
+{"turn":286,"line":"{\"type\":\"raise\",\"n\":1,\"into\":473}","result":"ok"}
+{"turn":286,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":459,\"to\":57}","result":"ok"}
+{"turn":286,"line":"view","result":"ok"}
+{"turn":286,"line":"note meant: take 479 on my land did: march 481 to 112 surprised: nothing","result":"noted"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":481,\"to\":112}","result":"ok"}
+{"turn":286,"line":"note meant: finish clan 2 and 479 did: end 2 turns as both armies need march plus one turn end; no other order raises Standing meanwhile surprised: nothing","result":"noted"}
+{"turn":288,"line":"end 2","result":"ok"}
+{"turn":288,"line":"note meant: learn why clan 29 left did: why 29 and 489 surprised: my own founding clan 29 is now unaligned after 2 turns with no departure line in the last feed filter","result":"noted"}
+{"turn":288,"line":"why 29","result":"ok"}
+{"turn":288,"line":"why 67","result":"ok"}
+{"turn":288,"line":"why 489","result":"ok"}
+{"turn":288,"line":"note meant: see the military situation did: map and view before moving surprised: nothing","result":"noted"}
+{"turn":288,"line":"view","result":"ok"}
+{"turn":288,"line":"map","result":"ok"}
+{"turn":288,"line":"note meant: win back 29 and win 430, 39 did: 473 to 29, 481 to 430, 459 to 39, raise a new guard at capital surprised: Blue army freed my own clan 29 from 9 steps out; Red land cuts my 459","result":"noted"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":473,\"to\":155}","result":"ok"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":481,\"to\":185}","result":"ok"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":459,\"to\":38}","result":"ok"}
+{"turn":288,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":288,"line":"note meant: complete the three captures did: end 2 turns since each army needs a march and a turn on the home, no other order changes Standing before that surprised: nothing","result":"noted"}
+{"turn":290,"line":"end 2","result":"ok"}
+{"turn":290,"line":"note meant: keep winning clans and save hungry army did: 459 back toward home, 481 to 181, 473 to 173 away from Blue army surprised: share jumped to 10.2%; gift reached a clan for the first time","result":"noted"}
+{"turn":290,"line":"{\"type\":\"move\",\"unit\":459,\"to\":43}","result":"ok"}
+{"turn":290,"line":"{\"type\":\"move\",\"unit\":481,\"to\":212}","result":"ok"}
+{"turn":290,"line":"{\"type\":\"move\",\"unit\":473,\"to\":266}","result":"ok"}
+{"turn":290,"line":"note meant: arrive and take both did: end 3, both marches need 2-3 turns; 459 retreat happens meanwhile; no other order raises Standing sooner surprised: nothing","result":"noted"}
+{"turn":293,"line":"end 3","result":"ok"}
+{"turn":293,"line":"note meant: retake 29 and 505 and keep hungry armies alive did: 500 to 29, new guard of 2, 459 to 19 nearer home, 473 to 394, 481 stays on 181 surprised: armies go hungry though the capital store holds 27","result":"noted"}
+{"turn":293,"line":"{\"type\":\"move\",\"unit\":500,\"to\":155}","result":"ok"}
+{"turn":293,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":293,"line":"{\"type\":\"move\",\"unit\":459,\"to\":44}","result":"ok"}
+{"turn":293,"line":"{\"type\":\"move\",\"unit\":473,\"to\":267}","result":"ok"}
+{"turn":293,"line":"note meant: take 29 and 394 did: end 2, one march one turn on home, no order in between helps surprised: nothing","result":"noted"}
+{"turn":295,"line":"end 2","result":"ok"}
+{"turn":295,"line":"why 29","result":"ok"}
+{"turn":295,"line":"why 187","result":"ok"}
+{"turn":295,"line":"why 19","result":"ok"}
+{"turn":295,"line":"note meant: stop hunger losses and take more clans did: disband cut-off 459 and 481, send 500 on to clan 120, new single warriors for clans 505 and 489 surprised: army 481 on clan 181 home did not win it in 4 turns; a warrior band disbanded from hunger","result":"noted"}
+{"turn":295,"line":"{\"type\":\"disband\",\"unit\":459}","result":"ok"}
+{"turn":295,"line":"{\"type\":\"disband\",\"unit\":481}","result":"ok"}
+{"turn":295,"line":"{\"type\":\"move\",\"unit\":500,\"to\":231}","result":"ok"}
+{"turn":295,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":295,"line":"why 181","result":"ok"}
+{"turn":295,"line":"why 173","result":"ok"}
+{"turn":295,"line":"why 394","result":"ok"}
+{"turn":295,"line":"view","result":"ok"}
+{"turn":295,"line":"note meant: take 489 and 120 did: disband starving 473, send 525 to clan 489 surprised: nothing","result":"noted"}
+{"turn":295,"line":"{\"type\":\"disband\",\"unit\":473}","result":"ok"}
+{"turn":295,"line":"{\"type\":\"move\",\"unit\":525,\"to\":204}","result":"ok"}
+{"turn":295,"line":"note meant: arrive did: end 3 so both marches finish; capital guarded by 517, no order needed meanwhile surprised: nothing","result":"noted"}
+{"turn":298,"line":"end 3","result":"ok"}
+{"turn":298,"line":"note meant: learn what happened to army 525 and whether trade is active did: why 525, why 489, why 500 surprised: army 525 vanished without a feed line in my filter; salt was paid by army 500","result":"noted"}
+{"turn":298,"line":"why 525","result":"ok"}
+{"turn":298,"line":"why 489","result":"ok"}
+{"turn":298,"line":"why 500","result":"ok"}
+{"turn":298,"line":"why 492","result":"ok"}
+{"turn":298,"line":"why 36","result":"ok"}
+{"turn":298,"line":"view","result":"ok"}
+{"turn":298,"line":"note meant: keep growing and hold capital did: gift up to 6 to tip 489/29/505 (leaning 0.76 to 0.97), add 2 warriors to guard against Blue army 6 steps, bring 500 home toward 29 surprised: army 525 vanished with no reason in why","result":"noted"}
+{"turn":298,"line":"{\"type\":\"setGift\",\"food\":6}","result":"ok"}
+{"turn":298,"line":"{\"type\":\"raise\",\"n\":2,\"into\":517}","result":"ok"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":500,\"to\":155}","result":"ok"}
+{"turn":298,"line":"note meant: see the effect did: end 3 turns; gift is standing, armies need 2 turns to march back; no other order until they arrive surprised: nothing","result":"noted"}
+{"turn":301,"line":"end 3","result":"ok"}
+{"turn":301,"line":"note meant: pick next targets did: view reach and land surprised: warriors keep disbanding from hunger at (-9,8) next to my capital though the store has 26 food","result":"noted"}
+{"turn":301,"line":"view","result":"ok"}
+{"turn":301,"line":"why 505","result":"ok"}
+{"turn":301,"line":"why 196","result":"ok"}
+{"turn":301,"line":"note meant: take 505 and give crowded clans room did: 500 to 505, signpost at 159 surprised: my clans take up and drop trading within 3 turns, expecting 0.0 to 0.1 food","result":"noted"}
+{"turn":301,"line":"{\"type\":\"move\",\"unit\":500,\"to\":230}","result":"ok"}
+{"turn":301,"line":"{\"type\":\"signpost\",\"tile\":159}","result":"ok"}
+{"turn":301,"line":"note meant: reach the 25 turn mark did: end 3 then 2; the march and gift run themselves and no other target is in reach without another raise surprised: nothing","result":"noted"}
+{"turn":304,"line":"end 3","result":"ok"}
+{"turn":306,"line":"end 2","result":"ok"}
+{"turn":306,"line":"note checkpoint: standing 12.8% raising: single warriors walking onto unaligned clan homes (17 joined) and gift 6 blocking: Blue army of 8.9 people 2 turns from capital; armies starving when cut off next: reinforce the capital guard","result":"noted"}
+{"turn":306,"line":"note meant: not lose the game did: raise 5 warriors into guard 517 surprised: Blue can bring 8.9 people on the capital, up from 3.8 three turns ago","result":"noted"}
+{"turn":306,"line":"{\"type\":\"raise\",\"n\":5,\"into\":517}","result":"ok"}
+{"turn":306,"line":"why 500","result":"ok"}
+{"turn":306,"line":"view","result":"ok"}
+{"turn":306,"line":"note meant: see off Blue did: end 3, guard 9 warriors stays; no order raises Standing while the Blue army approaches since sending guard out risks the capital surprised: nothing","result":"noted"}
+{"turn":309,"line":"end 3","result":"ok"}
+{"turn":309,"line":"note meant: check Blue threat did: view to size the guard surprised: a settlement grew from my signpost within 5 turns","result":"noted"}
+{"turn":309,"line":"view","result":"ok"}
+{"turn":309,"line":"note meant: win 125 did: single warrior from the settlement store (15.8) surprised: settlement lists -0 people","result":"noted"}
+{"turn":309,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":309,"line":"view","result":"ok"}
+{"turn":309,"line":"note meant: win 125 did: move 574 to 127, end 3, gift runs; no other order raises Standing while marching surprised: nothing","result":"noted"}
+{"turn":309,"line":"{\"type\":\"move\",\"unit\":574,\"to\":127}","result":"ok"}
+{"turn":312,"line":"end 3","result":"ok"}
+{"turn":312,"line":"note meant: stop the guard eating the store and take more clans did: disband guard 517 (Blue not close), move 574 to 165","result":"noted"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":574,\"to\":176}","result":"ok"}
+{"turn":312,"line":"{\"type\":\"disband\",\"unit\":517}","result":"ok"}
+{"turn":312,"line":"view","result":"ok"}
+{"turn":312,"line":"note meant: capital guard and more singles did: raise guard 1 and a second single for other targets if the store got the pack back surprised: nothing","result":"noted"}
+{"turn":312,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":312,"line":"view","result":"ok"}
+{"turn":312,"line":"note meant: refill the store did: end 2, raise failed because capital store is 0 after disbanding 9 warriors holding 32.9 food surprised: disbanding at the capital put none of the 32.9 pack food back in the store","result":"noted"}
+{"turn":314,"line":"end 2","result":"ok"}
+{"turn":314,"line":"note meant: not lose the capital to Red 1 turn off did: raise 3 guard at capital (store 19.8) and 3 singles at settlement to claim more clans surprised: feed warns Red 3.3 can overcome guard","result":"noted"}
+{"turn":314,"line":"{\"type\":\"raise\",\"n\":3}","result":"ok"}
+{"turn":314,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":314,"line":"view","result":"ok"}
+{"turn":314,"line":"note meant: take clan 540 did: disband hungry 574, send 587 to 540, another settlement single to hold store surprised: nothing","result":"noted"}
+{"turn":314,"line":"{\"type\":\"disband\",\"unit\":574}","result":"ok"}
+{"turn":314,"line":"{\"type\":\"move\",\"unit\":587,\"to\":296}","result":"ok"}
+{"turn":314,"line":"why 165","result":"ok"}
+{"turn":314,"line":"why 196","result":"ok"}
+{"turn":314,"line":"note meant: arrive did: end 3 turns for the march and capture; guard holds; no other target closer surprised: nothing","result":"noted"}
+{"turn":317,"line":"end 3","result":"ok"}
+{"turn":317,"line":"note meant: more clans did: raise 2 singles from settlement (26 food) surprised: clan 60 divided, so clan splits add people for free","result":"noted"}
+{"turn":317,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":317,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":317,"line":"view","result":"ok"}
+{"turn":317,"line":"note meant: capture 207, 89, 562 did: send three singles; gift stays for unaligned traders surprised: armies are unpaid because the store holds no salt or obsidian","result":"noted"}
+{"turn":317,"line":"{\"type\":\"move\",\"unit\":587,\"to\":483}","result":"ok"}
+{"turn":317,"line":"{\"type\":\"move\",\"unit\":593,\"to\":102}","result":"ok"}
+{"turn":317,"line":"{\"type\":\"move\",\"unit\":594,\"to\":385}","result":"ok"}
+{"turn":317,"line":"note meant: arrive did: end 4; the marches are 2 to 4 turns and no order in between changes who joins surprised: nothing","result":"noted"}
+{"turn":321,"line":"end 4","result":"ok"}
+{"turn":321,"line":"note meant: keep winning did: disband spent singles, 587 to 144, new singles for further targets surprised: nothing","result":"noted"}
+{"turn":321,"line":"{\"type\":\"disband\",\"unit\":593}","result":"ok"}
+{"turn":321,"line":"{\"type\":\"disband\",\"unit\":594}","result":"ok"}
+{"turn":321,"line":"{\"type\":\"move\",\"unit\":587,\"to\":544}","result":"ok"}
+{"turn":321,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":321,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":321,"line":"view","result":"ok"}
+{"turn":321,"line":"note meant: take 591 and 205 did: 609 to clan 591 nearby, 610 to clan 205 at (0,13), gift still 6 surprised: nothing","result":"noted"}
+{"turn":321,"line":"{\"type\":\"move\",\"unit\":609,\"to\":110}","result":"ok"}
+{"turn":321,"line":"{\"type\":\"move\",\"unit\":610,\"to\":421}","result":"ok"}
+{"turn":321,"line":"note meant: arrive did: end 4 for marches and captures; guard at home; no other order in between surprised: nothing","result":"noted"}
+{"turn":325,"line":"end 4","result":"ok"}
+{"turn":325,"line":"note checkpoint: standing 16.5% raising: single warriors onto unaligned homes (26 joined), clan splits blocking: armies go hungry far from stores, trade routes of mine are tiny or idle next: keep sending singles, disband spent ones","result":"noted"}
+{"turn":325,"line":"note meant: continue capture did: disband 610, 587 to 184, two new singles","result":"noted"}
+{"turn":325,"line":"{\"type\":\"disband\",\"unit\":610}","result":"ok"}
+{"turn":325,"line":"{\"type\":\"move\",\"unit\":587,\"to\":485}","result":"ok"}
+{"turn":325,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":325,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":325,"line":"view","result":"ok"}
+{"turn":325,"line":"why 562","result":"ok"}
+{"turn":325,"line":"why 205","result":"ok"}
+{"turn":325,"line":"why 29","result":"ok"}
+{"turn":325,"line":"note meant: win 563 before Blue does and more did: 627 to 563 at (-6,5), 609 to 622 at (-10,3), 628 to 394 area","result":"noted"}
+{"turn":325,"line":"{\"type\":\"move\",\"unit\":627,\"to\":230}","result":"ok"}
+{"turn":325,"line":"{\"type\":\"move\",\"unit\":609,\"to\":126}","result":"ok"}
+{"turn":325,"line":"{\"type\":\"move\",\"unit\":628,\"to\":515}","result":"ok"}
+{"turn":325,"line":"note meant: arrive did: end 4, marches 1-4 turns; no other order raises Standing sooner surprised: nothing","result":"noted"}
+{"turn":329,"line":"end 4","result":"ok"}
+{"turn":329,"line":"note meant: recycle spent armies and keep capturing did: disband 627 (0.2 warriors) and 609, raise two singles, one to 633 at (-10,3)","result":"noted"}
+{"turn":329,"line":"{\"type\":\"disband\",\"unit\":627}","result":"ok"}
+{"turn":329,"line":"{\"type\":\"disband\",\"unit\":609}","result":"ok"}
+{"turn":329,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":329,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":329,"line":"view","result":"ok"}
+{"turn":329,"line":"note meant: hold capital vs Blue 8.9 and keep capturing did: add 2 to guard 586, march 636 home to add strength, 635 to 633","result":"noted"}
+{"turn":329,"line":"{\"type\":\"raise\",\"n\":2,\"into\":586}","result":"ok"}
+{"turn":329,"line":"{\"type\":\"move\",\"unit\":636,\"to\":69}","result":"ok"}
+{"turn":329,"line":"{\"type\":\"move\",\"unit\":635,\"to\":126}","result":"ok"}
+{"turn":329,"line":"note meant: arrive did: end 2; watching Blue, no other order until they move surprised: nothing","result":"noted"}
+{"turn":331,"line":"end 2","result":"ok"}
+{"turn":331,"line":"note meant: find room for starving clans did: view signpost sites and Blue army surprised: many clans starving while share rises","result":"noted"}
+{"turn":331,"line":"view","result":"ok"}
+{"turn":331,"line":"why 116","result":"ok"}
+{"turn":331,"line":"why 496","result":"ok"}
+{"turn":331,"line":"why 638","result":"ok"}
+{"turn":331,"line":"note meant: see who trades and whether my claim can cut a rival route did: list trading clans surprised: nothing","result":"noted"}
+{"turn":331,"line":"view","result":"ok"}
+{"turn":331,"line":"map","result":"ok"}
+{"turn":331,"line":"view","result":"ok"}
+{"turn":331,"line":"view","result":"ok"}
+{"turn":331,"line":"view","result":"ok"}
+{"turn":331,"line":"why 562","result":"ok"}
+{"turn":331,"line":"why 205","result":"ok"}
+{"turn":331,"line":"why 2","result":"ok"}
+{"turn":331,"line":"why 12","result":"ok"}
+{"turn":331,"line":"why 19","result":"ok"}
+{"turn":331,"line":"why 181","result":"ok"}
+{"turn":331,"line":"why 39","result":"ok"}
+{"turn":331,"line":"why 67","result":"ok"}
+{"turn":331,"line":"note meant: keep winning clans did: 628 to 543 (clan 206), single from settlement to (-2,7) clan 134","result":"noted"}
+{"turn":331,"line":"{\"type\":\"move\",\"unit\":628,\"to\":543}","result":"ok"}
+{"turn":331,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":331,"line":"view","result":"ok"}
+{"turn":331,"line":"note meant: go on to clan 134 did: move 640 to tile of (-2,7), end 3; marches take 2-4 turns and nothing else is in reach surprised: nothing","result":"noted"}
+{"turn":331,"line":"{\"type\":\"move\",\"unit\":640,\"to\":350}","result":"ok"}
+{"turn":334,"line":"end 3","result":"ok"}
+{"turn":334,"line":"note meant: capture more did: disband spent 635 and 636, raise singles at both settlements","result":"noted"}
+{"turn":334,"line":"{\"type\":\"disband\",\"unit\":635}","result":"ok"}
+{"turn":334,"line":"{\"type\":\"disband\",\"unit\":636}","result":"ok"}
+{"turn":334,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":334,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":334,"line":"view","result":"ok"}
+{"turn":334,"line":"note meant: capture 621 and 624 did: 658 to (-6,9), 659 to (-4,10)","result":"noted"}
+{"turn":334,"line":"{\"type\":\"move\",\"unit\":658,\"to\":234}","result":"ok"}
+{"turn":334,"line":"{\"type\":\"move\",\"unit\":659,\"to\":292}","result":"ok"}
+{"turn":334,"line":"note meant: arrive did: end 4; marches take 2-4 turns and there is nothing to order between surprised: nothing","result":"noted"}
+{"turn":338,"line":"end 4","result":"ok"}
+{"turn":338,"line":"note meant: win 665, 624 did: 658 to 624 at (-5,10), raise two singles for more targets","result":"noted"}
+{"turn":338,"line":"{\"type\":\"move\",\"unit\":658,\"to\":263}","result":"ok"}
+{"turn":338,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":338,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":338,"line":"note meant: finish 665 and 624 did: end 2; one stand and one march, nothing between surprised: my salt sources now read nobody","result":"noted"}
+{"turn":340,"line":"end 2","result":"ok"}
+{"turn":340,"line":"why 187","result":"ok"}
+{"turn":340,"line":"view","result":"ok"}
+{"turn":340,"line":"note meant: take Blue and unaligned clans near the new settlement did: 659 to Blue clan 3 (-4,8), 671 to 590 (-6,8), 672 as spare toward 335","result":"noted"}
+{"turn":340,"line":"{\"type\":\"move\",\"unit\":659,\"to\":290}","result":"ok"}
+{"turn":340,"line":"{\"type\":\"move\",\"unit\":671,\"to\":233}","result":"ok"}
+{"turn":340,"line":"{\"type\":\"move\",\"unit\":672,\"to\":260}","result":"ok"}
+{"turn":340,"line":"note meant: arrive did: end 4; marches 2-4 turns, no other order needed in between surprised: nothing","result":"noted"}
+{"turn":344,"line":"end 4","result":"ok"}
+{"turn":344,"line":"note meant: win 590 and 3 did: 659 to clan 3 (-4,9), disband cut-off 658 and 672, raise two singles","result":"noted"}
+{"turn":344,"line":"{\"type\":\"move\",\"unit\":659,\"to\":291}","result":"ok"}
+{"turn":344,"line":"{\"type\":\"disband\",\"unit\":658}","result":"ok"}
+{"turn":344,"line":"{\"type\":\"disband\",\"unit\":672}","result":"ok"}
+{"turn":344,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":344,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":344,"line":"note meant: finish captures did: end 2 surprised: nothing","result":"noted"}
+{"turn":346,"line":"end 2","result":"ok"}
+{"turn":346,"line":"note meant: more captures did: disband 0.1-warrior 659, 671 toward 619, 690 and 691 toward east and north","result":"noted"}
+{"turn":346,"line":"{\"type\":\"disband\",\"unit\":659}","result":"ok"}
+{"turn":346,"line":"{\"type\":\"move\",\"unit\":671,\"to\":286}","result":"ok"}
+{"turn":346,"line":"{\"type\":\"move\",\"unit\":690,\"to\":540}","result":"ok"}
+{"turn":346,"line":"{\"type\":\"move\",\"unit\":691,\"to\":176}","result":"ok"}
+{"turn":346,"line":"note meant: arrive did: end 5; marches take 3-4 turns, no order between changes who joins and the capital guard holds surprised: nothing","result":"noted"}
+{"turn":351,"line":"end 5","result":"ok"}
+{"turn":351,"line":"note meant: continue east sweep did: 690 to clan 230, disband 691, new singles to targets","result":"noted"}
+{"turn":351,"line":"{\"type\":\"move\",\"unit\":690,\"to\":647}","result":"ok"}
+{"turn":351,"line":"{\"type\":\"disband\",\"unit\":691}","result":"ok"}
+{"turn":351,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":351,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":351,"line":"view","result":"ok"}
+{"turn":351,"line":"note meant: more clans far east did: 709 to 243, 710 to 284","result":"noted"}
+{"turn":351,"line":"{\"type\":\"move\",\"unit\":709,\"to\":624}","result":"ok"}
+{"turn":351,"line":"{\"type\":\"move\",\"unit\":710,\"to\":646}","result":"ok"}
+{"turn":351,"line":"note meant: run toward the next checkpoint did: end 5; marches 3-6 turns with nothing to order between surprised: nothing","result":"noted"}
+{"turn":356,"line":"end 5","result":"ok"}
+{"turn":356,"line":"note checkpoint: standing see view raising: singles on homes, splits blocking: cut-off armies go unpaid and hungry, trade routes rare next: recycle and keep capturing","result":"noted"}
+{"turn":356,"line":"why 530","result":"ok"}
+{"turn":356,"line":"note meant: finish 523 and stop starving far armies did: end 1 for 709 to win, disband hungry 690 and 710","result":"noted"}
+{"turn":356,"line":"{\"type\":\"disband\",\"unit\":690}","result":"ok"}
+{"turn":356,"line":"{\"type\":\"disband\",\"unit\":710}","result":"ok"}
+{"turn":357,"line":"end 1","result":"ok"}
+{"turn":357,"line":"note meant: recycle and capture did: disband 709, raise singles","result":"noted"}
+{"turn":357,"line":"{\"type\":\"disband\",\"unit\":709}","result":"refused: 709 is not a unit"}
+{"turn":357,"line":"{\"type\":\"disband\",\"unit\":671}","result":"ok"}
+{"turn":357,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":357,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":357,"line":"view","result":"ok"}
+{"turn":357,"line":"note meant: take Blue and Red clans too did: 724 to 681 at (-6,5), 725 to 511 at (-14,2)","result":"noted"}
+{"turn":357,"line":"{\"type\":\"move\",\"unit\":724,\"to\":230}","result":"ok"}
+{"turn":357,"line":"{\"type\":\"move\",\"unit\":725,\"to\":39}","result":"ok"}
+{"turn":357,"line":"note meant: arrive did: end 5; marches take 4-5 turns, nothing to order until then and capital guard holds surprised: nothing","result":"noted"}
+{"turn":362,"line":"end 5","result":"ok"}
+{"turn":362,"line":"note meant: stop the guard and gift draining stores did: gift 2, disband 725 surrounded, keep guard","result":"noted"}
+{"turn":362,"line":"{\"type\":\"setGift\",\"food\":2}","result":"ok"}
+{"turn":362,"line":"{\"type\":\"disband\",\"unit\":725}","result":"ok"}
+{"turn":362,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":362,"line":"view","result":"ok"}
+{"turn":362,"line":"note meant: more captures did: 734 to Blue clan 570 at (-3,6)","result":"noted"}
+{"turn":362,"line":"{\"type\":\"move\",\"unit\":734,\"to\":318}","result":"ok"}
+{"turn":362,"line":"note meant: arrive and free it did: end 6; march 3 turns and two turn ends, nothing to order between surprised: nothing","result":"noted"}
+{"turn":368,"line":"end 6","result":"ok"}
+{"turn":368,"line":"note meant: more captures from the (-4,6) store did: disband weak 734, raise singles at (-4,6) toward 570 and 3, one from (-9,12) toward 713","result":"noted"}
+{"turn":368,"line":"{\"type\":\"disband\",\"unit\":734}","result":"ok"}
+{"turn":368,"line":"{\"type\":\"raise\",\"n\":1,\"at\":288}","result":"ok"}
+{"turn":368,"line":"{\"type\":\"raise\",\"n\":1,\"at\":288}","result":"ok"}
+{"turn":368,"line":"{\"type\":\"raise\",\"n\":1,\"at\":159}","result":"ok"}
+{"turn":368,"line":"view","result":"ok"}
+{"turn":368,"line":"note meant: arrive did: 747 to 570 (-3,6), 748 to 3 (-4,9), 749 to 713 (-5,15)","result":"noted"}
+{"turn":368,"line":"{\"type\":\"move\",\"unit\":747,\"to\":318}","result":"ok"}
+{"turn":368,"line":"{\"type\":\"move\",\"unit\":748,\"to\":291}","result":"ok"}
+{"turn":368,"line":"{\"type\":\"move\",\"unit\":749,\"to\":265}","result":"refused: a camp can only go over land"}
+{"turn":368,"line":"view","result":"ok"}
+{"turn":368,"line":"note meant: run the marches and two-turn captures did: end 5; marches plus two turn ends on Blue homes need it, no other order raises Standing meanwhile surprised: nothing","result":"noted"}
+{"turn":373,"line":"end 5","result":"ok"}
+{"turn":373,"line":"note meant: last push before 100 turns did: disband 747 and 748, raise at both settlements, gift back to 6 (it won clan 752) surprised: armies can hold pack over capacity (2.0 of 0.8)","result":"noted"}
+{"turn":373,"line":"{\"type\":\"disband\",\"unit\":747}","result":"ok"}
+{"turn":373,"line":"{\"type\":\"disband\",\"unit\":748}","result":"ok"}
+{"turn":373,"line":"{\"type\":\"setGift\",\"food\":6}","result":"ok"}
+{"turn":373,"line":"{\"type\":\"raise\",\"n\":1,\"at\":288}","result":"ok"}
+{"turn":373,"line":"{\"type\":\"raise\",\"n\":1,\"at\":288}","result":"ok"}
+{"turn":373,"line":"view","result":"ok"}
+{"turn":373,"line":"note meant: final captures did: 757 to 134, 758 to 570 and end 3","result":"noted"}
+{"turn":373,"line":"{\"type\":\"move\",\"unit\":757,\"to\":350}","result":"ok"}
+{"turn":373,"line":"{\"type\":\"move\",\"unit\":758,\"to\":318}","result":"ok"}
+{"turn":373,"line":"{\"type\":\"move\",\"unit\":749,\"to\":260}","result":"ok"}
+{"turn":373,"line":"note meant: resolve captures did: end 3; marches and turn ends, nothing to order between surprised: nothing","result":"noted"}
+{"turn":376,"line":"end 3","result":"ok"}
+{"turn":376,"line":"view","result":"ok"}
+{"turn":376,"line":"view","result":"ok"}
+{"turn":376,"line":"note meant: finish 100 turns did: end 5, last captures resolve; nothing else can raise Standing in time surprised: nothing","result":"noted"}
+{"turn":381,"line":"end 5","result":"ok"}
+{"turn":381,"line":"view","result":"ok"}
+{"turn":381,"line":"view","result":"ok"}
+{"turn":381,"line":"why 529","result":"ok"}
+{"turn":381,"line":"why 619","result":"ok"}
+{"turn":381,"line":"why 624","result":"ok"}
+{"turn":381,"line":"why 733","result":"ok"}
+{"turn":381,"line":"note could not tell: armies/capture: whether a clan would join or only be freed, and how long a cut-off army survives before surrender (the line says 3 hungry turns only when rival land cuts it)","result":"noted"}
+{"turn":381,"line":"note could not tell: gift: which clans a gift reaches and why it posted food while giving 0","result":"noted"}
+{"turn":381,"line":"note could not tell: claim: whether my land cuts any rival trading route; no view lists rival routes","result":"noted"}
+{"turn":381,"line":"note could not tell: trade: which of my clans hold a route now, what it carried and why it was dropped beyond one why line","result":"noted"}
+{"turn":381,"line":"note could not tell: signpost: what a settlement would cost or gain before placing","result":"noted"}

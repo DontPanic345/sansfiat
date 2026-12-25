@@ -3,6 +3,8 @@
 //! one worth most to it, if any is worth the walk; it clears their baskets by barter, and it
 //! fades when nobody trades there.
 
+pub mod clearing;
+
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
@@ -10,19 +12,17 @@ use serde::{Deserialize, Serialize};
 use crate::actors;
 use crate::actors::{carriers, walk_cost, Carrier, Route};
 use crate::beer;
-use crate::civs;
 use crate::clans::{nutrition, surplus, Clan};
 use crate::data::*;
 use crate::events::{Event, EventKind};
-use crate::exchange;
-use crate::gifts;
 use crate::homes;
 use crate::land::{cost_map, passable, path};
-use crate::ledger;
-use crate::market::{clear, demand, take, total, wares, Basket, Params, FOOD_WORTH};
+use crate::market::{demand, total, Basket};
 use crate::reach::{self, Scratch};
-use crate::settle;
 use crate::world::World;
+
+pub use clearing::trade;
+use clearing::{Owner, Row, Settled};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Market {
@@ -51,7 +51,7 @@ pub struct Market {
     /// Last turn's volume, good by good.
     #[serde(default)]
     pub ware: Basket,
-    /// This turn's clearings here, each row's net and the prices it cleared at (`judge_trade`). Derived, not
+    /// This turn's clearings here, each owner's row and the prices it cleared at (`judge_trade`, `inspect`). Derived, not
     /// saved: the judge reads it in the turn, so the exchange-off control has its trade group too.
     #[serde(skip)]
     pub cleared: Vec<Cleared>,
@@ -64,12 +64,18 @@ pub struct Market {
     /// The last turn a feast was held here.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feasted: Option<u32>,
+    /// Each good's worth at the last clearing, as the root mean square over what its rows brought, and what they
+    /// brought: what a trader reckons a price from (`trading::price`). Kept only where clans trade.
+    #[serde(default, skip_serializing_if = "crate::trading::none")]
+    pub want: Basket,
+    #[serde(default, skip_serializing_if = "crate::trading::none")]
+    pub supply: Basket,
 }
 
-/// One clearing at a market: each row's net (what it bought, `+`, and sold, `-`) and the prices it cleared at.
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+/// One clearing at a market: its owners' rows and the prices it cleared at.
+#[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Cleared {
-    pub nets: Vec<Basket>,
+    pub rows: Vec<Settled>,
     pub prices: Basket,
 }
 
@@ -157,7 +163,7 @@ pub fn load_to(w: &World, clan: &Clan, market: u32, cost: f64) -> Load {
 
 /// What one of `clan`'s walkers carries to a festival: with its herd (`Clan::carry`), or bare where
 /// `Config.pack` is off.
-fn walker_load(w: &World, clan: &Clan) -> f64 {
+pub(crate) fn walker_load(w: &World, clan: &Clan) -> f64 {
     if w.config.pack {
         clan.carry(Carrier::Clan).load
     } else {
@@ -320,6 +326,7 @@ pub fn go(w: &mut World) {
             w.note(id, if short { format!("{text}; the beer ran short at its old one") } else { text });
         }
     }
+    crate::trading::go(w);
 }
 
 /// Each market's clans, in id order: the clans whose `market` it is. The steps that act per market
@@ -334,138 +341,28 @@ pub fn by_market(w: &World) -> BTreeMap<u32, Vec<u32>> {
     index
 }
 
-/// The `trade` step, after harvest: each market clears what its clans brought (`clear_at`). A clan brings its
-/// `load` over the walk of its route (its yearly cost over its walkers); the rest stays in its basket, and the
-/// cleared goods come back on top.
-pub fn trade(w: &mut World) {
-    for c in w.civs.values_mut() {
-        c.levied = 0.0;
-        c.given = 0.0;
-    }
-    for m in w.markets.values_mut() {
-        m.cleared.clear();
-    }
-    w.traded.clear();
-    w.levied.clear();
-    w.settle_levied.clear();
-    exchange::begin(w);
-    let index = by_market(w);
-    let mids: Vec<u32> = w.markets.keys().copied().collect();
-    for mid in mids {
-        civs::levy(w, mid);
-        let ids: Vec<u32> = index.get(&mid).cloned().unwrap_or_default();
-        clear_at(w, mid, &ids);
-    }
-}
-
-/// One clearing at `mid` among the clans `ids`, the units whose line ends there (`exchange::unit_rows`) and
-/// the civ whose market it is. The rest stays in baskets, and the cleared goods come back on top.
-fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
-    let (mut brought, mut kept): (Vec<Basket>, Vec<Basket>) = ids
-        .iter()
-        .map(|id| {
-            let c = &w.clans[id];
-            let walk = c.routes.first().map_or(0.0, |r| r.cost / c.walkers.max(1.0));
-            let back = actors::keeps_back(&c.basket, c.people);
-            let share = load(&w.markets[&mid], &c.basket, c.people, walk, walker_load(w, c)).share;
-            let part = |g: usize| {
-                if GOOD[g].eaten {
-                    share
-                } else if c.basket[g] > 0.0 {
-                    1.0 - back[g] / c.basket[g]
-                } else {
-                    0.0
-                }
-            };
-            (
-                std::array::from_fn(|g| c.basket[g] * part(g)),
-                std::array::from_fn(|g| c.basket[g] - c.basket[g] * part(g)),
-            )
-        })
-        .unzip();
-    let mut owners: Vec<exchange::Owner> = ids.iter().map(|&id| exchange::Owner::Clan(id)).collect();
-    // The civ whose capital market this is gives and posts what its store holds beyond its keep.
-    let mut worths: Vec<Basket> =
-        ids.iter().map(|id| actors::worths(&w.clans[id].basket, w.clans[id].people)).collect();
-    let units = if w.config.exchange { exchange::unit_rows(w, mid) } else { Vec::new() };
-    for u in &units {
-        brought.push(u.brought);
-        kept.push(u.kept);
-        worths.push(FOOD_WORTH);
-        owners.push(exchange::Owner::Unit(u.id));
-    }
-    let rows = ids.len() + units.len();
-    // Before the food gift, so the store the capital keeps back is read with the beer drunk.
-    beer::feast(w, mid, ids);
-    let civ = crate::civs::alive(w).find(|c| c.market == mid && w.phase.playing()).map(|c| c.id);
-    let mut posted = 0.0;
-    if let Some(civ) = civ {
-        let capital = w.civs[&civ].capital;
-        let spare = gifts::spare(w, civ, capital);
-        let given = gifts::give(w, civ, mid, capital, ids, &mut kept[..ids.len()], spare);
-        let rest = (spare - given).max(0.0);
-        let basket = ledger::with(w, civ, capital, ledger::Cause::Market, |a| take(&mut a.store, rest))
-            .expect("a capital's store");
-        posted = total(&basket);
-        if posted > 0.0 {
-            brought.push(basket);
-            let store = settle::store(w, civ, capital).map(|s| s.store).unwrap_or_default();
-            kept.push(store);
-            worths.push(actors::civ_worths(&store, CIV.store_cap));
-            owners.push(exchange::Owner::Civ(civ));
-        }
-        w.civs.get_mut(&civ).unwrap().posted = posted;
-    } else if let Some((civ, tile)) = settle::of_market(w, mid).filter(|_| w.phase.playing()).map(|s| (s.civ, s.tile)) {
-        let spare = gifts::spare(w, civ, tile);
-        gifts::give(w, civ, mid, tile, ids, &mut kept[..ids.len()], spare);
-    }
-    let m = w.markets.get_mut(&mid).unwrap();
-    let c = clear(&brought, &worths, &m.prices, &Params::default());
-    if c.cleared {
-        m.prices = c.prices;
-        m.goods = c.goods.clone();
-        // What the clearing swapped for each clan: half the food that moved, per person.
-        for (i, id) in ids.iter().enumerate() {
-            let moved: f64 = c.after[i].iter().zip(&brought[i]).map(|(a, b)| (a - b).abs()).sum();
-            w.traded.insert(*id, 0.5 * moved / w.clans[id].people);
-        }
-    }
-    let volume: f64 = c.volume.iter().sum();
-    m.volume = volume;
-    m.wares = wares(&c.volume);
-    m.ware = c.volume;
-    m.traders = ids.len();
-    m.activity = MARKET.fade * m.activity + (1.0 - MARKET.fade) * ids.len() as f64;
-    if volume > 0.0 {
-        w.note(mid, "its clans traded here: traders swapped goods".to_string());
-    }
-    if c.cleared {
-        let nets: Vec<Basket> =
-            (0..brought.len()).map(|i| std::array::from_fn(|g| c.after[i][g] - brought[i][g])).collect();
-        w.markets.get_mut(&mid).unwrap().cleared.push(Cleared { nets, prices: c.prices });
-    }
-    if c.cleared && w.config.exchange && wares(&c.volume) > 0.0 {
-        exchange::pass_lots(w, mid, &owners, &kept, &brought, &c.after);
-    }
-    exchange::apply_units(w, mid, &units, &c.after[ids.len()..rows]);
-    if let (Some(civ), true) = (civ, posted > 0.0) {
-        let back = c.after[rows];
-        let capital = w.civs[&civ].capital;
-        ledger::with(w, civ, capital, ledger::Cause::Market, |a| crate::market::add(&mut a.store, &back));
-        // Trade leaning: the food a person a clan gained in the clearing, its own clans included.
-        if c.cleared {
-            for (i, id) in ids.iter().enumerate() {
-                let clan = w.clans.get_mut(id).unwrap();
-                let p = clan.people;
-                let gained = (nutrition(&c.after[i], p) - nutrition(&brought[i], p)).max(0.0);
-                if gained > 0.0 {
-                    *clan.leaning.entry(civ).or_insert(0.0) += LEANING.trade * gained / p;
-                }
-            }
-        }
-    }
-    for (i, id) in ids.iter().enumerate() {
-        w.clans.get_mut(id).unwrap().basket = std::array::from_fn(|f| c.after[i][f] + kept[i][f]);
+/// What `clan` brings to its festival `mid`: its `load` over the walk of its route (its yearly cost over its
+/// walkers). The rest stays in its basket.
+pub(crate) fn clan_row(w: &World, clan: &Clan, mid: u32) -> Row {
+    let basket = &clan.basket;
+    let walk = clan.routes.first().map_or(0.0, |r| r.cost / clan.walkers.max(1.0));
+    let back = actors::keeps_back(basket, clan.people);
+    let share = load(&w.markets[&mid], basket, clan.people, walk, walker_load(w, clan)).share;
+    let brought: Basket = std::array::from_fn(|g| {
+        let part = if GOOD[g].eaten {
+            share
+        } else if basket[g] > 0.0 {
+            1.0 - back[g] / basket[g]
+        } else {
+            0.0
+        };
+        basket[g] * part
+    });
+    Row {
+        owner: Owner::Clan(clan.id),
+        brought,
+        kept: std::array::from_fn(|g| basket[g] - brought[g]),
+        worth: actors::worths(basket, clan.people),
     }
 }
 
@@ -601,6 +498,7 @@ pub fn fade(w: &mut World) {
     for mid in gone {
         let m = w.markets.remove(&mid).unwrap();
         w.emit(Event::new(EventKind::MarketFaded, m.tile).market(mid));
+        crate::trading::forget(w, mid);
         for c in w.clans.values_mut() {
             if c.market == Some(mid) {
                 c.market = None;
@@ -664,6 +562,8 @@ pub fn raise(w: &mut World, tile: usize) -> u32 {
         feast: 0.0,
         usual: 0.0,
         feasted: None,
+        want: [0.0; N],
+        supply: [0.0; N],
     };
     w.markets.insert(id, m);
     id

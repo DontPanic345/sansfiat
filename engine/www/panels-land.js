@@ -2,20 +2,20 @@
 // reads these through `describe`.
 
 import { civName, civOrder, f1, f2, hex, raiseOption, reasonsOf, scoutOption, tileKind } from './panels.js';
+import { festivalRows } from './panels-trade.js';
 import { feastRow, storeRows } from './panels-store.js';
 
 /** A festival's panel (spec item 16, Festival): its age, traders and activity, its prices in the tooltip, the
  *  clans going, and its walkers drawn on the map (by the view's focus). */
 export function festivalShape(ctx, m) {
   const { v, goods } = ctx;
-  const going = m.clans.map((id) => ({ select: { kind: 'clan', id }, label: `Clan ${id}`, text: `${f2(v.clans[id]?.people ?? 0)} people` }));
   const prices = goods.map((g, f) => `${g} ${f2(m.prices[f])}`);
   const lo = Math.min(...m.prices), hi = Math.max(...m.prices);
   const centre = v.end && v.end.centres.includes(m.id);
   const town = v.towns?.find((t) => t.market === m.id);
   const doing = town
     ? `Town: ${town.clans.length} clans at the festival`
-    : going.length ? `${going.length} clan${going.length === 1 ? '' : 's'} come` : 'No clan goes here';
+    : m.clans.length ? `${m.clans.length} clan${m.clans.length === 1 ? '' : 's'} come` : 'No clan goes here';
   return {
     name: `Festival ${m.id}${centre ? ' (centre)' : ''}`,
     doing,
@@ -26,7 +26,7 @@ export function festivalShape(ctx, m) {
       ...festivalFeast(ctx, m),
       { label: 'Prices', value: `${f2(lo)}–${f2(hi)}`, tip: `Prices: ${prices.join(', ')}` },
     ],
-    list: going.length ? [{ label: 'Clans going', rows: going }] : [],
+    list: festivalRows(ctx, m),
     reasons: reasonsOf(ctx, m.id),
     buttons: [],
   };

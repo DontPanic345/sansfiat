@@ -11,7 +11,7 @@ use engine::stage::Stage;
 use engine::World;
 
 /// Half the days to fields, no herd.
-const HALF: Split = Split { fields: 0.5, herds: 0.0, head: engine::reap::Head::Steady };
+const HALF: Split = Split { fields: 0.5, herds: 0.0, head: engine::reap::Head::Steady, trade: 0.0 };
 
 const EPS: f64 = 1e-12;
 const RADIUS: i32 = 8;

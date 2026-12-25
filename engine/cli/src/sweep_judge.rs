@@ -98,6 +98,9 @@ pub(crate) struct MapJudged {
     /// The same map with `Config.exchange` off, and the run's trade read against it (`sweep_trade`).
     pub(crate) no_exchange: Scores,
     pub(crate) trade_vs_control: crate::sweep_trade::MapTrade,
+    /// The same map with `Config.trade` off, and the run read against it (`sweep_routes`).
+    pub(crate) no_trade: Scores,
+    pub(crate) routes_vs_control: crate::sweep_routes::MapRoutes,
     /// Each civ led by the planner and led idle, to the game's end (`sweep_led`).
     pub(crate) led: Vec<LedGame>,
     /// Each civ's name, for the text (the ids are not the names' places in `CIVS`).
@@ -186,6 +189,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         Config { herds: false, ..base },
         Config { pack: false, ..base },
         Config { beer: false, ..base },
+        Config { trade: false, ..base },
     ];
     let mut runs = played_all(&configs, draws).into_iter();
     let (w, watch) = runs.next().expect("the army run");
@@ -201,6 +205,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
     let (herds_off, herds_off_watch) = runs.next().expect("the control with no herds");
     let (pack_off, pack_off_watch) = runs.next().expect("the control with no pack animals");
     let (beer_off, beer_off_watch) = runs.next().expect("the control with no beer");
+    let (trade_off, trade_off_watch) = runs.next().expect("the control with no trade");
     let civs: Vec<u32> = w.civs.keys().copied().collect();
     let kept = civs.iter().filter(|&&c| kept_camp(&w, c)).count() as u32;
     let people = |w: &World| stats::summary(w).people;
@@ -236,6 +241,8 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
     let goods_vs_control = crate::sweep_goods::map_goods(&scores, &no_goods, people(&w), people(&sourceless));
     let no_exchange = exchange_off_watch.scores(&exchange_off, &civs);
     let trade_vs_control = crate::sweep_trade::map_trade(&scores, &no_exchange);
+    let no_trade = trade_off_watch.scores(&trade_off, &civs);
+    let routes_vs_control = crate::sweep_routes::map_routes(&scores, &no_trade, &w, &trade_off, name, seed);
     let no_herds = herds_off_watch.scores(&herds_off, &civs);
     let herds_vs_control = map_herds(&scores, &no_herds);
     let no_pack = pack_off_watch.scores(&pack_off, &civs);
@@ -247,6 +254,8 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         goods_vs_control,
         no_exchange,
         trade_vs_control,
+        no_trade,
+        routes_vs_control,
         led: map_led(base, &civs, draws, &w.standing, watch_end(&w)),
         size: name.to_string(),
         seed,
@@ -378,6 +387,7 @@ fn total(maps: &[MapJudged], panics: usize) -> Total {
         settling: crate::sweep_settling::total_settling(maps),
         goods_vs_control: crate::sweep_goods::total_goods(maps),
         trade_vs_control: crate::sweep_trade::total_trade(maps),
+        routes_vs_control: crate::sweep_routes::total_routes(maps),
         led: total_led(maps),
     }
 }

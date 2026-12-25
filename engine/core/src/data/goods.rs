@@ -180,3 +180,15 @@ pub struct LotsRules {
 /// of a mixed store spread thin fast, and a chain longer than six markets is past what a clan's festival
 /// and a camp's march join up in a few turns.
 pub const LOTS: LotsRules = LotsRules { most: 4, chain: 6 };
+
+/// How a clan visiting a second market fits what it buys to what its walkers carry (`markets::clearing`).
+pub struct VisitRules {
+    /// The most times its market clears again with a smaller offer.
+    pub rounds: usize,
+    /// The part of the fitting offer it tries next.
+    pub trim: f64,
+}
+
+/// A smaller offer sells dearer, so its part shrinks by about the root of the cut: each clearing halves what is
+/// still too heavy, by ratio. Aiming a hundredth under ends that in about ten, even at a hundred times the load.
+pub const VISIT: VisitRules = VisitRules { rounds: 12, trim: 0.99 };

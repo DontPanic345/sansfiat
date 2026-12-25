@@ -62,6 +62,7 @@ pub enum EventKind {
     SettlementTaken,
     CapitalThreatened,
     FeastHeld,
+    RouteCut,
 }
 
 /// What brought a clan to a civ (`ClanJoined`, `ClanLeft`).
@@ -99,6 +100,7 @@ impl By {
 /// a `GameOver` is the winner (`civ`) and, for a fall, the civ that took the led civ's capital (`other`).
 /// A `CapitalThreatened` is the led civ, the rival (`other`), its nearest army (`unit`), that army's turns from the
 /// capital (`cost`) and the people of the rival's armies as near (`amount`).
+/// A `RouteCut` is the tile that blocks the route, the clan, its second market, its civ (`civ`) and whose ground it is (`other`).
 /// A `FeastHeld` is the civ that gives (`civ`), the market, and the clans there (`amount`).
 /// A `WarriorsStarved`'s `amount` is the people the army has left.
 /// `alert` marks the events the led civ must hear of as they start (`flag_alerts`); the page and
@@ -264,6 +266,10 @@ impl Event {
                 self.civ_name(w)
             ),
             EventKind::CapitalThreatened => self.threat_words(w, &at),
+            EventKind::RouteCut => {
+                let by = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());
+                format!("Clan {clan}'s trading route is cut at {at} by {by}'s land")
+            }
             EventKind::FeastHeld => crate::beer::words(self.civ_name(w), &at, self.amount.unwrap_or(0.0)),
             EventKind::GameOver => game_over(w),
             EventKind::PregameEnded => match &w.end {

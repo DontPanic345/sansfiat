@@ -1,0 +1,14 @@
+medium 100 trade=true salt=3.71 obsidian=3.49 crossing=4.59% starving=5.14% people=1852 civ-clans=78
+medium 100 trade=false salt=3.34 obsidian=3.44 crossing=0.17% starving=3.50% people=1872 civ-clans=92
+medium 101 trade=true salt=3.62 obsidian=2.60 crossing=3.41% starving=5.02% people=1432 civ-clans=70
+medium 101 trade=false salt=2.96 obsidian=2.93 crossing=0.16% starving=4.53% people=1434 civ-clans=71
+medium 102 trade=true salt=4.17 obsidian=4.30 crossing=3.44% starving=5.55% people=1863 civ-clans=151
+medium 102 trade=false salt=4.42 obsidian=3.03 crossing=0.41% starving=5.31% people=1846 civ-clans=131
+medium 103 trade=true salt=4.05 obsidian=3.58 crossing=2.48% starving=3.83% people=2468 civ-clans=88
+medium 103 trade=false salt=3.88 obsidian=3.18 crossing=0.20% starving=3.53% people=2396 civ-clans=81
+medium 104 trade=true salt=3.44 obsidian=3.95 crossing=3.05% starving=5.74% people=1443 civ-clans=86
+medium 104 trade=false salt=3.29 obsidian=3.78 crossing=0.22% starving=3.78% people=1432 civ-clans=90
+medium 105 trade=true salt=4.20 obsidian=2.94 crossing=2.89% starving=5.34% people=1797 civ-clans=111
+medium 105 trade=false salt=4.41 obsidian=3.68 crossing=0.82% starving=5.66% people=1785 civ-clans=90
+mean on: salt, obsidian, crossing%, starving%, people, civ-clans = ["3.87", "3.48", "3.31", "5.10", "1809.03", "97.33"]
+mean off: salt, obsidian, crossing%, starving%, people, civ-clans = ["3.72", "3.34", "0.33", "4.39", "1794.25", "92.50"]

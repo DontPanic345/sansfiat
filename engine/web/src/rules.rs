@@ -18,7 +18,7 @@ pub fn goods() -> String {
 }
 
 /// Rules the page needs to read the world, as JSON: `{tame_turns, players, unit_labour, unit_food,
-/// hungry_turns, store_cap, join, levy, gift_max, notes_shown, save_version, fighters, fight, foods (how many of `goods()` are foods, which come first), arms {edge, each}, beer (`stores::beer_rules`)}`. `join` is the
+/// hungry_turns, store_cap, join, levy, gift_max, trade_learn, trade_rest, notes_shown, save_version, fighters, fight, foods (how many of `goods()` are foods, which come first), arms {edge, each}, beer (`stores::beer_rules`)}`. `join` is the
 /// leaning at which a clan joins a civ and `levy` the share of what it brings to market a civ's clan pays; `gift_max` is the most a civ can give a turn (its store cap);
 /// `notes_shown` is how many reasons the panel shows. `fighters` is `[{name, attack, defence}]` in
 /// `Fighter` order (strength per person attacking and defending); `fight` is `{entrench, entrench_cap,
@@ -37,6 +37,8 @@ pub fn rules() -> String {
         "store_cap": CIV.store_cap,
         "join": LEANING.join,
         "levy": CIV.levy,
+        "trade_learn": engine::data::TRADING.learn,
+        "trade_rest": engine::data::TRADING.rest,
         "gift_max": CIV.store_cap,
         "notes_shown": NOTES.shown,
         "save_version": engine::world::SAVE_VERSION,

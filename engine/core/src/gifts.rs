@@ -12,6 +12,7 @@ use crate::land::{cost_map, grid};
 use crate::leaning;
 use crate::ledger;
 use crate::market::{total, Basket};
+use crate::markets::clearing::{Owner, Row};
 use crate::settle;
 use crate::units;
 use crate::world::World;
@@ -94,28 +95,25 @@ pub(crate) fn spare(w: &World, civ: u32, tile: usize) -> f64 {
 }
 
 /// `civ`'s gift at market `mid`, its store on `tile`, at most `spare`: the clans there that aren't its
-/// own each take their share into `kept` (in `ids`' order, the clans at the market) and lean to it.
+/// own each take their share into what their row in `clans` keeps, and lean to it.
 /// Returns the food given.
-pub(crate) fn give(
-    w: &mut World,
-    civ: u32,
-    mid: u32,
-    tile: usize,
-    ids: &[u32],
-    kept: &mut [Basket],
-    spare: f64,
-) -> f64 {
-    let at: Vec<usize> = (0..ids.len()).filter(|&i| w.clans[&ids[i]].civ != Some(civ)).collect();
+pub(crate) fn give(w: &mut World, civ: u32, mid: u32, tile: usize, clans: &mut [Row], spare: f64) -> f64 {
+    let (others, mut gifts): (Vec<u32>, Vec<Basket>) = clans
+        .iter()
+        .filter_map(|r| match r.owner {
+            Owner::Clan(id) if w.clans[&id].civ != Some(civ) => Some((id, r.kept)),
+            _ => None,
+        })
+        .unzip();
     let amount = pool(w, civ, mid).min(spare);
-    let mut gifts: Vec<Basket> = at.iter().map(|&i| kept[i]).collect();
-    let other_ids: Vec<u32> = at.iter().map(|&i| ids[i]).collect();
-    let given = leaning::give(w, civ, &other_ids, &mut gifts, amount, tile);
-    for (&i, g) in at.iter().zip(gifts) {
-        kept[i] = g;
+    let given = leaning::give(w, civ, &others, &mut gifts, amount, tile);
+    for (&id, gift) in others.iter().zip(gifts) {
+        let row = clans.iter_mut().find(|r| r.owner == Owner::Clan(id)).expect("a clan's row");
+        row.kept = gift;
     }
     if given > 0.0 {
         let place = if w.civs[&civ].capital == tile { "its market" } else { "a settlement's market" };
-        w.note(civ, format!("gave food to {} clan(s) at {place} that are not its own", other_ids.len()));
+        w.note(civ, format!("gave food to {} clan(s) at {place} that are not its own", others.len()));
     }
     let c = w.civs.get_mut(&civ).unwrap();
     c.given += given;

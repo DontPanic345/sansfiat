@@ -55,7 +55,7 @@ fields better warriors than one that has to trade for blades.
 1. At a festival a clan brings the obsidian past its own tools and the salt its own store won't use; a good nobody there wants isn't traded. (#355, #356)
 2. A civ's levy takes all the salt and obsidian its clans bring, whatever room its store has for food, up to a cap of each; past that the levy leaves them with the clan and the store wants none at its market. (#355, #356)
 3. Obsidian is a clan's tools: a person with tools gathers more, tools wear out, and a clan wants tools as it wants a food. (#356)
-4. A good passes from one market to the next by a clan's festival, the levy into a store, and an army's pay from that store to the market its line ends at; clans don't walk to a second festival. (#356)
+4. A good passes from one market to the next through the levy at a clan’s festival and an army’s pay from that store to its market. A trading clan can also carry spare goods from its festival to a second market for what it gains there. (#356, #554)
 
 ---
 5. Beer is grain a settled clan with fields can spare, brewed as a job. Nobody eats it and it spoils fast, so it is made to be given, not kept. (#553)

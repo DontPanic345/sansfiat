@@ -10,7 +10,7 @@ use engine::over::{self, Why};
 use engine::units::{self, Unit, UnitKind};
 use engine::{civs, claim, fields, markets, settle, stats, towns, Clan, Event, Phase, World, GOODS};
 
-use crate::view_clans::{fields_text, herd_text, levy_text, way_text};
+use crate::view_clans::{fields_text, herd_text, levy_text, trade_text, way_text};
 use crate::view_land::{claim_lines, settle_lines};
 use crate::view_orders::legal;
 
@@ -180,7 +180,7 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     for k in clans.iter().take(CLANS_NAMED) {
         let home = if claim::tile_civ(w, k.home) == Some(me) { "on your land" } else { "off your land" };
         out += &format!(
-            "  clan {} at {}: {:.1} people, {}, fed {:.2}{}{}{}, {home}, {}\n",
+            "  clan {} at {}: {:.1} people, {}, fed {:.2}{}{}{}{}, {home}, {}\n",
             k.id,
             tile(w, k.home),
             k.people,
@@ -189,6 +189,7 @@ pub(crate) fn text(w: &World, since: usize) -> String {
             fields_text(w, k),
             herd_text(k),
             crate::view_goods::brew_text(k),
+            trade_text(w, k),
             levy_text(w, k)
         );
     }
@@ -222,12 +223,13 @@ pub(crate) fn text(w: &World, since: usize) -> String {
             None => "trades at no market, so your gift doesn't reach it".to_string(),
         };
         out += &format!(
-            "  clan {id} at {}, {:.1} people{}{}{}: {}; {trades}\n",
+            "  clan {id} at {}, {:.1} people{}{}{}{}: {}; {trades}\n",
             tile(w, k.home),
             k.people,
             fields_text(w, k),
             herd_text(k),
             crate::view_goods::brew_text(k),
+            trade_text(w, k),
             legs.join(", ")
         );
     }

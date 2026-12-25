@@ -42,6 +42,11 @@ impl Scratch {
             cheapest,
         }
     }
+
+    /// Whether `to` could be within `most` cost of `from`, were every step the cheapest there is.
+    pub fn could_reach(&self, w: &World, from: usize, to: usize, most: f64) -> bool {
+        f64::from(w.tiles[to].hex().distance(w.tiles[from].hex())) * self.cheapest <= most + 1e-9
+    }
 }
 
 /// For each of `candidates` within `most` cost of `from`, in reach as `land::cost_map` would have it
@@ -54,12 +59,23 @@ pub fn settle(
     most: f64,
     candidates: &[usize],
 ) -> BTreeMap<usize, (f64, Vec<usize>)> {
+    settle_over(w, s, from, most, candidates, |i| passable(w, i))
+}
+
+/// `settle` over the tiles `open` allows: a candidate that isn't open can still be walked to, but not past, and
+/// `from` needn't be open.
+pub fn settle_over(
+    w: &World,
+    s: &mut Scratch,
+    from: usize,
+    most: f64,
+    candidates: &[usize],
+    open: impl Fn(usize) -> bool,
+) -> BTreeMap<usize, (f64, Vec<usize>)> {
     let limit = grid(most);
-    let h = w.tiles[from].hex();
     let mut pending = 0;
     for &t in candidates {
-        let steps = f64::from(w.tiles[t].hex().distance(h));
-        if steps * s.cheapest <= most + 1e-9 && !s.wanted[t] {
+        if s.could_reach(w, from, t, most) && !s.wanted[t] {
             s.wanted[t] = true;
             pending += 1;
         }
@@ -82,11 +98,14 @@ pub fn settle(
                     break;
                 }
             }
+            if i != from && !open(i) {
+                continue;
+            }
             for j in land::neighbours(w, i) {
                 let Some(step) = land::step_cost(w, i, j) else { continue };
                 let nc = c + step;
                 let ng = grid(nc);
-                if ng > limit || !passable(w, j) || s.best[j].0 <= ng {
+                if ng > limit || s.best[j].0 <= ng || !(open(j) || s.wanted[j]) {
                     continue;
                 }
                 if s.best[j].0 == i64::MAX {

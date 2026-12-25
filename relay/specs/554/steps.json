@@ -1,0 +1,26 @@
+[
+  {
+    "id": "build-1", "title": "Clear an owner's two market rows from one store", "part": "clay", "model": "opus", "effort": "low", "points": 8,
+    "why": "Open 2, New 3, Miss 1, Reach 2. Recut the old clay at the row interface. The same owner at two clearings, constrained return loads and correct lots are the hard model. Opus shapes it and proves conservation in small fixtures. About 9 files and 670 lines including the clearing move counted twice, tests, inspect data and engine/AGENTS.md."
+  },
+  {
+    "id": "build-2", "title": "Spend job days carrying goods and cut the route as a line", "part": "kiln", "model": "sonnet", "effort": "medium", "points": 6,
+    "why": "Open 0, New 1, Miss 3, Reach 2. The job ports the tested sketch to the clay with the same labour, controls, endpoint and carry rules as the existing systems. Real maps catch valuation and turn-order errors the stages miss. The glaze owns tuning. About 20 files and 850 lines including two stage proofs and their facts, job and cut tests, replay pins and engine/AGENTS.md."
+  },
+  {
+    "id": "build-3", "title": "Follow goods and cut a trading route on the page", "part": "kiln", "model": "sonnet", "effort": "medium", "points": 7,
+    "why": "Open 0, New 3, Miss 3, Reach 1. Recut visual judgment into the glaze. The required endpoints, motion, panel data and claim interaction are specified. Animating the flow on the cached map is new, and a real-map replay catches misaligned or misleading marks. About 16 files and 640 lines including wasm and text views, stage and seeded page scripts, pan coverage and engine/AGENTS.md."
+  },
+  {
+    "id": "build-4", "title": "Measure crossing trades and both source distances beside main", "part": "kiln", "model": "haiku", "effort": "medium", "points": 3,
+    "why": "Open 0, New 1, Miss 1, Reach 1. The counted row and its denominator are fixed. Adapt the existing judge and no-beer control, check a hand-counted fixture and gather the long readings before the glaze. About 9 files and 410 lines including report tests, paired watch, digest and bench readings and engine/AGENTS.md."
+  },
+  {
+    "id": "build-5", "title": "Tune the return per trading day on the played map", "part": "glaze", "model": "opus", "effort": "low", "points": 10,
+    "why": "Open 4, New 1, Miss 3, Reach 2. The heavy return changes the sketch's economics. Opus judges actual choices, hunger, churn and page legibility with short replays; the kiln supplies the broad readings. About 8 files and 300 lines including data, affected rules, pins, page replay and final proof."
+  },
+  {
+    "id": "review", "title": "Review the piece", "model": "opus", "effort": "medium",
+    "why": "Replay checks.md on the final rule, check the stages and both claim branches, read the rows and job, run the final paired sweep once, record judge.md and revise goods.md Decided 4. Give each owner line and the merge their verdict."
+  }
+]

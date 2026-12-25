@@ -422,6 +422,8 @@ pub fn open_market(w: &mut World, tile: usize) -> u32 {
         feast: 0.0,
         usual: 0.0,
         feasted: None,
+        want: [0.0; N],
+        supply: [0.0; N],
     };
     w.markets.insert(id, m);
     id

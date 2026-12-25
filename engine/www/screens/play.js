@@ -500,7 +500,8 @@ function onPick(i) {
 function onFeed(item) {
   const sel = subjectOf(ctx(), item);
   select(sel, { fromFeed: true });
-  view.centreOn(tileOf(ctx(), sel), { minK: 24, smooth: true });
+  // A cut route is at the tile that bars it, not at the clan's home.
+  view.centreOn(item.kind === 'routeCut' ? item.tile : tileOf(ctx(), sel), { minK: 24, smooth: true });
 }
 
 /** What the armed clicks and the right-click need of this screen (orders.js). */

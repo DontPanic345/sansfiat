@@ -54,6 +54,9 @@ window.game = {
   get feed() {
     return play.feedList();
   },
+  get testsMap() {
+    return tests.map();
+  },
   atlas: app.atlas,
   sound: app.sound,
   autosave: () => autosave.read(),

@@ -41,6 +41,21 @@ pub struct ClanSpec {
     /// The beer in its store when the stage is built.
     #[serde(default)]
     pub beer: f64,
+    /// The salt in its store when the stage is built, dug at its home.
+    #[serde(default)]
+    pub salt: f64,
+    /// A trading route it has walked before the stage begins.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub route: Option<RouteSpec>,
+}
+
+/// A route from the clan's festival (`market`) to the market on `to`, which has brought `rate` food a day over
+/// enough trips to be read: the clan gives it `share` of its days (`trading::start`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RouteSpec {
+    pub to: TileRef,
+    pub share: f64,
+    pub rate: f64,
 }
 
 /// A signpost of civ `civ` (by its place in `civs`) on `at`, posted without the order's checks.
@@ -210,6 +225,9 @@ pub struct StageSpec {
     pub rivers: Vec<RiverSpec>,
     #[serde(default)]
     pub civs: Vec<TileRef>,
+    /// Markets of no civ, opened before the civs.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub markets: Vec<TileRef>,
     #[serde(default)]
     pub people: Option<f64>,
     #[serde(default)]
@@ -303,6 +321,10 @@ impl Stage {
             stage.world.tiles[i].traffic = tr.walks;
             stage.world.tiles[i].trail = true;
         }
+        for m in &spec.markets {
+            let t = stage.tile(m)?;
+            crate::stage::open_market(&mut stage.world, t);
+        }
         let mut ids = Vec::new();
         if !spec.civs.is_empty() {
             let people = spec.people.ok_or("civs need people")?;
@@ -332,6 +354,17 @@ impl Stage {
                 let civ = *ids.get(n).ok_or(format!("clans: there is no civ {n}"))?;
                 let market = stage.world.civs[&civ].market;
                 stage.world.clans.get_mut(&id).unwrap().market = Some(market);
+            }
+            if k.salt > 0.0 {
+                let c = stage.world.clans.get_mut(&id).unwrap();
+                c.store[SALT] = k.salt;
+                c.actor.lots.mix(SALT, 0.0, k.salt, &Lots::dug(SALT, home));
+            }
+            if let Some(r) = &k.route {
+                let to = stage.tile(&r.to)?;
+                let market = stage.world.markets.values().find(|m| m.tile == to).map(|m| m.id);
+                let market = market.ok_or("route: no market on its tile")?;
+                crate::trading::start(&mut stage.world, id, market, r.share, r.rate)?;
             }
         }
         for p in &spec.signposts {
