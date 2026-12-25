@@ -172,16 +172,20 @@ fn returns(a: &Market, b: &Market, own: &Basket, weight: f64) -> f64 {
     goods + purse.min(room) - spent
 }
 
+/// Whether the last trip exchanged next to nothing: its walkers went for no return.
+fn empty(t: &Trading) -> bool {
+    t.turns > 0 && t.full < TRADING.empty
+}
+
 /// What the route has shown `days` would bring: loads that weren't full would have gone with fewer days and
 /// bring no more with more; full ones carry more in proportion.
 fn learned(t: &Trading, days: f64) -> f64 {
-    let at = t.rate * t.paid;
-    if t.full > TRADING.full {
-        t.rate * days
-    } else if t.paid * t.full > 0.0 {
-        at * (days / (t.paid * t.full)).min(1.0)
-    } else {
+    if empty(t) {
         0.0
+    } else if t.full > TRADING.full {
+        t.rate * days
+    } else {
+        t.rate * t.paid * (days / (t.paid * t.full)).min(1.0)
     }
 }
 
@@ -414,7 +418,7 @@ fn choose(w: &World, c: &Clan, home: u32, reached: &Reached) -> Option<Choice> {
     for (&market, &(one_way, _)) in reached.iter().filter(|(&m, _)| m != home) {
         let cost = walk_cost(one_way, 1.0);
         let route = c.trading.as_ref().filter(|t| t.market == market);
-        let read = route.filter(|t| t.turns >= TRADING.learn);
+        let read = route.filter(|t| t.turns >= TRADING.learn || empty(t));
         let stay = if route.is_some() { TRADING.stay } else { 1.0 };
         for &share in &shares {
             let days = share * free;
@@ -668,6 +672,20 @@ mod tests {
         assert_eq!(learned(t, t.days * 2.0), 0.0);
         go(&mut w);
         assert!(w.clans[&id].trading.is_none());
+    }
+
+    #[test]
+    fn an_empty_trip_ends_a_route_still_on_trial() {
+        let (mut w, id) = after(12.0, 40.0);
+        let t = w.clans.get_mut(&id).unwrap().trading.as_mut().unwrap();
+        t.turns = 1;
+        let mut open = w.clone();
+        go(&mut open);
+        assert!(open.clans[&id].trading.is_some(), "a trial that brought a load goes on");
+        w.clans.get_mut(&id).unwrap().trading.as_mut().unwrap().full = 0.5 * TRADING.empty;
+        go(&mut w);
+        let end = w.clans[&id].route_end.as_ref().unwrap();
+        assert!(w.clans[&id].trading.is_none() && end.why == Why::Unprofitable);
     }
 
     #[test]

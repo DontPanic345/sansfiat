@@ -26,6 +26,8 @@ pub struct TradingRules {
     pub smooth: f64,
     /// Loads at least this full could carry more with more days; emptier ones could not.
     pub full: f64,
+    /// A trip whose load is under this part of what its walkers carry shows, by itself, that the route brings nothing.
+    pub empty: f64,
     pub note: &'static str,
 }
 
@@ -41,6 +43,7 @@ pub const TRADING: TradingRules = TradingRules {
     price_cap: 5.0,
     smooth: 0.7,
     full: 0.9,
+    empty: 0.02,
     note: "relay/specs/554/glaze.md has what was tried. The nearest markets are 16 to 45 days apart there and back, \
            so a reach of 20 keeps a walk to a neighbour; a share moves a notch as fields do; a notch of a clan of \
            eight's days brings about 0.11 food, 0.014 a person, so the margin is well under that; an estimate is \
