@@ -38,6 +38,7 @@ pub(crate) struct Total {
     pub(crate) goods_vs_control: crate::sweep_goods::TotalGoods,
     /// Trade over the seven maps, beside the exchange-off control (`sweep_trade`).
     pub(crate) trade_vs_control: crate::sweep_trade::TotalTrade,
+    pub(crate) routes_vs_control: crate::sweep_routes::TotalRoutes,
     pub(crate) led: crate::sweep_led::TotalLed,
 }
 

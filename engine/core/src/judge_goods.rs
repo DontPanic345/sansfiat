@@ -46,6 +46,10 @@ pub struct GoodsScores {
     pub festivals_wares: u32,
     /// Armies that ever had warriors armed with obsidian.
     pub armies_armed: u32,
+    /// Distinct stores holding salt or obsidian at +200 (clans' and civ stores), and distinct camps whose pack
+    /// held obsidian at any turn of the watch (apart from `armies_armed`, the warriors).
+    pub stores_either_200: u32,
+    pub camps_carrying_obsidian: u32,
 }
 
 /// The watch's goods counts.
@@ -53,6 +57,7 @@ pub struct GoodsScores {
 pub struct Goods {
     pick: u32,
     armed: BTreeSet<u32>,
+    carrying: BTreeSet<u32>,
     scores: GoodsScores,
 }
 
@@ -70,7 +75,12 @@ impl Goods {
                 ..GoodScores::default()
             })
             .collect();
-        Goods { pick: w.turn, armed: BTreeSet::new(), scores: GoodsScores { goods, ..GoodsScores::default() } }
+        Goods {
+            pick: w.turn,
+            armed: BTreeSet::new(),
+            carrying: BTreeSet::new(),
+            scores: GoodsScores { goods, ..GoodsScores::default() },
+        }
     }
 
     /// Reads the turn that has just ended.
@@ -88,6 +98,9 @@ impl Goods {
         }
         self.armed.extend(w.units.values().filter(|u| u.camp().is_some_and(|c| c.armed > 0.0)).map(|u| u.id));
         self.scores.armies_armed = self.armed.len() as u32;
+        self.carrying
+            .extend(w.units.values().filter(|u| u.camp().is_some() && u.actor.store[OBSIDIAN] >= HELD).map(|u| u.id));
+        self.scores.camps_carrying_obsidian = self.carrying.len() as u32;
         let civ_stores = || {
             let capitals = w
                 .civs
@@ -100,6 +113,12 @@ impl Goods {
                     .filter_map(|s| crate::settle::store(w, s.civ, s.tile).map(|a| (s.tile, &a.store))),
             )
         };
+        if after == 200 {
+            let held = |store: &crate::market::Basket| wares().any(|g| store[g] >= HELD);
+            let clans = w.clans.values().map(|c| &c.store);
+            self.scores.stores_either_200 =
+                clans.chain(civ_stores().map(|(_, s)| s)).filter(|s| held(s)).count() as u32;
+        }
         for (k, g) in wares().enumerate() {
             let s = &mut self.scores.goods[k];
             for (_, store) in civ_stores() {

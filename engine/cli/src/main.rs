@@ -19,6 +19,7 @@ mod sweep_herds;
 mod sweep_judge;
 mod sweep_led;
 mod sweep_packs;
+mod sweep_routes;
 mod sweep_settle;
 mod sweep_settling;
 mod sweep_text;

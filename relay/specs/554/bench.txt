@@ -1,0 +1,15 @@
+# large 8, --after 50, release, 4 cores; alternating base (main 263a1d2) and HEAD
+base 1 (25.586 ms a turn)
+head 1 (32.894 ms a turn)
+base 2 (25.729 ms a turn)
+head 2 (32.802 ms a turn)
+base 3 (25.507 ms a turn)
+head 3 (32.785 ms a turn)
+base 4 (25.648 ms a turn)
+head 4 (32.887 ms a turn)
+base 5 (25.554 ms a turn)
+head 5 (32.849 ms a turn)
+# HEAD --no-trade (3 runs):
+(25.830 ms a turn)
+(25.785 ms a turn)
+(25.760 ms a turn)

@@ -316,15 +316,22 @@ struct Choice {
     learned: bool,
 }
 
+/// Whether `choose` weighs routes for `c` this turn: it has labour free, and is not resting or starving with no route.
+fn weighs(c: &Clan) -> bool {
+    let left = c.people * CLAN.work - c.nursing - c.actor.trip();
+    let free = left - c.brew.min(left.max(0.0));
+    free > 0.0 && !(c.trade <= 0.0 && (c.rest > 0 || c.starving))
+}
+
 /// The share of days and the second market that feed clan `c` best, when one adds to what its land would:
 /// each market in reach at a notch more, the same and a notch less of the current share, the most promising
 /// weighed against the land.
 fn choose(w: &World, c: &Clan, home: u32, reached: &BTreeMap<u32, f64>) -> Option<Choice> {
-    let left = c.people * CLAN.work - c.nursing - c.actor.trip();
-    let free = left - c.brew.min(left.max(0.0));
-    if free <= 0.0 || (c.trade <= 0.0 && (c.rest > 0 || c.starving)) {
+    if !weighs(c) {
         return None;
     }
+    let left = c.people * CLAN.work - c.nursing - c.actor.trip();
+    let free = left - c.brew.min(left.max(0.0));
     let load = markets::walker_load(w, c);
     let store = c.larder();
     let keep = actors::keeps_back(&store, c.people);
@@ -388,7 +395,8 @@ pub(crate) fn go(w: &mut World) {
     for id in ids {
         let c = &w.clans[&id];
         let (home, civ) = (c.market, c.civ);
-        if let Some(home) = home {
+        // The search is only read by a route that is held or weighed this turn.
+        if let Some(home) = home.filter(|_| c.trading.is_some() || weighs(c)) {
             searched.entry((home, civ)).or_insert_with(|| near(w, w.markets[&home].tile, civ, &sites));
         }
         let reached = home.and_then(|h| searched.get(&(h, civ)));
