@@ -13,7 +13,7 @@ function claimCounts(c) {
 export function build(sim, layout, rules) {
   const v = JSON.parse(sim.view());
   const civs = Object.values(v.civs || {});
-  const clanCiv = new Map(v.clan_civ || []);
+  const clanCiv = new Map(Object.values(v.clans).filter((k) => k.civ != null).map((k) => [k.id, k.civ]));
 
   const stacks = new Map();
   for (const u of Object.values(v.units)) {

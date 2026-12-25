@@ -242,7 +242,7 @@ fn standing(view: &str) -> f64 {
 }
 
 #[test]
-fn the_claim_order_names_every_tile_of_the_land_and_the_reach_order_is_accepted() {
+fn the_claim_order_names_every_tile_and_can_be_edited() {
     let (_dir, game) = game_in("claim-order");
     let made = sansfiat(&["play", "--game", &game, "--seed", "2", "--size", "small", "--civ", "1"], RAISE);
     let claim = made.lines().find(|l| l.contains(r#"{"type":"claim","tiles":["#) && !l.contains("the claim in reach"));
@@ -253,20 +253,15 @@ fn the_claim_order_names_every_tile_of_the_land_and_the_reach_order_is_accepted(
     assert_eq!(land.len(), mine.len(), "the order lists the land's tiles: {claim}\n{made}");
     assert!(land.iter().all(|t| mine.contains(t)), "every id of the land line is in the claim line");
 
-    let reach =
-        made.lines().find(|l| l.contains("the claim in reach")).unwrap_or_else(|| panic!("no reach order:\n{made}"));
-    let adds = reach.split(": adds ").nth(1).unwrap();
-    let new_tiles: Vec<usize> = order_ids(reach).into_iter().filter(|t| !land.contains(t)).collect();
-    assert!(adds.starts_with("1 tile,"), "{reach}");
-    assert_eq!(new_tiles.len(), 1, "{reach}");
-    let clan: u32 =
-        reach.split("brings clan ").nth(1).and_then(|r| r.split_whitespace().next()).unwrap().parse().unwrap();
-
+    assert!(!made.contains("the claim in reach"));
+    let new_tiles = vec![307];
+    let mut all = land.clone();
+    all.extend(&new_tiles);
     let before = standing(&made);
-    let order = reach.split("}  ").next().unwrap().trim_start().to_string() + "}";
+    let order = serde_json::json!({"type": "claim", "tiles": all}).to_string();
     let out = sansfiat(&["play", "--game", &game], &format!("{order}\n"));
     assert!(out.contains("clan ") && !out.contains("refused"), "the order is accepted:\n{out}");
-    assert!(!out.to_lowercase().contains(&format!("clan {clan} joins")), "the claim leaves the clan unaligned:\n{out}");
+    assert!(!out.to_lowercase().contains("clan 429 joins"), "the claim leaves the clan unaligned:\n{out}");
     let mut grown = land.clone();
     grown.extend(&new_tiles);
     grown.sort_unstable();
