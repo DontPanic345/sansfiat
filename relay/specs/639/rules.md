@@ -78,3 +78,7 @@ Standing on the 257 release: denominator 630.4566665184763. Red numerator 55.859
 | D3 | Met | Page paint/drop/restore, claim cut resident holds its membership; no blanket land alignment routes. |
 | D4 | Not met in the full page proof | Focused gift/trade, tie, fade and freed-credit join checks pass; the claimed-home retro gift control was unavailable in this interval. |
 | D5 | Met | Full-precision chip sums, same rank after Raise, freed numerator arithmetic, judge and end read stats. |
+
+## Final checks
+
+The corrected full check passed formatting, clippy with warnings denied, all Rust tests (including the old siege stage, CLI save pins and new release replay), wasm build, native/wasm cross-build comparisons (1755 digests in five cases), Node data/map checks and atlas check. The command reached the ten-minute timeout during the page scripts after detecting the missing ClanFreed sound entry. The manifest now maps this event to the existing clan-loss sound. The art script passed on its focused rerun. The full browser suite then passed all 32 scripts in a separate call on the final tree, including art, civ, game, inspect, save and Tests. No judge sweep ran.
