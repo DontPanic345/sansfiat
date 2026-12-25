@@ -164,3 +164,10 @@ is 19/58. Medium 8 has no freeings in 200 turns, and Red frees no clan in the Sm
 60-turn watch. Every AI civ wins clans by army. The led planner is ahead of idle on
 16/21 civs, compared with 13/21 on the base. The three m5 Reach margins shrink.
 This is the known D6 shortfall, with more detail for review.
+
+The one foreground `timeout 600 engine/check.sh` completes fmt, clippy, all Rust
+tests within their per-file bounds, the web build, five native/Wasm digest comparisons,
+Node checks and the atlas. The cold runner reaches the ten-minute timeout in the final
+Chrome batch before it prints its table (exit 124). Running that remaining command,
+`node engine/www/play/all.mjs`, separately passes all 33 scripts, including won.mjs,
+in about 194 seconds. All constituent checks pass. The engine is unchanged in build-5.
