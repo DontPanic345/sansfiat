@@ -264,6 +264,28 @@ fn lots_of(w: &World, owner: Owner) -> &Lots {
     }
 }
 
+/// Of what each row sold at `mid`, the wares its lots say last changed hands at another market; `after` is each
+/// row's part. Read it before `pass_lots` adds `mid` to them. A ware that has never been traded hasn't crossed.
+pub(crate) fn crossed(w: &World, mid: u32, rows: &[Row], after: &[Basket]) -> Vec<Basket> {
+    let far = |owner: Owner, g: usize| -> f64 {
+        let lots = lots_of(w, owner).of(g);
+        lots.filter(|l| l.markets.last().is_some_and(|&m| m != mid)).map(|l| l.share).sum()
+    };
+    rows.iter()
+        .zip(after)
+        .map(|(row, after)| {
+            std::array::from_fn(|g| {
+                let sold = row.brought[g] - after[g];
+                if GOOD[g].eaten || sold <= 0.0 {
+                    0.0
+                } else {
+                    sold * far(row.owner, g)
+                }
+            })
+        })
+        .collect()
+}
+
 /// Writes each row's lots after the clearing at `mid` (`lots::cleared`), where `after` is each row's part.
 pub(crate) fn pass_lots(w: &mut World, mid: u32, rows: &[Row], after: &[Basket]) {
     let held: Vec<Lots> = rows.iter().map(|r| lots_of(w, r.owner).clone()).collect();

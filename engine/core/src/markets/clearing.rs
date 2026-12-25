@@ -1,22 +1,29 @@
 //! The clearing: at each market, one row per owner, with what it brought, what it kept and its worth. Clans,
 //! armies and the civ whose capital market it is all post through `Row`; the barter (`market::clear`) allots
-//! what was brought, and `settle` puts each row's part back with its owner.
+//! what was brought, and `settle` puts each row's part back with its owner. A clan has a row at its festival,
+//! and one at any market it visits (`Visit`), each posted from what it holds as that market clears.
 
+use crate::actors;
 use crate::beer;
 use crate::civs;
-use crate::clans::nutrition;
+use crate::clans::{nutrition, Clan};
 use crate::data::*;
 use crate::exchange;
 use crate::gifts;
 use crate::ledger;
-use crate::market::{add, clear, wares, Basket, Params};
+use crate::market::{add, clear, wares, weight, Basket, Clearing, Params};
 use crate::settle as settlements;
 use crate::world::World;
 
-use super::{by_market, clan_row, Cleared};
+use std::collections::BTreeMap;
+
+use serde::Serialize;
+
+use super::{clan_row, Cleared};
 
 /// Whose row it is.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
 pub enum Owner {
     Clan(u32),
     Unit(u32),
@@ -35,8 +42,101 @@ pub struct Row {
     pub worth: Basket,
 }
 
-/// The `trade` step, after harvest: each market clears, in id order, what its clans brought (`clear_at`).
+/// A clan's trip this turn from its festival to a second market, with wares out and what they buy back.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Visit {
+    /// Its festival, where the trip starts.
+    pub from: u32,
+    pub to: u32,
+    /// The weight its walkers carry, the same each way.
+    pub capacity: f64,
+    /// The days the trip takes of its labour.
+    pub days: f64,
+    /// What a unit of each ware gains by going: it loads the most a weight first, and leaves at home what gains
+    /// nothing.
+    pub gain: Basket,
+    /// What each good is worth to it at `to`.
+    pub worth: Basket,
+    /// What each good is worth to it at its festival this turn, where it may buy to carry or hold out to sell.
+    pub worth_home: Basket,
+}
+
+/// What a visit came to.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Trip {
+    pub clan: u32,
+    pub from: u32,
+    pub to: u32,
+    pub capacity: f64,
+    pub days: f64,
+    /// What it carried there.
+    pub offer: Basket,
+    /// What it carried back: what it bought and what it didn't sell.
+    pub back: Basket,
+}
+
+impl Trip {
+    /// What it carried there and back again.
+    pub fn unsold(&self) -> Basket {
+        std::array::from_fn(|g| self.offer[g].min(self.back[g]))
+    }
+
+    /// What it bought (`+`) and sold (`-`): what came back unsold is neither.
+    pub fn net(&self) -> Basket {
+        std::array::from_fn(|g| self.back[g] - self.offer[g])
+    }
+}
+
+/// One owner's row in a clearing that has been settled: a reading, for the judge and `inspect`.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Settled {
+    pub owner: Owner,
+    /// For a visiting clan, the festival it came from.
+    pub from: Option<u32>,
+    pub brought: Basket,
+    pub kept: Basket,
+    pub worth: Basket,
+    /// What it bought (`+`) and sold (`-`).
+    pub net: Basket,
+    /// Of what it sold, what last changed hands at another market (`exchange::crossed`).
+    pub crossed: Basket,
+    /// Whether it sold any such ware.
+    pub crossing: bool,
+}
+
+/// The clans in one market's clearing, each in id order.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Members {
+    /// The clans whose festival it is.
+    pub home: Vec<u32>,
+    /// The clans that visit it.
+    pub visiting: Vec<u32>,
+}
+
+/// Every market's members, from one pass over the clans. A visit counts when it goes from the clan's own festival
+/// to another market that stands, with something to carry it.
+pub fn members(w: &World, visits: &BTreeMap<u32, Visit>) -> BTreeMap<u32, Members> {
+    let mut out: BTreeMap<u32, Members> = BTreeMap::new();
+    for c in w.clans.values() {
+        let Some(home) = c.market else { continue };
+        out.entry(home).or_default().home.push(c.id);
+        if let Some(v) = visits.get(&c.id) {
+            if v.from == home && v.to != home && w.markets.contains_key(&v.to) && v.capacity > 0.0 {
+                out.entry(v.to).or_default().visiting.push(c.id);
+            }
+        }
+    }
+    out
+}
+
+/// The `trade` step, after harvest: each market clears what its owners brought. No clan visits a second market.
 pub fn trade(w: &mut World) {
+    trade_with(w, &BTreeMap::new());
+}
+
+/// Each market clears, in id order, with the clans whose festival it is and those that visit it (`visits`, by
+/// clan). Returns what each visit came to, by clan.
+pub fn trade_with(w: &mut World, visits: &BTreeMap<u32, Visit>) -> BTreeMap<u32, Trip> {
     for c in w.civs.values_mut() {
         c.levied = 0.0;
         c.given = 0.0;
@@ -48,37 +148,112 @@ pub fn trade(w: &mut World) {
     w.levied.clear();
     w.settle_levied.clear();
     exchange::begin(w);
-    let index = by_market(w);
+    let mut members = members(w, visits);
     let mids: Vec<u32> = w.markets.keys().copied().collect();
+    let mut trips = BTreeMap::new();
     for mid in mids {
         civs::levy(w, mid);
-        clear_at(w, mid, index.get(&mid).map_or(&[], Vec::as_slice));
+        clear_at(w, mid, &members.remove(&mid).unwrap_or_default(), visits, &mut trips);
+    }
+    trips
+}
+
+/// A visiting clan's row: the wares it holds beyond what its household keeps (`actors::keeps_back`), the most
+/// gain a weight first, up to what its walkers carry. It takes no food: food comes back.
+fn visit_row(clan: &Clan, v: &Visit) -> Row {
+    let back = actors::keeps_back(&clan.basket, clan.people);
+    let mut goods: Vec<usize> =
+        (0..N).filter(|&g| !GOOD[g].eaten && GOOD[g].uses != Use::Feast && v.gain[g] > 0.0).collect();
+    let rate = |g: usize| v.gain[g] / GOOD[g].weight;
+    goods.sort_by(|&a, &b| rate(b).total_cmp(&rate(a)));
+    let mut room = v.capacity;
+    let mut brought = [0.0; N];
+    for g in goods {
+        brought[g] = (clan.basket[g] - back[g]).max(0.0).min(room / GOOD[g].weight);
+        room = (room - brought[g] * GOOD[g].weight).max(0.0);
+    }
+    let kept = std::array::from_fn(|g| clan.basket[g] - brought[g]);
+    Row { owner: Owner::Clan(clan.id), brought, kept, worth: v.worth }
+}
+
+/// Clears `rows` at `prices` so that every visitor can carry home its part. `visiting` holds each visitor's row
+/// and capacity. A visitor whose part is too heavy leaves some of its offer at home and the market clears again,
+/// so nothing is cut from a part once allotted. After `VISIT.rounds`, one still too heavy offers nothing.
+fn clear_within(rows: &mut [Row], visiting: &[(usize, f64)], prices: &Basket) -> Clearing {
+    let mut start = *prices;
+    let mut round = 0;
+    loop {
+        let brought: Vec<Basket> = rows.iter().map(|r| r.brought).collect();
+        let worths: Vec<Basket> = rows.iter().map(|r| r.worth).collect();
+        let c = clear(&brought, &worths, &start, &Params::default());
+        let mut fits = true;
+        for &(i, capacity) in visiting {
+            let heavy = weight(&c.after[i]);
+            // Its own offer fits by `visit_row`, to a rounding.
+            if heavy <= capacity * (1.0 + 1e-12) {
+                continue;
+            }
+            fits = false;
+            let part = if round < VISIT.rounds { VISIT.trim * capacity / heavy } else { 0.0 };
+            let row = &mut rows[i];
+            for g in 0..N {
+                let held = row.kept[g] + row.brought[g];
+                row.brought[g] *= part;
+                row.kept[g] = held - row.brought[g];
+            }
+        }
+        if fits {
+            return c;
+        }
+        // The next clearing is near this one.
+        start = c.prices;
+        round += 1;
     }
 }
 
-/// One clearing at `mid`: the rows of the clans `ids`, then of the units whose line ends there
-/// (`exchange::unit_rows`), then of the civ whose capital market it is. The feast and the gift come first.
-fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
-    let mut rows: Vec<Row> = ids.iter().map(|id| clan_row(w, &w.clans[id], mid)).collect();
+/// One clearing at `mid`: the rows of the clans whose festival it is, then of the units whose line ends there
+/// (`exchange::unit_rows`), of the clans that visit, and of the civ whose capital market it is. The feast and the
+/// gift come first, and only the festival's own clans have a part in them or count as its attendance.
+fn clear_at(
+    w: &mut World,
+    mid: u32,
+    members: &Members,
+    visits: &BTreeMap<u32, Visit>,
+    trips: &mut BTreeMap<u32, Trip>,
+) {
+    let ids = &members.home;
+    let mut rows: Vec<Row> = ids
+        .iter()
+        .map(|id| {
+            let row = clan_row(w, &w.clans[id], mid);
+            match visits.get(id).filter(|v| v.from == mid) {
+                Some(v) => Row { worth: v.worth_home, ..row },
+                None => row,
+            }
+        })
+        .collect();
     if w.config.exchange {
         rows.extend(exchange::unit_rows(w, mid));
     }
+    let first = rows.len();
+    rows.extend(members.visiting.iter().map(|id| visit_row(&w.clans[id], &visits[id])));
+    let visiting: Vec<(usize, f64)> =
+        members.visiting.iter().enumerate().map(|(k, id)| (first + k, visits[id].capacity)).collect();
     // Before the food gift, so the store the capital keeps back is read with the beer drunk.
     beer::feast(w, mid, ids);
     let host = host(w, mid, &mut rows[..ids.len()]);
     let posted = host.as_ref().map(|r| r.owner);
     rows.extend(host);
 
-    let brought: Vec<Basket> = rows.iter().map(|r| r.brought).collect();
-    let worths: Vec<Basket> = rows.iter().map(|r| r.worth).collect();
+    let c = clear_within(&mut rows, &visiting, &w.markets[&mid].prices);
+    let crossed = exchange::crossed(w, mid, &rows, &c.after);
     let m = w.markets.get_mut(&mid).unwrap();
-    let c = clear(&brought, &worths, &m.prices, &Params::default());
     if c.cleared {
         m.prices = c.prices;
         m.goods = c.goods.clone();
         // What the clearing swapped for each clan: half the food that moved, per person.
         for (i, id) in ids.iter().enumerate() {
-            let moved: f64 = c.after[i].iter().zip(&brought[i]).map(|(a, b)| (a - b).abs()).sum();
+            let moved: f64 = c.after[i].iter().zip(&rows[i].brought).map(|(a, b)| (a - b).abs()).sum();
             w.traded.insert(*id, 0.5 * moved / w.clans[id].people);
         }
     }
@@ -89,8 +264,17 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
     m.traders = ids.len();
     m.activity = MARKET.fade * m.activity + (1.0 - MARKET.fade) * ids.len() as f64;
     if c.cleared {
-        let nets = c.after.iter().zip(&brought).map(|(a, b)| std::array::from_fn(|g| a[g] - b[g])).collect();
-        m.cleared.push(Cleared { nets, prices: c.prices });
+        let settled = rows.iter().zip(&c.after).zip(crossed).enumerate().map(|(i, ((row, after), crossed))| Settled {
+            owner: row.owner,
+            from: visiting.iter().position(|v| v.0 == i).map(|k| visits[&members.visiting[k]].from),
+            brought: row.brought,
+            kept: row.kept,
+            worth: row.worth,
+            net: std::array::from_fn(|g| after[g] - row.brought[g]),
+            crossed,
+            crossing: wares(&crossed) > 1e-9,
+        });
+        m.cleared.push(Cleared { rows: settled.collect(), prices: c.prices });
     }
     if volume > 0.0 {
         w.note(mid, "its clans traded here: traders swapped goods".to_string());
@@ -105,6 +289,11 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
             lean(w, id, civ, row, after);
         }
         settle(w, mid, row, after);
+    }
+    for (&id, &(i, _)) in members.visiting.iter().zip(&visiting) {
+        let v = &visits[&id];
+        let (offer, back) = (rows[i].brought, c.after[i]);
+        trips.insert(id, Trip { clan: id, from: v.from, to: v.to, capacity: v.capacity, days: v.days, offer, back });
     }
 }
 

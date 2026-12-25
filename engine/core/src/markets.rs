@@ -22,7 +22,7 @@ use crate::reach::{self, Scratch};
 use crate::world::World;
 
 pub use clearing::trade;
-use clearing::{Owner, Row};
+use clearing::{Owner, Row, Settled};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Market {
@@ -51,7 +51,7 @@ pub struct Market {
     /// Last turn's volume, good by good.
     #[serde(default)]
     pub ware: Basket,
-    /// This turn's clearings here, each row's net and the prices it cleared at (`judge_trade`). Derived, not
+    /// This turn's clearings here, each owner's row and the prices it cleared at (`judge_trade`, `inspect`). Derived, not
     /// saved: the judge reads it in the turn, so the exchange-off control has its trade group too.
     #[serde(skip)]
     pub cleared: Vec<Cleared>,
@@ -66,10 +66,10 @@ pub struct Market {
     pub feasted: Option<u32>,
 }
 
-/// One clearing at a market: each row's net (what it bought, `+`, and sold, `-`) and the prices it cleared at.
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+/// One clearing at a market: its owners' rows and the prices it cleared at.
+#[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Cleared {
-    pub nets: Vec<Basket>,
+    pub rows: Vec<Settled>,
     pub prices: Basket,
 }
 

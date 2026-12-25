@@ -84,7 +84,7 @@ impl Trade {
         for m in w.markets.values() {
             for c in &m.cleared {
                 let mut volume = [0.0; N];
-                for net in &c.nets {
+                for net in c.rows.iter().map(|r| &r.net) {
                     if !(0..N).any(|g| net[g].abs() > MOVED) {
                         continue;
                     }

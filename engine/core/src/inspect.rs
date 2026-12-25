@@ -69,7 +69,7 @@ fn subject(w: &World, id: u32) -> Option<Value> {
         let units: Vec<u32> = w.units.values().filter(|u| u.civ == id).map(|u| u.id).collect();
         ("civ", c.capital, json!(c), json!({ "name": c.name, "units": units }))
     } else if let Some(m) = w.markets.get(&id) {
-        ("market", m.tile, json!(m), json!({}))
+        ("market", m.tile, json!(m), json!({ "cleared": m.cleared }))
     } else {
         let s = w.settlements.get(&id)?;
         ("settlement", s.tile, json!(s), json!({ "civ": s.civ }))
