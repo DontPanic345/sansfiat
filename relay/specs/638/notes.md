@@ -134,3 +134,33 @@ the Node and atlas checks, and 32 of 33 Chrome scripts. In the old won.mjs fixtu
 unaligned. The browser fixture now puts Blue's capital on an island in the two cases where its
 army is meant to stand elsewhere. The cases that explicitly place Blue at the disputed home
 still do so. The focused won.mjs rerun passes all six cases with the original assertions.
+
+## Build-5 — readings on benchmark #653
+
+[readings.md](readings.md) gives the support readings and the 21 led rows with the
+benchmark base. Both complete archives from the first build-5 session open and compare
+with `sansfiat judge --compare`. The engine is unchanged from build-4.
+`node relay/specs/638/page-small2.mjs` passes (after building the page and release CLI).
+`python3 -I relay/specs/638/readings.py` passes. The inspector uses the engine's path and
+inspect calls in an independent native replay, and checks a reason against the CLI on each
+sampled map. The D4 staged page lives in the evidence script to leave engine code and
+fixtures untouched.
+
+The previous live route targeted Blue clan 233, ran into Blue's field armies, and lost
+most of its warrior before a Stop-button assumption failed. The passing route takes the
+same raised warrior home for food, then to Blue clan 284, stopping to forage as needed.
+It is a precarious march: the warrior is down to about 0.115 people at the end (the two
+Red units total 2.115 people). The page script gives the exact moves, and the two shots
+show the arrival and freeing. Selection of a stopped army is checked through inspect
+before pressing Stop. No engine patch is needed for this reading.
+
+D6 still misses the defense threshold. Repro with
+`sansfiat run --size small --seed 2 --turns 481 --events-json`: Red loses clans 501
+(turn 291) and 485 (294) to Gold and clan 461 (428) to Blue. Each has several Red
+armies within five turns' walk, yet Red answers none within five turns. The per-loss
+readings find 21/58 answers by standing on the freed tile or joining the former civ,
+20/58 if the test follows a moving home; canvas's narrower contest-or-rejoin reading
+is 19/58. Medium 8 has no freeings in 200 turns, and Red frees no clan in the Small 2
+60-turn watch. Every AI civ wins clans by army. The led planner is ahead of idle on
+16/21 civs, compared with 13/21 on the base. The three m5 Reach margins shrink.
+This is the known D6 shortfall, with more detail for review.

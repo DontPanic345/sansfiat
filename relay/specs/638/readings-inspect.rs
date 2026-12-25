@@ -71,6 +71,9 @@ fn main() {
                 "pregame": w.end,
             })
         );
+        if w.turn == pick + 200 {
+            break;
+        }
         w.run(1);
     }
 }

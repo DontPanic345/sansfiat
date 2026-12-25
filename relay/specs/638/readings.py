@@ -111,7 +111,7 @@ def support(cli, inspector, reason_file):
                        f"{kinds['capitalFell']} / {b_fall}"))
 
         won = Counter(e["civ"] for e in window if e["kind"] == "clanJoined" and e.get("by") == "army")
-        freed, lost, near, answered, answered_near = (Counter() for _ in range(5))
+        freed, lost, near, answered, answered_near, followed_near = (Counter() for _ in range(6))
         by_turn = defaultdict(list)
         by_clan = defaultdict(list)
         for index, e in enumerate(window):
@@ -132,20 +132,23 @@ def support(cli, inspector, reason_file):
                 next_joins = [j for i, j in by_clan[clan] if i > index and j["kind"] == "clanJoined"]
                 nxt = next(iter(next_joins), None)
                 backs = [j["turn"] - turn for j in next_joins if j["civ"] == former and j["turn"] - turn <= 5]
-                visits = []
+                visits, followed = [], []
                 for offset in range(1, min(5, pick + 199 - turn) + 1):
                     later = turns[turn + 1 + offset]
                     home, _ = snapshot(later["clans"], clan)
-                    if any(owner == former and at == home for _, owner, at in later["armies"]):
+                    if any(owner == former and at == tile for _, owner, at in later["armies"]):
                         visits.append(offset)
+                    if any(owner == former and at == home for _, owner, at in later["armies"]):
+                        followed.append(offset)
                 near[former] += bool(local)
                 answered[former] += bool(visits or backs)
                 answered_near[former] += bool(local and (visits or backs))
+                followed_near[former] += bool(local and (followed or backs))
                 show_turns = lambda entries: ", ".join(f"+{n}" for n in entries) or "—"
                 freeings.append((name, turn, clan, who(by), who(former),
                                  f"{who(nxt['civ'])}, {nxt['by']}, +{nxt['turn'] - turn}" if nxt else "—",
                                  ", ".join(f"{u} in {t}" for u, t in local) or "—",
-                                 show_turns(visits), show_turns(backs),
+                                 show_turns(visits), show_turns(followed), show_turns(backs),
                                  min(5, pick + 199 - turn)))
 
             if e["kind"] != "claimTaken":
@@ -182,7 +185,7 @@ def support(cli, inspector, reason_file):
         for civ, colour in names.items():
             end = f"{last['standing'][str(civ)] * 100:.1f}%" if civ in last["alive"] else "fell"
             campaigns.append((name, f"{colour} {civ}", won[civ], freed[civ], lost[civ], near[civ],
-                              answered[civ], answered_near[civ], end))
+                              answered[civ], answered_near[civ], followed_near[civ], end))
         assert len([e for e in window if e["kind"] == "clanFreed"]) == sum(
             len(row["walks"]) for row in turns.values()
         ), name
@@ -195,7 +198,7 @@ def support(cli, inspector, reason_file):
                     reason_file.writerow([name, t - pick, t, who(civ), army, at["q"], at["r"],
                                           dest, note["turn"] if note else "", reason])
                     notes["samples"] += 1
-                    notes["named"] += bool(re.search(r"\b(?:clan \d+|capital|post|rival army)\b", reason))
+                    notes["named"] += bool(re.search(r"\b(?:clan \d+|capital|post(?:ed)?|rival army)\b", reason))
                     if reason and not verified:
                         cli_note = json.loads(capture(cli, "inspect", *opts, "--turn", str(t), f"#{army}"))
                         assert cli_note["notes"][0] == note
@@ -218,18 +221,19 @@ def render(motion, standings, campaigns, freeings, claims, cutoff, reason_counts
     table("Standing at the pick", ("Map", "Pick", "Piece Red / Blue / Gold",
                                   "Base Red / Blue / Gold", "Shares that match", "Pre-game ends by"), standings)
     table("Army campaigns by civ", ("Map", "Civ", "Army wins", "Freeings", "Losses",
-                                   "Reachable losses", "Answered", "Answered within reach", "At +200"), campaigns)
+                                   "Reachable losses", "Answered", "Answered within reach", "Following moving home within reach", "At +200"), campaigns)
     reachable = sum(row[5] for row in campaigns)
     answered = sum(row[7] for row in campaigns)
-    print(f"Former owners answer {answered} of {reachable} losses with an army within five turns' walk.\n")
+    followed = sum(row[8] for row in campaigns)
+    print(f"Former owners answer {answered} of {reachable} losses with an army within five turns' walk. Following the clan if it moves its home gives {followed} of {reachable}.\n")
     print("Reach uses the army's cheapest land/pass path at the end of the freeing turn, from")
     print("zero banked walking labour. It prices terrain, rivers and trails. It gives an")
     print("army credit for the walk even when supply or a rival might stop it. An answer")
-    print("is a former owner's army on the home at the end of a later turn, or a join back")
+    print("is a former owner's army on the freed tile at the end of a later turn, or a join back")
     print("to that civ. A dash in the next-join column means no join in the 200-turn window.\n")
     table("Every freeing and what follows", ("Map", "Event turn", "Clan", "Freed by", "Lost by",
                                            "Next join", "Army / turns within 5",
-                                           "Former army on home", "Joined former civ", "Turns observed"), freeings)
+                                           "Former army on freed tile", "Former army on current home", "Joined former civ", "Turns observed"), freeings)
     print("Each row below names a clan on the taken tile at the beginning or end of the")
     print("event turn. Same-turn events show where the separate army or leaning rule")
     print("also acts. A claim without a clan on its taken tile has no row here.\n")
@@ -243,7 +247,7 @@ def render(motion, standings, campaigns, freeings, claims, cutoff, reason_counts
     print("[Every twenty-turn army reading](army-reasons.tsv) uses the latest note from")
     print("the same inspect call as the CLI. One note per sampled map is checked against")
     print("`sansfiat inspect --turn`. The count below looks for a numbered clan, rival")
-    print("army, capital or post in that latest note.\n")
+    print("army, capital or post (including posted at) in that latest note.\n")
     table("Latest reasons", ("Map", "Named objective", "Total army samples"), reason_counts)
 
 

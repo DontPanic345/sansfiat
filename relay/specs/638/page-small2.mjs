@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { marks, plains } from '../../../engine/www/play-stage.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const live = fileURLToPath(new URL('../../../engine/www/play/live.mjs', import.meta.url));
@@ -302,11 +303,69 @@ async function watched(command, read) {
     assert.ok(wins.length > 0, name + ' has an army win');
     record(`${name} (${civ}) has ${wins.length} army wins and ${frees.length} freeings in the feed. “${wins[0].text}”${frees.length ? ` and “${frees[0].text}”` : ''}.`);
   }
+  record('Red has no freeing in these 60 turns, so the all-civ freeing line of D6 misses in the watch.');
+}
+
+// D4: a staged page, with Blue's army at a Red clan and Red's market one hex away.
+// Red's warrior threatens Blue's capital so Blue leaves the freed home to defend it.
+async function giftAfterFreeing(command, read) {
+  const spec = {
+    map: plains(8),
+    marks: marks(8, { A: [-5, 0], B: [3, 0], V: [-4, 0], R: [0, 1] }),
+    civs: [{ mark: 'A' }, { mark: 'B' }],
+    people: 4,
+    lead: 0,
+    clans: [{ home: { mark: 'V' }, tiles: [], people: 6, civ: 0, market: 0 }],
+    armies: [{ civ: 0, at: { mark: 'R' }, people: 1 }, { civ: 1, at: { mark: 'V' }, people: 1 }],
+    stores: [{ civ: 0, food: 60 }, { civ: 1, food: 5 }],
+    food: ['A', 'B', 'V'].flatMap(mark =>
+      [0, 1, 2, 3, 4].map(good => ({ at: { mark }, good, amount: 40 }))),
+  };
+  await read(`game.stage(${JSON.stringify(spec)}); true`);
+  await until(() => read("document.body.dataset.phase === 'main'"));
+  const inspect = async id => JSON.parse(await command('inspect', '#' + id));
+  const start = await read('game.view()');
+  const owner = start.player;
+  const rival = Object.values(start.civs).find(c => c.id !== owner).id;
+  // Use the marked hex to identify the clan even if tile indexing changes.
+  const home = await read('game.map.at(-4, 0)');
+  const clan = Object.values(start.clans).find(k => k.home === home);
+  assert.equal(clan.civ, owner);
+  const army = Object.values(start.units).find(u => u.kind === 'camp' && u.civ === owner);
+  await command('select', '#' + army.id);
+  await command('button', 'Move to…');
+  await command('click', '1,0');
+  await command('end');
+  const freed = await inspect(clan.id);
+  assert.deepEqual([freed.civ, freed.freed, freed.state.market], [null, rival, start.civs[owner].market]);
+  const freedText = `Clan ${clan.id} is freed from Red by Blue's army: one more turn makes it Blue's`;
+  assert.ok((await feed(read)).some(row => row.kind === 'clanFreed' && row.text.includes(freedText)));
+  record('## D4 staged page');
+  record(`At turn ${freed.turn - 1}, “${freedText}”. Inspect gives civ null, freed ${rival}, Red's market ${freed.state.market}.`);
+  await command('button', 'Red');
+  const gift = start.civs[owner].gift;
+  for (let i = gift; i < 20; i++) await command('button', 'Gift +1');
+  assert.equal((await read('game.view()')).civs[owner].gift, 20);
+  const joinedText = `Clan ${clan.id} joins Red: won by Red's gifts`;
+  for (let i = 0; i < 15; i++) {
+    await command('end');
+    const result = await inspect(clan.id);
+    if (result.civ === owner && (await feed(read)).some(row => row.kind === 'clanJoined' && row.text.includes(joinedText))) {
+      assert.equal(result.freed, null);
+      assert.ok(!Object.values((await read('game.view()')).units).some(u => u.kind === 'camp' && u.tile === result.at.tile));
+      record(`After raising Red's gifts to 20, at turn ${result.turn - 1} inspect gives civ ${owner}, freed null, no army on the home. Feed “${joinedText}”.`);
+      return;
+    }
+  }
+  assert.fail('the freed clan did not rejoin Red by gifts');
 }
 
 try {
   await withPage(led);
-  await withPage(watched);
+  await withPage(async (command, read) => {
+    await watched(command, read);
+    await giftAfterFreeing(command, read);
+  });
 } catch (error) {
   record('**Miss.** ' + error.message);
   throw error;

@@ -43,3 +43,11 @@ Red (453) has 6 army wins and 0 freeings in the feed. “Clan 429 joins Red: won
 Blue (454) has 8 army wins and 2 freeings in the feed. “Clan 315 joins Blue: won by Blue's army standing on its home” and “Clan 502 is freed from Gold by Blue's army: one more turn makes it Blue's”.
 
 Gold (455) has 9 army wins and 3 freeings in the feed. “Clan 125 joins Gold: won by Gold's army standing on its home” and “Clan 494 is freed from Blue by Gold's army: one more turn makes it Gold's”.
+
+Red has no freeing in these 60 turns, so the all-civ freeing line of D6 misses in the watch.
+
+## D4 staged page
+
+At turn 0, “Clan 12 is freed from Red by Blue's army: one more turn makes it Blue's”. Inspect gives civ null, freed 9, Red's market 4.
+
+After raising Red's gifts to 20, at turn 2 inspect gives civ 8, freed null, no army on the home. Feed “Clan 12 joins Red: won by Red's gifts”.
