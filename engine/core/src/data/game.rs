@@ -84,6 +84,10 @@ pub struct Config {
     /// `stats::digest` as `exchange` is.
     #[serde(default = "yes", skip_serializing_if = "is_true")]
     pub beer: bool,
+    /// Whether clans trade between markets (`trading.rs`): off is the control, in which no clan walks a second
+    /// festival. Written only when off, after `beer`, and left out of `stats::digest` as `exchange` is.
+    #[serde(default = "yes", skip_serializing_if = "is_true")]
+    pub trade: bool,
 }
 
 fn is_true(b: &bool) -> bool {
@@ -115,6 +119,7 @@ impl Default for Config {
             ai: true,
             pack: true,
             beer: true,
+            trade: true,
         }
     }
 }

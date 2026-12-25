@@ -64,6 +64,12 @@ pub struct Market {
     /// The last turn a feast was held here.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feasted: Option<u32>,
+    /// Each good's worth at the last clearing, as the root mean square over what its rows brought, and what they
+    /// brought: what a trader reckons a price from (`trading::price`). Kept only where clans trade.
+    #[serde(default, skip_serializing_if = "crate::trading::none")]
+    pub want: Basket,
+    #[serde(default, skip_serializing_if = "crate::trading::none")]
+    pub supply: Basket,
 }
 
 /// One clearing at a market: its owners' rows and the prices it cleared at.
@@ -157,7 +163,7 @@ pub fn load_to(w: &World, clan: &Clan, market: u32, cost: f64) -> Load {
 
 /// What one of `clan`'s walkers carries to a festival: with its herd (`Clan::carry`), or bare where
 /// `Config.pack` is off.
-fn walker_load(w: &World, clan: &Clan) -> f64 {
+pub(crate) fn walker_load(w: &World, clan: &Clan) -> f64 {
     if w.config.pack {
         clan.carry(Carrier::Clan).load
     } else {
@@ -320,6 +326,7 @@ pub fn go(w: &mut World) {
             w.note(id, if short { format!("{text}; the beer ran short at its old one") } else { text });
         }
     }
+    crate::trading::go(w);
 }
 
 /// Each market's clans, in id order: the clans whose `market` it is. The steps that act per market
@@ -491,6 +498,7 @@ pub fn fade(w: &mut World) {
     for mid in gone {
         let m = w.markets.remove(&mid).unwrap();
         w.emit(Event::new(EventKind::MarketFaded, m.tile).market(mid));
+        crate::trading::forget(w, mid);
         for c in w.clans.values_mut() {
             if c.market == Some(mid) {
                 c.market = None;
@@ -554,6 +562,8 @@ pub fn raise(w: &mut World, tile: usize) -> u32 {
         feast: 0.0,
         usual: 0.0,
         feasted: None,
+        want: [0.0; N],
+        supply: [0.0; N],
     };
     w.markets.insert(id, m);
     id

@@ -50,6 +50,8 @@ fn centre_report_compares_with_the_mean_over_land() {
             feast: 0.0,
             usual: 0.0,
             feasted: None,
+            want: [0.0; engine::N],
+            supply: [0.0; engine::N],
         },
     );
     let ids: Vec<u32> = w.markets.keys().copied().collect();

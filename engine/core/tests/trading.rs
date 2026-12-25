@@ -11,7 +11,9 @@ use engine::lots::{Lot, Lots};
 use engine::market::weight;
 use engine::markets::clearing::{members, trade_with, Owner, Settled, Trip, Visit};
 use engine::markets::{by_market, trade};
-use engine::World;
+use engine::reap::{self, Split};
+use engine::stage_test::{list, Run};
+use engine::{Action, World};
 
 type Basket = [f64; N];
 
@@ -276,4 +278,134 @@ fn a_visitor_trades_beside_the_levy_the_gift_and_the_store() {
     let rows = seen["cleared"][0]["rows"].as_array().unwrap();
     assert!(rows.iter().any(|r| r["owner"]["clan"] == id && r["from"] == home));
     assert!(!serde_json::to_string(&w).unwrap().contains("\"crossing\""), "the rows aren't saved");
+}
+
+/// What a clan of six on five fed tiles reaps with `share` of its days to trading, `brew` days meant for beer and
+/// `nursing` days its children take.
+fn worked(share: f64, brew: f64, nursing: f64) -> (f64, bool) {
+    let mut w = big();
+    let tiles = [at_big(0, 0), at_big(1, 0), at_big(-1, 0)];
+    for &t in &tiles {
+        w.tiles[t].stock = [20.0, 20.0, 20.0, 20.0, 20.0, 0.0, 0.0, 0.0, 0.0];
+    }
+    let id = put(&mut w, &tiles, 6.0);
+    let c = w.clans.get_mut(&id).unwrap();
+    (c.brew, c.nursing) = (brew, nursing);
+    let c = c.clone();
+    let (walks, yearly) = reap::walks(&w, c.home, &c.territory);
+    let split = Split { trade: share, ..Split::default() };
+    let gathers = vec![true; walks.tiles.len()];
+    let r = reap::reap(&w, id, c.people, &c.larder(), &c.routes, &walks.tiles, &yearly, split, &gathers);
+    let c = w.clans.get_mut(&id).unwrap();
+    c.worked = r.worked;
+    (total(&r.food()) + r.brewing, engine::trading::trader(c))
+}
+
+#[test]
+fn only_every_working_day_to_trading_makes_a_trader() {
+    assert_eq!(worked(1.0, 0.0, 0.0), (0.0, true));
+    for share in [0.5, 0.95] {
+        let (made, trader) = worked(share, 0.0, 0.0);
+        assert!(made > 0.0 && !trader, "{share}");
+    }
+    let (made, trader) = worked(1.0, 2.0, 0.0);
+    assert!(made > 0.0 && !trader, "brewing is a job");
+    assert!(!worked(1.0, 0.0, 1e6).1, "no working days");
+}
+
+#[test]
+fn a_trading_walk_is_stopped_by_what_stops_a_line() {
+    let (mut w, civs, _) = three();
+    let (from, mid, end) = (at_big(-5, 0), at_big(-1, 0), at_big(2, 0));
+    // One strip of land from the first civ's capital east.
+    for i in 0..w.tiles.len() {
+        if !(-5..=2).any(|q| at_big(q, 0) == i) {
+            w.tiles[i].terrain = SEA;
+        }
+    }
+    let market = open(&mut w, end);
+    let army = put_camp(&mut w, civs[0], end);
+    let theirs = put_camp(&mut w, civs[1], at_big(5, 0));
+    for c in w.civs.values_mut() {
+        c.claim = vec![c.capital];
+    }
+    let route = |w: &World, civ| engine::trading::reached(w, from, civ).contains_key(&market);
+    let line = |w: &World| engine::units::line(w, army).is_some();
+    let both = |w: &World, open: bool, what: &str| {
+        assert_eq!((route(w, Some(civs[0])), line(w)), (open, open), "{what}");
+    };
+    both(&w, true, "open ground");
+    let claim = |w: &mut World, tile: usize| w.civs.get_mut(&civs[1]).unwrap().claim.push(tile);
+    let mut cut = w.clone();
+    claim(&mut cut, mid);
+    cut.civs.get_mut(&civs[1]).unwrap().claim.sort_unstable();
+    both(&cut, false, "a rival's land");
+    assert!(route(&cut, None), "a clan of no civ minds nobody's land");
+    camp_mut(&mut cut, army).camp_mut().unwrap().held = vec![end, mid];
+    both(&cut, true, "its own army holding a rival's land");
+    let mut held = w.clone();
+    camp_mut(&mut held, theirs).camp_mut().unwrap().held = vec![mid];
+    both(&held, false, "a rival's army on nobody's ground");
+    let mut ends = w.clone();
+    claim(&mut ends, end);
+    claim(&mut ends, from);
+    ends.civs.get_mut(&civs[1]).unwrap().claim.sort_unstable();
+    both(&ends, true, "the ends are never blocked");
+}
+
+/// The visitor's leaning to the first civ after a clearing at its capital's market (`capital`) or at a plain one,
+/// with `capacity` of walkers, the store there posting food.
+fn leaning_after(capital: bool, capacity: f64) -> (f64, bool) {
+    let (mut w, civs, _) = led();
+    let civ = civs[0];
+    let far = if capital { w.civs[&civ].market } else { open(&mut w, at_big(3, 3)) };
+    let home = open(&mut w, at_big(0, 3));
+    let id = clan(&mut w, at_big(0, 4), home, &[(GRAIN, 4.0), (SALT, 3.0)]);
+    if !capital {
+        clan(&mut w, at_big(3, 4), far, &[(GRAIN, 30.0), (GAME, 9.0)]);
+    }
+    let c = w.civs.get_mut(&civ).unwrap();
+    c.store = [0.0; N];
+    c.store[GRAIN] = 90.0;
+    (c.gift, c.beer) = (0.0, 0.0);
+    let t = trade_with(&mut w, &BTreeMap::from([(id, trip(home, far, capacity))])).remove(&id);
+    let bought = t.is_some_and(|t| total(&t.net()) > 0.0);
+    (w.clans[&id].leaning.get(&civ).copied().unwrap_or(0.0), bought)
+}
+
+#[test]
+fn a_visitor_leans_to_a_civ_that_posted_for_the_food_it_gained() {
+    let (gained, bought) = leaning_after(true, 3.0);
+    assert!(bought && gained > 0.0, "{gained}");
+    assert_eq!(leaning_after(true, 1e-12).0, 0.0, "nothing gained, nothing leaned");
+    assert_eq!(leaning_after(false, 3.0), (0.0, true), "no civ posted");
+}
+
+/// The cut stage with no claim given keeps trading, whichever of its two markets clears first.
+#[test]
+fn with_no_claim_the_route_goes_on_in_either_market_order() {
+    for far_last in [false, true] {
+        let mut test = list().into_iter().find(|t| t.name == "rival-land-cuts-a-route").unwrap();
+        test.orders.clear();
+        let (mut w, _) = Run::new(&test).unwrap();
+        let id = w.clans.values().find(|c| c.trading.is_some()).unwrap().id;
+        let route = |w: &World| w.clans[&id].trading.clone().expect("a route");
+        if far_last {
+            let (was, now) = (route(&w).market, w.next_id);
+            w.next_id += 1;
+            let mut m = w.markets.remove(&was).unwrap();
+            m.id = now;
+            w.markets.insert(now, m);
+            w.clans.get_mut(&id).unwrap().trading.as_mut().unwrap().market = now;
+        }
+        assert_eq!(route(&w).market > route(&w).home, far_last);
+        let mut bought = 0.0;
+        for _ in 0..2 {
+            w.act(Action::EndTurn).unwrap();
+            let t = route(&w);
+            assert!(t.days > 0.0 && weight(&t.offer) > 0.0, "far last {far_last}: {t:?}");
+            bought += (t.back[GRAIN] - t.offer[GRAIN]).max(0.0);
+        }
+        assert!(bought > 0.01, "far last {far_last}: {bought}");
+    }
 }

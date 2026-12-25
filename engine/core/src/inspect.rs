@@ -87,7 +87,15 @@ fn subject(w: &World, id: u32) -> Option<Value> {
 fn clan_extra(w: &World, c: &crate::clans::Clan) -> Value {
     let land = civs::tile_civ(w, c.actor.home);
     let fresh = c.freed.is_some_and(|f| f.turn + 1 == w.turn);
+    let worked: serde_json::Map<String, Value> = c
+        .worked
+        .iter()
+        .enumerate()
+        .map(|(j, &d)| (format!("{:?}", crate::jobs::ALL[j]).to_lowercase(), d.into()))
+        .collect();
     json!({
+        "worked": worked,
+        "trader": crate::trading::trader(c),
         "civ": c.civ,
         "landCiv": land,
         "landMatches": land == c.civ,

@@ -58,6 +58,7 @@ pub mod stage_test;
 pub mod stats;
 pub mod threat;
 pub mod towns;
+pub mod trading;
 pub mod units;
 pub mod world;
 

@@ -13,6 +13,7 @@ use crate::gifts;
 use crate::ledger;
 use crate::market::{add, clear, wares, weight, Basket, Clearing, Params};
 use crate::settle as settlements;
+use crate::trading;
 use crate::world::World;
 
 use std::collections::BTreeMap;
@@ -129,9 +130,12 @@ pub fn members(w: &World, visits: &BTreeMap<u32, Visit>) -> BTreeMap<u32, Member
     out
 }
 
-/// The `trade` step, after harvest: each market clears what its owners brought. No clan visits a second market.
+/// The `trade` step, after harvest: each market clears what its owners brought, with the clans whose trading job
+/// takes them there (`trading::visits`), and each trader reads what its trip brought (`trading::record`).
 pub fn trade(w: &mut World) {
-    trade_with(w, &BTreeMap::new());
+    let visits = trading::visits(w);
+    let trips = trade_with(w, &visits);
+    trading::record(w, &trips);
 }
 
 /// Each market clears, in id order, with the clans whose festival it is and those that visit it (`visits`, by
@@ -256,6 +260,11 @@ fn clear_at(
             let moved: f64 = c.after[i].iter().zip(&rows[i].brought).map(|(a, b)| (a - b).abs()).sum();
             w.traded.insert(*id, 0.5 * moved / w.clans[id].people);
         }
+    }
+    if w.config.trade && w.config.exchange {
+        let brought: Vec<Basket> = rows.iter().map(|r| r.brought).collect();
+        let worths: Vec<Basket> = rows.iter().map(|r| r.worth).collect();
+        (m.supply, m.want) = trading::market_figures(&brought, &worths);
     }
     let volume: f64 = c.volume.iter().sum();
     m.volume = volume;

@@ -6,3 +6,7 @@
 - `Config` is built field by field in `cli/src/retro.rs`; `Market` in `markets::raise` and `stage::open_market`.
 - `sketch-gap.rs` prints each market's ware prices and its neighbours' distances on main: it needs no diff.
 - Main's `bench` reads 19.8 ms a turn here; `probe.md` has the sketch's.
+
+## build-2 → builders
+- Readings and what the page reads are in `job.md`. Churn and hunger are the glaze's first questions.
+- `engine/AGENTS.md` has 34 bytes spare.

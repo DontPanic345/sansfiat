@@ -61,7 +61,7 @@ fn reaps(w: &World, id: u32, split: Split) -> Reaped {
 }
 
 fn herding(share: f64, head: f64) -> Split {
-    Split { fields: 0.0, herds: share, head: Head::Stock(head) }
+    Split { fields: 0.0, herds: share, head: Head::Stock(head), trade: 0.0 }
 }
 
 #[test]
