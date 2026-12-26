@@ -69,3 +69,9 @@ Reach no longer gives a claim as an allegiance order. The pure claim_to function
 
 - AC7 — Met. Two catalogue cases, both shown and held at their final turns, stable positive residents, two living rival camps on one home, sole camp contrast and separate scout/zone/claim-only homes. The perturbation fails at turn 1.
 - D7 — Met for the view. The real front reads Red, unaligned (Blue release) and unaligned (expired) at 256–258, save/reload agrees, text roster and reason reads cover rival and remote clan IDs, and the mixed-home stage checks the successful capture and gap. The real army cannot finish the second end because it surrenders; the fed stage fork demonstrates that end and clears the hint. No change to the build-1 AC2 field verdict.
+
+## Checks
+
+The focused outlook (5), stage catalogue (2) and CLI play (9) tests pass. The page replay script passes, including the perturbation, clean-hold fork, field save/load/expiry and the immediate Standing orders. The final stage-list and verdict pins pass in Node and the browser.
+
+The single foreground `timeout 600 engine/check.sh` invocation passed formatting, clippy (warnings denied), the complete Rust test suite, wasm build and all 1,755 cross-build digests. It exited 1 at the obsolete Node assertion expecting “None” for the neutral Civ row. Updated that pin, then the old Gift tooltip assertion that named the led civ even in a rival panel. On the final tree, `node www/check.mjs`, `node www/check-map.mjs`, `node www/assets/draw-atlas.mjs --check` and `node www/play/all.mjs` all exit zero. Every one of the 32 browser scripts passes, including Tests, civ, clan map, selection, feed, inspect, save and end. All component checks pass; the full invocation did not exit zero. No judge sweep ran.
