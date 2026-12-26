@@ -1,0 +1,30 @@
+easel=false turn=252 #222 owner=Some(410) people=6.348652311253046 freed=None
+  416 civ=411 tile=755 dest=Some(505) people=1 pack=4 notes=Some([])
+  418 civ=410 tile=593 dest=None people=2 pack=5.880769230769232 notes=Some(["raised 1 more warriors: 2 in its army", "occupies (6, 2) for 5.3 people (1 end(s))", "marching to (6, 2), 4 steps away", "arrived at (6, 2)", "its line is cut: it can't carry a turn's food for its warriors", "its line brings food from its capital, 17.3 days: the least labour of the stores that hold a turn of its food"])
+  419 civ=412 tile=90 dest=None people=2 pack=5.65 notes=Some(["raised 1 more warriors: 2 in its army", "occupies (-12, 12) for 4.9 people (1 end(s))", "marching to (-12, 12), 4 steps away", "arrived at (-12, 12)", "its line is cut: it can't carry a turn's food for its warriors"])
+easel=false turn=253 #222 owner=Some(410) people=6.348652311253046 freed=None
+  416 civ=411 tile=669 dest=Some(505) people=1 pack=2.6 notes=Some(["marching to (3, 1), 10 steps away"])
+  418 civ=410 tile=505 dest=None people=2 pack=3.721263736263737 notes=Some(["defends (3, 1) with 6.3 people before a rival arrives", "marching to (3, 1), 4 steps away", "arrived at (3, 1)"])
+  419 civ=412 tile=67 dest=None people=2 pack=3.6144117647058827 notes=Some(["occupies (-13, 10) for 4.3 people (1 end(s))", "marching to (-13, 10), 3 steps away", "arrived at (-13, 10)", "its line brings food from its capital, 11.3 days: the least labour of the stores that hold a turn of its food"])
+easel=false turn=254 #222 owner=Some(410) people=6.348652311253046 freed=None
+  416 civ=411 tile=564 dest=Some(505) people=1 pack=1.34 notes=Some(["its line is cut: it can't carry a turn's food for its warriors"])
+  418 civ=410 tile=505 dest=None people=3 pack=9.349137362637364 notes=Some(["raised 1 more warriors: 3 in its army", "defends (3, 1) with 6.3 people before a rival arrives"])
+  419 civ=412 tile=48 dest=None people=3 pack=7.400029411764708 notes=Some(["raised 1 more warriors: 3 in its army", "0.0 of its 1 new warriors took obsidian blades from the store", "occupies (-14, 11) for 4.0 people (1 end(s))", "marching to (-14, 11), 1 steps away", "arrived at (-14, 11)"])
+easel=false turn=255 #222 owner=Some(410) people=6.348652311253046 freed=None
+  416 civ=411 tile=535 dest=None people=0.040000000000000036 pack=1.1660000000000001 notes=Some(["arrived at (3, 1)", "fought Red's army at (3, 1): strength 1.0 against 4.8; lost 0.96, killed 0.20; retreats to (4, 1)"])
+  418 civ=410 tile=505 dest=None people=3.8 pack=15.114223626373628 notes=Some(["raised 1 more warriors: 4 in its army", "defends (3, 1) with 6.3 people before a rival arrives", "fought Blue's army at (3, 1): strength 4.8 against 1.0, entrenched ×1.2; lost 0.20, killed 0.96; holds it"])
+  419 civ=412 tile=91 dest=None people=4 pack=7.353574857685012 notes=Some(["raised 1 more warriors: 4 in its army", "0.0 of its 1 new warriors took obsidian blades from the store", "occupies (-12, 13) for 13.1 people (1 end(s))", "marching to (-12, 13), 4 steps away", "arrived at (-12, 13)", "its line is cut: it can't carry a turn's food for its warriors"])
+easel=true turn=252 #222 owner=Some(410) people=6.348652311253046 freed=None
+  416 civ=411 tile=755 dest=Some(505) people=1 pack=4 notes=Some([])
+  418 civ=410 tile=593 dest=None people=2 pack=5.880769230769232 notes=Some(["raised 1 more warriors: 2 in its army", "occupies (6, 2) for 5.3 people (1 end(s))", "marching to (6, 2), 4 steps away", "arrived at (6, 2)", "its line is cut: it can't carry a turn's food for its warriors", "its line brings food from its capital, 17.3 days: the least labour of the stores that hold a turn of its food"])
+  419 civ=412 tile=90 dest=None people=2 pack=5.65 notes=Some(["raised 1 more warriors: 2 in its army", "occupies (-12, 12) for 4.9 people (1 end(s))", "marching to (-12, 12), 4 steps away", "arrived at (-12, 12)", "its line is cut: it can't carry a turn's food for its warriors"])
+easel=true turn=253 #222 owner=Some(410) people=6.348652311253046 freed=None
+  416 civ=411 tile=669 dest=Some(505) people=1 pack=2.6 notes=Some(["marching to (3, 1), 10 steps away"])
+  418 civ=410 tile=692 dest=Some(755) people=2 pack=3.292692307692309 notes=Some(["marches on Blue's capital at (13, -4): it outweighs it", "marching to (13, -4), 7 steps away"])
+  419 civ=412 tile=67 dest=None people=2 pack=3.6144117647058827 notes=Some(["occupies (-13, 10) for 4.3 people (1 end(s))", "marching to (-13, 10), 3 steps away", "arrived at (-13, 10)", "its line brings food from its capital, 11.3 days: the least labour of the stores that hold a turn of its food"])
+easel=true turn=254 #222 owner=Some(410) people=7.348652311253046 freed=None
+  418 civ=410 tile=755 dest=None people=2 pack=8 notes=Some(["arrived at (13, -4)"])
+  419 civ=412 tile=48 dest=None people=3 pack=7.400029411764707 notes=Some(["raised 1 more warriors: 3 in its army", "0.0 of its 1 new warriors took obsidian blades from the store", "occupies (-14, 11) for 4.0 people (1 end(s))", "marching to (-14, 11), 1 steps away", "arrived at (-14, 11)"])
+easel=true turn=255 #222 owner=Some(410) people=7.348652311253046 freed=None
+  418 civ=410 tile=669 dest=Some(44) people=2 pack=5.200000000000001 notes=Some(["marches on Gold's capital at (-14, 7): it outweighs it", "marching to (-14, 7), 31 steps away"])
+  419 civ=412 tile=91 dest=None people=4 pack=7.349169620978531 notes=Some(["raised 1 more warriors: 4 in its army", "0.0 of its 1 new warriors took obsidian blades from the store", "occupies (-12, 13) for 12.2 people (1 end(s))", "marching to (-12, 13), 4 steps away", "arrived at (-12, 13)", "its capital paid it 0.01 obsidian to buy food at the festival at (-12, 13)", "its line is cut: it can't carry a turn's food for its warriors"])

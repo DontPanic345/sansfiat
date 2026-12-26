@@ -1,0 +1,14 @@
+eligible turn=281 civ=453 tile=98 walk=2 ends=2 own=0 neutral=5.367411316945373 rival=0 supplied=false pack=4.999999999999998 defend=false score=2.6837056584726864
+eligible turn=281 civ=453 tile=99 walk=2 ends=2 own=0 neutral=4.434948461074144 rival=0 supplied=false pack=4.999999999999998 defend=false score=2.217474230537072
+eligible turn=281 civ=453 tile=121 walk=2 ends=2 own=0 neutral=4.5088078594802266 rival=0 supplied=false pack=4.999999999999998 defend=false score=2.2544039297401133
+eligible turn=281 civ=453 tile=123 walk=2 ends=2 own=0 neutral=3.701931298769389 rival=0 supplied=false pack=4.999999999999998 defend=false score=1.8509656493846944
+eligible turn=281 civ=453 tile=146 walk=2 ends=2 own=0 neutral=4.526373934931705 rival=0 supplied=false pack=4.999999999999998 defend=false score=2.2631869674658525
+eligible turn=281 civ=453 tile=170 walk=2 ends=2 own=0 neutral=4.600376354562517 rival=0 supplied=false pack=4.999999999999998 defend=false score=2.3001881772812585
+eligible turn=281 civ=453 tile=195 walk=2 ends=2 own=0 neutral=5.1832472589287635 rival=0 supplied=false pack=4.999999999999998 defend=false score=2.5916236294643817
+eligible turn=281 civ=453 tile=222 walk=2 ends=2 own=0 neutral=6.204946858792601 rival=0 supplied=false pack=4.999999999999998 defend=false score=3.1024734293963006
+eligible turn=281 civ=453 tile=277 walk=2 ends=2 own=0 neutral=7.065545115128672 rival=0 supplied=false pack=4.999999999999998 defend=false score=3.532772557564336
+eligible turn=281 civ=453 tile=300 walk=2 ends=2 own=0 neutral=4.598855238920741 rival=0 supplied=false pack=4.999999999999998 defend=false score=2.2994276194603707
+eligible turn=281 civ=453 tile=307 walk=2 ends=2 own=0 neutral=7.155052411048885 rival=0 supplied=false pack=4.999999999999998 defend=false score=3.5775262055244426
+eligible turn=282 civ=453 tile=277 walk=1 ends=1 own=0 neutral=8.125376882397973 rival=0 supplied=false pack=4.249999999999999 defend=false score=8.125376882397973
+eligible turn=282 civ=453 tile=307 walk=1 ends=1 own=0 neutral=4.114155136353109 rival=0 supplied=false pack=4.249999999999999 defend=false score=4.114155136353109
+eligible turn=283 civ=453 tile=278 walk=1 ends=1 own=0 neutral=4.114155136353109 rival=0 supplied=false pack=3.199999999999999 defend=false score=4.114155136353109

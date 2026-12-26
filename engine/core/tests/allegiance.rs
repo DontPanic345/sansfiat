@@ -100,39 +100,42 @@ fn release_preserves_market_credit_and_fall_has_no_marker() {
 }
 
 #[test]
-fn the_release_turn_and_its_expiry_replay_on_the_small_six_front() {
-    use engine::units::UnitKind;
+fn the_release_turn_and_its_expiry_replay_on_the_small_two_front() {
+    use engine::script::Auto;
     use engine::{Action, Config, Order, Phase, World};
     let mut w =
-        World::new(Config { seed: 6, radius: engine::data::size_radius("small").unwrap(), ..Config::default() });
+        World::new(Config { seed: 2, radius: engine::data::size_radius("small").unwrap(), ..Config::default() });
     while w.phase != Phase::Choose {
         w.run(1);
     }
+    let gold = *w.civs.keys().nth(2).unwrap();
     let blue = *w.civs.keys().nth(1).unwrap();
-    w.act(Action::ChooseCiv { civ: Some(blue) }).unwrap();
-    let raise = |into| Order::Raise { n: 1, kind: UnitKind::Camp, fighter: Default::default(), into, at: None };
-    w.act(led_order(&w, raise(None))).unwrap();
-    let army = led_camp(&w);
-    for n in 0..4 {
-        w.act(led_order(&w, raise(Some(army)))).unwrap();
-        if n < 2 {
-            end_turn(&mut w);
-        }
-    }
-    let clan = 375;
-    for _ in 0..5 {
-        w.act(led_order(&w, Order::Move { unit: army, to: 499 })).unwrap();
+    w.act(Action::ChooseCiv { civ: Some(gold) }).unwrap();
+    for _ in 0..9 {
+        Auto::orders(&mut w);
         end_turn(&mut w);
     }
-    assert_eq!(w.turn, 257);
+    let army = led_camp(&w);
+    let clan = 482;
+    assert_eq!(w.clans[&clan].civ, Some(blue));
+    assert_eq!(w.clans[&clan].home, 134);
+    w.act(led_order(&w, Order::Move { unit: army, to: 134 })).unwrap();
+    end_turn(&mut w);
+    assert_eq!(w.turn, 291);
     assert_eq!(w.clans[&clan].civ, None);
-    assert_eq!(inspect(&w, Target::Id(clan)).unwrap()["freedBy"], blue);
+    assert_eq!(inspect(&w, Target::Id(clan)).unwrap()["freedBy"], gold);
     let saved = serde_json::to_string(&w.save()).unwrap();
     let mut replay = World::replay(&serde_json::from_str(&saved).unwrap()).unwrap();
     assert_eq!(stats::digest(&w), stats::digest(&replay));
-    assert_eq!(inspect(&replay, Target::Id(clan)).unwrap()["freedBy"], blue);
+    assert_eq!(inspect(&replay, Target::Id(clan)).unwrap()["freedBy"], gold);
+    let mut hold = replay.clone();
+    end_turn(&mut hold);
+    assert_eq!(hold.clans[&clan].civ, Some(gold));
+    assert!(inspect(&hold, Target::Id(clan)).unwrap()["freedBy"].is_null());
+    let capital = replay.civs[&gold].capital;
+    replay.act(led_order(&replay, Order::Move { unit: army, to: capital })).unwrap();
     end_turn(&mut replay);
-    assert_eq!(replay.turn, 258);
+    assert_eq!(replay.turn, 292);
     assert_eq!(replay.clans[&clan].civ, None);
     assert!(inspect(&replay, Target::Id(clan)).unwrap()["freedBy"].is_null());
     assert!(replay.clans[&clan].freed.is_none());

@@ -1,0 +1,13 @@
+283 ClanJoined Some(315) Some(454) None
+283 ClanJoined Some(338) Some(453) None
+284 ClanJoined Some(125) Some(455) None
+284 ClanJoined Some(468) Some(453) None
+285 ClanJoined Some(173) Some(454) None
+286 ClanJoined Some(449) Some(455) None
+286 ClanJoined Some(265) Some(453) None
+287 ClanJoined Some(477) Some(455) None
+287 ClanJoined Some(480) Some(454) None
+288 ClanJoined Some(476) Some(455) None
+289 ClanJoined Some(415) Some(454) None
+290 ClanJoined Some(231) Some(455) None
+290 ClanJoined Some(435) Some(453) None
