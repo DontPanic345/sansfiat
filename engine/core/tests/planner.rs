@@ -11,7 +11,7 @@ use engine::data::*;
 use engine::judge::rank_changes;
 use engine::script::Auto;
 use engine::units::{self, Decision};
-use engine::{claim, Action, Order, Route, World};
+use engine::{allegiance, claim, Action, Order, Route, World};
 
 /// Three civs, watched: every civ is the planner's.
 fn watched() -> (World, [u32; 3], [u32; 3]) {
@@ -325,4 +325,48 @@ fn a_place_changes_only_past_the_margin() {
     assert_eq!(rank_changes(&game[..3], 1), 1, "passed by more than {}", JUDGE.lead_margin);
     assert_eq!(rank_changes(&game, 1), 2, "and one change for the turn it passes both");
     assert_eq!(rank_changes(&game, 2), 1);
+}
+
+#[test]
+fn a_home_is_worth_all_its_residents_and_the_army_finishes_the_release() {
+    let (mut w, [red, blue, _], _) = led();
+    let near = at_big(-4, 0);
+    let target = at_big(-3, 0);
+    let neutral = put(&mut w, &[near], 5.0);
+    let free = put(&mut w, &[target], 4.0);
+    let rival = put(&mut w, &[target], 8.0);
+    w.clans.get_mut(&rival).unwrap().civ = Some(blue);
+    let army = stand(&mut w, red, at_big(-5, 0), 3.0);
+    Auto::orders(&mut w);
+    assert_eq!(w.units[&army].dest(), Some(target));
+    put_camp(&mut w, red, target);
+    w.units.get_mut(&army).unwrap().camp_mut().unwrap().dest = None;
+    allegiance::step(&mut w);
+    w.turn += 1;
+    assert_eq!(w.clans[&free].civ, Some(red));
+    assert_eq!(w.clans[&rival].civ, None);
+    Auto::orders(&mut w);
+    assert_eq!(w.units[&army].dest(), None);
+    allegiance::step(&mut w);
+    assert_eq!(w.clans[&rival].civ, Some(red));
+    let home = at_big(-3, 1);
+    w.clans.get_mut(&neutral).unwrap().home = home;
+    Auto::orders(&mut w);
+    assert_eq!(w.units[&army].dest(), Some(home));
+}
+
+#[test]
+fn a_rival_approach_takes_priority_over_a_neutral_home() {
+    let (mut w, [red, blue, _], _) = led();
+    let defending = at_big(-3, 0);
+    let own = put(&mut w, &[defending], 6.0);
+    w.clans.get_mut(&own).unwrap().civ = Some(red);
+    put(&mut w, &[at_big(-4, 1)], 12.0);
+    let army = stand(&mut w, red, at_big(-5, 0), 4.0);
+    let foe = put_camp(&mut w, blue, at_big(-1, 0));
+    w.units.get_mut(&foe).unwrap().camp_mut().unwrap().dest = Some(defending);
+    // The defender can arrive on the same end, with enough people to fight.
+    Auto::orders(&mut w);
+    assert_eq!(w.units[&army].dest(), Some(defending));
+    assert!(w.log.iter().any(|a| matches!(a, engine::Action::Order { order: Order::Move { unit, to }, .. } if *unit == army && *to == defending)));
 }
