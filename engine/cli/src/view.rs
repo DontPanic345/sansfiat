@@ -80,17 +80,16 @@ pub(crate) fn text(w: &World, since: usize) -> String {
                 Why::Limit => "the highest Standing at the turn limit".to_string(),
                 Why::Fell { by } => format!("the highest Standing once your capital fell to {}", w.civs[&by].name),
             };
-            format!("turn {}, the game is over: {winner} won, {why}, turn +{}, leading civ {me}\n", w.turn, o.turn)
+            format!("turn {}, the game is over: {winner} won, {why}, turn +{}, leading civ {me}, Standing as share of the people:\n", w.turn, o.turn)
         }
         _ => format!(
-            "turn {}, {} of {} turns since the pick at {pick}, phase main, leading civ {me}\n",
+            "turn {}, {} of {} turns since the pick at {pick}, phase main, leading civ {me}, Standing as share of the people:\n",
             w.turn,
             w.turn.saturating_sub(pick),
             over::limit(w)
         ),
     };
 
-    out += "standing, share of the people:\n";
     for (rank, (id, share)) in ranked(w).into_iter().enumerate() {
         let lead = match (rank, id == me) {
             (0, true) => " leader, you",
@@ -174,7 +173,6 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     }
 
     out += &town_lines(w, me);
-    out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}, or at once when your claim covers their home; a gift reaches only those that trade there):\n", LEANING.join);
     let reach = w.markets.get(&c.market).map(|m| markets::in_reach(w, m.tile).0).unwrap_or_default();
     let mut loose: Vec<(f64, u32)> = reach
         .iter()
@@ -185,6 +183,12 @@ pub(crate) fn text(w: &World, since: usize) -> String {
         })
         .collect();
     loose.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+    out += &format!(
+        "unaligned clans in reach of your market: {} (listing {}), leaning to each civ (join at {:.1}; a gift reaches only those that trade there):\n",
+        loose.len(),
+        loose.len().min(REACH_NAMED),
+        LEANING.join,
+    );
     if loose.is_empty() {
         out += "  none\n";
     }
@@ -204,9 +208,6 @@ pub(crate) fn text(w: &World, since: usize) -> String {
             fields_text(w, k),
             legs.join(", ")
         );
-    }
-    if loose.len() > REACH_NAMED {
-        out += &format!("  and {} more\n", loose.len() - REACH_NAMED);
     }
 
     let capitals: Vec<String> = w.civs.values().map(|c| format!("civ {} {}", c.id, tile(w, c.capital))).collect();
