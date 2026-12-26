@@ -108,7 +108,7 @@ pub fn can_raise(w: &World, civ: u32, n: u32, store: usize) -> Result<Vec<u32>, 
 /// The clan a disbanded warrior goes to: the civ's own, else its biggest.
 fn home_clan(w: &World, civ: u32) -> Option<u32> {
     let own = w.civs.get(&civ)?.clan;
-    if w.clans.contains_key(&own) {
+    if w.clans.get(&own).is_some_and(|c| c.civ == Some(civ)) {
         return Some(own);
     }
     w.clans

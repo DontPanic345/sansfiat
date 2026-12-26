@@ -37,7 +37,7 @@ export function build(sim, layout, rules) {
 
   const ranked = [...civs].sort((a, b) => b.standing - a.standing || a.id - b.id);
   const standing = new Map(
-    ranked.map((c, k) => [c.id, { total: c.standing, clans: c.standing_clans, land: c.standing_land, rank: k + 1 }]),
+    ranked.map((c, k) => [c.id, { total: c.standing, rank: k + 1 }]),
   );
   const leader = ranked.length && ranked[0].standing > 0 ? ranked[0].id : null;
 

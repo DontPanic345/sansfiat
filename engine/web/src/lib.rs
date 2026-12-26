@@ -126,7 +126,7 @@ impl Sim {
     /// its settled clans, which farm, or in its units (camps and scouts), and its settled clans
     /// (`settling::living`)); for the led civ also reach_line and capital_line
     /// (`outlook::reach_line`, `outlook::capital_line`)}}`. Each
-    /// clan in `clans` carries `leaning` (civ id to leaning; empty for a clan with a civ), `routes`
+    /// clan in `clans` carries `leaning` (civ id to leaning), `freedBy` (freeing army civ on its release turn, else null), `routes`
     /// (its festival route: `[{to, path, cost}]`, the path from home, so its walk is home then the path),
     /// `levied` (the food it paid in levy this turn, null when it paid none), `land` (the civ whose land
     /// its home is on, or null), `fields` (its share of its days on fields) and `plots` (`[[tile, days, grain]]`, its field tiles
@@ -168,12 +168,11 @@ impl Sim {
             .filter(|(_, t)| t.wear.iter().any(|&x| x > 0.0))
             .map(|(i, t)| (i, t.wear, t.unworn))
             .collect();
-        let parts = stats::standing_parts(w);
+        let standing_now = stats::standing(w);
         let civ_rows: BTreeMap<u32, serde_json::Value> = w
             .civs
             .values()
             .map(|c| {
-                let part = parts.get(&c.id).copied().unwrap_or_default();
                 let mine = w.clans.values().filter(|k| k.civ == Some(c.id));
                 let l = engine::settling::living(w, c.id);
                 let row = serde_json::json!({
@@ -200,9 +199,7 @@ impl Sim {
                     "given": c.given,
                     "joined": c.joined,
                     "gifted": c.gifted,
-                    "standing": part.clans + part.land,
-                    "standing_clans": part.clans,
-                    "standing_land": part.land,
+                    "standing": standing_now[&c.id],
                     "pressed": c.pressed,
                     "besieged": c.besieged,
                     "fallen": c.fallen,
@@ -309,6 +306,7 @@ impl Sim {
                 row["plots"] = serde_json::to_value(fields::plots(w, k)).unwrap();
                 row["levied"] = w.levied.get(&k.id).copied().into();
                 row["land"] = engine::claim::tile_civ(w, k.home).into();
+                row["freedBy"] = k.freed.map(|f| f.by).into();
                 (k.id, row)
             })
             .collect();

@@ -45,8 +45,10 @@ pub struct Clan {
     pub walkers: f64,
     /// The civ it belongs to, once founding has made civs; its daughters belong too.
     pub civ: Option<u32>,
-    /// How far an unaligned clan leans towards each civ (civ id to leaning); empty once it
-    /// belongs to one.
+    /// A release by an army on the last completed turn.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub freed: Option<crate::allegiance::Freed>,
+    /// How far a clan leans towards each civ (civ id to leaning).
     #[serde(default)]
     pub leaning: BTreeMap<u32, f64>,
     /// The part of each leaning that gifts bought (`leaning::give`); it fades with the leaning.
@@ -156,6 +158,7 @@ pub fn new_clan(id: u32, home: usize, people: f64) -> Clan {
         walk: 0.0,
         walkers: 0.0,
         civ: None,
+        freed: None,
         leaning: BTreeMap::new(),
         gifts: BTreeMap::new(),
         market_turns: 0,
