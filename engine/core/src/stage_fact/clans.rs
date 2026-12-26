@@ -22,7 +22,7 @@ impl Reader<'_> {
                             k.home == home
                                 && k.people > 0.0
                                 && k.civ == owner
-                                && freed.is_none_or(|by| k.freed.is_some_and(|f| f.by == by && f.turn == w.turn))
+                                && freed.is_none_or(|by| k.freed_by(w.turn) == Some(by))
                         })
                         .count() as f64,
                 )?

@@ -490,7 +490,7 @@ function giftRow(c) {
   const n = c.gift_reach;
   const reach = n === 0 ? 'reaches no clan' : `reaches ${n} clan${n === 1 ? '' : 's'}`;
   let tip = 'Food a turn given to clans not its own at its market, which draws them to lean to the civ. ';
-  if (n === 0) tip += 'It reaches no clan: no clan at your market is not already yours, and a gift reaches only clans that trade there.';
+  if (n === 0) tip += 'It reaches no clan: all clans trading at this market already belong to this civ.';
   else if (left > 0.005) tip += `It left ${f1(left)} unspent: the store held less than keep plus gift.`;
   else tip += 'The whole gift was given.';
   return { label: 'Gift', value: `${f1(c.gift)} a turn · ${reach} · gave ${f1(c.given)} · left ${f1(left)}`, tip };

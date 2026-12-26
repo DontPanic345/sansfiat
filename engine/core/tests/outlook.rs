@@ -31,6 +31,11 @@ fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home() {
     assert_eq!(to.tiles.last(), Some(&home), "the path ends on the home");
     let line = outlook::reach_line(&w, red);
     assert!(!line.contains("claim 2 tiles"), "{line}");
+    assert!(line.contains("can reach clan 9000"), "{line}");
+    let army = camp_id(&w, red);
+    w.units.get_mut(&army).unwrap().actor.home = home;
+    w.clans.get_mut(&id).unwrap().freed = Some(engine::allegiance::Freed { by: red, turn: w.turn });
+    assert!(outlook::reach_line(&w, red).contains("hold there alone another turn"), "{}", outlook::reach_line(&w, red));
     // The named claim is legal and extends the border.
     let mut tiles = w.civs[&red].claim.clone();
     tiles.extend(&to.tiles);

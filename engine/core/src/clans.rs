@@ -88,6 +88,13 @@ pub struct Clan {
     pub crowded: f64,
 }
 
+impl Clan {
+    /// The army civ that freed this unaligned clan on the current completed turn.
+    pub fn freed_by(&self, turn: u32) -> Option<u32> {
+        self.freed.filter(|f| f.turn == turn).map(|f| f.by)
+    }
+}
+
 impl Deref for Clan {
     type Target = Actor;
     fn deref(&self) -> &Actor {

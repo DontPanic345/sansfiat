@@ -49,7 +49,7 @@ window.game = {
   model: () => play.state().model,
   layout: () => play.state().layout,
   get map() {
-    return play.map();
+    return app.screen === "tests" ? tests.map() : play.map();
   },
   get feed() {
     return play.feedList();
@@ -63,11 +63,11 @@ window.game = {
   border: (civ) => play.map().border(civ),
   notes: (id) => play.state().sim.notes(id),
   /** One thing as JSON, as `sansfiat inspect` prints it: `#ID`, `Q,R`, a tile index, `{id}` or `{tile}` (inspect.js). */
-  inspect: (target) => look.inspect(play.state().sim, target),
+  inspect: (target) => look.inspect(app.screen === "tests" ? tests.world() : play.state().sim, target),
   /** Every unit, clan, civ, market or settlement (`kind`, plural): `[{id, at, ...}]`. */
   list: (kind) => look.list(play.state().sim, kind),
   /** Where a target stands on the screen: its tile, the client point of its centre and whether it is on the map now. */
-  where: (target) => look.where(play.state().sim, play.map(), target),
+  where: (target) => look.where(app.screen === "tests" ? tests.world() : play.state().sim, game.map, target),
   /** What can be pressed now: each one's unique selector, role, name, state and box; `filter` a string or a function. */
   ui: (filter) => look.ui(filter),
   terrain: () => app.data.TERRAIN,

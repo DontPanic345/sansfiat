@@ -98,16 +98,17 @@ pub(crate) fn clan_lines(w: &World, me: u32) -> String {
         out += &format!("  and {} more\n", loose.len() - REACH_NAMED);
     }
 
-    out += "clan roster (allegiance, IDs):\n";
+    out += "clan roster (allegiance, IDs):";
     for owner in std::iter::once(None).chain(w.civs.keys().copied().map(Some)) {
         let name = owner.map_or_else(|| "unaligned".to_string(), |id| w.civs[&id].name.clone());
         let ids = w.clans.values().filter(|k| k.civ == owner).map(|k| format!("#{}", k.id)).collect::<Vec<_>>();
-        out += &format!("  {name}: {}\n", ids.join(" "));
+        out += &format!(" [{name}: {}]", ids.join(" "));
     }
+    out += "\n";
     for k in w.clans.values() {
-        if let Some(f) = k.freed.filter(|f| f.turn == w.turn) {
-            let name = &w.civs[&f.by].name;
-            let next = if f.by == me { "yours".to_string() } else { format!("{name}'s") };
+        if let Some(by) = k.freed_by(w.turn) {
+            let name = &w.civs[&by].name;
+            let next = if by == me { "yours".to_string() } else { format!("{name}'s") };
             out += &format!("  clan #{} unaligned at {}: freed by {name}'s army. If that civ's army stays alone on its home another turn, it becomes {next}.\n", k.id, tile(w,k.home));
         }
     }

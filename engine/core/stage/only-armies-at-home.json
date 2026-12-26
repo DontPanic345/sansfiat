@@ -28,7 +28,7 @@
     ". . . . . . . . . . . . . .",
     ". . . A p z h s C . B . . . .",
     ". . . . . . . . . . . . . .",
-    ". . . . . . . . . . . . .",
+    ". . . . q . . . . . . . .",
     ". . . . . . . . . . . .",
     ". . . . . . . . . . .",
     ". . . . . . . . . .",
@@ -36,455 +36,79 @@
     ". . . . . . . ."
   ],
   "civs": [
-    {
-      "mark": "A"
-    },
-    {
-      "mark": "B"
-    },
-    {
-      "mark": "C"
-    }
+    {"mark": "A"},
+    {"mark": "B"},
+    {"mark": "C"}
   ],
   "people": 10,
   "lead": 0,
   "food": [
-    {
-      "at": {
-        "mark": "A"
-      },
-      "good": 0,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "A"
-      },
-      "good": 1,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "A"
-      },
-      "good": 2,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "A"
-      },
-      "good": 3,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "A"
-      },
-      "good": 4,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "B"
-      },
-      "good": 0,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "B"
-      },
-      "good": 1,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "B"
-      },
-      "good": 2,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "B"
-      },
-      "good": 3,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "B"
-      },
-      "good": 4,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "p"
-      },
-      "good": 0,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "p"
-      },
-      "good": 1,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "p"
-      },
-      "good": 2,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "p"
-      },
-      "good": 3,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "p"
-      },
-      "good": 4,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "z"
-      },
-      "good": 0,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "z"
-      },
-      "good": 1,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "z"
-      },
-      "good": 2,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "z"
-      },
-      "good": 3,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "z"
-      },
-      "good": 4,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "h"
-      },
-      "good": 0,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "h"
-      },
-      "good": 1,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "h"
-      },
-      "good": 2,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "h"
-      },
-      "good": 3,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "h"
-      },
-      "good": 4,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "s"
-      },
-      "good": 0,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "s"
-      },
-      "good": 1,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "s"
-      },
-      "good": 2,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "s"
-      },
-      "good": 3,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "s"
-      },
-      "good": 4,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "C"
-      },
-      "good": 0,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "C"
-      },
-      "good": 1,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "C"
-      },
-      "good": 2,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "C"
-      },
-      "good": 3,
-      "amount": 100
-    },
-    {
-      "at": {
-        "mark": "C"
-      },
-      "good": 4,
-      "amount": 100
-    }
+    {"at": {"mark": "A"}, "good": 0, "amount": 100},
+    {"at": {"mark": "A"}, "good": 1, "amount": 100},
+    {"at": {"mark": "A"}, "good": 2, "amount": 100},
+    {"at": {"mark": "A"}, "good": 3, "amount": 100},
+    {"at": {"mark": "A"}, "good": 4, "amount": 100},
+    {"at": {"mark": "B"}, "good": 0, "amount": 100},
+    {"at": {"mark": "B"}, "good": 1, "amount": 100},
+    {"at": {"mark": "B"}, "good": 2, "amount": 100},
+    {"at": {"mark": "B"}, "good": 3, "amount": 100},
+    {"at": {"mark": "B"}, "good": 4, "amount": 100},
+    {"at": {"mark": "p"}, "good": 0, "amount": 100},
+    {"at": {"mark": "p"}, "good": 1, "amount": 100},
+    {"at": {"mark": "p"}, "good": 2, "amount": 100},
+    {"at": {"mark": "p"}, "good": 3, "amount": 100},
+    {"at": {"mark": "p"}, "good": 4, "amount": 100},
+    {"at": {"mark": "z"}, "good": 0, "amount": 100},
+    {"at": {"mark": "z"}, "good": 1, "amount": 100},
+    {"at": {"mark": "z"}, "good": 2, "amount": 100},
+    {"at": {"mark": "z"}, "good": 3, "amount": 100},
+    {"at": {"mark": "z"}, "good": 4, "amount": 100},
+    {"at": {"mark": "h"}, "good": 0, "amount": 100},
+    {"at": {"mark": "h"}, "good": 1, "amount": 100},
+    {"at": {"mark": "h"}, "good": 2, "amount": 100},
+    {"at": {"mark": "h"}, "good": 3, "amount": 100},
+    {"at": {"mark": "h"}, "good": 4, "amount": 100},
+    {"at": {"mark": "s"}, "good": 0, "amount": 100},
+    {"at": {"mark": "s"}, "good": 1, "amount": 100},
+    {"at": {"mark": "s"}, "good": 2, "amount": 100},
+    {"at": {"mark": "s"}, "good": 3, "amount": 100},
+    {"at": {"mark": "s"}, "good": 4, "amount": 100},
+    {"at": {"mark": "C"}, "good": 0, "amount": 100},
+    {"at": {"mark": "C"}, "good": 1, "amount": 100},
+    {"at": {"mark": "C"}, "good": 2, "amount": 100},
+    {"at": {"mark": "C"}, "good": 3, "amount": 100},
+    {"at": {"mark": "C"}, "good": 4, "amount": 100},
+    {"at": {"mark": "q"}, "good": 0, "amount": 100},
+    {"at": {"mark": "q"}, "good": 1, "amount": 100},
+    {"at": {"mark": "q"}, "good": 2, "amount": 100},
+    {"at": {"mark": "q"}, "good": 3, "amount": 100},
+    {"at": {"mark": "q"}, "good": 4, "amount": 100}
   ],
   "armies": [
-    {
-      "civ": 0,
-      "at": {
-        "mark": "h"
-      },
-      "people": 3,
-      "pack": 60
-    },
-    {
-      "civ": 1,
-      "at": {
-        "mark": "h"
-      },
-      "people": 3,
-      "pack": 60
-    },
-    {
-      "civ": 2,
-      "at": {
-        "mark": "s"
-      },
-      "people": 3,
-      "pack": 60
-    }
+    {"civ": 0, "at": {"mark": "h"}, "people": 3, "pack": 15},
+    {"civ": 1, "at": {"mark": "h"}, "people": 3, "pack": 15},
+    {"civ": 2, "at": {"mark": "s"}, "people": 3, "pack": 15}
   ],
   "clans": [
-    {
-      "home": {
-        "mark": "p"
-      },
-      "tiles": [
-        {
-          "mark": "p"
-        }
-      ],
-      "people": 3,
-      "civ": null
-    },
-    {
-      "home": {
-        "mark": "z"
-      },
-      "tiles": [
-        {
-          "mark": "z"
-        }
-      ],
-      "people": 3,
-      "civ": null
-    },
-    {
-      "home": {
-        "mark": "h"
-      },
-      "tiles": [
-        {
-          "mark": "h"
-        }
-      ],
-      "people": 3,
-      "civ": null
-    },
-    {
-      "home": {
-        "mark": "s"
-      },
-      "tiles": [
-        {
-          "mark": "s"
-        }
-      ],
-      "people": 3,
-      "civ": null
-    }
+    {"home": {"mark": "p"}, "tiles": [{"mark": "p"}], "people": 3, "civ": null},
+    {"home": {"mark": "z"}, "tiles": [{"mark": "z"}], "people": 3, "civ": null},
+    {"home": {"mark": "h"}, "tiles": [{"mark": "h"}], "people": 3, "civ": null},
+    {"home": {"mark": "s"}, "tiles": [{"mark": "s"}], "people": 3, "civ": null},
+    {"home": {"mark": "q"}, "tiles": [{"mark": "q"}], "people": 3, "civ": null}
   ],
   "stores": [
-    {
-      "civ": 0,
-      "food": 100,
-      "everyTurn": true
-    },
-    {
-      "civ": 1,
-      "food": 100,
-      "everyTurn": true
-    },
-    {
-      "civ": 2,
-      "food": 100,
-      "everyTurn": true
-    }
+    {"civ": 0, "food": 100, "everyTurn": true},
+    {"civ": 1, "food": 100, "everyTurn": true},
+    {"civ": 2, "food": 100, "everyTurn": true}
   ],
   "orders": [
-    {
-      "turn": 0,
-      "civ": 0,
-      "order": {
-        "type": "zone",
-        "unit": {
-          "camp": 0
-        },
-        "tiles": [
-          {
-            "mark": "h"
-          },
-          {
-            "mark": "z"
-          }
-        ]
-      }
-    }
+    {"turn": 0, "civ": 0, "order": {"type": "zone", "unit": {"camp": 0}, "tiles": [{"mark": "h"}, {"mark": "z"}]}}
   ],
   "turns": 1,
   "holds": [
-    {
-      "at": 1,
-      "fact": {
-        "all": [
-          {
-            "armyAt": {
-              "civ": 0,
-              "at": {
-                "mark": "h"
-              }
-            }
-          },
-          {
-            "armyAt": {
-              "civ": 1,
-              "at": {
-                "mark": "h"
-              }
-            }
-          },
-          {
-            "armyAt": {
-              "civ": 2,
-              "at": {
-                "mark": "s"
-              }
-            }
-          },
-          {
-            "residents": {
-              "at": {
-                "mark": "p"
-              },
-              "civ": null,
-              "eq": 1
-            }
-          },
-          {
-            "residents": {
-              "at": {
-                "mark": "z"
-              },
-              "civ": null,
-              "eq": 1
-            }
-          },
-          {
-            "residents": {
-              "at": {
-                "mark": "h"
-              },
-              "civ": null,
-              "eq": 1
-            }
-          },
-          {
-            "residents": {
-              "at": {
-                "mark": "s"
-              },
-              "civ": 2,
-              "eq": 1
-            }
-          }
-        ]
-      }
-    }
+    {"at": 1, "fact": {"all": [{"armyAt": {"civ": 0, "at": {"mark": "h"}}}, {"armyAt": {"civ": 1, "at": {"mark": "h"}}}, {"armyAt": {"civ": 2, "at": {"mark": "s"}}}, {"residents": {"at": {"mark": "p"}, "civ": null, "eq": 1}}, {"residents": {"at": {"mark": "z"}, "civ": null, "eq": 1}}, {"residents": {"at": {"mark": "h"}, "civ": null, "eq": 1}}, {"residents": {"at": {"mark": "s"}, "civ": 2, "eq": 1}}, {"landOf": {"at": {"mark": "p"}, "civ": 0}}, {"scoutAt": {"civ": 0, "at": {"mark": "q"}}}, {"heldBy": {"at": {"mark": "z"}, "civ": 0}}, {"residents": {"at": {"mark": "q"}, "civ": null, "eq": 1}}, {"landOf": {"at": {"mark": "q"}, "civ": null}}, {"standing": {"civ": 0, "eq": 0.2351500306184936}}]}}
   ],
   "scouts": [
-    {
-      "civ": 0,
-      "at": {
-        "mark": "p"
-      },
-      "pack": 20
-    }
+    {"civ": 0, "at": {"mark": "q"}, "pack": 20}
   ]
 }

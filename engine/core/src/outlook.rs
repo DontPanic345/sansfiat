@@ -2,8 +2,8 @@
 //! clan or a rival's land (the reach line), and who could take its capital (the capital line).
 //! Derived from the world each time it is read, never saved.
 //!
-//! In reach is any of (a) its gift reaches a clan (`civs::gift_reach`), (b) a claim joins the home of
-//! a clan not its own by a supplied army, and
+//! In reach is any of (a) its gift reaches a clan (`civs::gift_reach`), (b) a supplied army can
+//! march to the home of a clan outside the civ, and
 //! (c) a rival's tile lies inside the civ's ring (`units::ring`: an army's line feeds it there,
 //! whatever its size), so an army that ends its turn on it takes it.
 
@@ -16,7 +16,7 @@ use crate::land::{neighbours, steps};
 use crate::units::{self, UnitKind};
 use crate::world::World;
 
-/// The fewest new claim tiles that join a clan's home (b).
+/// The fewest new claim tiles that cover a clan's home (historical control).
 #[derive(Clone, Debug, PartialEq)]
 pub struct ClaimTo {
     /// The clan whose home the claim ends on, and that home.
@@ -82,18 +82,18 @@ fn clan_army(w: &World, civ: u32) -> Option<(u32, u32)> {
     let mut targets = Vec::new();
     for u in w.units.values().filter(|u| u.civ == civ && u.kind() == UnitKind::Camp && u.people > 0.0) {
         for k in w.clans.values().filter(|k| k.people > 0.0 && k.civ != Some(civ)) {
-            if ring.contains_key(&k.home)
+            if ring.get(&k.home).is_some_and(|&share| share < 1.0)
                 && !w
                     .units
                     .values()
                     .any(|o| o.civ != civ && o.kind() == UnitKind::Camp && o.people > 0.0 && o.home == k.home)
             {
-                targets.push((steps(w, u.home, k.home), k.id, u.id));
+                targets.push((steps(w, u.home, k.home), k.freed_by(w.turn) != Some(civ), k.id, u.id));
             }
         }
     }
     targets.sort_unstable();
-    targets.into_iter().find_map(|(_, id, army)| {
+    targets.into_iter().find_map(|(_, _, id, army)| {
         w.check_order(civ, &crate::Order::Move { unit: army, to: w.clans[&id].home }).ok()?;
         Some((id, army))
     })
@@ -111,7 +111,7 @@ fn claimable(w: &World, civ: u32, i: usize) -> bool {
         && !civs::alive(w).any(|o| o.id != civ && o.capital == i)
 }
 
-/// The fewest new claim tiles that join the home of a clan not `civ`'s (b): a walk out from its land
+/// The fewest new claim tiles that cover the home of a clan not `civ`'s: a walk out from its land
 /// over claimable tiles, each new tile one. Ties go to the bigger clan, then the lower tile. A path
 /// `claim::check` refuses is passed over for the next.
 pub fn claim_to(w: &World, civ: u32) -> Option<ClaimTo> {
@@ -228,10 +228,11 @@ pub fn reach_line(w: &World, civ: u32) -> String {
     if let Some((id, army)) = r.home {
         let k = &w.clans[&id];
         let u = &w.units[&army];
-        let order = if u.home == k.home {
-            "hold there alone another turn".to_string()
-        } else {
-            "march there and stay alone on its home".to_string()
+        let order = match (u.home == k.home, k.civ.is_none()) {
+            (true, true) => "hold there alone another turn to join it",
+            (true, false) => "hold there alone to free it, then hold another turn",
+            (false, true) => "march there and end a turn alone on its home",
+            (false, false) => "march there to free it, then hold alone another turn",
         };
         parts.push(format!("army {army} can reach clan {id} at {}: {order}", w.at(k.home)));
     }

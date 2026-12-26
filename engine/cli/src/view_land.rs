@@ -7,7 +7,7 @@ use engine::{settle, World};
 use crate::view::{tile, tiles};
 
 /// The led civ's land: its claim's size and tiles, what holds it, its posture, and what it does to
-/// the clans whose homes are on it.
+/// the borders around clan homes.
 pub(crate) fn claim_lines(w: &World, me: u32) -> String {
     let c = &w.civs[&me];
     let posture = [(c.pressed, "pressed"), (c.besieged, "besieged")]

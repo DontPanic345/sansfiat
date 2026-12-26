@@ -159,9 +159,9 @@ export const open = async (query = '', { size = 'laptop', path = 'index.html', r
   const tile = async (i) => {
     // A map still easing to a centre (after Lead, say) moves the tile under the pointer: wait for it.
     await until('!game.map.anim', 10_000);
-    const at = () => evaluate(`(() => { const r = document.getElementById('map').getBoundingClientRect(); const p = game.map.screenOf(${i});
+    const at = () => evaluate(`(() => { const r = game.map.canvas.getBoundingClientRect(); const p = game.map.screenOf(${i});
       const inside = p.x >= r.left && p.x < r.right && p.y >= r.top && p.y < r.bottom;
-      return { x: p.x, y: p.y, inside: inside && document.elementFromPoint(p.x, p.y)?.id === 'map' }; })()`);
+      return { x: p.x, y: p.y, inside: inside && document.elementFromPoint(p.x, p.y) === game.map.canvas }; })()`);
     let p = await at();
     if (!p.inside) {
       await evaluate('game.map.fit()');
