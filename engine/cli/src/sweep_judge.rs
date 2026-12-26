@@ -53,8 +53,7 @@ pub(crate) struct Armies {
 }
 
 /// One civ's gain from claiming alone on a map (`--solo`): its Standing at +200 when only it claims,
-/// less its Standing at +200 in the no-claims control. `clans` and `land` are the two parts of that
-/// gain: its clans' and units' people, and the unaligned people on its land.
+/// less its Standing at +200 in the no-claims control.
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct SoloGain {
     pub(crate) civ: u32,
@@ -88,7 +87,7 @@ pub(crate) struct MapJudged {
     /// The same map with `Config.exchange` off, and the run's trade read against it (`sweep_trade`).
     pub(crate) no_exchange: Scores,
     pub(crate) trade_vs_control: crate::sweep_trade::MapTrade,
-    /// Each civ led by the planner and led idle, to the game's end (`sweep_led`).
+    /// Each civ watched and led by the planner, idle and Reach, to each game's recorded end.
     pub(crate) led: Vec<LedGame>,
     /// Each civ's name, for the text (the ids are not the names' places in `CIVS`).
     #[serde(skip)]
@@ -220,7 +219,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         goods_vs_control,
         no_exchange,
         trade_vs_control,
-        led: map_led(base, &civs, draws),
+        led: map_led(base, &civs, draws, &w),
         size: name.to_string(),
         seed,
         pick: watch.pick(),
@@ -372,7 +371,7 @@ fn judged(maps: &[(String, i32, u32)], solo: bool, draws: u32) -> (Vec<MapJudged
 
 /// The retro maps judged and the report printed. With `floor`, the sweep runs that many more times,
 /// each null one extra roll further on, and the report carries each path's largest change.
-pub(crate) fn judge(json: bool, solo: bool, floor: Option<u32>) -> Result<(), String> {
+pub(crate) fn judge(json: bool, solo: bool, floor: Option<u32>, json_file: Option<&str>) -> Result<(), String> {
     let start = Instant::now();
     let maps = retro_maps()?;
     let (judged_maps, panics) = judged(&maps, solo, 0);
@@ -395,6 +394,10 @@ pub(crate) fn judge(json: bool, solo: bool, floor: Option<u32>) -> Result<(), St
         report.floor = Some(floors);
     }
     settle(&mut report);
+    if let Some(path) = json_file {
+        std::fs::write(path, serde_json::to_string_pretty(&report).expect("the report serialises"))
+            .map_err(|e| format!("{path}: {e}"))?;
+    }
     if json {
         println!("{}", serde_json::to_string_pretty(&report).expect("the report serialises"));
     } else {
