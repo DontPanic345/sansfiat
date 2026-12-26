@@ -136,3 +136,7 @@ Verified both reports cover small 2/3/6/9, medium 8/9, large 8. All seven picks 
 Clans freed on the easel: 23 (new event; base does not measure it). In the old rules Reach wins by expanding land and thereby allegiance; with the easel it ranks first in three led games out of 21, and its claim-and-guard orders cannot win a clan on a non-capital home by painting it. The planner is still the easel before the strategy build. The short traces show the opportunities it misses.
 
 **D8 met.** The page and independent replay agree at the checkpoint; all 21 rows have four separately measured Standing and place readings. Equal zeroes in fallen rows come from separate runs, including their different end horizons.
+
+## Engine checks
+
+`timeout 600 engine/check.sh` runs once on the changed engine. Formatting and clippy pass; all 516 Rust tests pass (7 ignored, 63 test binaries/doc-test groups; longest 34.83s). The wasm build, all 1,755 native/wasm digest comparisons, Node checks and atlas check pass. The invocation reaches `www/play/all.mjs` and exits 124 at the ten-minute limit during that suite, with no failing script reported. The interrupted component is then run directly on the same engine: `node www/play/all.mjs` exits zero, 32/32 scripts pass. The complete set of component checks passes; the single full invocation does not exit zero.
