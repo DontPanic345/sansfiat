@@ -59,7 +59,7 @@ export function init() {
     filters: $('filters'),
     alerts: $('alerts'),
     onClick: onFeed,
-    mine: (e) => v?.player != null && e.civ === v.player,
+    mine: (e) => v?.player != null && (e.civ === v.player || (e.kind === 'clanFreed' && e.other === v.player)),
     onUnread: bar.feedCount,
   });
   pick = new Pick({ lead: (civ) => chooseCiv(civ), show: showCiv, watch: () => chooseCiv(null) });

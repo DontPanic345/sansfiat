@@ -2,6 +2,8 @@
 //! reads the world through the engine's own queries (`units::cut_off`, `units::store_of`,
 //! `claim::tile_civ`, `w.contested`, `Civ.besieged`), never a copy of them.
 
+mod clans;
+
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
@@ -207,6 +209,20 @@ pub enum Fact {
     },
     Besieged {
         civ: usize,
+    },
+    /// Count living residents of an allegiance at a home; optionally require a current release.
+    Residents {
+        at: TileRef,
+        civ: Option<usize>,
+        #[serde(default)]
+        freed_by: Option<usize>,
+        #[serde(flatten)]
+        cmp: Cmp,
+    },
+    Standing {
+        civ: usize,
+        #[serde(flatten)]
+        cmp: Cmp,
     },
     /// The clan whose home is the tile is the civ's; with `civ` null, it is unaligned.
     ClanCiv {
@@ -460,15 +476,11 @@ impl Reader<'_> {
             }
             Fact::CapitalStands { civ } => w.civs.get(&self.civ(*civ)?).is_some_and(|c| !c.is_out()),
             Fact::Besieged { civ } => w.civs.get(&self.civ(*civ)?).is_some_and(|c| c.besieged),
-            Fact::ClanCiv { at, civ } => {
-                let civ = self.opt_civ(*civ)?;
-                self.clan(at, w)?.is_some_and(|k| k.civ == civ)
-            }
-            Fact::ClanPeople { at, cmp } => match self.clan(at, w)? {
-                Some(k) => cmp.holds(k.people)?,
-                None => false,
-            },
-            Fact::ClanHarvested { at } => self.clan(at, w)?.is_some_and(|k| total(&k.harvest) > 1e-9),
+            Fact::ClanCiv { .. }
+            | Fact::ClanPeople { .. }
+            | Fact::ClanHarvested { .. }
+            | Fact::Residents { .. }
+            | Fact::Standing { .. } => self.clan_eval(f, w)?,
             Fact::Events { kind, civ, other, at, clan, amount, this_turn, cmp } => {
                 let civ = self.opt_civ(*civ)?;
                 let other = self.opt_civ(*other)?;
@@ -569,10 +581,11 @@ impl Reader<'_> {
             }
             Fact::CapitalStands { civ } => format!("{}'s capital stands", self.civ_name(*civ, w)),
             Fact::Besieged { civ } => format!("{} is besieged", self.civ_name(*civ, w)),
-            Fact::ClanCiv { at: t, civ: Some(k) } => format!("the clan at {} is {}'s", at(t), self.civ_name(*k, w)),
-            Fact::ClanCiv { at: t, civ: None } => format!("the clan at {} is unaligned", at(t)),
-            Fact::ClanPeople { at: t, cmp } => format!("the clan at {} has {} people", at(t), cmp.words()),
-            Fact::ClanHarvested { at: t } => format!("the clan at {} harvested", at(t)),
+            Fact::ClanCiv { .. }
+            | Fact::ClanPeople { .. }
+            | Fact::ClanHarvested { .. }
+            | Fact::Residents { .. }
+            | Fact::Standing { .. } => self.clan_words(f, w),
             Fact::Events { kind, civ, other, at: t, clan, amount, this_turn, cmp } => {
                 let name = serde_json::to_value(kind).ok().and_then(|v| v.as_str().map(String::from));
                 let mut s = format!("{} {} events", cmp.words(), name.unwrap_or_default());

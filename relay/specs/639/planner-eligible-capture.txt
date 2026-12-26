@@ -1,0 +1,2 @@
+eligible turn=289 civ=455 tile=134 walk=1 ends=2 own=0 neutral=0 rival=4.6 supplied=true pack=3.9999999999999996 defend=false score=4.6
+eligible turn=290 civ=455 tile=134 walk=0 ends=1 own=0 neutral=7.201298872411122 rival=0 supplied=true pack=3.1357142857142852 defend=false score=7.201298872411122

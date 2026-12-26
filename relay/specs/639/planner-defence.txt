@@ -1,0 +1,38 @@
+turn 250 clans [(116, 714, Some(411), 3.959132755117112), (222, 505, None, 6.348652311253046), (324, 593, None, 4.602138741107057), (375, 499, Some(410), 6.037168786211578), (394, 669, None, 5.54913085042166)]
+ 416 411 755 None 1.00 food 5.00 Some([])
+turn 251 clans [(116, 714, Some(411), 3.905902088004467), (222, 505, Some(410), 6.348652311253046), (324, 593, None, 5.292459552273115), (375, 499, Some(410), 6.037168786211578), (394, 669, None, 5.54913085042166)]
+ 416 411 755 None 1.00 food 4.00 Some(["raised at (13, -4) with 1 warriors from its clans", "its line brings food from its capital, 0.0 days: the least labour of the stores that hold a turn of its food"])
+ 418 410 505 None 1.00 food 3.50 Some(["raised at (2, -1) with 1 warriors from its clans", "occupies (3, 1) for 6.3 people (1 end(s))", "marching to (3, 1), 3 steps away", "arrived at (3, 1)"])
+ 419 412 47 Some(67) 1.00 food 3.50 Some(["raised at (-14, 7) with 1 warriors from its clans", "0.2 of its 1 new warriors took obsidian blades from the store", "occupies (-13, 10) for 4.3 people (2 end(s))", "marching to (-13, 10), 5 steps away"])
+turn 252 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, Some(410), 6.348652311253046), (324, 593, Some(410), 5.292459552273115), (375, 499, Some(410), 6.037168786211578), (394, 669, Some(411), 5.54913085042166)]
+ 416 411 755 Some(505) 1.00 food 4.00 Some([])
+ 418 410 593 None 2.00 food 5.88 Some(["raised 1 more warriors: 2 in its army", "occupies (6, 2) for 5.3 people (1 end(s))", "marching to (6, 2), 4 steps away", "arrived at (6, 2)", "its line is cut: it can't carry a turn's food for its warriors", "its line brings food from its capital, 17.3 days: the least labour of the stores that hold a turn of its food"])
+ 419 412 90 None 2.00 food 5.65 Some(["raised 1 more warriors: 2 in its army", "occupies (-12, 12) for 4.9 people (1 end(s))", "marching to (-12, 12), 4 steps away", "arrived at (-12, 12)", "its line is cut: it can't carry a turn's food for its warriors"])
+turn 253 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, Some(410), 6.348652311253046), (324, 593, Some(410), 5.292459552273115), (375, 499, Some(410), 6.037168786211578), (394, 669, Some(411), 5.54913085042166)]
+ 416 411 669 Some(505) 1.00 food 2.60 Some(["marching to (3, 1), 10 steps away"])
+ 418 410 505 None 2.00 food 3.72 Some(["defends (3, 1) with 6.3 people before a rival arrives", "marching to (3, 1), 4 steps away", "arrived at (3, 1)"])
+ 419 412 67 None 2.00 food 3.61 Some(["occupies (-13, 10) for 4.3 people (1 end(s))", "marching to (-13, 10), 3 steps away", "arrived at (-13, 10)", "its line brings food from its capital, 11.3 days: the least labour of the stores that hold a turn of its food"])
+turn 254 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, Some(410), 6.348652311253046), (324, 593, Some(410), 5.292459552273115), (375, 499, Some(410), 6.037168786211578), (394, 669, Some(411), 5.54913085042166)]
+ 416 411 564 Some(505) 1.00 food 1.34 Some(["its line is cut: it can't carry a turn's food for its warriors"])
+ 418 410 505 None 3.00 food 9.35 Some(["raised 1 more warriors: 3 in its army", "defends (3, 1) with 6.3 people before a rival arrives"])
+ 419 412 48 None 3.00 food 7.40 Some(["raised 1 more warriors: 3 in its army", "0.0 of its 1 new warriors took obsidian blades from the store", "occupies (-14, 11) for 4.0 people (1 end(s))", "marching to (-14, 11), 1 steps away", "arrived at (-14, 11)"])
+turn 255 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, Some(410), 6.348652311253046), (324, 593, Some(410), 5.292459552273115), (375, 499, Some(410), 6.037168786211578), (394, 669, Some(411), 5.54913085042166)]
+ 416 411 535 None 0.04 food 1.17 Some(["arrived at (3, 1)", "fought Red's army at (3, 1): strength 1.0 against 4.8; lost 0.96, killed 0.20; retreats to (4, 1)"])
+ 418 410 505 None 3.80 food 15.11 Some(["raised 1 more warriors: 4 in its army", "defends (3, 1) with 6.3 people before a rival arrives", "fought Blue's army at (3, 1): strength 4.8 against 1.0, entrenched ×1.2; lost 0.20, killed 0.96; holds it"])
+ 419 412 91 None 4.00 food 7.35 Some(["raised 1 more warriors: 4 in its army", "0.0 of its 1 new warriors took obsidian blades from the store", "occupies (-12, 13) for 13.1 people (1 end(s))", "marching to (-12, 13), 4 steps away", "arrived at (-12, 13)", "its line is cut: it can't carry a turn's food for its warriors"])
+turn 256 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, Some(410), 6.348652311253046), (324, 593, Some(410), 4.637036594013066), (375, 499, Some(410), 6.037168786211578), (394, 669, Some(411), 5.54913085042166)]
+ 416 411 535 None 0.04 food 1.01 Some([])
+ 418 410 473 Some(408) 4.80 food 13.30 Some(["raised 1 more warriors: 5 in its army", "occupies (0, 0) for 5.4 people (2 end(s))", "marching to (0, 0), 4 steps away"])
+ 419 412 68 None 4.00 food 3.76 Some(["occupies (-13, 11) for 2.8 people (1 end(s))", "marching to (-13, 11), 3 steps away", "arrived at (-13, 11)"])
+turn 257 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, Some(410), 6.348652311253046), (324, 593, Some(410), 3.163838419228627), (375, 499, Some(410), 6.867909020151681), (394, 669, Some(411), 5.54913085042166)]
+ 416 411 535 None 0.04 food 0.87 Some([])
+ 418 410 408 None 5.80 food 14.63 Some(["raised 1 more warriors: 6 in its army", "occupies (0, 0) for 5.4 people (1 end(s))", "arrived at (0, 0)", "its line brings food from its capital, 7.3 days: the least labour of the stores that hold a turn of its food"])
+ 419 412 28 Some(44) 4.00 food 0.00 Some(["fills its pack at its capital before it sets out", "marching to (-14, 7), 6 steps away", "went hungry: its pack covered 85% of its need"])
+turn 258 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, Some(410), 6.348652311253046), (375, 499, Some(410), 6.867909020151681), (394, 669, Some(411), 5.54913085042166)]
+ 416 411 535 None 0.04 food 0.74 Some([])
+ 418 410 407 None 6.80 food 20.14 Some(["raised 1 more warriors: 7 in its army", "occupies (0, -1) for 9.7 people (1 end(s))", "marching to (0, -1), 1 steps away", "arrived at (0, -1)"])
+ 419 412 44 None 4.00 food 16.00 Some(["hungry: it marches home", "arrived at (-14, 7)", "forages at (-14, 7)", "its line brings food from its capital, 0.0 days: the least labour of the stores that hold a turn of its food"])
+turn 259 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, Some(410), 6.348652311253046), (375, 499, Some(410), 6.867909020151681), (394, 669, Some(411), 5.54913085042166), (439, 593, None, 4.358988880895158)]
+ 416 411 535 None 0.04 food 0.63 Some([])
+ 418 410 499 Some(527) 7.80 food 14.82 Some(["raised 1 more warriors: 8 in its army", "occupies (4, -7) for 7.4 people (2 end(s))", "marching to (4, -7), 6 steps away"])
+ 419 412 47 Some(472) 4.00 food 10.40 Some(["marches on Red's capital at (2, -1): it outweighs it", "marching to (2, -1), 22 steps away"])

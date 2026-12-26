@@ -1,0 +1,36 @@
+turn 250 clans [(116, 714, Some(411), 3.959132755117112), (222, 505, None, 6.348652311253046), (324, 593, None, 4.602138741107057), (375, 499, Some(410), 6.037168786211578), (394, 669, None, 5.54913085042166)]
+ 416 411 755 None 1.00 food 5.00 Some([])
+turn 251 clans [(116, 714, Some(411), 3.905902088004467), (222, 505, None, 6.348652311253046), (324, 593, None, 5.292459552273115), (375, 499, Some(410), 6.037168786211578), (394, 669, None, 5.54913085042166)]
+ 416 411 755 None 1.00 food 4.00 Some(["raised at (13, -4) with 1 warriors from its clans", "its line brings food from its capital, 0.0 days: the least labour of the stores that hold a turn of its food"])
+ 418 410 377 Some(44) 1.00 food 3.50 Some(["raised at (2, -1) with 1 warriors from its clans", "marches on Gold's capital at (-14, 7): it outweighs it", "marching to (-14, 7), 22 steps away"])
+ 419 412 28 None 1.00 food 4.00 Some(["raised at (-14, 7) with 1 warriors from its clans", "0.2 of its 1 new warriors took obsidian blades from the store", "posted at (-15, 10), on the way to its nearest rival or its farthest clan", "marching to (-15, 10), 3 steps away", "arrived at (-15, 10)", "its line brings food from its capital, 6.0 days: the least labour of the stores that hold a turn of its food"])
+turn 252 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, None, 6.348652311253046), (324, 593, None, 5.292459552273115), (375, 499, Some(410), 6.037168786211578), (394, 669, Some(411), 5.54913085042166)]
+ 416 411 755 Some(505) 1.00 food 4.00 Some([])
+ 418 410 474 Some(755) 2.00 food 5.65 Some(["raised 1 more warriors: 2 in its army", "marches on Blue's capital at (13, -4): it outweighs it", "marching to (13, -4), 14 steps away"])
+ 419 412 67 Some(472) 2.00 food 6.10 Some(["raised 1 more warriors: 2 in its army", "marches on Red's capital at (2, -1): it outweighs it", "marching to (2, -1), 19 steps away"])
+turn 253 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, None, 6.348652311253046), (324, 593, None, 5.292459552273115), (375, 499, Some(410), 6.037168786211578), (394, 669, Some(411), 5.54913085042166)]
+ 416 411 669 Some(505) 1.00 food 2.60 Some(["marching to (3, 1), 10 steps away"])
+ 418 410 592 Some(755) 3.00 food 6.59 Some(["raised 1 more warriors: 3 in its army", "its line is cut: it can't carry a turn's food for its warriors"])
+ 419 412 156 Some(472) 3.00 food 6.99 Some(["raised 1 more warriors: 3 in its army", "0.0 of its 1 new warriors took obsidian blades from the store", "its line is cut: it can't carry a turn's food for its warriors"])
+turn 254 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, None, 6.348652311253046), (324, 593, None, 5.292459552273115), (375, 499, Some(410), 6.037168786211578), (394, 669, None, 5.54913085042166)]
+ 416 411 592 Some(505) 1.00 food 1.34 Some(["stopped at (6, 1): a rival's people are there", "its line is cut: it can't carry a turn's food for its warriors"])
+ 418 410 669 Some(755) 3.00 food 2.93 Some(["stopped at (9, 0): a rival's people are there"])
+ 419 412 204 Some(472) 3.00 food 3.29 Some([])
+turn 255 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, Some(411), 6.348652311253046), (324, 593, None, 5.292459552273115), (375, 499, Some(410), 6.037168786211578), (394, 669, None, 5.54913085042166)]
+ 416 411 505 None 1.00 food 0.21 Some(["arrived at (3, 1)"])
+ 418 410 669 None 3.00 food 2.10 Some(["its pack is low: it halts to live off the land", "forages at (9, 0)"])
+ 419 412 314 Some(472) 3.00 food 0.00 Some(["went hungry: its pack covered 99% of its need"])
+turn 256 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, Some(411), 6.348652311253046), (324, 593, None, 4.637036594013066), (375, 499, Some(410), 6.037168786211578), (394, 669, Some(411), 5.54913085042166)]
+ 416 411 505 None 1.00 food 0.00 Some(["forages at (3, 1)"])
+ 418 410 564 Some(472) 3.00 food 0.00 Some(["its pack is low and the land here is bare: it marches home", "marching to (2, -1), 9 steps away", "its line is cut by Blue's army", "went hungry: its pack covered 63% of its need"])
+ 419 412 314 None 3.00 food 0.00 Some(["its pack is low: it halts to live off the land", "forages at (-3, 2)", "its line brings food from its capital, 41.3 days: the least labour of the stores that hold a turn of its food"])
+turn 257 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, Some(411), 6.348652311253046), (324, 593, None, 5.332592083115025), (375, 499, Some(410), 6.037168786211578)]
+ 416 411 505 None 0.70 food 0.00 Some(["fought Red's army at (3, 1): strength 1.2 against 1.5, entrenched ×1.2; lost 0.30, killed 0.24; fights on", "its line brings food from its capital, 22.0 days: the least labour of the stores that hold a turn of its food", "went hungry: its pack covered 91% of its need"])
+ 418 410 505 Some(472) 2.76 food 0.00 Some(["stopped at (3, 1): a rival's people are there", "fought Blue's army at (3, 1): strength 1.5 against 1.2; lost 0.24, killed 0.30; holds it"])
+ 419 412 204 Some(44) 2.00 food 0.00 Some(["hungry: it marches home", "marching to (-14, 7), 17 steps away", "lost 1 warrior(s) to hunger; they rejoin clan 24"])
+turn 258 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, Some(411), 6.348652311253046), (324, 593, None, 4.643743933148955), (375, 499, Some(410), 6.037168786211578)]
+ 416 411 505 None 0.70 food 0.00 Some([])
+ 418 410 472 None 3.76 food 15.04 Some(["raised 1 more warriors: 4 in its army", "arrived at (2, -1)", "its line brings food from its capital, 0.0 days: the least labour of the stores that hold a turn of its food"])
+ 419 412 204 None 1.00 food 0.00 Some(["its pack is low: it halts to live off the land", "forages at (-7, 6)", "its line brings food from its capital, 34.0 days: the least labour of the stores that hold a turn of its food", "lost 1 warrior(s) to hunger; they rejoin clan 24"])
+turn 259 clans [(116, 714, Some(411), 3.8661200889816123), (222, 505, None, 6.348652311253046), (324, 593, None, 4.643743933148955), (375, 499, Some(410), 6.037168786211578)]
+ 418 410 505 None 4.66 food 13.37 Some(["raised 1 more warriors: 5 in its army", "marches on the rival army at (3, 1): it outweighs it", "marching to (3, 1), 3 steps away", "arrived at (3, 1)", "fought Blue's army at (3, 1): strength 4.8 against 0.5; lost 0.10, killed 0.70; holds it"])

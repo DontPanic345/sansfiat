@@ -14,7 +14,7 @@ fn founding_with_no_centre_clan_makes_the_biggest_near_clan_the_civ_and_moves_no
     let mut w = big();
     let ms = markets3(&mut w);
     let small = put(&mut w, &[at_big(-4, 1)], 5.0);
-    // The biggest clan joins Red by a tile of its land, but its home is out of the festival's reach.
+    // The biggest clan joins Red by the reach of its capital, but its home is out of the festival's reach.
     let far = put(&mut w, &[at_big(-1, 0), at_big(-2, 0), at_big(-3, 0)], 20.0);
     found(&mut w, &ms);
     let red = w.civs.values().next().unwrap();

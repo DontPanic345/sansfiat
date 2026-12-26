@@ -5,6 +5,8 @@
 //! them; the automatic player's (`script::Auto`) is `World::act`, logged as a player's are. The
 //! planner has no order the player lacks.
 
+mod clans;
+
 use super::line::{line_by, path_between, ring, store_of, turns};
 use super::paths::{path_cached, reaches, within_march, Paths};
 use super::{camp, cut_off, givers_at, pack_cap, room, zone_cap, zone_of, zone_ok, UnitKind, EPS};
@@ -382,15 +384,16 @@ fn defence_at(w: &World, civ: u32, tile: usize) -> f64 {
 ///    the way. It leaves its own land only with `PLAN.packed` of its pack; off it with under
 ///    `PLAN.low` turns in its pack it halts and lives off the tile (foraging, or pillaging a
 ///    rival's), and marches home once the tile is bare.
-/// 2. **Hold the land.** A rival army on its civ's land or beside it: it marches onto it
+/// 2. **Homes.** Defend a threatened home or win people by occupying a reachable home.
+/// 3. **Hold the land.** A rival army on its civ's land or beside it: it marches onto it
 ///    when it outweighs it by `PLAN.edge`, else it stands across that army's line where its own line
 ///    feeds it, else it stands on its capital.
-/// 3. **Take a capital.** A rival's capital it outweighs (`outweighs`), no more than `PLAN.march`
+/// 4. **Take a capital.** A rival's capital it outweighs (`outweighs`), no more than `PLAN.march`
 ///    turns' walk away: it marches on it, and off again the turn it no longer outweighs it.
-/// 4. **Hurt the nearest rival.** Of `PLAN.raid` people or more: a rival's land inside its ring
-///    (`PLAN.reach`) whose defenders it outweighs, a clan's home or ground first: it marches there,
+/// 5. **Hurt the nearest rival.** Of `PLAN.raid` people or more: a rival's land inside its ring
+///    (`PLAN.reach`) whose defenders it outweighs, it marches there,
 ///    takes the tile by standing on it and pillages it; and a rival army abroad whose line it can stand across.
-/// 5. Else it stands at its post with a zone along its line home.
+/// 6. Else it stands at its post with a zone along its line home.
 fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     let Some(u) = w.units.get(&id) else { return };
     let (here, dest, people) = (u.home, u.dest(), u.people);
@@ -401,10 +404,10 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     let go = |w: &mut World, give: Give, to: usize, why: String| {
         let at = w.units.get(&id).map(|u| (u.home, u.dest()));
         let Some((home, dest)) = at else { return };
+        w.note(id, why);
         if dest == Some(to) || (dest.is_none() && home == to) {
             return;
         }
-        w.note(id, why);
         let _ = give(w, civ, Decision::Order(Order::Move { unit: id, to }));
     };
 
@@ -438,6 +441,10 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     let party = people <= PLAN.party + EPS;
     if !w.config.fight {
         return stand(w, civ, id, paths, give);
+    }
+
+    if let Some(target) = clans::objective(w, civ, id, paths) {
+        return go(w, give, target.tile, target.why);
     }
 
     // 2. Hold the land: the nearest rival army on the claim, beside it or beside the capital.
@@ -527,31 +534,18 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
 /// The rival land army `id` would take: a tile of a rival's land, not a capital and not the
 /// tile it stands on, whose defenders it outweighs by `PLAN.edge`; inside `civ`'s ring where its
 /// line takes no more than `PLAN.reach` of its days, or anywhere it can walk when it is a `party`,
-/// small enough to live off the land. The nearest, a rival clan's home counting two steps nearer
-/// than its ground and that two nearer than bare land.
+/// small enough to live off the land. The nearest such tile.
 fn raid(w: &World, civ: u32, id: u32, strength: f64, party: bool, paths: &mut Paths) -> Option<usize> {
     let from = w.units[&id].home;
-    let grounds: Vec<(usize, bool)> = w
-        .clans
-        .values()
-        .filter(|k| k.civ.is_some_and(|c| c != civ))
-        .flat_map(|k| k.territory.iter().map(move |&t| (t, t == k.home)))
-        .collect();
     let ring = ring(w, civ);
     let mut tiles: Vec<(i32, usize)> = civs::alive(w)
         .filter(|o| o.id != civ)
         .flat_map(|o| claim::held(w, o.id).into_iter().filter(move |&t| t != o.capital))
+        .filter(|&t| !w.clans.values().any(|k| k.home == t && k.civ != Some(civ)))
         .filter(|&t| t != from && TERRAIN[w.tiles[t].terrain].land && w.tiles[t].fallow == 0)
         .filter(|&t| civs::tile_civ(w, t).is_some_and(|c| c != civ))
         .filter(|t| party || ring.get(t).is_some_and(|&share| share <= PLAN.reach))
-        .map(|t| {
-            let kind = match (grounds.iter().any(|&(g, home)| g == t && home), grounds.iter().any(|&(g, _)| g == t)) {
-                (true, _) => 0,
-                (false, true) => 2,
-                _ => 4,
-            };
-            (steps(w, from, t) + kind, t)
-        })
+        .map(|t| (steps(w, from, t), t))
         .collect();
     tiles.sort_unstable();
     tiles
@@ -599,12 +593,9 @@ fn cut(w: &mut World, civ: u32, id: u32, foe: u32, give: Give) {
 /// An idle army goes to its post (`post`), and there paints its zone along its line home.
 fn stand(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
     let u = &w.units[&id];
-    if u.camp().is_some_and(|c| c.dest.is_some()) {
-        return;
-    }
     let here = u.home;
     let at = post_by(w, civ, paths);
-    if at != here {
+    if at != here || u.dest().is_some() {
         let text = format!("posted at {}, on the way to its nearest rival or its farthest clan", w.at(at));
         w.note(id, text);
         let _ = give(w, civ, Decision::Order(Order::Move { unit: id, to: at }));

@@ -1,33 +1,17 @@
 //! The text view of the led civ: what a player of the page can see, in text, read at every decision
 //! by `play`. Every number is read off the world; nothing here changes it.
 
-use engine::data::{Fighter, CIV, FIGHT, LEANING, SETTLE, SETTLING, UNIT};
+use engine::data::{Fighter, CIV, FIGHT, SETTLE, UNIT};
 use engine::data::{ARMS, GOOD, KEEPING, N};
 use engine::market::total;
 use engine::over::{self, Why};
 use engine::units::{self, Unit, UnitKind};
-use engine::{civs, claim, fields, markets, settle, stats, towns, Action, Clan, Event, Order, Phase, World, GOODS};
+use engine::{civs, fields, settle, stats, towns, Action, Event, Order, Phase, World, GOODS};
 
 use crate::view_land::{claim_lines, claim_orders, settle_lines};
 
-/// The largest clans the view names.
-const CLANS_NAMED: usize = 5;
-/// The unaligned clans in reach it names, the strongest leaning first.
-const REACH_NAMED: usize = 8;
 /// The events about the led civ the feed shows, the newest first.
 const FEED_SHOWN: usize = 12;
-
-/// A clan's fields this turn for its line, `, fields 3 tiles, 9.4 days, 6.1 grain`; empty for a clan with no share.
-fn fields_text(w: &World, k: &Clan) -> String {
-    if k.fields <= 0.0 {
-        return String::new();
-    }
-    let plots = fields::plots(w, k);
-    let days: f64 = plots.iter().map(|p| p.1).sum();
-    let grain: f64 = plots.iter().map(|p| p.2).sum();
-    let tiles = if plots.len() == 1 { "tile" } else { "tiles" };
-    format!(", fields {} {tiles}, {days:.1} days, {grain:.1} grain", plots.len())
-}
 
 /// A tile as the view names it: its id and its hex.
 pub(crate) fn tile(w: &World, i: usize) -> String {
@@ -49,19 +33,10 @@ fn ranked(w: &World) -> Vec<(u32, f64)> {
     rows
 }
 
-/// What a civ's clan paid in levy last turn, or why it paid nothing.
-fn levy_text(w: &World, k: &Clan) -> String {
-    let capital = k.civ.and_then(|c| w.civs.get(&c)).map(|c| c.market);
-    match w.levied.get(&k.id) {
-        Some(paid) => format!("paid {paid:.2} food in levy"),
-        None if k.market.is_some() && k.market == capital => "paid no levy".to_string(),
-        None => "pays no levy: it doesn't trade at the capital's market".to_string(),
-    }
-}
-
 /// Whether event `e` is about civ `me`: its civ, one of its units, or one of its clans.
 fn about(w: &World, me: u32, e: &Event) -> bool {
     e.civ == Some(me)
+        || (e.kind == engine::EventKind::ClanFreed && e.other == Some(me))
         || e.unit.is_some_and(|u| w.units.get(&u).is_some_and(|x| x.civ == me))
         || e.clan.is_some_and(|k| w.clans.get(&k).is_some_and(|c| c.civ == Some(me)))
 }
@@ -141,77 +116,12 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     out += &claim_lines(w, me);
     out += &settle_lines(w, me);
 
-    let mut clans: Vec<&Clan> = w.clans.values().filter(|k| k.civ == Some(me)).collect();
-    clans.sort_by(|a, b| b.people.total_cmp(&a.people).then(a.id.cmp(&b.id)));
-    let people: f64 = clans.iter().map(|k| k.people).sum();
-    let on_land = clans.iter().filter(|k| claim::tile_civ(w, k.home) == Some(me)).count();
-    let levy = clans.iter().filter_map(|k| w.levied.get(&k.id)).fold(0.0, |a, p| a + p);
-    let l = engine::settling::living(w, me);
-    out += &format!(
-        "clans: {} with {people:.1} people, {on_land} with their home on your land (a home on your land makes a clan yours); they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
-        clans.len(),
-        l.gathering,
-        l.farming,
-        l.settled,
-        l.army,
-        SETTLING.settle_after,
-        SETTLING.farms * 100.0,
-        SETTLING.leave_after,
-        SETTLING.gathers * 100.0
-    );
-    for k in clans.iter().take(CLANS_NAMED) {
-        let home = if claim::tile_civ(w, k.home) == Some(me) { "on your land" } else { "off your land" };
-        out += &format!(
-            "  clan {} at {}: {:.1} people, {}, fed {:.2}{}, {home}, {}\n",
-            k.id,
-            tile(w, k.home),
-            k.people,
-            if k.settled { "settled" } else { "gathering" },
-            k.fed_ratio,
-            fields_text(w, k),
-            levy_text(w, k)
-        );
-    }
-
+    out += &crate::view_clans::clan_lines(w, me);
     out += &town_lines(w, me);
-    out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}, or at once when your claim covers their home; a gift reaches only those that trade there):\n", LEANING.join);
-    let reach = w.markets.get(&c.market).map(|m| markets::in_reach(w, m.tile).0).unwrap_or_default();
-    let mut loose: Vec<(f64, u32)> = reach
-        .iter()
-        .filter_map(|id| {
-            let k = &w.clans[id];
-            let best = k.leaning.values().copied().fold(0.0, f64::max);
-            k.civ.is_none().then_some((best, *id))
-        })
-        .collect();
-    loose.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
-    if loose.is_empty() {
-        out += "  none\n";
-    }
-    for &(_, id) in loose.iter().take(REACH_NAMED) {
-        let k = &w.clans[&id];
-        let legs: Vec<String> =
-            w.civs.keys().map(|c| format!("civ {c} {:.2}", k.leaning.get(c).copied().unwrap_or(0.0))).collect();
-        let trades = match k.market {
-            Some(m) if m == c.market => "trades at your market, so your gift reaches it".to_string(),
-            Some(m) => format!("trades at market {m}, so your gift doesn't reach it"),
-            None => "trades at no market, so your gift doesn't reach it".to_string(),
-        };
-        out += &format!(
-            "  clan {id} at {}, {:.1} people{}: {}; {trades}\n",
-            tile(w, k.home),
-            k.people,
-            fields_text(w, k),
-            legs.join(", ")
-        );
-    }
-    if loose.len() > REACH_NAMED {
-        out += &format!("  and {} more\n", loose.len() - REACH_NAMED);
-    }
 
     let capitals: Vec<String> = w.civs.values().map(|c| format!("civ {} {}", c.id, tile(w, c.capital))).collect();
     out += &format!("places: capitals {}\n", capitals.join(", "));
-    let homes: Vec<usize> = clans.iter().map(|k| k.home).collect();
+    let homes: Vec<usize> = w.clans.values().filter(|k| k.civ == Some(me)).map(|k| k.home).collect();
     out += &format!("  your clans' homes: {}\n", tiles(w, &homes));
     if units::camp(w, me).is_some() {
         out += &format!("  the AI would post your camp at {}\n", tile(w, units::post(w, me)));

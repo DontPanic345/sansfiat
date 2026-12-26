@@ -1,0 +1,31 @@
+easel=false turn=254 #222 owner=Some(410) people=6.348652311253046 freed=None
+  416 civ=411 tile=564 dest=Some(505) people=1 pack=1.34 notes=Some(["its line is cut: it can't carry a turn's food for its warriors"])
+  418 civ=410 tile=505 dest=None people=3 pack=9.349137362637364 notes=Some(["raised 1 more warriors: 3 in its army", "defends (3, 1) with 6.3 people before a rival arrives"])
+  419 civ=412 tile=48 dest=None people=3 pack=7.400029411764708 notes=Some(["raised 1 more warriors: 3 in its army", "0.0 of its 1 new warriors took obsidian blades from the store", "occupies (-14, 11) for 4.0 people (1 end(s))", "marching to (-14, 11), 1 steps away", "arrived at (-14, 11)"])
+easel=false turn=255 #222 owner=Some(410) people=6.348652311253046 freed=None
+  416 civ=411 tile=535 dest=None people=0.040000000000000036 pack=1.1660000000000001 notes=Some(["arrived at (3, 1)", "fought Red's army at (3, 1): strength 1.0 against 4.8; lost 0.96, killed 0.20; retreats to (4, 1)"])
+  418 civ=410 tile=505 dest=None people=3.8 pack=15.114223626373628 notes=Some(["raised 1 more warriors: 4 in its army", "defends (3, 1) with 6.3 people before a rival arrives", "fought Blue's army at (3, 1): strength 4.8 against 1.0, entrenched ×1.2; lost 0.20, killed 0.96; holds it"])
+  419 civ=412 tile=91 dest=None people=4 pack=7.353574857685012 notes=Some(["raised 1 more warriors: 4 in its army", "0.0 of its 1 new warriors took obsidian blades from the store", "occupies (-12, 13) for 13.1 people (1 end(s))", "marching to (-12, 13), 4 steps away", "arrived at (-12, 13)", "its line is cut: it can't carry a turn's food for its warriors"])
+easel=false turn=256 #222 owner=Some(410) people=6.348652311253046 freed=None
+  416 civ=411 tile=535 dest=None people=0.040000000000000036 pack=1.0094000000000003 notes=Some([])
+  418 civ=410 tile=473 dest=Some(408) people=4.8 pack=13.302801263736264 notes=Some(["raised 1 more warriors: 5 in its army", "occupies (0, 0) for 5.4 people (2 end(s))", "marching to (0, 0), 4 steps away"])
+  419 civ=412 tile=68 dest=None people=4 pack=3.7610745147736524 notes=Some(["occupies (-13, 11) for 2.8 people (1 end(s))", "marching to (-13, 11), 3 steps away", "arrived at (-13, 11)"])
+easel=false turn=257 #222 owner=Some(410) people=6.348652311253046 freed=None
+  416 civ=411 tile=535 dest=None people=0.040000000000000036 pack=0.8684600000000003 notes=Some([])
+  418 civ=410 tile=408 dest=None people=5.8 pack=14.627066591908092 notes=Some(["raised 1 more warriors: 6 in its army", "occupies (0, 0) for 5.4 people (1 end(s))", "arrived at (0, 0)", "its line brings food from its capital, 7.3 days: the least labour of the stores that hold a turn of its food"])
+  419 civ=412 tile=28 dest=Some(44) people=4 pack=0 notes=Some(["fills its pack at its capital before it sets out", "marching to (-14, 7), 6 steps away", "went hungry: its pack covered 85% of its need"])
+easel=true turn=254 #222 owner=Some(410) people=6.348652311253046 freed=None
+  416 civ=411 tile=564 dest=Some(505) people=1 pack=1.34 notes=Some(["its line is cut: it can't carry a turn's food for its warriors"])
+  418 civ=410 tile=505 dest=None people=3 pack=9.349137362637364 notes=Some(["raised 1 more warriors: 3 in its army", "defends (3, 1) with 6.3 people before a rival arrives"])
+  419 civ=412 tile=48 dest=None people=3 pack=7.400029411764708 notes=Some(["raised 1 more warriors: 3 in its army", "0.0 of its 1 new warriors took obsidian blades from the store", "occupies (-14, 11) for 4.0 people (1 end(s))", "marching to (-14, 11), 1 steps away", "arrived at (-14, 11)"])
+easel=true turn=255 #222 owner=None people=6.348652311253046 freed=Some(Freed { by: 411, turn: 255 })
+  416 civ=411 tile=505 dest=None people=1 pack=0.20600000000000013 notes=Some(["arrived at (3, 1)"])
+  418 civ=410 tile=564 dest=None people=4 pack=8.914223626373628 notes=Some(["raised 1 more warriors: 4 in its army", "marches on the rival army at (5, 1): it outweighs it", "marching to (5, 1), 2 steps away", "arrived at (5, 1)", "its line is cut by Blue's army"])
+  419 civ=412 tile=91 dest=None people=4 pack=7.349169620978531 notes=Some(["raised 1 more warriors: 4 in its army", "occupies (-12, 13) for 12.2 people (1 end(s))", "marching to (-12, 13), 4 steps away", "arrived at (-12, 13)", "its capital paid it 0.01 obsidian to buy food at the festival at (-12, 13)", "its line is cut: it can't carry a turn's food for its warriors"])
+easel=true turn=256 #222 owner=Some(410) people=6.348652311253046 freed=None
+  416 civ=411 tile=535 dest=None people=0.20000000000000007 pack=0.69416 notes=Some(["fought Red's army at (3, 1): strength 1.1 against 4.0; lost 0.80, killed 0.22; retreats to (4, 1)", "forages at (4, 1)", "its line brings food from its capital, 20.0 days: the least labour of the stores that hold a turn of its food"])
+  418 civ=410 tile=505 dest=Some(472) people=3.7800000000000002 pack=4.242801263736265 notes=Some(["a rival cuts its line: it marches home", "marching to (2, -1), 5 steps away", "stopped at (3, 1): a rival's people are there", "fought Blue's army at (3, 1): strength 4.0 against 1.1; lost 0.22, killed 0.80; holds it"])
+  419 civ=412 tile=68 dest=None people=4 pack=3.7571098017378195 notes=Some(["occupies (-13, 11) for 2.8 people (1 end(s))", "marching to (-13, 11), 3 steps away", "bought 0.1 food at the festival at (-12, 13) with obsidian", "arrived at (-13, 11)"])
+easel=true turn=257 #222 owner=Some(410) people=6.348652311253046 freed=None
+  418 civ=410 tile=535 dest=None people=4.736000000000001 pack=8.22193290206852 notes=Some(["raised 1 more warriors: 5 in its army", "marches on the rival army at (4, 1): it outweighs it", "marching to (4, 1), 1 steps away", "arrived at (4, 1)", "fought Blue's army at (4, 1): strength 4.8 against 0.2; lost 0.04, killed 0.20; holds it", "its line brings food from its capital, 11.3 days: the least labour of the stores that hold a turn of its food"])
+  419 civ=412 tile=28 dest=Some(44) people=4 pack=0 notes=Some(["fills its pack at its capital before it sets out", "marching to (-14, 7), 6 steps away", "went hungry: its pack covered 85% of its need"])

@@ -42,6 +42,7 @@ pub enum EventKind {
     ScoutKilled,
     ScoutRaised,
     ClanJoined,
+    ClanFreed,
     Deployed,
     Held,
     LineCut,
@@ -58,12 +59,12 @@ pub enum EventKind {
     SettlementTaken,
 }
 
-/// What brought a clan to a civ (`ClanJoined`, `ClanLeft`).
+/// What changed a clan's allegiance (`ClanJoined`, `ClanLeft`, `ClanFreed`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum By {
-    /// Its home is on the civ's land.
-    Land,
+    /// An army stands on its home.
+    Army,
     /// Most of its leaning came from the civ's gifts.
     Gift,
     /// Most of its leaning came from trade at the civ's market.
@@ -74,7 +75,7 @@ impl By {
     /// The reason as the feed and a clan's notes word it, for the civ named `civ`.
     pub fn words(self, civ: &str) -> String {
         match self {
-            By::Land => format!("its home is on {civ}'s land"),
+            By::Army => format!("won by {civ}'s army"),
             By::Gift => format!("won by {civ}'s gifts"),
             By::Trade => format!("won by trade at {civ}'s market"),
         }
@@ -84,7 +85,7 @@ impl By {
 /// Something that happened in a turn. `tile` is where; `other` is the daughter of a division, a
 /// zone's size (`Deployed`, `Held`), the civ whose army cut a line (`LineCut`), the civ a clan left
 /// for (`ClanLeft`, whose `civ` is the one it left) or the civ whose unit took a tile (`ClaimTaken`,
-/// whose `civ` is the one that lost it) or fought it (`Skirmish`, `Retreated`); `unit` is for units, and `amount` is the tiles lost.
+/// whose `civ` is the one that lost it), freed a clan (`ClanFreed`, former owner in `civ`) or fought it (`Skirmish`, `Retreated`); `unit` is for units, and `amount` is the tiles lost.
 /// An `ArmySurrendered` is the army's civ (`civ`), the rival it joins (`other`), the army (`unit`), the
 /// clan it joined (`clan`) and the people (`amount`); a `CapitalFell` is the fallen civ and its taker;
 /// a `GameOver` is the winner (`civ`) and, for a fall, the civ that took the led civ's capital (`other`).
@@ -106,7 +107,7 @@ pub struct Event {
     /// A number of people, for `PeopleLeft`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub amount: Option<f64>,
-    /// What brought the clan, for `ClanJoined` and `ClanLeft`.
+    /// What changed the clan's allegiance.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub by: Option<By>,
     #[serde(default)]
@@ -202,6 +203,10 @@ impl Event {
             EventKind::LineCut => {
                 let by = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());
                 format!("{}'s army's line is cut by {by}'s army", self.civ_name(w))
+            }
+            EventKind::ClanFreed => {
+                let by = self.other.and_then(|id| w.civs.get(&id)).map_or("A rival", |c| c.name.as_str());
+                format!("Clan {clan} is freed from {} by {by}'s army", self.civ_name(w))
             }
             EventKind::ClanLeft => {
                 let to = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());

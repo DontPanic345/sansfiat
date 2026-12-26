@@ -161,3 +161,6 @@ pub struct JudgeRules {
 }
 
 pub const JUDGE: JudgeRules = JudgeRules { lead_margin: 0.005, sample: 10, flip_window: 10, solo_above: 0.005 };
+
+/// The historical Reach control raises one warrior per turn while its capital guard is below this.
+pub const REACH_GUARD: f64 = 4.0;
