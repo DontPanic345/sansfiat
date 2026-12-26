@@ -102,7 +102,7 @@ fn a_first_claim_takes_in_the_ring_of_a_clan_near_the_capital() {
 }
 
 #[test]
-fn a_clan_on_the_civs_land_is_its_own_and_pays_the_levy_at_its_market_and_one_off_it_does_not() {
+fn an_aligned_clan_pays_the_levy_at_its_market_and_an_unaligned_one_does_not() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     let mid = w.civs[&red].market;
@@ -115,30 +115,30 @@ fn a_clan_on_the_civs_land_is_its_own_and_pays_the_levy_at_its_market_and_one_of
         c.basket = [1.0; N];
     }
     w.civs.get_mut(&red).unwrap().store = [0.0; N];
-    engine::leaning::land(&mut w, false);
+    w.clans.get_mut(&on).unwrap().civ = Some(red);
     assert_eq!((w.clans[&on].civ, w.clans[&off].civ), (Some(red), None));
     levy(&mut w, mid);
-    assert!((total(&w.civs[&red].store) - CIV.levy * 5.0).abs() < 1e-9, "the land's clan paid");
+    assert!((total(&w.civs[&red].store) - CIV.levy * 5.0).abs() < 1e-9, "the aligned clan paid");
     assert!((w.levied[&on] - CIV.levy * 5.0).abs() < 1e-9, "and what it paid is kept for the views");
     assert_eq!(w.clans[&off].basket, [1.0; N], "the stranger off the land paid nothing");
 }
 
 #[test]
-fn raising_an_army_leaves_standing_as_it_was_and_an_unaligned_clan_on_the_land_counts_toward_it() {
+fn raising_an_army_leaves_standing_as_it_was_and_an_unaligned_clan_on_the_land_counts_only_in_the_denominator() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     let before = standing(&w)[&red];
     w.order(red, Order::Raise { n: 1, kind: UnitKind::Camp, fighter: Default::default(), into: None, at: None })
         .unwrap();
     assert!((standing(&w)[&red] - before).abs() < 1e-12, "raising moves nobody between civs");
-    // An unaligned clan on Red's land: its people count for Red.
+    // An unaligned clan on Red's land counts only in the denominator.
     hold_land(&mut w, red, &[at_big(-4, 0)]);
     let k = put(&mut w, &[at_big(-4, 0)], 4.0);
     let on_land = standing(&w)[&red];
     let (mut mine, mut all) = (0.0, 0.0);
     for c in w.clans.values() {
         all += c.people;
-        if c.civ == Some(red) || (c.civ.is_none() && claim::tile_civ(&w, c.home) == Some(red)) {
+        if c.civ == Some(red) {
             mine += c.people;
         }
     }
@@ -148,7 +148,7 @@ fn raising_an_army_leaves_standing_as_it_was_and_an_unaligned_clan_on_the_land_c
             mine += u.people;
         }
     }
-    assert!((on_land - mine / all).abs() < 1e-12, "the unaligned clan counts: {on_land} vs {}", mine / all);
+    assert!((on_land - mine / all).abs() < 1e-12, "the unaligned clan is excluded: {on_land} vs {}", mine / all);
     assert!(w.clans[&k].civ.is_none());
 }
 
@@ -214,6 +214,8 @@ fn a_taken_tile_touching_none_of_the_takers_land_is_nobodys_with_the_part_it_cut
     let (red, blue) = (ids[0], ids[1]);
     let cap = w.civs[&red].capital;
     red_line(&mut w, red);
+    let resident = put(&mut w, &[at_big(-1, 0)], 6.0);
+    w.clans.get_mut(&resident).unwrap().civ = Some(red);
     // Blue's army ends its turn on (-3, 0): the tile and the two behind it go, three tiles lost.
     put_camp(&mut w, blue, at_big(-3, 0));
     w.events.clear();
@@ -225,6 +227,8 @@ fn a_taken_tile_touching_none_of_the_takers_land_is_nobodys_with_the_part_it_cut
     let taken: Vec<_> = w.events.iter().filter(|e| e.kind == EventKind::ClaimTaken).collect();
     assert_eq!(taken.len(), 1);
     assert_eq!(taken[0].amount, Some(3.0), "three tiles lost");
+    engine::allegiance::step(&mut w);
+    assert_eq!(w.clans[&resident].civ, Some(red));
     for q in [-3, -2, -1] {
         assert_eq!(claim::tile_civ(&w, at_big(q, 0)), None, "({q}, 0) is nobody's: it does not touch Blue's land");
     }

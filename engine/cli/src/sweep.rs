@@ -147,6 +147,7 @@ pub(crate) fn sweep(args: &[String]) -> Result<(), String> {
     let mut zone = true;
     let mut claims = true;
     let (mut judging, mut json, mut solo) = (false, false, false);
+    let mut json_file = None;
     let (mut floor, mut nulls): (bool, Option<u32>) = (false, None);
     let mut it = args.iter();
     while let Some(a) = it.next() {
@@ -154,6 +155,7 @@ pub(crate) fn sweep(args: &[String]) -> Result<(), String> {
             "--judge" => judging = true,
             "--solo" => solo = true,
             "--json" => json = true,
+            "--json-file" => json_file = Some(it.next().ok_or("--json-file needs a path")?),
             "--floor" => floor = true,
             "--nulls" => {
                 nulls = Some(it.next().and_then(|v| v.parse().ok()).filter(|&n| n > 0).ok_or("--nulls needs a number")?)
@@ -193,19 +195,19 @@ pub(crate) fn sweep(args: &[String]) -> Result<(), String> {
     if judging {
         if after.is_some() || lever.is_some() || !army || !gifts || !zone || !claims || !seeds.is_empty() {
             return Err(format!(
-                "--judge runs the retro maps, all on the AI: it takes only --json, --solo, --floor and --nulls\n{USAGE}"
+                "--judge runs the retro maps, all on the AI: it takes only --json, --json-file, --solo, --floor and --nulls\n{USAGE}"
             ));
         }
         if nulls.is_some() && !floor {
             return Err(format!("--nulls needs --floor\n{USAGE}"));
         }
-        return judge(json, solo, floor.then(|| nulls.unwrap_or(NULLS)));
+        return judge(json, solo, floor.then(|| nulls.unwrap_or(NULLS)), json_file.map(String::as_str));
     }
     if floor || nulls.is_some() {
         return Err(format!("--floor and --nulls need --judge --json\n{USAGE}"));
     }
-    if json {
-        return Err(format!("--json needs --judge\n{USAGE}"));
+    if json || json_file.is_some() {
+        return Err(format!("--json and --json-file need --judge\n{USAGE}"));
     }
     if solo {
         return Err(format!("--solo needs --judge\n{USAGE}"));

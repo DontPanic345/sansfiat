@@ -4,6 +4,7 @@
 
 import { MapView } from '../map/view.js';
 import { build } from '../model.js';
+import { clanShape } from '../panels-clan.js';
 import { app } from '../app.js';
 import { holdItems, listRows, resultLine } from '../tests-view.js';
 
@@ -16,6 +17,7 @@ let sim = null; // the chosen test's Sim, with its run
 let json = null; // the chosen test's file text: Again builds it afresh
 let layout = null;
 let model = null; // the view model of the test's Sim
+let selected = null;
 let current = null; // test_state() as last read
 let timer = null;
 let pace = PACE;
@@ -27,7 +29,7 @@ export function init() {
     terrain: app.data.TERRAIN,
     rules: app.data.RULES,
     atlas: app.atlas,
-    onPick: () => {},
+    onPick: pickClan,
     onHover: () => {},
     onHoverEnd: () => {},
   });
@@ -62,6 +64,8 @@ export const state = () => current;
 
 /** The chosen test's view (`Sim.view()`, as the play screen reads it), or null on the list. */
 export const v = () => model?.v ?? null;
+export const world = () => sim;
+export const map = () => mapView;
 
 function showList() {
   stop();
@@ -99,6 +103,7 @@ function start(text) {
     return;
   }
   sim = next;
+  selected = null;
   json = text;
   const t = JSON.parse(text);
   const listed = tests().find((x) => x.name === t.name);
@@ -135,6 +140,7 @@ function paint(s) {
   current = s;
   model = build(sim, layout, app.data.RULES);
   mapView.setModel(model);
+  showClan();
   mapView.drawNow();
   $('tests-turn').textContent = `${s.turn} of ${s.turns}`;
   $('tests-result').textContent = resultLine(s);
@@ -142,6 +148,27 @@ function paint(s) {
   document.body.dataset.testTurn = s.turn;
   document.body.dataset.testDone = s.done;
   paintButtons();
+}
+
+/** Cycle the living residents of a tile and read the same clan prose as normal play. */
+function pickClan(tile) {
+  const residents = Object.values(model.v.clans).filter((k) => k.home === tile);
+  const index = residents.findIndex((k) => k.id === selected);
+  selected = residents[(index + 1) % residents.length]?.id ?? null;
+  showClan();
+}
+
+function showClan() {
+  const clan = model.v.clans[selected];
+  mapView.setFocus(clan?.id);
+  mapView.setSelection(clan?.home ?? -1);
+  const slot = $('tests-clan');
+  if (!clan) {
+    slot.textContent = '';
+    return;
+  }
+  const shape = clanShape({ v: model.v, layout, sim, rules: app.data.RULES, goods: app.data.GOODS }, clan);
+  slot.textContent = [shape.name, shape.numbers.find((n) => n.label === 'Civ').value, shape.doing].join(' · ');
 }
 
 function paintButtons() {

@@ -53,14 +53,11 @@ pub(crate) struct Armies {
 }
 
 /// One civ's gain from claiming alone on a map (`--solo`): its Standing at +200 when only it claims,
-/// less its Standing at +200 in the no-claims control. `clans` and `land` are the two parts of that
-/// gain: its clans' and units' people, and the unaligned people on its land.
+/// less its Standing at +200 in the no-claims control.
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct SoloGain {
     pub(crate) civ: u32,
     pub(crate) gain: f64,
-    pub(crate) clans: f64,
-    pub(crate) land: f64,
 }
 
 /// One map that was judged.
@@ -90,7 +87,7 @@ pub(crate) struct MapJudged {
     /// The same map with `Config.exchange` off, and the run's trade read against it (`sweep_trade`).
     pub(crate) no_exchange: Scores,
     pub(crate) trade_vs_control: crate::sweep_trade::MapTrade,
-    /// Each civ led by the planner and led idle, to the game's end (`sweep_led`).
+    /// Each civ watched and led by the planner, idle and Reach, to each game's recorded end.
     pub(crate) led: Vec<LedGame>,
     /// Each civ's name, for the text (the ids are not the names' places in `CIVS`).
     #[serde(skip)]
@@ -148,13 +145,9 @@ fn played_all(configs: &[Config], draws: u32) -> Vec<(World, Watch)> {
     })
 }
 
-/// A civ's Standing at +200, and its clans' and its land's parts of it, from a run's scores.
-fn at_200(s: &Scores, civ: u32) -> (f64, f64, f64) {
-    s.standing
-        .civs
-        .iter()
-        .find(|c| c.id == civ)
-        .map_or((0.0, 0.0, 0.0), |c| (c.at_200.unwrap_or(0.0), c.clans_200.unwrap_or(0.0), c.land_200.unwrap_or(0.0)))
+/// A civ's Standing at +200 from a run's scores.
+fn at_200(s: &Scores, civ: u32) -> f64 {
+    s.standing.civs.iter().find(|c| c.id == civ).and_then(|c| c.at_200).unwrap_or(0.0)
 }
 
 /// Judges one map: the army run twice (their digests must agree), the `--no-army` control, the
@@ -206,9 +199,9 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         civs.iter()
             .zip(played_all(&configs, draws))
             .map(|(&civ, (sw, swatch))| {
-                let (g, cl, la) = at_200(&swatch.scores(&sw, &civs), civ);
-                let (n, ncl, nla) = at_200(&no_claims, civ);
-                SoloGain { civ, gain: g - n, clans: cl - ncl, land: la - nla }
+                let g = at_200(&swatch.scores(&sw, &civs), civ);
+                let n = at_200(&no_claims, civ);
+                SoloGain { civ, gain: g - n }
             })
             .collect()
     });
@@ -226,7 +219,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         goods_vs_control,
         no_exchange,
         trade_vs_control,
-        led: map_led(base, &civs, draws),
+        led: map_led(base, &civs, draws, &w),
         size: name.to_string(),
         seed,
         pick: watch.pick(),
@@ -292,7 +285,6 @@ fn total(maps: &[MapJudged], panics: usize) -> Total {
         standing: TotalStanding {
             top_200: mean(&at(|m| m.scores.standing.top_200)),
             aligned_200: mean(&at(|m| m.scores.standing.aligned_200)),
-            on_land_200: mean(&at(|m| m.scores.standing.on_land_200)),
         },
         doubt: TotalDoubt {
             lead_changes: maps.iter().map(|m| m.scores.doubt.lead_changes).sum(),
@@ -314,8 +306,7 @@ fn total(maps: &[MapJudged], panics: usize) -> Total {
             land_changed: maps.iter().map(|m| m.scores.motion.land_changed).sum(),
             clans_left: maps.iter().map(|m| m.scores.motion.clans_left).sum(),
             clans_joined: maps.iter().map(|m| m.scores.motion.clans_joined).sum(),
-            land_joins: maps.iter().map(|m| m.scores.motion.land_joins).sum(),
-            land_wait: maps.iter().map(|m| m.scores.motion.land_wait).sum(),
+            clans_freed: maps.iter().map(|m| m.scores.motion.clans_freed).sum(),
             claim_taken: maps.iter().map(|m| m.scores.motion.claim_taken).sum(),
         },
         land: total_land(maps),
@@ -380,7 +371,7 @@ fn judged(maps: &[(String, i32, u32)], solo: bool, draws: u32) -> (Vec<MapJudged
 
 /// The retro maps judged and the report printed. With `floor`, the sweep runs that many more times,
 /// each null one extra roll further on, and the report carries each path's largest change.
-pub(crate) fn judge(json: bool, solo: bool, floor: Option<u32>) -> Result<(), String> {
+pub(crate) fn judge(json: bool, solo: bool, floor: Option<u32>, json_file: Option<&str>) -> Result<(), String> {
     let start = Instant::now();
     let maps = retro_maps()?;
     let (judged_maps, panics) = judged(&maps, solo, 0);
@@ -403,6 +394,10 @@ pub(crate) fn judge(json: bool, solo: bool, floor: Option<u32>) -> Result<(), St
         report.floor = Some(floors);
     }
     settle(&mut report);
+    if let Some(path) = json_file {
+        std::fs::write(path, serde_json::to_string_pretty(&report).expect("the report serialises"))
+            .map_err(|e| format!("{path}: {e}"))?;
+    }
     if json {
         println!("{}", serde_json::to_string_pretty(&report).expect("the report serialises"));
     } else {
