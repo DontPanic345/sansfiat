@@ -296,7 +296,7 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   let { c, row } = gift(SPEC);
   assert.equal(c.gift_reach, 0, 'no clan at the market: the gift reaches none');
   assert.match(row.value, /reaches no clan · gave 0\.0 · left /, `the Gift row says it reaches no clan: ${row.value}`);
-  assert.match(row.tip, /no clan at your market is not already yours.*only clans that trade there/, 'and why');
+  assert.match(row.tip, /all clans trading at this market already belong to this civ/, 'and why');
   ({ c, row } = gift(three));
   assert.equal(c.gift_reach, 1, 'a clan of another civ at the market is reached');
   assert.match(row.value, /^\d+\.\d a turn · reaches 1 clan · gave 0\.0 · left \d+\.\d$/, `the Gift row: ${row.value}`);
