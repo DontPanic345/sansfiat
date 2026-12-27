@@ -167,7 +167,9 @@ fn trace(seed: u32, out: &Path) {
 fn main() {
     let args: Vec<_> = std::env::args().collect();
     let out = Path::new(&args[2]);
-    replay_reach(Path::new(&args[1]), out);
+    if args[1] != "--front-only" {
+        replay_reach(Path::new(&args[1]), out);
+    }
     trace(2, out);
     trace(6, out);
 }
