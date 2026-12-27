@@ -1,7 +1,6 @@
-//! The sweep's led games: each civ of each retro map led by the automatic player (`script::Auto`,
-//! the planner through `act`) beside the idle control (the same civ led and given no order), each
-//! played to its end. Doubt is read here: whether the led civ's place in Standing changes after the
-//! pick, whether games end before the limit, and what leading is worth over idling.
+//! Each retro map's watched game and three led controls, each read at its own end.
+//! The piece uses the planner through `act`, idle gives no order, and Reach guards and claims.
+//! Doubt and the gain over idle are read from the led games.
 
 use engine::data::END;
 use engine::judge::{rank_changes, rank_of};
@@ -31,7 +30,7 @@ pub(crate) struct LedRun {
     pub(crate) won: bool,
 }
 
-/// One civ led on one map: by the automatic player, and idle.
+/// One civ on one map: watched, led idle, led by the piece and led by Reach.
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct LedGame {
     pub(crate) civ: u32,
@@ -246,4 +245,19 @@ pub(crate) fn print_led(maps: &[MapJudged], t: &TotalLed, floor: Option<f64>) {
         "  leading: Standing at the end {:.4} against idle {:.4}, gain {:+.4}{read}; ahead of its idle self in {} of {}",
         t.standing, t.idle_standing, t.over_idle, t.ahead_of_idle, t.games
     );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use engine::Over;
+
+    #[test]
+    fn watched_standing_is_read_at_the_recorded_end() {
+        let mut w = World::new(Config::default());
+        w.phase = Phase::Over(Over { turn: 1, winner: 7, why: Why::Conquest });
+        w.standing = vec![[(7, 0.1), (8, 0.2)].into(), [(7, 0.3), (8, 0.0)].into(), [(7, 0.2), (8, 0.4)].into()];
+        let row = read_end(&w, 7);
+        assert_eq!((row.standing, row.rank, row.turn), (0.3, 1, 1));
+    }
 }

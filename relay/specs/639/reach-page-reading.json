@@ -1,0 +1,1248 @@
+{
+  "before": {
+    "turn": 281,
+    "capital": {
+      "at": {
+        "q": -8,
+        "r": -6,
+        "terrain": "marsh",
+        "tile": 166
+      },
+      "events": [
+        {
+          "alert": false,
+          "civ": 453,
+          "clan": null,
+          "kind": "civFounded",
+          "market": 450,
+          "other": null,
+          "text": "Red is founded at (-8, -6), on market 450",
+          "tile": 166,
+          "turn": 280,
+          "unit": null
+        }
+      ],
+      "id": 453,
+      "kind": "civ",
+      "name": "Red",
+      "notes": [
+        {
+          "text": "founded at (-8, -6) with 15 clan(s) in reach",
+          "turn": 280
+        }
+      ],
+      "phase": "main",
+      "state": {
+        "army": {
+          "cut_by_army": 0,
+          "cut_off": 0,
+          "fallen": 0,
+          "foraged": 0,
+          "foraged_tiles": 0,
+          "held": 0,
+          "hungry": 0,
+          "lost": 0,
+          "pillaged": 0,
+          "pillaged_tiles": 0,
+          "raised": 0,
+          "resupplied": 0,
+          "starved": 0,
+          "surrendered": 0,
+          "taken": 0
+        },
+        "besieged": false,
+        "capital": 166,
+        "claim": [
+          56,
+          76,
+          77,
+          97,
+          98,
+          99,
+          120,
+          121,
+          122,
+          142,
+          144,
+          145,
+          146,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          243,
+          244,
+          245,
+          247,
+          248,
+          249,
+          271,
+          272,
+          273,
+          277,
+          301
+        ],
+        "clan": 55,
+        "color": "#d64545",
+        "fallen": null,
+        "founded": 280,
+        "gift": 2,
+        "gifted": 0,
+        "given": 0,
+        "id": 453,
+        "joined": 0,
+        "keep": null,
+        "lost": 0,
+        "market": 450,
+        "name": "Red",
+        "posted": 0,
+        "pressed": false,
+        "revealed": [],
+        "store": [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "turn": 281,
+      "units": [
+        456
+      ]
+    },
+    "clan": {
+      "at": {
+        "q": -3,
+        "r": -5,
+        "terrain": "hills",
+        "tile": 307
+      },
+      "civ": null,
+      "events": [
+        {
+          "alert": false,
+          "civ": null,
+          "clan": 174,
+          "kind": "clanMerged",
+          "market": null,
+          "other": 429,
+          "text": "Clan 174 merges into clan 429",
+          "tile": 278,
+          "turn": 262,
+          "unit": null
+        },
+        {
+          "alert": false,
+          "civ": null,
+          "clan": 429,
+          "kind": "clanStarving",
+          "market": null,
+          "other": null,
+          "text": "Clan 429 is starving",
+          "tile": 307,
+          "turn": 262,
+          "unit": null
+        },
+        {
+          "alert": false,
+          "civ": null,
+          "clan": 174,
+          "kind": "clanDivided",
+          "market": null,
+          "other": 429,
+          "text": "Clan 174 divides; clan 429 makes its home at (-3, -5)",
+          "tile": 307,
+          "turn": 258,
+          "unit": null
+        }
+      ],
+      "freedBy": null,
+      "id": 429,
+      "kind": "clan",
+      "notes": [
+        {
+          "text": "took in clan 174: 1.4 people",
+          "turn": 262
+        },
+        {
+          "text": "began starving: fed 76% of its need, short of shellfish",
+          "turn": 262
+        },
+        {
+          "text": "went to the festival at (-1, -6): worth 13.3 to it",
+          "turn": 259
+        },
+        {
+          "text": "born when clan 174 divided its land",
+          "turn": 258
+        }
+      ],
+      "phase": "main",
+      "state": {
+        "basket": [
+          0.21433613894484577,
+          1.4127628029491688,
+          0.5990145072713673,
+          3.490650196535155,
+          0.0630266945983582,
+          0,
+          0.399472857337429
+        ],
+        "civ": null,
+        "drawn": 0,
+        "fed": false,
+        "fed_ratio": 0.816234434454755,
+        "fields": 0,
+        "gifts": {},
+        "harvest": [
+          0.16368191818818062,
+          1.611924541213136,
+          0.5038934236417241,
+          3.807562386556572,
+          0,
+          0,
+          0
+        ],
+        "home": 307,
+        "hungry": 0,
+        "id": 429,
+        "leaning": {},
+        "lots": [
+          {
+            "good": 6,
+            "markets": [
+              105
+            ],
+            "share": 0.879158342179267,
+            "source": 338
+          },
+          {
+            "good": 6,
+            "markets": [
+              105,
+              105,
+              105,
+              105,
+              105,
+              105
+            ],
+            "share": 0.08136690124537306,
+            "source": 338
+          },
+          {
+            "good": 6,
+            "markets": [
+              105,
+              105
+            ],
+            "share": 0.024696032522411225,
+            "source": 338
+          },
+          {
+            "good": 6,
+            "markets": [
+              105,
+              105,
+              105
+            ],
+            "share": 0.014778724052948737,
+            "source": 338
+          }
+        ],
+        "market": 105,
+        "market_turns": 23,
+        "parent": 174,
+        "people": 6.2217847052599,
+        "routes": [
+          {
+            "cost": 8,
+            "path": [
+              338,
+              369
+            ],
+            "to": 369
+          }
+        ],
+        "since": 258,
+        "sown": [],
+        "starving": false,
+        "store": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.399472857337429
+        ],
+        "territory": [
+          278,
+          307
+        ],
+        "walk": 1.0666666666666667,
+        "walkers": 1
+      },
+      "turn": 281
+    },
+    "armies": [],
+    "standing": [
+      [
+        453,
+        0.1291696092250113
+      ],
+      [
+        454,
+        0.12455627292682148
+      ],
+      [
+        455,
+        0.06868627668762864
+      ]
+    ],
+    "digest": "c5fa521c91d4ff81"
+  },
+  "ordered": {
+    "turn": 281,
+    "capital": {
+      "at": {
+        "q": -8,
+        "r": -6,
+        "terrain": "marsh",
+        "tile": 166
+      },
+      "events": [
+        {
+          "alert": false,
+          "civ": 453,
+          "clan": null,
+          "kind": "campRaised",
+          "market": null,
+          "other": null,
+          "text": "Red raises an army at (-8, -6)",
+          "tile": 166,
+          "turn": 281,
+          "unit": 459
+        },
+        {
+          "alert": false,
+          "civ": 453,
+          "clan": null,
+          "kind": "civFounded",
+          "market": 450,
+          "other": null,
+          "text": "Red is founded at (-8, -6), on market 450",
+          "tile": 166,
+          "turn": 280,
+          "unit": null
+        }
+      ],
+      "id": 453,
+      "kind": "civ",
+      "name": "Red",
+      "notes": [
+        {
+          "text": "the claim adds 1 ((-3, -5)): its land is 44 tile(s)",
+          "turn": 281
+        },
+        {
+          "text": "founded at (-8, -6) with 15 clan(s) in reach",
+          "turn": 280
+        }
+      ],
+      "phase": "main",
+      "state": {
+        "army": {
+          "cut_by_army": 0,
+          "cut_off": 0,
+          "fallen": 0,
+          "foraged": 0,
+          "foraged_tiles": 0,
+          "held": 0,
+          "hungry": 0,
+          "lost": 0,
+          "pillaged": 0,
+          "pillaged_tiles": 0,
+          "raised": 1,
+          "resupplied": 0,
+          "starved": 0,
+          "surrendered": 0,
+          "taken": 0
+        },
+        "besieged": false,
+        "capital": 166,
+        "claim": [
+          56,
+          76,
+          77,
+          97,
+          98,
+          99,
+          120,
+          121,
+          122,
+          142,
+          144,
+          145,
+          146,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          243,
+          244,
+          245,
+          247,
+          248,
+          249,
+          271,
+          272,
+          273,
+          277,
+          301,
+          307
+        ],
+        "clan": 55,
+        "color": "#d64545",
+        "fallen": null,
+        "founded": 280,
+        "gift": 2,
+        "gifted": 0,
+        "given": 0,
+        "id": 453,
+        "joined": 0,
+        "keep": null,
+        "lost": 0,
+        "market": 450,
+        "name": "Red",
+        "posted": 0,
+        "pressed": false,
+        "revealed": [],
+        "store": [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "turn": 281,
+      "units": [
+        456,
+        459
+      ]
+    },
+    "clan": {
+      "at": {
+        "q": -3,
+        "r": -5,
+        "terrain": "hills",
+        "tile": 307
+      },
+      "civ": null,
+      "events": [
+        {
+          "alert": false,
+          "civ": null,
+          "clan": 174,
+          "kind": "clanMerged",
+          "market": null,
+          "other": 429,
+          "text": "Clan 174 merges into clan 429",
+          "tile": 278,
+          "turn": 262,
+          "unit": null
+        },
+        {
+          "alert": false,
+          "civ": null,
+          "clan": 429,
+          "kind": "clanStarving",
+          "market": null,
+          "other": null,
+          "text": "Clan 429 is starving",
+          "tile": 307,
+          "turn": 262,
+          "unit": null
+        },
+        {
+          "alert": false,
+          "civ": null,
+          "clan": 174,
+          "kind": "clanDivided",
+          "market": null,
+          "other": 429,
+          "text": "Clan 174 divides; clan 429 makes its home at (-3, -5)",
+          "tile": 307,
+          "turn": 258,
+          "unit": null
+        }
+      ],
+      "freedBy": null,
+      "id": 429,
+      "kind": "clan",
+      "notes": [
+        {
+          "text": "took in clan 174: 1.4 people",
+          "turn": 262
+        },
+        {
+          "text": "began starving: fed 76% of its need, short of shellfish",
+          "turn": 262
+        },
+        {
+          "text": "went to the festival at (-1, -6): worth 13.3 to it",
+          "turn": 259
+        },
+        {
+          "text": "born when clan 174 divided its land",
+          "turn": 258
+        }
+      ],
+      "phase": "main",
+      "state": {
+        "basket": [
+          0.21433613894484577,
+          1.4127628029491688,
+          0.5990145072713673,
+          3.490650196535155,
+          0.0630266945983582,
+          0,
+          0.399472857337429
+        ],
+        "civ": null,
+        "drawn": 0,
+        "fed": false,
+        "fed_ratio": 0.816234434454755,
+        "fields": 0,
+        "gifts": {},
+        "harvest": [
+          0.16368191818818062,
+          1.611924541213136,
+          0.5038934236417241,
+          3.807562386556572,
+          0,
+          0,
+          0
+        ],
+        "home": 307,
+        "hungry": 0,
+        "id": 429,
+        "leaning": {},
+        "lots": [
+          {
+            "good": 6,
+            "markets": [
+              105
+            ],
+            "share": 0.879158342179267,
+            "source": 338
+          },
+          {
+            "good": 6,
+            "markets": [
+              105,
+              105,
+              105,
+              105,
+              105,
+              105
+            ],
+            "share": 0.08136690124537306,
+            "source": 338
+          },
+          {
+            "good": 6,
+            "markets": [
+              105,
+              105
+            ],
+            "share": 0.024696032522411225,
+            "source": 338
+          },
+          {
+            "good": 6,
+            "markets": [
+              105,
+              105,
+              105
+            ],
+            "share": 0.014778724052948737,
+            "source": 338
+          }
+        ],
+        "market": 105,
+        "market_turns": 23,
+        "parent": 174,
+        "people": 6.2217847052599,
+        "routes": [
+          {
+            "cost": 8,
+            "path": [
+              338,
+              369
+            ],
+            "to": 369
+          }
+        ],
+        "since": 258,
+        "sown": [],
+        "starving": false,
+        "store": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.399472857337429
+        ],
+        "territory": [
+          278,
+          307
+        ],
+        "walk": 1.0666666666666667,
+        "walkers": 1
+      },
+      "turn": 281
+    },
+    "armies": [
+      {
+        "armed": 0,
+        "auto_forage": true,
+        "auto_supply": true,
+        "back": null,
+        "banked": 0,
+        "blocked": false,
+        "bows": false,
+        "built": false,
+        "buys_at": null,
+        "civ": 453,
+        "cut": false,
+        "cut_at": null,
+        "cut_by": null,
+        "cut_off": false,
+        "dest": null,
+        "draws_on": {
+          "label": "capital",
+          "name": "its capital",
+          "tile": 166
+        },
+        "food_turns": 5,
+        "forage": false,
+        "foraging": false,
+        "full": false,
+        "guard": [
+          0
+        ],
+        "heard": false,
+        "held": [
+          166
+        ],
+        "home": 166,
+        "homing": false,
+        "hungry": 0,
+        "id": 459,
+        "kind": "camp",
+        "line": {
+          "carry": null,
+          "cost": 0,
+          "path": []
+        },
+        "market": null,
+        "pack_cap": 5,
+        "people": 1,
+        "pillage": false,
+        "resupply": false,
+        "route": null,
+        "routes": [],
+        "stack": [
+          1,
+          0
+        ],
+        "still": 0,
+        "store": [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "supplying": false,
+        "territory": [
+          166
+        ],
+        "tile": 166,
+        "zone_cap": 1
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.1291696092250113
+      ],
+      [
+        454,
+        0.12455627292682148
+      ],
+      [
+        455,
+        0.06868627668762864
+      ]
+    ],
+    "digest": "7d23f1ecadfe9e18"
+  },
+  "after": {
+    "turn": 282,
+    "capital": {
+      "at": {
+        "q": -8,
+        "r": -6,
+        "terrain": "marsh",
+        "tile": 166
+      },
+      "events": [
+        {
+          "alert": false,
+          "civ": 453,
+          "clan": null,
+          "kind": "campResupplied",
+          "market": null,
+          "other": null,
+          "text": "Red's army at (-8, -6) is resupplied",
+          "tile": 166,
+          "turn": 281,
+          "unit": 459
+        },
+        {
+          "alert": false,
+          "civ": 453,
+          "clan": null,
+          "kind": "campRaised",
+          "market": null,
+          "other": null,
+          "text": "Red raises an army at (-8, -6)",
+          "tile": 166,
+          "turn": 281,
+          "unit": 459
+        },
+        {
+          "alert": false,
+          "civ": 453,
+          "clan": null,
+          "kind": "civFounded",
+          "market": 450,
+          "other": null,
+          "text": "Red is founded at (-8, -6), on market 450",
+          "tile": 166,
+          "turn": 280,
+          "unit": null
+        }
+      ],
+      "id": 453,
+      "kind": "civ",
+      "name": "Red",
+      "notes": [
+        {
+          "text": "posted its spare food to its market",
+          "turn": 281
+        },
+        {
+          "text": "collected its levy at its market",
+          "turn": 281
+        },
+        {
+          "text": "the claim adds 1 ((-3, -5)): its land is 44 tile(s)",
+          "turn": 281
+        },
+        {
+          "text": "founded at (-8, -6) with 15 clan(s) in reach",
+          "turn": 280
+        }
+      ],
+      "phase": "main",
+      "state": {
+        "army": {
+          "cut_by_army": 0,
+          "cut_off": 0,
+          "fallen": 0,
+          "foraged": 0,
+          "foraged_tiles": 0,
+          "held": 0,
+          "hungry": 0,
+          "lost": 0,
+          "pillaged": 0,
+          "pillaged_tiles": 0,
+          "raised": 1,
+          "resupplied": 0.5,
+          "starved": 0,
+          "surrendered": 0,
+          "taken": 0
+        },
+        "besieged": false,
+        "capital": 166,
+        "claim": [
+          56,
+          76,
+          77,
+          97,
+          98,
+          99,
+          120,
+          121,
+          122,
+          142,
+          144,
+          145,
+          146,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          243,
+          244,
+          245,
+          247,
+          248,
+          249,
+          271,
+          272,
+          273,
+          277,
+          301,
+          307
+        ],
+        "clan": 55,
+        "color": "#d64545",
+        "fallen": null,
+        "founded": 280,
+        "gift": 2,
+        "gifted": 0,
+        "given": 0,
+        "id": 453,
+        "joined": 0,
+        "keep": null,
+        "lost": 0,
+        "market": 450,
+        "name": "Red",
+        "posted": 8.625483613182727,
+        "pressed": false,
+        "revealed": [],
+        "store": [
+          0.10390624668599098,
+          6.716813393197378,
+          0,
+          3.9990323184065653,
+          0.5194941245864708,
+          0,
+          0
+        ]
+      },
+      "turn": 282,
+      "units": [
+        456,
+        459
+      ]
+    },
+    "clan": {
+      "at": {
+        "q": -3,
+        "r": -5,
+        "terrain": "hills",
+        "tile": 307
+      },
+      "civ": null,
+      "events": [
+        {
+          "alert": false,
+          "civ": null,
+          "clan": 429,
+          "kind": "clanFarming",
+          "market": null,
+          "other": null,
+          "text": "Clan 429 takes up fields at (-3, -5)",
+          "tile": 307,
+          "turn": 281,
+          "unit": null
+        },
+        {
+          "alert": false,
+          "civ": null,
+          "clan": 174,
+          "kind": "clanMerged",
+          "market": null,
+          "other": 429,
+          "text": "Clan 174 merges into clan 429",
+          "tile": 278,
+          "turn": 262,
+          "unit": null
+        },
+        {
+          "alert": false,
+          "civ": null,
+          "clan": 429,
+          "kind": "clanStarving",
+          "market": null,
+          "other": null,
+          "text": "Clan 429 is starving",
+          "tile": 307,
+          "turn": 262,
+          "unit": null
+        },
+        {
+          "alert": false,
+          "civ": null,
+          "clan": 174,
+          "kind": "clanDivided",
+          "market": null,
+          "other": 429,
+          "text": "Clan 174 divides; clan 429 makes its home at (-3, -5)",
+          "tile": 307,
+          "turn": 258,
+          "unit": null
+        }
+      ],
+      "freedBy": null,
+      "id": 429,
+      "kind": "clan",
+      "notes": [
+        {
+          "text": "took in clan 174: 1.4 people",
+          "turn": 262
+        },
+        {
+          "text": "began starving: fed 76% of its need, short of shellfish",
+          "turn": 262
+        },
+        {
+          "text": "went to the festival at (-1, -6): worth 13.3 to it",
+          "turn": 259
+        },
+        {
+          "text": "born when clan 174 divided its land",
+          "turn": 258
+        }
+      ],
+      "phase": "main",
+      "state": {
+        "basket": [
+          0.22073615508281705,
+          4.2502445105801785,
+          0.6242259475921678,
+          3.640737914057783,
+          0.04702060373681803,
+          0,
+          0.39537202275407674
+        ],
+        "civ": null,
+        "drawn": 0,
+        "fed": true,
+        "fed_ratio": 1,
+        "fields": 0.1,
+        "gifts": {},
+        "harvest": [
+          0.16361704165584945,
+          4.663580057133096,
+          0.5038904639691753,
+          3.8075465754380993,
+          0,
+          0,
+          0
+        ],
+        "home": 307,
+        "hungry": 0,
+        "id": 429,
+        "leaning": {},
+        "lots": [
+          {
+            "good": 6,
+            "markets": [
+              105
+            ],
+            "share": 0.8901144653612492,
+            "source": 338
+          },
+          {
+            "good": 6,
+            "markets": [
+              105,
+              105,
+              105,
+              105,
+              105,
+              105
+            ],
+            "share": 0.07398976153165807,
+            "source": 338
+          },
+          {
+            "good": 6,
+            "markets": [
+              105,
+              105
+            ],
+            "share": 0.022456963816293612,
+            "source": 338
+          },
+          {
+            "good": 6,
+            "markets": [
+              105,
+              105,
+              105
+            ],
+            "share": 0.013438809290799148,
+            "source": 338
+          }
+        ],
+        "market": 105,
+        "market_turns": 24,
+        "nursing": 4.977427764207919,
+        "parent": 174,
+        "people": 7.155052411048885,
+        "routes": [
+          {
+            "cost": 8,
+            "path": [
+              338,
+              369
+            ],
+            "to": 369
+          }
+        ],
+        "since": 259,
+        "sown": [
+          [
+            278,
+            0.7199212469467817
+          ],
+          [
+            307,
+            1.051749764560643
+          ]
+        ],
+        "starving": false,
+        "store": [
+          0,
+          0.9462428185431385,
+          0,
+          0.6188336719233678,
+          0,
+          0,
+          0.39537202275407674
+        ],
+        "territory": [
+          278,
+          307
+        ],
+        "walk": 1.0666666666666667,
+        "walkers": 1
+      },
+      "turn": 282
+    },
+    "armies": [
+      {
+        "armed": 0,
+        "auto_forage": true,
+        "auto_supply": true,
+        "back": null,
+        "banked": 0,
+        "blocked": false,
+        "bows": false,
+        "built": false,
+        "buys_at": null,
+        "civ": 453,
+        "cut": false,
+        "cut_at": null,
+        "cut_by": null,
+        "cut_off": false,
+        "dest": null,
+        "draws_on": {
+          "label": "capital",
+          "name": "its capital",
+          "tile": 166
+        },
+        "food_turns": 4,
+        "forage": false,
+        "foraging": false,
+        "full": false,
+        "guard": [
+          1.3333333333333333
+        ],
+        "heard": false,
+        "held": [
+          166
+        ],
+        "home": 166,
+        "homing": false,
+        "hungry": 0,
+        "id": 459,
+        "kind": "camp",
+        "line": {
+          "carry": null,
+          "cost": 0,
+          "path": []
+        },
+        "market": null,
+        "pack_cap": 5,
+        "people": 1,
+        "pillage": false,
+        "resupply": false,
+        "route": null,
+        "routes": [],
+        "stack": [
+          1,
+          0
+        ],
+        "still": 1,
+        "store": [
+          0.0036653670244585876,
+          3.8369403871864307,
+          0,
+          0.14106871970776166,
+          0.0183255260813492,
+          0,
+          0
+        ],
+        "supplying": true,
+        "territory": [
+          166
+        ],
+        "tile": 166,
+        "zone_cap": 1
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.1336850524331412
+      ],
+      [
+        454,
+        0.1347365381173502
+      ],
+      [
+        455,
+        0.06461272398605225
+      ]
+    ],
+    "digest": "74a82873c33ce1a6"
+  },
+  "orders": [
+    {
+      "type": "order",
+      "civ": 453,
+      "order": {
+        "type": "raise",
+        "n": 1,
+        "kind": "camp"
+      }
+    },
+    {
+      "type": "order",
+      "civ": 453,
+      "order": {
+        "type": "claim",
+        "tiles": [
+          56,
+          76,
+          77,
+          97,
+          98,
+          99,
+          120,
+          121,
+          122,
+          142,
+          144,
+          145,
+          146,
+          165,
+          167,
+          168,
+          169,
+          170,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          243,
+          244,
+          245,
+          247,
+          248,
+          249,
+          271,
+          272,
+          273,
+          277,
+          301,
+          307
+        ]
+      }
+    },
+    {
+      "type": "endTurn"
+    }
+  ]
+}

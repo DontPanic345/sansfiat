@@ -1,0 +1,500 @@
+[
+  {
+    "pick": 281,
+    "rows": [
+      {
+        "ai": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 453
+          },
+          "rank": 1,
+          "standing": 0.36964935557756046
+        },
+        "civ": 453,
+        "reach": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 453
+          },
+          "rank": 1,
+          "standing": 0.9092394001498231
+        }
+      },
+      {
+        "ai": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 453
+          },
+          "rank": 3,
+          "standing": 0.0
+        },
+        "civ": 454,
+        "reach": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 454
+          },
+          "rank": 1,
+          "standing": 0.5880130068576178
+        }
+      },
+      {
+        "ai": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 453
+          },
+          "rank": 2,
+          "standing": 0.07790049977125824
+        },
+        "civ": 455,
+        "reach": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 453
+          },
+          "rank": 3,
+          "standing": 0.21629469822672406
+        }
+      }
+    ],
+    "seed": 2,
+    "size": "small"
+  },
+  {
+    "pick": 179,
+    "rows": [
+      {
+        "ai": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 174
+          },
+          "rank": 1,
+          "standing": 0.54508241494384
+        },
+        "civ": 174,
+        "reach": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 175
+          },
+          "rank": 2,
+          "standing": 0.23365481712003947
+        }
+      },
+      {
+        "ai": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 174
+          },
+          "rank": 2,
+          "standing": 0.18631677176851996
+        },
+        "civ": 175,
+        "reach": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 175
+          },
+          "rank": 1,
+          "standing": 0.5410910398892659
+        }
+      },
+      {
+        "ai": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 174
+          },
+          "rank": 3,
+          "standing": 0.0
+        },
+        "civ": 176,
+        "reach": {
+          "end": {
+            "turn": 13,
+            "why": {
+              "fell": {
+                "by": 174
+              }
+            },
+            "winner": 174
+          },
+          "rank": 3,
+          "standing": 0.0
+        }
+      }
+    ],
+    "seed": 3,
+    "size": "small"
+  },
+  {
+    "pick": 250,
+    "rows": [
+      {
+        "ai": {
+          "end": {
+            "turn": 35,
+            "why": "conquest",
+            "winner": 410
+          },
+          "rank": 1,
+          "standing": 0.2373613054451057
+        },
+        "civ": 410,
+        "reach": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 410
+          },
+          "rank": 1,
+          "standing": 0.5754608272276976
+        }
+      },
+      {
+        "ai": {
+          "end": {
+            "turn": 35,
+            "why": "conquest",
+            "winner": 410
+          },
+          "rank": 2,
+          "standing": 0.0
+        },
+        "civ": 411,
+        "reach": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 410
+          },
+          "rank": 2,
+          "standing": 0.30589784382392204
+        }
+      },
+      {
+        "ai": {
+          "end": {
+            "turn": 35,
+            "why": "conquest",
+            "winner": 410
+          },
+          "rank": 2,
+          "standing": 0.0
+        },
+        "civ": 412,
+        "reach": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 412
+          },
+          "rank": 1,
+          "standing": 0.37838640971671034
+        }
+      }
+    ],
+    "seed": 6,
+    "size": "small"
+  },
+  {
+    "pick": 249,
+    "rows": [
+      {
+        "ai": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 347
+          },
+          "rank": 1,
+          "standing": 0.19798766640422222
+        },
+        "civ": 347,
+        "reach": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 347
+          },
+          "rank": 1,
+          "standing": 0.18859024747100814
+        }
+      },
+      {
+        "ai": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 347
+          },
+          "rank": 2,
+          "standing": 0.16956876261466802
+        },
+        "civ": 348,
+        "reach": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 348
+          },
+          "rank": 1,
+          "standing": 0.3535167085663695
+        }
+      },
+      {
+        "ai": {
+          "end": {
+            "turn": 200,
+            "why": "limit",
+            "winner": 347
+          },
+          "rank": 3,
+          "standing": 0.16918985723885094
+        },
+        "civ": 349,
+        "reach": {
+          "end": {
+            "turn": 67,
+            "why": {
+              "fell": {
+                "by": 347
+              }
+            },
+            "winner": 347
+          },
+          "rank": 3,
+          "standing": 0.0
+        }
+      }
+    ],
+    "seed": 9,
+    "size": "small"
+  },
+  {
+    "pick": 280,
+    "rows": [
+      {
+        "ai": {
+          "end": {
+            "turn": 250,
+            "why": "limit",
+            "winner": 744
+          },
+          "rank": 1,
+          "standing": 0.1553269517764702
+        },
+        "civ": 744,
+        "reach": {
+          "end": {
+            "turn": 250,
+            "why": "limit",
+            "winner": 744
+          },
+          "rank": 1,
+          "standing": 0.5541980535347086
+        }
+      },
+      {
+        "ai": {
+          "end": {
+            "turn": 250,
+            "why": "limit",
+            "winner": 744
+          },
+          "rank": 3,
+          "standing": 0.031969488702700055
+        },
+        "civ": 745,
+        "reach": {
+          "end": {
+            "turn": 250,
+            "why": "limit",
+            "winner": 745
+          },
+          "rank": 1,
+          "standing": 0.3597173296931473
+        }
+      },
+      {
+        "ai": {
+          "end": {
+            "turn": 250,
+            "why": "limit",
+            "winner": 744
+          },
+          "rank": 2,
+          "standing": 0.08736626115150703
+        },
+        "civ": 746,
+        "reach": {
+          "end": {
+            "turn": 250,
+            "why": "limit",
+            "winner": 746
+          },
+          "rank": 1,
+          "standing": 0.31786559284190735
+        }
+      }
+    ],
+    "seed": 8,
+    "size": "medium"
+  },
+  {
+    "pick": 294,
+    "rows": [
+      {
+        "ai": {
+          "end": {
+            "turn": 250,
+            "why": "limit",
+            "winner": 592
+          },
+          "rank": 3,
+          "standing": 0.0783504882213768
+        },
+        "civ": 590,
+        "reach": {
+          "end": {
+            "turn": 250,
+            "why": "limit",
+            "winner": 590
+          },
+          "rank": 1,
+          "standing": 0.19892592557625055
+        }
+      },
+      {
+        "ai": {
+          "end": {
+            "turn": 250,
+            "why": "limit",
+            "winner": 592
+          },
+          "rank": 2,
+          "standing": 0.15690595848652739
+        },
+        "civ": 591,
+        "reach": {
+          "end": {
+            "turn": 250,
+            "why": "limit",
+            "winner": 591
+          },
+          "rank": 1,
+          "standing": 0.6030027525052046
+        }
+      },
+      {
+        "ai": {
+          "end": {
+            "turn": 250,
+            "why": "limit",
+            "winner": 592
+          },
+          "rank": 1,
+          "standing": 0.20061841965954424
+        },
+        "civ": 592,
+        "reach": {
+          "end": {
+            "turn": 250,
+            "why": "limit",
+            "winner": 592
+          },
+          "rank": 1,
+          "standing": 0.2933532578195806
+        }
+      }
+    ],
+    "seed": 9,
+    "size": "medium"
+  },
+  {
+    "pick": 309,
+    "rows": [
+      {
+        "ai": {
+          "end": {
+            "turn": 300,
+            "why": "limit",
+            "winner": 1600
+          },
+          "rank": 2,
+          "standing": 0.08348693927505538
+        },
+        "civ": 1599,
+        "reach": {
+          "end": {
+            "turn": 300,
+            "why": "limit",
+            "winner": 1599
+          },
+          "rank": 1,
+          "standing": 0.48633228231063813
+        }
+      },
+      {
+        "ai": {
+          "end": {
+            "turn": 300,
+            "why": "limit",
+            "winner": 1600
+          },
+          "rank": 1,
+          "standing": 0.08472682383277023
+        },
+        "civ": 1600,
+        "reach": {
+          "end": {
+            "turn": 300,
+            "why": "limit",
+            "winner": 1600
+          },
+          "rank": 1,
+          "standing": 0.1365210735725058
+        }
+      },
+      {
+        "ai": {
+          "end": {
+            "turn": 300,
+            "why": "limit",
+            "winner": 1600
+          },
+          "rank": 3,
+          "standing": 0.0
+        },
+        "civ": 1601,
+        "reach": {
+          "end": {
+            "turn": 300,
+            "why": "limit",
+            "winner": 1601
+          },
+          "rank": 1,
+          "standing": 0.47695831979765874
+        }
+      }
+    ],
+    "seed": 8,
+    "size": "large"
+  }
+]
