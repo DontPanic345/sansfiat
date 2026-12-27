@@ -214,6 +214,10 @@ fn apply(w: &mut World, text: &str, since: usize) -> String {
             print!("{}", view::text(w, since));
             "ok".to_string()
         }
+        "clans" => {
+            print!("{}", view::clan_homes(w, true));
+            "ok".to_string()
+        }
         "map" => {
             print!("{}", map_text(w));
             "ok".to_string()

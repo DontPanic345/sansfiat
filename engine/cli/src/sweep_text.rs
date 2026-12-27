@@ -84,7 +84,7 @@ pub(crate) fn print_text(r: &Report) {
         if let Some(gains) = &m.solo {
             let parts: Vec<String> = gains
                 .iter()
-                .map(|g| format!("civ {} {:+.4} (clans {:+.4}, land {:+.4})", g.civ, g.gain, g.clans, g.land))
+                .map(|g| format!("civ {} {:+.4} (clans {:+.4}, units {:+.4})", g.civ, g.gain, g.clans, g.units))
                 .collect();
             println!("        solo: {}", parts.join("; "));
         }
@@ -168,8 +168,8 @@ pub(crate) fn print_text(r: &Report) {
     );
     if let Some(s) = &t.solo {
         println!(
-            "total solo: gain {:+.4} (clans {:+.4}, land {:+.4}) per civ over {} civs; above {} of {} civs by more than {}",
-            s.gain, s.clans, s.land, s.civs, s.above, s.civs, JUDGE.solo_above
+            "total solo: gain {:+.4} (clans {:+.4}, units {:+.4}) per civ over {} civs; above {} of {} civs by more than {}",
+            s.gain, s.clans, s.units, s.civs, s.above, s.civs, JUDGE.solo_above
         );
     }
     let a = &t.armies;

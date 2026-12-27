@@ -60,7 +60,7 @@ pub(crate) struct SoloGain {
     pub(crate) civ: u32,
     pub(crate) gain: f64,
     pub(crate) clans: f64,
-    pub(crate) land: f64,
+    pub(crate) units: f64,
 }
 
 /// One map that was judged.
@@ -208,7 +208,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
             .map(|(&civ, (sw, swatch))| {
                 let (g, cl, la) = at_200(&swatch.scores(&sw, &civs), civ);
                 let (n, ncl, nla) = at_200(&no_claims, civ);
-                SoloGain { civ, gain: g - n, clans: cl - ncl, land: la - nla }
+                SoloGain { civ, gain: g - n, clans: cl - ncl, units: la - nla }
             })
             .collect()
     });
@@ -226,7 +226,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         goods_vs_control,
         no_exchange,
         trade_vs_control,
-        led: map_led(base, &civs, draws),
+        led: map_led(base, &civs, draws, &w),
         size: name.to_string(),
         seed,
         pick: watch.pick(),

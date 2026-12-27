@@ -111,8 +111,9 @@ pub fn occupy(w: &mut World) {
     for id in ids {
         let c = w.clans.get_mut(&id).unwrap();
         c.freed_by = None;
+        let previous = c.civ.or(c.fallen_civ.take());
         let Some(&Some(by)) = occupants.get(&c.home) else { continue };
-        match c.civ {
+        match previous {
             None => come(w, id, by, By::Army),
             Some(from) if from != by => {
                 let home = c.home;

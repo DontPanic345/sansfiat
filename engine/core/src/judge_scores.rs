@@ -143,7 +143,7 @@ pub struct StandingScores {
     pub top_200: Option<f64>,
     /// The civs' Standing summed at +200: the share of the world in any civ.
     pub aligned_200: Option<f64>,
-    /// The share of the world in unaligned clans on some civ's held land at +200.
+    /// The share of the world in units at +200.
     pub units_200: Option<f64>,
 }
 
@@ -152,8 +152,7 @@ pub struct CivStanding {
     pub id: u32,
     pub at_100: Option<f64>,
     pub at_200: Option<f64>,
-    /// At +200, the part of `at_200` from the civ's clans and units, and from unaligned clans on its
-    /// held land.
+    /// At +200, the separate shares from the civ's aligned clans and its units.
     pub clans_200: Option<f64>,
     pub units_200: Option<f64>,
 }

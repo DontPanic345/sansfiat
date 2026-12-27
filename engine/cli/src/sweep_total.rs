@@ -169,7 +169,7 @@ pub(crate) struct TotalSolo {
     pub(crate) civs: usize,
     pub(crate) gain: f64,
     pub(crate) clans: f64,
-    pub(crate) land: f64,
+    pub(crate) units: f64,
     pub(crate) above: u32,
 }
 
@@ -245,7 +245,7 @@ pub(crate) fn total_solo(maps: &[MapJudged]) -> Option<TotalSolo> {
         civs: gains.len(),
         gain: mean(&gains.iter().map(|g| g.gain).collect::<Vec<_>>()),
         clans: mean(&gains.iter().map(|g| g.clans).collect::<Vec<_>>()),
-        land: mean(&gains.iter().map(|g| g.land).collect::<Vec<_>>()),
+        units: mean(&gains.iter().map(|g| g.units).collect::<Vec<_>>()),
         above: gains.iter().filter(|g| g.gain > JUDGE.solo_above).count() as u32,
     })
 }

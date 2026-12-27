@@ -137,3 +137,4 @@ kept unless this file changes them.
 6. Crowding kills: each turn a clan loses a share of its people that rises with the square of the people on its home tile past one clan's size. A lone clan loses none. A death from crowding is not starving, and the judge counts it on its own. (#426)
 
 ---
+7. An army ending a turn on a clan’s home with no rival army there wins an unaligned clan or frees a rival clan. Every clan at that home counts. Allegiance persists after departure. Claims confer no allegiance and unaligned clans can join by leaning on any land. This replaces Decided 2 and the land condition in 3. (#701)

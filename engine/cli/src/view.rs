@@ -173,15 +173,8 @@ pub(crate) fn text(w: &World, since: usize) -> String {
         );
     }
 
-    out += "clan homes:\n";
-    for k in w.clans.values() {
-        let owner = k.civ.map_or("unaligned", |id| w.civs[&id].name.as_str());
-        out += &format!("  clan {} at {} · {owner}", k.id, tile(w, k.home));
-        if let Some(by) = k.freed_by {
-            out += &format!(" · one more turn here for {}'s army to win it", w.civs[&by].name);
-        }
-        out.push('\n');
-    }
+    out += "clans lists every clan's home and civ.\n";
+    out += &clan_homes(w, false);
     out += &town_lines(w, me);
     out += &format!("unaligned clans in reach of your market, leaning to each civ (join at {:.1}, or when your army stands alone on their home; a gift reaches only those that trade there):\n", LEANING.join);
     let reach = w.markets.get(&c.market).map(|m| markets::in_reach(w, m.tile).0).unwrap_or_default();
@@ -228,6 +221,20 @@ pub(crate) fn text(w: &World, since: usize) -> String {
 
     out += &feed(w, me, since);
     out += &legal(w, me);
+    out
+}
+
+/// Clan allegiance by home, or just the clans freed this turn.
+pub(crate) fn clan_homes(w: &World, all: bool) -> String {
+    let mut out = String::new();
+    for k in w.clans.values().filter(|k| all || k.freed_by.is_some()) {
+        let owner = k.civ.map_or("unaligned", |id| w.civs[&id].name.as_str());
+        out += &format!("  clan {} at {} · {owner}", k.id, tile(w, k.home));
+        if let Some(by) = k.freed_by {
+            out += &format!(" · one more turn here for {}'s army to win it", w.civs[&by].name);
+        }
+        out.push('\n');
+    }
     out
 }
 

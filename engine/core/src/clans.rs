@@ -48,6 +48,9 @@ pub struct Clan {
     /// The army that made this clan unaligned this turn.
     #[serde(default)]
     pub freed_by: Option<u32>,
+    /// Clan allegiance before a capital fell during this turn’s fighting. Consumed by occupation.
+    #[serde(skip)]
+    pub(crate) fallen_civ: Option<u32>,
     /// How far an unaligned clan leans towards each civ (civ id to leaning); empty once it
     /// belongs to one.
     #[serde(default)]
@@ -160,6 +163,7 @@ pub fn new_clan(id: u32, home: usize, people: f64) -> Clan {
         walkers: 0.0,
         civ: None,
         freed_by: None,
+        fallen_civ: None,
         leaning: BTreeMap::new(),
         gifts: BTreeMap::new(),
         market_turns: 0,

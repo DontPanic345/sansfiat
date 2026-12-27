@@ -393,7 +393,7 @@ pub fn fall(w: &mut World, civ: u32, by: u32) {
     let clans: Vec<u32> = w.clans.values().filter(|k| k.civ == Some(civ)).map(|k| k.id).collect();
     for id in clans {
         let k = w.clans.get_mut(&id).unwrap();
-        k.civ = None;
+        k.fallen_civ = k.civ.take();
         k.leaning.clear();
         w.note(id, "its civ has fallen: it is unaligned".to_string());
     }
