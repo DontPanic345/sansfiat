@@ -53,7 +53,8 @@ It answers three things:
    step whose work Opus redid wasn't a seam. Name what marked each good seam in the piece and the
    code before the spec cut it, so the next spec can find one by reading.
 3. **A session's size.** A session aims to end with its last turn at 20–25% of the context
-   window. Set each step's context share and compactions beside its estimate, and say, in the
+   window. Minutes are read, never prescribed: a prompt names no time, and where a step ran long
+   or short, the change you propose is to the guidance on its work, not a clock. Set each step's context share and compactions beside its estimate, and say, in the
    axes above, how much work fits that budget. A step far outside the band shows where the
    estimate went wrong.
 
@@ -145,8 +146,9 @@ Writes `owner.md`, `game.md` and `players.md`.
 The owner's notes come first, written to `owner.md` as they came. Then two angles, which read
 them as evidence:
 
-- `game.md`: each piece's question measured on `main`; and the design ledger lines that aren't
-  decisions of the ledger's weight (`review.md`, The design ledger), for the proposal to strike.
+- `game.md`: each piece's acceptance criteria checked on `main`; and the design ledger lines
+  that aren't decisions of the ledger's weight (`review.md`, The design ledger), for the
+  proposal to strike.
 - `players.md`: from the play notes, `play.md` and the judge's sweeps, what a player meets and
   what the AI does.
 
@@ -163,7 +165,7 @@ Writes `docs/proposals/<next>.md` and `<next>-relay.md`, from the retro and the 
 
 `<next>.md` opens with the owner's questions from the retro, answered as the proposal assumes, so
 the owner can change one and see what moves. Each piece is a `### X. Title` section, X a letter,
-with the lines a piece's issue carries (`relay/README.md`): Goal with its question and control,
+with the lines a piece's issue carries (`relay/README.md`): Goal, Acceptance criteria,
 Spec and Spec-review (or Whole), Play, Shape, Design, Decided, In scope, Out of scope, and After
 as `#X`. When the owner merges the proposal PR, the crew opens each section as a piece.
 

@@ -73,6 +73,12 @@ const mint = async (kind, repo, permissions, appId, key, send) => {
     return token;
 };
 
+// What the App's installation on `repo` may do, as GitHub grants it.
+export const installationPermissions = async (repo, appId = process.env.RELAY_APP_ID, key = process.env.RELAY_APP_KEY, send = call) => {
+    if (!appId || !key) throw new Error("RELAY_APP_ID and RELAY_APP_KEY must be set");
+    return (await send("GET", `/repos/${repo}/installation`, appJwt(appId, key))).permissions ?? {};
+};
+
 // The App's full installation token for `repo` ("owner/name"): the crew's own, which can also
 // write the environment's secrets.
 export const appToken = (repo, appId = process.env.RELAY_APP_ID, key = process.env.RELAY_APP_KEY, send = call) =>

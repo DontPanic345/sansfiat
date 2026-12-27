@@ -18,13 +18,23 @@ or a fail check that encodes a rule: name it in the verdict as a rule.
 ## The judge
 
 Judge the change as the judge's verdict below says, from `sansfiat sweep --judge --json` on the
-branch and on `main` and `sansfiat judge --compare` on the two, and read the play note
-(`relay/specs/<piece>/play.md`) when there is one. Where an earlier step saved those sweeps under
+branch and on `main` and `sansfiat judge --compare` on the two, and read QA's note (`relay/specs/<piece>/qa.md`). Where an earlier step saved those sweeps under
 `relay/specs/<piece>/` and the engine hasn't changed since (`git log` says), read its files: run
 a sweep only for a commit nobody swept. The same holds for the buttons script and the tests: CI
 runs them on your push. Your own checking goes where the builds' couldn't: the diff read cold
 against the goal, an earlier piece's question of this milestone that this one could have moved,
 a seed or a case no step ran.
+
+## The owner's lines
+
+Your prompt holds the owner's lines word for word, and QA's verdict on each. Give each line your
+own verdict in `result.json` under `checks`, as QA's are shaped (`id`, `verdict`, `evidence`,
+`note`): `met`, `partly`, `unmet` or `untestable`. Check the line as the owner wrote it, on a real
+map, not as the spec reworded it. Where QA found a line short of met, it stays so until a commit
+after QA's fixes it: fix it if it is small, and name that commit in the check's `fixed`. A line a
+step put off ("next pass", "not done") is unmet. The crew merges on `"merge": true` only when
+every line is met, so a verdict of merge with a line short of met goes to the owner instead:
+say which line, and why, at the top of the PR description.
 
 ## The design ledger
 
@@ -41,9 +51,10 @@ above the `---`.
 ## The PR description
 
 The owner reads it once, on a phone. Rewrite it (`gh pr edit --body`) so it's enough on its
-own: the judge's block (the verdict and a line per score), then the answer to
-the piece's question in the scores with its control, the ledger lines you added, the play
-note's findings if there is one, the screenshots a page piece took, linked at the commit and not
+own: the owner's lines, a row each with your verdict, then the judge's block (the verdict and a
+line per score), then the answer to
+the piece's question in the scores with its control, the ledger lines you added,
+QA's findings, the screenshots a page piece took, linked at the commit and not
 the branch, the play link
 `https://dontpanic345.github.io/sansfiat/b/<branch>/`, and last your verdict: merge, or don't
 and why.

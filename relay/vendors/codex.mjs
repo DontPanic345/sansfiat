@@ -222,10 +222,24 @@ const makeReader = (ran, home, onSignInFailed) => {
     };
 };
 
-// A Codex vendor. `write` puts a refreshed auth.json back into CODEX_AUTH_JSON, given its text.
-export const makeCodex = ({ write = writeBack, home = codexHome, log = defaultLog } = {}) => {
+// What to do when Codex can't sign in, or a refreshed sign-in can't be saved.
+const MAKE_NEW = "make a new sign-in for `CODEX_AUTH_JSON` (relay/README.md, Sign-in)";
+const GRANT = "give the sansfiat-relay App **Environments: write** and accept it on the install";
+
+// A Codex vendor. `write` puts a refreshed auth.json back into CODEX_AUTH_JSON, given its text;
+// `canSave` says whether the App may; `warn` tells the Relay log issue, once a run for each thing.
+export const makeCodex = ({ write = writeBack, home = codexHome, log = defaultLog, warn = defaultWarn, canSave = appCanSave } = {}) => {
     let failed = false;
     let noted = false;
+    let checked = false;
+    const warned = new Set();
+    const loud = (kind, msg) => {
+        if (warned.has(kind)) return Promise.resolve();
+        warned.add(kind);
+        return Promise.resolve()
+            .then(() => warn(msg, vendor.secrets.extra()))
+            .catch((e) => log(`couldn't warn the Relay log: ${e.message}`));
+    };
     let written = null; // what before() last put in auth.json
     let current = null; // the newest auth.json this run has seen: the next before() writes it
     const auth = () => path.join(home(), "auth.json");
@@ -240,6 +254,7 @@ export const makeCodex = ({ write = writeBack, home = codexHome, log = defaultLo
     const onSignInFailed = () => {
         failed = true;
         log("Codex sign-in: make a new one for `CODEX_AUTH_JSON`");
+        loud("refused", `Codex couldn't sign in, so steps held to Codex (Sol, Astra) wait and the rest run on Claude. To sign it in again, ${MAKE_NEW}.`);
     };
     const vendor = {
         name: "codex",
@@ -265,8 +280,24 @@ export const makeCodex = ({ write = writeBack, home = codexHome, log = defaultLo
                 await vendor.after();
             }
         },
+        // The first time in a run, whether a refresh could be saved: one that can't be is lost
+        // when the job ends, and Codex's refresh uses up the stored copy's refresh token.
         before: async () => {
             if (!vendor.signedIn) throw new Error("Codex isn't signed in");
+            if (!checked) {
+                checked = true;
+                let can = null;
+                try {
+                    can = await canSave();
+                } catch (e) {
+                    log(`Codex sign-in: couldn't read the App's permissions (${e.message})`);
+                }
+                if (can === false)
+                    await loud(
+                        "cant-save",
+                        `Relay can't save Codex's sign-in: the App can't write \`CODEX_AUTH_JSON\`. The next time Codex refreshes its sign-in, the refresh is lost when the run ends, and every run after it is signed out. To fix it, ${GRANT}.`,
+                    );
+            }
             signIn();
         },
         // After every session and probe, crashed ones too: Codex replaces its token as it runs.
@@ -285,6 +316,10 @@ export const makeCodex = ({ write = writeBack, home = codexHome, log = defaultLo
                 log("Codex sign-in: wrote the refreshed auth.json back to CODEX_AUTH_JSON");
             } catch (e) {
                 log(`Codex sign-in: couldn't write the refreshed auth.json back (${e.message}); this run keeps the newer file`);
+                await loud(
+                    "write",
+                    `Codex refreshed its sign-in, but Relay couldn't save it to \`CODEX_AUTH_JSON\` (${e.message.split("\n").filter((l) => l.trim()).at(-1)}). This run keeps working on the newer copy, but the next run's sign-in will be refused. To fix it, ${GRANT}, then ${MAKE_NEW}.`,
+                );
             }
         },
         get signedIn() {
@@ -301,6 +336,22 @@ export const makeCodex = ({ write = writeBack, home = codexHome, log = defaultLo
 };
 
 const defaultLog = (msg) => import("../base.mjs").then((b) => b.log(msg));
+
+// A ⚠️ comment on the Relay log issue, which notifies, with the crew's secrets and `hidden` redacted.
+const defaultWarn = async (msg, hidden = []) => {
+    const { log, redact, secrets } = await import("../base.mjs");
+    const { comment } = await import("../github.mjs");
+    const { logIssue } = await import("../commands.mjs");
+    log(msg);
+    await comment(await logIssue(), `⚠️ ${redact(msg, [...secrets(), ...hidden])}`);
+};
+
+// Whether the App's installation may write the relay environment's secrets.
+const appCanSave = async () => {
+    const { installationPermissions } = await import("../token.mjs");
+    const { GH_REPO } = await import("../base.mjs");
+    return (await installationPermissions(GH_REPO)).environments === "write";
+};
 
 // `gh secret set` seals the value with the environment's public key itself. The App's full
 // token does it; a session's token never could.
