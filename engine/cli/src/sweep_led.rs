@@ -3,7 +3,7 @@
 //! played to its end. Doubt is read here: whether the led civ's place in Standing changes after the
 //! pick, whether games end before the limit, and what leading is worth over idling.
 
-use engine::data::END;
+use engine::data::{END, JUDGE};
 use engine::judge::{rank_changes, rank_of};
 use engine::script::Auto;
 use engine::{outlook, rng, units::UnitKind, Action, Config, Order, Phase, Why, World};
@@ -62,7 +62,7 @@ fn reach_orders(w: &mut World, civ: u32) {
     let guards: f64 =
         w.units.values().filter(|u| u.civ == civ && u.camp().is_some() && u.home == capital).map(|u| u.people).sum();
     let claim = outlook::claim_to(w, civ);
-    if guards < 4.0 {
+    if guards < JUDGE.reach_guard {
         let armies = w.units.values().filter(|u| u.civ == civ && u.camp().is_some()).map(|u| Some(u.id));
         let raise = armies
             .chain(std::iter::once(None))
@@ -176,12 +176,8 @@ fn led_run(config: Config, led: u32, player: Player, draws: u32) -> LedRun {
 
 /// The led games of one map: each civ in id order, played and idle, all at once.
 pub(crate) fn map_led(config: Config, civs: &[u32], draws: u32, watched: &World) -> Vec<LedGame> {
-    let mut ai = watched.clone();
-    while !matches!(ai.phase, Phase::Over(_)) {
-        ai.act(Action::EndTurn).expect("the watched game advances");
-    }
-    let Phase::Over(over) = ai.phase else { unreachable!() };
-    let last = &ai.standing[over.turn as usize];
+    let Phase::Over(over) = watched.phase else { panic!("the watched control must reach its end") };
+    let last = &watched.standing[over.turn as usize];
     std::thread::scope(|scope| {
         let handles: Vec<_> = civs
             .iter()
