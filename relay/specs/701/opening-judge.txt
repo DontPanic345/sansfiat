@@ -1,0 +1,13 @@
+turn 179 (+0): civ 174 10.6%, civ 175 6.4%, civ 176 5.4%; leader civ 174
+led civ 176: Standing at +7 5.3% (rank 3) in the game, 5.0% (rank 3) with every civ on the AI, 5.2% (rank 3) idle led civ
+end (game / control / idle): goes on +7 rank 3 / goes on +7 rank 3 / goes on +7 rank 3
+land (game / control): 11 / 16 tiles claimed
+doubt (game / control): lead changes 0 / 0, spread +7 0.074 / 0.081, swings 0 / 0
+motion (game / control): clans changed 9 / 9, people 50.0 / 45.8, land tiles 10 / 22, clans left 0 / 0, claimed tiles taken 0 / 9
+fight (game / control): people fallen 2.45 / 4.30, tiles taken 2 / 1, armies surrendered 0 / 0
+fight by civ (game): 174: fallen 0.74 taken 2 surrendered 0; 175: fallen 0.00 taken 0 surrendered 0; 176: fallen 1.70 taken 0 surrendered 0
+fields (game / control): farming share at +200 - / -, field tiles at +200 - / -, store turns at a pack 3 / 1 of 7
+trade (game): army-turns fed at a foreign market 1 (food 0.0 of 3.0 needed), at its own 0, unit-turns trading 1; trades 529, largest count share at +200 obsidian 0.0%, by worth obsidian 0.0%
+settling, led civ (game / control): settled at +100 - / -, at +200 - / -, settles 0 / 0, back to gathering 0 / 0; towns at +200 0 / 0, capital towns 0 / 0
+player orders: 3 (move 1, raise 2), 42.86 per 100 turns; turns with none 6 of 7, longest run 6
+player lines: 0 refused, 0 noted

@@ -546,3 +546,19 @@ fn the_gift_reaches_the_clans_at_its_market_that_are_not_its_own() {
     visitor(&mut w, theirs, at_big(-3, 2), 5.0, [0.0; N]);
     assert_eq!(civs::gift_reach(&w, civ), 1, "a clan at another market is not reached");
 }
+
+#[test]
+fn a_freed_clan_can_join_by_its_trade_even_on_another_civs_land() {
+    let (mut w, ids, _) = led();
+    let (red, blue, gold) = (ids[0], ids[1], ids[2]);
+    let home = at_big(-4, 0);
+    let k = put(&mut w, &[home], 6.0);
+    w.clans.get_mut(&k).unwrap().civ = Some(blue);
+    w.clans.get_mut(&k).unwrap().leaning.insert(gold, LEANING.join * 2.0);
+    put_camp(&mut w, red, home);
+    engine::leaning::occupy(&mut w);
+    assert_eq!(w.clans[&k].freed_by, Some(red));
+    lean(&mut w);
+    assert_eq!((w.clans[&k].civ, w.clans[&k].freed_by), (Some(gold), None));
+    assert!(w.events.iter().any(|e| e.clan == Some(k) && e.civ == Some(gold) && e.by == Some(By::Trade)));
+}

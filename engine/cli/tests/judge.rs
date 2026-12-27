@@ -20,9 +20,14 @@ fn sweep_judge_json_has_the_claim_groups_and_keys() {
         assert!(m["motion"]["clans_left"].is_u64() && m["motion"]["claim_taken"].is_u64(), "{m}");
         let civs = m["land"]["civs_200"].as_array().expect("land per civ at +200");
         assert!(civs.iter().all(|c| c["claimed"].is_u64() && c["held"].is_u64() && c["guard"].is_f64()), "{m}");
+        for row in m["led"].as_array().expect("led games") {
+            for control in ["auto", "idle", "ai", "reach"] {
+                assert!(row[control]["standing"].is_number() && row[control]["rank"].is_u64(), "{row}");
+            }
+        }
         let solo = m["solo"].as_array().expect("the solo runs, with --solo");
         assert_eq!(solo.len(), 3, "one solo run per civ");
-        assert!(solo.iter().all(|s| s["gain"].is_f64() && s["clans"].is_f64() && s["land"].is_f64()), "{m}");
+        assert!(solo.iter().all(|s| s["gain"].is_f64() && s["clans"].is_f64() && s["units"].is_f64()), "{m}");
         assert!(m["end"]["early"].is_boolean() && m["end"]["capitals_fallen"].is_u64(), "{m}");
         assert!(m["end"]["ranks"].is_object() && m["no_fight"]["end"]["over"]["why"].is_string(), "{m}");
         assert!(m["no_fight"]["end"]["over"]["turn"].is_u64(), "{m}");
