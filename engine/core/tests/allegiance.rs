@@ -188,12 +188,19 @@ fn a_release_marker_is_visible_after_end_and_replays_for_one_turn() {
     while w.phase != engine::Phase::Choose {
         w.run(1);
     }
-    w.act(engine::Action::ChooseCiv { civ: None }).unwrap();
+    w.act(engine::Action::ChooseCiv { civ: Some(455) }).unwrap();
+    w.act(led_order(
+        &w,
+        engine::Order::Raise { n: 2, kind: engine::UnitKind::Camp, fighter: Default::default(), into: None, at: None },
+    ))
+    .unwrap();
+    let army = led_camp(&w);
+    w.act(led_order(&w, engine::Order::Move { unit: army, to: 410 })).unwrap();
     for _ in 0..4 {
         end_turn(&mut w);
     }
     let id = 300;
-    let freed = w.clans[&id].freed.expect("Gold releases clan 300 on the fourth watched end");
+    let freed = w.clans[&id].freed.expect("Gold releases clan 300 on the fourth end of the march");
     assert_eq!(freed.turn + 1, w.turn);
     let reading = inspect(&w, Target::Id(id)).unwrap();
     assert_eq!(reading["civ"], serde_json::Value::Null);
@@ -202,7 +209,75 @@ fn a_release_marker_is_visible_after_end_and_replays_for_one_turn() {
     let replay = World::replay(&serde_json::from_str(&save).unwrap()).unwrap();
     assert_eq!(stats::digest(&w), stats::digest(&replay));
     assert_eq!(inspect(&replay, Target::Id(id)).unwrap(), reading);
-    println!("small 2 watched: release at post-end turn {}, clan {id}, marker {freed:?}", w.turn);
+    println!("small 2 led Gold: release at post-end turn {}, clan {id}, marker {freed:?}", w.turn);
     end_turn(&mut w);
     assert!(w.clans.get(&id).is_none_or(|c| c.freed != Some(freed)));
+}
+
+fn plan(w: &mut World, civ: u32) {
+    engine::units::plan(w, civ, &mut |w, civ, decision| match decision {
+        engine::units::Decision::Order(order) => w.order(civ, order),
+        engine::units::Decision::Gift(food) => w.set_gift(civ, food),
+    });
+}
+
+#[test]
+fn planner_values_residents_together_and_rechecks_the_home() {
+    let (mut w, [red, blue, _], _) = led();
+    let army = put_camp(&mut w, red, at_big(-4, 0));
+    let neutral = at_big(-4, 1);
+    let target = at_big(-2, 0);
+    let free = put(&mut w, &[neutral], 4.0);
+    assert_eq!(w.clans[&free].civ, None);
+    let a = put(&mut w, &[target], 6.0);
+    let b = put(&mut w, &[target], 6.0);
+    for id in [a, b] {
+        w.clans.get_mut(&id).unwrap().civ = Some(blue);
+    }
+    assert_ne!(civs::tile_civ(&w, target), Some(blue));
+    plan(&mut w, red);
+    assert_eq!(w.units[&army].dest(), Some(target));
+    let moved = at_big(-2, 1);
+    for id in [a, b] {
+        w.clans.get_mut(&id).unwrap().home = moved;
+    }
+    plan(&mut w, red);
+    assert_eq!(w.units[&army].dest(), Some(moved));
+    engine::units::step(&mut w);
+    assert_eq!(w.units[&army].home, moved);
+    allegiance::step(&mut w);
+    assert_eq!(w.clans[&a].civ, None);
+    assert_eq!(w.clans[&b].civ, None);
+    plan(&mut w, red);
+    assert_eq!(w.units[&army].dest(), None, "finish the occupation of both homes");
+    engine::units::step(&mut w);
+    allegiance::step(&mut w);
+    assert_eq!(w.clans[&a].civ, Some(red));
+    assert_eq!(w.clans[&b].civ, Some(red));
+}
+
+#[test]
+fn planner_declines_a_held_home_and_intercepts_an_announced_attack() {
+    let (mut w, [red, blue, gold], _) = led();
+    let army = put_camp(&mut w, red, at_big(-4, 0));
+    let target = at_big(-1, 0);
+    let rival = put(&mut w, &[target], 20.0);
+    w.clans.get_mut(&rival).unwrap().civ = Some(blue);
+    put_camp(&mut w, blue, target);
+    let free = at_big(-4, 1);
+    put(&mut w, &[free], 4.0);
+    plan(&mut w, red);
+    assert_eq!(w.units[&army].dest(), Some(free), "an equal opposing stack blocks the richer home");
+
+    let threatened = at_big(-2, 0);
+    let own = put(&mut w, &[threatened], 7.0);
+    w.clans.get_mut(&own).unwrap().civ = Some(red);
+    let attacker = put_camp(&mut w, gold, at_big(-2, -2));
+    w.order(gold, engine::Order::Move { unit: attacker, to: threatened }).unwrap();
+    plan(&mut w, red);
+    assert_eq!(w.units[&army].dest(), Some(threatened), "a home under an imminent attack comes first");
+    engine::units::step(&mut w);
+    allegiance::step(&mut w);
+    assert_eq!(w.clans[&own].civ, Some(red));
+    assert_eq!(w.units[&army].home, threatened);
 }

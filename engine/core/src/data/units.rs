@@ -60,6 +60,10 @@ pub struct PlanRules {
     pub party: f64,
     /// How many of the nearest rival tiles an army weighs when it picks one to pillage.
     pub looks: usize,
+    /// Ends to look ahead for an announced home attack; also the nearby capital warning radius.
+    pub home_warning: i32,
+    /// Value of winning rival people, who are also lost to a competing civ.
+    pub rival_people: f64,
     pub note: &'static str,
 }
 
@@ -82,12 +86,15 @@ pub const PLAN: PlanRules = PlanRules {
     low: 1.0,
     party: 4.0,
     looks: 12,
+    home_warning: 2,
+    rival_people: 2.0,
     note: "Tuned on the seven retro maps against the judge's led games (relay/specs/157/canvas.md): feed 1.5 fills \
            a pack past spoilage where 1.25 never did; march 3 or 4 and a party of 4 keep an army where its pack \
            and the land feed it (a stack of 14 sent 16 steps starved every time); low 1 turns a party back \
            before it starves and still reaches a rival (2 kept every warrior fed but took 5 tiles against 17). hold 15 (relay/specs/336/scores.md): at 6 a party of 4 never widens the claim it is \
            founded with and 8 tiles change hands on the retro maps; at 15, 36 do and the lead changes 13 times; \
-           at 30 the claims cover the map and one capital falls where two did.",
+           at 30 the claims cover the map and one capital falls where two did. Home planning looks two ends ahead \
+           to allow interception and values a rival resident twice because it moves both Standing numerators.",
 };
 
 pub struct UnitRules {
