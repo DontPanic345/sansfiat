@@ -190,7 +190,7 @@ button.link:hover { background:none; }
 #tests-error:empty, #tests-result:empty { display:none; }
 .tests-body { display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start; }
 #tests-scene { flex:1 1 520px; min-width:0; }
-#tests-mapbox { position:relative; height:min(60vh, 560px); min-height:320px; background:#0b0e12; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+#tests-mapbox { position:relative; height:min(50vh, 500px); min-height:320px; background:#0b0e12; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
 #tests-map { position:absolute; inset:0; display:block; cursor:default; }
 #tests-holds { list-style:none; margin:0; padding:0; flex:0 1 340px; display:flex; flex-direction:column; gap:8px; }
 #tests-holds li { border:1px solid var(--line); border-radius:6px; padding:8px 10px; display:flex; flex-direction:column; gap:2px; background:var(--panel); }

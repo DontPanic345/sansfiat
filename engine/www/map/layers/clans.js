@@ -100,7 +100,7 @@ function layout(model, view) {
     const Y = PLACE.yard;
     clans.forEach((c, j) => {
       const people = Math.sqrt(c.people);
-      let ax = view.px[home] - beside, ay = view.py[home] + CLAN.feet, h, spread = 0; // `spread`: a yard row's x offset, as a share of the row's width
+      let ax = view.px[home] - beside, ay = view.py[home] + (beside ? CLAN.feet / 2 : CLAN.feet), h, spread = 0; // `spread`: a yard row's x offset, as a share of the row's width
       if (yard.has(home)) {
         // On a place's tile: rows in front of the place, the back row first, each spread across the yard.
         const row = Math.floor(j / Y.perRow), m = Math.min(Y.perRow, n - row * Y.perRow), at = j - row * Y.perRow;
