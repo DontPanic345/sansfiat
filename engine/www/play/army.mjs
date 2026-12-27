@@ -147,6 +147,14 @@ try {
   }
   need((await home()) >= HOME, `${(await home()).toFixed(1)} people stay at the capital`);
 
+  // Reinforce the marching stack through its panel. The rival can muster while it approaches;
+  // the two-person lineup alone retreats from that fight before its contested panel can be read.
+  await selectKey(page, armyKey, army.tile);
+  for (let i = 0; i < 2; i++) {
+    need((await page.stepper('Raise…', { n: 1, option: 'warriors', go: true })).go, 'a warrior reinforces the marching army');
+  }
+  need((await page.eval(`game.view().units[${army.id}].stack[0]`)) === 3, 'three warriors march with the archer');
+
   // March: Move to… onto a rival army's tile if there is one (it is at the capital's door), else a rival's land tile: a contested one if the corridors meet one, else the nearest one held.
   const target = await page.eval(`(() => { const v = game.view(), L = game.layout(), me = ${me};
     const u = v.units[${army.id}];
