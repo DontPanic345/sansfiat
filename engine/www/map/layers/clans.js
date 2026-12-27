@@ -67,15 +67,16 @@ function flatDots(model, view) {
   const dots = [];
   for (const [home, clans] of byHome(model, view)) {
     const n = clans.length;
+    const beside = n <= 2 && model.stacks.get(home)?.length === 1 ? RING : 0;
     clans.forEach((c, k) => {
       if (n === 1) {
-        dots.push({ c, x: view.px[home], y: view.py[home], r: Math.min(0.75, Math.max(px * 2.2, 0.16 * Math.sqrt(c.people))) });
+        dots.push({ c, x: view.px[home] - beside, y: view.py[home], r: Math.min(0.75, Math.max(px * 2.2, 0.16 * Math.sqrt(c.people))) });
         return;
       }
       const a = -Math.PI / 2 + (2 * Math.PI * k) / n;
       dots.push({
         c,
-        x: view.px[home] + RING * Math.cos(a),
+        x: view.px[home] - beside + RING * Math.cos(a),
         y: view.py[home] + RING * Math.sin(a),
         r: Math.min(SHARED_MAX, Math.max(px * 2.2, 0.1 * Math.sqrt(c.people))),
       });
@@ -95,10 +96,11 @@ function layout(model, view) {
   const yard = yardTiles(model, view);
   for (const [home, clans] of byHome(model, view)) {
     const n = clans.length;
+    const beside = n <= 2 && model.stacks.get(home)?.length === 1 && !yard.has(home) ? CLAN.ring : 0;
     const Y = PLACE.yard;
     clans.forEach((c, j) => {
       const people = Math.sqrt(c.people);
-      let ax = view.px[home], ay = view.py[home] + CLAN.feet, h, spread = 0; // `spread`: a yard row's x offset, as a share of the row's width
+      let ax = view.px[home] - beside, ay = view.py[home] + (beside ? CLAN.feet / 2 : CLAN.feet), h, spread = 0; // `spread`: a yard row's x offset, as a share of the row's width
       if (yard.has(home)) {
         // On a place's tile: rows in front of the place, the back row first, each spread across the yard.
         const row = Math.floor(j / Y.perRow), m = Math.min(Y.perRow, n - row * Y.perRow), at = j - row * Y.perRow;
@@ -122,7 +124,7 @@ function layout(model, view) {
         const half = Math.min(Y.span / 2, (mid <= 0.5 ? HEX_HALF : HEX_HALF * 2 * (1 - mid)) - Y.margin);
         ax += 2 * spread * Math.max(half, 0);
       }
-      items.push({ c, civ: model.clanCiv.get(c.id) ?? null, kind, ax, ay, h });
+      items.push({ c, civ: c.civ ?? null, kind, ax, ay, h });
     });
   }
   return items.sort((a, b) => a.ay - b.ay || a.c.id - b.c.id);
@@ -140,7 +142,7 @@ export function draw(ctx, model, view) {
       drawCircle(ctx, model, view, d.c, d.x, d.y, d.r, px);
       const [x, y] = toCanvas(view, d.x - d.r, d.y - d.r);
       const size = 2 * d.r * view.k * view.dpr;
-      view.stats.clans.push({ clan: d.c.id, civ: model.clanCiv.get(d.c.id) ?? null, kind: 'dot', x, y, w: size, h: size, starving: !!d.c.starving });
+      view.stats.clans.push({ clan: d.c.id, civ: d.c.civ ?? null, kind: 'dot', x, y, w: size, h: size, starving: !!d.c.starving });
     }
     return;
   }
@@ -155,7 +157,7 @@ export function draw(ctx, model, view) {
 
 /** Main's circle for one clan at the flat zoom, with its settled square and its starving ring. */
 function drawCircle(ctx, model, view, c, x, y, r, px) {
-  const civId = model.clanCiv.get(c.id);
+  const civId = c.civ;
   ctx.beginPath();
   ctx.arc(x, y, r, 0, 2 * Math.PI);
   ctx.fillStyle = civId != null ? model.v.civs[civId].color : UNALIGNED;
@@ -280,6 +282,6 @@ function flatFill(ctx, model, view, id, colour) {
   const d = flatDots(model, view).find((x) => x.c.id === id);
   ctx.beginPath();
   ctx.arc(d.x, d.y, d.r, 0, 2 * Math.PI);
-  ctx.fillStyle = colour ?? clothOf(model, model.clanCiv.get(id) ?? null);
+  ctx.fillStyle = colour ?? clothOf(model, d.c.civ ?? null);
   ctx.fill();
 }

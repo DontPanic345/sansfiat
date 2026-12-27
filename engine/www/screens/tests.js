@@ -4,6 +4,8 @@
 
 import { MapView } from '../map/view.js';
 import { build } from '../model.js';
+import { candidates, describe, keyOf, tileOf } from '../panels.js';
+import { render } from '../panel.js';
 import { app } from '../app.js';
 import { holdItems, listRows, resultLine } from '../tests-view.js';
 
@@ -16,6 +18,7 @@ let sim = null; // the chosen test's Sim, with its run
 let json = null; // the chosen test's file text: Again builds it afresh
 let layout = null;
 let model = null; // the view model of the test's Sim
+let selected = null;
 let current = null; // test_state() as last read
 let timer = null;
 let pace = PACE;
@@ -27,7 +30,7 @@ export function init() {
     terrain: app.data.TERRAIN,
     rules: app.data.RULES,
     atlas: app.atlas,
-    onPick: () => {},
+    onPick: pick,
     onHover: () => {},
     onHoverEnd: () => {},
   });
@@ -62,10 +65,40 @@ export const state = () => current;
 
 /** The chosen test's view (`Sim.view()`, as the play screen reads it), or null on the list. */
 export const v = () => model?.v ?? null;
+export const map = () => mapView;
+export const simulation = () => sim;
+export const shape = () => selected && sim ? describe(ctx(), selected) : null;
+
+function ctx() {
+  const { TERRAIN, GOODS, RULES } = app.data;
+  return { v: model.v, model, layout, terrain: TERRAIN, goods: GOODS, rules: RULES, sim, view: mapView, routing: {} };
+}
+
+function pick(tile) {
+  const things = candidates(ctx(), tile);
+  const index = things.findIndex((s) => keyOf(s) === keyOf(selected));
+  select(tile < 0 ? null : things[(index + 1) % things.length]);
+}
+
+function select(sel) {
+  selected = sel;
+  const panel = shape();
+  if (!panel) selected = null;
+  mapView.setSelection(selected ? tileOf(ctx(), selected) : -1, selected?.kind === 'unit' ? selected.id : -1);
+  mapView.setHighlight(selected?.kind === 'clan' ? { clan: selected.id, market: null } : null);
+  document.body.dataset.selected = keyOf(selected);
+  render($('tests-detail'), panel && { ...panel, buttons: [], hint: null, numbers: panel.numbers.map(({ pick, ...n }) => n) }, {
+    select, centre: (tile) => mapView.centreOn(tile),
+  });
+}
+
 
 function showList() {
   stop();
   sim = null;
+  model = null;
+  selected = null;
+  document.body.dataset.selected = '';
   json = null;
   current = null;
   $('tests-open').hidden = true;
@@ -99,6 +132,7 @@ function start(text) {
     return;
   }
   sim = next;
+  selected = null;
   json = text;
   const t = JSON.parse(text);
   const listed = tests().find((x) => x.name === t.name);
@@ -135,6 +169,7 @@ function paint(s) {
   current = s;
   model = build(sim, layout, app.data.RULES);
   mapView.setModel(model);
+  select(selected);
   mapView.drawNow();
   $('tests-turn').textContent = `${s.turn} of ${s.turns}`;
   $('tests-result').textContent = resultLine(s);

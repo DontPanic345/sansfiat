@@ -161,3 +161,13 @@ pub struct JudgeRules {
 }
 
 pub const JUDGE: JudgeRules = JudgeRules { lead_margin: 0.005, sample: 10, flip_window: 10, solo_above: 0.005 };
+
+pub struct ReachRules {
+    pub guard: f64,
+    pub note: &'static str,
+}
+
+pub const REACH: ReachRules = ReachRules {
+    guard: 4.0,
+    note: "The milestone 5 Reach player raises one warrior while its capital guard has fewer than four people.",
+};

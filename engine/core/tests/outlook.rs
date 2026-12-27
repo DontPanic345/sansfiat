@@ -10,7 +10,7 @@ use engine::outlook;
 use engine::Order;
 
 #[test]
-fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_brings_the_clan() {
+fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_changes_only_land() {
     let (mut w, ids, _) = led();
     let red = ids[0];
     // An unaligned clan three steps south of Red's capital: its first claim is the ring one step out.
@@ -30,12 +30,14 @@ fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_pressing_it_bring
     assert_eq!(to.tiles.len(), 2, "two new tiles: {:?}", to.tiles);
     assert_eq!(to.tiles.last(), Some(&home), "the path ends on the home");
     let line = outlook::reach_line(&w, red);
-    assert!(line.starts_with("in reach: claim 2 tiles to (-5, 3) ((-5, 2), (-5, 3)): brings clan 9000"), "{line}");
-    // Pressing it: the claim the line names brings the clan.
+    assert!(line.contains("clan 9000's home at (-5, 3)") && line.contains("to join it"), "{line}");
+    assert!(!line.contains("claim 2 tiles"), "{line}");
+    // The claim target still reaches the home for the historical Reach policy.
     let mut tiles = w.civs[&red].claim.clone();
     tiles.extend(&to.tiles);
     w.order(red, Order::Claim { tiles }).expect("the named claim is accepted");
-    assert_eq!(w.clans[&id].civ, Some(red), "the clan joins at once");
+    assert_eq!(engine::claim::tile_civ(&w, home), Some(red));
+    assert_eq!(w.clans[&id].civ, None, "the clan stays unaligned");
 }
 
 #[test]
@@ -104,7 +106,7 @@ fn nothing_in_reach_says_so_and_names_the_nearest_of_each() {
     let line = outlook::reach_line(&w, red);
     assert!(line.starts_with("nothing you can order now brings a clan or a rival's land"), "{line}");
     assert!(line.contains("the nearest clan not yours is clan"), "{line}");
-    assert!(line.contains("past every store's reach"), "{line}");
+    assert!(line.contains("beyond a feasible march now"), "{line}");
 }
 
 #[test]
@@ -121,4 +123,39 @@ fn the_capital_line_names_its_guard_and_the_nearest_rival_army() {
         line.starts_with("no army of yours on it: a rival army that ends its turn there takes it, and the game"),
         "{line}"
     );
+}
+
+#[test]
+fn a_release_on_the_armys_home_is_the_hold_in_reach() {
+    let (mut w, ids, clans) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    let home = at_big(-4, 0);
+    let id = clans[1];
+    w.clans.get_mut(&id).unwrap().actor.home = home;
+    let army = put_camp(&mut w, red, home);
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains(&format!("march army {army} to clan {id}")) && line.contains("to free it"), "{line}");
+    engine::allegiance::step(&mut w);
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains(&format!("hold army {army} alone")) && line.contains(&format!("win clan {id}")), "{line}");
+    put_camp(&mut w, blue, home);
+    let line = outlook::reach_line(&w, red);
+    assert!(!line.contains(&format!("win clan {id}")), "{line}");
+}
+
+#[test]
+fn a_fed_mobile_army_can_reach_a_home_past_its_supply_ring() {
+    let (mut w, ids, clans) = led();
+    let red = ids[0];
+    let id = clans[1];
+    let home = at_big(-5, 8);
+    w.clans.get_mut(&id).unwrap().actor.home = home;
+    let army = camp_id(&w, red);
+    let pack = engine::units::pack_cap(w.units[&army].people);
+    w.units.get_mut(&army).unwrap().store[1] = pack;
+    assert!(engine::units::ring(&w, red).get(&home).is_none_or(|&s| s >= 1.0));
+    let r = outlook::reach(&w, red);
+    let target = r.home.expect("the pack carries it beyond the ring");
+    assert_eq!((target.clan, target.home, target.army), (id, home, Some(army)));
+    w.check_order(red, &Order::Move { unit: army, to: home }).unwrap();
 }

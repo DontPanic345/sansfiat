@@ -159,9 +159,9 @@ export const open = async (query = '', { size = 'laptop', path = 'index.html', r
   const tile = async (i) => {
     // A map still easing to a centre (after Lead, say) moves the tile under the pointer: wait for it.
     await until('!game.map.anim', 10_000);
-    const at = () => evaluate(`(() => { const r = document.getElementById('map').getBoundingClientRect(); const p = game.map.screenOf(${i});
+    const at = () => evaluate(`(() => { const r = game.map.canvas.getBoundingClientRect(); const p = game.map.screenOf(${i});
       const inside = p.x >= r.left && p.x < r.right && p.y >= r.top && p.y < r.bottom;
-      return { x: p.x, y: p.y, inside: inside && document.elementFromPoint(p.x, p.y)?.id === 'map' }; })()`);
+      return { x: p.x, y: p.y, inside: inside && document.elementFromPoint(p.x, p.y) === game.map.canvas }; })()`);
     let p = await at();
     if (!p.inside) {
       await evaluate('game.map.fit()');
@@ -252,7 +252,7 @@ export const open = async (query = '', { size = 'laptop', path = 'index.html', r
     /** The bottom panel as the page draws it: its name, doing line, numbers (with tooltips), list rows,
      *  reasons, buttons (greyed or not, with their tooltips), the refusal line and the hint. Null if hidden. */
     panel: () =>
-      evaluate(`(() => { const d = document.getElementById('detail'); if (!d.firstElementChild) return null;
+      evaluate(`(() => { const d = document.getElementById(game.screen() === 'tests' ? 'tests-detail' : 'detail'); if (!d.firstElementChild) return null;
         const t = (e) => (e ? e.textContent.trim() : null);
         return {
           name: t(d.querySelector('h2 span')),
@@ -304,7 +304,7 @@ export const open = async (query = '', { size = 'laptop', path = 'index.html', r
      *  the selected thing's tile moves to the next thing there. Returns the selection's key. */
     select: async function (i, kind) {
       for (let n = 0; n < 8; n++) {
-        const [now, at] = await evaluate(`(() => { const s = document.body.dataset.selected || ''; const [k, id] = s.split(':'); const v = game.view();
+        const [now, at] = await evaluate(`(() => { const s = document.body.dataset.selected || ''; const [k, id] = s.split(':'); const v = game.screen() === 'tests' ? game.testView() : game.view();
           return [s, k === 'unit' ? v.units[id]?.tile : k === 'civ' ? v.civs[id]?.capital : k === 'clan' ? v.clans[id]?.home
             : k === 'festival' ? v.markets[id]?.tile : Number(id)]; })()`);
         if (now.startsWith(`${kind}:`) && at === i) return now;

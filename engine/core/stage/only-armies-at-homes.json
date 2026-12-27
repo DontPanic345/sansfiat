@@ -1,0 +1,123 @@
+{
+  "name": "only-armies-at-homes",
+  "claim": "Claims, zones and scouts leave residents free. Two surviving rival armies on one home change neither resident; a sole army on another home joins its free resident.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ . . . . . . . ~",
+    "     ~ . . . . . . . . ~",
+    "    ~ . . . . . . . . . ~",
+    "   ~ . . . . . . . . . . ~",
+    "  ~ . . . . . . . . . . . ~",
+    " ~ . . . . . . . . . . . . ~",
+    "~ . . . . . . . . . . . . . ~",
+    " ~ . . . . . . . . . . . . ~",
+    "  ~ . . . . . . . . . . . ~",
+    "   ~ . . . . . . . . . . ~",
+    "    ~ . . . . . . . . . ~",
+    "     ~ . . . . . . . . ~",
+    "      ~ . . . . . . . ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . C . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . J . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . . . . . . . . .",
+    ". . . A X K H T . . . B . . .",
+    " . . . . . . Z V . . . . . .",
+    "  . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {"mark": "A"},
+    {"mark": "B"},
+    {"mark": "C"}
+  ],
+  "people": 10,
+  "lead": 0,
+  "food": [
+    {"at": {"mark": "A"}, "good": 0, "amount": 60},
+    {"at": {"mark": "A"}, "good": 1, "amount": 60},
+    {"at": {"mark": "A"}, "good": 2, "amount": 60},
+    {"at": {"mark": "A"}, "good": 3, "amount": 60},
+    {"at": {"mark": "A"}, "good": 4, "amount": 60},
+    {"at": {"mark": "B"}, "good": 0, "amount": 60},
+    {"at": {"mark": "B"}, "good": 1, "amount": 60},
+    {"at": {"mark": "B"}, "good": 2, "amount": 60},
+    {"at": {"mark": "B"}, "good": 3, "amount": 60},
+    {"at": {"mark": "B"}, "good": 4, "amount": 60},
+    {"at": {"mark": "C"}, "good": 0, "amount": 60},
+    {"at": {"mark": "C"}, "good": 1, "amount": 60},
+    {"at": {"mark": "C"}, "good": 2, "amount": 60},
+    {"at": {"mark": "C"}, "good": 3, "amount": 60},
+    {"at": {"mark": "C"}, "good": 4, "amount": 60},
+    {"at": {"mark": "H"}, "good": 0, "amount": 60},
+    {"at": {"mark": "H"}, "good": 1, "amount": 60},
+    {"at": {"mark": "H"}, "good": 2, "amount": 60},
+    {"at": {"mark": "H"}, "good": 3, "amount": 60},
+    {"at": {"mark": "H"}, "good": 4, "amount": 60},
+    {"at": {"mark": "K"}, "good": 0, "amount": 60},
+    {"at": {"mark": "K"}, "good": 1, "amount": 60},
+    {"at": {"mark": "K"}, "good": 2, "amount": 60},
+    {"at": {"mark": "K"}, "good": 3, "amount": 60},
+    {"at": {"mark": "K"}, "good": 4, "amount": 60},
+    {"at": {"mark": "Z"}, "good": 0, "amount": 60},
+    {"at": {"mark": "Z"}, "good": 1, "amount": 60},
+    {"at": {"mark": "Z"}, "good": 2, "amount": 60},
+    {"at": {"mark": "Z"}, "good": 3, "amount": 60},
+    {"at": {"mark": "Z"}, "good": 4, "amount": 60},
+    {"at": {"mark": "V"}, "good": 0, "amount": 60},
+    {"at": {"mark": "V"}, "good": 1, "amount": 60},
+    {"at": {"mark": "V"}, "good": 2, "amount": 60},
+    {"at": {"mark": "V"}, "good": 3, "amount": 60},
+    {"at": {"mark": "V"}, "good": 4, "amount": 60},
+    {"at": {"mark": "J"}, "good": 0, "amount": 60},
+    {"at": {"mark": "J"}, "good": 1, "amount": 60},
+    {"at": {"mark": "J"}, "good": 2, "amount": 60},
+    {"at": {"mark": "J"}, "good": 3, "amount": 60},
+    {"at": {"mark": "J"}, "good": 4, "amount": 60},
+    {"at": {"mark": "T"}, "good": 0, "amount": 60},
+    {"at": {"mark": "T"}, "good": 1, "amount": 60},
+    {"at": {"mark": "T"}, "good": 2, "amount": 60},
+    {"at": {"mark": "T"}, "good": 3, "amount": 60},
+    {"at": {"mark": "T"}, "good": 4, "amount": 60}
+  ],
+  "clans": [
+    {"home": {"mark": "H"}, "tiles": [{"mark": "H"}], "people": 5, "civ": 1},
+    {"home": {"mark": "H"}, "tiles": [{"mark": "H"}, {"mark": "T"}], "people": 5, "civ": null},
+    {"home": {"mark": "K"}, "tiles": [{"mark": "K"}], "people": 5, "civ": null},
+    {"home": {"mark": "Z"}, "tiles": [{"mark": "Z"}], "people": 5, "civ": null},
+    {"home": {"mark": "V"}, "tiles": [{"mark": "V"}], "people": 5, "civ": null},
+    {"home": {"mark": "J"}, "tiles": [{"mark": "J"}], "people": 5, "civ": null}
+  ],
+  "armies": [
+    {"civ": 0, "at": {"mark": "H"}, "people": 4, "pack": 20},
+    {"civ": 1, "at": {"mark": "H"}, "people": 4, "pack": 20},
+    {"civ": 2, "at": {"mark": "J"}, "people": 4, "pack": 20}
+  ],
+  "scouts": [
+    {"civ": 1, "at": {"mark": "V"}, "pack": 30}
+  ],
+  "stores": [
+    {"civ": 0, "food": 50},
+    {"civ": 1, "food": 0},
+    {"civ": 2, "food": 0}
+  ],
+  "turns": 1,
+  "orders": [
+    {"turn": 0, "civ": 0, "order": {"type": "claim", "tiles": [{"mark": "A"}, {"mark": "X"}, {"mark": "K"}]}},
+    {"turn": 0, "civ": 0, "order": {"type": "zone", "unit": {"camp": 0}, "tiles": [{"mark": "Z"}]}}
+  ],
+  "holds": [
+    {"at": 1, "fact": {"all": [{"armyAt": {"civ": 0, "at": {"mark": "H"}}}, {"armyAt": {"civ": 1, "at": {"mark": "H"}}}, {"armyPeople": {"civ": 0, "gt": 0}}, {"armyPeople": {"civ": 1, "gt": 0}}, {"resident": {"id": 16, "at": {"mark": "H"}, "civ": 1, "freedBy": null, "fed": true}}, {"resident": {"id": 17, "at": {"mark": "H"}, "civ": null, "freedBy": null, "fed": true}}]}},
+    {"at": 1, "fact": {"all": [{"landOf": {"at": {"mark": "K"}, "civ": 0}}, {"standing": {"civ": 0, "eq": 18.730925859960915}}, {"resident": {"id": 18, "at": {"mark": "K"}, "civ": null, "freedBy": null, "fed": true}}, {"heldBy": {"at": {"mark": "Z"}, "civ": 0}}, {"resident": {"id": 19, "at": {"mark": "Z"}, "civ": null, "freedBy": null, "fed": true}}, {"scoutAt": {"civ": 1, "at": {"mark": "V"}}}, {"resident": {"id": 20, "at": {"mark": "V"}, "civ": null, "freedBy": null, "fed": true}}]}},
+    {"at": 1, "fact": {"all": [{"armyAt": {"civ": 2, "at": {"mark": "J"}}}, {"armyPeople": {"civ": 2, "gt": 0}}, {"resident": {"id": 21, "at": {"mark": "J"}, "civ": 2, "freedBy": null, "fed": true}}]}}
+  ]
+}

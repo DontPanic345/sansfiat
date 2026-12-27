@@ -1,0 +1,3966 @@
+[
+  {
+    "label": "Red pick",
+    "turn": 281,
+    "id": 429,
+    "tile": 307,
+    "civ": null,
+    "freedBy": null,
+    "population": 6.2217847052599,
+    "owner": "Unaligned",
+    "doing": "Walks to festival 105",
+    "reasons": [
+      "262 · took in clan 174: 1.4 people",
+      "262 · began starving: fed 76% of its need, short of shellfish",
+      "259 · went to the festival at (-1, -6): worth 13.3 to it",
+      "258 · born when clan 174 divided its land"
+    ],
+    "events": []
+  },
+  {
+    "label": "Red march",
+    "turn": 282,
+    "id": 459,
+    "tile": 248,
+    "dest": 307,
+    "people": 1,
+    "notes": [
+      {
+        "text": "marching to (-3, -5), 6 steps away",
+        "turn": 281
+      },
+      {
+        "text": "raised at (-8, -6) with 1 warriors from its clans",
+        "turn": 281
+      }
+    ],
+    "doing": "Marching to -3, -5: 1 turn",
+    "reasons": [
+      "281 · marching to (-3, -5), 6 steps away",
+      "281 · raised at (-8, -6) with 1 warriors from its clans"
+    ]
+  },
+  {
+    "label": "Red approach",
+    "turn": 282,
+    "id": 429,
+    "tile": 307,
+    "civ": null,
+    "freedBy": null,
+    "population": 7.155052411048885,
+    "owner": "Unaligned",
+    "doing": "Walks to festival 105",
+    "reasons": [
+      "262 · took in clan 174: 1.4 people",
+      "262 · began starving: fed 76% of its need, short of shellfish",
+      "259 · went to the festival at (-1, -6): worth 13.3 to it",
+      "258 · born when clan 174 divided its land"
+    ],
+    "events": []
+  },
+  {
+    "label": "Red arrival",
+    "turn": 283,
+    "id": 459,
+    "tile": 307,
+    "dest": null,
+    "people": 1,
+    "notes": [
+      {
+        "text": "its line is cut: it can't carry a turn's food for its warriors",
+        "turn": 282
+      },
+      {
+        "text": "arrived at (-3, -5)",
+        "turn": 282
+      },
+      {
+        "text": "marching to (-3, -5), 6 steps away",
+        "turn": 281
+      },
+      {
+        "text": "raised at (-8, -6) with 1 warriors from its clans",
+        "turn": 281
+      }
+    ],
+    "doing": "Cut off: its line can't feed it",
+    "reasons": [
+      "282 · its line is cut: it can't carry a turn's food for its warriors",
+      "282 · arrived at (-3, -5)",
+      "281 · marching to (-3, -5), 6 steps away",
+      "281 · raised at (-8, -6) with 1 warriors from its clans"
+    ]
+  },
+  {
+    "label": "Red won",
+    "turn": 283,
+    "id": 429,
+    "tile": 307,
+    "civ": 453,
+    "freedBy": null,
+    "population": 4.114155136353109,
+    "owner": "Red",
+    "doing": "Farms a fifth of its days; walks to festival 105",
+    "reasons": [
+      "282 · joined Red: Red's army stands on its home",
+      "282 · divided at 8 people (it splits at 8); clan 468 took the far 1 tiles",
+      "262 · took in clan 174: 1.4 people",
+      "262 · began starving: fed 76% of its need, short of shellfish",
+      "259 · went to the festival at (-1, -6): worth 13.3 to it"
+    ],
+    "events": [
+      {
+        "alert": false,
+        "by": "army",
+        "civ": 453,
+        "clan": 429,
+        "kind": "clanJoined",
+        "market": null,
+        "other": null,
+        "text": "Clan 429 joins Red: Red's army stands on its home",
+        "tile": 307,
+        "turn": 282,
+        "unit": null
+      }
+    ]
+  },
+  {
+    "label": "red-capture",
+    "turn": 283,
+    "digest": "79909fbb4e240181"
+  },
+  {
+    "label": "Red home moves, owner stays",
+    "turn": 284,
+    "id": 429,
+    "tile": 338,
+    "civ": 453,
+    "freedBy": null,
+    "population": 4.6888335185678685,
+    "owner": "Red",
+    "doing": "Farms three tenths of its days; walks to festival 105",
+    "reasons": [
+      "283 · moved its home toward its festival",
+      "282 · joined Red: Red's army stands on its home",
+      "282 · divided at 8 people (it splits at 8); clan 468 took the far 1 tiles",
+      "262 · took in clan 174: 1.4 people",
+      "262 · began starving: fed 76% of its need, short of shellfish"
+    ],
+    "events": [
+      {
+        "alert": false,
+        "by": "army",
+        "civ": 453,
+        "clan": 429,
+        "kind": "clanJoined",
+        "market": null,
+        "other": null,
+        "text": "Clan 429 joins Red: Red's army stands on its home",
+        "tile": 307,
+        "turn": 282,
+        "unit": null
+      }
+    ]
+  },
+  {
+    "label": "Gold pick",
+    "turn": 281,
+    "id": 300,
+    "tile": 410,
+    "civ": 454,
+    "freedBy": null,
+    "population": 6.632258285607059,
+    "owner": "Blue",
+    "doing": "Walks to festival 114",
+    "reasons": [
+      "280 · joined Blue at founding: in reach of its capital",
+      "181 · became a centre of the pre-game",
+      "151 · took in people at its festival",
+      "91 · took in people at its festival",
+      "91 · went to the festival at (3, 1): worth 13.3 to it"
+    ],
+    "events": []
+  },
+  {
+    "label": "Gold march",
+    "turn": 282,
+    "id": 459,
+    "tile": 155,
+    "dest": 410,
+    "people": 2,
+    "notes": [
+      {
+        "text": "marching to (0, 2), 13 steps away",
+        "turn": 281
+      },
+      {
+        "text": "raised at (-13, 12) with 2 warriors from its clans",
+        "turn": 281
+      }
+    ],
+    "doing": "Marching to 0, 2: 3 turns",
+    "reasons": [
+      "281 · marching to (0, 2), 13 steps away",
+      "281 · raised at (-13, 12) with 2 warriors from its clans"
+    ]
+  },
+  {
+    "label": "Gold approach",
+    "turn": 282,
+    "id": 300,
+    "tile": 410,
+    "civ": 454,
+    "freedBy": null,
+    "population": 7.627097028448118,
+    "owner": "Blue",
+    "doing": "Walks to festival 114",
+    "reasons": [
+      "280 · joined Blue at founding: in reach of its capital",
+      "181 · became a centre of the pre-game",
+      "151 · took in people at its festival",
+      "91 · took in people at its festival",
+      "91 · went to the festival at (3, 1): worth 13.3 to it"
+    ],
+    "events": []
+  },
+  {
+    "label": "Gold march",
+    "turn": 283,
+    "id": 459,
+    "tile": 230,
+    "dest": 410,
+    "people": 2,
+    "notes": [
+      {
+        "text": "its line is cut: it can't carry a turn's food for its warriors",
+        "turn": 282
+      },
+      {
+        "text": "marching to (0, 2), 13 steps away",
+        "turn": 281
+      },
+      {
+        "text": "raised at (-13, 12) with 2 warriors from its clans",
+        "turn": 281
+      }
+    ],
+    "doing": "Cut off: its line can't feed it",
+    "reasons": [
+      "282 · its line is cut: it can't carry a turn's food for its warriors",
+      "281 · marching to (0, 2), 13 steps away",
+      "281 · raised at (-13, 12) with 2 warriors from its clans"
+    ]
+  },
+  {
+    "label": "Gold approach",
+    "turn": 283,
+    "id": 300,
+    "tile": 410,
+    "civ": 454,
+    "freedBy": null,
+    "population": 8.507637713427634,
+    "owner": "Blue",
+    "doing": "Walks to festival 114",
+    "reasons": [
+      "282 · let go of 1 tile(s): land worth 1.12 now, 1.07 before",
+      "280 · joined Blue at founding: in reach of its capital",
+      "181 · became a centre of the pre-game",
+      "151 · took in people at its festival",
+      "91 · took in people at its festival"
+    ],
+    "events": []
+  },
+  {
+    "label": "Gold march",
+    "turn": 284,
+    "id": 459,
+    "tile": 346,
+    "dest": 410,
+    "people": 2,
+    "notes": [
+      {
+        "text": "its line is cut: it can't carry a turn's food for its warriors",
+        "turn": 282
+      },
+      {
+        "text": "marching to (0, 2), 13 steps away",
+        "turn": 281
+      },
+      {
+        "text": "raised at (-13, 12) with 2 warriors from its clans",
+        "turn": 281
+      }
+    ],
+    "doing": "Cut off: its line can't feed it",
+    "reasons": [
+      "282 · its line is cut: it can't carry a turn's food for its warriors",
+      "281 · marching to (0, 2), 13 steps away",
+      "281 · raised at (-13, 12) with 2 warriors from its clans"
+    ]
+  },
+  {
+    "label": "Gold approach",
+    "turn": 284,
+    "id": 300,
+    "tile": 410,
+    "civ": 454,
+    "freedBy": null,
+    "population": 8.507594893415575,
+    "owner": "Blue",
+    "doing": "Farms a fifth of its days; walks to festival 114",
+    "reasons": [
+      "282 · let go of 1 tile(s): land worth 1.12 now, 1.07 before",
+      "280 · joined Blue at founding: in reach of its capital",
+      "181 · became a centre of the pre-game",
+      "151 · took in people at its festival",
+      "91 · took in people at its festival"
+    ],
+    "events": []
+  },
+  {
+    "label": "Gold on home",
+    "turn": 285,
+    "id": 459,
+    "tile": 410,
+    "dest": null,
+    "people": 1.8,
+    "notes": [
+      {
+        "text": "pillages at (0, 2)",
+        "turn": 284
+      },
+      {
+        "text": "fought Blue's army at (0, 2): strength 2.0 against 1.0; lost 0.20, killed 0.40; holds it",
+        "turn": 284
+      },
+      {
+        "text": "arrived at (0, 2)",
+        "turn": 284
+      },
+      {
+        "text": "its line is cut: it can't carry a turn's food for its warriors",
+        "turn": 282
+      },
+      {
+        "text": "marching to (0, 2), 13 steps away",
+        "turn": 281
+      },
+      {
+        "text": "raised at (-13, 12) with 2 warriors from its clans",
+        "turn": 281
+      }
+    ],
+    "doing": "Fighting at (0, 2) · Cut off by Blue’s land: hungry 3 turns standing here, it surrenders",
+    "reasons": [
+      "284 · pillages at (0, 2)",
+      "284 · fought Blue's army at (0, 2): strength 2.0 against 1.0; lost 0.20, killed 0.40; holds it",
+      "284 · arrived at (0, 2)",
+      "282 · its line is cut: it can't carry a turn's food for its warriors",
+      "281 · marching to (0, 2), 13 steps away"
+    ]
+  },
+  {
+    "label": "Gold release",
+    "turn": 285,
+    "id": 300,
+    "tile": 410,
+    "civ": null,
+    "freedBy": 455,
+    "population": 9.718954444239246,
+    "owner": "Unaligned",
+    "doing": "Unaligned: freed by Gold’s army. Staying alone on its home another turn makes it yours. Farms a fifth of its days; walks to festival 114",
+    "reasons": [
+      "284 · freed from Blue by Gold's army",
+      "282 · let go of 1 tile(s): land worth 1.12 now, 1.07 before",
+      "280 · joined Blue at founding: in reach of its capital",
+      "181 · became a centre of the pre-game",
+      "151 · took in people at its festival"
+    ],
+    "events": [
+      {
+        "alert": true,
+        "by": "army",
+        "civ": 454,
+        "clan": 300,
+        "kind": "clanFreed",
+        "market": null,
+        "other": 455,
+        "text": "Clan 300 is freed from Blue by Gold's army",
+        "tile": 410,
+        "turn": 284,
+        "unit": null
+      }
+    ]
+  },
+  {
+    "label": "gold-release",
+    "turn": 285,
+    "digest": "2917ad6fa084edec"
+  },
+  {
+    "label": "Gold stays",
+    "turn": 286,
+    "id": 459,
+    "tile": 410,
+    "dest": null,
+    "people": 1.8,
+    "notes": [
+      {
+        "text": "pillages at (0, 2)",
+        "turn": 284
+      },
+      {
+        "text": "fought Blue's army at (0, 2): strength 2.0 against 1.0; lost 0.20, killed 0.40; holds it",
+        "turn": 284
+      },
+      {
+        "text": "arrived at (0, 2)",
+        "turn": 284
+      },
+      {
+        "text": "its line is cut: it can't carry a turn's food for its warriors",
+        "turn": 282
+      },
+      {
+        "text": "marching to (0, 2), 13 steps away",
+        "turn": 281
+      },
+      {
+        "text": "raised at (-13, 12) with 2 warriors from its clans",
+        "turn": 281
+      }
+    ],
+    "doing": "Cut off by Blue’s land: hungry 3 turns standing here, it surrenders",
+    "reasons": [
+      "284 · pillages at (0, 2)",
+      "284 · fought Blue's army at (0, 2): strength 2.0 against 1.0; lost 0.20, killed 0.40; holds it",
+      "284 · arrived at (0, 2)",
+      "282 · its line is cut: it can't carry a turn's food for its warriors",
+      "281 · marching to (0, 2), 13 steps away"
+    ]
+  },
+  {
+    "label": "Gold captured",
+    "turn": 286,
+    "id": 300,
+    "tile": 410,
+    "civ": 455,
+    "freedBy": null,
+    "population": 4.707572323471302,
+    "owner": "Gold",
+    "doing": "Farms a fifth of its days; starving",
+    "reasons": [
+      "285 · joined Gold: Gold's army stands on its home",
+      "285 · gave people to clans at its festival while starving",
+      "285 · divided at 10 people (it splits at 8); clan 476 took the far 1 tiles",
+      "285 · began starving: fed 79% of its need, short of shellfish",
+      "284 · freed from Blue by Gold's army"
+    ],
+    "events": [
+      {
+        "alert": false,
+        "by": "army",
+        "civ": 455,
+        "clan": 300,
+        "kind": "clanJoined",
+        "market": null,
+        "other": null,
+        "text": "Clan 300 joins Gold: Gold's army stands on its home",
+        "tile": 410,
+        "turn": 285,
+        "unit": null
+      },
+      {
+        "alert": true,
+        "by": "army",
+        "civ": 454,
+        "clan": 300,
+        "kind": "clanFreed",
+        "market": null,
+        "other": 455,
+        "text": "Clan 300 is freed from Blue by Gold's army",
+        "tile": 410,
+        "turn": 284,
+        "unit": null
+      }
+    ]
+  },
+  {
+    "label": "gold-capture",
+    "turn": 286,
+    "digest": "2326c9164978e502"
+  },
+  {
+    "label": "Watch small 2",
+    "turn": 282,
+    "camps": [
+      {
+        "id": 465,
+        "civ": 453,
+        "tile": 248,
+        "dest": 307,
+        "people": 1,
+        "notes": [
+          {
+            "text": "marching to (-3, -5), 6 steps away",
+            "turn": 281
+          },
+          {
+            "text": "marches to clan homes [429]: 7.2 free and 0.0 rival people, 2 ends to win",
+            "turn": 281
+          },
+          {
+            "text": "raised at (-8, -6) with 1 warriors from its clans",
+            "turn": 281
+          }
+        ]
+      },
+      {
+        "id": 466,
+        "civ": 454,
+        "tile": 447,
+        "dest": 417,
+        "people": 1,
+        "notes": [
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 281
+          },
+          {
+            "text": "marching to (0, 9), 7 steps away",
+            "turn": 281
+          },
+          {
+            "text": "marches to clan homes [315]: 7.8 free and 0.0 rival people, 2 ends to win",
+            "turn": 281
+          },
+          {
+            "text": "raised at (3, 2) with 1 warriors from its clans",
+            "turn": 281
+          }
+        ]
+      },
+      {
+        "id": 467,
+        "civ": 455,
+        "tile": 86,
+        "dest": 127,
+        "people": 1,
+        "notes": [
+          {
+            "text": "marching to (-10, 4), 8 steps away",
+            "turn": 281
+          },
+          {
+            "text": "marches to clan homes [125]: 7.8 free and 0.0 rival people, 2 ends to win",
+            "turn": 281
+          },
+          {
+            "text": "raised at (-13, 12) with 1 warriors from its clans",
+            "turn": 281
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.1336818565483731
+      ],
+      [
+        454,
+        0.13473703516804877
+      ],
+      [
+        455,
+        0.06461296234604014
+      ]
+    ]
+  },
+  {
+    "label": "Red AI chooses home",
+    "turn": 282,
+    "id": 465,
+    "tile": 248,
+    "dest": 307,
+    "people": 1,
+    "notes": [
+      {
+        "text": "marching to (-3, -5), 6 steps away",
+        "turn": 281
+      },
+      {
+        "text": "marches to clan homes [429]: 7.2 free and 0.0 rival people, 2 ends to win",
+        "turn": 281
+      },
+      {
+        "text": "raised at (-8, -6) with 1 warriors from its clans",
+        "turn": 281
+      }
+    ],
+    "doing": "Marching to -3, -5: 1 turn",
+    "reasons": [
+      "281 · marching to (-3, -5), 6 steps away",
+      "281 · marches to clan homes [429]: 7.2 free and 0.0 rival people, 2 ends to win",
+      "281 · raised at (-8, -6) with 1 warriors from its clans"
+    ]
+  },
+  {
+    "label": "Red first target",
+    "turn": 282,
+    "id": 429,
+    "tile": 307,
+    "civ": null,
+    "freedBy": null,
+    "population": 7.155052411048885,
+    "owner": "Unaligned",
+    "doing": "Walks to festival 105",
+    "reasons": [
+      "262 · took in clan 174: 1.4 people",
+      "262 · began starving: fed 76% of its need, short of shellfish",
+      "259 · went to the festival at (-1, -6): worth 13.3 to it",
+      "258 · born when clan 174 divided its land"
+    ],
+    "events": []
+  },
+  {
+    "label": "Watch small 2",
+    "turn": 283,
+    "camps": [
+      {
+        "id": 465,
+        "civ": 453,
+        "tile": 277,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 16.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 282
+          },
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 282
+          },
+          {
+            "text": "arrived at (-4, -5)",
+            "turn": 282
+          },
+          {
+            "text": "marching to (-4, -5), 1 steps away",
+            "turn": 282
+          },
+          {
+            "text": "marches to clan homes [338]: 8.1 free and 0.0 rival people, 1 ends to win",
+            "turn": 282
+          },
+          {
+            "text": "raised 1 more warriors: 2 in its army",
+            "turn": 282
+          }
+        ]
+      },
+      {
+        "id": 466,
+        "civ": 454,
+        "tile": 417,
+        "dest": null,
+        "people": 1,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 22.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 282
+          },
+          {
+            "text": "arrived at (0, 9)",
+            "turn": 282
+          },
+          {
+            "text": "marches to clan homes [315]: 7.8 free and 0.0 rival people, 1 ends to win",
+            "turn": 282
+          }
+        ]
+      },
+      {
+        "id": 467,
+        "civ": 455,
+        "tile": 127,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 21.3 days: the least labour of the stores that hold a turn of its food",
+            "turn": 282
+          },
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 282
+          },
+          {
+            "text": "arrived at (-10, 4)",
+            "turn": 282
+          },
+          {
+            "text": "marches to clan homes [125]: 7.8 free and 0.0 rival people, 1 ends to win",
+            "turn": 282
+          },
+          {
+            "text": "raised 1 more warriors: 2 in its army",
+            "turn": 282
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.1440963850889621
+      ],
+      [
+        454,
+        0.14625894363679628
+      ],
+      [
+        455,
+        0.07260069540653409
+      ]
+    ]
+  },
+  {
+    "label": "Red AI changes target",
+    "turn": 283,
+    "id": 465,
+    "tile": 277,
+    "dest": null,
+    "people": 2,
+    "notes": [
+      {
+        "text": "its line brings food from its capital, 16.0 days: the least labour of the stores that hold a turn of its food",
+        "turn": 282
+      },
+      {
+        "text": "its line is cut: it can't carry a turn's food for its warriors",
+        "turn": 282
+      },
+      {
+        "text": "arrived at (-4, -5)",
+        "turn": 282
+      },
+      {
+        "text": "marching to (-4, -5), 1 steps away",
+        "turn": 282
+      },
+      {
+        "text": "marches to clan homes [338]: 8.1 free and 0.0 rival people, 1 ends to win",
+        "turn": 282
+      },
+      {
+        "text": "raised 1 more warriors: 2 in its army",
+        "turn": 282
+      },
+      {
+        "text": "marching to (-3, -5), 6 steps away",
+        "turn": 281
+      },
+      {
+        "text": "marches to clan homes [429]: 7.2 free and 0.0 rival people, 2 ends to win",
+        "turn": 281
+      }
+    ],
+    "doing": "Cut off: its line can't feed it",
+    "reasons": [
+      "282 · its line brings food from its capital, 16.0 days: the least labour of the stores that hold a turn of its food",
+      "282 · its line is cut: it can't carry a turn's food for its warriors",
+      "282 · arrived at (-4, -5)",
+      "282 · marching to (-4, -5), 1 steps away",
+      "282 · marches to clan homes [338]: 8.1 free and 0.0 rival people, 1 ends to win"
+    ]
+  },
+  {
+    "label": "Red alternative won",
+    "turn": 283,
+    "id": 338,
+    "tile": 277,
+    "civ": 453,
+    "freedBy": null,
+    "population": 8.125376882397973,
+    "owner": "Red",
+    "doing": "Farms a fifth of its days; walks to festival 34",
+    "reasons": [
+      "282 · joined Red: Red's army stands on its home",
+      "223 · took in clan 345: 1.1 people",
+      "133 · went to the festival at (-5, -9): worth 10.7 to it",
+      "132 · born when clan 220 divided its land"
+    ],
+    "events": [
+      {
+        "alert": false,
+        "by": "army",
+        "civ": 453,
+        "clan": 338,
+        "kind": "clanJoined",
+        "market": null,
+        "other": null,
+        "text": "Clan 338 joins Red: Red's army stands on its home",
+        "tile": 277,
+        "turn": 282,
+        "unit": null
+      }
+    ]
+  },
+  {
+    "label": "Watch small 2",
+    "turn": 284,
+    "camps": [
+      {
+        "id": 465,
+        "civ": 453,
+        "tile": 307,
+        "dest": 338,
+        "people": 2,
+        "notes": [
+          {
+            "text": "marching to (-2, -5), 2 steps away",
+            "turn": 283
+          },
+          {
+            "text": "marches to clan homes [401, 429]: 9.4 free and 0.0 rival people, 2 ends to win",
+            "turn": 283
+          }
+        ]
+      },
+      {
+        "id": 466,
+        "civ": 454,
+        "tile": 483,
+        "dest": null,
+        "people": 1,
+        "notes": [
+          {
+            "text": "arrived at (2, 10)",
+            "turn": 283
+          },
+          {
+            "text": "marching to (2, 10), 3 steps away",
+            "turn": 283
+          },
+          {
+            "text": "marches to clan homes [207]: 3.9 free and 0.0 rival people, 1 ends to win",
+            "turn": 283
+          }
+        ]
+      },
+      {
+        "id": 467,
+        "civ": 455,
+        "tile": 176,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "arrived at (-8, 4)",
+            "turn": 283
+          },
+          {
+            "text": "marching to (-8, 4), 2 steps away",
+            "turn": 283
+          },
+          {
+            "text": "marches to clan homes [165]: 4.8 free and 0.0 rival people, 1 ends to win",
+            "turn": 283
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.14596133884706355
+      ],
+      [
+        454,
+        0.14888612862630038
+      ],
+      [
+        455,
+        0.07387288069434544
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 2",
+    "turn": 285,
+    "camps": [
+      {
+        "id": 465,
+        "civ": 453,
+        "tile": 249,
+        "dest": 166,
+        "people": 2,
+        "notes": [
+          {
+            "text": "marching to (-8, -6), 7 steps away",
+            "turn": 284
+          },
+          {
+            "text": "fills its pack at its capital before it sets out",
+            "turn": 284
+          }
+        ]
+      },
+      {
+        "id": 466,
+        "civ": 454,
+        "tile": 416,
+        "dest": 506,
+        "people": 1,
+        "notes": [
+          {
+            "text": "marching to (3, 2), 10 steps away",
+            "turn": 284
+          },
+          {
+            "text": "fills its pack at its capital before it sets out",
+            "turn": 284
+          }
+        ]
+      },
+      {
+        "id": 467,
+        "civ": 455,
+        "tile": 106,
+        "dest": 69,
+        "people": 2,
+        "notes": [
+          {
+            "text": "marching to (-13, 12), 9 steps away",
+            "turn": 284
+          },
+          {
+            "text": "fills its pack at its capital before it sets out",
+            "turn": 284
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.14781610362015551
+      ],
+      [
+        454,
+        0.1548627587615846
+      ],
+      [
+        455,
+        0.07241889795125772
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 2",
+    "turn": 286,
+    "camps": [
+      {
+        "id": 465,
+        "civ": 453,
+        "tile": 192,
+        "dest": 166,
+        "people": 2,
+        "notes": [
+          {
+            "text": "went hungry: its pack covered 62% of its need",
+            "turn": 285
+          }
+        ]
+      },
+      {
+        "id": 466,
+        "civ": 454,
+        "tile": 416,
+        "dest": null,
+        "people": 1,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 20.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 285
+          },
+          {
+            "text": "forages at (0, 8)",
+            "turn": 285
+          },
+          {
+            "text": "its pack is low: it halts to live off the land",
+            "turn": 285
+          }
+        ]
+      },
+      {
+        "id": 467,
+        "civ": 455,
+        "tile": 106,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 16.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 285
+          },
+          {
+            "text": "forages at (-11, 6)",
+            "turn": 285
+          },
+          {
+            "text": "its pack is low: it halts to live off the land",
+            "turn": 285
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.15002200224869103
+      ],
+      [
+        454,
+        0.15969456704184992
+      ],
+      [
+        455,
+        0.0705304375709216
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 2",
+    "turn": 287,
+    "camps": [
+      {
+        "id": 465,
+        "civ": 453,
+        "tile": 166,
+        "dest": null,
+        "people": 3,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 0.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 286
+          },
+          {
+            "text": "arrived at (-8, -6)",
+            "turn": 286
+          },
+          {
+            "text": "raised 1 more warriors: 3 in its army",
+            "turn": 286
+          }
+        ]
+      },
+      {
+        "id": 466,
+        "civ": 454,
+        "tile": 446,
+        "dest": 506,
+        "people": 1,
+        "notes": [
+          {
+            "text": "went hungry: its pack covered 44% of its need",
+            "turn": 286
+          },
+          {
+            "text": "marching to (3, 2), 6 steps away",
+            "turn": 286
+          },
+          {
+            "text": "its pack is low and the land here is bare: it marches home",
+            "turn": 286
+          }
+        ]
+      },
+      {
+        "id": 467,
+        "civ": 455,
+        "tile": 86,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "arrived at (-12, 8)",
+            "turn": 286
+          },
+          {
+            "text": "marching to (-12, 8), 2 steps away",
+            "turn": 286
+          },
+          {
+            "text": "marches to clan homes [477]: 4.0 free and 0.0 rival people, 1 ends to win",
+            "turn": 286
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.15372345185690772
+      ],
+      [
+        454,
+        0.15942273357144923
+      ],
+      [
+        455,
+        0.07086105969922629
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 2",
+    "turn": 288,
+    "camps": [
+      {
+        "id": 465,
+        "civ": 453,
+        "tile": 221,
+        "dest": 222,
+        "people": 4,
+        "notes": [
+          {
+            "text": "marching to (-6, -3), 5 steps away",
+            "turn": 287
+          },
+          {
+            "text": "marches to clan homes [435]: 9.0 free and 0.0 rival people, 2 ends to win",
+            "turn": 287
+          },
+          {
+            "text": "raised 1 more warriors: 4 in its army",
+            "turn": 287
+          }
+        ]
+      },
+      {
+        "id": 466,
+        "civ": 454,
+        "tile": 476,
+        "dest": 506,
+        "people": 2,
+        "notes": [
+          {
+            "text": "raised 1 more warriors: 2 in its army",
+            "turn": 287
+          }
+        ]
+      },
+      {
+        "id": 467,
+        "civ": 455,
+        "tile": 44,
+        "dest": null,
+        "people": 3,
+        "notes": [
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 287
+          },
+          {
+            "text": "arrived at (-14, 7)",
+            "turn": 287
+          },
+          {
+            "text": "marching to (-14, 7), 4 steps away",
+            "turn": 287
+          },
+          {
+            "text": "marches to clan homes [19]: 5.7 free and 0.0 rival people, 1 ends to win",
+            "turn": 287
+          },
+          {
+            "text": "raised 1 more warriors: 3 in its army",
+            "turn": 287
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.156289828782342
+      ],
+      [
+        454,
+        0.1597103976253902
+      ],
+      [
+        455,
+        0.07970918433368705
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 2",
+    "turn": 289,
+    "camps": [
+      {
+        "id": 465,
+        "civ": 453,
+        "tile": 222,
+        "dest": null,
+        "people": 4,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 16.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 288
+          },
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 288
+          },
+          {
+            "text": "arrived at (-6, -3)",
+            "turn": 288
+          },
+          {
+            "text": "marches to clan homes [435]: 9.0 free and 0.0 rival people, 1 ends to win",
+            "turn": 288
+          }
+        ]
+      },
+      {
+        "id": 466,
+        "civ": 454,
+        "tile": 378,
+        "dest": null,
+        "people": 3,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 14.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 288
+          },
+          {
+            "text": "arrived at (-1, 3)",
+            "turn": 288
+          },
+          {
+            "text": "marching to (-1, 3), 3 steps away",
+            "turn": 288
+          },
+          {
+            "text": "marches to clan homes [282, 461]: 5.4 free and 0.0 rival people, 1 ends to win",
+            "turn": 288
+          },
+          {
+            "text": "raised 1 more warriors: 3 in its army",
+            "turn": 288
+          }
+        ]
+      },
+      {
+        "id": 467,
+        "civ": 455,
+        "tile": 67,
+        "dest": 69,
+        "people": 3,
+        "notes": [
+          {
+            "text": "went hungry: its pack covered 92% of its need",
+            "turn": 288
+          },
+          {
+            "text": "marching to (-13, 12), 6 steps away",
+            "turn": 288
+          },
+          {
+            "text": "fills its pack at its capital before it sets out",
+            "turn": 288
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.16947706505964436
+      ],
+      [
+        454,
+        0.1687977961599042
+      ],
+      [
+        455,
+        0.07392804430496668
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 2",
+    "turn": 290,
+    "camps": [
+      {
+        "id": 465,
+        "civ": 453,
+        "tile": 192,
+        "dest": 166,
+        "people": 4,
+        "notes": [
+          {
+            "text": "marching to (-8, -6), 5 steps away",
+            "turn": 289
+          },
+          {
+            "text": "fills its pack at its capital before it sets out",
+            "turn": 289
+          }
+        ]
+      },
+      {
+        "id": 466,
+        "civ": 454,
+        "tile": 475,
+        "dest": 506,
+        "people": 3,
+        "notes": [
+          {
+            "text": "marching to (3, 2), 4 steps away",
+            "turn": 289
+          },
+          {
+            "text": "fills its pack at its capital before it sets out",
+            "turn": 289
+          }
+        ]
+      },
+      {
+        "id": 467,
+        "civ": 455,
+        "tile": 69,
+        "dest": null,
+        "people": 3,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 0.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 289
+          },
+          {
+            "text": "forages at (-13, 12)",
+            "turn": 289
+          },
+          {
+            "text": "arrived at (-13, 12)",
+            "turn": 289
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.17251757141417404
+      ],
+      [
+        454,
+        0.17152491651631033
+      ],
+      [
+        455,
+        0.06732363215456053
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 2",
+    "turn": 291,
+    "camps": [
+      {
+        "id": 465,
+        "civ": 453,
+        "tile": 166,
+        "dest": null,
+        "people": 4,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 0.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 290
+          },
+          {
+            "text": "forages at (-8, -6)",
+            "turn": 290
+          },
+          {
+            "text": "arrived at (-8, -6)",
+            "turn": 290
+          }
+        ]
+      },
+      {
+        "id": 466,
+        "civ": 454,
+        "tile": 506,
+        "dest": null,
+        "people": 3,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 0.0 days: no store holds a turn of its food: the least labour",
+            "turn": 290
+          },
+          {
+            "text": "forages at (3, 2)",
+            "turn": 290
+          },
+          {
+            "text": "arrived at (3, 2)",
+            "turn": 290
+          }
+        ]
+      },
+      {
+        "id": 467,
+        "civ": 455,
+        "tile": 134,
+        "dest": null,
+        "people": 4,
+        "notes": [
+          {
+            "text": "arrived at (-10, 11)",
+            "turn": 290
+          },
+          {
+            "text": "marching to (-10, 11), 3 steps away",
+            "turn": 290
+          },
+          {
+            "text": "marches to clan homes [484]: 0.0 free and 5.3 rival people, 2 ends to win",
+            "turn": 290
+          },
+          {
+            "text": "raised 1 more warriors: 4 in its army",
+            "turn": 290
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.17440775346735904
+      ],
+      [
+        454,
+        0.16710960724969107
+      ],
+      [
+        455,
+        0.065461162180015
+      ]
+    ]
+  },
+  {
+    "label": "AI release occupier",
+    "turn": 291,
+    "id": 467,
+    "tile": 134,
+    "dest": null,
+    "people": 4,
+    "notes": [
+      {
+        "text": "arrived at (-10, 11)",
+        "turn": 290
+      },
+      {
+        "text": "marching to (-10, 11), 3 steps away",
+        "turn": 290
+      },
+      {
+        "text": "marches to clan homes [484]: 0.0 free and 5.3 rival people, 2 ends to win",
+        "turn": 290
+      },
+      {
+        "text": "raised 1 more warriors: 4 in its army",
+        "turn": 290
+      },
+      {
+        "text": "its line brings food from its capital, 0.0 days: the least labour of the stores that hold a turn of its food",
+        "turn": 289
+      },
+      {
+        "text": "forages at (-13, 12)",
+        "turn": 289
+      },
+      {
+        "text": "arrived at (-13, 12)",
+        "turn": 289
+      },
+      {
+        "text": "went hungry: its pack covered 92% of its need",
+        "turn": 288
+      }
+    ],
+    "doing": "At -10, 11",
+    "reasons": [
+      "290 · arrived at (-10, 11)",
+      "290 · marching to (-10, 11), 3 steps away",
+      "290 · marches to clan homes [484]: 0.0 free and 5.3 rival people, 2 ends to win",
+      "290 · raised 1 more warriors: 4 in its army",
+      "289 · its line brings food from its capital, 0.0 days: the least labour of the stores that hold a turn of its food"
+    ]
+  },
+  {
+    "label": "AI release",
+    "turn": 291,
+    "id": 484,
+    "tile": 134,
+    "civ": null,
+    "freedBy": 455,
+    "population": 5.289999999999999,
+    "owner": "Unaligned",
+    "doing": "Unaligned: freed by Gold’s army. Staying alone on its home another turn makes it Gold’s. Farms a fifth of its days; walks to festival 36",
+    "reasons": [
+      "290 · freed from Blue by Gold's army",
+      "287 · went to the festival at (-9, 8): worth 18.1 to it",
+      "286 · set out from clan 282 with 4 people"
+    ],
+    "events": [
+      {
+        "alert": false,
+        "by": "army",
+        "civ": 454,
+        "clan": 484,
+        "kind": "clanFreed",
+        "market": null,
+        "other": 455,
+        "text": "Clan 484 is freed from Blue by Gold's army",
+        "tile": 134,
+        "turn": 290,
+        "unit": null
+      }
+    ]
+  },
+  {
+    "label": "watch2-release-484",
+    "turn": 291,
+    "digest": "3a7e21d5e59629ea"
+  },
+  {
+    "label": "Watch small 2",
+    "turn": 292,
+    "camps": [
+      {
+        "id": 465,
+        "civ": 453,
+        "tile": 248,
+        "dest": 338,
+        "people": 4,
+        "notes": [
+          {
+            "text": "marching to (-2, -5), 7 steps away",
+            "turn": 291
+          },
+          {
+            "text": "marches to clan homes [401, 429]: 12.6 free and 0.0 rival people, 3 ends to win",
+            "turn": 291
+          }
+        ]
+      },
+      {
+        "id": 466,
+        "civ": 454,
+        "tile": 503,
+        "dest": 502,
+        "people": 3,
+        "notes": [
+          {
+            "text": "marching to (3, -2), 5 steps away",
+            "turn": 291
+          },
+          {
+            "text": "marches to clan homes [247, 493]: 16.2 free and 0.0 rival people, 2 ends to win",
+            "turn": 291
+          }
+        ]
+      },
+      {
+        "id": 467,
+        "civ": 455,
+        "tile": 134,
+        "dest": null,
+        "people": 4,
+        "notes": [
+          {
+            "text": "holds clan homes [484]: 3.6 free and 0.0 rival people, 1 ends to win",
+            "turn": 291
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.17598019820381844
+      ],
+      [
+        454,
+        0.16526236323711527
+      ],
+      [
+        455,
+        0.07088087289667934
+      ]
+    ]
+  },
+  {
+    "label": "AI captured",
+    "turn": 292,
+    "id": 484,
+    "tile": 134,
+    "civ": 455,
+    "freedBy": null,
+    "population": 3.642479068186558,
+    "owner": "Gold",
+    "doing": "Farms a fifth of its days; starving",
+    "reasons": [
+      "291 · joined Gold: Gold's army stands on its home",
+      "291 · began starving: fed 30% of its need, short of fruit",
+      "290 · freed from Blue by Gold's army",
+      "287 · went to the festival at (-9, 8): worth 18.1 to it",
+      "286 · set out from clan 282 with 4 people"
+    ],
+    "events": [
+      {
+        "alert": false,
+        "by": "army",
+        "civ": 455,
+        "clan": 484,
+        "kind": "clanJoined",
+        "market": null,
+        "other": null,
+        "text": "Clan 484 joins Gold: Gold's army stands on its home",
+        "tile": 134,
+        "turn": 291,
+        "unit": null
+      },
+      {
+        "alert": false,
+        "by": "army",
+        "civ": 454,
+        "clan": 484,
+        "kind": "clanFreed",
+        "market": null,
+        "other": 455,
+        "text": "Clan 484 is freed from Blue by Gold's army",
+        "tile": 134,
+        "turn": 290,
+        "unit": null
+      }
+    ]
+  },
+  {
+    "label": "AI finishes occupation",
+    "turn": 292,
+    "id": 467,
+    "tile": 134,
+    "dest": null,
+    "people": 4,
+    "notes": [
+      {
+        "text": "holds clan homes [484]: 3.6 free and 0.0 rival people, 1 ends to win",
+        "turn": 291
+      },
+      {
+        "text": "arrived at (-10, 11)",
+        "turn": 290
+      },
+      {
+        "text": "marching to (-10, 11), 3 steps away",
+        "turn": 290
+      },
+      {
+        "text": "marches to clan homes [484]: 0.0 free and 5.3 rival people, 2 ends to win",
+        "turn": 290
+      },
+      {
+        "text": "raised 1 more warriors: 4 in its army",
+        "turn": 290
+      },
+      {
+        "text": "its line brings food from its capital, 0.0 days: the least labour of the stores that hold a turn of its food",
+        "turn": 289
+      },
+      {
+        "text": "forages at (-13, 12)",
+        "turn": 289
+      },
+      {
+        "text": "arrived at (-13, 12)",
+        "turn": 289
+      }
+    ],
+    "doing": "At -10, 11",
+    "reasons": [
+      "291 · holds clan homes [484]: 3.6 free and 0.0 rival people, 1 ends to win",
+      "290 · arrived at (-10, 11)",
+      "290 · marching to (-10, 11), 3 steps away",
+      "290 · marches to clan homes [484]: 0.0 free and 5.3 rival people, 2 ends to win",
+      "290 · raised 1 more warriors: 4 in its army"
+    ]
+  },
+  {
+    "label": "watch2-capture-484",
+    "turn": 292,
+    "digest": "be5026dcb8b34c48"
+  },
+  {
+    "label": "Watch small 2",
+    "turn": 293,
+    "camps": [
+      {
+        "id": 465,
+        "civ": 453,
+        "tile": 192,
+        "dest": 166,
+        "people": 4,
+        "notes": [
+          {
+            "text": "marching to (-8, -6), 4 steps away",
+            "turn": 292
+          },
+          {
+            "text": "fills its pack at its capital before it sets out",
+            "turn": 292
+          }
+        ]
+      },
+      {
+        "id": 466,
+        "civ": 454,
+        "tile": 502,
+        "dest": null,
+        "people": 3,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 16.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 292
+          },
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 292
+          },
+          {
+            "text": "arrived at (3, -2)",
+            "turn": 292
+          },
+          {
+            "text": "marches to clan homes [247, 493]: 17.4 free and 0.0 rival people, 1 ends to win",
+            "turn": 292
+          }
+        ]
+      },
+      {
+        "id": 467,
+        "civ": 455,
+        "tile": 185,
+        "dest": 212,
+        "people": 4,
+        "notes": [
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 292
+          },
+          {
+            "text": "marching to (-7, 14), 6 steps away",
+            "turn": 292
+          },
+          {
+            "text": "marches to clan homes [181]: 7.7 free and 0.0 rival people, 2 ends to win",
+            "turn": 292
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.17947777087823097
+      ],
+      [
+        454,
+        0.18174161454885804
+      ],
+      [
+        455,
+        0.0746660587626071
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 2",
+    "turn": 294,
+    "camps": [
+      {
+        "id": 465,
+        "civ": 453,
+        "tile": 166,
+        "dest": null,
+        "people": 4,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 0.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 293
+          },
+          {
+            "text": "arrived at (-8, -6)",
+            "turn": 293
+          }
+        ]
+      },
+      {
+        "id": 466,
+        "civ": 454,
+        "tile": 500,
+        "dest": null,
+        "people": 3,
+        "notes": [
+          {
+            "text": "arrived at (3, -4)",
+            "turn": 293
+          },
+          {
+            "text": "marching to (3, -4), 2 steps away",
+            "turn": 293
+          },
+          {
+            "text": "marches to clan homes [462]: 10.1 free and 0.0 rival people, 1 ends to win",
+            "turn": 293
+          }
+        ]
+      },
+      {
+        "id": 467,
+        "civ": 455,
+        "tile": 266,
+        "dest": null,
+        "people": 4,
+        "notes": [
+          {
+            "text": "arrived at (-5, 13)",
+            "turn": 293
+          },
+          {
+            "text": "marching to (-5, 13), 4 steps away",
+            "turn": 293
+          },
+          {
+            "text": "marches to clan homes [173]: 6.0 free and 0.0 rival people, 1 ends to win",
+            "turn": 293
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        453,
+        0.17917341785736943
+      ],
+      [
+        454,
+        0.19853321037301325
+      ],
+      [
+        455,
+        0.08216836336552098
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 6",
+    "turn": 251,
+    "camps": [
+      {
+        "id": 417,
+        "civ": 410,
+        "tile": 505,
+        "dest": null,
+        "people": 1,
+        "notes": [
+          {
+            "text": "arrived at (3, 1)",
+            "turn": 250
+          },
+          {
+            "text": "marching to (3, 1), 3 steps away",
+            "turn": 250
+          },
+          {
+            "text": "marches to clan homes [222]: 6.3 free and 0.0 rival people, 1 ends to win",
+            "turn": 250
+          },
+          {
+            "text": "raised at (2, -1) with 1 warriors from its clans",
+            "turn": 250
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 669,
+        "dest": null,
+        "people": 1,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 8.7 days: the least labour of the stores that hold a turn of its food",
+            "turn": 250
+          },
+          {
+            "text": "arrived at (9, 0)",
+            "turn": 250
+          },
+          {
+            "text": "marching to (9, 0), 4 steps away",
+            "turn": 250
+          },
+          {
+            "text": "marches to clan homes [394]: 5.5 free and 0.0 rival people, 1 ends to win",
+            "turn": 250
+          },
+          {
+            "text": "raised at (13, -4) with 1 warriors from its clans",
+            "turn": 250
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 47,
+        "dest": 133,
+        "people": 1,
+        "notes": [
+          {
+            "text": "marching to (-10, 10), 8 steps away",
+            "turn": 250
+          },
+          {
+            "text": "marches to clan homes [3]: 8.9 free and 0.0 rival people, 3 ends to win",
+            "turn": 250
+          },
+          {
+            "text": "0.2 of its 1 new warriors took obsidian blades from the store",
+            "turn": 250
+          },
+          {
+            "text": "raised at (-14, 7) with 1 warriors from its clans",
+            "turn": 250
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.08679463351982555
+      ],
+      [
+        411,
+        0.08742050953582914
+      ],
+      [
+        412,
+        0.07413937678043686
+      ]
+    ]
+  },
+  {
+    "label": "Red front",
+    "turn": 251,
+    "id": 417,
+    "tile": 505,
+    "dest": null,
+    "people": 1,
+    "notes": [
+      {
+        "text": "arrived at (3, 1)",
+        "turn": 250
+      },
+      {
+        "text": "marching to (3, 1), 3 steps away",
+        "turn": 250
+      },
+      {
+        "text": "marches to clan homes [222]: 6.3 free and 0.0 rival people, 1 ends to win",
+        "turn": 250
+      },
+      {
+        "text": "raised at (2, -1) with 1 warriors from its clans",
+        "turn": 250
+      }
+    ],
+    "doing": "At 3, 1",
+    "reasons": [
+      "250 · arrived at (3, 1)",
+      "250 · marching to (3, 1), 3 steps away",
+      "250 · marches to clan homes [222]: 6.3 free and 0.0 rival people, 1 ends to win",
+      "250 · raised at (2, -1) with 1 warriors from its clans"
+    ]
+  },
+  {
+    "label": "Red front join",
+    "turn": 251,
+    "id": 222,
+    "tile": 505,
+    "civ": 410,
+    "freedBy": null,
+    "population": 6.348652311253046,
+    "owner": "Red",
+    "doing": "Walks to festival 67",
+    "reasons": [
+      "250 · joined Red: Red's army stands on its home",
+      "104 · took in clan 292: 1.7 people",
+      "103 · took in people at its festival",
+      "102 · sent clan 296 to (-6, 10) with 4 people: it is starving",
+      "102 · began starving: fed 78% of its need, short of game"
+    ],
+    "events": [
+      {
+        "alert": false,
+        "by": "army",
+        "civ": 410,
+        "clan": 222,
+        "kind": "clanJoined",
+        "market": null,
+        "other": null,
+        "text": "Clan 222 joins Red: Red's army stands on its home",
+        "tile": 505,
+        "turn": 250,
+        "unit": null
+      }
+    ]
+  },
+  {
+    "label": "Blue front",
+    "turn": 251,
+    "id": 418,
+    "tile": 669,
+    "dest": null,
+    "people": 1,
+    "notes": [
+      {
+        "text": "its line brings food from its capital, 8.7 days: the least labour of the stores that hold a turn of its food",
+        "turn": 250
+      },
+      {
+        "text": "arrived at (9, 0)",
+        "turn": 250
+      },
+      {
+        "text": "marching to (9, 0), 4 steps away",
+        "turn": 250
+      },
+      {
+        "text": "marches to clan homes [394]: 5.5 free and 0.0 rival people, 1 ends to win",
+        "turn": 250
+      },
+      {
+        "text": "raised at (13, -4) with 1 warriors from its clans",
+        "turn": 250
+      }
+    ],
+    "doing": "At 9, 0",
+    "reasons": [
+      "250 · its line brings food from its capital, 8.7 days: the least labour of the stores that hold a turn of its food",
+      "250 · arrived at (9, 0)",
+      "250 · marching to (9, 0), 4 steps away",
+      "250 · marches to clan homes [394]: 5.5 free and 0.0 rival people, 1 ends to win",
+      "250 · raised at (13, -4) with 1 warriors from its clans"
+    ]
+  },
+  {
+    "label": "Blue front join",
+    "turn": 251,
+    "id": 394,
+    "tile": 669,
+    "civ": 411,
+    "freedBy": null,
+    "population": 5.54913085042166,
+    "owner": "Blue",
+    "doing": "No festival in reach",
+    "reasons": [
+      "250 · joined Blue: Blue's army stands on its home",
+      "238 · starving 3 turns but no site within 4 steps is better",
+      "235 · began starving: fed 79% of its need, short of fruit",
+      "222 · stopped going to its festival: the walk is not worth it by 4.0 (worth -58.3)",
+      "220 · gave people to clans at its festival while starving"
+    ],
+    "events": [
+      {
+        "alert": false,
+        "by": "army",
+        "civ": 411,
+        "clan": 394,
+        "kind": "clanJoined",
+        "market": null,
+        "other": null,
+        "text": "Clan 394 joins Blue: Blue's army stands on its home",
+        "tile": 669,
+        "turn": 250,
+        "unit": null
+      }
+    ]
+  },
+  {
+    "label": "Watch small 6",
+    "turn": 252,
+    "camps": [
+      {
+        "id": 417,
+        "civ": 410,
+        "tile": 593,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 17.3 days: the least labour of the stores that hold a turn of its food",
+            "turn": 251
+          },
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 251
+          },
+          {
+            "text": "arrived at (6, 2)",
+            "turn": 251
+          },
+          {
+            "text": "marching to (6, 2), 4 steps away",
+            "turn": 251
+          },
+          {
+            "text": "marches to clan homes [324]: 5.3 free and 0.0 rival people, 1 ends to win",
+            "turn": 251
+          },
+          {
+            "text": "raised 1 more warriors: 2 in its army",
+            "turn": 251
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 566,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 251
+          },
+          {
+            "text": "arrived at (5, 3)",
+            "turn": 251
+          },
+          {
+            "text": "marching to (5, 3), 4 steps away",
+            "turn": 251
+          },
+          {
+            "text": "marches to clan homes [326]: 5.0 free and 0.0 rival people, 1 ends to win",
+            "turn": 251
+          },
+          {
+            "text": "raised 1 more warriors: 2 in its army",
+            "turn": 251
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 90,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 251
+          },
+          {
+            "text": "arrived at (-12, 12)",
+            "turn": 251
+          },
+          {
+            "text": "marching to (-12, 12), 4 steps away",
+            "turn": 251
+          },
+          {
+            "text": "marches to clan homes [345]: 4.9 free and 0.0 rival people, 1 ends to win",
+            "turn": 251
+          },
+          {
+            "text": "raised 1 more warriors: 2 in its army",
+            "turn": 251
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.09308670454465191
+      ],
+      [
+        411,
+        0.09473258522945335
+      ],
+      [
+        412,
+        0.08633225904544005
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 6",
+    "turn": 253,
+    "camps": [
+      {
+        "id": 417,
+        "civ": 410,
+        "tile": 595,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "arrived at (6, 4)",
+            "turn": 252
+          },
+          {
+            "text": "marching to (6, 4), 2 steps away",
+            "turn": 252
+          },
+          {
+            "text": "marches to clan homes [363]: 6.6 free and 0.0 rival people, 1 ends to win",
+            "turn": 252
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 539,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 20.7 days: the least labour of the stores that hold a turn of its food",
+            "turn": 252
+          },
+          {
+            "text": "arrived at (4, 5)",
+            "turn": 252
+          },
+          {
+            "text": "marching to (4, 5), 2 steps away",
+            "turn": 252
+          },
+          {
+            "text": "marches to clan homes [289]: 4.8 free and 0.0 rival people, 1 ends to win",
+            "turn": 252
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 111,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 20.7 days: the least labour of the stores that hold a turn of its food",
+            "turn": 252
+          },
+          {
+            "text": "its capital paid it 0.00 obsidian to buy food at the festival at (-12, 13)",
+            "turn": 252
+          },
+          {
+            "text": "arrived at (-11, 11)",
+            "turn": 252
+          },
+          {
+            "text": "marching to (-11, 11), 1 steps away",
+            "turn": 252
+          },
+          {
+            "text": "marches to clan homes [3, 420]: 12.4 free and 0.0 rival people, 1 ends to win",
+            "turn": 252
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.10414022920762095
+      ],
+      [
+        411,
+        0.1015979225555165
+      ],
+      [
+        412,
+        0.10201352827994349
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 6",
+    "turn": 254,
+    "camps": [
+      {
+        "id": 417,
+        "civ": 410,
+        "tile": 564,
+        "dest": 472,
+        "people": 2,
+        "notes": [
+          {
+            "text": "marching to (2, -1), 9 steps away",
+            "turn": 253
+          },
+          {
+            "text": "fills its pack at its capital before it sets out",
+            "turn": 253
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 620,
+        "dest": 755,
+        "people": 2,
+        "notes": [
+          {
+            "text": "marching to (13, -4), 9 steps away",
+            "turn": 253
+          },
+          {
+            "text": "fills its pack at its capital before it sets out",
+            "turn": 253
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 67,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "arrived at (-13, 10)",
+            "turn": 253
+          },
+          {
+            "text": "marching to (-13, 10), 4 steps away",
+            "turn": 253
+          },
+          {
+            "text": "marches to clan homes [285]: 4.3 free and 0.0 rival people, 1 ends to win",
+            "turn": 253
+          },
+          {
+            "text": "bought 0.0 food at the festival at (-12, 13) with obsidian",
+            "turn": 253
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.12082157801538687
+      ],
+      [
+        411,
+        0.10366330040255466
+      ],
+      [
+        412,
+        0.11340139213481462
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 6",
+    "turn": 255,
+    "camps": [
+      {
+        "id": 417,
+        "civ": 410,
+        "tile": 474,
+        "dest": 472,
+        "people": 3,
+        "notes": [
+          {
+            "text": "raised 1 more warriors: 3 in its army",
+            "turn": 254
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 716,
+        "dest": 739,
+        "people": 3,
+        "notes": [
+          {
+            "text": "marching to (12, 1), 6 steps away",
+            "turn": 254
+          },
+          {
+            "text": "marches to clan homes [378]: 5.2 free and 0.0 rival people, 2 ends to win",
+            "turn": 254
+          },
+          {
+            "text": "raised 1 more warriors: 3 in its army",
+            "turn": 254
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 91,
+        "dest": null,
+        "people": 3,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 20.7 days: the least labour of the stores that hold a turn of its food",
+            "turn": 254
+          },
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 254
+          },
+          {
+            "text": "arrived at (-12, 13)",
+            "turn": 254
+          },
+          {
+            "text": "marching to (-12, 13), 4 steps away",
+            "turn": 254
+          },
+          {
+            "text": "marches to clan homes [6, 345, 421]: 13.1 free and 0.0 rival people, 1 ends to win",
+            "turn": 254
+          },
+          {
+            "text": "0.0 of its 1 new warriors took obsidian blades from the store",
+            "turn": 254
+          },
+          {
+            "text": "raised 1 more warriors: 3 in its army",
+            "turn": 254
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.12234116037280907
+      ],
+      [
+        411,
+        0.10648223362235869
+      ],
+      [
+        412,
+        0.14303778153043198
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 6",
+    "turn": 256,
+    "camps": [
+      {
+        "id": 417,
+        "civ": 410,
+        "tile": 472,
+        "dest": null,
+        "people": 4,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 0.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 255
+          },
+          {
+            "text": "arrived at (2, -1)",
+            "turn": 255
+          },
+          {
+            "text": "raised 1 more warriors: 4 in its army",
+            "turn": 255
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 739,
+        "dest": null,
+        "people": 4,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 10.7 days: the least labour of the stores that hold a turn of its food",
+            "turn": 255
+          },
+          {
+            "text": "arrived at (12, 1)",
+            "turn": 255
+          },
+          {
+            "text": "marches to clan homes [378]: 5.2 free and 0.0 rival people, 1 ends to win",
+            "turn": 255
+          },
+          {
+            "text": "raised 1 more warriors: 4 in its army",
+            "turn": 255
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 91,
+        "dest": null,
+        "people": 3,
+        "notes": [
+          {
+            "text": "forages at (-12, 13)",
+            "turn": 255
+          },
+          {
+            "text": "its capital paid it 0.01 obsidian to buy food at the festival at (-12, 13)",
+            "turn": 255
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.12101483975050183
+      ],
+      [
+        411,
+        0.1132601719562513
+      ],
+      [
+        412,
+        0.14869271128689515
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 6",
+    "turn": 257,
+    "camps": [
+      {
+        "id": 417,
+        "civ": 410,
+        "tile": 408,
+        "dest": null,
+        "people": 5,
+        "notes": [
+          {
+            "text": "arrived at (0, 0)",
+            "turn": 256
+          },
+          {
+            "text": "marching to (0, 0), 2 steps away",
+            "turn": 256
+          },
+          {
+            "text": "marches to clan homes [224]: 5.4 free and 0.0 rival people, 1 ends to win",
+            "turn": 256
+          },
+          {
+            "text": "raised 1 more warriors: 5 in its army",
+            "turn": 256
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 673,
+        "dest": null,
+        "people": 5,
+        "notes": [
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 256
+          },
+          {
+            "text": "arrived at (9, 4)",
+            "turn": 256
+          },
+          {
+            "text": "marching to (9, 4), 4 steps away",
+            "turn": 256
+          },
+          {
+            "text": "marches to clan homes [254]: 6.4 free and 0.0 rival people, 1 ends to win",
+            "turn": 256
+          },
+          {
+            "text": "1.0 of its 1 new warriors took obsidian blades from the store",
+            "turn": 256
+          },
+          {
+            "text": "raised 1 more warriors: 5 in its army",
+            "turn": 256
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 48,
+        "dest": null,
+        "people": 3,
+        "notes": [
+          {
+            "text": "arrived at (-14, 11)",
+            "turn": 256
+          },
+          {
+            "text": "marching to (-14, 11), 4 steps away",
+            "turn": 256
+          },
+          {
+            "text": "marches to clan homes [330]: 4.0 free and 0.0 rival people, 1 ends to win",
+            "turn": 256
+          },
+          {
+            "text": "bought 0.1 food at the festival at (-12, 13) with obsidian",
+            "turn": 256
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.12945398863222898
+      ],
+      [
+        411,
+        0.12169210781627575
+      ],
+      [
+        412,
+        0.15578018198365254
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 6",
+    "turn": 258,
+    "camps": [
+      {
+        "id": 417,
+        "civ": 410,
+        "tile": 407,
+        "dest": null,
+        "people": 6,
+        "notes": [
+          {
+            "text": "arrived at (0, -1)",
+            "turn": 257
+          },
+          {
+            "text": "marching to (0, -1), 1 steps away",
+            "turn": 257
+          },
+          {
+            "text": "marches to clan homes [307]: 6.6 free and 0.0 rival people, 1 ends to win",
+            "turn": 257
+          },
+          {
+            "text": "raised 1 more warriors: 6 in its army",
+            "turn": 257
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 673,
+        "dest": null,
+        "people": 5,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 20.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 257
+          },
+          {
+            "text": "forages at (9, 4)",
+            "turn": 257
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 45,
+        "dest": 44,
+        "people": 4,
+        "notes": [
+          {
+            "text": "marching to (-14, 7), 5 steps away",
+            "turn": 257
+          },
+          {
+            "text": "fills its pack at its capital before it sets out",
+            "turn": 257
+          },
+          {
+            "text": "0.0 of its 1 new warriors took obsidian blades from the store",
+            "turn": 257
+          },
+          {
+            "text": "raised 1 more warriors: 4 in its army",
+            "turn": 257
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.14239762790548235
+      ],
+      [
+        411,
+        0.12208496058888715
+      ],
+      [
+        412,
+        0.1517682494287316
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 6",
+    "turn": 259,
+    "camps": [
+      {
+        "id": 417,
+        "civ": 410,
+        "tile": 340,
+        "dest": 339,
+        "people": 7,
+        "notes": [
+          {
+            "text": "marching to (-2, -4), 5 steps away",
+            "turn": 258
+          },
+          {
+            "text": "marches to clan homes [96]: 7.4 free and 0.0 rival people, 2 ends to win",
+            "turn": 258
+          },
+          {
+            "text": "raised 1 more warriors: 7 in its army",
+            "turn": 258
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 739,
+        "dest": 755,
+        "people": 5,
+        "notes": [
+          {
+            "text": "went hungry: its pack covered 61% of its need",
+            "turn": 258
+          },
+          {
+            "text": "marching to (13, -4), 9 steps away",
+            "turn": 258
+          },
+          {
+            "text": "its pack is low and the land here is bare: it marches home",
+            "turn": 258
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 44,
+        "dest": null,
+        "people": 4,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 0.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 258
+          },
+          {
+            "text": "forages at (-14, 7)",
+            "turn": 258
+          },
+          {
+            "text": "arrived at (-14, 7)",
+            "turn": 258
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.14318969042913665
+      ],
+      [
+        411,
+        0.1215001180495161
+      ],
+      [
+        412,
+        0.1479670371184665
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 6",
+    "turn": 260,
+    "camps": [
+      {
+        "id": 417,
+        "civ": 410,
+        "tile": 339,
+        "dest": null,
+        "people": 8,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 14.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 259
+          },
+          {
+            "text": "arrived at (-2, -4)",
+            "turn": 259
+          },
+          {
+            "text": "marches to clan homes [96]: 7.4 free and 0.0 rival people, 1 ends to win",
+            "turn": 259
+          },
+          {
+            "text": "raised 1 more warriors: 8 in its army",
+            "turn": 259
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 735,
+        "dest": 755,
+        "people": 6,
+        "notes": [
+          {
+            "text": "1.0 of its 1 new warriors took obsidian blades from the store",
+            "turn": 259
+          },
+          {
+            "text": "raised 1 more warriors: 6 in its army",
+            "turn": 259
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 29,
+        "dest": 90,
+        "people": 4,
+        "notes": [
+          {
+            "text": "marching to (-12, 12), 8 steps away",
+            "turn": 259
+          },
+          {
+            "text": "marches to clan homes [385, 420]: 6.8 free and 0.0 rival people, 2 ends to win",
+            "turn": 259
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.1494361674886096
+      ],
+      [
+        411,
+        0.12173636726574644
+      ],
+      [
+        412,
+        0.14165031768483421
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 6",
+    "turn": 261,
+    "camps": [
+      {
+        "id": 417,
+        "civ": 410,
+        "tile": 248,
+        "dest": null,
+        "people": 9,
+        "notes": [
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 260
+          },
+          {
+            "text": "arrived at (-5, -5)",
+            "turn": 260
+          },
+          {
+            "text": "marching to (-5, -5), 4 steps away",
+            "turn": 260
+          },
+          {
+            "text": "marches to clan homes [72]: 7.9 free and 0.0 rival people, 1 ends to win",
+            "turn": 260
+          },
+          {
+            "text": "raised 1 more warriors: 9 in its army",
+            "turn": 260
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 755,
+        "dest": null,
+        "people": 7,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 0.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 260
+          },
+          {
+            "text": "forages at (13, -4)",
+            "turn": 260
+          },
+          {
+            "text": "arrived at (13, -4)",
+            "turn": 260
+          },
+          {
+            "text": "1.0 of its 1 new warriors took obsidian blades from the store",
+            "turn": 260
+          },
+          {
+            "text": "raised 1 more warriors: 7 in its army",
+            "turn": 260
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 67,
+        "dest": 88,
+        "people": 4,
+        "notes": [
+          {
+            "text": "marching to (-12, 10), 3 steps away",
+            "turn": 260
+          },
+          {
+            "text": "marches to clan homes [447]: 5.6 free and 0.0 rival people, 2 ends to win",
+            "turn": 260
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.16542247620527248
+      ],
+      [
+        411,
+        0.11408671406837263
+      ],
+      [
+        412,
+        0.13718826682032545
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 6",
+    "turn": 262,
+    "camps": [
+      {
+        "id": 417,
+        "civ": 410,
+        "tile": 339,
+        "dest": 472,
+        "people": 9,
+        "notes": [
+          {
+            "text": "marching to (2, -1), 11 steps away",
+            "turn": 261
+          },
+          {
+            "text": "fills its pack at its capital before it sets out",
+            "turn": 261
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 731,
+        "dest": 769,
+        "people": 8,
+        "notes": [
+          {
+            "text": "marching to (14, -10), 7 steps away",
+            "turn": 261
+          },
+          {
+            "text": "marches to clan homes [341]: 5.5 free and 0.0 rival people, 2 ends to win",
+            "turn": 261
+          },
+          {
+            "text": "0.1 of its 1 new warriors took obsidian blades from the store",
+            "turn": 261
+          },
+          {
+            "text": "raised 1 more warriors: 8 in its army",
+            "turn": 261
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 68,
+        "dest": null,
+        "people": 4,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 13.3 days: the least labour of the stores that hold a turn of its food",
+            "turn": 261
+          },
+          {
+            "text": "arrived at (-13, 11)",
+            "turn": 261
+          },
+          {
+            "text": "marching to (-13, 11), 1 steps away",
+            "turn": 261
+          },
+          {
+            "text": "marches to clan homes [352]: 3.6 free and 0.0 rival people, 1 ends to win",
+            "turn": 261
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.16554441928192268
+      ],
+      [
+        411,
+        0.10927078054100062
+      ],
+      [
+        412,
+        0.14695177865654285
+      ]
+    ]
+  },
+  {
+    "label": "Watch small 6",
+    "turn": 263,
+    "camps": [
+      {
+        "id": 417,
+        "civ": 410,
+        "tile": 339,
+        "dest": null,
+        "people": 10,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 14.0 days: the least labour of the stores that hold a turn of its food",
+            "turn": 262
+          },
+          {
+            "text": "forages at (-2, -4)",
+            "turn": 262
+          },
+          {
+            "text": "its pack is low: it halts to live off the land",
+            "turn": 262
+          },
+          {
+            "text": "raised 1 more warriors: 10 in its army",
+            "turn": 262
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 769,
+        "dest": null,
+        "people": 9,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 14.7 days: the least labour of the stores that hold a turn of its food",
+            "turn": 262
+          },
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 262
+          },
+          {
+            "text": "arrived at (14, -10)",
+            "turn": 262
+          },
+          {
+            "text": "marches to clan homes [341]: 5.5 free and 0.0 rival people, 1 ends to win",
+            "turn": 262
+          },
+          {
+            "text": "0.1 of its 1 new warriors took obsidian blades from the store",
+            "turn": 262
+          },
+          {
+            "text": "raised 1 more warriors: 9 in its army",
+            "turn": 262
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 27,
+        "dest": 44,
+        "people": 4,
+        "notes": [
+          {
+            "text": "went hungry: its pack covered 59% of its need",
+            "turn": 262
+          },
+          {
+            "text": "marching to (-14, 7), 6 steps away",
+            "turn": 262
+          },
+          {
+            "text": "fills its pack at its capital before it sets out",
+            "turn": 262
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.1700473876438247
+      ],
+      [
+        411,
+        0.11470842421277491
+      ],
+      [
+        412,
+        0.1503428548529518
+      ]
+    ]
+  },
+  {
+    "label": "Blue threatened before march",
+    "turn": 250,
+    "id": 116,
+    "tile": 714,
+    "civ": 411,
+    "freedBy": null,
+    "population": 3.959132755117112,
+    "owner": "Blue",
+    "doing": "Walks to festival 147",
+    "reasons": [
+      "249 · joined Blue at founding: in reach of its capital",
+      "221 · starving 3 turns but no site within 4 steps is better",
+      "220 · gave people to clans at its festival while starving",
+      "218 · gave people to clans at its festival while starving",
+      "218 · began starving: fed 73% of its need, short of fruit"
+    ],
+    "events": []
+  },
+  {
+    "label": "Led small 6 front",
+    "turn": 251,
+    "camps": [
+      {
+        "id": 416,
+        "civ": 410,
+        "tile": 505,
+        "dest": 714,
+        "people": 2,
+        "notes": [
+          {
+            "text": "marching to (11, -2), 11 steps away",
+            "turn": 250
+          },
+          {
+            "text": "raised at (2, -1) with 2 warriors from its clans",
+            "turn": 250
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 669,
+        "dest": null,
+        "people": 1,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 8.7 days: the least labour of the stores that hold a turn of its food",
+            "turn": 250
+          },
+          {
+            "text": "arrived at (9, 0)",
+            "turn": 250
+          },
+          {
+            "text": "marching to (9, 0), 4 steps away",
+            "turn": 250
+          },
+          {
+            "text": "marches to clan homes [394]: 5.5 free and 0.0 rival people, 1 ends to win",
+            "turn": 250
+          },
+          {
+            "text": "raised at (13, -4) with 1 warriors from its clans",
+            "turn": 250
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 47,
+        "dest": 133,
+        "people": 1,
+        "notes": [
+          {
+            "text": "marching to (-10, 10), 8 steps away",
+            "turn": 250
+          },
+          {
+            "text": "marches to clan homes [3]: 8.9 free and 0.0 rival people, 3 ends to win",
+            "turn": 250
+          },
+          {
+            "text": "0.2 of its 1 new warriors took obsidian blades from the store",
+            "turn": 250
+          },
+          {
+            "text": "raised at (-14, 7) with 1 warriors from its clans",
+            "turn": 250
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.08681173065898684
+      ],
+      [
+        411,
+        0.08741887283868308
+      ],
+      [
+        412,
+        0.07413798873423315
+      ]
+    ]
+  },
+  {
+    "label": "Red attacker",
+    "turn": 251,
+    "id": 416,
+    "tile": 505,
+    "dest": 714,
+    "people": 2,
+    "notes": [
+      {
+        "text": "marching to (11, -2), 11 steps away",
+        "turn": 250
+      },
+      {
+        "text": "raised at (2, -1) with 2 warriors from its clans",
+        "turn": 250
+      }
+    ],
+    "doing": "Marching to 11, -2: 2 turns",
+    "reasons": [
+      "250 · marching to (11, -2), 11 steps away",
+      "250 · raised at (2, -1) with 2 warriors from its clans"
+    ]
+  },
+  {
+    "label": "Blue defender",
+    "turn": 251,
+    "id": 418,
+    "tile": 669,
+    "dest": null,
+    "people": 1,
+    "notes": [
+      {
+        "text": "its line brings food from its capital, 8.7 days: the least labour of the stores that hold a turn of its food",
+        "turn": 250
+      },
+      {
+        "text": "arrived at (9, 0)",
+        "turn": 250
+      },
+      {
+        "text": "marching to (9, 0), 4 steps away",
+        "turn": 250
+      },
+      {
+        "text": "marches to clan homes [394]: 5.5 free and 0.0 rival people, 1 ends to win",
+        "turn": 250
+      },
+      {
+        "text": "raised at (13, -4) with 1 warriors from its clans",
+        "turn": 250
+      }
+    ],
+    "doing": "At 9, 0",
+    "reasons": [
+      "250 · its line brings food from its capital, 8.7 days: the least labour of the stores that hold a turn of its food",
+      "250 · arrived at (9, 0)",
+      "250 · marching to (9, 0), 4 steps away",
+      "250 · marches to clan homes [394]: 5.5 free and 0.0 rival people, 1 ends to win",
+      "250 · raised at (13, -4) with 1 warriors from its clans"
+    ]
+  },
+  {
+    "label": "Blue protected",
+    "turn": 251,
+    "id": 116,
+    "tile": 714,
+    "civ": 411,
+    "freedBy": null,
+    "population": 3.8896265118349955,
+    "owner": "Blue",
+    "doing": "Starving",
+    "reasons": [
+      "250 · gave people to clans at its festival while starving",
+      "250 · began starving: fed 79% of its need, short of fruit",
+      "250 · paid a levy to Blue",
+      "249 · joined Blue at founding: in reach of its capital",
+      "221 · starving 3 turns but no site within 4 steps is better"
+    ],
+    "events": []
+  },
+  {
+    "label": "Led small 6 front",
+    "turn": 252,
+    "camps": [
+      {
+        "id": 416,
+        "civ": 410,
+        "tile": 619,
+        "dest": 714,
+        "people": 2,
+        "notes": [
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 251
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 714,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "arrived at (11, -2)",
+            "turn": 251
+          },
+          {
+            "text": "marching to (11, -2), 2 steps away",
+            "turn": 251
+          },
+          {
+            "text": "defends clans [116] (3.9 people) against army 416 arriving in 2 ends",
+            "turn": 251
+          },
+          {
+            "text": "raised 1 more warriors: 2 in its army",
+            "turn": 251
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 90,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "its line is cut: it can't carry a turn's food for its warriors",
+            "turn": 251
+          },
+          {
+            "text": "arrived at (-12, 12)",
+            "turn": 251
+          },
+          {
+            "text": "marching to (-12, 12), 4 steps away",
+            "turn": 251
+          },
+          {
+            "text": "marches to clan homes [345]: 4.9 free and 0.0 rival people, 1 ends to win",
+            "turn": 251
+          },
+          {
+            "text": "raised 1 more warriors: 2 in its army",
+            "turn": 251
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.0840705765884923
+      ],
+      [
+        411,
+        0.08640135358793775
+      ],
+      [
+        412,
+        0.08632956696198685
+      ]
+    ]
+  },
+  {
+    "label": "Red attacker",
+    "turn": 252,
+    "id": 416,
+    "tile": 619,
+    "dest": 714,
+    "people": 2,
+    "notes": [
+      {
+        "text": "its line is cut: it can't carry a turn's food for its warriors",
+        "turn": 251
+      },
+      {
+        "text": "marching to (11, -2), 11 steps away",
+        "turn": 250
+      },
+      {
+        "text": "raised at (2, -1) with 2 warriors from its clans",
+        "turn": 250
+      }
+    ],
+    "doing": "Cut off: its line can't feed it",
+    "reasons": [
+      "251 · its line is cut: it can't carry a turn's food for its warriors",
+      "250 · marching to (11, -2), 11 steps away",
+      "250 · raised at (2, -1) with 2 warriors from its clans"
+    ]
+  },
+  {
+    "label": "Blue defender",
+    "turn": 252,
+    "id": 418,
+    "tile": 714,
+    "dest": null,
+    "people": 2,
+    "notes": [
+      {
+        "text": "arrived at (11, -2)",
+        "turn": 251
+      },
+      {
+        "text": "marching to (11, -2), 2 steps away",
+        "turn": 251
+      },
+      {
+        "text": "defends clans [116] (3.9 people) against army 416 arriving in 2 ends",
+        "turn": 251
+      },
+      {
+        "text": "raised 1 more warriors: 2 in its army",
+        "turn": 251
+      },
+      {
+        "text": "its line brings food from its capital, 8.7 days: the least labour of the stores that hold a turn of its food",
+        "turn": 250
+      },
+      {
+        "text": "arrived at (9, 0)",
+        "turn": 250
+      },
+      {
+        "text": "marching to (9, 0), 4 steps away",
+        "turn": 250
+      },
+      {
+        "text": "marches to clan homes [394]: 5.5 free and 0.0 rival people, 1 ends to win",
+        "turn": 250
+      }
+    ],
+    "doing": "At 11, -2",
+    "reasons": [
+      "251 · arrived at (11, -2)",
+      "251 · marching to (11, -2), 2 steps away",
+      "251 · defends clans [116] (3.9 people) against army 416 arriving in 2 ends",
+      "251 · raised 1 more warriors: 2 in its army",
+      "250 · its line brings food from its capital, 8.7 days: the least labour of the stores that hold a turn of its food"
+    ]
+  },
+  {
+    "label": "Blue protected",
+    "turn": 252,
+    "id": 116,
+    "tile": 714,
+    "civ": 411,
+    "freedBy": null,
+    "population": 3.8896265118349955,
+    "owner": "Blue",
+    "doing": "Walks to festival 147",
+    "reasons": [
+      "251 · paid a levy to Blue",
+      "250 · gave people to clans at its festival while starving",
+      "250 · began starving: fed 79% of its need, short of fruit",
+      "249 · joined Blue at founding: in reach of its capital",
+      "221 · starving 3 turns but no site within 4 steps is better"
+    ],
+    "events": []
+  },
+  {
+    "label": "front-defence",
+    "turn": 252,
+    "digest": "6593f21979fcb764"
+  },
+  {
+    "label": "Led small 6 front",
+    "turn": 253,
+    "camps": [
+      {
+        "id": 416,
+        "civ": 410,
+        "tile": 692,
+        "dest": null,
+        "people": 1.3399999999999999,
+        "notes": [
+          {
+            "text": "fought Blue's army at (11, -2): strength 2.0 against 3.3; lost 0.66, killed 0.40; retreats to (10, -1)",
+            "turn": 252
+          },
+          {
+            "text": "arrived at (11, -2)",
+            "turn": 252
+          }
+        ]
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 714,
+        "dest": null,
+        "people": 2.5999999999999996,
+        "notes": [
+          {
+            "text": "fought Red's army at (11, -2): strength 3.3 against 2.0, entrenched ×1.1; lost 0.40, killed 0.66; holds it",
+            "turn": 252
+          },
+          {
+            "text": "defends clans [116] (3.9 people) against army 416 arriving in 1 ends",
+            "turn": 252
+          },
+          {
+            "text": "raised 1 more warriors: 3 in its army",
+            "turn": 252
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 111,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "its line brings food from its capital, 20.7 days: the least labour of the stores that hold a turn of its food",
+            "turn": 252
+          },
+          {
+            "text": "its capital paid it 0.00 obsidian to buy food at the festival at (-12, 13)",
+            "turn": 252
+          },
+          {
+            "text": "arrived at (-11, 11)",
+            "turn": 252
+          },
+          {
+            "text": "marching to (-11, 11), 1 steps away",
+            "turn": 252
+          },
+          {
+            "text": "marches to clan homes [3, 420]: 12.4 free and 0.0 rival people, 1 ends to win",
+            "turn": 252
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.08342375506543792
+      ],
+      [
+        411,
+        0.08491264152630917
+      ],
+      [
+        412,
+        0.10214572154032163
+      ]
+    ]
+  },
+  {
+    "label": "Red attacker",
+    "turn": 253,
+    "id": 416,
+    "tile": 692,
+    "dest": null,
+    "people": 1.3399999999999999,
+    "notes": [
+      {
+        "text": "fought Blue's army at (11, -2): strength 2.0 against 3.3; lost 0.66, killed 0.40; retreats to (10, -1)",
+        "turn": 252
+      },
+      {
+        "text": "arrived at (11, -2)",
+        "turn": 252
+      },
+      {
+        "text": "its line is cut: it can't carry a turn's food for its warriors",
+        "turn": 251
+      },
+      {
+        "text": "marching to (11, -2), 11 steps away",
+        "turn": 250
+      },
+      {
+        "text": "raised at (2, -1) with 2 warriors from its clans",
+        "turn": 250
+      }
+    ],
+    "doing": "Cut off by Blue’s land: hungry 3 turns standing here, it surrenders",
+    "reasons": [
+      "252 · fought Blue's army at (11, -2): strength 2.0 against 3.3; lost 0.66, killed 0.40; retreats to (10, -1)",
+      "252 · arrived at (11, -2)",
+      "251 · its line is cut: it can't carry a turn's food for its warriors",
+      "250 · marching to (11, -2), 11 steps away",
+      "250 · raised at (2, -1) with 2 warriors from its clans"
+    ]
+  },
+  {
+    "label": "Blue defender",
+    "turn": 253,
+    "id": 418,
+    "tile": 714,
+    "dest": null,
+    "people": 2.5999999999999996,
+    "notes": [
+      {
+        "text": "fought Red's army at (11, -2): strength 3.3 against 2.0, entrenched ×1.1; lost 0.40, killed 0.66; holds it",
+        "turn": 252
+      },
+      {
+        "text": "defends clans [116] (3.9 people) against army 416 arriving in 1 ends",
+        "turn": 252
+      },
+      {
+        "text": "raised 1 more warriors: 3 in its army",
+        "turn": 252
+      },
+      {
+        "text": "arrived at (11, -2)",
+        "turn": 251
+      },
+      {
+        "text": "marching to (11, -2), 2 steps away",
+        "turn": 251
+      },
+      {
+        "text": "defends clans [116] (3.9 people) against army 416 arriving in 2 ends",
+        "turn": 251
+      },
+      {
+        "text": "raised 1 more warriors: 2 in its army",
+        "turn": 251
+      },
+      {
+        "text": "its line brings food from its capital, 8.7 days: the least labour of the stores that hold a turn of its food",
+        "turn": 250
+      }
+    ],
+    "doing": "Fighting at (11, -2) · At 11, -2",
+    "reasons": [
+      "252 · fought Red's army at (11, -2): strength 3.3 against 2.0, entrenched ×1.1; lost 0.40, killed 0.66; holds it",
+      "252 · defends clans [116] (3.9 people) against army 416 arriving in 1 ends",
+      "252 · raised 1 more warriors: 3 in its army",
+      "251 · arrived at (11, -2)",
+      "251 · marching to (11, -2), 2 steps away"
+    ]
+  },
+  {
+    "label": "Blue protected",
+    "turn": 253,
+    "id": 116,
+    "tile": 714,
+    "civ": 411,
+    "freedBy": null,
+    "population": 3.8749816424426933,
+    "owner": "Blue",
+    "doing": "Starving",
+    "reasons": [
+      "252 · began starving: fed 79% of its need, short of fruit",
+      "252 · paid a levy to Blue",
+      "250 · gave people to clans at its festival while starving",
+      "250 · began starving: fed 79% of its need, short of fruit",
+      "249 · joined Blue at founding: in reach of its capital"
+    ],
+    "events": []
+  },
+  {
+    "label": "front-secured",
+    "turn": 253,
+    "digest": "f635205f1ea4376f"
+  },
+  {
+    "label": "Led small 6 front",
+    "turn": 254,
+    "camps": [
+      {
+        "id": 416,
+        "civ": 410,
+        "tile": 692,
+        "dest": null,
+        "people": 1.3399999999999999,
+        "notes": []
+      },
+      {
+        "id": 418,
+        "civ": 411,
+        "tile": 739,
+        "dest": null,
+        "people": 3.5999999999999996,
+        "notes": [
+          {
+            "text": "arrived at (12, 1)",
+            "turn": 253
+          },
+          {
+            "text": "marching to (12, 1), 4 steps away",
+            "turn": 253
+          },
+          {
+            "text": "marches to clan homes [378]: 5.2 free and 0.0 rival people, 1 ends to win",
+            "turn": 253
+          },
+          {
+            "text": "raised 1 more warriors: 4 in its army",
+            "turn": 253
+          }
+        ]
+      },
+      {
+        "id": 419,
+        "civ": 412,
+        "tile": 67,
+        "dest": null,
+        "people": 2,
+        "notes": [
+          {
+            "text": "arrived at (-13, 10)",
+            "turn": 253
+          },
+          {
+            "text": "marching to (-13, 10), 4 steps away",
+            "turn": 253
+          },
+          {
+            "text": "marches to clan homes [285]: 4.3 free and 0.0 rival people, 1 ends to win",
+            "turn": 253
+          },
+          {
+            "text": "bought 0.0 food at the festival at (-12, 13) with obsidian",
+            "turn": 253
+          }
+        ]
+      }
+    ],
+    "standing": [
+      [
+        410,
+        0.10110045567486699
+      ],
+      [
+        411,
+        0.09538523197380099
+      ],
+      [
+        412,
+        0.1135883686463417
+      ]
+    ]
+  },
+  {
+    "label": "Red attacker",
+    "turn": 254,
+    "id": 416,
+    "tile": 692,
+    "dest": null,
+    "people": 1.3399999999999999,
+    "notes": [
+      {
+        "text": "fought Blue's army at (11, -2): strength 2.0 against 3.3; lost 0.66, killed 0.40; retreats to (10, -1)",
+        "turn": 252
+      },
+      {
+        "text": "arrived at (11, -2)",
+        "turn": 252
+      },
+      {
+        "text": "its line is cut: it can't carry a turn's food for its warriors",
+        "turn": 251
+      },
+      {
+        "text": "marching to (11, -2), 11 steps away",
+        "turn": 250
+      },
+      {
+        "text": "raised at (2, -1) with 2 warriors from its clans",
+        "turn": 250
+      }
+    ],
+    "doing": "Cut off by Blue’s land: hungry 3 turns standing here, it surrenders",
+    "reasons": [
+      "252 · fought Blue's army at (11, -2): strength 2.0 against 3.3; lost 0.66, killed 0.40; retreats to (10, -1)",
+      "252 · arrived at (11, -2)",
+      "251 · its line is cut: it can't carry a turn's food for its warriors",
+      "250 · marching to (11, -2), 11 steps away",
+      "250 · raised at (2, -1) with 2 warriors from its clans"
+    ]
+  },
+  {
+    "label": "Blue defender",
+    "turn": 254,
+    "id": 418,
+    "tile": 739,
+    "dest": null,
+    "people": 3.5999999999999996,
+    "notes": [
+      {
+        "text": "arrived at (12, 1)",
+        "turn": 253
+      },
+      {
+        "text": "marching to (12, 1), 4 steps away",
+        "turn": 253
+      },
+      {
+        "text": "marches to clan homes [378]: 5.2 free and 0.0 rival people, 1 ends to win",
+        "turn": 253
+      },
+      {
+        "text": "raised 1 more warriors: 4 in its army",
+        "turn": 253
+      },
+      {
+        "text": "fought Red's army at (11, -2): strength 3.3 against 2.0, entrenched ×1.1; lost 0.40, killed 0.66; holds it",
+        "turn": 252
+      },
+      {
+        "text": "defends clans [116] (3.9 people) against army 416 arriving in 1 ends",
+        "turn": 252
+      },
+      {
+        "text": "raised 1 more warriors: 3 in its army",
+        "turn": 252
+      },
+      {
+        "text": "arrived at (11, -2)",
+        "turn": 251
+      }
+    ],
+    "doing": "At 12, 1",
+    "reasons": [
+      "253 · arrived at (12, 1)",
+      "253 · marching to (12, 1), 4 steps away",
+      "253 · marches to clan homes [378]: 5.2 free and 0.0 rival people, 1 ends to win",
+      "253 · raised 1 more warriors: 4 in its army",
+      "252 · fought Red's army at (11, -2): strength 3.3 against 2.0, entrenched ×1.1; lost 0.40, killed 0.66; holds it"
+    ]
+  },
+  {
+    "label": "Blue protected",
+    "turn": 254,
+    "id": 116,
+    "tile": 714,
+    "civ": 411,
+    "freedBy": null,
+    "population": 3.859114271667538,
+    "owner": "Blue",
+    "doing": "Starving",
+    "reasons": [
+      "253 · paid a levy to Blue",
+      "252 · began starving: fed 79% of its need, short of fruit",
+      "250 · gave people to clans at its festival while starving",
+      "250 · began starving: fed 79% of its need, short of fruit",
+      "249 · joined Blue at founding: in reach of its capital"
+    ],
+    "events": []
+  }
+]

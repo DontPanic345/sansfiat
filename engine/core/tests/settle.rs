@@ -138,8 +138,12 @@ fn a_rivals_clan_founds_nothing_at_a_signpost_and_a_settlements_market_never_fad
     assert!(settle::at(&w, t).is_none(), "a rival's clan founds nothing");
     w.clans.remove(&rival);
     let k = clan(&mut w, red, t, 4.0);
+    let visitor = clan(&mut w, blue, t, 4.0);
+    w.clans.get_mut(&visitor).unwrap().civ = None;
     settle::step(&mut w);
+    assert_eq!(w.clans[&visitor].civ, None);
     let s = settle::at(&w, t).expect("a settlement").clone();
+    w.clans.remove(&visitor);
     assert_eq!((s.civ, w.clans[&k].market), (red, Some(s.market)));
     // Its market never fades, and counts for the town rule as any festival does.
     w.markets.get_mut(&s.market).unwrap().activity = 0.0;

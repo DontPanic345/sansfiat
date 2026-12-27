@@ -297,6 +297,22 @@ fn it_stands_across_the_line_of_a_rival_army_abroad_and_paints_its_zone_there() 
 }
 
 #[test]
+fn one_army_leaves_another_its_committed_home() {
+    let (mut w, [red, blue, _], _) = watched();
+    let first = stand(&mut w, red, at_big(-4, 0), 3.0);
+    let second = garrison(&mut w, red, 3.0);
+    let rich = at_big(-2, 0);
+    let clan = put(&mut w, &[rich], 12.0);
+    w.clans.get_mut(&clan).unwrap().civ = Some(blue);
+    let near = at_big(-4, 1);
+    put(&mut w, &[near], 4.0);
+    w.order(red, Order::Move { unit: second, to: rich }).unwrap();
+    planned(&mut w, red);
+    assert_eq!(w.units[&first].dest(), Some(near));
+    assert_eq!(w.units[&second].dest(), Some(rich));
+}
+
+#[test]
 fn the_ais_orders_are_not_logged_and_the_automatic_players_are() {
     // Watched: the planner plays every civ through `World::order`, and the log holds only turns.
     let (mut w, ids, _) = watched();

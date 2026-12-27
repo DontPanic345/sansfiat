@@ -41,15 +41,18 @@ play.init();
 end.init();
 tests.init();
 
+const activeSim = () => app.screen === 'tests' ? tests.simulation() : play.state().sim;
+const activeMap = () => app.screen === 'tests' ? tests.map() : play.map();
+
 window.game = {
   screen: () => app.screen,
   view: () => play.state().v,
   /** The bottom panel's shape for the selection (panels.js), as the page draws it. */
-  shape: () => play.shape(),
+  shape: () => app.screen === "tests" ? tests.shape() : play.shape(),
   model: () => play.state().model,
   layout: () => play.state().layout,
   get map() {
-    return play.map();
+    return activeMap();
   },
   get feed() {
     return play.feedList();
@@ -57,17 +60,17 @@ window.game = {
   atlas: app.atlas,
   sound: app.sound,
   autosave: () => autosave.read(),
-  tileCiv: (i) => play.state().sim.tile_civ(i),
+  tileCiv: (i) => activeSim().tile_civ(i),
   save: () => JSON.parse(play.state().sim.save()),
   digest: () => play.state().sim.digest(),
-  border: (civ) => play.map().border(civ),
+  border: (civ) => activeMap().border(civ),
   notes: (id) => play.state().sim.notes(id),
   /** One thing as JSON, as `sansfiat inspect` prints it: `#ID`, `Q,R`, a tile index, `{id}` or `{tile}` (inspect.js). */
-  inspect: (target) => look.inspect(play.state().sim, target),
+  inspect: (target) => look.inspect(activeSim(), target),
   /** Every unit, clan, civ, market or settlement (`kind`, plural): `[{id, at, ...}]`. */
-  list: (kind) => look.list(play.state().sim, kind),
+  list: (kind) => look.list(activeSim(), kind),
   /** Where a target stands on the screen: its tile, the client point of its centre and whether it is on the map now. */
-  where: (target) => look.where(play.state().sim, play.map(), target),
+  where: (target) => look.where(activeSim(), activeMap(), target),
   /** What can be pressed now: each one's unique selector, role, name, state and box; `filter` a string or a function. */
   ui: (filter) => look.ui(filter),
   terrain: () => app.data.TERRAIN,

@@ -16,6 +16,7 @@ mod sweep_fields;
 mod sweep_goods;
 mod sweep_judge;
 mod sweep_led;
+mod sweep_reach;
 mod sweep_settle;
 mod sweep_settling;
 mod sweep_text;
@@ -23,6 +24,7 @@ mod sweep_total;
 mod sweep_towns;
 mod sweep_trade;
 mod view;
+mod view_clans;
 mod view_goods;
 mod view_land;
 
