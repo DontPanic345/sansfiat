@@ -5,3 +5,5 @@ Resolve occupation once after units and land, then read leaning. Keep an explici
 Implemented occupation, Standing, clan views and army objectives. A staged rival home and a regression with two clans on a contested tile cover the transitions. Next verify the stage and old-rule fixtures, add the historical Reach control, and play a real map.
 
 The small 3 paired page script and text game both show Gold taking Red clan 54 and Red freeing it again. The matched control holds. The text game has been played through its end and judged. The second stage isolates opposing armies and a scout. The sweep now runs the M5 Reach player's two orders alongside the played, idle and watched runs.
+
+Two old founding assertions expected Blue's first claim to overwrite a founding decision. They now check the original market tie and the unaligned clan on Blue land. On small 2, painting clan 429's home and raising a warrior leave Red's Standing unchanged; its army wins clan 49 and the clan stays Red after departure.
