@@ -64,7 +64,7 @@ assert.ok(sim.ended(), 'the pre-game ends');
 const all = JSON.parse(sim.events(0));
 assert.deepEqual(all, events, 'events(0) is what the cursor collected');
 assert.ok(all.length > 0);
-const KINDS = new Set(['clanDivided', 'clanStarving', 'clanMoved', 'clanFarming', 'clanSettled', 'clanGathers', 'clanMerged', 'peopleLeft', 'marketFormed', 'marketFaded', 'townFormed', 'hearthTamed', 'centreFormed', 'pregameEnded', 'civFounded', 'campRaised', 'warriorsRaised', 'warriorsDisbanded', 'campResupplied', 'campCutOff', 'campHungry', 'warriorsStarved', 'campForaged', 'campPillaged', 'scoutRouteFound', 'scoutNoRoute', 'scoutTrailBuilt', 'scoutPassFound', 'scoutBlocked', 'scoutHungry', 'scoutStarved', 'scoutKilled', 'clanJoined', 'deployed', 'held', 'lineCut', 'clanLeft', 'claimTaken', 'scoutRaised', 'skirmish', 'retreated', 'tileTaken', 'archersRaised', 'armySurrendered', 'capitalFell', 'settlementFounded', 'settlementTaken']);
+const KINDS = new Set(['clanDivided', 'clanStarving', 'clanMoved', 'clanFarming', 'clanSettled', 'clanGathers', 'clanMerged', 'peopleLeft', 'marketFormed', 'marketFaded', 'townFormed', 'hearthTamed', 'centreFormed', 'pregameEnded', 'civFounded', 'campRaised', 'warriorsRaised', 'warriorsDisbanded', 'campResupplied', 'campCutOff', 'campHungry', 'warriorsStarved', 'campForaged', 'campPillaged', 'scoutRouteFound', 'scoutNoRoute', 'scoutTrailBuilt', 'scoutPassFound', 'scoutBlocked', 'scoutHungry', 'scoutStarved', 'scoutKilled', 'clanJoined', 'clanFreed', 'deployed', 'held', 'lineCut', 'clanLeft', 'claimTaken', 'scoutRaised', 'skirmish', 'retreated', 'tileTaken', 'archersRaised', 'armySurrendered', 'capitalFell', 'settlementFounded', 'settlementTaken']);
 let lastTurn = 0;
 for (const e of all) {
   assert.ok(KINDS.has(e.kind), `known kind ${e.kind}`);
@@ -207,8 +207,8 @@ for (const c of civs) {
 {
   let sum = 0;
   for (const c of civs) {
-    for (const key of ['standing', 'standing_clans', 'standing_land']) assert.ok(c[key] >= 0 && c[key] <= 1, `${key} is in [0, 1]`);
-    assert.ok(Math.abs(c.standing - (c.standing_clans + c.standing_land)) < 1e-12, 'the parts add up');
+    for (const key of ['standing', 'standing_clans', 'standing_units']) assert.ok(c[key] >= 0 && c[key] <= 1, `${key} is in [0, 1]`);
+    assert.ok(Math.abs(c.standing - (c.standing_clans + c.standing_units)) < 1e-12, 'the parts add up');
     sum += c.standing;
   }
   assert.ok(sum <= 1 + 1e-9, 'the Standings sum to at most 1');

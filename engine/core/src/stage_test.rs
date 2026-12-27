@@ -24,6 +24,7 @@ pub const LIST: &[(&str, &str)] = &[
     ("entrenched-camp-holds", include_str!("../stage/entrenched-camp-holds.json")),
     ("ringed-army-breaks-out", include_str!("../stage/ringed-army-breaks-out.json")),
     ("siege-and-fall", include_str!("../stage/siege-and-fall.json")),
+    ("army-wins-a-clan", include_str!("../stage/army-wins-a-clan.json")),
     ("army-takes-and-cuts-a-claim", include_str!("../stage/army-takes-and-cuts-a-claim.json")),
     ("settlement-founded-and-fed", include_str!("../stage/settlement-founded-and-fed.json")),
     ("line-finds-another-store", include_str!("../stage/line-finds-another-store.json")),

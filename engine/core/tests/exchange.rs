@@ -215,7 +215,7 @@ fn the_levy_takes_the_salt_and_obsidian_a_clan_brings_whatever_the_food_room() {
     let full = &mut w.civs.get_mut(&red).unwrap().store;
     *full = [0.0; N];
     full[GRAIN] = CIV.store_cap;
-    engine::leaning::land(&mut w, false);
+    w.clans.get_mut(&on).unwrap().civ = Some(red);
     engine::civs::levy(&mut w, mid);
     let store = &w.civs[&red].store;
     assert_eq!(store[GRAIN], CIV.store_cap, "no room for food");
@@ -240,7 +240,7 @@ fn the_levy_stops_at_what_the_store_holds() {
     c.basket = [0.0; N];
     c.basket[SALT] = 100.0;
     w.civs.get_mut(&red).unwrap().store = [0.0; N];
-    engine::leaning::land(&mut w, false);
+    w.clans.get_mut(&on).unwrap().civ = Some(red);
     engine::civs::levy(&mut w, mid);
     let holds = engine::actors::civ_holds(CIV.store_cap)[SALT];
     assert!((w.civs[&red].store[SALT] - holds).abs() < 1e-9);
