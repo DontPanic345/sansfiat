@@ -30,7 +30,8 @@ fn a_claim_in_reach_is_the_fewest_new_tiles_to_a_clan_home_and_changes_only_land
     assert_eq!(to.tiles.len(), 2, "two new tiles: {:?}", to.tiles);
     assert_eq!(to.tiles.last(), Some(&home), "the path ends on the home");
     let line = outlook::reach_line(&w, red);
-    assert!(line.starts_with("in reach: claim 2 tiles to (-5, 3) ((-5, 2), (-5, 3)): brings clan 9000"), "{line}");
+    assert!(line.contains("clan 9000's home at (-5, 3)") && line.contains("to join it"), "{line}");
+    assert!(!line.contains("claim 2 tiles"), "{line}");
     // The claim target still reaches the home for the historical Reach policy.
     let mut tiles = w.civs[&red].claim.clone();
     tiles.extend(&to.tiles);
@@ -105,7 +106,7 @@ fn nothing_in_reach_says_so_and_names_the_nearest_of_each() {
     let line = outlook::reach_line(&w, red);
     assert!(line.starts_with("nothing you can order now brings a clan or a rival's land"), "{line}");
     assert!(line.contains("the nearest clan not yours is clan"), "{line}");
-    assert!(line.contains("past every store's reach"), "{line}");
+    assert!(line.contains("beyond a feasible march now"), "{line}");
 }
 
 #[test]
@@ -122,4 +123,22 @@ fn the_capital_line_names_its_guard_and_the_nearest_rival_army() {
         line.starts_with("no army of yours on it: a rival army that ends its turn there takes it, and the game"),
         "{line}"
     );
+}
+
+#[test]
+fn a_release_on_the_armys_home_is_the_hold_in_reach() {
+    let (mut w, ids, clans) = led();
+    let (red, blue) = (ids[0], ids[1]);
+    let home = at_big(-4, 0);
+    let id = clans[1];
+    w.clans.get_mut(&id).unwrap().actor.home = home;
+    let army = put_camp(&mut w, red, home);
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains(&format!("march army {army} to clan {id}")) && line.contains("to free it"), "{line}");
+    engine::allegiance::step(&mut w);
+    let line = outlook::reach_line(&w, red);
+    assert!(line.contains(&format!("hold army {army} alone")) && line.contains(&format!("win clan {id}")), "{line}");
+    put_camp(&mut w, blue, home);
+    let line = outlook::reach_line(&w, red);
+    assert!(!line.contains(&format!("win clan {id}")), "{line}");
 }

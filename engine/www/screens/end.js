@@ -87,5 +87,5 @@ function chart(history, civs, player) {
     })
     .join('');
   const axis = `<text x="${L}" y="${H - 12}">turn ${t0}</text><text x="${W - R}" y="${H - 12}" text-anchor="end">turn ${t1}</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Standing over the game, a line per civ">${grid}${lines}${axis}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Standing over the game, a line per civ showing its aligned clans and units as a share of everyone">${grid}${lines}${axis}</svg>`;
 }
