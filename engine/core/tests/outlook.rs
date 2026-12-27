@@ -142,3 +142,20 @@ fn a_release_on_the_armys_home_is_the_hold_in_reach() {
     let line = outlook::reach_line(&w, red);
     assert!(!line.contains(&format!("win clan {id}")), "{line}");
 }
+
+#[test]
+fn a_fed_mobile_army_can_reach_a_home_past_its_supply_ring() {
+    let (mut w, ids, clans) = led();
+    let red = ids[0];
+    let id = clans[1];
+    let home = at_big(-5, 8);
+    w.clans.get_mut(&id).unwrap().actor.home = home;
+    let army = camp_id(&w, red);
+    let pack = engine::units::pack_cap(w.units[&army].people);
+    w.units.get_mut(&army).unwrap().store[1] = pack;
+    assert!(engine::units::ring(&w, red).get(&home).is_none_or(|&s| s >= 1.0));
+    let r = outlook::reach(&w, red);
+    let target = r.home.expect("the pack carries it beyond the ring");
+    assert_eq!((target.clan, target.home, target.army), (id, home, Some(army)));
+    w.check_order(red, &Order::Move { unit: army, to: home }).unwrap();
+}

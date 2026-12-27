@@ -262,12 +262,14 @@ fn the_claim_order_names_every_tile_of_the_land_and_can_expand_it() {
     let order = serde_json::json!({"type":"claim","tiles":painted});
     let out = sansfiat(&["play", "--game", &game], &format!("{order}\n"));
     assert!(!out.contains("refused"), "the order is accepted:\n{out}");
-    assert!(out.contains("unaligned:") && out.contains("#429@307"), "{out}");
+    let roster = out.lines().find(|l| l.starts_with("clan roster")).unwrap();
+    let unaligned = roster.split("unaligned: ").nth(1).unwrap();
+    assert!(unaligned.split_whitespace().any(|entry| entry == "#429@307"), "{roster}");
     let mut grown = land.clone();
     grown.extend(&new_tiles);
     grown.sort_unstable();
     let mut after = land_ids(&out);
     after.sort_unstable();
-    assert_eq!(after, grown, "the land grows by exactly the reach's tiles");
+    assert_eq!(after, grown, "the land grows by exactly the painted tiles");
     assert_eq!(standing(&out), before, "Standing stays the same across the claim");
 }

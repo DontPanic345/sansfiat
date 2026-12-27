@@ -120,6 +120,11 @@ try {
         await select(16);
       }
       await page.shot(join(out, name + '-' + turn + '.png'), 1);
+      if (!first) {
+        await page.eval('game.map.fit()');
+        await frames();
+        await page.shot(join(out, name + '-overview.png'), 1);
+      }
     }
     const state = await page.eval('game.testState()');
     assert.equal(state.passed, true);
@@ -231,6 +236,15 @@ try {
   for (let i = 0; i < start.shares.length; i++) assert.ok(Math.abs(raised.shares[i][2] - start.shares[i][2]) < 1e-12);
   log('Red Standing pick/paint/raise', { start, painted: sums(painted), raised });
   await snapshot('red-281-painted-raised');
+  const redReach = (await current()).civs[453].reach_line;
+  const route = redReach.match(/march army (\d+) to clan (\d+)'s home/);
+  assert.ok(route, redReach);
+  const objective = await read(Number(route[2]));
+  await select(Number(route[1]), 'unit');
+  await page.command(objective.at.tile);
+  assert.equal((await current()).units[route[1]].dest, objective.at.tile);
+  log('Red Reach accepted march', { reach: redReach, home: objective.at.tile, clan: objective.id });
+
   // An actual market can join a released clan while the freeing army is away.
   const marketSpec = {
     map: plains(8), marks: marks(8, {A:[-4,0], B:[4,0], K:[-3,0]}),

@@ -28,6 +28,11 @@ pub fn path_between(w: &World, from: usize, to: usize) -> Option<(Vec<usize>, f6
     path(w, from, to, |i| walkable(w, i))
 }
 
+/// Tiles within a march's labour budget, over the same ground and costs as `path_between`.
+pub fn march_costs(w: &World, from: usize, budget: f64) -> BTreeMap<usize, f64> {
+    crate::land::cost_map(w, &[from], budget, |i| walkable(w, i))
+}
+
 /// A unit's march from where it stands to its `dest` (a camp's, or a scout's with no route), with
 /// its cost, for the page.
 pub fn route(w: &World, unit: u32) -> Option<(Vec<usize>, f64)> {

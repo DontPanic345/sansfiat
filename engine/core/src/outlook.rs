@@ -82,11 +82,25 @@ pub fn reach(w: &World, civ: u32) -> Reach {
     Reach { home: home_army(w, civ), gift: civs::gift_reach(w, civ), army: army_to(w, civ), near_clan, near_rival }
 }
 
-/// A hold on the release turn comes first, then the nearest legal march within the supply ring.
+/// A hold on the release turn comes first, then the nearest legal march within the pack or supply ring.
 fn home_army(w: &World, civ: u32) -> Option<HomeArmy> {
     let armies: Vec<_> = w.units.values().filter(|u| u.civ == civ && u.camp().is_some() && u.people > 0.0).collect();
     let can_raise = armies.is_empty() && can_raise_at_capital(w, civ);
     let cap = w.civs[&civ].capital;
+    let mut origins: Vec<_> = armies
+        .iter()
+        .map(|u| {
+            let budget = units::pack_turns(w, u.id).floor() * UNIT.labour;
+            (Some(u.id), u.home, units::march_costs(w, u.home, budget))
+        })
+        .collect();
+    if can_raise {
+        let budget = (units::pack_cap(1.0) / UNIT.food).floor() * UNIT.labour;
+        origins.push((None, cap, units::march_costs(w, cap, budget)));
+    }
+    if origins.is_empty() {
+        return None;
+    }
     let ring = units::ring(w, civ);
     let mut targets = Vec::new();
     for k in w.clans.values().filter(|k| k.civ != Some(civ) && k.people > 0.0) {
@@ -95,14 +109,11 @@ fn home_army(w: &World, civ: u32) -> Option<HomeArmy> {
         if contested {
             continue;
         }
-        for u in &armies {
-            let hold = k.freed.is_some_and(|f| f.by == civ) && u.home == k.home;
-            if u.home == k.home || ring.get(&k.home).is_some_and(|&s| s < 1.0) {
-                targets.push((!hold, steps(w, u.home, k.home), k.id, Some(u.id), k.home));
+        for (army, from, march) in &origins {
+            let hold = army.is_some() && k.freed.is_some_and(|f| f.by == civ) && *from == k.home;
+            if march.contains_key(&k.home) || ring.get(&k.home).is_some_and(|&s| s < 1.0) {
+                targets.push((!hold, steps(w, *from, k.home), k.id, *army, k.home));
             }
-        }
-        if can_raise && ring.get(&k.home).is_some_and(|&s| s < 1.0) {
-            targets.push((true, steps(w, cap, k.home), k.id, None, k.home));
         }
     }
     targets.sort_unstable();
