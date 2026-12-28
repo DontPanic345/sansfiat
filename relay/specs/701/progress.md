@@ -13,3 +13,5 @@ The prior CI run stopped on version-34 expectations. The native and browser save
 On the watched small 3 map, the first 60 turns include 25 orders to win clans, eight to defend them, 38 joins by occupation and 27 liberations (watch.json). The contested-home stage revealed that the scout’s clan starved and merged before occupation. Its home now grows the same foods as the contested home. Separate holds check both surviving armies, the scout, the claim and both clans.
 
 The page witnesses now include the first 20 turns of small 2 and ten of small 3. On turn 184 Red and Gold stand on Gold clan 41 together and it stays Gold. On small 2, a gift wins clan 449 on Gold land while an army never visits it. The default gift leaves it unaligned. Both stage tests pass on the Tests screen. See homes.jsonl, market.jsonl and stages.jsonl.
+
+The seven-map sweep finished. judge.md recovers its totals and one complete civ row from the run archive. The previous runner's page script for a zone painted over a home failed its support assertion. Verify the zone and the clan together before handing on.
