@@ -369,13 +369,6 @@ function scoutShape(ctx, u) {
   };
 }
 
-/** Why clan `k` is `civ`'s, or of no civ: where its home is. */
-function whose(ctx, k, civ) {
-  if (!civ) return 'An army alone on its home wins it. Gifts and trade can also bring it to a civ.';
-  return `It stays with ${civ.name} after its army leaves. A rival army alone on its home frees it.`;
-
-}
-
 /** The unaligned clans leaning towards civ `id`, strongest first, up to ten: rows that select their clan. */
 function leaningRows(ctx, id) {
   const { v, rules } = ctx;
@@ -518,7 +511,13 @@ function clanShape(ctx, k) {
     .sort(([, a], [, b]) => b - a)
     .map(([civ, x]) => `${civName(ctx, +civ)} ${Math.round((100 * x) / rules.join)}%`);
   const numbers = [
-    { label: 'Civ', value: civ ? civ.name : k.freed_by != null ? `Unaligned · one more turn here for ${civName(ctx, k.freed_by)}’s army` : 'Unaligned', tip: whose(ctx, k, civ) },
+    {
+      label: 'Civ',
+      value: civ?.name ?? (k.freed_by == null ? 'Unaligned' : `Unaligned · one more turn here for ${civName(ctx, k.freed_by)}’s army`),
+      tip: civ
+        ? `It stays with ${civ.name} after its army leaves. A rival army alone on its home frees it.`
+        : 'An army alone on its home wins it. Gifts and trade can also bring it to a civ.',
+    },
     { label: 'People', value: f2(k.people), tip: 'The people in the clan' },
     { label: 'Fed', value: `${Math.round(100 * k.fed_ratio)}%`, tip: 'The share of its food need the clan met last turn' },
     { label: 'Territory', value: `${k.territory.length} tiles`, tip: 'Tiles of the clan’s territory' },

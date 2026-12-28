@@ -15,7 +15,7 @@ use crate::{size, view, USAGE};
 
 /// The grammar a refused or unknown line is answered with.
 const GRAMMAR: &str = "lines: an order as JSON ({\"type\":\"move\",\"unit\":12,\"to\":5}), an action \
-    ({\"type\":\"setGift\",\"food\":2}), end [N], why ID, view, map, note TEXT; an empty line or # is skipped";
+    ({\"type\":\"setGift\",\"food\":2}), end [N], why ID, view, clans, map, note TEXT; an empty line or # is skipped";
 
 /// One line read: the turn after it, the line, and its result (`ok`, `refused: why`, `noted`, `unknown`).
 #[derive(Clone, Debug, Serialize, Deserialize)]
