@@ -1,0 +1,46 @@
+{
+  "counts": {
+    "win": 25,
+    "army": 38,
+    "clanFreed": 27,
+    "defend": 8
+  },
+  "first": [
+    {
+      "kind": "win",
+      "turn": 180,
+      "army": 180,
+      "civ": 174,
+      "tile": 148,
+      "reason": "stands at (-8, 1) to win the clans there"
+    },
+    {
+      "kind": "army",
+      "turn": 180,
+      "clan": 9,
+      "tile": 148,
+      "civ": 174,
+      "land": 174,
+      "freed_by": null,
+      "text": "Clan 9 joins Red: Red's army stands on its home"
+    },
+    {
+      "kind": "clanFreed",
+      "turn": 182,
+      "clan": 41,
+      "tile": 83,
+      "civ": null,
+      "land": null,
+      "freed_by": 176,
+      "text": "Gold’s army frees clan 41 from Red"
+    },
+    {
+      "kind": "defend",
+      "turn": 188,
+      "army": 180,
+      "civ": 174,
+      "tile": 60,
+      "reason": "stands at (-13, 3) to defend the clans there"
+    }
+  ]
+}

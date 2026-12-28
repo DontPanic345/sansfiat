@@ -196,7 +196,9 @@ fn the_view_at_the_pick_lists_the_claim_and_its_new_legal_orders() {
     assert!(made.contains("nobody stands on it:"), "{made}");
     assert!(made.lines().any(|l| l.starts_with("clans: ") && l.contains("with their home on your land")), "{made}");
     assert!(made.contains(r#"  {"type":"claim","tiles":"#), "{made}");
-    assert!(made.lines().count() < 90, "{} lines", made.lines().count());
+    for view in made.split("\nturn ").filter(|part| part.contains("legal orders:")) {
+        assert!(view.lines().count() < 90, "a single view stays compact");
+    }
     let map = sansfiat(&["play", "--game", &game], "map\n");
     assert!(map.contains("L your land"), "{map}");
     assert!(map.lines().any(|l| l.contains(" L ") || l.contains(" L\n") || l.ends_with(" L")), "{map}");
@@ -260,18 +262,18 @@ fn the_claim_order_names_every_tile_of_the_land_and_the_reach_order_is_accepted(
     assert!(adds.starts_with("1 tile,"), "{reach}");
     assert_eq!(new_tiles.len(), 1, "{reach}");
     let clan: u32 =
-        reach.split("brings clan ").nth(1).and_then(|r| r.split_whitespace().next()).unwrap().parse().unwrap();
+        reach.split("home of clan ").nth(1).and_then(|r| r.split_whitespace().next()).unwrap().parse().unwrap();
 
     let before = standing(&made);
     let order = reach.split("}  ").next().unwrap().trim_start().to_string() + "}";
     let out = sansfiat(&["play", "--game", &game], &format!("{order}\n"));
     assert!(out.contains("clan ") && !out.contains("refused"), "the order is accepted:\n{out}");
-    assert!(out.to_lowercase().contains(&format!("clan {clan} joins")), "the clan joins the civ:\n{out}");
+    assert!(!out.to_lowercase().contains(&format!("clan {clan} joins")), "a claim leaves the clan alone:\n{out}");
     let mut grown = land.clone();
     grown.extend(&new_tiles);
     grown.sort_unstable();
     let mut after = land_ids(&out);
     after.sort_unstable();
     assert_eq!(after, grown, "the land grows by exactly the reach's tiles");
-    assert!(standing(&out) > before, "Standing grows with the clan: {before} to {}", standing(&out));
+    assert!(standing(&out) == before, "Standing holds: {before} to {}", standing(&out));
 }

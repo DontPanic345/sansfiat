@@ -60,7 +60,7 @@ pub(crate) struct SoloGain {
     pub(crate) civ: u32,
     pub(crate) gain: f64,
     pub(crate) clans: f64,
-    pub(crate) land: f64,
+    pub(crate) units: f64,
 }
 
 /// One map that was judged.
@@ -154,7 +154,7 @@ fn at_200(s: &Scores, civ: u32) -> (f64, f64, f64) {
         .civs
         .iter()
         .find(|c| c.id == civ)
-        .map_or((0.0, 0.0, 0.0), |c| (c.at_200.unwrap_or(0.0), c.clans_200.unwrap_or(0.0), c.land_200.unwrap_or(0.0)))
+        .map_or((0.0, 0.0, 0.0), |c| (c.at_200.unwrap_or(0.0), c.clans_200.unwrap_or(0.0), c.units_200.unwrap_or(0.0)))
 }
 
 /// Judges one map: the army run twice (their digests must agree), the `--no-army` control, the
@@ -208,7 +208,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
             .map(|(&civ, (sw, swatch))| {
                 let (g, cl, la) = at_200(&swatch.scores(&sw, &civs), civ);
                 let (n, ncl, nla) = at_200(&no_claims, civ);
-                SoloGain { civ, gain: g - n, clans: cl - ncl, land: la - nla }
+                SoloGain { civ, gain: g - n, clans: cl - ncl, units: la - nla }
             })
             .collect()
     });
@@ -226,7 +226,7 @@ fn judge_map(name: &str, radius: i32, seed: u32, solo: bool, draws: u32) -> MapJ
         goods_vs_control,
         no_exchange,
         trade_vs_control,
-        led: map_led(base, &civs, draws),
+        led: map_led(base, &civs, draws, &w),
         size: name.to_string(),
         seed,
         pick: watch.pick(),
@@ -292,7 +292,7 @@ fn total(maps: &[MapJudged], panics: usize) -> Total {
         standing: TotalStanding {
             top_200: mean(&at(|m| m.scores.standing.top_200)),
             aligned_200: mean(&at(|m| m.scores.standing.aligned_200)),
-            on_land_200: mean(&at(|m| m.scores.standing.on_land_200)),
+            units_200: mean(&at(|m| m.scores.standing.units_200)),
         },
         doubt: TotalDoubt {
             lead_changes: maps.iter().map(|m| m.scores.doubt.lead_changes).sum(),

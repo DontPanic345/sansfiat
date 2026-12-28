@@ -326,3 +326,24 @@ fn a_place_changes_only_past_the_margin() {
     assert_eq!(rank_changes(&game, 1), 2, "and one change for the turn it passes both");
     assert_eq!(rank_changes(&game, 2), 1);
 }
+
+#[test]
+fn a_supplied_army_values_people_and_protects_a_threatened_home_outside_the_claim() {
+    let (mut w, ids, _) = watched();
+    let (red, blue) = (ids[0], ids[1]);
+    rich(&mut w, red);
+    let id = stand(&mut w, red, at_big(-5, 0), 3.0);
+    put(&mut w, &[at_big(-4, 0)], 3.0);
+    let home = at_big(-3, 0);
+    let clan = put(&mut w, &[home], 15.0);
+    planned(&mut w, red);
+    assert_eq!(w.units[&id].dest(), Some(home), "the bigger clan is worth the march");
+    put_camp(&mut w, red, home);
+    w.units.get_mut(&id).unwrap().camp_mut().unwrap().dest = None;
+    w.clans.get_mut(&clan).unwrap().civ = Some(red);
+    stand(&mut w, blue, at_big(-1, 0), 2.0);
+    let foe = army_of(&w, blue);
+    w.units.get_mut(&foe).unwrap().camp_mut().unwrap().dest = Some(home);
+    planned(&mut w, red);
+    assert_eq!(w.units[&id].dest(), None, "it stays on the home the rival is approaching");
+}

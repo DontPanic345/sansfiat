@@ -464,6 +464,12 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
         return go(w, give, capital, "a rival army it can't beat is on its land: it stands on its capital".to_string());
     }
 
+    // Protect a threatened clan or win people within a supplied march.
+    if let Some((tile, defend)) = clan_post(w, civ, id, strength) {
+        let verb = if defend { "defend" } else { "win" };
+        return go(w, give, tile, format!("stands at {} to {verb} the clans there", w.at(tile)));
+    }
+
     // 3. Take a capital it outweighs.
     let prize = civs::alive(w)
         .filter(|o| o.id != civ)
@@ -522,6 +528,45 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
 
     // 5. Its post.
     stand(w, civ, id, paths, give)
+}
+
+/// Compare the people an army can protect or win per turn of walking and occupation.
+fn clan_post(w: &World, civ: u32, id: u32, strength: f64) -> Option<(usize, bool)> {
+    let here = w.units[&id].home;
+    let reach = within_march(w, here);
+    let mut homes = std::collections::BTreeMap::new();
+    for k in w.clans.values() {
+        let Some(cost) = reach.get(&k.home) else { continue };
+        let defend = k.civ == Some(civ);
+        if defend
+            && !w.units.values().any(|u| {
+                u.civ != civ && u.camp().is_some() && (u.dest() == Some(k.home) || steps(w, u.home, k.home) <= 1)
+            })
+        {
+            continue;
+        }
+        let extra = u32::from(!defend && k.civ.is_some());
+        let time = (cost / UNIT.labour).ceil().max(1.0) + f64::from(extra);
+        let value = homes.entry(k.home).or_insert((0.0, false));
+        value.0 += k.people / time;
+        value.1 |= defend;
+    }
+    let mut targets: Vec<_> = homes.into_iter().collect();
+    targets.sort_by(|(a, va), (b, vb)| {
+        vb.0.total_cmp(&va.0).then_with(|| steps(w, here, *a).cmp(&steps(w, here, *b))).then(a.cmp(b))
+    });
+    targets
+        .into_iter()
+        .find(|(t, _)| {
+            !civs::alive(w).any(|o| o.id != civ && o.capital == *t)
+                && !w
+                    .units
+                    .values()
+                    .any(|u| u.id != id && u.civ == civ && u.camp().is_some() && (u.dest() == Some(*t) || u.home == *t))
+                && strength > PLAN.edge * defence_at(w, civ, *t)
+                && (*t == here || !super::past_reach(w, id, *t))
+        })
+        .map(|(t, (_, defend))| (t, defend))
 }
 
 /// The rival land army `id` would take: a tile of a rival's land, not a capital and not the

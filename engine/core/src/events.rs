@@ -42,6 +42,7 @@ pub enum EventKind {
     ScoutKilled,
     ScoutRaised,
     ClanJoined,
+    ClanFreed,
     Deployed,
     Held,
     LineCut,
@@ -62,8 +63,8 @@ pub enum EventKind {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum By {
-    /// Its home is on the civ's land.
-    Land,
+    /// Its army stands on the clan's home.
+    Army,
     /// Most of its leaning came from the civ's gifts.
     Gift,
     /// Most of its leaning came from trade at the civ's market.
@@ -74,7 +75,7 @@ impl By {
     /// The reason as the feed and a clan's notes word it, for the civ named `civ`.
     pub fn words(self, civ: &str) -> String {
         match self {
-            By::Land => format!("its home is on {civ}'s land"),
+            By::Army => format!("{civ}'s army stands on its home"),
             By::Gift => format!("won by {civ}'s gifts"),
             By::Trade => format!("won by trade at {civ}'s market"),
         }
@@ -185,6 +186,10 @@ impl Event {
             EventKind::ScoutKilled => {
                 let by = self.other.and_then(|c| w.civs.get(&c)).map_or("a rival", |c| c.name.as_str());
                 format!("{}'s scout at {at} is killed by {by}'s army", self.civ_name(w))
+            }
+            EventKind::ClanFreed => {
+                let name = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());
+                format!("{name}’s army frees clan {clan} from {}", self.civ_name(w))
             }
             EventKind::ClanJoined => {
                 let civ = self.civ_name(w);

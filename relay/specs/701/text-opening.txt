@@ -1,0 +1,7 @@
+small seed 3, Gold. Readings from sansfiat play, using clans at each turn.
+Orders: raise 1, raise 1 into army 180, move army 180 to clan 54’s home at 128.
+turn 179 | clan 54 at 128 (-10, 5) · Red
+turn 180 | clan 54 at 128 (-10, 5) · Red
+turn 181 | clan 54 at 128 (-10, 5) · unaligned · one more turn here for Gold's army to win it
+turn 182 | clan 54 at 128 (-10, 5) · Gold
+turn 183 | clan 54 at 128 (-10, 5) · unaligned · one more turn here for Red's army to win it

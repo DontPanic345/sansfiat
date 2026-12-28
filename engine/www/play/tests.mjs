@@ -1,5 +1,5 @@
 // The Tests screen (#546): the stage tests core lists, one of them watched on its map and held to its
-// holds. Start's Tests button opens the list; the list has the eleven tests by name, the first named
+// holds. Start's Tests button opens the list; the list has the stage tests by name, the first named
 // scout-crosses-a-pass with its claim. Choosing ring-starves-an-army draws its map (not blank), turn 0 of 9, every
 // hold pending; Step moves it a turn; Again and Play run it to the end: Passed, every hold held, and the page's state
 // says passed. A copy of it with its surrender hold moved from turn 9 to turn 8 fails at turn 8 and the result names
@@ -38,7 +38,7 @@ const NAMES = [
   'entrenched-camp-holds',
   'ringed-army-breaks-out',
   'siege-and-fall',
-  'army-takes-and-cuts-a-claim',
+  'only-unopposed-armies-win-clans', 'army-wins-a-clan', 'army-takes-and-cuts-a-claim',
   'settlement-founded-and-fed',
   'line-finds-another-store',
 ];
@@ -51,7 +51,7 @@ try {
   // Start's Tests button opens the list.
   await page.button('Tests');
   await page.until("document.body.dataset.screen === 'tests'");
-  need((await page.eval('game.tests().map((t) => t.name)')).join() === NAMES.join(), 'the list holds the eleven tests in order');
+  need((await page.eval('game.tests().map((t) => t.name)')).join() === NAMES.join(), 'the list holds the stage tests in order');
 
   // ?tests&pace: the list, and the pace a played turn takes (20 ms, so a whole test plays in seconds).
   await page.goto('?tests&pace=20');
