@@ -1,6 +1,6 @@
 {
   "name": "only-unopposed-armies-win-clans",
-  "claim": "Armies sharing a clan\u2019s home leave it unaligned. A scout on another clan\u2019s claimed home leaves it unaligned too.",
+  "claim": "Armies sharing a clan’s home leave it unaligned. A scout on another clan’s claimed home leaves it unaligned too.",
   "map": [
     "       ~ ~ ~ ~ ~ ~ ~ ~",
     "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
@@ -150,6 +150,41 @@
       },
       "good": 4,
       "amount": 35
+    },
+    {
+      "at": {
+        "mark": "x"
+      },
+      "good": 0,
+      "amount": 35
+    },
+    {
+      "at": {
+        "mark": "x"
+      },
+      "good": 1,
+      "amount": 35
+    },
+    {
+      "at": {
+        "mark": "x"
+      },
+      "good": 2,
+      "amount": 35
+    },
+    {
+      "at": {
+        "mark": "x"
+      },
+      "good": 3,
+      "amount": 35
+    },
+    {
+      "at": {
+        "mark": "x"
+      },
+      "good": 4,
+      "amount": 35
     }
   ],
   "armies": [
@@ -196,35 +231,71 @@
   "holds": [
     {
       "end": {
-        "all": [
-          {
-            "clanCiv": {
-              "at": {
-                "mark": "N"
-              },
-              "civ": null
-            }
+        "clanCiv": {
+          "at": {
+            "mark": "N"
           },
-          {
-            "clanCiv": {
-              "at": {
-                "mark": "x"
-              },
-              "civ": null
-            }
+          "civ": null
+        }
+      }
+    },
+    {
+      "end": {
+        "clanCiv": {
+          "at": {
+            "mark": "x"
           },
-          {
-            "landOf": {
-              "at": {
-                "mark": "x"
-              },
-              "civ": 0
-            }
+          "civ": null
+        }
+      }
+    },
+    {
+      "end": {
+        "landOf": {
+          "at": {
+            "mark": "x"
           },
-          {
-            "fought": {}
+          "civ": 0
+        }
+      }
+    },
+    {
+      "end": {
+        "fought": {
+          "at": {
+            "mark": "N"
           }
-        ]
+        }
+      }
+    },
+    {
+      "end": {
+        "armyAt": {
+          "civ": 0,
+          "at": {
+            "mark": "N"
+          }
+        }
+      }
+    },
+    {
+      "end": {
+        "armyAt": {
+          "civ": 1,
+          "at": {
+            "mark": "N"
+          }
+        }
+      }
+    },
+    {
+      "end": {
+        "scoutAt": {
+          "civ": 0,
+          "at": {
+            "mark": "x"
+          }
+        }
       }
     }
   ],

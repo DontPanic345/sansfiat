@@ -9,3 +9,5 @@ The small 3 paired page script and text game both show Gold taking Red clan 54 a
 Two old founding assertions expected Blue's first claim to overwrite a founding decision. They now check the original market tie and the unaligned clan on Blue land. On small 2, painting clan 429's home and raising a warrior leave Red's Standing unchanged; its army wins clan 49 and the clan stays Red after departure.
 
 The prior CI run stopped on version-34 expectations. The native and browser save checks now pin 35. ClanFreed has a feed filter so the page shows the event when an army frees a rival. The current build is being checked against the two stage verdicts, a watched real map, and the seven-map judge.
+
+On the watched small 3 map, the first 60 turns include 25 orders to win clans, eight to defend them, 38 joins by occupation and 27 liberations (watch.json). The contested-home stage revealed that the scout’s clan starved and merged before occupation. Its home now grows the same foods as the contested home. Separate holds check both surviving armies, the scout, the claim and both clans.

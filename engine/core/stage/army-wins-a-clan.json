@@ -283,6 +283,39 @@
           "civ": 0
         }
       }
+    },
+    {
+      "at": 2,
+      "fact": {
+        "armyAt": {
+          "civ": 0,
+          "at": {
+            "mark": "N"
+          }
+        }
+      }
+    },
+    {
+      "at": 3,
+      "fact": {
+        "armyAt": {
+          "civ": 0,
+          "at": {
+            "mark": "N"
+          }
+        }
+      }
+    },
+    {
+      "at": 4,
+      "fact": {
+        "armyAt": {
+          "civ": 0,
+          "at": {
+            "mark": "r"
+          }
+        }
+      }
     }
   ],
   "clans": [
