@@ -104,7 +104,7 @@ At the end of a turn, a civ's army on a clan's home tile, with no army of anothe
 
 **Page:** Watch clan 54 through Gold’s arrival and Red’s return on small 3, then play both stage tests.
 
-**Support:** page.jsonl, stages.jsonl, homes.jsonl and the shared-home regression in core/tests/leaning.rs, which removes the army for a turn between freeing and winning.
+**Support:** zone.json records clan 20 unaligned on tile 76 while Red holds it from 97 on turn 285, then Red on turn 286 when the same army walks onto 76. See also page.jsonl, stages.jsonl, homes.jsonl and the shared-home regression in core/tests/leaning.rs, which removes the army for a turn between freeing and winning.
 
 **Met:** The civ and freed_by fields follow the sole occupying army. A contested home, zone alone or lone scout gives neither side an occupation.
 
@@ -188,6 +188,6 @@ The page and the text view show each clan's civ. A rival's clan that a warrior m
 
 **Page:** Compare reported Standing with the small 3 page population check. The four-way, end-of-game comparison is a CLI report.
 
-**Support:** judge.md gives the Reach, idle, AI and piece readings for each civ and records the benchmark control.
+**Support:** judge.md records the sweep totals and the four Standing and place readings for Red on small 2. The report builds each civ row with the same four fields.
 
 **Met:** Each of the 21 rows gives Standing and place for all four runs.

@@ -15,3 +15,5 @@ On the watched small 3 map, the first 60 turns include 25 orders to win clans, e
 The page witnesses now include the first 20 turns of small 2 and ten of small 3. On turn 184 Red and Gold stand on Gold clan 41 together and it stays Gold. On small 2, a gift wins clan 449 on Gold land while an army never visits it. The default gift leaves it unaligned. Both stage tests pass on the Tests screen. See homes.jsonl, market.jsonl and stages.jsonl.
 
 The seven-map sweep finished. judge.md recovers its totals and one complete civ row from the run archive. The previous runner's page script for a zone painted over a home failed its support assertion. Verify the zone and the clan together before handing on.
+
+The page now paints clan 20's home on small 2. Red holds tile 76 from 97 on turn 285. The clan stays unaligned. On turn 286 the same army steps onto 76 and clan 20 joins Red (zone.json). The engine and Relay checks passed on 0690580. The only later edits are evidence under this directory. The whole step hands on to review.
