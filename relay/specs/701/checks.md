@@ -66,9 +66,9 @@ A tile two civs' armies stand on, and a scout, align nobody.
 
 **Step:** whole
 
-**Page:** Play only-unopposed-armies-win-clans on the Tests screen. Inspect the two homes after the fight.
+**Page:** Watch small 3 on turn 184. Red and Gold share tile 83 and clan 41 stays Gold. On small 2 watch the scouts, then play only-unopposed-armies-win-clans on the Tests screen.
 
-**Support:** stages.jsonl and occupation_acts_on_every_home_once_and_a_contested_tile_aligns_nobody in core/tests/leaning.rs.
+**Support:** homes.jsonl records 71 scout-only clan-turns and one contested clan-turn. See also stages.jsonl and occupation_acts_on_every_home_once_and_a_contested_tile_aligns_nobody in core/tests/leaning.rs.
 
 **Met:** Both opposed armies survive. Both the contested clan and the clan on the claimed scout tile remain unaligned.
 
@@ -104,7 +104,7 @@ At the end of a turn, a civ's army on a clan's home tile, with no army of anothe
 
 **Page:** Watch clan 54 through Gold’s arrival and Red’s return on small 3, then play both stage tests.
 
-**Support:** page.jsonl, stages.jsonl and the shared-home regression in core/tests/leaning.rs, which removes the army for a turn between freeing and winning.
+**Support:** page.jsonl, stages.jsonl, homes.jsonl and the shared-home regression in core/tests/leaning.rs, which removes the army for a turn between freeing and winning.
 
 **Met:** The civ and freed_by fields follow the sole occupying army. A contested home, zone alone or lone scout gives neither side an occupation.
 
@@ -138,9 +138,9 @@ Leaning stays as clans.md Decided 3 has it. An unaligned clan leans by gifts and
 
 **Step:** whole
 
-**Page:** Read the cause of joins on the watched map in watch.mjs. The clan panel shows its civ and its home’s land separately.
+**Page:** Lead Gold on small 2. Give 10 with Keep at zero. By turn 283, clan 449 joins by gift on Gold land with no army on its home. In the default-gift control it stays unaligned.
 
-**Support:** a_freed_clan_can_join_by_its_trade_even_on_another_civs_land sets up the harder case, with qualifying trade leaning when an opposing army frees it. The gift and trade tests exercise both causes.
+**Support:** market.jsonl records both runs. The regression a_freed_clan_can_join_by_its_trade_even_on_another_civs_land sets up the harder case, with qualifying trade leaning when an opposing army frees it. The gift and trade tests exercise both causes.
 
 **Met:** A qualifying unaligned clan joins its strongest civ. The freed marker clears even when the join happens on the freeing turn.
 

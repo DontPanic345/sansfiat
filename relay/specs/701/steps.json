@@ -1,0 +1,9 @@
+[
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "Check the occupation turns, both clients and the four player readings against the benchmark base."
+  }
+]
