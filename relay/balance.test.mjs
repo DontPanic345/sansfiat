@@ -31,6 +31,7 @@ test("the M6 role rule: spec, twin, pick, play and the retro on Claude; builds a
     assert.equal(roleOf("spec-twin"), "claude");
     assert.equal(roleOf("spec-pick"), "claude");
     assert.equal(roleOf("play"), "claude");
+    assert.equal(roleOf("qa"), "claude");
     assert.equal(roleOf("retro"), "claude");
     assert.equal(roleOf("check"), "claude");
     assert.equal(roleOf("build-3"), "balance");

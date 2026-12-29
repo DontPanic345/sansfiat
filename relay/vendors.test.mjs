@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { claude } from "./vendors/claude.mjs";
 import { codex, makeCodex, turnCost } from "./vendors/codex.mjs";
 import { vendorOf, modelVendor, ranOn } from "./vendors/index.mjs";
-import { appToken, sessionToken, narrowTo } from "./token.mjs";
+import { appToken, sessionToken, narrowTo, installationPermissions } from "./token.mjs";
 import { runSession, sessionEnv } from "./session.mjs";
 import { freeStop } from "./steps.mjs";
 import { crewFiles } from "./commands.mjs";
@@ -161,7 +161,7 @@ test("the prompt's window line says a hook repeats the windows, or that the crew
 const FIX = path.join(HERE, "vendors/fixtures");
 const fixture = (name) => fs.readFileSync(path.join(FIX, name), "utf8");
 const sol = { model: "gpt-6.2-sol", effort: "low", board: "sol" };
-const quiet = { write: async () => {}, log: () => {}, home: () => path.join(os.tmpdir(), "codex-test-home") };
+const quiet = { write: async () => {}, log: () => {}, warn: () => {}, canSave: async () => true, home: () => path.join(os.tmpdir(), "codex-test-home") };
 
 // The record a reader gives for a stream and its rollout, laid under a fresh CODEX_HOME.
 const codexRecord = (stream, rollout, ran = sol) => {
@@ -277,7 +277,7 @@ test("after writes back only when auth.json changed; redaction reaches the token
     process.env.CODEX_AUTH_JSON = AUTH;
     const home = fs.mkdtempSync(path.join(os.tmpdir(), "codex-auth-"));
     const wrote = [];
-    const v = makeCodex({ log: () => {}, home: () => home, write: async (t) => wrote.push(t) });
+    const v = makeCodex({ ...quiet, home: () => home, write: async (t) => wrote.push(t) });
     await v.before();
     assert.equal(fs.readFileSync(path.join(home, "auth.json"), "utf8"), AUTH);
     assert.equal(fs.statSync(path.join(home, "auth.json")).mode & 0o777, 0o600);
@@ -295,12 +295,48 @@ test("after writes back only when auth.json changed; redaction reaches the token
     assert.ok(hidden.includes("access-token-value-bbbb") && hidden.includes("refresh-token-value-dddd"));
     assert.equal(redact('{"access_token":"access-token-value-bbbb"}', hidden), '{"access_token":"***"}');
     // A write-back that fails logs and carries on, and the next before() keeps the newer file.
-    const failing = makeCodex({ log: () => {}, home: () => home, write: async () => { throw new Error("no"); } });
+    const failing = makeCodex({ ...quiet, home: () => home, write: async () => { throw new Error("no"); } });
     await failing.before();
     fs.writeFileSync(path.join(home, "auth.json"), newer.replace("dddd", "eeee"));
     await failing.after();
     await failing.before();
     assert.match(fs.readFileSync(path.join(home, "auth.json"), "utf8"), /eeee/);
+    fs.rmSync(home, { recursive: true });
+    if (saved === undefined) delete process.env.CODEX_AUTH_JSON;
+    else process.env.CODEX_AUTH_JSON = saved;
+});
+
+test("Codex warns the Relay log once a run when its sign-in can't be saved or is refused", async () => {
+    const saved = process.env.CODEX_AUTH_JSON;
+    process.env.CODEX_AUTH_JSON = AUTH;
+    const home = fs.mkdtempSync(path.join(os.tmpdir(), "codex-warn-"));
+    const warnings = [];
+    const failure = new Error("Command failed: gh secret set CODEX_AUTH_JSON --env relay\nfailed to fetch public key: HTTP 403: Resource not accessible by integration\n");
+    const v = makeCodex({ ...quiet, home: () => home, canSave: async () => false, warn: (m, hidden) => warnings.push({ m, hidden }), write: async () => { throw failure; } });
+    await v.before();
+    await v.before();
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0].m, /^Relay can't save Codex's sign-in: .*Environments: write/);
+    fs.writeFileSync(path.join(home, "auth.json"), AUTH.replace("cccc", "ffff"));
+    await v.after();
+    fs.writeFileSync(path.join(home, "auth.json"), AUTH.replace("cccc", "gggg"));
+    await v.after();
+    assert.equal(warnings.length, 2);
+    assert.match(warnings[1].m, /couldn't save it to `CODEX_AUTH_JSON` \(failed to fetch public key: HTTP 403: Resource not accessible by integration\)\. .*make a new sign-in/);
+    assert.ok(warnings[1].hidden.includes("refresh-token-value-ffff"));
+    v.reader({}, sol).line(fixture("codex-signin.jsonl").split("\n")[0]);
+    v.reader({}, sol).line(fixture("codex-signin.jsonl").split("\n")[0]);
+    await new Promise((r) => setImmediate(r));
+    assert.equal(warnings.length, 3);
+    assert.match(warnings[2].m, /^Codex couldn't sign in, so steps held to Codex \(Sol, Astra\) wait/);
+    // A permission that can't be read, or a warning that fails, logs and carries on.
+    const lines = [];
+    const shaky = makeCodex({ ...quiet, home: () => home, log: (m) => lines.push(m), canSave: async () => { throw new Error("offline"); }, warn: () => { throw new Error("down"); } });
+    await shaky.before();
+    assert.deepEqual(lines, ["Codex sign-in: couldn't read the App's permissions (offline)"]);
+    const blocked = makeCodex({ ...quiet, home: () => home, log: (m) => lines.push(m), canSave: async () => false, warn: () => { throw new Error("down"); } });
+    await blocked.before();
+    assert.equal(lines.at(-1), "couldn't warn the Relay log: down");
     fs.rmSync(home, { recursive: true });
     if (saved === undefined) delete process.env.CODEX_AUTH_JSON;
     else process.env.CODEX_AUTH_JSON = saved;
@@ -328,6 +364,19 @@ test("the session token asks for no more than the installation grants", () => {
     const wanted = { contents: "write", issues: "write", checks: "read", statuses: "read" };
     assert.deepEqual(narrowTo(wanted, undefined), wanted);
     assert.deepEqual(narrowTo(wanted, { contents: "write", issues: "read", statuses: "read", environments: "write" }), { contents: "write", issues: "read", statuses: "read" });
+});
+
+test("the installation's permissions are read with the App's own JWT", async () => {
+    const { privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
+    const key = privateKey.export({ type: "pkcs1", format: "pem" });
+    const calls = [];
+    const send = async (method, route, auth) => {
+        calls.push([method, route, auth.split(".").length]);
+        return { id: 7, permissions: { contents: "write", environments: "read" } };
+    };
+    assert.deepEqual(await installationPermissions("o/r", "1", key, send), { contents: "write", environments: "read" });
+    assert.deepEqual(calls, [["GET", "/repos/o/r/installation", 3]]);
+    await assert.rejects(installationPermissions("o/r", "", key, send), /RELAY_APP_ID and RELAY_APP_KEY/);
 });
 
 // A fake `codex` on PATH: prints the fixture stream after writing the fixture rollout under CODEX_HOME.

@@ -2,6 +2,7 @@
 
 import { log, sh } from "./base.mjs";
 import { branchOf, pairBranches } from "./steps.mjs";
+import { baseOf, baseBranch, specBranch, fromMain } from "./bench.mjs";
 
 export const git = (...args) => sh("git", args);
 
@@ -23,7 +24,28 @@ const push = (branch) => {
     }
 };
 
-// Checks out the piece's branch, making it from main if it doesn't exist yet.
+// A benchmark piece's base branch: its Base commit with main's Relay on top, made once.
+const makeBase = (piece, sha) => {
+    const base = baseBranch(piece);
+    try {
+        git("fetch", "-q", "origin", base);
+        return `origin/${base}`;
+    } catch {
+        // not made yet
+    }
+    git("checkout", "-q", "--detach", sha);
+    const ours = fromMain(git("ls-tree", "--name-only", "origin/main", "relay/").split("\n"));
+    const gone = fromMain(git("ls-tree", "--name-only", "HEAD", "relay/").split("\n")).filter((p) => !ours.includes(p));
+    if (gone.length) git("rm", "-rq", "--", ...gone);
+    git("checkout", "origin/main", "--", ...ours);
+    git("commit", "-q", "--allow-empty", "-m", `Relay from main, on ${sha.slice(0, 10)}`);
+    git("push", "-q", "origin", `HEAD:refs/heads/${base}`);
+    git("fetch", "-q", "origin", base);
+    return `origin/${base}`;
+};
+
+// Checks out the piece's branch, making it from main if it doesn't exist yet, a benchmark
+// piece's from its base branch, or from the arm whose spec it builds.
 export const checkoutPiece = (piece) => {
     const branch = branchOf(piece);
     git("fetch", "-q", "origin", "main");
@@ -33,7 +55,14 @@ export const checkoutPiece = (piece) => {
     } catch {
         exists = false;
     }
-    git("checkout", "-q", "-B", branch, exists ? `origin/${branch}` : "origin/main");
+    const sha = baseOf(piece);
+    const spec = specBranch(piece);
+    if (!exists && spec) {
+        makeBase(piece, sha);
+        git("fetch", "-q", "origin", spec);
+    }
+    const from = exists ? `origin/${branch}` : spec ? `origin/${spec}` : sha ? makeBase(piece, sha) : "origin/main";
+    git("checkout", "-q", "-B", branch, from);
     if (!exists) {
         git("push", "-q", "origin", `HEAD:${branch}`);
         // So a session's plain `git push` goes to the piece's branch, never main.

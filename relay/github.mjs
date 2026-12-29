@@ -29,9 +29,32 @@ const request = async (method, url, body, auth) => {
     return res.status === 204 ? null : res.json();
 };
 
+// A line that starts a block of its own: a list item, heading, quote, table row, fence, HTML,
+// rule or a piece's field.
+const BLOCK = /^\s*([-*+] |\d+[.)] |#|>|\||```|~~~|<|---|\*\*\*|___|\*\*[^*\n]+:|[A-Z][\w-]*:\s)/;
+// A line nothing joins onto.
+const ALONE = /^\s*(#|\||```|~~~|<|---|\*\*\*|___)|( {2}|\\)$/;
+
+// Markdown with each paragraph and list item on one line, so GitHub wraps it to the screen.
+export const unwrap = (md) => {
+    const out = [];
+    let fenced = false;
+    for (const line of md.replaceAll("\r\n", "\n").split("\n")) {
+        const prev = out.at(-1);
+        const fence = /^\s*(```|~~~)/.test(line);
+        if (!fenced && !fence && prev?.trim() && line.trim() && !BLOCK.test(line) && !ALONE.test(prev)) out[out.length - 1] = `${prev.trimEnd()} ${line.trim()}`;
+        else out.push(line);
+        if (fence) fenced = !fenced;
+    }
+    return out.join("\n");
+};
+
+// The text of an issue, comment or PR, unwrapped.
+const unwrapped = (route, body) => (/^\/(issues|pulls)\b/.test(route) && typeof body?.body === "string" ? { ...body, body: unwrap(body.body) } : body);
+
 // A route starting `/` is the repo's; anything else is the API root's.
 export const github = (method, route, body, auth) =>
-    request(method, `https://api.github.com/${route.startsWith("/") ? `repos/${GH_REPO}${route}` : route}`, body, auth);
+    request(method, `https://api.github.com/${route.startsWith("/") ? `repos/${GH_REPO}${route}` : route}`, unwrapped(route, body), auth);
 
 export const graphql = async (query, variables, auth) => {
     const res = await request("POST", "https://api.github.com/graphql", { query, variables }, auth);
@@ -74,6 +97,12 @@ const toStep = (issue) => ({
     body: issue.body ?? "",
     meta: readMeta(issue.body) ?? { id: "?" },
 });
+
+// The piece's merged PR, or null.
+export const mergedPr = async (number) => {
+    const prs = await github("GET", `/pulls?state=closed&head=${OWNER}:${encodeURIComponent(`relay/${number}`)}`);
+    return prs.find((p) => p.merged_at) ?? null;
+};
 
 // A piece done by hand has no branch, so closing it counts as merged.
 export const isMerged = async (number) => {

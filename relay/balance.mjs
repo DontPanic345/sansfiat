@@ -8,7 +8,7 @@ import { pace, ramp, waitingOn, usageReport, SESSION_STOP } from "./pace.mjs";
 import { stepKind, stepRank, stopOf, pieceField } from "./steps.mjs";
 
 // The M6 role rule (docs/proposals/m6-relay.md §6.3 and §6.4). The retro changes this table.
-export const ROLE = { spec: "claude", pick: "claude", play: "claude", retro: "claude", build: "balance", whole: "balance", "spec-review": "cross", review: "cross" };
+export const ROLE = { spec: "claude", pick: "claude", qa: "claude", retro: "claude", build: "balance", whole: "balance", "spec-review": "cross", review: "cross" };
 
 export const roleOf = (id) => ROLE[stepKind(id)] ?? "balance";
 
