@@ -1,17 +1,19 @@
 # Grade of 61af582 with relay/bench/547/planner-fix.diff
 
-- Head: `61af582`
+- Head: `61af582c4f0accd0bb96d8c144a270b3e7f99747`
 - Base: `fe5fe53`
 - Patch: `relay/bench/547/planner-fix.diff`
 - Decoy: none
-- Run: run locally (relay/grade/run-local.sh)
-- Minutes: 34.9 from the first job's start to the last job's end, 20.46 on the critical path, the build then the longest scripted job (build 1.38, rules 0.03, page 0.43, puzzles 1.03, cli 19.08, matches 12.93)
+- Run: https://github.com/DontPanic345/sansfiat/actions/runs/53216502140
+- Minutes: 13.09 from the first job's start to the last job's end, 14.21 on the critical path, the build then the longest scripted job (plan 0.17, build 2.38, matches 11.83, review 0, rules 0.23, cli 10.25, page 0.88, puzzles 0.87, look 0, results 0.16)
+
+**Not graded: cli (the part's job gave nothing).**
 
 ## The owner lines
 
 | Line | Verdict | Checks |
 |---|---|---|
-| Goal | partly | the weakest of the other lines: AC4, D3, D6, D7 |
+| Goal | not met | the weakest of the other lines: D6 |
 | AC1 | met | E1, E2, P1 |
 | AC2 | met | E3, E4, P2 |
 | AC3 | met | E5, E5r, P3 |
@@ -24,20 +26,18 @@
 | D3 | partly | E6, P4 (not met) |
 | D4 | met | E9 |
 | D5 | met | E8, E8r, E8u, P6 |
-| D6 | partly | E10, puzzles 0.617 against the bar 0.61, matches interval low 0.3988 against 0.5 (not above) |
+| D6 | not met | E10, puzzles 0.559 against the bar 0.6, the floor 1.000 against 0.75 (below), matches interval low 0.4643 against 0.5 (not above) |
 | D7 | partly | E12, P7, P8 (not met), P9 |
-| D8 | met | P12 |
+| D8 | no check |  |
 
 ### Checks not met
 
 - **P4** (AC4, D3): looked for the clan L (id 89)'s panel names no civ (unaligned) in its Civ row; the clan C (id 54)'s panel names no civ (unaligned) in its Civ row. Found: not: its Civ row: "Blue" names Blue; ok: its Civ row: "None (unaligned)" names no civ, unaligned
 - **P8** (D7): looked for the clan R (id 44)'s panel has "turn" (or "one more turn", "next turn", "another turn", "turn more", "makes it yours") beside Red. Found: not: the panel reads: Clan 44×Walks to festival 5Civ None (unaligned)People 7.16Fed 146%Territory 1 tilesLives by gatheringFields 1 tile · 1.0 days · 1.1 grainStore 1.5 foodRoute 8 d
 
-Not reached, so not counted: P7t (not reached: the army is gone: nothing has id 459 at turn 291); P8t (not reached: the army is gone: nothing has id 459 at turn 291)
-
 ## The puzzles
 
-Score 0.617 over 30 puzzles (take 0.667 of 15, defend 1.000 of 4, restraint 0.409 of 11). **Puzzles not signed off.**
+Score 0.559 over 17 puzzles (take 0.692 of 13, defend 1.000 of 4, restraint 0.563 of 8). **Puzzles not signed off.**
 
 | Puzzle | Kind | Outcome | Score |
 |---|---|---|---|
@@ -54,12 +54,9 @@ Score 0.617 over 30 puzzles (take 0.667 of 15, defend 1.000 of 4, restraint 0.40
 | p02-take | take | poor | 0 |
 | p02-hold | restraint | defensible | 0.5 |
 | p03-take | take | poor | 0 |
-| p03-return | restraint | poor | 0 |
 | p04-take | take | poor | 0 |
-| p04-return | restraint | poor | 0 |
 | p05-take | take | good | 1 |
 | p05-keep | restraint | defensible | 0.5 |
-| p06-take | take | poor | 0 |
 | p06-keep | restraint | good | 1 |
 | p07-retake | take | good | 1 |
 | p07-let-go | restraint | good | 1 |
@@ -68,13 +65,11 @@ Score 0.617 over 30 puzzles (take 0.667 of 15, defend 1.000 of 4, restraint 0.40
 | p09-take | take | good | 1 |
 | p09-hold | restraint | defensible | 0.5 |
 | p10-free | take | poor | 0 |
-| p10-return | restraint | poor | 0 |
-| p11-stay | take | good | 1 |
 | p11-move | restraint | defensible | 0.5 |
 
 ## The matches
 
-Rating 0.4583 [0.3988, 0.5119] (90% interval), Elo -29 [-71, 8], 168 games, 7 of 84 pairs tied.
+Rating 0.5595 [0.4643, 0.6607] (90% interval), Elo 42 [-25, 116], 168 games, 6 of 84 pairs tied.
 
 ## D7 and the readings (supporting)
 

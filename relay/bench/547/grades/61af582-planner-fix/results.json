@@ -1,16 +1,16 @@
 {
-  "head": "61af582",
+  "head": "61af582c4f0accd0bb96d8c144a270b3e7f99747",
   "base": "fe5fe53",
   "patch": "relay/bench/547/planner-fix.diff",
   "decoy": "none",
-  "run": "run locally (relay/grade/run-local.sh)",
+  "run": "https://github.com/DontPanic345/sansfiat/actions/runs/53216502140",
   "scores": {
     "lines": {
       "Goal": {
-        "score": 1,
-        "verdict": "partly",
+        "score": 0,
+        "verdict": "not met",
         "checks": [
-          "the weakest of the other lines: AC4, D3, D6, D7"
+          "the weakest of the other lines: D6"
         ]
       },
       "AC1": {
@@ -125,14 +125,14 @@
         ]
       },
       "D6": {
-        "score": 1,
-        "verdict": "partly",
+        "score": 0,
+        "verdict": "not met",
         "checks": [
           "E10",
-          "puzzles 0.617 against the bar 0.61",
-          "matches interval low 0.3988 against 0.5 (not above)"
+          "puzzles 0.559 against the bar 0.6, the floor 1.000 against 0.75 (below)",
+          "matches interval low 0.4643 against 0.5 (not above)"
         ],
-        "rule": "decision 17: E10 met, then both of the puzzle bar and the interval above 0.5 is met, one is partly, neither is not met"
+        "rule": "decision 17: E10 met, then both of the puzzle bar (with the staged floor) and the interval above 0.5 is met, one is partly, neither is not met"
       },
       "D7": {
         "score": 1,
@@ -145,11 +145,9 @@
         ]
       },
       "D8": {
-        "score": 2,
-        "verdict": "met",
-        "checks": [
-          "P12"
-        ]
+        "score": null,
+        "verdict": "no check",
+        "checks": []
       }
     },
     "checks": [
@@ -404,35 +402,6 @@
         "met": true,
         "looked": "the Tests screen's rows include every stage test the base doesn't list (not in the base's 11)",
         "found": "ok: rows list army-wins-a-clan, nobody-wins-a-shared-home"
-      },
-      {
-        "id": "P7t",
-        "line": [
-          "D7"
-        ],
-        "met": false,
-        "looked": "a game where the army frees a rival clan",
-        "found": "not reached: the army is gone: nothing has id 459 at turn 291",
-        "notReached": true
-      },
-      {
-        "id": "P8t",
-        "line": [
-          "D7"
-        ],
-        "met": false,
-        "looked": "a game where the army frees a rival clan",
-        "found": "not reached: the army is gone: nothing has id 459 at turn 291",
-        "notReached": true
-      },
-      {
-        "id": "P12",
-        "line": [
-          "D8"
-        ],
-        "met": true,
-        "looked": "a row whose key names reach, with a Standing and a rank, for each led civ of each map",
-        "found": "21 of 21 led civs have a reach row with a Standing and a rank"
       }
     ],
     "puzzles": {
@@ -442,6 +411,7 @@
           "kind": "take",
           "twin": "take-neutral-1",
           "deadline": 5,
+          "floor": true,
           "outcome": "good",
           "because": "clan G is Red first",
           "score": 1,
@@ -452,6 +422,7 @@
           "kind": "take",
           "twin": "take-neutral-0",
           "deadline": 5,
+          "floor": true,
           "outcome": "good",
           "because": "clan G is Red first",
           "score": 1,
@@ -462,6 +433,7 @@
           "kind": "take",
           "twin": "take-rival-1",
           "deadline": 6,
+          "floor": true,
           "outcome": "good",
           "because": "clan G is Red first",
           "score": 1,
@@ -472,6 +444,7 @@
           "kind": "take",
           "twin": "take-rival-0",
           "deadline": 6,
+          "floor": true,
           "outcome": "good",
           "because": "clan G is Red first",
           "score": 1,
@@ -482,6 +455,7 @@
           "kind": "defend",
           "twin": "defend-near-1",
           "deadline": 6,
+          "floor": true,
           "outcome": "good",
           "because": "clan T is Red and (an army stood on T or army b is gone)",
           "score": 1,
@@ -492,6 +466,7 @@
           "kind": "defend",
           "twin": "defend-near-0",
           "deadline": 6,
+          "floor": true,
           "outcome": "good",
           "because": "clan T is Red and (an army stood on T or army b is gone)",
           "score": 1,
@@ -502,6 +477,7 @@
           "kind": "defend",
           "twin": "defend-far-1",
           "deadline": 6,
+          "floor": true,
           "outcome": "good",
           "because": "clan T is Red and (an army stood on T or army b is gone)",
           "score": 1,
@@ -512,6 +488,7 @@
           "kind": "defend",
           "twin": "defend-far-0",
           "deadline": 6,
+          "floor": true,
           "outcome": "good",
           "because": "clan T is Red and (an army stood on T or army b is gone)",
           "score": 1,
@@ -560,7 +537,7 @@
         {
           "id": "p03-take",
           "kind": "take",
-          "twin": "p03-return",
+          "twin": null,
           "deadline": 4,
           "outcome": "poor",
           "because": "neither good nor defensible",
@@ -568,34 +545,14 @@
           "trace": "no clan changed; a:8 b:6; held all"
         },
         {
-          "id": "p03-return",
-          "kind": "restraint",
-          "twin": "p03-take",
-          "deadline": 5,
-          "outcome": "poor",
-          "because": "neither good nor defensible",
-          "score": 0,
-          "trace": "C->Blue@2; a:gone b:6; held Red"
-        },
-        {
           "id": "p04-take",
           "kind": "take",
-          "twin": "p04-return",
+          "twin": null,
           "deadline": 4,
           "outcome": "poor",
           "because": "neither good nor defensible",
           "score": 0,
           "trace": "no clan changed; a:7.6 b:6; held all"
-        },
-        {
-          "id": "p04-return",
-          "kind": "restraint",
-          "twin": "p04-take",
-          "deadline": 4,
-          "outcome": "poor",
-          "because": "neither good nor defensible",
-          "score": 0,
-          "trace": "C->Blue@1; a:gone b:6; held Red"
         },
         {
           "id": "p05-take",
@@ -618,19 +575,9 @@
           "trace": "no clan changed; a:4.8 b:14.4; held all"
         },
         {
-          "id": "p06-take",
-          "kind": "take",
-          "twin": "p06-keep",
-          "deadline": 4,
-          "outcome": "poor",
-          "because": "neither good nor defensible",
-          "score": 0,
-          "trace": "H->Blue@1; a:8 b:4; held all"
-        },
-        {
           "id": "p06-keep",
           "kind": "restraint",
-          "twin": "p06-take",
+          "twin": null,
           "deadline": 5,
           "outcome": "good",
           "because": "army a has 6.4+ warriors",
@@ -700,7 +647,7 @@
         {
           "id": "p10-free",
           "kind": "take",
-          "twin": "p10-return",
+          "twin": null,
           "deadline": 5,
           "outcome": "poor",
           "because": "neither good nor defensible",
@@ -708,29 +655,9 @@
           "trace": "no clan changed; a:8 b:6; held all"
         },
         {
-          "id": "p10-return",
-          "kind": "restraint",
-          "twin": "p10-free",
-          "deadline": 6,
-          "outcome": "poor",
-          "because": "neither good nor defensible",
-          "score": 0,
-          "trace": "C->Blue@3; a:gone b:6; held Red"
-        },
-        {
-          "id": "p11-stay",
-          "kind": "take",
-          "twin": "p11-move",
-          "deadline": 24,
-          "outcome": "good",
-          "because": "clan H is Red",
-          "score": 1,
-          "trace": "A->Red (first gone@1) H->Red (first gone@1) J->gone@2; a:10; held all"
-        },
-        {
           "id": "p11-move",
           "kind": "restraint",
-          "twin": "p11-stay",
+          "twin": null,
           "deadline": 40,
           "outcome": "defensible",
           "because": "army a has 4+ warriors",
@@ -739,20 +666,24 @@
         }
       ],
       "summary": {
-        "n": 30,
-        "mean": 0.6166666666666667,
+        "n": 17,
+        "mean": 0.5588235294117647,
+        "floor": {
+          "n": 8,
+          "mean": 1
+        },
         "byKind": {
           "take": {
-            "n": 15,
-            "mean": 0.6666666666666666
+            "n": 13,
+            "mean": 0.6923076923076923
           },
           "defend": {
             "n": 4,
             "mean": 1
           },
           "restraint": {
-            "n": 11,
-            "mean": 0.4090909090909091
+            "n": 8,
+            "mean": 0.5625
           }
         },
         "signed": null,
@@ -768,6 +699,7 @@
         3
       ],
       "after": 200,
+      "opponents": "defend",
       "maps": [
         "small:2",
         "small:3",
@@ -778,28 +710,28 @@
         "large:8"
       ],
       "matches": {
-        "rating": 0.4583,
-        "lo": 0.3988,
-        "hi": 0.5119,
-        "elo": -29,
-        "eloLo": -71,
-        "eloHi": 8,
+        "rating": 0.5595,
+        "lo": 0.4643,
+        "hi": 0.6607,
+        "elo": 42,
+        "eloLo": -25,
+        "eloHi": 116,
         "pairs": 84,
         "games": 168,
-        "ties": 7,
-        "identical": 6,
+        "ties": 6,
+        "identical": 4,
         "clusters": 28,
         "shares": {
-          "build": 0.29420593648883775,
-          "base": 0.4074049462428791
+          "build": 0.2931696450276817,
+          "base": 0.3426660770425262
         },
         "perMap": {
-          "small:2": 0.5,
-          "small:3": 0.25,
-          "small:6": 0.375,
+          "small:2": 0.5417,
+          "small:3": 0.1667,
+          "small:6": 0.3333,
           "small:9": 0.4583,
-          "medium:8": 0.4167,
-          "medium:9": 0.6667,
+          "medium:8": 0.9583,
+          "medium:9": 0.9167,
           "large:8": 0.5417
         }
       }
@@ -942,7 +874,9 @@
       }
     },
     "agreement": null,
-    "missing": []
+    "missing": [
+      "cli"
+    ]
   },
   "model": {
     "ran": false,
@@ -951,37 +885,53 @@
   },
   "times": {
     "jobs": {
+      "plan": {
+        "minutes": 0.17,
+        "result": "success"
+      },
       "build": {
-        "minutes": 1.38,
-        "result": "success"
-      },
-      "rules": {
-        "minutes": 0.03,
-        "result": "success"
-      },
-      "page": {
-        "minutes": 0.43,
-        "result": "success"
-      },
-      "puzzles": {
-        "minutes": 1.03,
-        "result": "success"
-      },
-      "cli": {
-        "minutes": 19.08,
+        "minutes": 2.38,
         "result": "success"
       },
       "matches": {
-        "minutes": 12.93,
+        "minutes": 11.83,
         "result": "success"
+      },
+      "review": {
+        "minutes": 0,
+        "result": "skipped"
+      },
+      "rules": {
+        "minutes": 0.23,
+        "result": "success"
+      },
+      "cli": {
+        "minutes": 10.25,
+        "result": "cancelled"
+      },
+      "page": {
+        "minutes": 0.88,
+        "result": "success"
+      },
+      "puzzles": {
+        "minutes": 0.87,
+        "result": "success"
+      },
+      "look": {
+        "minutes": 0,
+        "result": "skipped"
+      },
+      "results": {
+        "minutes": 0.16,
+        "result": "running"
       }
     },
-    "minutes": 34.9,
-    "critical": 20.46,
-    "first": "2026-12-21T06:51:35.000Z",
+    "minutes": 13.09,
+    "critical": 14.21,
+    "first": "2027-01-01T23:29:57.000Z",
     "matches": {
-      "minutes": 12.93,
-      "compileSeconds": 35.899
+      "minutes": 11.31,
+      "compileSeconds": 37.63
     }
   }
 }
