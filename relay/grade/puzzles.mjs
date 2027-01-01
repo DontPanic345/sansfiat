@@ -118,7 +118,7 @@ function rivalSteps(run, steps) {
 
 /** Plays one puzzle on `mod`: `{id, kind, twin, outcome, score, deadline, because, turns}` (an error scores poor). */
 export function playPuzzle(mod, benchDir, pz) {
-  const out = { id: pz.id, kind: pz.kind, twin: pz.twin, deadline: pz.deadline };
+  const out = { id: pz.id, kind: pz.kind, twin: pz.twin, deadline: pz.deadline, ...(pz.floor ? { floor: true } : {}) };
   try {
     const pos = placed(benchDir, pz);
     const world = stagePosition(mod, pos, true);
@@ -182,14 +182,20 @@ export function reference(mod, benchDir, pz) {
   }
 }
 
-/** The mean of the scores, and by kind. */
+/**
+ * The mean of the scores, and by kind. A puzzle marked `floor` (one any clan-taking AI passes, a rusher too) is left out
+ * of the mean and summed apart as `floor`, the gate the AI line reads beside the bar.
+ */
 export function summarise(results, signed) {
   const mean = (xs) => (xs.length ? xs.reduce((s, x) => s + x.score, 0) / xs.length : null);
   const kinds = {};
   for (const r of results) (kinds[r.kind] ??= []).push(r);
+  const floor = results.filter((r) => r.floor);
+  const scored = results.filter((r) => !r.floor);
   return {
-    n: results.length,
-    mean: mean(results),
+    n: scored.length,
+    mean: mean(scored),
+    ...(floor.length ? { floor: { n: floor.length, mean: mean(floor) } } : {}),
     byKind: Object.fromEntries(Object.entries(kinds).map(([k, xs]) => [k, { n: xs.length, mean: mean(xs) }])),
     signed: signed ?? null,
     note: signed ? undefined : 'puzzles not signed off',

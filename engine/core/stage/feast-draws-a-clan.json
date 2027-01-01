@@ -1,0 +1,280 @@
+{
+  "name": "feast-draws-a-clan",
+  "claim": "A civ that gives beer at its market draws a clan in reach there within a few turns; the same clan beside a civ whose feast is 0 stays away.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    " ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "~ . . . . . . . . . . . . . ~",
+    " ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . . . . . . . . .",
+    ". A . . . u . . . v . . . B .",
+    " . . . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    },
+    {
+      "mark": "B"
+    }
+  ],
+  "people": 8,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "u"
+      },
+      "good": 0,
+      "amount": 8
+    },
+    {
+      "at": {
+        "mark": "u"
+      },
+      "good": 1,
+      "amount": 8
+    },
+    {
+      "at": {
+        "mark": "u"
+      },
+      "good": 2,
+      "amount": 8
+    },
+    {
+      "at": {
+        "mark": "u"
+      },
+      "good": 3,
+      "amount": 8
+    },
+    {
+      "at": {
+        "mark": "u"
+      },
+      "good": 4,
+      "amount": 8
+    },
+    {
+      "at": {
+        "mark": "v"
+      },
+      "good": 0,
+      "amount": 8
+    },
+    {
+      "at": {
+        "mark": "v"
+      },
+      "good": 1,
+      "amount": 8
+    },
+    {
+      "at": {
+        "mark": "v"
+      },
+      "good": 2,
+      "amount": 8
+    },
+    {
+      "at": {
+        "mark": "v"
+      },
+      "good": 3,
+      "amount": 8
+    },
+    {
+      "at": {
+        "mark": "v"
+      },
+      "good": 4,
+      "amount": 8
+    }
+  ],
+  "clans": [
+    {
+      "home": {
+        "mark": "u"
+      },
+      "tiles": [
+        {
+          "mark": "u"
+        }
+      ],
+      "people": 6
+    },
+    {
+      "home": {
+        "mark": "v"
+      },
+      "tiles": [
+        {
+          "mark": "v"
+        }
+      ],
+      "people": 6
+    }
+  ],
+  "stores": [
+    {
+      "civ": 0,
+      "food": 60,
+      "beer": 20,
+      "everyTurn": true
+    },
+    {
+      "civ": 1,
+      "food": 60,
+      "beer": 20,
+      "everyTurn": true
+    }
+  ],
+  "orders": [
+    {
+      "turn": 0,
+      "civ": 1,
+      "order": {
+        "type": "setFeast",
+        "beer": 0
+      }
+    }
+  ],
+  "turns": 4,
+  "holds": [
+    {
+      "by": 3,
+      "fact": {
+        "clan": {
+          "market": {
+            "at": {
+              "mark": "u"
+            },
+            "civ": 0
+          }
+        }
+      }
+    },
+    {
+      "every": {
+        "not": {
+          "clan": {
+            "market": {
+              "at": {
+                "mark": "v"
+              },
+              "civ": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "end": {
+        "clan": {
+          "feast": {
+            "at": {
+              "mark": "u"
+            },
+            "gt": 0.3
+          }
+        }
+      }
+    }
+  ]
+}

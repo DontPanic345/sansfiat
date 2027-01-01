@@ -13,6 +13,7 @@ pub enum EventKind {
     ClanStarving,
     ClanMoved,
     ClanFarming,
+    ClanHerding,
     ClanSettled,
     ClanGathers,
     ClanMerged,
@@ -52,11 +53,16 @@ pub enum EventKind {
     Skirmish,
     Retreated,
     ArchersRaised,
+    HorsemenRaised,
+    PackAnimals,
     ArmySurrendered,
     CapitalFell,
     GameOver,
     SettlementFounded,
     SettlementTaken,
+    CapitalThreatened,
+    FeastHeld,
+    RouteCut,
 }
 
 /// What brought a clan to a civ (`ClanJoined`, `ClanLeft`).
@@ -87,11 +93,16 @@ impl By {
 
 /// Something that happened in a turn. `tile` is where; `other` is the daughter of a division, a
 /// zone's size (`Deployed`, `Held`), the civ whose army cut a line (`LineCut`), the civ a clan left
-/// for (`ClanLeft`, whose `civ` is the one it left) or the civ whose unit took a tile (`ClaimTaken`,
+/// for (`ClanLeft`, whose `civ` is the one it left), a settling clan's mother (`SettlementFounded`) or the civ whose unit took a tile (`ClaimTaken`,
 /// whose `civ` is the one that lost it) or fought it (`Skirmish`, `Retreated`); `unit` is for units, and `amount` is the tiles lost.
 /// An `ArmySurrendered` is the army's civ (`civ`), the rival it joins (`other`), the army (`unit`), the
 /// clan it joined (`clan`) and the people (`amount`); a `CapitalFell` is the fallen civ and its taker;
 /// a `GameOver` is the winner (`civ`) and, for a fall, the civ that took the led civ's capital (`other`).
+/// A `CapitalThreatened` is the led civ, the rival (`other`), its nearest army (`unit`), that army's turns from the
+/// capital (`cost`) and the people of the rival's armies as near (`amount`).
+/// A `RouteCut` is the tile that blocks the route, the clan, its second market, its civ (`civ`) and whose ground it is (`other`).
+/// A `FeastHeld` is the civ that gives (`civ`), the market, and the clans there (`amount`).
+/// A `WarriorsStarved`'s `amount` is the people the army has left.
 /// `alert` marks the events the led civ must hear of as they start (`flag_alerts`); the page and
 /// the CLI read it from the JSON as they read the rest.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -132,6 +143,7 @@ impl Event {
             EventKind::ClanMerged => format!("Clan {clan} merges into clan {}", self.other.unwrap_or(0)),
             EventKind::ClanMoved => format!("Clan {clan} moves on to {at}"),
             EventKind::ClanFarming => format!("Clan {clan} takes up fields at {at}"),
+            EventKind::ClanHerding => format!("Clan {clan} takes up herding at {at}"),
             EventKind::ClanSettled => format!(
                 "Clan {clan} settles at {at}: a fifth or more of its days on fields for {} turns",
                 self.amount.unwrap_or(0.0) as u32
@@ -146,7 +158,8 @@ impl Event {
                 format!("A town forms at {at}: {} clans live by the festival", self.amount.unwrap_or(0.0) as u32)
             }
             EventKind::SettlementFounded => {
-                format!("{} founds a settlement at {at}: clan {clan} came to live at the signpost", self.civ_name(w))
+                let mother = self.other.map_or(String::new(), |p| format!(", daughter of clan {p},"));
+                format!("Clan {clan}{mother} founds {}'s settlement at {at}", self.civ_name(w))
             }
             EventKind::SettlementTaken => {
                 let by = self.other.and_then(|id| w.civs.get(&id)).map_or("A rival", |c| c.name.as_str());
@@ -163,6 +176,9 @@ impl Event {
             }
             EventKind::CampRaised => format!("{} raises an army at {at}", self.civ_name(w)),
             EventKind::WarriorsRaised => format!("{} raises more warriors for its army", self.civ_name(w)),
+            EventKind::WarriorsStarved if self.last_starved() => {
+                format!("{}'s last warriors at {at} starve: army {} is gone", self.civ_name(w), self.unit.unwrap_or(0))
+            }
             EventKind::WarriorsDisbanded | EventKind::WarriorsStarved => {
                 let why = if self.kind == EventKind::WarriorsStarved { " from hunger" } else { "" };
                 let person = match self.clan {
@@ -235,6 +251,8 @@ impl Event {
                 self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str())
             ),
             EventKind::ArchersRaised => format!("{} raises archers for its army at {at}", self.civ_name(w)),
+            EventKind::HorsemenRaised => format!("{} raises horsemen for its army at {at}", self.civ_name(w)),
+            EventKind::PackAnimals => format!("{}'s army at {at} takes pack animals", self.civ_name(w)),
             EventKind::ArmySurrendered => format!(
                 "{}'s army at {at} surrenders to {}: {:.1} people join its clans",
                 self.civ_name(w),
@@ -247,6 +265,12 @@ impl Event {
                 self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str()),
                 self.civ_name(w)
             ),
+            EventKind::CapitalThreatened => self.threat_words(w, &at),
+            EventKind::RouteCut => {
+                let by = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());
+                format!("Clan {clan}'s trading route is cut at {at} by {by}'s land")
+            }
+            EventKind::FeastHeld => crate::beer::words(self.civ_name(w), &at, self.amount.unwrap_or(0.0)),
             EventKind::GameOver => game_over(w),
             EventKind::PregameEnded => match &w.end {
                 Some(e) => {
@@ -279,6 +303,23 @@ fn game_over(w: &World) -> String {
 }
 
 impl Event {
+    /// Whether this is the starving of an army's last warriors, which leaves no army.
+    pub fn last_starved(&self) -> bool {
+        self.kind == EventKind::WarriorsStarved && self.amount == Some(0.0)
+    }
+
+    /// A `CapitalThreatened` in words: who, how strong, how near, and what holds the capital.
+    fn threat_words(&self, w: &World, at: &str) -> String {
+        let by = self.other.and_then(|id| w.civs.get(&id)).map_or("a rival", |c| c.name.as_str());
+        let turns = self.cost.unwrap_or(0.0) as u32;
+        format!(
+            "{by} can bring {:.1} people onto {}'s capital, enough to overcome its guard: its army at {at} is {turns} turn{} off",
+            self.amount.unwrap_or(0.0),
+            self.civ_name(w),
+            if turns == 1 { "" } else { "s" }
+        )
+    }
+
     /// The name of the event's civ; civs never go away.
     fn civ_name<'a>(&self, w: &'a World) -> &'a str {
         self.civ.and_then(|id| w.civs.get(&id)).map_or("A civ", |c| c.name.as_str())

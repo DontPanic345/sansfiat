@@ -82,11 +82,15 @@ pub(crate) fn after_run(
         fight: true,
         limit: None,
         fields: true,
+        herds: true,
         towns: true,
         signposts: true,
         goods: true,
         exchange: true,
         ai: true,
+        pack: true,
+        beer: true,
+        trade: true,
     });
     let led = lever.and_then(|_| w.civs.keys().next().copied());
     w.act(Action::ChooseCiv { civ: led }).expect("a civ can be chosen at the pick");

@@ -123,6 +123,8 @@ try {
   need(stack[1] >= 1 - 1e-9, `the army holds ${stack[1].toFixed(1)} archers and ${stack[0].toFixed(1)} warriors`);
   p = await page.panel();
   need(p.numbers.some((n) => n.label === 'Archers') && p.numbers.some((n) => n.label === 'Attack') && p.numbers.some((n) => n.label === 'Defence'), 'the army’s panel gives its archers, attack and defence');
+  need(p.numbers.some((n) => n.label === 'Horsemen') && p.numbers.find((n) => n.label === 'Pack animals')?.value === 'none', 'it counts its horsemen, and its pack animals read none');
+  need((await buttonOf(page, 'Pack animals: off')) != null, 'it has Pack animals: off');
   need((await buttonOf(page, 'Disband…')) != null, 'the army’s panel has Disband…');
   const disbandOpts = (await page.stepper('Disband…', { n: 1 })).options;
   need(disbandOpts.includes('archers') && disbandOpts.includes('warriors') && !disbandOpts.includes('all'), `Disband… offers ${disbandOpts.join(', ')}`);
@@ -203,6 +205,30 @@ try {
   await page.eval(frames);
   await page.shot(join(out, 'army-feed.png'), 1);
 
+  // An army marching a built trail: the panel gives days and turns, and it arrives in those turns.
+  const trail = [-3, -2, -1, 0, 1, 2].map((q) => ({ q, mark: String.fromCharCode('h'.charCodeAt(0) + q + 3) }));
+  await stage(page, {
+    map: grid(R, (q, r) => (Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) === R ? '~' : '.')),
+    marks: marks(R, { A: [-4, 0], B: [4, 0], ...Object.fromEntries(trail.map((t) => [t.mark, [t.q, 0]])) }),
+    civs: [{ mark: 'A' }, { mark: 'B' }],
+    people: 40,
+    lead: 0,
+    armies: [{ civ: 0, at: { mark: 'A' }, people: 3 }],
+    stores: [{ civ: 0, food: 100 }],
+    trails: trail.map((t) => ({ at: { mark: t.mark }, walks: 500 })),
+  });
+  const led = await page.eval('game.view().player');
+  const mine = await page.eval(`(() => { const u = Object.values(game.view().units).find((u) => u.civ === ${led} && u.kind === 'camp'); return { id: u.id, tile: u.tile }; })()`);
+  const end = await page.eval('game.layout().q.findIndex((q, i) => q === 2 && game.layout().r[i] === 0)');
+  await selectKey(page, `unit:${mine.id}`, mine.tile);
+  await page.command(end);
+  await page.eval(frames);
+  const march = (await page.panel()).doing;
+  const told = /Marching to .*: [\d.]+ days, (\d+) turns?/.exec(march);
+  need(!!told, `marching the built trail gives days and turns ("${march}")`);
+  let ended = 0;
+  for (; ended < 20 && (await page.eval(`game.view().units[${mine.id}].tile`)) !== end; ended++) await page.button('End turn');
+  need(told && ended === Number(told[1]), `it arrives in the turns it said (${ended})`);
   for (const e of page.errors()) fail(`page error: ${e}`);
   console.log(JSON.stringify({ turns, raisedAt: army.tile, army: army.id, target, skirmish: skirmish?.turn ?? null }));
 } finally {

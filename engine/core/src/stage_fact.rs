@@ -6,8 +6,10 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
+use crate::data::Fighter;
 use crate::market::total;
 use crate::stage::TileRef;
+use crate::stage_clans::ClanFact;
 use crate::units::{self, Doing, Unit};
 use crate::{claim, settle, EventKind, World};
 
@@ -110,10 +112,12 @@ pub enum Fact {
         at: TileRef,
     },
     Trail(TileRef),
-    /// The civ's army stands on the tile.
+    /// The civ's army stands on the tile: its first, or its first with `fighter` in it.
     ArmyAt {
         civ: usize,
         at: TileRef,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        fighter: Option<Fighter>,
     },
     ArmyAlive {
         civ: usize,
@@ -131,11 +135,24 @@ pub enum Fact {
         #[serde(flatten)]
         cmp: Cmp,
     },
-    /// The food in its pack.
+    /// The food in its pack, `fighter` as `ArmyAt`'s.
     ArmyPack {
+        civ: usize,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        fighter: Option<Fighter>,
+        #[serde(flatten)]
+        cmp: Cmp,
+    },
+    /// Its pack animals.
+    ArmyBeasts {
         civ: usize,
         #[serde(flatten)]
         cmp: Cmp,
+    },
+    /// The tile's share in its own ring (`units::ring_of`) is under one.
+    ArmyInRing {
+        civ: usize,
+        at: TileRef,
     },
     /// The civ's army has more people than civ `than`'s.
     MorePeople {
@@ -230,6 +247,8 @@ pub enum Fact {
     ClanHarvested {
         at: TileRef,
     },
+    /// A clan and its herd (`stage_clans.rs`).
+    Clan(ClanFact),
     /// The count of events of the kind, so far or this turn, that match each filter given: the
     /// event's civ and other civ, its tile, the clan whose home is `clan` now, and its amount.
     Events {
@@ -273,6 +292,8 @@ pub struct Reader<'a> {
     pub marks: &'a BTreeMap<char, usize>,
     pub turn: u32,
     pub before: &'a BTreeMap<(u32, usize), f64>,
+    /// Each clan's breeding stock before the turn (`stage_clans::stocks`).
+    pub stocks: &'a BTreeMap<u32, f64>,
 }
 
 /// Every store's food, by civ id and tile: what `storeRose` compares with after the turn.
@@ -281,7 +302,7 @@ pub fn store_food(w: &World) -> BTreeMap<(u32, usize), f64> {
     for c in w.civs.values() {
         for t in settle::roots(w, c.id) {
             if let Some(s) = settle::store(w, c.id, t) {
-                out.insert((c.id, t), total(s));
+                out.insert((c.id, t), total(&s.store));
             }
         }
     }
@@ -321,6 +342,13 @@ impl Reader<'_> {
 
     fn army<'w>(&self, k: usize, w: &'w World) -> Result<Option<&'w Unit>, String> {
         Ok(units::camp(w, self.civ(k)?))
+    }
+
+    /// `army`, or the civ's first with `fighter` in it.
+    fn army_of<'w>(&self, k: usize, fighter: Option<Fighter>, w: &'w World) -> Result<Option<&'w Unit>, String> {
+        let Some(f) = fighter else { return self.army(k, w) };
+        let civ = self.civ(k)?;
+        Ok(w.units.values().find(|u| u.civ == civ && u.camp().is_some_and(|c| c.stack[f.index()] > 0.0)))
     }
 
     fn clan<'w>(&self, at: &TileRef, w: &'w World) -> Result<Option<&'w crate::clans::Clan>, String> {
@@ -379,9 +407,9 @@ impl Reader<'_> {
                 let t = self.tile(at)?;
                 w.tiles.get(t).ok_or(format!("{t} is not a tile"))?.trail
             }
-            Fact::ArmyAt { civ, at } => {
+            Fact::ArmyAt { civ, at, fighter } => {
                 let t = self.tile(at)?;
-                self.army(*civ, w)?.is_some_and(|u| u.home == t)
+                self.army_of(*civ, *fighter, w)?.is_some_and(|u| u.home == t)
             }
             Fact::ArmyAlive { civ } => self.army(*civ, w)?.is_some(),
             Fact::ArmyHungry { civ } => self.army(*civ, w)?.is_some_and(|u| u.hungry > 0),
@@ -392,10 +420,18 @@ impl Reader<'_> {
                 Some(u) => cmp.holds(u.people)?,
                 None => false,
             },
-            Fact::ArmyPack { civ, cmp } => match self.army(*civ, w)? {
+            Fact::ArmyPack { civ, cmp, fighter } => match self.army_of(*civ, *fighter, w)? {
                 Some(u) => cmp.holds(total(&u.store))?,
                 None => false,
             },
+            Fact::ArmyBeasts { civ, cmp } => match self.army(*civ, w)? {
+                Some(u) => cmp.holds(u.beasts)?,
+                None => false,
+            },
+            Fact::ArmyInRing { civ, at } => {
+                let t = self.tile(at)?;
+                self.army(*civ, w)?.is_some_and(|u| units::ring_of(w, u.id).get(&t).is_some_and(|&s| s < 1.0))
+            }
             Fact::MorePeople { civ, than } => match (self.army(*civ, w)?, self.army(*than, w)?) {
                 (Some(a), Some(b)) => a.people > b.people,
                 (Some(_), None) => true,
@@ -436,13 +472,13 @@ impl Reader<'_> {
                 w.civs.get(&self.civ(*civ)?).is_some_and(|c| c.signposts.iter().any(|s| s.tile == t))
             }
             Fact::StoreFood { civ, at, cmp } => match settle::store(w, self.civ(*civ)?, self.tile(at)?) {
-                Some(s) => cmp.holds(total(s))?,
+                Some(s) => cmp.holds(total(&s.store))?,
                 None => false,
             },
             Fact::StoreRose { civ, at } => {
                 let (c, t) = (self.civ(*civ)?, self.tile(at)?);
                 match (settle::store(w, c, t), self.before.get(&(c, t))) {
-                    (Some(s), Some(&b)) => self.turn > 0 && total(s) > b + 1e-9,
+                    (Some(s), Some(&b)) => self.turn > 0 && total(&s.store) > b + 1e-9,
                     _ => false,
                 }
             }
@@ -455,12 +491,10 @@ impl Reader<'_> {
             }
             Fact::LevyPaid { civ, at, cmp } => {
                 let (c, t) = (self.civ(*civ)?, self.tile(at)?);
-                let paid = match w.civs.get(&c) {
-                    Some(k) if k.capital == t => Some(k.levied),
-                    _ => settle::at(w, t)
-                        .filter(|s| s.civ == c)
-                        .map(|s| w.settle_levied.get(&s.id).copied().unwrap_or(0.0)),
-                };
+                let paid = settle::seat(w, c, t).map(|s| match s.settlement {
+                    None => w.civs[&c].levied,
+                    Some(id) => w.settle_levied.get(&id).copied().unwrap_or(0.0),
+                });
                 match paid {
                     Some(p) => cmp.holds(p)?,
                     None => false,
@@ -478,6 +512,7 @@ impl Reader<'_> {
             },
             Fact::Standing { civ, cmp } => cmp.holds(standing::share(w, self.civ(*civ)?))?,
             Fact::ClanHarvested { at } => self.clan(at, w)?.is_some_and(|k| total(&k.harvest) > 1e-9),
+            Fact::Clan(f) => f.eval(self, w)?,
             Fact::Events { kind, civ, other, at, clan, amount, this_turn, cmp } => {
                 let civ = self.opt_civ(*civ)?;
                 let other = self.opt_civ(*other)?;
@@ -510,6 +545,10 @@ impl Reader<'_> {
     pub fn words(&self, f: &Fact, w: &World) -> String {
         let scout = |civ: &usize| format!("{}'s scout", self.civ_name(*civ, w));
         let army = |civ: &usize| format!("{}'s army", self.civ_name(*civ, w));
+        let force = |civ: &usize, fighter: &Option<Fighter>| match fighter {
+            Some(f) => format!("{}'s army of {}", self.civ_name(*civ, w), f.rules().name),
+            None => army(civ),
+        };
         let at = |t: &TileRef| self.tile_words(t, w);
         let whose = |civ: &Option<usize>| match civ {
             Some(k) => format!("{}'s", self.civ_name(*k, w)),
@@ -524,9 +563,10 @@ impl Reader<'_> {
                 Fact::ScoutAlive { civ } => format!("{} is gone", scout(civ)),
                 Fact::ArmyAlive { civ } => format!("{} is gone", army(civ)),
                 Fact::ArmyHungry { civ } => format!("{} is not hungry", army(civ)),
-                Fact::ArmyAt { civ, at: t } => format!("{} is not at {}", army(civ), at(t)),
+                Fact::ArmyAt { civ, at: t, fighter } => format!("{} is not at {}", force(civ, fighter), at(t)),
                 Fact::ArmyCanReach { civ, at: t } => format!("{} can't reach {}", army(civ), at(t)),
                 Fact::LineCut { civ } => format!("{}'s line is open", army(civ)),
+                Fact::ArmyInRing { civ, at: t } => format!("{} is past {}'s ring", at(t), army(civ)),
                 Fact::Fought { at: None } => "no tile is fought over".to_string(),
                 Fact::Fought { at: Some(t) } => format!("{} is not fought over", at(t)),
                 Fact::Besieged { civ } => format!("{} is not besieged", self.civ_name(*civ, w)),
@@ -548,12 +588,16 @@ impl Reader<'_> {
             Fact::ScoutShut { civ } => format!("{} is on a tile a rival holds", scout(civ)),
             Fact::Shut { civ, at: t } => format!("{} is held against {}", at(t), self.civ_name(*civ, w)),
             Fact::Trail(t) => format!("{} has a trail", at(t)),
-            Fact::ArmyAt { civ, at: t } => format!("{} is at {}", army(civ), at(t)),
+            Fact::ArmyAt { civ, at: t, fighter } => format!("{} is at {}", force(civ, fighter), at(t)),
             Fact::ArmyAlive { civ } => format!("{} is alive", army(civ)),
             Fact::ArmyHungry { civ } => format!("{} is hungry", army(civ)),
             Fact::ArmyMarching { civ } => format!("{} is marching", army(civ)),
             Fact::ArmyPeople { civ, cmp } => format!("{} has {} people", army(civ), cmp.words()),
-            Fact::ArmyPack { civ, cmp } => format!("{}'s pack holds {} food", army(civ), cmp.words()),
+            Fact::ArmyPack { civ, cmp, fighter } => {
+                format!("{}'s pack holds {} food", force(civ, fighter), cmp.words())
+            }
+            Fact::ArmyBeasts { civ, cmp } => format!("{} has {} pack animals", army(civ), cmp.words()),
+            Fact::ArmyInRing { civ, at: t } => format!("{} is in {}'s ring", at(t), army(civ)),
             Fact::MorePeople { civ, than } => format!("{} has more people than {}", army(civ), army(than)),
             Fact::ArmyCanReach { civ, at: t } => format!("{} can reach {}", army(civ), at(t)),
             Fact::LineCut { civ } => format!("{}'s line is cut", army(civ)),
@@ -584,6 +628,7 @@ impl Reader<'_> {
             Fact::ClanPeople { at: t, cmp } => format!("the clan at {} has {} people", at(t), cmp.words()),
             Fact::Standing { civ, cmp } => standing::words(&self.civ_name(*civ, w), cmp),
             Fact::ClanHarvested { at: t } => format!("the clan at {} harvested", at(t)),
+            Fact::Clan(f) => f.words(self, w),
             Fact::Events { kind, civ, other, at: t, clan, amount, this_turn, cmp } => {
                 let name = serde_json::to_value(kind).ok().and_then(|v| v.as_str().map(String::from));
                 let mut s = format!("{} {} events", cmp.words(), name.unwrap_or_default());

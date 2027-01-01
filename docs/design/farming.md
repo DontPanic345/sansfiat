@@ -80,3 +80,4 @@ year, and a prize an army would march a long way to take.
 6. A capital's market is a festival for the town rule, and the page marks a capital's town as any other. (#427)
 
 ---
+7. A home also weighs the feast at its clan's festival, most at the market's door, because without that a feast fills a market and no capital becomes a town. This replaces "no tie toward a festival" in 4. (#553)

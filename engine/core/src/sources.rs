@@ -1,6 +1,6 @@
 //! Sources: the tiles salt and obsidian come from (`docs/design/goods.md`). A source is a feature of
 //! its tile, fixed when the map is made: salt on some coast and marsh tiles, obsidian on a few hills.
-//! A clan that gathers a source's tile gives the source job a share of its days (`fields::jobs`).
+//! A clan that gathers a source's tile gives the dig job a share of its days (`jobs::jobs`).
 
 use crate::data::*;
 use crate::map::Tile;

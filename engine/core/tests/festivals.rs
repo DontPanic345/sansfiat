@@ -1,7 +1,7 @@
 mod common;
 
 use common::*;
-use engine::actors::{Actor, Carrier, Route};
+use engine::actors::{Carrier, Route};
 use engine::clans::{surplus, Clan};
 use engine::data::*;
 use engine::markets::{fade, form, people, trade};
@@ -98,8 +98,11 @@ fn a_festival_one_clan_keeps_coming_to_stays_and_an_empty_one_fades() {
 fn a_clan_at_its_festival_brings_it_all_one_on_a_route_its_loads_and_trade_conserves() {
     let mut w = flat();
     let mid = open(&mut w, at(0, 0));
-    let baskets =
-        [[0.0, 8.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 6.0, 2.0, 0.0, 0.0], [3.0, 1.0, 4.0, 0.0, 0.0, 0.0, 0.0]];
+    let baskets = [
+        [0.0, 8.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 6.0, 2.0, 0.0, 0.0, 0.0, 0.0],
+        [3.0, 1.0, 4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    ];
     let mut ids = Vec::new();
     for (k, b) in baskets.iter().enumerate() {
         let id = put(&mut w, &[out(k, 1)], 4.0);
@@ -117,7 +120,7 @@ fn a_clan_at_its_festival_brings_it_all_one_on_a_route_its_loads_and_trade_conse
     }
     // They live on the festival's tile and walk nothing: each brings all it has.
     let m = &w.markets[&mid];
-    assert!(m.volume > Actor::carry(Carrier::Clan).load, "volume {}", m.volume);
+    assert!(m.volume > Carrier::Clan.base().load, "volume {}", m.volume);
     assert_eq!(m.traders, 3);
     assert!((m.activity - (MARKET.fade * 2.0 * MARKET.min_attendance + (1.0 - MARKET.fade) * 3.0)).abs() < 1e-9);
     // The same clans a long walk away each bring one load: a walker's 2 food.
@@ -132,7 +135,7 @@ fn a_clan_at_its_festival_brings_it_all_one_on_a_route_its_loads_and_trade_conse
     trade(&mut w);
     for id in &ids {
         let moved: f64 = (0..N).map(|g| (w.clans[id].basket[g] - before[id].basket[g]).abs()).sum();
-        assert!(moved <= 2.0 * Actor::carry(Carrier::Clan).load + 1e-9, "clan {id} moved {moved}");
+        assert!(moved <= 2.0 * Carrier::Clan.base().load + 1e-9, "clan {id} moved {moved}");
     }
     assert!(w.markets[&mid].volume < volume, "{} against {volume} at the door", w.markets[&mid].volume);
 }
@@ -161,7 +164,7 @@ fn people_move_from_a_starving_clan_to_a_growing_one_up_to_its_room() {
     let mid = open(&mut w, at(0, 0));
     let (s, g) = (put(&mut w, &[out(0, 1)], 10.0), put(&mut w, &[out(2, 1)], 10.0));
     starve(w.clans.get_mut(&s).unwrap(), 0.0);
-    w.clans.get_mut(&g).unwrap().harvest = [2.2, 2.2, 2.2, 2.2, 2.2, 0.0, 0.0];
+    w.clans.get_mut(&g).unwrap().harvest = [2.2, 2.2, 2.2, 2.2, 2.2, 0.0, 0.0, 0.0, 0.0];
     let room = surplus(&w.clans[&g].harvest, 10.0);
     assert!(room > 0.0 && room < 3.0, "{room}");
     come(&mut w, s, mid);

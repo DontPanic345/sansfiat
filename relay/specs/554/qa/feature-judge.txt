@@ -1,0 +1,26 @@
+turn 281 (+0): civ 453 21.5%, civ 454 21.2%, civ 455 8.4%; leader civ 453
+turn 291 (+10): civ 453 27.5%, civ 454 25.7%, civ 455 9.8%; leader civ 453
+turn 301 (+20): civ 453 29.2%, civ 454 26.7%, civ 455 12.3%; leader civ 453
+turn 311 (+30): civ 453 32.9%, civ 454 25.8%, civ 455 12.9%; leader civ 453
+turn 321 (+40): civ 453 33.8%, civ 454 24.9%, civ 455 15.4%; leader civ 453
+turn 331 (+50): civ 453 34.2%, civ 454 26.0%, civ 455 17.6%; leader civ 453
+turn 341 (+60): civ 453 32.4%, civ 454 26.3%, civ 455 19.5%; leader civ 453
+turn 351 (+70): civ 453 32.7%, civ 454 25.4%, civ 455 22.5%; leader civ 453
+turn 361 (+80): civ 453 33.7%, civ 454 25.7%, civ 455 21.3%; leader civ 453
+turn 371 (+90): civ 453 33.5%, civ 454 25.7%, civ 455 21.4%; leader civ 453
+turn 381 (+100): civ 453 35.8%, civ 454 24.9%, civ 455 20.7%; leader civ 453
+led civ 455: Standing at +100 20.7% (rank 3) in the game, 11.1% (rank 3) with every civ on the AI, 8.5% (rank 3) idle led civ
+end (game / control / idle): goes on +100 rank 3 / goes on +100 rank 3 / goes on +100 rank 3
+land (game / control): 31 / 68 tiles claimed
+doubt (game / control): lead changes 0 / 0, spread +100 0.152 / 0.242, swings 4 / 3
+motion (game / control): clans changed 110 / 64, people 541.7 / 348.2, land tiles 211 / 332, clans left 5 / 6, claimed tiles taken 65 / 89
+fight (game / control): people fallen 19.28 / 21.08, tiles taken 9 / 4, armies surrendered 0 / 0
+fight by civ (game): 453: fallen 5.40 taken 1 surrendered 0; 454: fallen 4.61 taken 8 surrendered 0; 455: fallen 9.27 taken 0 surrendered 0
+fields (game / control): farming share at +200 - / -, field tiles at +200 - / -, store turns at a pack 25 / 19 of 100
+trade (game): army-turns fed at a foreign market 7 (food 4.0 of 20.0 needed), at its own 0, unit-turns trading 7; trades 16071, largest count share at +200 beer 0.0%, by worth beer 0.0%
+settling, led civ (game / control): settled at +100 0/43 clans (0/207 people) / 0/22 clans (0/115 people), at +200 - / -, settles 0 / 1, back to gathering 1 / 2; towns at +200 0 / 0, capital towns 0 / 0
+player orders: 120 (disband 23, move 55, raise 38, setGift 3, signpost 1), 120.00 per 100 turns; turns with none 71 of 100, longest run 7
+player lines: 3 refused, 90 noted
+  refused at turn 312: {"type":"raise","n":1} (refused: the store can't fill their packs)
+  refused at turn 357: {"type":"disband","unit":709} (refused: 709 is not a unit)
+  refused at turn 368: {"type":"move","unit":749,"to":265} (refused: a camp can only go over land)

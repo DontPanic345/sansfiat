@@ -24,15 +24,17 @@ export function lineTable(bench, checks, puzzles, matches) {
   const bar = bench.verdicts?.puzzles;
   if (lines.D6 && bar !== undefined) {
     const puz = puzzles?.summary?.mean;
+    const gate = puzzles?.summary?.floor?.mean;
+    const floorBar = bench.verdicts?.floor;
     const lo = matches?.matches?.lo;
-    const holds = { puzzles: puz != null && puz >= bar, matches: lo != null && lo > 0.5 };
+    const holds = { puzzles: puz != null && puz >= bar && (floorBar === undefined || (gate != null && gate >= floorBar)), matches: lo != null && lo > 0.5 };
     const n = Number(holds.puzzles) + Number(holds.matches);
     const score = !floor?.met ? 0 : n === 2 ? 2 : n === 1 ? 1 : 0;
     lines.D6 = {
       score,
       verdict: VERDICT[score],
-      checks: [`E10${floor?.met ? '' : ' (not met)'}`, `puzzles ${puz == null ? 'not played' : puz.toFixed(3)} against the bar ${bar}${holds.puzzles ? '' : ' (below)'}`, `matches interval low ${lo ?? 'not played'} against 0.5${holds.matches ? '' : ' (not above)'}`],
-      rule: 'decision 17: E10 met, then both of the puzzle bar and the interval above 0.5 is met, one is partly, neither is not met',
+      checks: [`E10${floor?.met ? '' : ' (not met)'}`, `puzzles ${puz == null ? 'not played' : puz.toFixed(3)} against the bar ${bar}${floorBar === undefined ? '' : `, the floor ${gate == null ? 'not played' : gate.toFixed(3)} against ${floorBar}`}${holds.puzzles ? '' : ' (below)'}`, `matches interval low ${lo ?? 'not played'} against 0.5${holds.matches ? '' : ' (not above)'}`],
+      rule: 'decision 17: E10 met, then both of the puzzle bar (with the staged floor) and the interval above 0.5 is met, one is partly, neither is not met',
     };
     const readings = matches?.readings?.lines?.D6;
     if (readings && VERDICT.indexOf(readings) < lines.D6.score) {

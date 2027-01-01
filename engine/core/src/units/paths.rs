@@ -35,11 +35,11 @@ pub(super) fn reaches(w: &World, paths: &mut Paths, from: usize, to: usize) -> b
     to == from || paths.reach.entry(from).or_insert_with(|| flood(w, from))[to]
 }
 
-/// The tiles a march of `PLAN.march` turns from `from` can reach, with their cost. `turns` walks at
-/// most `UNIT.labour` of step cost a turn, so a tile past this bound is past the march. The slack
-/// keeps float rounding from dropping one at the edge.
-pub(super) fn within_march(w: &World, from: usize) -> BTreeMap<usize, f64> {
-    let bound = (PLAN.march as f64 * UNIT.labour) * 1.001 + 1e-6;
+/// The tiles `turns` turns' march from `from` can reach at `march` days walked for a day's labour, with
+/// their cost. `line::turns` walks at most `UNIT.labour × march` of step cost a turn, so a tile past this
+/// bound is past the march. The slack keeps float rounding from dropping one at the edge.
+pub(super) fn within_march(w: &World, from: usize, turns: u32, march: f64) -> BTreeMap<usize, f64> {
+    let bound = (f64::from(turns) * UNIT.labour * march) * 1.001 + 1e-6;
     cost_map(w, &[from], bound, |i| walkable(w, i))
 }
 

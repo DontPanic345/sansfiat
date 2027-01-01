@@ -51,19 +51,26 @@ test('the summary is the mean and the mean by kind, and says when unsigned', () 
   assert.equal(s.byKind.take.mean, 0.75);
   assert.equal(s.note, 'puzzles not signed off');
   assert.equal(summarise([{ kind: 'take', score: 1 }], '2026-12-22').note, undefined);
+  const f = summarise([{ kind: 'take', score: 1, floor: true }, { kind: 'take', score: 0, floor: true }, { kind: 'restraint', score: 1 }], null);
+  assert.equal(f.n, 1);
+  assert.equal(f.mean, 1);
+  assert.deepEqual(f.floor, { n: 2, mean: 0.5 });
 });
 
-test("#547's puzzles.json: thirty, mirrored, eleven restraint, the first eight the trials of stages.py", () => {
+test("#547's puzzles.json: twenty-five, mirrored but for the struck pairs' twins, eight restraint, the first eight the trials of stages.py as the floor", () => {
   const { signed, puzzles } = JSON.parse(readFileSync(join(here, '..', 'bench', '547', 'grade', 'puzzles.json'), 'utf8'));
   assert.equal(signed, null);
-  assert.equal(puzzles.length, 30);
+  assert.equal(puzzles.length, 25);
   const ids = new Set(puzzles.map((p) => p.id));
   for (const p of puzzles) {
-    assert.ok(ids.has(p.twin), `${p.id} has a twin`);
-    assert.equal(puzzles.find((q) => q.id === p.twin).twin, p.id);
+    if (p.twin !== null) {
+      assert.ok(ids.has(p.twin), `${p.id} has a twin`);
+      assert.equal(puzzles.find((q) => q.id === p.twin).twin, p.id);
+    }
     assert.ok(['take', 'defend', 'restraint'].includes(p.kind));
     assert.ok(p.deadline > 0 && p.outcomes.good.length > 0 && p.why);
   }
-  assert.ok(puzzles.filter((p) => p.kind === 'restraint').length >= 10);
+  assert.ok(puzzles.filter((p) => p.kind === 'restraint').length >= 8);
+  assert.deepEqual(puzzles.filter((p) => p.floor).map((p) => p.id), puzzles.slice(0, 8).map((p) => p.id));
   assert.deepEqual(puzzles.slice(0, 8).map((p) => p.id), ['take-neutral-0', 'take-neutral-1', 'take-rival-0', 'take-rival-1', 'defend-near-0', 'defend-near-1', 'defend-far-0', 'defend-far-1']);
 });

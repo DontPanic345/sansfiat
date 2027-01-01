@@ -63,6 +63,9 @@ export const state = () => current;
 /** The chosen test's view (`Sim.view()`, as the play screen reads it), or null on the list. */
 export const v = () => model?.v ?? null;
 
+/** The test's map, for scripts (`game.testsMap`). */
+export const map = () => mapView;
+
 function showList() {
   stop();
   sim = null;

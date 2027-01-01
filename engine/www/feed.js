@@ -9,6 +9,7 @@ export const KINDS = {
   clanStarving: { icon: '!', color: '#ff7b72', label: 'Starving' },
   clanMoved: { icon: '→', color: '#9ecbff', label: 'Moves' },
   clanFarming: { icon: '≡', color: '#d9c45a', label: 'Fields' },
+  clanHerding: { icon: '∴', color: '#c99a6b', label: 'Herds' },
   clanSettled: { icon: '⌂', color: '#e0b34a', label: 'Settles' },
   clanGathers: { icon: '↺', color: '#b8a77a', label: 'Back to gathering' },
   clanMerged: { icon: '⇉', color: '#9ecbff', label: 'Merges' },
@@ -41,6 +42,7 @@ export const KINDS = {
   deployed: { icon: '⬡', color: '#9ecbff', label: 'Army deployed' },
   held: { icon: '⬢', color: '#9ecbff', label: 'Zone held' },
   lineCut: { icon: '✂', color: '#ff7b72', label: 'Line cut' },
+  routeCut: { icon: '✂', color: '#ff7b72', label: 'Route cut' },
   clanLeft: { icon: '⇄', color: '#ffb347', label: 'Clans leave a civ' },
   clanFreed: { icon: '⚑', color: '#ffb347', label: 'Clans freed' },
   claimTaken: { icon: '▧', color: '#d64545', label: 'Claims taken' },
@@ -49,10 +51,14 @@ export const KINDS = {
   retreated: { icon: '←', color: '#ffb347', label: 'Armies retreat' },
   tileTaken: { icon: '▣', color: '#d64545', label: 'Tiles taken' },
   archersRaised: { icon: '↑', color: '#8fd18f', label: 'Archers raised' },
+  horsemenRaised: { icon: '↑', color: '#8fd18f', label: 'Horsemen raised' },
+  packAnimals: { icon: '↻', color: '#d9b98a', label: 'Pack animals taken' },
   armySurrendered: { icon: '⚐', color: '#ffb347', label: 'Armies surrender' },
   capitalFell: { icon: '♜', color: '#ff2a2a', label: 'Capitals fall' },
   settlementFounded: { icon: '⌂', color: '#8fd18f', label: 'Settlements founded' },
+  capitalThreatened: { icon: '⚠', color: '#ff2a2a', label: 'Capital threatened' },
   settlementTaken: { icon: '▣', color: '#ff2a2a', label: 'Settlements taken' },
+  feastHeld: { icon: '♨', color: '#f2b01e', label: 'Feasts' },
 };
 /** Rare, important kinds: the last ones trimmed from the DOM. */
 const PINNED = new Set(['centreFormed', 'pregameEnded', 'civFounded']);

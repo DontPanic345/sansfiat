@@ -17,7 +17,7 @@ let o = `# #547's decision puzzles: the owner's sheet
 
 Sign off by setting \`signed\` in \`puzzles.json\` to the date; strike or reword any answer. (Now: signed ${signed ?? 'null'}.)
 
-Thirty positions, each with one choice. A script plays the build's AI from the position to its deadline and scores what happened: good 1, defensible ½, poor 0. The first eight are the trials of \`stages.py\`; the other twenty-two are eleven mirrored pairs on the retro maps, in each one twin rewards taking the clan and the other restraint (eleven of the thirty reward restraint). Pictures are the page at the start, the AI's army selected. The controls at the foot of each: the base fe5fe53, #547's merge, the planner fix, rush and do-nothing on the fix, rush on the base.
+Twenty-five positions, each with one choice. A script plays the build's AI from the position to its deadline and scores what happened: good 1, defensible ½, poor 0. The first eight are the trials of \`stages.py\`, the floor: any AI that takes clans and answers a march passes them, a rusher too, so they gate the AI line and stay out of the mean. The other seventeen are on the retro maps, mostly mirrored pairs in which one twin rewards taking the clan and the other restraint; the five puzzles every control scored alike are struck, so five keep no twin. Pictures are the page at the start, the AI's army selected. The controls at the foot of each: the base fe5fe53, #547's merge, the planner fix, rush and do-nothing on the fix, rush on the base.
 
 `;
 for (const p of puzzles) {

@@ -1,10 +1,11 @@
 //! The text view's goods: a store's wares as chains (where each lot was dug and the markets it changed hands at),
-//! and a unit's pack wares.
+//! a unit's pack wares, a civ's feasts and a clan's brewing.
 
-use engine::data::{GOOD, N};
+use engine::beer;
+use engine::data::{BEER, BREW, FEAST, GOOD, N};
 use engine::lots::Lots;
-use engine::market::Basket;
-use engine::{settle, Unit, World, GOODS};
+use engine::market::{total, Basket};
+use engine::{gifts, ledger, markets, settle, Clan, Unit, World, GOODS};
 
 /// A store's goods as its line lists them, `food 40.0, salt 0.0, …`, each to one decimal and never `-0.0`.
 pub(crate) fn stock(store: &Basket) -> String {
@@ -50,6 +51,62 @@ pub(crate) fn store_chains(w: &World, civ: u32, store: &Basket, lots: &Lots) -> 
     out
 }
 
+/// What filled and spent `civ`'s store on `tile` last turn, one line: each cause's food and wares, and
+/// the change they add up to. Nothing at the pick, before a turn is played, or for a store nothing touched.
+pub(crate) fn ledger_line(w: &World, civ: u32, tile: usize) -> String {
+    if w.picked == Some(w.turn) {
+        return String::new();
+    }
+    let entry = ledger::of(w, civ, tile);
+    let amounts = |b: &Basket| {
+        let mut parts = Vec::new();
+        if total(b).abs() >= 0.05 {
+            parts.push(format!("{:+.1} food", total(b)));
+        }
+        for g in (0..N).filter(|&g| !GOOD[g].eaten && b[g].abs() >= 0.005) {
+            parts.push(format!("{:+.2} {}", b[g], GOODS[g]));
+        }
+        parts.join(" ")
+    };
+    let rows: Vec<String> = entry
+        .rows()
+        .iter()
+        .filter_map(|(name, b)| Some(amounts(b)).filter(|a| !a.is_empty()).map(|a| format!("{name} {a}")))
+        .collect();
+    if rows.is_empty() {
+        return String::new();
+    }
+    format!("  last turn: {}; change {}\n", rows.join(", "), amounts(&entry.sum()))
+}
+
+/// `civ`'s beer gift, the beer in its capital's store, and each feast its stores gave last turn.
+pub(crate) fn feast_words(w: &World, civ: u32) -> String {
+    let c = &w.civs[&civ];
+    let at = markets::by_market(w);
+    let feasts: Vec<String> = gifts::gift_places(w, civ)
+        .iter()
+        .filter_map(|p| {
+            let given = -ledger::of(w, civ, p.tile).feast[BEER];
+            let clans = at.get(&p.market).map_or(0, Vec::len);
+            (given >= FEAST.least).then(|| format!("{given:.1} at {} to {clans} clan(s)", w.at(p.tile)))
+        })
+        .collect();
+    let missed = gifts::gift_places(w, civ)
+        .iter()
+        .any(|p| at.contains_key(&p.market) && w.markets.get(&p.market).is_some_and(beer::missed));
+    let missed = if missed { "; its clans miss the beer and may leave" } else { "" };
+    let feasts = if feasts.is_empty() { "none".to_string() } else { feasts.join(", ") };
+    format!("beer gift {:.1} a turn, held {:.1}, feasts last turn: {feasts}{missed}", c.beer, c.store[BEER].max(0.0))
+}
+
+/// What a clan brewed last turn, for its line: `, brews 2.9 beer from 2.9 grain`, or nothing.
+pub(crate) fn brew_text(k: &Clan) -> String {
+    if k.brewed <= 0.0 {
+        return String::new();
+    }
+    format!(", brews {:.1} beer from {:.1} grain", k.brewed, k.brewed * BREW.grain)
+}
+
 /// A unit's pack wares, for its line: `, wares salt 0.50 and obsidian 0.20`, or nothing.
 pub(crate) fn pack_wares(u: &Unit) -> String {
     let wares: Vec<String> = (0..N)
@@ -63,18 +120,13 @@ pub(crate) fn pack_wares(u: &Unit) -> String {
     }
 }
 
-/// The settlement of `civ` on `tile`, for its store's chains (`settle::panels` has no lots).
-pub(crate) fn settlement_lots(w: &World, tile: usize) -> Option<&Lots> {
-    w.settlements.values().find(|s| s.tile == tile).map(|s| &s.lots)
-}
-
 #[cfg(test)]
 mod tests {
     use super::stock;
 
     #[test]
     fn a_store_never_prints_negative_zero() {
-        let store = [40.0, 0.0, -0.0, -1e-12, 0.0, 0.0, 0.0];
+        let store = [40.0, 0.0, -0.0, -1e-12, 0.0, 0.0, 0.0, 0.0, 0.0];
         let line = stock(&store);
         assert!(line.contains("salt 0.0") && line.contains("obsidian 0.0"), "{line}");
         assert!(!line.contains("-0"), "{line}");

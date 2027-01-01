@@ -4,11 +4,13 @@
 
 use std::collections::BTreeMap;
 
+use crate::data::Fighter;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
 
-use crate::data::N;
+use crate::data::{BEER, N};
 use crate::stage::{Stage, StageSpec, TileRef};
+use crate::stage_clans;
 use crate::stage_fact::{store_food, Reader};
 pub use crate::stage_fact::{Cmp, Fact};
 use crate::units;
@@ -29,6 +31,17 @@ pub const LIST: &[(&str, &str)] = &[
     ("line-finds-another-store", include_str!("../stage/line-finds-another-store.json")),
     ("army-wins-a-clan", include_str!("../stage/army-wins-a-clan.json")),
     ("nobody-wins-a-shared-home", include_str!("../stage/nobody-wins-a-shared-home.json")),
+    ("herd-grows-to-its-grass", include_str!("../stage/herd-grows-to-its-grass.json")),
+    ("herder-holds-wide-land", include_str!("../stage/herder-holds-wide-land.json")),
+    ("animals-widen-a-line", include_str!("../stage/animals-widen-a-line.json")),
+    ("horsemen-outmarch-walkers", include_str!("../stage/horsemen-outmarch-walkers.json")),
+    ("gift-at-a-settlement", include_str!("../stage/gift-at-a-settlement.json")),
+    ("beer-is-not-eaten", include_str!("../stage/beer-is-not-eaten.json")),
+    ("feast-draws-a-clan", include_str!("../stage/feast-draws-a-clan.json")),
+    ("a-dry-feast-loses-its-clan", include_str!("../stage/a-dry-feast-loses-its-clan.json")),
+    ("rival-land-cuts-a-route", include_str!("../stage/rival-land-cuts-a-route.json")),
+    ("route-walks-round-rival-land", include_str!("../stage/route-walks-round-rival-land.json")),
+    ("trading-makes-no-goods", include_str!("../stage/trading-makes-no-goods.json")),
 ];
 
 /// A stage test. Its stage is `StageSpec`'s fields beside its own; `orders` are given before the
@@ -47,8 +60,9 @@ pub struct StageTest {
 }
 
 /// An order given by civ `civ` (an index into `civs`) before the turn after `turn` turns have
-/// ended. `order` is an `Order` as JSON, with its refs resolved when it is given: `{"mark": c}` and
-/// `{"tile": i}` are tiles, `{"scout": k}` and `{"camp": k}` the ids of civ `k`'s scout and camp.
+/// ended. `order` is an `Order` as JSON (or `{"type":"setFeast","beer":n}`, the civ's feast), with its refs resolved when it is given: `{"mark": c}` and
+/// `{"tile": i}` are tiles, `{"scout": k}`, `{"camp": k}` and `{"horsemen": k}` the ids of civ `k`'s scout, camp and
+/// horsemen.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TestOrder {
     pub turn: u32,
@@ -136,6 +150,8 @@ pub struct Run {
     counts: Vec<u32>,
     /// Each store's food before the turn, for `storeRose`.
     before: BTreeMap<(u32, usize), f64>,
+    /// Each clan's breeding stock before the turn, for `herdRose`.
+    stocks: BTreeMap<u32, f64>,
 }
 
 impl Run {
@@ -165,6 +181,7 @@ impl Run {
             prev: vec![false; n],
             counts: vec![0; n],
             before: BTreeMap::new(),
+            stocks: BTreeMap::new(),
         };
         for (i, h) in test.holds.iter().enumerate() {
             for f in h.facts() {
@@ -211,9 +228,16 @@ impl Run {
             let c = w.civs.get_mut(&id).ok_or("a kept store's civ is gone")?;
             c.actor.store = [0.0; N];
             c.actor.store[1] = st.food;
+            c.actor.store[BEER] = st.beer;
         }
         for o in self.test.orders.iter().filter(|o| o.turn == self.turn) {
             let id = self.civ(o.civ)?;
+            // A civ's feast is no unit's order: any civ's is set, led or not.
+            if o.order["type"] == "setFeast" {
+                let beer = o.order["beer"].as_f64().ok_or("setFeast needs beer")?;
+                w.set_feast(id, beer)?;
+                continue;
+            }
             let order: Order = serde_json::from_value(self.resolve(&o.order, w)?)
                 .map_err(|e| format!("turn {}: order: {e}", self.turn))?;
             if w.player == Some(id) {
@@ -223,6 +247,7 @@ impl Run {
             }
         }
         self.before = store_food(w);
+        self.stocks = stage_clans::stocks(w);
         w.act(Action::EndTurn)?;
         self.turn += 1;
         self.update(w)
@@ -387,7 +412,7 @@ impl Run {
     }
 
     fn reader(&self) -> Reader<'_> {
-        Reader { civs: &self.civs, marks: &self.marks, turn: self.turn, before: &self.before }
+        Reader { civs: &self.civs, marks: &self.marks, turn: self.turn, before: &self.before, stocks: &self.stocks }
     }
 
     fn civ(&self, k: usize) -> Result<u32, String> {
@@ -417,7 +442,8 @@ impl Run {
     }
 
     /// Resolves the refs in an order's JSON: a one-key object `{"mark": c}` or `{"tile": i}` is a
-    /// tile, `{"scout": k}` and `{"camp": k}` the ids of civ `k`'s unit. Other objects are kept.
+    /// tile, `{"scout": k}`, `{"camp": k}` and `{"horsemen": k}` the ids of civ `k`'s unit. Other objects
+    /// are kept.
     fn resolve(&self, v: &Value, w: &World) -> Result<Value, String> {
         Ok(match v {
             Value::Object(m) if m.len() == 1 => {
@@ -435,6 +461,14 @@ impl Run {
                     ("scout", Value::Number(k)) => {
                         let k = k.as_u64().ok_or("scout: not a civ")? as usize;
                         json!(self.scout_of(k, w)?.ok_or(format!("civ {k} has no scout"))?.id)
+                    }
+                    ("horsemen", Value::Number(k)) => {
+                        let k = k.as_u64().ok_or("horsemen: not a civ")? as usize;
+                        let civ = self.civ(k)?;
+                        let rides = |u: &&units::Unit| {
+                            u.civ == civ && u.camp().is_some_and(|c| c.stack[Fighter::Horsemen.index()] > 0.0)
+                        };
+                        json!(w.units.values().find(rides).ok_or(format!("civ {k} has no horsemen"))?.id)
                     }
                     ("camp", Value::Number(k)) => {
                         let k = k.as_u64().ok_or("camp: not a civ")? as usize;

@@ -1,0 +1,16 @@
+small:9 Gold +10: food gift 0 beer 0: 0 clans not its own lean to it, total 0.00; food given 0.0; joined 0
+small:9 Gold +10: food gift 2 beer 0: 0 clans not its own lean to it, total 0.00; food given 0.0; joined 0
+small:9 Gold +10: food gift 0 beer 4: 3 clans not its own lean to it, total 0.68; food given 0.0; joined 1
+small:9 Gold +10: food gift 2 beer 4: 3 clans not its own lean to it, total 1.38; food given 12.0; joined 2
+small:9 Blue +10: food gift 0 beer 0: 1 clans not its own lean to it, total 0.34; food given 0.0; joined 0
+small:9 Blue +10: food gift 2 beer 0: 1 clans not its own lean to it, total 0.88; food given 12.0; joined 1
+small:9 Blue +10: food gift 0 beer 4: 3 clans not its own lean to it, total 1.46; food given 0.0; joined 0
+small:9 Blue +10: food gift 2 beer 4: 3 clans not its own lean to it, total 1.84; food given 16.0; joined 2
+medium:9 Gold +10: food gift 0 beer 0: 0 clans not its own lean to it, total 0.00; food given 0.0; joined 0
+medium:9 Gold +10: food gift 2 beer 0: 0 clans not its own lean to it, total 0.00; food given 10.0; joined 1
+medium:9 Gold +10: food gift 0 beer 4: 0 clans not its own lean to it, total 0.00; food given 0.0; joined 0
+medium:9 Gold +10: food gift 2 beer 4: 0 clans not its own lean to it, total 0.00; food given 10.0; joined 1
+medium:8 Red +10: food gift 0 beer 0: 0 clans not its own lean to it, total 0.00; food given 0.0; joined 0
+medium:8 Red +10: food gift 2 beer 0: 0 clans not its own lean to it, total 0.00; food given 0.0; joined 0
+medium:8 Red +10: food gift 0 beer 4: 0 clans not its own lean to it, total 0.00; food given 0.0; joined 0
+medium:8 Red +10: food gift 2 beer 4: 0 clans not its own lean to it, total 0.00; food given 0.0; joined 0

@@ -9,7 +9,10 @@ use serde::Serialize;
 use crate::civs::{alive, tile_civ};
 use crate::data::{JUDGE, TERRAIN, UNIT};
 use crate::events::{By, EventKind};
+use crate::judge_beer::Beer;
 use crate::judge_fields::Fields;
+use crate::judge_herds::Herds;
+use crate::judge_pack::Pack;
 use crate::judge_ring::Supply;
 pub use crate::judge_scores::*;
 use crate::judge_towns::Towns;
@@ -151,6 +154,10 @@ pub struct Watch {
     supply: Supply,
     /// Fields, farmers and the store's packs (`judge_fields`).
     fields: Fields,
+    /// Herds, the animals and food they give, and the herders' reach (`judge_herds`).
+    herds: Herds,
+    /// Pack animals and horsemen (`judge_pack`).
+    pack: Pack,
     /// Towns and the clans in them (`judge_towns`).
     towns: Towns,
     /// Signposts and settlements (`judge_settle`).
@@ -161,6 +168,8 @@ pub struct Watch {
     goods: crate::judge_goods::Goods,
     /// Who trades with whom (`judge_trade`).
     trade: crate::judge_trade::Trade,
+    /// Beer and the feasts (`judge_beer`).
+    beer: Beer,
 }
 
 impl Watch {
@@ -195,11 +204,14 @@ impl Watch {
             economy: Economy::default(),
             supply: Supply::pick(w),
             fields: Fields::pick(w),
+            herds: Herds::pick(w),
+            pack: Pack::pick(w),
             towns: Towns::pick(w),
             settle: crate::judge_settle::Settle::pick(w),
             settling: crate::judge_settling::Settling::pick(w),
             goods: crate::judge_goods::Goods::pick(w),
             trade: crate::judge_trade::Trade::pick(w),
+            beer: Beer::pick(w),
         }
     }
 
@@ -265,11 +277,14 @@ impl Watch {
 
         self.supply.turn(w);
         self.fields.turn(w);
+        self.herds.turn(w);
+        self.pack.turn(w);
         self.towns.turn(w);
         self.settle.turn(w);
         self.settling.turn(w);
         self.goods.turn(w);
         self.trade.turn(w);
+        self.beer.turn(w);
 
         let now = self.turns();
         let mut festival = BTreeMap::new();
@@ -425,11 +440,14 @@ impl Watch {
             economy: self.economy.scores(),
             supply: self.supply.scores(),
             fields: self.fields.scores(),
+            herds: self.herds.scores(&self.standing),
+            pack: self.pack.scores(),
             towns: self.towns.scores(),
             settle: self.settle.scores(),
             settling: self.settling.scores(),
             goods: self.goods.scores(),
             trade: self.trade.scores(),
+            beer: self.beer.scores(),
             end: self.end_scores(w),
         }
     }

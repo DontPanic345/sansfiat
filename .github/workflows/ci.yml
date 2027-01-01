@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test relay/*.test.mjs
+      - run: node --test relay/*.test.mjs relay/grade/*.test.mjs
       - name: Syntax-check the page's scripts
         run: find engine/www \( -name '*.js' -o -name '*.mjs' \) -not -path 'engine/www/pkg/*' -print0 | xargs -0 -n1 node --check
 

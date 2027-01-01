@@ -46,6 +46,10 @@ pub struct Config {
     /// farms. Old saves load with it on.
     #[serde(default = "yes")]
     pub fields: bool,
+    /// Whether civ clans keep herds (`herds.rs`). Off is the control: no clan takes one up. On when the
+    /// config omits it.
+    #[serde(default = "yes")]
+    pub herds: bool,
     /// Whether a farmer's home may step onto a tile another clan holds, where living feeds it better.
     /// Off is the control: a farmer's home never steps onto a tile another clan holds, so no two clans
     /// share a home. Old saves load with it on.
@@ -70,6 +74,20 @@ pub struct Config {
     /// and left out of `stats::digest` as `exchange` is.
     #[serde(default = "yes", skip_serializing_if = "is_true")]
     pub ai: bool,
+    /// Whether animals carry (`pack.rs`): off is the control, in which the order is refused, an army
+    /// takes none, a clan's herd adds nothing to its walk and nobody rides. Written only when off,
+    /// after `ai`, and left out of `stats::digest` as `exchange` is.
+    #[serde(default = "yes", skip_serializing_if = "is_true")]
+    pub pack: bool,
+    /// Whether clans brew beer and civs give it at feasts (`beer.rs`): off is the control, in which nobody
+    /// brews, `SetFeast` is refused and no feast is held. Written only when off, after `pack`, and left out of
+    /// `stats::digest` as `exchange` is.
+    #[serde(default = "yes", skip_serializing_if = "is_true")]
+    pub beer: bool,
+    /// Whether clans trade between markets (`trading.rs`): off is the control, in which no clan walks a second
+    /// festival. Written only when off, after `beer`, and left out of `stats::digest` as `exchange` is.
+    #[serde(default = "yes", skip_serializing_if = "is_true")]
+    pub trade: bool,
 }
 
 fn is_true(b: &bool) -> bool {
@@ -93,11 +111,15 @@ impl Default for Config {
             fight: true,
             limit: None,
             fields: true,
+            herds: true,
             towns: true,
             signposts: true,
             goods: true,
             exchange: true,
             ai: true,
+            pack: true,
+            beer: true,
+            trade: true,
         }
     }
 }
@@ -171,3 +193,13 @@ pub struct ReachRules {
 }
 
 pub const REACH: ReachRules = ReachRules { guard: 4.0 };
+
+pub struct ThreatRules {
+    /// Turns: a rival army this near the led civ's capital, or nearer, threatens it.
+    pub turns: u32,
+    /// Turns without a threat before the next one is news.
+    pub quiet: u32,
+}
+
+/// Two turns is a raise at the capital, or an army called back from the edge of its ring.
+pub const THREAT: ThreatRules = ThreatRules { turns: 2, quiet: 5 };

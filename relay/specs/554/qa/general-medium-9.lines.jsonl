@@ -1,0 +1,776 @@
+{"turn":294,"line":"note meant: look at the pick did: view surprised: nothing","result":"noted"}
+{"turn":294,"line":"view","result":"ok"}
+{"turn":294,"line":"note meant: win nearby clans early did: raise 1 warrior to march on clan 198, standing on homes wins clans surprised: gift reaches no clan since the nearest foreign market is 8 steps off","result":"noted"}
+{"turn":294,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":294,"line":"view","result":"ok"}
+{"turn":294,"line":"note meant: take clan 198 did: march 596 there surprised: nothing","result":"noted"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":596,\"to\":479}","result":"ok"}
+{"turn":294,"line":"note meant: arrive and hold one turn did: end 4, army walking; no other order possible with 5 food in store (raise costs 5 but keeps store at 0) surprised: nothing","result":"noted"}
+{"turn":298,"line":"end 4","result":"ok"}
+{"turn":298,"line":"note meant: chain clan captures did: 596 to clan 215, raise second small army for clan 235 east of my land surprised: clans switched to herding and levy jumped to 10","result":"noted"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":596,\"to\":367}","result":"ok"}
+{"turn":298,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":298,"line":"note meant: second capture did: 616 to clan 235 at 602 surprised: nothing","result":"noted"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":616,\"to\":602}","result":"ok"}
+{"turn":298,"line":"note meant: let both armies arrive and hold did: end 3, both orders take 2-3 turns, no store-limited order raises Standing before arrival except another raise which I defer to see if armies suffice surprised: nothing","result":"noted"}
+{"turn":301,"line":"end 3","result":"ok"}
+{"turn":301,"line":"note meant: armies are winning clans (6.0 now), raise three more one-man armies did: raise 3, send to 558, 684, 728 clusters; 596 on to 234, 616 on to 235 surprised: each army is cut off a few tiles out, yet still wins clans","result":"noted"}
+{"turn":301,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":301,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":301,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":301,"line":"note meant: claim several clans at once did: send 596 to 441, 626 to 558, 627 to 689, 628 to 644, 616 stays on 235 surprised: nothing","result":"noted"}
+{"turn":301,"line":"{\"type\":\"move\",\"unit\":596,\"to\":441}","result":"ok"}
+{"turn":301,"line":"{\"type\":\"move\",\"unit\":626,\"to\":558}","result":"ok"}
+{"turn":301,"line":"{\"type\":\"move\",\"unit\":627,\"to\":689}","result":"ok"}
+{"turn":301,"line":"{\"type\":\"move\",\"unit\":628,\"to\":644}","result":"ok"}
+{"turn":301,"line":"note meant: wait for arrivals did: end 3; all armies are walking and extra raise would be decided on arrival surprised: nothing","result":"noted"}
+{"turn":304,"line":"end 3","result":"ok"}
+{"turn":304,"line":"note meant: keep winning clans, more armies did: raise 4 one-man armies from the surplus for the -1/-2 cluster surprised: army 596 starved after two clans","result":"noted"}
+{"turn":304,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":304,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":304,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":304,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":304,"line":"note meant: capture east cluster did: 653 to 734, 654 to 780, 655 to 684, 656 to 735 surprised: nothing","result":"noted"}
+{"turn":304,"line":"{\"type\":\"move\",\"unit\":653,\"to\":734}","result":"ok"}
+{"turn":304,"line":"{\"type\":\"move\",\"unit\":654,\"to\":780}","result":"ok"}
+{"turn":304,"line":"{\"type\":\"move\",\"unit\":655,\"to\":684}","result":"ok"}
+{"turn":304,"line":"{\"type\":\"move\",\"unit\":656,\"to\":735}","result":"ok"}
+{"turn":304,"line":"note meant: arrivals did: end 3, armies walking; store too low for more raises after keep surprised: nothing","result":"noted"}
+{"turn":307,"line":"end 3","result":"ok"}
+{"turn":307,"line":"note meant: win 661 with gift, take more homes did: gift 10, raise 3 and send to 781, 779, 826 cluster, 616 on to 735 area surprised: nothing","result":"noted"}
+{"turn":307,"line":"{\"type\":\"setGift\",\"food\":10}","result":"ok"}
+{"turn":307,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":307,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":307,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":307,"line":"note meant: see new ids did: view surprised: nothing","result":"noted"}
+{"turn":307,"line":"view","result":"ok"}
+{"turn":307,"line":"note meant: capture next wave did: 670 to 781, 671 to 779, 672 to 826, send 616 to 685 surprised: nothing","result":"noted"}
+{"turn":307,"line":"{\"type\":\"move\",\"unit\":670,\"to\":781}","result":"ok"}
+{"turn":307,"line":"{\"type\":\"move\",\"unit\":671,\"to\":779}","result":"ok"}
+{"turn":307,"line":"{\"type\":\"move\",\"unit\":672,\"to\":826}","result":"ok"}
+{"turn":307,"line":"{\"type\":\"move\",\"unit\":616,\"to\":685}","result":"ok"}
+{"turn":307,"line":"{\"type\":\"move\",\"unit\":626,\"to\":644}","result":"ok"}
+{"turn":307,"line":"note meant: walk did: end 3; armies en route, no raise affordable above keep surprised: nothing","result":"noted"}
+{"turn":310,"line":"end 3","result":"ok"}
+{"turn":310,"line":"view","result":"ok"}
+{"turn":310,"line":"view","result":"ok"}
+{"turn":310,"line":"note meant: more armies to win clans did: raise 4 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":310,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":310,"line":"view","result":"ok"}
+{"turn":310,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 9 armies surprised: nothing","result":"noted"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":627,\"to\":645}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":628,\"to\":602}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":653,\"to\":827}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":654,\"to\":828}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":656,\"to\":778}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":688,\"to\":375}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":689,\"to\":340}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":690,\"to\":832}","result":"ok"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":691,\"to\":493}","result":"ok"}
+{"turn":310,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":312,"line":"end 2","result":"ok"}
+{"turn":312,"line":"view","result":"ok"}
+{"turn":312,"line":"view","result":"ok"}
+{"turn":312,"line":"note meant: more armies to win clans did: raise 2 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":312,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":312,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":312,"line":"view","result":"ok"}
+{"turn":312,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 10 armies surprised: nothing","result":"noted"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":627,\"to\":684}","result":"ok"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":628,\"to\":728}","result":"ok"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":653,\"to\":874}","result":"ok"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":654,\"to\":919}","result":"ok"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":656,\"to\":824}","result":"ok"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":670,\"to\":922}","result":"ok"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":671,\"to\":1004}","result":"ok"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":672,\"to\":1050}","result":"ok"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":702,\"to\":267}","result":"ok"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":703,\"to\":924}","result":"ok"}
+{"turn":312,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":314,"line":"end 2","result":"ok"}
+{"turn":314,"line":"view","result":"ok"}
+{"turn":314,"line":"view","result":"ok"}
+{"turn":314,"line":"note meant: more armies to win clans did: raise 1 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":314,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":314,"line":"view","result":"ok"}
+{"turn":314,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 4 armies surprised: nothing","result":"noted"}
+{"turn":314,"line":"{\"type\":\"move\",\"unit\":653,\"to\":780}","result":"ok"}
+{"turn":314,"line":"{\"type\":\"move\",\"unit\":654,\"to\":1008}","result":"ok"}
+{"turn":314,"line":"{\"type\":\"move\",\"unit\":656,\"to\":821}","result":"ok"}
+{"turn":314,"line":"{\"type\":\"move\",\"unit\":718,\"to\":272}","result":"ok"}
+{"turn":314,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":316,"line":"end 2","result":"ok"}
+{"turn":316,"line":"view","result":"ok"}
+{"turn":316,"line":"view","result":"ok"}
+{"turn":316,"line":"note meant: more armies to win clans did: raise 5 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":316,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":316,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":316,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":316,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":316,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":316,"line":"view","result":"ok"}
+{"turn":316,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 9 armies surprised: nothing","result":"noted"}
+{"turn":316,"line":"{\"type\":\"move\",\"unit\":653,\"to\":1004}","result":"ok"}
+{"turn":316,"line":"{\"type\":\"move\",\"unit\":688,\"to\":211}","result":"ok"}
+{"turn":316,"line":"{\"type\":\"move\",\"unit\":689,\"to\":344}","result":"ok"}
+{"turn":316,"line":"{\"type\":\"move\",\"unit\":702,\"to\":205}","result":"ok"}
+{"turn":316,"line":"{\"type\":\"move\",\"unit\":726,\"to\":832}","result":"ok"}
+{"turn":316,"line":"{\"type\":\"move\",\"unit\":727,\"to\":493}","result":"ok"}
+{"turn":316,"line":"{\"type\":\"move\",\"unit\":728,\"to\":267}","result":"ok"}
+{"turn":316,"line":"{\"type\":\"move\",\"unit\":729,\"to\":922}","result":"ok"}
+{"turn":316,"line":"{\"type\":\"move\",\"unit\":730,\"to\":927}","result":"ok"}
+{"turn":316,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":318,"line":"end 2","result":"ok"}
+{"turn":318,"line":"view","result":"ok"}
+{"turn":318,"line":"view","result":"ok"}
+{"turn":318,"line":"view","result":"ok"}
+{"turn":318,"line":"note meant: more armies to win clans did: raise 4 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":318,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":318,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":318,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":318,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":318,"line":"view","result":"ok"}
+{"turn":318,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 5 armies surprised: nothing","result":"noted"}
+{"turn":318,"line":"{\"type\":\"move\",\"unit\":702,\"to\":177}","result":"ok"}
+{"turn":318,"line":"{\"type\":\"move\",\"unit\":743,\"to\":968}","result":"ok"}
+{"turn":318,"line":"{\"type\":\"move\",\"unit\":744,\"to\":456}","result":"ok"}
+{"turn":318,"line":"{\"type\":\"move\",\"unit\":745,\"to\":1014}","result":"ok"}
+{"turn":318,"line":"{\"type\":\"move\",\"unit\":746,\"to\":1008}","result":"ok"}
+{"turn":318,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":320,"line":"end 2","result":"ok"}
+{"turn":320,"line":"view","result":"ok"}
+{"turn":320,"line":"view","result":"ok"}
+{"turn":320,"line":"note checkpoint: standing 22%+ rank 1 raising: one-man armies standing on unaligned homes join them; levy refills store blocking: armies starve when cut off from capital next: more waves further out, watch capital","result":"noted"}
+{"turn":320,"line":"view","result":"ok"}
+{"turn":320,"line":"view","result":"ok"}
+{"turn":320,"line":"view","result":"ok"}
+{"turn":320,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":320,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":320,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":320,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":320,"line":"view","result":"ok"}
+{"turn":320,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 5 armies surprised: nothing","result":"noted"}
+{"turn":320,"line":"{\"type\":\"move\",\"unit\":718,\"to\":177}","result":"ok"}
+{"turn":320,"line":"{\"type\":\"move\",\"unit\":728,\"to\":113}","result":"ok"}
+{"turn":320,"line":"{\"type\":\"move\",\"unit\":756,\"to\":344}","result":"ok"}
+{"turn":320,"line":"{\"type\":\"move\",\"unit\":757,\"to\":1004}","result":"ok"}
+{"turn":320,"line":"{\"type\":\"move\",\"unit\":758,\"to\":1051}","result":"ok"}
+{"turn":320,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":322,"line":"end 2","result":"ok"}
+{"turn":322,"line":"view","result":"ok"}
+{"turn":322,"line":"view","result":"ok"}
+{"turn":322,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":322,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":322,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":322,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":322,"line":"view","result":"ok"}
+{"turn":322,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 3 armies surprised: nothing","result":"noted"}
+{"turn":322,"line":"{\"type\":\"move\",\"unit\":774,\"to\":832}","result":"ok"}
+{"turn":322,"line":"{\"type\":\"move\",\"unit\":775,\"to\":493}","result":"ok"}
+{"turn":322,"line":"{\"type\":\"move\",\"unit\":776,\"to\":876}","result":"ok"}
+{"turn":322,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":324,"line":"end 2","result":"ok"}
+{"turn":324,"line":"view","result":"ok"}
+{"turn":324,"line":"view","result":"ok"}
+{"turn":324,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":324,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":324,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":324,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":324,"line":"view","result":"ok"}
+{"turn":324,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 3 armies surprised: nothing","result":"noted"}
+{"turn":324,"line":"{\"type\":\"move\",\"unit\":786,\"to\":927}","result":"ok"}
+{"turn":324,"line":"{\"type\":\"move\",\"unit\":787,\"to\":968}","result":"ok"}
+{"turn":324,"line":"{\"type\":\"move\",\"unit\":788,\"to\":966}","result":"ok"}
+{"turn":324,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":326,"line":"end 2","result":"ok"}
+{"turn":326,"line":"view","result":"ok"}
+{"turn":326,"line":"view","result":"ok"}
+{"turn":326,"line":"note meant: more armies to win clans did: raise 4 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":326,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":326,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":326,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":326,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":326,"line":"view","result":"ok"}
+{"turn":326,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 4 armies surprised: nothing","result":"noted"}
+{"turn":326,"line":"{\"type\":\"move\",\"unit\":800,\"to\":877}","result":"ok"}
+{"turn":326,"line":"{\"type\":\"move\",\"unit\":801,\"to\":879}","result":"ok"}
+{"turn":326,"line":"{\"type\":\"move\",\"unit\":802,\"to\":602}","result":"ok"}
+{"turn":326,"line":"{\"type\":\"move\",\"unit\":803,\"to\":344}","result":"ok"}
+{"turn":326,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":328,"line":"end 2","result":"ok"}
+{"turn":328,"line":"view","result":"ok"}
+{"turn":328,"line":"view","result":"ok"}
+{"turn":328,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":328,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":328,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":328,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":328,"line":"view","result":"ok"}
+{"turn":328,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 3 armies surprised: nothing","result":"noted"}
+{"turn":328,"line":"{\"type\":\"move\",\"unit\":816,\"to\":786}","result":"ok"}
+{"turn":328,"line":"{\"type\":\"move\",\"unit\":817,\"to\":493}","result":"ok"}
+{"turn":328,"line":"{\"type\":\"move\",\"unit\":818,\"to\":923}","result":"ok"}
+{"turn":328,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":330,"line":"end 2","result":"ok"}
+{"turn":330,"line":"view","result":"ok"}
+{"turn":330,"line":"view","result":"ok"}
+{"turn":330,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":330,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":330,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":330,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":330,"line":"view","result":"ok"}
+{"turn":330,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 5 armies surprised: nothing","result":"noted"}
+{"turn":330,"line":"{\"type\":\"move\",\"unit\":802,\"to\":729}","result":"ok"}
+{"turn":330,"line":"{\"type\":\"move\",\"unit\":803,\"to\":113}","result":"ok"}
+{"turn":330,"line":"{\"type\":\"move\",\"unit\":823,\"to\":924}","result":"ok"}
+{"turn":330,"line":"{\"type\":\"move\",\"unit\":824,\"to\":921}","result":"ok"}
+{"turn":330,"line":"{\"type\":\"move\",\"unit\":825,\"to\":344}","result":"ok"}
+{"turn":330,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":332,"line":"end 2","result":"ok"}
+{"turn":332,"line":"view","result":"ok"}
+{"turn":332,"line":"view","result":"ok"}
+{"turn":332,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":332,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":332,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":332,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":332,"line":"view","result":"ok"}
+{"turn":332,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 3 armies surprised: nothing","result":"noted"}
+{"turn":332,"line":"{\"type\":\"move\",\"unit\":837,\"to\":301}","result":"ok"}
+{"turn":332,"line":"{\"type\":\"move\",\"unit\":838,\"to\":493}","result":"ok"}
+{"turn":332,"line":"{\"type\":\"move\",\"unit\":839,\"to\":971}","result":"ok"}
+{"turn":332,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":334,"line":"end 2","result":"ok"}
+{"turn":334,"line":"view","result":"ok"}
+{"turn":334,"line":"view","result":"ok"}
+{"turn":334,"line":"note meant: more armies to win clans did: raise 4 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":334,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":334,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":334,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":334,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":334,"line":"view","result":"ok"}
+{"turn":334,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 6 armies surprised: nothing","result":"noted"}
+{"turn":334,"line":"{\"type\":\"move\",\"unit\":802,\"to\":1004}","result":"ok"}
+{"turn":334,"line":"{\"type\":\"move\",\"unit\":803,\"to\":84}","result":"ok"}
+{"turn":334,"line":"{\"type\":\"move\",\"unit\":850,\"to\":786}","result":"ok"}
+{"turn":334,"line":"{\"type\":\"move\",\"unit\":851,\"to\":923}","result":"ok"}
+{"turn":334,"line":"{\"type\":\"move\",\"unit\":852,\"to\":1007}","result":"ok"}
+{"turn":334,"line":"{\"type\":\"move\",\"unit\":853,\"to\":1008}","result":"ok"}
+{"turn":334,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":336,"line":"end 2","result":"ok"}
+{"turn":336,"line":"view","result":"ok"}
+{"turn":336,"line":"view","result":"ok"}
+{"turn":336,"line":"note meant: more armies to win clans did: raise 2 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":336,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":336,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":336,"line":"view","result":"ok"}
+{"turn":336,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 4 armies surprised: nothing","result":"noted"}
+{"turn":336,"line":"{\"type\":\"move\",\"unit\":803,\"to\":33}","result":"ok"}
+{"turn":336,"line":"{\"type\":\"move\",\"unit\":837,\"to\":88}","result":"ok"}
+{"turn":336,"line":"{\"type\":\"move\",\"unit\":863,\"to\":924}","result":"ok"}
+{"turn":336,"line":"{\"type\":\"move\",\"unit\":864,\"to\":344}","result":"ok"}
+{"turn":336,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":338,"line":"end 2","result":"ok"}
+{"turn":338,"line":"view","result":"ok"}
+{"turn":338,"line":"view","result":"ok"}
+{"turn":338,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":338,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":338,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":338,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":338,"line":"view","result":"ok"}
+{"turn":338,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 4 armies surprised: nothing","result":"noted"}
+{"turn":338,"line":"{\"type\":\"move\",\"unit\":803,\"to\":55}","result":"ok"}
+{"turn":338,"line":"{\"type\":\"move\",\"unit\":879,\"to\":832}","result":"ok"}
+{"turn":338,"line":"{\"type\":\"move\",\"unit\":880,\"to\":493}","result":"ok"}
+{"turn":338,"line":"{\"type\":\"move\",\"unit\":881,\"to\":876}","result":"ok"}
+{"turn":338,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":340,"line":"end 2","result":"ok"}
+{"turn":340,"line":"view","result":"ok"}
+{"turn":340,"line":"view","result":"ok"}
+{"turn":340,"line":"note meant: more armies to win clans did: raise 4 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":340,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":340,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":340,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":340,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":340,"line":"view","result":"ok"}
+{"turn":340,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 4 armies surprised: nothing","result":"noted"}
+{"turn":340,"line":"{\"type\":\"move\",\"unit\":886,\"to\":879}","result":"ok"}
+{"turn":340,"line":"{\"type\":\"move\",\"unit\":887,\"to\":923}","result":"ok"}
+{"turn":340,"line":"{\"type\":\"move\",\"unit\":888,\"to\":965}","result":"ok"}
+{"turn":340,"line":"{\"type\":\"move\",\"unit\":889,\"to\":971}","result":"ok"}
+{"turn":340,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":342,"line":"end 2","result":"ok"}
+{"turn":342,"line":"view","result":"ok"}
+{"turn":342,"line":"view","result":"ok"}
+{"turn":342,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":342,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":342,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":342,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":342,"line":"view","result":"ok"}
+{"turn":342,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 3 armies surprised: nothing","result":"noted"}
+{"turn":342,"line":"{\"type\":\"move\",\"unit\":901,\"to\":344}","result":"ok"}
+{"turn":342,"line":"{\"type\":\"move\",\"unit\":902,\"to\":925}","result":"ok"}
+{"turn":342,"line":"{\"type\":\"move\",\"unit\":903,\"to\":1007}","result":"ok"}
+{"turn":342,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":344,"line":"end 2","result":"ok"}
+{"turn":344,"line":"view","result":"ok"}
+{"turn":344,"line":"view","result":"ok"}
+{"turn":344,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":344,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":344,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":344,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":344,"line":"view","result":"ok"}
+{"turn":344,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 3 armies surprised: nothing","result":"noted"}
+{"turn":344,"line":"{\"type\":\"move\",\"unit\":914,\"to\":832}","result":"ok"}
+{"turn":344,"line":"{\"type\":\"move\",\"unit\":915,\"to\":876}","result":"ok"}
+{"turn":344,"line":"{\"type\":\"move\",\"unit\":916,\"to\":493}","result":"ok"}
+{"turn":344,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":346,"line":"end 2","result":"ok"}
+{"turn":346,"line":"view","result":"ok"}
+{"turn":346,"line":"view","result":"ok"}
+{"turn":346,"line":"note checkpoint: standing raising: waves of armies on homes blocking: hunger on far armies next: continue, check rivals and capital","result":"noted"}
+{"turn":346,"line":"view","result":"ok"}
+{"turn":346,"line":"view","result":"ok"}
+{"turn":346,"line":"note meant: see how to speed gains did: check what gift does surprised: none","result":"noted"}
+{"turn":346,"line":"why 592","result":"ok"}
+{"turn":346,"line":"view","result":"ok"}
+{"turn":346,"line":"view","result":"ok"}
+{"turn":346,"line":"note meant: more armies to win clans did: raise 5 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":346,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":346,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":346,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":346,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":346,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":346,"line":"view","result":"ok"}
+{"turn":346,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 5 armies surprised: nothing","result":"noted"}
+{"turn":346,"line":"{\"type\":\"move\",\"unit\":923,\"to\":301}","result":"ok"}
+{"turn":346,"line":"{\"type\":\"move\",\"unit\":924,\"to\":965}","result":"ok"}
+{"turn":346,"line":"{\"type\":\"move\",\"unit\":925,\"to\":1012}","result":"ok"}
+{"turn":346,"line":"{\"type\":\"move\",\"unit\":926,\"to\":1004}","result":"ok"}
+{"turn":346,"line":"{\"type\":\"move\",\"unit\":927,\"to\":1010}","result":"ok"}
+{"turn":346,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":348,"line":"end 2","result":"ok"}
+{"turn":348,"line":"view","result":"ok"}
+{"turn":348,"line":"view","result":"ok"}
+{"turn":348,"line":"note meant: more armies to win clans did: raise 4 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":348,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":348,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":348,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":348,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":348,"line":"view","result":"ok"}
+{"turn":348,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 4 armies surprised: nothing","result":"noted"}
+{"turn":348,"line":"{\"type\":\"move\",\"unit\":941,\"to\":878}","result":"ok"}
+{"turn":348,"line":"{\"type\":\"move\",\"unit\":942,\"to\":877}","result":"ok"}
+{"turn":348,"line":"{\"type\":\"move\",\"unit\":943,\"to\":344}","result":"ok"}
+{"turn":348,"line":"{\"type\":\"move\",\"unit\":944,\"to\":1051}","result":"ok"}
+{"turn":348,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":350,"line":"end 2","result":"ok"}
+{"turn":350,"line":"view","result":"ok"}
+{"turn":350,"line":"view","result":"ok"}
+{"turn":350,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":350,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":350,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":350,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":350,"line":"view","result":"ok"}
+{"turn":350,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 4 armies surprised: nothing","result":"noted"}
+{"turn":350,"line":"{\"type\":\"move\",\"unit\":923,\"to\":88}","result":"ok"}
+{"turn":350,"line":"{\"type\":\"move\",\"unit\":955,\"to\":832}","result":"ok"}
+{"turn":350,"line":"{\"type\":\"move\",\"unit\":956,\"to\":493}","result":"ok"}
+{"turn":350,"line":"{\"type\":\"move\",\"unit\":957,\"to\":879}","result":"ok"}
+{"turn":350,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":352,"line":"end 2","result":"ok"}
+{"turn":352,"line":"view","result":"ok"}
+{"turn":352,"line":"view","result":"ok"}
+{"turn":352,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":352,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":352,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":352,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":352,"line":"view","result":"ok"}
+{"turn":352,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 3 armies surprised: nothing","result":"noted"}
+{"turn":352,"line":"{\"type\":\"move\",\"unit\":968,\"to\":965}","result":"ok"}
+{"turn":352,"line":"{\"type\":\"move\",\"unit\":969,\"to\":1011}","result":"ok"}
+{"turn":352,"line":"{\"type\":\"move\",\"unit\":970,\"to\":971}","result":"ok"}
+{"turn":352,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":354,"line":"end 2","result":"ok"}
+{"turn":354,"line":"view","result":"ok"}
+{"turn":354,"line":"view","result":"ok"}
+{"turn":354,"line":"note meant: more armies to win clans did: raise 4 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":354,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":354,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":354,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":354,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":354,"line":"view","result":"ok"}
+{"turn":354,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 4 armies surprised: nothing","result":"noted"}
+{"turn":354,"line":"{\"type\":\"move\",\"unit\":974,\"to\":877}","result":"ok"}
+{"turn":354,"line":"{\"type\":\"move\",\"unit\":975,\"to\":967}","result":"ok"}
+{"turn":354,"line":"{\"type\":\"move\",\"unit\":976,\"to\":344}","result":"ok"}
+{"turn":354,"line":"{\"type\":\"move\",\"unit\":977,\"to\":1004}","result":"ok"}
+{"turn":354,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":356,"line":"end 2","result":"ok"}
+{"turn":356,"line":"view","result":"ok"}
+{"turn":356,"line":"view","result":"ok"}
+{"turn":356,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":356,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":356,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":356,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":356,"line":"view","result":"ok"}
+{"turn":356,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 3 armies surprised: nothing","result":"noted"}
+{"turn":356,"line":"{\"type\":\"move\",\"unit\":988,\"to\":832}","result":"ok"}
+{"turn":356,"line":"{\"type\":\"move\",\"unit\":989,\"to\":493}","result":"ok"}
+{"turn":356,"line":"{\"type\":\"move\",\"unit\":990,\"to\":879}","result":"ok"}
+{"turn":356,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":358,"line":"end 2","result":"ok"}
+{"turn":358,"line":"view","result":"ok"}
+{"turn":358,"line":"view","result":"ok"}
+{"turn":358,"line":"note meant: more armies to win clans did: raise 4 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":358,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":358,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":358,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":358,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":358,"line":"view","result":"ok"}
+{"turn":358,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 4 armies surprised: nothing","result":"noted"}
+{"turn":358,"line":"{\"type\":\"move\",\"unit\":1000,\"to\":242}","result":"ok"}
+{"turn":358,"line":"{\"type\":\"move\",\"unit\":1001,\"to\":965}","result":"ok"}
+{"turn":358,"line":"{\"type\":\"move\",\"unit\":1002,\"to\":927}","result":"ok"}
+{"turn":358,"line":"{\"type\":\"move\",\"unit\":1003,\"to\":1012}","result":"ok"}
+{"turn":358,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":360,"line":"end 2","result":"ok"}
+{"turn":360,"line":"view","result":"ok"}
+{"turn":360,"line":"view","result":"ok"}
+{"turn":360,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":360,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":360,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":360,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":360,"line":"view","result":"ok"}
+{"turn":360,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 3 armies surprised: nothing","result":"noted"}
+{"turn":360,"line":"{\"type\":\"move\",\"unit\":1009,\"to\":877}","result":"ok"}
+{"turn":360,"line":"{\"type\":\"move\",\"unit\":1010,\"to\":344}","result":"ok"}
+{"turn":360,"line":"{\"type\":\"move\",\"unit\":1011,\"to\":1013}","result":"ok"}
+{"turn":360,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":362,"line":"end 2","result":"ok"}
+{"turn":362,"line":"view","result":"ok"}
+{"turn":362,"line":"view","result":"ok"}
+{"turn":362,"line":"note meant: more armies to win clans did: raise 4 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":362,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":362,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":362,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":362,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":362,"line":"view","result":"ok"}
+{"turn":362,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 4 armies surprised: nothing","result":"noted"}
+{"turn":362,"line":"{\"type\":\"move\",\"unit\":1018,\"to\":832}","result":"ok"}
+{"turn":362,"line":"{\"type\":\"move\",\"unit\":1019,\"to\":493}","result":"ok"}
+{"turn":362,"line":"{\"type\":\"move\",\"unit\":1020,\"to\":879}","result":"ok"}
+{"turn":362,"line":"{\"type\":\"move\",\"unit\":1021,\"to\":1008}","result":"ok"}
+{"turn":362,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":364,"line":"end 2","result":"ok"}
+{"turn":364,"line":"view","result":"ok"}
+{"turn":364,"line":"view","result":"ok"}
+{"turn":364,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":364,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":364,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":364,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":364,"line":"view","result":"ok"}
+{"turn":364,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 3 armies surprised: nothing","result":"noted"}
+{"turn":364,"line":"{\"type\":\"move\",\"unit\":1026,\"to\":965}","result":"ok"}
+{"turn":364,"line":"{\"type\":\"move\",\"unit\":1027,\"to\":927}","result":"ok"}
+{"turn":364,"line":"{\"type\":\"move\",\"unit\":1028,\"to\":210}","result":"ok"}
+{"turn":364,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":366,"line":"end 2","result":"ok"}
+{"turn":366,"line":"view","result":"ok"}
+{"turn":366,"line":"view","result":"ok"}
+{"turn":366,"line":"note meant: more armies to win clans did: raise 4 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":366,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":366,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":366,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":366,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":366,"line":"view","result":"ok"}
+{"turn":366,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 4 armies surprised: nothing","result":"noted"}
+{"turn":366,"line":"{\"type\":\"move\",\"unit\":1036,\"to\":877}","result":"ok"}
+{"turn":366,"line":"{\"type\":\"move\",\"unit\":1037,\"to\":344}","result":"ok"}
+{"turn":366,"line":"{\"type\":\"move\",\"unit\":1038,\"to\":1004}","result":"ok"}
+{"turn":366,"line":"{\"type\":\"move\",\"unit\":1039,\"to\":1013}","result":"ok"}
+{"turn":366,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":368,"line":"end 2","result":"ok"}
+{"turn":368,"line":"view","result":"ok"}
+{"turn":368,"line":"view","result":"ok"}
+{"turn":368,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":368,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":368,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":368,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":368,"line":"view","result":"ok"}
+{"turn":368,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 3 armies surprised: nothing","result":"noted"}
+{"turn":368,"line":"{\"type\":\"move\",\"unit\":1053,\"to\":832}","result":"ok"}
+{"turn":368,"line":"{\"type\":\"move\",\"unit\":1054,\"to\":493}","result":"ok"}
+{"turn":368,"line":"{\"type\":\"move\",\"unit\":1055,\"to\":879}","result":"ok"}
+{"turn":368,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":370,"line":"end 2","result":"ok"}
+{"turn":370,"line":"view","result":"ok"}
+{"turn":370,"line":"view","result":"ok"}
+{"turn":370,"line":"note checkpoint: standing as printed raising: army waves winning homes blocking: army hunger and distance, levy is store source next: continue; watch capital","result":"noted"}
+{"turn":370,"line":"view","result":"ok"}
+{"turn":370,"line":"note meant: find why far armies starve did: try pack animals on new army surprised: plateau at 26 percent","result":"noted"}
+{"turn":370,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":370,"line":"view","result":"ok"}
+{"turn":370,"line":"view","result":"ok"}
+{"turn":370,"line":"note meant: see if pack animals extend reach did: pack on for 1061 then move to 832 surprised: nothing","result":"noted"}
+{"turn":370,"line":"{\"type\":\"pack\",\"unit\":1061,\"on\":true}","result":"ok"}
+{"turn":370,"line":"why 1061","result":"ok"}
+{"turn":370,"line":"view","result":"ok"}
+{"turn":370,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":370,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":370,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":370,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":370,"line":"view","result":"ok"}
+{"turn":370,"line":"note meant: pack animals so armies reach further did: pack on for new armies surprised: nothing","result":"noted"}
+{"turn":370,"line":"{\"type\":\"pack\",\"unit\":1061,\"on\":true}","result":"ok"}
+{"turn":370,"line":"{\"type\":\"pack\",\"unit\":1062,\"on\":true}","result":"ok"}
+{"turn":370,"line":"{\"type\":\"pack\",\"unit\":1063,\"on\":true}","result":"ok"}
+{"turn":370,"line":"{\"type\":\"pack\",\"unit\":1064,\"on\":true}","result":"ok"}
+{"turn":370,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 4 armies surprised: nothing","result":"noted"}
+{"turn":370,"line":"{\"type\":\"move\",\"unit\":1061,\"to\":211}","result":"ok"}
+{"turn":370,"line":"{\"type\":\"move\",\"unit\":1062,\"to\":965}","result":"ok"}
+{"turn":370,"line":"{\"type\":\"move\",\"unit\":1063,\"to\":927}","result":"ok"}
+{"turn":370,"line":"{\"type\":\"move\",\"unit\":1064,\"to\":1008}","result":"ok"}
+{"turn":370,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":372,"line":"end 2","result":"ok"}
+{"turn":372,"line":"view","result":"ok"}
+{"turn":372,"line":"view","result":"ok"}
+{"turn":372,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":372,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":372,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":372,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":372,"line":"view","result":"ok"}
+{"turn":372,"line":"note meant: pack animals so armies reach further did: pack on for new armies surprised: nothing","result":"noted"}
+{"turn":372,"line":"{\"type\":\"pack\",\"unit\":1071,\"on\":true}","result":"ok"}
+{"turn":372,"line":"{\"type\":\"pack\",\"unit\":1072,\"on\":true}","result":"ok"}
+{"turn":372,"line":"{\"type\":\"pack\",\"unit\":1073,\"on\":true}","result":"ok"}
+{"turn":372,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 3 armies surprised: nothing","result":"noted"}
+{"turn":372,"line":"{\"type\":\"move\",\"unit\":1071,\"to\":877}","result":"ok"}
+{"turn":372,"line":"{\"type\":\"move\",\"unit\":1072,\"to\":344}","result":"ok"}
+{"turn":372,"line":"{\"type\":\"move\",\"unit\":1073,\"to\":1012}","result":"ok"}
+{"turn":372,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":374,"line":"end 2","result":"ok"}
+{"turn":374,"line":"view","result":"ok"}
+{"turn":374,"line":"view","result":"ok"}
+{"turn":374,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":374,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":374,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":374,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":374,"line":"view","result":"ok"}
+{"turn":374,"line":"note meant: pack animals so armies reach further did: pack on for new armies surprised: nothing","result":"noted"}
+{"turn":374,"line":"{\"type\":\"pack\",\"unit\":1081,\"on\":true}","result":"ok"}
+{"turn":374,"line":"{\"type\":\"pack\",\"unit\":1082,\"on\":true}","result":"ok"}
+{"turn":374,"line":"{\"type\":\"pack\",\"unit\":1083,\"on\":true}","result":"ok"}
+{"turn":374,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 3 armies surprised: nothing","result":"noted"}
+{"turn":374,"line":"{\"type\":\"move\",\"unit\":1081,\"to\":832}","result":"ok"}
+{"turn":374,"line":"{\"type\":\"move\",\"unit\":1082,\"to\":493}","result":"ok"}
+{"turn":374,"line":"{\"type\":\"move\",\"unit\":1083,\"to\":879}","result":"ok"}
+{"turn":374,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":376,"line":"end 2","result":"ok"}
+{"turn":376,"line":"view","result":"ok"}
+{"turn":376,"line":"view","result":"ok"}
+{"turn":376,"line":"note meant: more armies to win clans did: raise 3 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":376,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":376,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":376,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":376,"line":"view","result":"ok"}
+{"turn":376,"line":"note meant: pack animals so armies reach further did: pack on for new armies surprised: nothing","result":"noted"}
+{"turn":376,"line":"{\"type\":\"pack\",\"unit\":1094,\"on\":true}","result":"ok"}
+{"turn":376,"line":"{\"type\":\"pack\",\"unit\":1095,\"on\":true}","result":"ok"}
+{"turn":376,"line":"{\"type\":\"pack\",\"unit\":1096,\"on\":true}","result":"ok"}
+{"turn":376,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 3 armies surprised: nothing","result":"noted"}
+{"turn":376,"line":"{\"type\":\"move\",\"unit\":1094,\"to\":927}","result":"ok"}
+{"turn":376,"line":"{\"type\":\"move\",\"unit\":1095,\"to\":965}","result":"ok"}
+{"turn":376,"line":"{\"type\":\"move\",\"unit\":1096,\"to\":1008}","result":"ok"}
+{"turn":376,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":378,"line":"end 2","result":"ok"}
+{"turn":378,"line":"view","result":"ok"}
+{"turn":378,"line":"view","result":"ok"}
+{"turn":378,"line":"note meant: more armies to win clans did: raise 5 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":378,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":378,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":378,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":378,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":378,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":378,"line":"view","result":"ok"}
+{"turn":378,"line":"note meant: pack animals so armies reach further did: pack on for new armies surprised: nothing","result":"noted"}
+{"turn":378,"line":"{\"type\":\"pack\",\"unit\":1103,\"on\":true}","result":"ok"}
+{"turn":378,"line":"{\"type\":\"pack\",\"unit\":1104,\"on\":true}","result":"ok"}
+{"turn":378,"line":"{\"type\":\"pack\",\"unit\":1105,\"on\":true}","result":"ok"}
+{"turn":378,"line":"{\"type\":\"pack\",\"unit\":1106,\"on\":true}","result":"ok"}
+{"turn":378,"line":"{\"type\":\"pack\",\"unit\":1107,\"on\":true}","result":"ok"}
+{"turn":378,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 5 armies surprised: nothing","result":"noted"}
+{"turn":378,"line":"{\"type\":\"move\",\"unit\":1103,\"to\":877}","result":"ok"}
+{"turn":378,"line":"{\"type\":\"move\",\"unit\":1104,\"to\":344}","result":"ok"}
+{"turn":378,"line":"{\"type\":\"move\",\"unit\":1105,\"to\":1012}","result":"ok"}
+{"turn":378,"line":"{\"type\":\"move\",\"unit\":1106,\"to\":971}","result":"ok"}
+{"turn":378,"line":"{\"type\":\"move\",\"unit\":1107,\"to\":1004}","result":"ok"}
+{"turn":378,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":380,"line":"end 2","result":"ok"}
+{"turn":380,"line":"view","result":"ok"}
+{"turn":380,"line":"view","result":"ok"}
+{"turn":380,"line":"note meant: more armies to win clans did: raise 5 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":380,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":380,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":380,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":380,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":380,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":380,"line":"view","result":"ok"}
+{"turn":380,"line":"note meant: pack animals so armies reach further did: pack on for new armies surprised: nothing","result":"noted"}
+{"turn":380,"line":"{\"type\":\"pack\",\"unit\":1122,\"on\":true}","result":"ok"}
+{"turn":380,"line":"{\"type\":\"pack\",\"unit\":1123,\"on\":true}","result":"ok"}
+{"turn":380,"line":"{\"type\":\"pack\",\"unit\":1124,\"on\":true}","result":"ok"}
+{"turn":380,"line":"{\"type\":\"pack\",\"unit\":1125,\"on\":true}","result":"ok"}
+{"turn":380,"line":"{\"type\":\"pack\",\"unit\":1126,\"on\":true}","result":"ok"}
+{"turn":380,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 5 armies surprised: nothing","result":"noted"}
+{"turn":380,"line":"{\"type\":\"move\",\"unit\":1122,\"to\":832}","result":"ok"}
+{"turn":380,"line":"{\"type\":\"move\",\"unit\":1123,\"to\":493}","result":"ok"}
+{"turn":380,"line":"{\"type\":\"move\",\"unit\":1124,\"to\":879}","result":"ok"}
+{"turn":380,"line":"{\"type\":\"move\",\"unit\":1125,\"to\":1010}","result":"ok"}
+{"turn":380,"line":"{\"type\":\"move\",\"unit\":1126,\"to\":456}","result":"ok"}
+{"turn":380,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":382,"line":"end 2","result":"ok"}
+{"turn":382,"line":"view","result":"ok"}
+{"turn":382,"line":"view","result":"ok"}
+{"turn":382,"line":"note meant: more armies to win clans did: raise 5 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":382,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":382,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":382,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":382,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":382,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":382,"line":"view","result":"ok"}
+{"turn":382,"line":"note meant: pack animals so armies reach further did: pack on for new armies surprised: nothing","result":"noted"}
+{"turn":382,"line":"{\"type\":\"pack\",\"unit\":1129,\"on\":true}","result":"ok"}
+{"turn":382,"line":"{\"type\":\"pack\",\"unit\":1130,\"on\":true}","result":"ok"}
+{"turn":382,"line":"{\"type\":\"pack\",\"unit\":1131,\"on\":true}","result":"ok"}
+{"turn":382,"line":"{\"type\":\"pack\",\"unit\":1132,\"on\":true}","result":"ok"}
+{"turn":382,"line":"{\"type\":\"pack\",\"unit\":1133,\"on\":true}","result":"ok"}
+{"turn":382,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 5 armies surprised: nothing","result":"noted"}
+{"turn":382,"line":"{\"type\":\"move\",\"unit\":1129,\"to\":965}","result":"ok"}
+{"turn":382,"line":"{\"type\":\"move\",\"unit\":1130,\"to\":1008}","result":"ok"}
+{"turn":382,"line":"{\"type\":\"move\",\"unit\":1131,\"to\":244}","result":"ok"}
+{"turn":382,"line":"{\"type\":\"move\",\"unit\":1132,\"to\":205}","result":"ok"}
+{"turn":382,"line":"{\"type\":\"move\",\"unit\":1133,\"to\":382}","result":"ok"}
+{"turn":382,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":384,"line":"end 2","result":"ok"}
+{"turn":384,"line":"view","result":"ok"}
+{"turn":384,"line":"view","result":"ok"}
+{"turn":384,"line":"note meant: more armies to win clans did: raise 5 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":384,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":384,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":384,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":384,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":384,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":384,"line":"view","result":"ok"}
+{"turn":384,"line":"note meant: pack animals so armies reach further did: pack on for new armies surprised: nothing","result":"noted"}
+{"turn":384,"line":"{\"type\":\"pack\",\"unit\":1145,\"on\":true}","result":"ok"}
+{"turn":384,"line":"{\"type\":\"pack\",\"unit\":1146,\"on\":true}","result":"ok"}
+{"turn":384,"line":"{\"type\":\"pack\",\"unit\":1147,\"on\":true}","result":"ok"}
+{"turn":384,"line":"{\"type\":\"pack\",\"unit\":1148,\"on\":true}","result":"ok"}
+{"turn":384,"line":"{\"type\":\"pack\",\"unit\":1149,\"on\":true}","result":"ok"}
+{"turn":384,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 5 armies surprised: nothing","result":"noted"}
+{"turn":384,"line":"{\"type\":\"move\",\"unit\":1145,\"to\":877}","result":"ok"}
+{"turn":384,"line":"{\"type\":\"move\",\"unit\":1146,\"to\":344}","result":"ok"}
+{"turn":384,"line":"{\"type\":\"move\",\"unit\":1147,\"to\":1012}","result":"ok"}
+{"turn":384,"line":"{\"type\":\"move\",\"unit\":1148,\"to\":1014}","result":"ok"}
+{"turn":384,"line":"{\"type\":\"move\",\"unit\":1149,\"to\":1004}","result":"ok"}
+{"turn":384,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":386,"line":"end 2","result":"ok"}
+{"turn":386,"line":"view","result":"ok"}
+{"turn":386,"line":"view","result":"ok"}
+{"turn":386,"line":"note meant: more armies to win clans did: raise 5 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":386,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":386,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":386,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":386,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":386,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":386,"line":"view","result":"ok"}
+{"turn":386,"line":"note meant: pack animals so armies reach further did: pack on for new armies surprised: nothing","result":"noted"}
+{"turn":386,"line":"{\"type\":\"pack\",\"unit\":1157,\"on\":true}","result":"ok"}
+{"turn":386,"line":"{\"type\":\"pack\",\"unit\":1158,\"on\":true}","result":"ok"}
+{"turn":386,"line":"{\"type\":\"pack\",\"unit\":1159,\"on\":true}","result":"ok"}
+{"turn":386,"line":"{\"type\":\"pack\",\"unit\":1160,\"on\":true}","result":"ok"}
+{"turn":386,"line":"{\"type\":\"pack\",\"unit\":1161,\"on\":true}","result":"ok"}
+{"turn":386,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 7 armies surprised: nothing","result":"noted"}
+{"turn":386,"line":"{\"type\":\"move\",\"unit\":1126,\"to\":88}","result":"ok"}
+{"turn":386,"line":"{\"type\":\"move\",\"unit\":1132,\"to\":148}","result":"ok"}
+{"turn":386,"line":"{\"type\":\"move\",\"unit\":1157,\"to\":832}","result":"ok"}
+{"turn":386,"line":"{\"type\":\"move\",\"unit\":1158,\"to\":493}","result":"ok"}
+{"turn":386,"line":"{\"type\":\"move\",\"unit\":1159,\"to\":879}","result":"ok"}
+{"turn":386,"line":"{\"type\":\"move\",\"unit\":1160,\"to\":1010}","result":"ok"}
+{"turn":386,"line":"{\"type\":\"move\",\"unit\":1161,\"to\":456}","result":"ok"}
+{"turn":386,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":388,"line":"end 2","result":"ok"}
+{"turn":388,"line":"view","result":"ok"}
+{"turn":388,"line":"view","result":"ok"}
+{"turn":388,"line":"note meant: more armies to win clans did: raise 5 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":388,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":388,"line":"note checkpoint: standing as printed raising: army waves (pack animals) blocking: hunger, distance next: stop at 100 turns","result":"noted"}
+{"turn":388,"line":"view","result":"ok"}
+{"turn":388,"line":"view","result":"ok"}
+{"turn":388,"line":"note meant: more armies to win clans did: raise 4 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":388,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":388,"line":"view","result":"ok"}
+{"turn":388,"line":"note meant: pack animals so armies reach further did: pack on for new armies surprised: nothing","result":"noted"}
+{"turn":388,"line":"{\"type\":\"pack\",\"unit\":1167,\"on\":true}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"pack\",\"unit\":1168,\"on\":true}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"pack\",\"unit\":1169,\"on\":true}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"pack\",\"unit\":1170,\"on\":true}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"pack\",\"unit\":1171,\"on\":true}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"pack\",\"unit\":1172,\"on\":true}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"pack\",\"unit\":1173,\"on\":true}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"pack\",\"unit\":1174,\"on\":true}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"pack\",\"unit\":1175,\"on\":true}","result":"ok"}
+{"turn":388,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 5 armies surprised: nothing","result":"noted"}
+{"turn":388,"line":"{\"type\":\"move\",\"unit\":1126,\"to\":88}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"move\",\"unit\":1132,\"to\":63}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"move\",\"unit\":1167,\"to\":965}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"move\",\"unit\":1168,\"to\":1008}","result":"ok"}
+{"turn":388,"line":"{\"type\":\"move\",\"unit\":1169,\"to\":382}","result":"ok"}
+{"turn":388,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":390,"line":"end 2","result":"ok"}
+{"turn":390,"line":"view","result":"ok"}
+{"turn":390,"line":"view","result":"ok"}
+{"turn":390,"line":"note meant: more armies to win clans did: raise 2 one-man armies from surplus surprised: nothing","result":"noted"}
+{"turn":390,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":390,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":390,"line":"view","result":"ok"}
+{"turn":390,"line":"note meant: pack animals so armies reach further did: pack on for new armies surprised: nothing","result":"noted"}
+{"turn":390,"line":"{\"type\":\"pack\",\"unit\":1170,\"on\":true}","result":"ok"}
+{"turn":390,"line":"{\"type\":\"pack\",\"unit\":1171,\"on\":true}","result":"ok"}
+{"turn":390,"line":"{\"type\":\"pack\",\"unit\":1172,\"on\":true}","result":"ok"}
+{"turn":390,"line":"{\"type\":\"pack\",\"unit\":1173,\"on\":true}","result":"ok"}
+{"turn":390,"line":"{\"type\":\"pack\",\"unit\":1174,\"on\":true}","result":"ok"}
+{"turn":390,"line":"{\"type\":\"pack\",\"unit\":1175,\"on\":true}","result":"ok"}
+{"turn":390,"line":"{\"type\":\"pack\",\"unit\":1182,\"on\":true}","result":"ok"}
+{"turn":390,"line":"{\"type\":\"pack\",\"unit\":1183,\"on\":true}","result":"ok"}
+{"turn":390,"line":"note meant: each idle army takes the nearest clan home not yet taken did: move 6 armies surprised: nothing","result":"noted"}
+{"turn":390,"line":"{\"type\":\"move\",\"unit\":1170,\"to\":877}","result":"ok"}
+{"turn":390,"line":"{\"type\":\"move\",\"unit\":1171,\"to\":344}","result":"ok"}
+{"turn":390,"line":"{\"type\":\"move\",\"unit\":1172,\"to\":1012}","result":"ok"}
+{"turn":390,"line":"{\"type\":\"move\",\"unit\":1173,\"to\":1014}","result":"ok"}
+{"turn":390,"line":"{\"type\":\"move\",\"unit\":1174,\"to\":1004}","result":"ok"}
+{"turn":390,"line":"{\"type\":\"move\",\"unit\":1175,\"to\":211}","result":"ok"}
+{"turn":390,"line":"note meant: armies march and hold did: end 2; no order in two turns could raise Standing beyond the moves and raises just given surprised: nothing","result":"noted"}
+{"turn":392,"line":"end 2","result":"ok"}
+{"turn":392,"line":"view","result":"ok"}
+{"turn":392,"line":"view","result":"ok"}
+{"turn":392,"line":"note meant: finish 100 turns did: end 2 to turn 394; no order in two turns could raise Standing beyond those given surprised: nothing","result":"noted"}
+{"turn":394,"line":"end 2","result":"ok"}
+{"turn":394,"line":"view","result":"ok"}
+{"turn":394,"line":"note could not tell: armies: why far armies starve and how much of the march they can cover before the pack runs out; which clan homes an army will win and when it leaves again","result":"noted"}
+{"turn":394,"line":"note could not tell: raise: the people cost of each warrior against the clans it wins, and why keep default rose to 57.5-97.5","result":"noted"}
+{"turn":394,"line":"note could not tell: gift: whether the gift of 10 ever reached a clan (the view says it reaches none but since founding gave a little)","result":"noted"}
+{"turn":394,"line":"note could not tell: pack animals: how much further they let an army go, since the pack shows 0.0 soon after","result":"noted"}
+{"turn":394,"line":"view","result":"ok"}
+{"turn":394,"line":"why 1172","result":"ok"}
+{"turn":394,"line":"why 1173","result":"ok"}
+{"turn":394,"line":"note checkpoint: standing 25.5 raising: one-man armies ending a turn on unaligned homes blocking: army hunger on long marches; Red and Blue growing next: stop, 100 turns played","result":"noted"}

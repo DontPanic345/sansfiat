@@ -16,6 +16,15 @@ use crate::market::total;
 use crate::settle;
 use crate::world::World;
 
+/// The food a camp's last turn put in its pack: from its tile (a rival's is pillaged) and along its line.
+/// A reading for the views (`World::came`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, serde::Serialize)]
+pub struct Came {
+    pub foraged: f64,
+    pub pillaged: f64,
+    pub brought: f64,
+}
+
 /// A camp's own state: its orders, its zone (`held` and `guard` are the tiles its warriors hold),
 /// its switches and what it did last turn.
 #[derive(Clone, Debug, PartialEq)]
@@ -41,20 +50,22 @@ pub struct CampState {
     pub full: bool,
     pub cut_by: Option<u32>,
     /// Its people by kind (`Fighter`): they sum to the unit's people.
-    pub stack: [f64; 2],
+    pub stack: [f64; Fighter::ALL.len()],
     /// Turns since it last took a step: its entrenchment.
     pub still: u32,
     /// Whether it makes bows this turn (build-2).
     pub bows: bool,
     /// The share of its people armed with obsidian (`ARMS`): set at each raising, kept through losses.
     pub armed: f64,
+    /// Whether it takes pack animals from its store, or sends them back (`pack::load`).
+    pub packs: bool,
     /// The store its line drew on the last turn it supplied, so the note says when it changes (a reading).
     pub(crate) supply_store: Option<usize>,
 }
 
 impl CampState {
     /// A camp at `home` with nothing ordered and its switches on, of `stack`.
-    pub(crate) fn new(home: usize, stack: [f64; 2]) -> Self {
+    pub(crate) fn new(home: usize, stack: [f64; Fighter::ALL.len()]) -> Self {
         CampState {
             dest: None,
             auto_forage: true,
@@ -73,6 +84,7 @@ impl CampState {
             still: 0,
             bows: false,
             armed: 0.0,
+            packs: false,
             supply_store: None,
         }
     }
@@ -105,7 +117,8 @@ pub(super) fn camp_march(w: &mut World, id: u32, rivals: &BTreeMap<usize, Vec<u3
     }
 
     // The march. Every warrior walks, so a step costs one warrior's labour and the camp's labour
-    // left is that, times the warriors. A march not done leaves nothing.
+    // left is that, times the warriors. A march not done leaves nothing. A faster army (`Unit::march`)
+    // walks further on the same day; what it leaves unwalked is still a share of that one day.
     let mut left = people * UNIT.labour;
     let mut arrived = false;
     let mut moved = false;
@@ -127,7 +140,8 @@ pub(super) fn camp_march(w: &mut World, id: u32, rivals: &BTreeMap<usize, Vec<u3
         let stop = full.iter().position(|t| rivals.get(t).is_some_and(|cs| cs.iter().any(|&c| c != civ)));
         let tiles: Vec<usize> = full[..stop.map_or(full.len(), |k| k + 1)].to_vec();
         let u = &w.units[&id];
-        let (taken, rest) = stride(w, u.home, &tiles, u.banked + UNIT.labour, 0.0);
+        let march = u.march();
+        let (taken, rest) = stride(w, u.home, &tiles, u.banked + UNIT.labour * march, 0.0);
         moved = taken > 0;
         if taken > 0 {
             // The march wears each tile it steps on, as a scout's march does.
@@ -151,7 +165,7 @@ pub(super) fn camp_march(w: &mut World, id: u32, rivals: &BTreeMap<usize, Vec<u3
         } else if taken == tiles.len() {
             cs_mut(w, id).dest = None;
             w.units.get_mut(&id).unwrap().banked = 0.0;
-            left = rest * people;
+            left = rest / march * people;
             arrived = true;
         } else {
             w.units.get_mut(&id).unwrap().banked = rest;
@@ -237,8 +251,9 @@ pub(super) fn hold(w: &mut World) -> BTreeMap<u32, f64> {
 /// one-shot orders, auto-forage, auto-supply (or only the line, if the switches are off), and last
 /// eat.
 pub(super) fn camp_turn(w: &mut World, id: u32, left: f64) {
-    let (civ, people) = (w.units[&id].civ, w.units[&id].people);
-    let mut ladder = Ladder::new(left);
+    let civ = w.units[&id].civ;
+    // Keeping its animals comes first off the labour left.
+    let mut ladder = Ladder::new((left - crate::pack::keeping(w.units[&id].beasts)).max(0.0));
 
     // The zone held, and when it is first all held.
     let tile = w.units[&id].home;
@@ -257,12 +272,13 @@ pub(super) fn camp_turn(w: &mut World, id: u32, left: f64) {
 
     // With no stall stocked to feed it a turn, its pay comes first.
     let pays = w.config.exchange && (cs(w, id).auto_supply || cs(w, id).resupply);
-    let eats = people * UNIT.food;
+    let eats = w.units[&id].eats();
     if pays && crate::exchange::market_end(w, &w.units[&id]).is_none_or(|(_, food)| food + EPS < eats) {
         let used = crate::exchange::pay(w, id, ladder.left);
         ladder.spend(used);
     }
 
+    crate::pack::load(w, id);
     // The line, and whether it can feed the camp; cut by an army when it could without held ground.
     let line_now = line(w, id);
     let cut = cut_off(w, id);
@@ -294,7 +310,7 @@ pub(super) fn camp_turn(w: &mut World, id: u32, left: f64) {
         c.cut_by = by;
     }
 
-    let need = people * UNIT.food;
+    let need = w.units[&id].eats();
     let mut foraged = 0.0;
     let mut pillaged = 0.0;
     let mut brought = 0.0;
@@ -344,6 +360,7 @@ pub(super) fn camp_turn(w: &mut World, id: u32, left: f64) {
         ladder.spend(used);
     }
 
+    w.came.insert(id, Came { foraged, pillaged, brought });
     {
         let a = &mut w.civs.get_mut(&civ).unwrap().army;
         a.foraged += foraged;
@@ -448,7 +465,7 @@ fn supply_note(w: &World, id: u32, s: usize) -> String {
         .iter()
         .filter(|c| c.0 != s)
         .map(|&(o, days, holds)| {
-            let name = settle::store_name(w, civ, o);
+            let name = settle::seat(w, civ, o).map_or_else(String::new, |s| s.name(w));
             match (days, holds) {
                 (None, _) => format!("{name} cut off"),
                 (Some(d), true) => format!("{name} {d:.1} days"),
@@ -457,7 +474,10 @@ fn supply_note(w: &World, id: u32, s: usize) -> String {
         })
         .collect();
     let rest = if others.is_empty() { String::new() } else { format!(" (other stores: {})", others.join(", ")) };
-    format!("its line brings food from {}{days}: {why}{rest}", settle::store_name(w, civ, s))
+    format!(
+        "its line brings food from {}{days}: {why}{rest}",
+        settle::seat(w, civ, s).map_or_else(String::new, |x| x.name(w))
+    )
 }
 
 /// The zone `tiles` (the painted ones; the camp's own may be left out) with the camp's tile, sorted.

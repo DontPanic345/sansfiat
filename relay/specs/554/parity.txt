@@ -1,0 +1,48 @@
+# base 263a1d2 (main)
+small 2 ai: 400 a81c69538d5f7168
+small 2 --lead: 400 3ffe68babce842d0
+small 2 --state: 400 83c3a6fdc0044e96
+small 3 ai: 400 7a145bf80da383b5
+small 3 --lead: 400 a4eae8dd694367fb
+small 3 --state: 400 66a06c40f0e82641
+small 6 ai: 400 10e11e823761d111
+small 6 --lead: 400 e76284e580692c59
+small 6 --state: 400 6d32f1719021194d
+small 9 ai: 400 05165a94cb1072de
+small 9 --lead: 400 b9f4612f19f5e383
+small 9 --state: 400 9b1f184748504ed6
+medium 8 ai: 400 c97431e008420ced
+medium 8 --lead: 400 b4efbb2cb6ec60bb
+medium 8 --state: 400 2802cca491ddbc4b
+medium 9 ai: 400 7fb1e6f6e594b983
+medium 9 --lead: 400 ed01370608d6e45c
+medium 9 --state: 400 7a4bcd9af1c36da9
+large 8 ai: 400 d7af00445717cd96
+large 8 --lead: 400 e4a062826c49168a
+large 8 --state: 400 20f1971de13e657a
+# build-1 refactor-only 7d7ab80 vs base:
+SAME
+# HEAD --no-trade vs base:
+SAME
+# HEAD trade on (differs by design):
+small 2 ai: 400 270b54f0d80746c6
+small 2 --lead: 400 48f9e2d998fb5f4b
+small 2 --state: 400 7eed0cacce9722da
+small 3 ai: 400 be296ada0934234c
+small 3 --lead: 400 ce3f09862f8cce1a
+small 3 --state: 400 538d7886903aeb5a
+small 6 ai: 400 de33c5240c368323
+small 6 --lead: 400 d368f591d648bd75
+small 6 --state: 400 7c25155e662d5d39
+small 9 ai: 400 3feb8a0bb5ec0d61
+small 9 --lead: 400 f31225d49ebe9c52
+small 9 --state: 400 983771f41c364475
+medium 8 ai: 400 eb4a363a8b332336
+medium 8 --lead: 400 880bab839537fd33
+medium 8 --state: 400 303930be9a90234a
+medium 9 ai: 400 8ea0588f8a63845a
+medium 9 --lead: 400 ee2f9f914643f0ca
+medium 9 --state: 400 d3c283229c777fee
+large 8 ai: 400 0da559ad516d2229
+large 8 --lead: 400 4fc506a765940707
+large 8 --state: 400 4085898039a00a5f

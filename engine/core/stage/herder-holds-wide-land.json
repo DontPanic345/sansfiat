@@ -1,0 +1,595 @@
+{
+  "name": "herder-holds-wide-land",
+  "claim": "A herder and a farmer of one civ on the same open ground: the herder comes to hold a tile 3 steps from its home, the farmer none past 2.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ . ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ . ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ . ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ . ~ ~ . ~ ~ ~ ~",
+    " ~ ~ ~ ~ ~ . ~ ~ ~ z . . . ~",
+    "~ ~ ~ ~ ~ . ~ ~ ~ . ~ ~ ~ ~ ~",
+    " ~ . . . . ~ ~ ~ . ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ . ~ ~ . ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ . ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ . ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . A . . . . . . .",
+    "    . . . . . . s . . . .",
+    "   . . . . . . . p . . . .",
+    "  . . . . . k . . m . . . .",
+    " . . . . . g . . . f l o r .",
+    ". . . . . c . . . n . . . . .",
+    " . i d a h . . . q . . . . .",
+    "  . . . . b . . t . . . . .",
+    "   . . . . e . . . . . . .",
+    "    . . . . j . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    }
+  ],
+  "people": 6,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "h"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "h"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "h"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "a"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "a"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "a"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "b"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "b"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "b"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "c"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "d"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "d"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "d"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "e"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "e"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "e"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "g"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "g"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "g"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "i"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "i"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "i"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "j"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "j"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "j"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "k"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "k"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "k"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "f"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "f"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "f"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "l"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "l"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "l"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "m"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "m"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "m"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "n"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "n"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "n"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "o"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "o"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "o"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "p"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "p"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "p"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "q"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "q"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "q"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "r"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "r"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "r"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "s"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "t"
+      },
+      "good": 0,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "t"
+      },
+      "good": 2,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "t"
+      },
+      "good": 3,
+      "amount": 1
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 30
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 30
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 30
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 30
+    }
+  ],
+  "clans": [
+    {
+      "home": {
+        "mark": "h"
+      },
+      "tiles": [
+        {
+          "mark": "h"
+        }
+      ],
+      "people": 4,
+      "civ": 0,
+      "herds": 0.5
+    },
+    {
+      "home": {
+        "mark": "f"
+      },
+      "tiles": [
+        {
+          "mark": "f"
+        }
+      ],
+      "people": 4,
+      "civ": 0,
+      "fields": 0.5
+    }
+  ],
+  "turns": 14,
+  "holds": [
+    {
+      "by": 10,
+      "fact": {
+        "clan": {
+          "reach": {
+            "at": {
+              "mark": "h"
+            },
+            "gt": 2
+          }
+        }
+      }
+    },
+    {
+      "end": {
+        "clan": {
+          "reach": {
+            "at": {
+              "mark": "h"
+            },
+            "gt": 2
+          }
+        }
+      }
+    },
+    {
+      "every": {
+        "clan": {
+          "reach": {
+            "at": {
+              "mark": "f"
+            },
+            "lt": 3
+          }
+        }
+      }
+    },
+    {
+      "every": {
+        "clan": {
+          "fields": {
+            "at": {
+              "mark": "f"
+            },
+            "gt": 0
+          }
+        }
+      }
+    },
+    {
+      "every": {
+        "clan": {
+          "fields": {
+            "at": {
+              "mark": "h"
+            },
+            "eq": 0
+          }
+        }
+      }
+    }
+  ],
+  "tame": [
+    {
+      "at": {
+        "mark": "f"
+      },
+      "tame": 1000
+    }
+  ]
+}

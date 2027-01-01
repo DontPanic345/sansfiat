@@ -170,19 +170,30 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   assert.ok(shape.doing.startsWith('Farms a fifth of its days; '), `a farmer's doing line leads with its share: ${shape.doing}`);
   const now = plain.doing.charAt(0).toLowerCase() + plain.doing.slice(1);
   assert.equal(shape.doing.slice('Farms a fifth of its days; '.length), now, 'and then says what the clan says now');
+  // A herder's herd, as data: its row, its doing line, how it lives, and its stock out of its Store.
+  assert.ok(!plain.numbers.some((n) => n.label === 'Herd'), 'a clan with no share has no Herd row');
+  const herding = JSON.parse(JSON.stringify(view));
+  Object.assign(herding.clans[clan.id], { herds: 0.2, settled: false, herd: { animals: 13.94, carries: 27.8, took: 1.674 }, store: [3, 0, 0, 0, 0, 13.94, 0, 0] });
+  const herder = describe(ctxOf(sim)(herding), sel);
+  const herd = herder.numbers.find((n) => n.label === 'Herd');
+  assert.equal(herd?.value, '13.9 animals · land carries 27.8', 'the Herd row counts the animals and what the land carries');
+  assert.ok(herd.tip.startsWith('1.7 animals taken into the harvest last turn'), 'the Herd tooltip says what was taken');
+  assert.ok(herder.doing.startsWith('Keeps a herd; '), `a herder's doing line says so: ${herder.doing}`);
+  assert.equal(herder.numbers.find((n) => n.label === 'Lives by')?.value, 'herding', 'a herder lives by herding');
+  assert.equal(herder.numbers.find((n) => n.label === 'Store')?.value, '3 food', 'the breeding stock is out of the Store row\'s food');
   // The civ's Living row: its three parts, in whole people, with the army counted on top of the clans' people.
   const civ = describe(ctxOf(sim)(view), { kind: 'civ', civ: led });
   const living = civ.numbers.find((n) => n.label === 'Living');
   assert.ok(living, 'the civ panel has a Living row');
   const people = civ.numbers.findIndex((n) => n.label === 'People');
   assert.equal(civ.numbers.findIndex((n) => n.label === 'Living'), people + 1, 'Living comes after People');
-  assert.match(living.value, /^gathering \d+ · farming \d+ · in the army \d+$/, 'Living reads gathering, farming and in the army, in whole people');
+  assert.match(living.value, /^gathering \d+ · farming \d+ · herding \d+ · in the army \d+$/, 'Living reads gathering, farming, herding and in the army, in whole people');
   const L = view.civs[led].living;
-  assert.equal(living.value, `gathering ${Math.round(L.gathering)} · farming ${Math.round(L.farming)} · in the army ${Math.round(L.army)}`, 'Living is the view\'s parts');
-  assert.ok(Math.abs(L.gathering + L.farming - view.civs[led].people) < 1e-9, 'the clans\' people are gathering or farming');
+  assert.equal(living.value, `gathering ${Math.round(L.gathering)} · farming ${Math.round(L.farming)} · herding ${Math.round(L.herding)} · in the army ${Math.round(L.army)}`, 'Living is the view\'s parts');
+  assert.ok(Math.abs(L.gathering + L.farming + L.herding - view.civs[led].people) < 1e-9, 'the clans\' people are gathering, farming or herding');
   const units = Object.values(view.units).filter((u) => u.civ === led).reduce((a, u) => a + u.people, 0);
   assert.ok(Math.abs(L.army - units) < 1e-9 && L.army >= 4.6, 'the army is the people of all its units, the camp of 4.6 among them');
-  assert.ok(L.gathering + L.farming + L.army > view.civs[led].people, 'the army\'s people are on top of the clans\' people (People counts the clans)');
+  assert.ok(L.gathering + L.farming + L.herding + L.army > view.civs[led].people, 'the army\'s people are on top of the clans\' people (People counts the clans)');
 }
 
 // A tile's name says its field ground and its fields: a floodplain tile with ground 20 days, worked by clan 140 for 9.4
@@ -275,9 +286,10 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   assert.equal(panel.list[0].rows.length, s.clans.length, 'the clans living there are listed');
   assert.ok(panel.reasons.length > 0, 'it has its reasons');
   const raise = panel.buttons.find((b) => b.label === 'Raise…');
-  assert.deepEqual(raise.stepper.options.map((o) => o.label), ['warriors', 'a scout'], 'a settlement raises warriors and a scout');
+  assert.deepEqual(raise.stepper.options.map((o) => o.label), ['warriors', 'horsemen', 'a scout'], 'a settlement offers warriors, horsemen and scouts');
   assert.equal(raise.stepper.options[0].make(2).order.at, s.tile, 'a raise there is at its tile');
-  assert.equal(raise.stepper.options[1].make(1).order.kind, 'scout', 'a scout raised there');
+  assert.deepEqual(raise.stepper.options[1].make(1).order, { type: 'raise', n: 1, at: s.tile, kind: 'camp', fighter: 'horsemen' }, 'the horseman comes from this store');
+  assert.equal(raise.stepper.options[2].make(1).order.kind, 'scout', 'a scout raised there');
   assert.equal(panel.key, `settlement:${s.id}`, 'its key');
   const { candidates } = await import(pathToFileURL(`${here}panels.js`).href);
   assert.ok(candidates(ctxOf(sim)(w), s.tile).some((c) => c.kind === 'settlement' && c.id === s.id), 'a click on its tile can pick it');
@@ -295,11 +307,10 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   const three = { ...SPEC, clans: [{ home: { mark: 'A' }, tiles: [], people: 5, market: 0 }, { home: { mark: 'B' }, tiles: [], people: 5, market: 1 }] };
   let { c, row } = gift(SPEC);
   assert.equal(c.gift_reach, 0, 'no clan at the market: the gift reaches none');
-  assert.match(row.value, /reaches no clan · gave 0\.0 · left /, `the Gift row says it reaches no clan: ${row.value}`);
-  assert.match(row.tip, /no clan at your market is not already yours.*only clans that trade there/, 'and why');
+  assert.match(row.value, /^\d+\.\d a turn, last turn gave 0\.0 · reaches no clan: the nearest market where clans that aren't yours trade is at \(.+\), \d+ steps from your capital: 1 clan$/, `the Gift row names the market: ${row.value}`);
   ({ c, row } = gift(three));
   assert.equal(c.gift_reach, 1, 'a clan of another civ at the market is reached');
-  assert.match(row.value, /^\d+\.\d a turn · reaches 1 clan · gave 0\.0 · left \d+\.\d$/, `the Gift row: ${row.value}`);
+  assert.match(row.value, /^\d+\.\d a turn, last turn gave 0\.0 · now reaches 1 clan, but the store’s \d+\.\d is under Keep’s \d+\.\d, so the capital gives nothing: lower Keep to give$/, `the Gift row: ${row.value}`);
 }
 
 // The capital and reach lines in the led civ's panel: who holds the capital, and what is in reach.
@@ -307,7 +318,7 @@ for (const kind of ['camp', 'scout']) pressAll(kind);
   const rows = (spec) => {
     const sim = staged(spec);
     const v = JSON.parse(sim.view());
-    const n = shapeOf(sim, { kind: 'civ', civ: v.player }).numbers;
+    const n = shapeOf(sim, { kind: 'civ', civ: v.player }).next;
     return { v, cap: n.find((r) => r.label === 'Capital'), reach: n.find((r) => r.label === 'Reach') };
   };
   let { cap, reach } = rows(SPEC);

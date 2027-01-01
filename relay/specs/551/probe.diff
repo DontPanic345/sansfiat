@@ -1,0 +1,733 @@
+diff --git a/engine/core/examples/packs.rs b/engine/core/examples/packs.rs
+new file mode 100644
+index 0000000..4538975
+--- /dev/null
++++ b/engine/core/examples/packs.rs
+@@ -0,0 +1,74 @@
++use engine::data::*;
++use engine::judge::Watch;
++use engine::units::{self, UnitKind};
++use engine::{Action, Config, Phase, World};
++use std::sync::{atomic::{AtomicUsize, Ordering}, Mutex};
++const R: [(&str, u32); 7] = [("large", 8), ("medium", 8), ("medium", 9), ("small", 2), ("small", 3), ("small", 6), ("small", 9)];
++fn main() {
++    let extra = std::env::var("SMALL").ok();
++    let maps: Vec<(&str, u32)> = match extra { Some(n) => (20..20 + n.parse::<u32>().unwrap()).map(|s| ("small", s)).collect(), None => R.to_vec() };
++    let sets: Vec<String> = std::env::args().skip(1).collect();
++    let pool = |n: usize, f: &(dyn Fn(usize) + Sync)| { let next = AtomicUsize::new(0); std::thread::scope(|s| for _ in 0..4 { s.spawn(|| loop { let i = next.fetch_add(1, Ordering::SeqCst); if i >= n { break } f(i) }); }) };
++    let picks: Vec<Mutex<Option<World>>> = maps.iter().map(|_| Mutex::new(None)).collect();
++    pool(maps.len(), &|i| {
++        let mut w = World::new(Config { seed: maps[i].1, radius: size_radius(maps[i].0).unwrap(), ..Config::default() });
++        while w.phase == Phase::Pregame { w.run(1); }
++        *picks[i].lock().unwrap() = Some(w);
++    });
++    pool(maps.len() * sets.len(), &|n| {
++        let (m, s) = (n / sets.len(), n % sets.len());
++        let (name, set) = sets[s].split_once(':').unwrap();
++        engine::pk::set(set);
++        let w = picks[m].lock().unwrap().clone().unwrap();
++        println!("{name}\t{}{}\t{}", maps[m].0, maps[m].1, one(w));
++    });
++}
++fn one(mut w: World) -> String {
++    w.act(Action::ChooseCiv { civ: None }).unwrap();
++    let pick = w.turn;
++    let civs: Vec<u32> = w.civs.keys().copied().collect();
++    let mut watch = Watch::new(&w);
++    let mut per: Vec<[f64; 9]> = vec![[0.0; 9]; civs.len()];
++    let (mut starve, mut ct) = (0u32, 0u32);
++    let (mut at, mut hu, mut far, mut farh, mut out, mut outh) = (0u32, 0u32, 0u32, 0u32, 0u32, 0u32);
++    let mut hor = 0u32;
++    while w.turn < pick + 200 {
++        w.run(1);
++        watch.turn(&w);
++        for c in w.clans.values() { ct += 1; starve += c.starving as u32; }
++        let sample = (w.turn - pick) % 10 == 0;
++        for (i, &c) in civs.iter().enumerate() {
++            if w.civs[&c].is_out() { continue }
++            let p = &mut per[i];
++            p[0] += 1.0;
++            p[1] += w.civs[&c].store[ANIMALS];
++            p[2] += engine::market::total(&w.civs[&c].store);
++            p[3] += w.clans.values().filter(|k| k.civ == Some(c)).map(|k| k.stock()).sum::<f64>();
++            let army: Vec<_> = w.units.values().filter(|u| u.civ == c && u.kind() == UnitKind::Camp).collect();
++            p[4] += army.iter().map(|u| u.beasts).sum::<f64>();
++            p[5] += army.iter().map(|u| u.people).sum::<f64>();
++            p[8] += army.iter().map(|u| u.camp().unwrap().stack[2]).sum::<f64>();
++            let need = sample || army.iter().any(|u| u.home != w.civs[&c].capital);
++            if !need { at += army.len() as u32; hu += army.iter().filter(|u| u.hungry > 0).count() as u32; continue }
++            let ring = units::ring(&w, c);
++            let cap = units::ring_capital(&w, c);
++            for u in &army {
++                let h = (u.hungry > 0) as u32;
++                at += 1; hu += h; if u.horse() { hor += 1; }
++                if cap.get(&u.home).is_none_or(|&s| s >= 1.0) { far += 1; farh += h; }
++                if ring.get(&u.home).is_none_or(|&s| s * u.stretch() >= 1.0) { out += 1; outh += h; }
++            }
++            if sample {
++                let k = army.iter().map(|u| u.stretch()).fold(1.0, f64::min);
++                let held = engine::claim::held(&w, c);
++                p[6] += ring.values().filter(|&&s| s * k < 1.0).count() as f64 / 20.0;
++                p[7] += held.iter().filter(|t| ring.get(t).is_some_and(|&s| s * k < 1.0)).count() as f64 / 20.0;
++            }
++        }
++    }
++    let s = watch.scores(&w, &civs);
++    let v = serde_json::to_value(&s).unwrap();
++    // Does it end early: conquest before the limit.
++    let civ: Vec<_> = civs.iter().zip(&per).map(|(c, p)| serde_json::json!({"id": c, "n": p[0], "store_an": p[1] / p[0], "store": p[2] / p[0], "herd": p[3] / p[0], "beasts": p[4] / p[0], "army": p[5] / p[0], "ring": p[6], "held": p[7], "horse": p[8] / p[0]})).collect();
++    serde_json::json!({"civs": civ, "taken": s.fight.taken, "fallen": s.fight.fallen, "surr": s.fight.surrendered, "caps": v["end"]["capitals_fallen"], "over": v["end"]["over"], "land": v["motion"]["land_changed"], "claimtaken": v["motion"]["claim_taken"], "clans": v["motion"]["clans_changed"], "wins": v["motion"]["army_wins"], "swings": v["doubt"]["swings"], "leads": v["doubt"]["lead_changes"], "aligned": v["standing"]["aligned_200"], "orders": v["decisions"]["orders_per_100"], "kinds": v["decisions"]["by_kind"], "at": at, "hu": hu, "far": far, "farh": farh, "out": out, "outh": outh, "jfar": v["supply"]["total"]["army_far"], "jfarh": v["supply"]["total"]["army_far_hungry"], "falls": w.civs.values().filter_map(|c| c.fallen.map(|f| f.0 - pick)).collect::<Vec<_>>(), "starve": starve, "ct": ct, "hor": hor, "lost": w.civs.values().map(|c| c.army.lost).sum::<u32>()}).to_string()
++}
+diff --git a/engine/core/examples/trace.rs b/engine/core/examples/trace.rs
+new file mode 100644
+index 0000000..3d7abf2
+--- /dev/null
++++ b/engine/core/examples/trace.rs
+@@ -0,0 +1,7 @@
++use engine::data::*; use engine::{units, Action, Config, Phase, World};
++fn main() { let a: Vec<String> = std::env::args().collect(); engine::pk::set(&a[3]);
++ let mut w = World::new(Config { seed: a[2].parse().unwrap(), radius: size_radius(&a[1]).unwrap(), ..Config::default() });
++ while w.phase == Phase::Pregame { w.run(1); } w.act(Action::ChooseCiv { civ: None }).unwrap(); let p = w.turn; println!("pick {p}");
++ while w.turn < p + 60 { w.run(1); let t = w.turn - p; if t <= 6 || t % 6 == 0 { let mut s = format!("+{t}");
++  for (id, c) in &w.civs { let u = units::camp(&w, *id); let r = units::ring(&w, *id); let k = u.map_or(1.0, |u| u.stretch());
++   s += &format!(" | {id} an {:.1} store {:.0} ride {} army {:.0} beasts {:.1} ring {}->{} riders {:.0}", c.store[ANIMALS], engine::market::total(&c.store), units::can_ride(&w, *id, c.capital).is_some(), u.map_or(0.0, |u| u.people), u.map_or(0.0, |u| u.beasts), r.values().filter(|&&x| x < 1.0).count(), r.values().filter(|&&x| x * k < 1.0).count(), w.units.values().filter(|u| u.civ == *id && u.horse()).map(|u| u.people).sum::<f64>()); } println!("{s}"); } } }
+diff --git a/engine/core/src/actors.rs b/engine/core/src/actors.rs
+index 5fde5a2..b1486ad 100644
+--- a/engine/core/src/actors.rs
++++ b/engine/core/src/actors.rs
+@@ -36,6 +36,8 @@ pub struct Actor {
+     /// Where the wares in its store (and, for a clan, its basket) came from (`lots.rs`).
+     #[serde(default, skip_serializing_if = "Lots::is_empty")]
+     pub lots: Lots,
++    #[serde(default)]
++    pub beasts: f64,
+ }
+ 
+ impl Actor {
+@@ -49,6 +51,7 @@ impl Actor {
+             routes: Vec::new(),
+             market: None,
+             lots: Lots::default(),
++            beasts: 0.0,
+         }
+     }
+ 
+@@ -60,7 +63,9 @@ impl Actor {
+     /// What one person of this actor carries of `by`'s kind (`Carrier::base`): on a route, on a line, in a
+     /// pack. Today it is the kind's base; a pack animal the actor holds will change it.
+     pub fn carry(&self, by: Carrier) -> Carry {
+-        by.base()
++        let b = if self.people > 0.0 { (self.beasts / self.people).min(crate::pk::g("each", 1.0)) } else { 0.0 };
++        let c = by.base();
++        Carry { load: c.load * (1.0 + crate::pk::g("loads", 2.0) * b), pack: c.pack * (1.0 + crate::pk::g("deep", 0.5) * b) }
+     }
+ 
+     /// The store spoils a turn (`spoil`). Returns the food lost.
+diff --git a/engine/core/src/data/units.rs b/engine/core/src/data/units.rs
+index 12ed705..5a939bc 100644
+--- a/engine/core/src/data/units.rs
++++ b/engine/core/src/data/units.rs
+@@ -182,10 +182,11 @@ pub enum Fighter {
+     #[default]
+     Warriors,
+     Archers,
++    Horsemen,
+ }
+ 
+ impl Fighter {
+-    pub const ALL: [Fighter; 2] = [Fighter::Warriors, Fighter::Archers];
++    pub const ALL: [Fighter; 3] = [Fighter::Warriors, Fighter::Archers, Fighter::Horsemen];
+ 
+     pub fn index(self) -> usize {
+         self as usize
+@@ -208,7 +209,7 @@ pub struct FighterRules {
+ }
+ 
+ /// The kinds, indexed by `Fighter`.
+-pub const FIGHTERS: [FighterRules; 2] = [
++pub const FIGHTERS: [FighterRules; 3] = [
+     FighterRules {
+         name: "warriors",
+         attack: 1.0,
+@@ -221,6 +222,7 @@ pub const FIGHTERS: [FighterRules; 2] = [
+         defence: 1.4,
+         note: "Bows hold ground from behind cover better than they take it; the fight is over one tile, so no range.",
+     },
++    FighterRules { name: "horsemen", attack: 1.0, defence: 1.0, note: "" },
+ ];
+ 
+ /// The fight's rule (`units/fight.rs`): Lanchester-linear losses on each contested tile.
+diff --git a/engine/core/src/exchange.rs b/engine/core/src/exchange.rs
+index 6e8c025..163e959 100644
+--- a/engine/core/src/exchange.rs
++++ b/engine/core/src/exchange.rs
+@@ -119,7 +119,7 @@ pub fn pay_plan(w: &World, id: u32) -> Option<PayPlan> {
+     if !w.config.exchange || u.kind() != UnitKind::Camp {
+         return None;
+     }
+-    let eats = u.people * UNIT.food;
++    let eats = u.eats();
+     let (path, cost, carry) = line::store_line(w, id)?;
+     if carry + 1e-9 >= eats {
+         return None;
+diff --git a/engine/core/src/judge_trade.rs b/engine/core/src/judge_trade.rs
+index e698bf5..a9cb54d 100644
+--- a/engine/core/src/judge_trade.rs
++++ b/engine/core/src/judge_trade.rs
+@@ -120,7 +120,7 @@ impl Trade {
+             } else {
+                 self.scores.army_turns_foreign += 1;
+                 self.scores.food_foreign += t.food;
+-                self.scores.need_foreign += u.people * UNIT.food;
++                self.scores.need_foreign += u.eats();
+             }
+         }
+     }
+diff --git a/engine/core/src/lib.rs b/engine/core/src/lib.rs
+index f6b193e..0d28adb 100644
+--- a/engine/core/src/lib.rs
++++ b/engine/core/src/lib.rs
+@@ -3,6 +3,7 @@
+ //! library finds barter exchange ratios with no money. The pre-game ends with centres far apart.
+ 
+ pub mod actors;
++pub mod pk;
+ pub mod civs;
+ pub mod claim;
+ pub mod clans;
+diff --git a/engine/core/src/markets.rs b/engine/core/src/markets.rs
+index 7a4695a..9a858fb 100644
+--- a/engine/core/src/markets.rs
++++ b/engine/core/src/markets.rs
+@@ -141,7 +141,7 @@ pub fn load(m: &Market, basket: &Basket, people: f64, walk: f64, unit: f64) -> L
+ pub fn load_to(w: &World, clan: &Clan, market: u32, cost: f64) -> Load {
+     let larder = clan.larder();
+     let b: Basket = std::array::from_fn(|f| larder[f] + clan.harvest[f]);
+-    load(&w.markets[&market], &b, clan.people, walk_cost(cost, 1.0), clan.carry(Carrier::Clan).load)
++    load(&w.markets[&market], &b, clan.people, walk_cost(cost, 1.0), clan_load(clan))
+ }
+ 
+ /// A clan's festival route to `market` over `path` costing `cost` one way: its yearly cost is the walk
+@@ -327,7 +327,7 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
+             let c = &w.clans[id];
+             let walk = c.routes.first().map_or(0.0, |r| r.cost / c.walkers.max(1.0));
+             let back = actors::keeps_back(&c.basket, c.people);
+-            let share = load(&w.markets[&mid], &c.basket, c.people, walk, c.carry(Carrier::Clan).load).share;
++            let share = load(&w.markets[&mid], &c.basket, c.people, walk, clan_load(c)).share;
+             let part = |g: usize| {
+                 if GOOD[g].eaten {
+                     share
+@@ -636,3 +636,8 @@ pub fn raise(w: &mut World, tile: usize) -> u32 {
+     w.markets.insert(id, m);
+     id
+ }
++
++fn clan_load(c: &crate::clans::Clan) -> f64 {
++    let b = if crate::pk::on("CLAN") && c.people > 0.0 { (c.stock() / c.people).min(crate::pk::g("each", 1.0)) } else { 0.0 };
++    Carrier::Clan.base().load * (1.0 + crate::pk::g("loads", 2.0) * b)
++}
+diff --git a/engine/core/src/pk.rs b/engine/core/src/pk.rs
+new file mode 100644
+index 0000000..0962897
+--- /dev/null
++++ b/engine/core/src/pk.rs
+@@ -0,0 +1,9 @@
++//! PROBE: settings, thread-local.
++use std::cell::RefCell;
++use std::collections::BTreeMap;
++thread_local!(static P: RefCell<BTreeMap<String, f64>> = const { RefCell::new(BTreeMap::new()) });
++pub fn set(s: &str) {
++    P.with(|p| *p.borrow_mut() = s.split(',').filter_map(|kv| kv.split_once('=')).map(|(k, v)| (k.to_string(), v.parse().unwrap())).collect());
++}
++pub fn g(k: &str, d: f64) -> f64 { P.with(|p| p.borrow().get(k).copied().unwrap_or(d)) }
++pub fn on(k: &str) -> bool { g(k, 0.0) > 0.0 }
+diff --git a/engine/core/src/stage.rs b/engine/core/src/stage.rs
+index 9c1ab6a..b792d96 100644
+--- a/engine/core/src/stage.rs
++++ b/engine/core/src/stage.rs
+@@ -282,7 +282,7 @@ impl Stage {
+         u.actor.store = crate::market::spread(units::pack_cap(people));
+         let c = u.camp_mut().expect("a camp");
+         c.held = vec![i];
+-        c.stack = [0.0; 2];
++        c.stack = [0.0; 3];
+         c.stack[Fighter::Warriors.index()] = people;
+         c.dest = Some(i);
+         id
+diff --git a/engine/core/src/units/ai.rs b/engine/core/src/units/ai.rs
+index 9e62fef..6b63654 100644
+--- a/engine/core/src/units/ai.rs
++++ b/engine/core/src/units/ai.rs
+@@ -7,7 +7,7 @@
+ 
+ use super::line::{line_by, path_between, ring, store_of, turns};
+ use super::paths::{path_cached, reaches, within_march, Paths};
+-use super::{camp, cap_of, cut_off, givers_at, pack_cap, room, zone_cap, zone_of, zone_ok, UnitKind, EPS};
++use super::{ cut_off, givers_at, pack_cap, room, zone_cap, zone_of, zone_ok, UnitKind, EPS};
+ use crate::civs;
+ use crate::claim;
+ use crate::data::*;
+@@ -117,6 +117,7 @@ fn plan_with(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
+         return;
+     }
+     muster(w, civ, paths, give);
++    if crate::pk::on("HORSE") { riders(w, civ, paths) }
+     let armies: Vec<u32> = w.units.values().filter(|u| u.civ == civ && u.camp().is_some()).map(|u| u.id).collect();
+     for id in armies {
+         direct(w, civ, id, paths, give);
+@@ -125,7 +126,7 @@ fn plan_with(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
+ 
+ /// The food `civ`'s mouths eat a turn: its armies' people.
+ fn mouths(w: &World, civ: u32) -> f64 {
+-    w.units.values().filter(|u| u.civ == civ && u.scout().is_none()).map(|u| u.people).sum::<f64>() * UNIT.food
++    w.units.values().filter(|u| u.civ == civ && u.scout().is_none()).map(|u| u.eats()).sum::<f64>()
+ }
+ 
+ /// The levy `civ`'s stores took this turn: the capital's and its settlements'.
+@@ -289,7 +290,7 @@ pub fn claim_plan(w: &World, civ: u32) -> Vec<usize> {
+ /// on its land, and a party of `PLAN.party`, which can live off the land, while none is.
+ fn muster(w: &mut World, civ: u32, paths: &mut Paths, give: Give) {
+     let c = &w.civs[&civ];
+-    let army = camp(w, civ).map(|u| (u.id, u.people, u.hungry, u.home));
++    let army = w.units.values().find(|u| u.civ == civ && u.camp().is_some() && !u.horse()).map(|u| (u.id, u.people, u.hungry, u.home));
+     let starving = stored(w, civ) + EPS < mouths(w, civ);
+     let stores = settle::roots(w, civ);
+     if let Some((id, _, hungry, home)) = army {
+@@ -396,6 +397,7 @@ fn defence_at(w: &World, civ: u32, tile: usize) -> f64 {
+ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
+     let Some(u) = w.units.get(&id) else { return };
+     let (here, dest, people) = (u.home, u.dest(), u.people);
++    let u_horse = u.horse();
+     let capital = w.civs[&civ].capital;
+     // Home is the store its line ends at: the capital when it has no line.
+     let home = store_of(w, id).unwrap_or(capital);
+@@ -417,7 +419,7 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
+     }
+     let ground = civs::tile_civ(w, here);
+     let home_ground = ground == Some(civ);
+-    let low = total(&u.store) < PLAN.low * people * UNIT.food;
++    let low = total(&u.store) < PLAN.low * u.eats();
+     if low && !home_ground && w.tiles[here].fallow == 0 && total(&w.tiles[here].stock) > EPS {
+         if dest.is_some() {
+             w.note(id, "its pack is low: it halts to live off the land".to_string());
+@@ -438,7 +440,7 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
+     // An army sets out with its pack full: on its own land it waits for it. At its store it waits only
+     // for food the store holds: one that can't fill the pack sets out with what it has, if that's
+     // more than `PLAN.low` turns.
+-    let (pack, full) = (total(&u.store), PLAN.packed * cap_of(u));
++    let (pack, full) = (total(&u.store), PLAN.packed * u.eats() * CARRY.warrior.pack);
+     let stocked = settle::store(w, civ, home).map_or(0.0, |s| total(&s.store)) + pack + EPS >= full;
+     let packed = pack + EPS >= full || (here == home && !stocked && !low);
+     let party = people <= PLAN.party + EPS;
+@@ -485,12 +487,15 @@ fn direct(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
+         return go(w, give, capital, "a rival army it can't beat is on its land: it stands on its capital".to_string());
+     }
+ 
++    if u_horse && people + EPS < crate::pk::g("hset", 0.0) {
++        return stand(w, civ, id, paths, give);
++    }
+     // 3. Take a capital it outweighs.
+     let prize = civs::alive(w)
+         .filter(|o| o.id != civ)
+         .filter_map(|o| {
+             let p = path_cached(w, paths, here, o.capital)?;
+-            (party || turns(w, &p, here, 0.0) <= PLAN.march || here == o.capital).then_some((p.len(), o.id, o.capital))
++            (party || super::line::turns_at(w, &p, here, 0.0, w.units[&id].march()) <= PLAN.march || here == o.capital).then_some((p.len(), o.id, o.capital))
+         })
+         .filter(|&(_, o, _)| outweighs(w, id, o))
+         .min()
+@@ -577,7 +582,7 @@ fn raid(w: &World, civ: u32, id: u32, strength: f64, party: bool, paths: &mut Pa
+         .flat_map(|o| claim::held(w, o.id).into_iter().filter(move |&t| t != o.capital))
+         .filter(|&t| t != from && TERRAIN[w.tiles[t].terrain].land && w.tiles[t].fallow == 0)
+         .filter(|&t| civs::tile_civ(w, t).is_some_and(|c| c != civ))
+-        .filter(|t| party || ring.get(t).is_some_and(|&share| share <= PLAN.reach))
++        .filter(|t| party || ring.get(t).is_some_and(|&share| share * w.units[&id].stretch() <= PLAN.reach))
+         .map(|t| {
+             let kind = match (grounds.iter().any(|&(g, home)| g == t && home), grounds.iter().any(|&(g, _)| g == t)) {
+                 (true, _) => 0,
+@@ -664,7 +669,7 @@ fn stand(w: &mut World, civ: u32, id: u32, paths: &mut Paths, give: Give) {
+ fn post_zone(w: &mut World, civ: u32, id: u32, give: Give) {
+     let u = &w.units[&id];
+     let Some((p, _, carry)) = line_by(w, id, false) else { return };
+-    let afford = carry * (1.0 - UNIT.guarding / UNIT.labour) + EPS >= u.people * UNIT.food;
++    let afford = carry * (1.0 - UNIT.guarding / UNIT.labour) + EPS >= u.eats();
+     let stores = settle::roots(w, u.civ);
+     let k = UNIT.zone.min(zone_cap(u).saturating_sub(1));
+     let tiles: Vec<usize> =
+@@ -673,3 +678,22 @@ fn post_zone(w: &mut World, civ: u32, id: u32, give: Give) {
+         let _ = give(w, civ, Decision::Order(Order::Zone { unit: id, tiles }));
+     }
+ }
++
++/// PROBE: the horse party.
++fn riders(w: &mut World, civ: u32, paths: &mut Paths) {
++    let foot = w.units.values().any(|u| u.civ == civ && u.camp().is_some() && !u.horse());
++    if !foot && !crate::pk::on("first") { return }
++    let h = w.units.values().find(|u| u.civ == civ && u.horse()).map(|u| (u.id, u.people, u.hungry));
++    if h.is_some_and(|h| h.1 + 1.0 > crate::pk::g("hmax", 4.0) + EPS || h.2 > 0 || cut_off(w, h.0)) { return }
++    let people: f64 = w.clans.values().filter(|k| k.civ == Some(civ)).map(|k| k.people).sum();
++    let all = armed(w, civ);
++    if all + 1.0 > PLAN.army * (people + all) { return }
++    let front = front(w, civ, paths).map(|f| f.0);
++    let at = match h { Some(h) => store_of(w, h.0), None => front.filter(|&s| super::can_ride(w, civ, s).is_some()).or(Some(w.civs[&civ].capital)) };
++    let Some(s) = at else { return };
++    let e = crate::pk::g("heat", 1.5);
++    let eats = mouths(w, civ) + e;
++    if levied(w, civ) < crate::pk::g("hfeed", 1.5) * eats && !(total(&w.civs[&civ].store) >= PLAN.full * CIV.store_cap && levied(w, civ) >= eats) { return }
++    if settle::store(w, civ, s).map_or(0.0, |x| total(&x.store)) < 5.0 * e + PLAN.reserve * eats { return }
++    if super::raise_horse(w, civ, h.map(|h| h.0), s) { w.count(civ, "horse"); }
++}
+diff --git a/engine/core/src/units/ai_clans.rs b/engine/core/src/units/ai_clans.rs
+index c7ba23e..8447b4e 100644
+--- a/engine/core/src/units/ai_clans.rs
++++ b/engine/core/src/units/ai_clans.rs
+@@ -3,7 +3,7 @@
+ //! first, a rival's at the second (freed at the first). An army of the civ standing on its own clan's
+ //! home blocks a rival's there, so defending is standing on the home.
+ 
+-use super::line::{path_between, turns};
++use super::line::path_between;
+ use super::EPS;
+ use crate::data::*;
+ use crate::land::steps;
+@@ -28,12 +28,12 @@ fn guard(w: &World, civ: u32, tile: usize) -> f64 {
+ }
+ 
+ /// Turns army `id` walks to `to`: 0 when it is there, `None` when it can't reach it.
+-fn walk(w: &World, from: usize, to: usize) -> Option<u32> {
++fn walk(w: &World, id: u32, from: usize, to: usize) -> Option<u32> {
+     if from == to {
+         return Some(0);
+     }
+     let (p, _) = path_between(w, from, to)?;
+-    Some(turns(w, &p, from, 0.0))
++    Some(super::line::turns_at(w, &p, from, 0.0, w.units[&id].march()))
+ }
+ 
+ /// The people at each clan home, by the clans' civ (`None` unaligned).
+@@ -69,7 +69,7 @@ pub fn defend(w: &World, civ: u32, id: u32, strength: f64) -> Option<HomeGoal> {
+         if on > EPS && strength <= on {
+             continue;
+         }
+-        let Some(t) = walk(w, from, home).filter(|&t| t <= PLAN.march) else { continue };
++        let Some(t) = walk(w, id, from, home).filter(|&t| t <= PLAN.march) else { continue };
+         if best.is_none_or(|b| ours > b.0 + EPS || ((ours - b.0).abs() <= EPS && t < b.1)) {
+             best = Some((ours, t, home));
+         }
+@@ -101,11 +101,14 @@ pub fn take(w: &World, civ: u32, id: u32, strength: f64, party: bool) -> Option<
+         if people <= EPS || capital || !TERRAIN[w.tiles[home].terrain].land {
+             continue;
+         }
++        if w.units.values().any(|o| o.civ == civ && o.id != id && o.camp().is_some() && (o.home == home || o.dest() == Some(home))) {
++            continue;
++        }
+         let on = guard(w, civ, home);
+         if on > EPS && strength <= PLAN.edge * on {
+             continue;
+         }
+-        let Some(t) = walk(w, from, home).filter(|&t| t <= PLAN.march || (party && t <= HOMES.party_walk)) else {
++        let Some(t) = walk(w, id, from, home).filter(|&t| t <= PLAN.march || (party && t <= HOMES.party_walk)) else {
+             continue;
+         };
+         let score = value / f64::from(t + ends);
+diff --git a/engine/core/src/units/camp.rs b/engine/core/src/units/camp.rs
+index 1d2461a..13adfbe 100644
+--- a/engine/core/src/units/camp.rs
++++ b/engine/core/src/units/camp.rs
+@@ -41,7 +41,7 @@ pub struct CampState {
+     pub full: bool,
+     pub cut_by: Option<u32>,
+     /// Its people by kind (`Fighter`): they sum to the unit's people.
+-    pub stack: [f64; 2],
++    pub stack: [f64; 3],
+     /// Turns since it last took a step: its entrenchment.
+     pub still: u32,
+     /// Whether it makes bows this turn (build-2).
+@@ -54,7 +54,7 @@ pub struct CampState {
+ 
+ impl CampState {
+     /// A camp at `home` with nothing ordered and its switches on, of `stack`.
+-    pub(crate) fn new(home: usize, stack: [f64; 2]) -> Self {
++    pub(crate) fn new(home: usize, stack: [f64; 3]) -> Self {
+         CampState {
+             dest: None,
+             auto_forage: true,
+@@ -127,7 +127,8 @@ pub(super) fn camp_march(w: &mut World, id: u32, rivals: &BTreeMap<usize, Vec<u3
+         let stop = full.iter().position(|t| rivals.get(t).is_some_and(|cs| cs.iter().any(|&c| c != civ)));
+         let tiles: Vec<usize> = full[..stop.map_or(full.len(), |k| k + 1)].to_vec();
+         let u = &w.units[&id];
+-        let (taken, rest) = stride(w, u.home, &tiles, u.banked + UNIT.labour, 0.0);
++        let (taken, rest) = stride(w, u.home, &tiles, u.banked + UNIT.labour * u.march(), 0.0);
++        let rest = if taken == tiles.len() { rest / u.march() } else { rest };
+         moved = taken > 0;
+         if taken > 0 {
+             // The march wears each tile it steps on, as a scout's march does.
+@@ -238,7 +239,8 @@ pub(super) fn hold(w: &mut World) -> BTreeMap<u32, f64> {
+ /// eat.
+ pub(super) fn camp_turn(w: &mut World, id: u32, left: f64) {
+     let (civ, people) = (w.units[&id].civ, w.units[&id].people);
+-    let mut ladder = Ladder::new(left);
++    let keeping = w.units[&id].beasts / HERD.tend;
++    let mut ladder = Ladder::new((left - keeping).max(0.0));
+ 
+     // The zone held, and when it is first all held.
+     let tile = w.units[&id].home;
+@@ -257,12 +259,13 @@ pub(super) fn camp_turn(w: &mut World, id: u32, left: f64) {
+ 
+     // With no stall stocked to feed it a turn, its pay comes first.
+     let pays = w.config.exchange && (cs(w, id).auto_supply || cs(w, id).resupply);
+-    let eats = people * UNIT.food;
++    let eats = w.units[&id].eats();
+     if pays && crate::exchange::market_end(w, &w.units[&id]).is_none_or(|(_, food)| food + EPS < eats) {
+         let used = crate::exchange::pay(w, id, ladder.left);
+         ladder.spend(used);
+     }
+ 
++    load(w, id);
+     // The line, and whether it can feed the camp; cut by an army when it could without held ground.
+     let line_now = line(w, id);
+     let cut = cut_off(w, id);
+@@ -294,7 +297,7 @@ pub(super) fn camp_turn(w: &mut World, id: u32, left: f64) {
+         c.cut_by = by;
+     }
+ 
+-    let need = people * UNIT.food;
++    let need = w.units[&id].eats();
+     let mut foraged = 0.0;
+     let mut pillaged = 0.0;
+     let mut brought = 0.0;
+@@ -497,3 +500,20 @@ pub(crate) fn zone_ok(w: &World, u: &Unit, tiles: &[usize]) -> Result<Vec<usize>
+     }
+     Ok(zone)
+ }
++
++/// PROBE: the army tops its pack animals up from the store its line ends at.
++fn load(w: &mut World, id: u32) {
++    let wear = crate::pk::g("wear", 0.1);
++    let u = w.units.get_mut(&id).unwrap();
++    u.actor.beasts *= 1.0 - wear;
++    if !crate::pk::on("ARMY") { return }
++    let (civ, home) = (u.civ, u.home);
++    let want = (crate::pk::g("each", 1.0) * u.people - u.beasts).max(0.0);
++    if cut_off(w, id) { return }
++    let Some((p, _, _)) = line(w, id) else { return };
++    let end = p.last().copied().unwrap_or(home);
++    let Some(s) = settle::store_mut(w, civ, end) else { return };
++    let got = want.min(s.store[ANIMALS]);
++    s.store[ANIMALS] -= got;
++    w.units.get_mut(&id).unwrap().actor.beasts += got;
++}
+diff --git a/engine/core/src/units/fight.rs b/engine/core/src/units/fight.rs
+index cfd8d66..7cd2f03 100644
+--- a/engine/core/src/units/fight.rs
++++ b/engine/core/src/units/fight.rs
+@@ -49,7 +49,7 @@ pub fn might(u: &super::Unit) -> (f64, f64) {
+         if sum <= EPS {
+             f(&FIGHTERS[0])
+         } else {
+-            Fighter::ALL.iter().map(|k| c.stack[k.index()] * f(k.rules())).sum::<f64>() / sum
++            Fighter::ALL.iter().map(|k| c.stack[k.index()] * f(k.rules()) * if k.index() == 2 { if f(&FIGHTERS[1]) < 1.0 { crate::pk::g("hatt", 1.0) } else { crate::pk::g("hdef", 1.0) } } else { 1.0 }).sum::<f64>() / sum
+         }
+     };
+     let hungry = if u.hungry > 0 { FIGHT.hungry } else { 1.0 };
+diff --git a/engine/core/src/units/line.rs b/engine/core/src/units/line.rs
+index 421e2f8..c9c9f78 100644
+--- a/engine/core/src/units/line.rs
++++ b/engine/core/src/units/line.rs
+@@ -54,7 +54,7 @@ pub fn line_from(w: &World, unit: u32, tile: usize) -> Option<(f64, f64)> {
+ /// Whether a unit standing on `tile` has no line, or one that carries less than what its people eat
+ /// in a turn: the line's reach from there.
+ pub fn past_reach(w: &World, unit: u32, tile: usize) -> bool {
+-    let eats = w.units.get(&unit).map_or(0.0, |u| u.people * UNIT.food);
++    let eats = w.units.get(&unit).map_or(0.0, |u| u.eats());
+     line_from(w, unit, tile).is_none_or(|(_, carry)| carry < eats)
+ }
+ 
+@@ -72,7 +72,7 @@ fn line_at(w: &World, unit: u32, from: usize, hold: bool) -> Option<(Vec<usize>,
+     let store = line_among(w, unit, from, hold, &stores(w, unit));
+     let u = w.units.get(&unit)?;
+     let Some((end, food)) = exchange::market_end(w, u) else { return store };
+-    let eats = u.people * UNIT.food;
++    let eats = u.eats();
+     let feeds = |held: f64, carry: f64| held.min(carry).min(eats);
+     let mut best = store.map(|(tiles, cost, carry)| {
+         let end = tiles.last().copied().unwrap_or(from);
+@@ -91,7 +91,7 @@ fn line_at(w: &World, unit: u32, from: usize, hold: bool) -> Option<(Vec<usize>,
+ /// Unit `unit`'s civ's stores, by tile, each with whether it holds a turn of the unit's food.
+ fn stores(w: &World, unit: u32) -> Vec<(usize, bool)> {
+     let Some(u) = w.units.get(&unit) else { return Vec::new() };
+-    let eats = u.people * UNIT.food;
++    let eats = u.eats();
+     settle::roots(w, u.civ)
+         .into_iter()
+         .map(|s| (s, settle::store(w, u.civ, s).is_some_and(|s| total(&s.store) + EPS >= eats)))
+@@ -238,7 +238,7 @@ pub fn cut_off(w: &World, unit: u32) -> bool {
+ 
+ pub(super) fn cut_by(w: &World, unit: u32, hold: bool) -> bool {
+     match (line_by(w, unit, hold), w.units.get(&unit)) {
+-        (Some((_, _, carry)), Some(u)) => carry + EPS < u.people * UNIT.food,
++        (Some((_, _, carry)), Some(u)) => carry + EPS < u.eats(),
+         _ => true,
+     }
+ }
+@@ -246,10 +246,13 @@ pub(super) fn cut_by(w: &World, unit: u32, hold: bool) -> bool {
+ /// How many turns it takes to walk `path` from `from` with `banked` already banked, as the
+ /// `units` step does it; 0 for an empty path.
+ pub fn turns(w: &World, path: &[usize], from: usize, banked: f64) -> u32 {
++    turns_at(w, path, from, banked, 1.0)
++}
++pub fn turns_at(w: &World, path: &[usize], from: usize, banked: f64, march: f64) -> u32 {
+     let (mut rest, mut at, mut banked, mut n) = (path, from, banked, 0);
+     while !rest.is_empty() {
+         // Every warrior walks, so the camp moves at one person's pace whatever its size.
+-        let (taken, left) = stride(w, at, rest, banked + UNIT.labour, 0.0);
++        let (taken, left) = stride(w, at, rest, banked + UNIT.labour * march, 0.0);
+         if taken > 0 {
+             at = rest[taken - 1];
+         }
+diff --git a/engine/core/src/units/mod.rs b/engine/core/src/units/mod.rs
+index f9e7fc2..a540659 100644
+--- a/engine/core/src/units/mod.rs
++++ b/engine/core/src/units/mod.rs
+@@ -47,7 +47,7 @@ pub use search::{route_plan, search_view, Plan, SearchView};
+ use camp::{camp_march, camp_turn, hold};
+ use forage::room;
+ pub(crate) use muster::make_camp;
+-pub use muster::{
++pub use muster::{can_ride, raise_horse, 
+     can_raise, disband, disband_kind, give_up, givers, givers_at, nearest_clan, raise, raise_scout,
+     raise_scout_at_founding, raise_store, surrender,
+ };
+@@ -173,7 +173,7 @@ struct UnitFlat {
+     #[serde(default)]
+     built: bool,
+     #[serde(default)]
+-    stack: [f64; 2],
++    stack: [f64; 3],
+     #[serde(default)]
+     still: u32,
+     #[serde(default)]
+@@ -302,7 +302,7 @@ fn scout_camp_fields() -> CampState {
+         guard: Vec::new(),
+         full: false,
+         cut_by: None,
+-        stack: [0.0; 2],
++        stack: [0.0; 3],
+         still: 0,
+         bows: false,
+         armed: 0.0,
+@@ -378,6 +378,24 @@ impl Unit {
+     }
+ }
+ 
++impl Unit {
++    pub fn eats(&self) -> f64 {
++        let h = self.camp().map_or(0.0, |c| c.stack[2]);
++        (self.people + h * (crate::pk::g("heat", 1.5) - 1.0)) * UNIT.food
++    }
++    pub fn march(&self) -> f64 {
++        match self.camp() {
++            Some(c) if c.stack[2] > EPS && c.stack[0] + c.stack[1] <= EPS => crate::pk::g("march", 2.0),
++            _ => 1.0,
++        }
++    }
++    pub fn horse(&self) -> bool { self.camp().is_some_and(|c| c.stack[2] > EPS) }
++    pub fn stretch(&self) -> f64 {
++        if self.people <= EPS { return 1.0; }
++        self.eats() / (self.people * UNIT.food) * Carrier::Warrior.base().load / self.carry(Carrier::Warrior).load
++    }
++}
++
+ pub(crate) const EPS: f64 = 1e-9;
+ 
+ /// `civ`'s first army by id, if it has one.
+@@ -399,7 +417,7 @@ pub fn pack_cap(people: f64) -> f64 {
+ /// of its eating.
+ pub fn cap_of(u: &Unit) -> f64 {
+     match u.kind() {
+-        UnitKind::Camp => u.people * u.carry(Carrier::Warrior).pack * UNIT.food,
++        UnitKind::Camp => u.eats() * u.carry(Carrier::Warrior).pack,
+         UnitKind::Scout => u.people * u.carry(Carrier::Scout).pack * UNIT.food,
+     }
+ }
+diff --git a/engine/core/src/units/muster.rs b/engine/core/src/units/muster.rs
+index 729cb2f..43360d4 100644
+--- a/engine/core/src/units/muster.rs
++++ b/engine/core/src/units/muster.rs
+@@ -19,7 +19,7 @@ impl Unit {
+     /// Takes `k` people (at most all) from the unit, an army's from every kind in proportion. Returns
+     /// what came off each kind (a scout's as warriors). Every loss of an army's people
+     /// goes through here or `take_kind`, so its stack sums to its people.
+-    pub fn take_people(&mut self, k: f64) -> [f64; 2] {
++    pub fn take_people(&mut self, k: f64) -> [f64; 3] {
+         let people = self.actor.people;
+         let k = k.clamp(0.0, people);
+         let out = match &mut self.state {
+@@ -30,7 +30,7 @@ impl Unit {
+                 }
+                 out
+             }
+-            _ => [k, 0.0],
++            _ => [k, 0.0, 0.0],
+         };
+         self.actor.people = (people - k).max(0.0);
+         out
+@@ -133,7 +133,7 @@ fn join(w: &mut World, civ: u32, k: f64, pack: Basket, fighter: Fighter, into: O
+                 actor,
+                 banked: 0.0,
+                 hungry: 0,
+-                state: UnitState::Camp(CampState::new(capital, [0.0; 2])),
++                state: UnitState::Camp(CampState::new(capital, [0.0; 3])),
+                 traded: None,
+                 stall: None,
+             };
+@@ -168,7 +168,7 @@ pub(crate) fn make_camp(w: &mut World, civ: u32) -> u32 {
+         actor: Actor::new(capital, 0.0),
+         banked: 0.0,
+         hungry: 0,
+-        state: UnitState::Camp(CampState::new(capital, [0.0; 2])),
++        state: UnitState::Camp(CampState::new(capital, [0.0; 3])),
+         traded: None,
+         stall: None,
+     };
+@@ -258,6 +258,7 @@ pub fn give_up(w: &mut World, id: u32, clan: u32) {
+     let Some(u) = w.units.remove(&id) else { return };
+     if let Some(k) = w.clans.get_mut(&clan) {
+         k.people += u.people;
++        k.actor.store[ANIMALS] += u.beasts + u.camp().map_or(0.0, |c| c.stack[2]) * crate::pk::g("mount", 1.0);
+         if w.config.exchange {
+             let held = k.store;
+             k.actor.lots.arrive(&held, &u.store, &u.lots);
+@@ -382,9 +383,11 @@ pub fn disband_kind(w: &mut World, id: u32, n: Option<u32>, fighter: Option<Figh
+             }
+         }
+     }
++    let gone = { let u = w.units.get_mut(&id).unwrap(); let b = u.beasts * k / people; u.actor.beasts -= b; b };
+     let clan = home_clan(w, civ);
+     if let Some(c) = clan.and_then(|id| w.clans.get_mut(&id)) {
+         c.people += k;
++        c.actor.store[ANIMALS] += gone;
+         if w.config.exchange {
+             let (held, lots) = (c.store, w.units[&id].lots.clone());
+             c.actor.lots.arrive(&held, &share, &lots);
+@@ -407,3 +410,20 @@ pub fn disband_kind(w: &mut World, id: u32, n: Option<u32>, fighter: Option<Figh
+     };
+     w.note(id, text);
+ }
++
++/// PROBE: the clans at `store`'s market that can give a rider and a mount.
++pub fn can_ride(w: &World, civ: u32, store: usize) -> Option<u32> {
++    let m = crate::pk::g("mount", 1.0);
++    givers_at(w, civ, store).into_iter().filter(|id| w.clans[id].stock() >= crate::pk::g("spare", 2.0) * m).max_by(|a, b| w.clans[a].stock().total_cmp(&w.clans[b].stock()))
++}
++pub fn raise_horse(w: &mut World, civ: u32, into: Option<u32>, store: usize) -> bool {
++    let Some(c) = can_ride(w, civ, store) else { return false };
++    let need = CARRY.warrior.pack * crate::pk::g("heat", 1.5) * UNIT.food;
++    if settle::store(w, civ, store).map_or(0.0, |s| total(&s.store)) < need { return false }
++    let k = w.clans.get_mut(&c).unwrap();
++    k.people -= 1.0;
++    k.actor.store[ANIMALS] -= crate::pk::g("mount", 1.0);
++    let pack = settle::store_mut(w, civ, store).map(|s| take(&mut s.store, need)).unwrap_or_default();
++    join(w, civ, 1.0, pack, Fighter::Horsemen, into, store);
++    true
++}

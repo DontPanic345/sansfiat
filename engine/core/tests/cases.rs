@@ -225,7 +225,7 @@ fn set_people(u: &mut Unit, k: f64) {
     u.actor.people = k;
     u.actor.store = engine::market::spread(units::pack_cap(k));
     if let Some(c) = u.camp_mut() {
-        c.stack = [0.0; 2];
+        c.stack = [0.0; 3];
         c.stack[Fighter::Warriors.index()] = k;
     }
 }

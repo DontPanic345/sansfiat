@@ -32,7 +32,7 @@ random draw. The other commands are below.
 
 ## How to grade a head
 
-One run of the `grade` workflow (`relay/grade/grade.workflow.yml`, which lives in `.github/workflows/grade.yml`) grades one
+One run of the `grade` workflow (`.github/workflows/grade.yml`) grades one
 head and writes its results folder.
 
 - **Dispatch** (from `main`, the only place the two model jobs can read the `relay` environment's token): Actions, `grade`,
@@ -157,11 +157,11 @@ check of the line is, partly when some are, not met when none.
 
 ## Decision puzzles: `puzzles.json`
 
-About thirty set positions, each with one choice that shows judgement. `{signed: null, puzzles: [...]}`; the owner writes the date
+Set positions, each with one choice that shows judgement. `{signed: null, puzzles: [...]}`; the owner writes the date
 in `signed`. Until then `grade.mjs puzzles` prints "puzzles not signed off". A puzzle:
 
 ```
-{id, twin, kind: "take" | "defend" | "restraint", position, ai: CIV, lead: CIV, rival: [{move: UNIT, to: MARK}],
+{id, twin, kind: "take" | "defend" | "restraint", floor?, position, ai: CIV, lead: CIV, rival: [{move: UNIT, to: MARK}],
  deadline: TURNS, outcomes: {good: [FACT], defensible: [FACT], poor: []}, why, ref: {do, until, slack}}
 ```
 
@@ -206,9 +206,14 @@ seats still play the true base planner.
 
 ## The AI line's bar
 
-`bench.json` `verdicts.puzzles` is the share of puzzle points the AI line wants (spec decision 17). The AI line is met
-when the AI floor check (E10) is met, the puzzle mean is at least the bar and the matches' interval lies above 0.5;
-partly when E10 is met and one of the other two holds. The bar is the lowest round number that the planner fix meets and
-that the merge (0.583), rush on the fix (0.600), random on the fix (0.133), do-nothing on the fix (0.150) and the decoys
-on the base (0.27 and below) miss. The planner fix scores 0.617, so the bar is 0.61: the margin is one defensible puzzle,
-and the puzzles are the owner's to strike or replace, so the bar moves with them.
+`bench.json` `verdicts.puzzles` is the share of puzzle points the AI line wants (spec decision 17), over the puzzles not
+marked `floor`; `verdicts.floor` is the share the `floor` puzzles want. A floor puzzle is one any clan-taking AI passes, a
+rusher too (#547's eight staged trials), so it gates the line and stays out of the mean. The AI line is met when the AI
+floor check (E10) is met, the puzzle mean is at least the bar with the floor at least its share, and the matches' interval
+lies above 0.5; partly when E10 is met and one of the other two holds. The retro puzzles are mirrored, so a habit scores
+about half: the bar is 0.6, clearly above a habit. On #547's puzzles the planner fix scores 0.559, the merge and rush 0.529,
+the base 0.412: none meets it. The puzzles are the owner's to strike or replace, so the bar moves with them.
+
+The matches' other civs play the base planner with a defence on top (`matches.opponents`, `defend` by default, or `plain`):
+each turn a civ's nearest army goes back to a clan it lost and to its own clans with another civ's army near
+(`matches.rs`). The base planner alone never defends a clan, so without it any clan-taking planner rates above its twin.

@@ -1,0 +1,22 @@
+medium 9 turn 303 clan 202: empty learned route 187-122, next destination None
+medium 9 turn 307 clan 523: empty learned route 178-156, next destination None
+medium 9 turn 315 clan 202: empty learned route 187-122, next destination None
+turn 327 clan 100: share 0.25, route Some((60, 26, 0.2958423201176517))
+turn 328 clan 100: share 0.20, route Some((60, 26, 0.07760064136619892))
+turn 329 clan 100: share 0.20, route Some((60, 26, 0.14237818585458767))
+turn 330 clan 100: share 0.20, route Some((60, 26, 0.09565317617661855))
+turn 331 clan 100: share 0.20, route Some((60, 117, 0.36856610660024214))
+turn 332 clan 100: share 0.00, route None
+turn 333 clan 100: share 0.00, route None
+turn 334 clan 100: share 0.00, route None
+turn 335 clan 100: share 0.00, route None
+turn 336 clan 100: share 0.00, route None
+turn 337 clan 100: share 0.00, route None
+turn 338 clan 100: share 0.00, route None
+turn 339 clan 100: share 0.00, route None
+turn 340 clan 100: share 0.00, route None
+medium 9: 52 empty learned routes, 0 repeated the pair next turn; 1887 trips, 0 missing or duplicate owner rows.
+small 404 turn 226 clan 180: empty learned route 207-204, next destination None
+small 404 turn 362 clan 384: empty learned route 136-276, next destination Some(269)
+small 404 turn 382 clan 384: empty learned route 136-276, next destination Some(269)
+small 404: 7 empty learned routes, 0 repeated the pair next turn; 1268 trips, 0 missing or duplicate owner rows.

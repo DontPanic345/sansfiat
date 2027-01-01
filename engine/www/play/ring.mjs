@@ -2,6 +2,7 @@
 // capital, and a clan living out on the plains. Selecting the army draws the ring and covers the capital's tile; selecting the civ still draws it; selecting a clan takes it away. The tile
 // tooltip, with an army selected, says the ring's share on the capital ("Ring: its line takes 0% of an army's
 // days here") and that a tile past the ring can't be fed ("Past the ring: its line can't feed an army here").
+// An army with pack animals draws its own wider ring, and the tooltip reads that one.
 // Writes ring.png (the army selected, its ring drawn) to --out.   node www/play/ring.mjs [--out DIR]
 import { mkdirSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -95,8 +96,21 @@ try {
   }
   need(!!pastTip, `a tile past the ring says so in its tooltip${pastTip ? ` (tile ${pastTip.t})` : ''}`);
 
+  // An army with animals to lead draws its own ring, wider than its civ's bare one, and the tooltip reads it.
+  await stage(page, { ...SPEC, armies: [{ civ: 0, at: { mark: 'A' }, people: 3, beasts: 3 }] });
+  const inside = () => page.eval('[...game.map.ring.shares.values()].filter((s) => s < 1).length');
+  await selectKey(page, `civ:${civ}`, cap);
+  const bare = await inside();
+  const id = await page.eval(`Object.values(game.view().units).find((u) => u.civ === ${civ} && u.kind === 'camp').id`);
+  await selectKey(page, `unit:${id}`, cap);
+  const laden = await inside();
+  need(laden > bare, `the laden army's ring has ${laden} tiles, its civ's ${bare}`);
+  const [t, share] = await page.eval(`[...game.map.ring.shares].filter(([, s]) => s > 0.2 && s < 1).sort((a, b) => b[1] - a[1])[0]`);
+  const tip = await page.tip(t);
+  need(tip?.includes(`Ring: its line takes ${Math.round(100 * share)}% of an army's days here`), `the tooltip reads the army's ring (${Math.round(100 * share)}%)`);
+
   // The army selected again, for the screenshot.
-  await selectKey(page, `unit:${army.id}`, army.tile);
+  await selectKey(page, `unit:${id}`, cap);
   // The shot: the capital centred and near, the tooltip down.
   await page.eval(`(() => { document.getElementById('tip').hidden = true; game.map.centreOn(${cap}, { minK: 14 }); })()`);
   await page.eval(frames);

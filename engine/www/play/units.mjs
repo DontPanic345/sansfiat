@@ -95,6 +95,15 @@ try {
     `a wide number (${wide.map((l) => l.label).join(' and ')}) does not run into the next: the boxes are at least 4 px apart`,
   );
 
+  // The number's kinds, and the marks: warriors, archers, horsemen, zeros at the end left off and one between kept; a
+  // horse's head for horsemen and a laden beast for pack animals.
+  const kinds = await page.eval(`(async () => { const { countLabel } = await import('./map/layers/units.js');
+    return [[6, 0, 0], [6, 2, 0], [6, 2, 3], [6, 0, 3]].map((stack) => countLabel({ stack, people: stack[0] + stack[1] + stack[2] })); })()`);
+  need(kinds.join() === '6.0,6.0+2.0,6.0+2.0+3.0,6.0+0+3.0', `the number reads ${kinds.join(', ')}`);
+  const marked = await page.eval(`(() => { const m = game.map; const all = [...m.model.stacks.values()].flat(); const u = all.find((x) => x.kind === 'camp');
+    u.stack = [0, 0, 3]; u.beasts = 2; m.dirty = true; m.drawNow(); const l = m.stats.labels.find((l) => l.unit === u.id); return { horse: l.horse, beast: l.beast }; })()`);
+  need(marked.horse && marked.beast, 'a horse party with pack animals has its horse’s head and its beast');
+
   const png = await page.eval("(() => { game.map.drawNow(); return game.map.canvas.toDataURL('image/png'); })()");
   writeFileSync(join(out, 'units.png'), Buffer.from(png.split(',')[1], 'base64'));
   for (const e of page.errors()) {

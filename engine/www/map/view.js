@@ -17,8 +17,10 @@ import * as worn from './layers/worn.js';
 import * as trails from './layers/trails.js';
 import * as hearths from './layers/hearths.js';
 import * as fields from './layers/fields.js';
+import * as herds from './layers/herds.js';
 import * as festivalRoutes from './layers/festival-routes.js';
 import * as festivals from './layers/festivals.js';
+import * as feasts from './layers/feasts.js';
 import * as land from './layers/land.js';
 import * as held from './layers/held.js';
 import * as lines from './layers/lines.js';
@@ -41,11 +43,11 @@ import { attach as attachInput } from './input.js';
 import * as pan from './pan.js';
 
 /** The layers, bottom to top. */
-export const LAYERS = [terrain, edges, woods, ridges, fertility, floodplains, rivers, country, passes, hiddenCosts, fields, territories, worn, trails, hearths, sources, festivalRoutes, festivals, land, held, lines, flow, places, clans, leanings, centres, capitals, towns, settle, ring, units, routes, overlay];
+export const LAYERS = [terrain, edges, woods, ridges, fertility, floodplains, rivers, country, passes, hiddenCosts, fields, territories, herds, worn, trails, hearths, sources, festivalRoutes, festivals, land, held, lines, flow, places, clans, leanings, centres, capitals, towns, feasts, settle, ring, units, routes, overlay];
 /** The layers a View or Debug toggle leaves off. */
 const OFF = new Set(['territories', 'fertility', 'country', 'hidden-costs', 'worn', 'festival-routes']);
 /** A toggle that switches several layers together. */
-const GROUPS = { civs: ['land', 'held', 'lines', 'places', 'capitals', 'settle', 'ring', 'units', 'routes'], markets: ['festivals', 'centres'] };
+const GROUPS = { civs: ['land', 'held', 'lines', 'places', 'capitals', 'settle', 'ring', 'units', 'routes'], markets: ['festivals', 'centres', 'feasts'] };
 
 const SQRT3 = Math.sqrt(3);
 const MAX_K = 35; // px per world unit: a tile is ~60 px wide
@@ -76,6 +78,8 @@ export class MapView {
     this.homeLine = null; // the led civ's camp's line home as tile lists, drawn faint at all times
     this.plan = null; // {known, possible}: the selected scout's route as tile lists from its start, or null
     this.flow = null; // {good, store, chains}: the picked good's chains into its store, or null (layers/flow.js)
+    this.flowClock = null; // ms that freeze the goods on the routes, or null while they move (map/flow-anim.js)
+    this.flowDrawn = { routes: [], marks: [] }; // what the flow layer last drew of the routes
     this.routeStart = null; // {tile, colour}: the ring where a scout's route begins, while it is being set, or null
     this.revealed = new Uint8Array(0); // 1 where the led civ has revealed the tile
     this.work = []; // [tile, labour, need]: trails under way
@@ -312,6 +316,13 @@ export class MapView {
   setSelection(i, unit = -1) {
     this.selected = i;
     this.selectedUnit = unit;
+    this.requestDraw();
+  }
+
+  /** The tiles where an armed signpost would draw a daughter, `[[tile, worth], …]` nearest first, or null. */
+  setSites(sites) {
+    if (!sites && !this.sites) return;
+    this.sites = sites;
     this.requestDraw();
   }
 

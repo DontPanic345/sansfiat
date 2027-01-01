@@ -142,17 +142,17 @@ try {
   need((await page.data()).selected === `civ:${me}`, `the chip selects the led civ ${me}`);
   const civPanel = await page.panel();
   const living = numberOf(civPanel, 'Living');
-  const m = /^gathering (\d+) · farming (\d+) · in the army (\d+)$/.exec(living?.value ?? '');
+  const m = /^gathering (\d+) · farming (\d+) · herding (\d+) · in the army (\d+)$/.exec(living?.value ?? '');
   need(m !== null, `the civ's panel has a Living row (${living?.value ?? 'none'})`);
   if (m) {
-    const [g, f, a] = m.slice(1).map(Number);
+    const [g, f, h, a] = m.slice(1).map(Number);
     const civ = await page.eval(`(() => { const v = game.view(); const c = v.civs[${me}];
       const settled = Object.values(v.clans).filter((k) => k.civ === ${me} && k.settled).reduce((a, k) => a + k.people, 0);
       return { people: c.people, army: c.living.army, farming: c.living.farming, settled }; })()`);
     // Farming is a way of life: the people of the civ's settled clans.
     need(Math.abs(civ.farming - civ.settled) < 1e-9, `the civ's farming people are its settled clans' (${civ.farming.toFixed(2)} against ${civ.settled.toFixed(2)}, the row reads ${f})`);
-    // Each part rounds to a whole person, so the three add up to the civ's people and its army within 1.5.
-    need(Math.abs(g + f + a - (civ.people + civ.army)) <= 1.5, `the Living parts (${g} + ${f} + ${a}) add up to its people and army (${(civ.people + civ.army).toFixed(2)})`);
+    // Each part rounds to a whole person, so the four add up to the civ's people and its army within 2.
+    need(Math.abs(g + f + h + a - (civ.people + civ.army)) <= 2, `the Living parts (${g} + ${f} + ${h} + ${a}) add up to its people and army (${(civ.people + civ.army).toFixed(2)})`);
   }
   // The Settled row: the civ's settled clans of its clans, as the view counts them; the civ's own clan is settled at founding.
   const settledRow = numberOf(civPanel, 'Settled');

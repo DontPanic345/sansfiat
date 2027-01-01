@@ -87,3 +87,5 @@ tuning from.
 7. An army its line home can't feed is paid along that line, at each good's weight, in any good its store holds that buys more food than its own weight in food at the nearest friendly market that trades it; it posts the pay in that market's clearing, the food waits at its stall there, and its line ends at the stall when that feeds it better than its store. A store keeps its armies' pay back from its keeping. (#356)
 
 ---
+
+8. An army's ring follows what its people eat and what their pack animals carry, because two armies of one civ can feed themselves at different distances. The civ's ring shows a warrior on foot. This revises 4. (#551)
