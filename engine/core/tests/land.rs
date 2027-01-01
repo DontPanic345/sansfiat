@@ -8,8 +8,8 @@ use engine::map::index;
 use engine::{units, Config, World, FOODS, TERRAIN};
 
 #[test]
-fn goods_are_the_five_foods() {
-    assert_eq!(FOODS, ["game", "grain", "fruit", "fish", "shellfish"]);
+fn the_foods_are_five_from_the_land_and_animals() {
+    assert_eq!(FOODS, ["game", "grain", "fruit", "fish", "shellfish", "animals"]);
     assert_eq!((GAME, GRAIN, FRUIT, FISH, SHELLFISH), (0, 1, 2, 3, 4));
 }
 

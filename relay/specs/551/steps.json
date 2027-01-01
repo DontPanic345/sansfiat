@@ -1,0 +1,54 @@
+[
+  {
+    "id": "build-1",
+    "title": "Animals carry: the rule, the order, the army's ring, the control flag, a stage test",
+    "part": "easel",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 0, New 1, Miss 3, Reach 2. Every rule and number is fixed and a running sketch is there to port, but animals leaking between stores, or a line that ignores them, shows only in games; the off digests catch the rest. About 30 files and 900 lines counting tests, pins, engine/AGENTS.md and view.rs's order list moved twice."
+  },
+  {
+    "id": "build-2",
+    "title": "Horsemen: a third fighter from the herding clans, their march and food, a stage test",
+    "part": "easel",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 0, New 1, Miss 3, Reach 2. Archers are the pattern for a kind; the march and the mount are new but sketched. About 25 files and 600 lines: the stack's length touches many tests. Kept apart from build-1 so each has its own off-digest proof."
+  },
+  {
+    "id": "build-3",
+    "title": "Animals and horsemen on the page",
+    "part": "easel",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 2: rows, buttons and words are fixed, but whether a beast and a horse read on the map is judged by eye. New 1, Miss 1, Reach 2. Sonnet because it looks at its own drawing. About 18 files and 800 lines, counting the army panel moved twice."
+  },
+  {
+    "id": "build-4",
+    "title": "What a horseman is worth: the AI's riders, tuned in games",
+    "part": "canvas",
+    "model": "opus",
+    "effort": "low",
+    "points": 10,
+    "why": "Open 4, New 1, Miss 3, Reach 2. The sketch shows riders move the map, and also that sent out at once they end games in 15 turns; what they should do is found by watching. After the page, so it watches there. Spec-review found a start that passes in watched games but fells too many led civs early, so what's open is the feel of the raid. The harnesses give a reading in half a minute a setting, so it needs no long run. About 8 files and 400 lines."
+  },
+  {
+    "id": "build-5",
+    "title": "The no-pack control in the sweep, and the readings",
+    "part": "easel",
+    "model": "haiku",
+    "effort": "medium",
+    "points": 3,
+    "why": "Open 0, New 1, Miss 1, Reach 1. Every measure is defined and judge_herds.rs and sweep_herds.rs are the pattern. After the canvas, because it measures the finished rules. Holds the one long run, waited on once, and two harness runs of a minute. About 9 files and 450 lines."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "Reads pack.rs, mounts.rs and ai_riders.rs cold against animals.md, supply.md and war.md, does checks.md on medium 9's page, reads judge.md against probe.md, follows a horse party on a seed nobody ran, and gives each owner line its verdict."
+  }
+]

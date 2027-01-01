@@ -1,0 +1,6 @@
+main 1 (30.856 ms a turn)
+head 1 (36.883 ms a turn)
+main 2 (30.816 ms a turn)
+head 2 (36.410 ms a turn)
+main 3 (31.095 ms a turn)
+head 3 (36.857 ms a turn)

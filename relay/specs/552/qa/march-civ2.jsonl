@@ -1,0 +1,4 @@
+{"map":"small:2","marches":{"n":6,"exact":6,"off":[]},"offBy":0,"raises":4,"raiseBad":[],"hungryGave":[],"armyTurns":25,"hungry":10,"routeNull":0}
+{"map":"small:61288","marches":{"n":5,"exact":5,"off":[]},"offBy":0,"raises":2,"raiseBad":[],"hungryGave":[],"armyTurns":16,"hungry":7,"routeNull":0,"obs":1}
+{"map":"medium:9","marches":{"n":27,"exact":25,"off":[{"said":4,"took":3,"days":14.33,"hungry":0,"to":205,"trace":[[368,37,205,3,1.666666666666666,3,null,false,0],[369,88,205,3,0.9999999999999991,1,null,false,0],[370,205,null,3,0,null,592,false,0]]}]},"offBy":2,"raises":13,"raiseBad":[],"hungryGave":[],"armyTurns":137,"hungry":50,"routeNull":0}
+{"map":"medium:8","marches":{"n":12,"exact":12,"off":[]},"offBy":0,"raises":17,"raiseBad":[],"hungryGave":[],"armyTurns":119,"hungry":47,"routeNull":0,"obs":8}

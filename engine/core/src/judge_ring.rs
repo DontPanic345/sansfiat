@@ -19,13 +19,13 @@ pub struct SupplyCiv {
     /// As `ring_pick`, at +200.
     pub ring_200: usize,
     pub held_ring_200: usize,
-    /// Army-turns with the army inside the civ's ring (its tile's share under one), and outside it.
+    /// Army-turns with the army inside its own ring (its tile's share under one, `units::ring_of`), and outside it.
     pub army_inside: u32,
     pub army_outside: u32,
     /// The hungry army-turns among each.
     pub army_inside_hungry: u32,
     pub army_outside_hungry: u32,
-    /// Army-turns outside the capital's own ring (`units::ring_capital`), whatever a settlement
+    /// Army-turns outside the capital's own ring as a bare warrior has it (`units::ring_capital`), whatever a settlement
     /// feeds, and the hungry turns among them.
     pub army_far: u32,
     pub army_far_hungry: u32,
@@ -129,15 +129,26 @@ impl Supply {
                 continue;
             }
             let Some(capital) = w.civs.get(&u.civ).map(|c| c.capital) else { continue };
-            let inside = if u.home == capital {
-                true
-            } else {
+            // Inside its civ's ring, a bare warrior's.
+            let bare = u.home == capital || {
                 let ring = rings.entry(u.civ).or_insert_with(|| units::ring(w, u.civ));
                 ring.get(&u.home).is_some_and(|&share| share < 1.0)
             };
+            // An army reads its own ring: its animals shrink its shares.
+            let inside = match kind {
+                UnitKind::Camp => {
+                    u.home == capital
+                        || rings
+                            .entry(u.civ)
+                            .or_insert_with(|| units::ring(w, u.civ))
+                            .get(&u.home)
+                            .is_some_and(|&share| share * u.stretch() < 1.0)
+                }
+                UnitKind::Scout => bare,
+            };
             let hungry = u.hungry > 0;
-            // Outside the capital's ring: as outside the ring, for a civ with no settlement.
-            let far = !inside
+            // Outside the capital's ring: as outside the civ's, for a civ with no settlement.
+            let far = !bare
                 || (u.home != capital && crate::settle::of(w, u.civ).next().is_some() && {
                     let ring = capitals.entry(u.civ).or_insert_with(|| units::ring_capital(w, u.civ));
                     !ring.get(&u.home).is_some_and(|&share| share < 1.0)

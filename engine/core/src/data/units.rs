@@ -182,10 +182,11 @@ pub enum Fighter {
     #[default]
     Warriors,
     Archers,
+    Horsemen,
 }
 
 impl Fighter {
-    pub const ALL: [Fighter; 2] = [Fighter::Warriors, Fighter::Archers];
+    pub const ALL: [Fighter; 3] = [Fighter::Warriors, Fighter::Archers, Fighter::Horsemen];
 
     pub fn index(self) -> usize {
         self as usize
@@ -204,22 +205,40 @@ pub struct FighterRules {
     pub attack: f64,
     /// Strength per person on a tile its side held at the turn's start.
     pub defence: f64,
+    /// Food a person of it eats a turn, in `UNIT.food`s.
+    pub eats: f64,
+    /// Days it walks for a day's labour.
+    pub march: f64,
     pub note: &'static str,
 }
 
 /// The kinds, indexed by `Fighter`.
-pub const FIGHTERS: [FighterRules; 2] = [
+pub const FIGHTERS: [FighterRules; Fighter::ALL.len()] = [
     FighterRules {
         name: "warriors",
         attack: 1.0,
         defence: 1.0,
+        eats: 1.0,
+        march: 1.0,
         note: "The measure of the others: a person with a club or spear, as good taking as holding.",
     },
     FighterRules {
         name: "archers",
         attack: 0.8,
         defence: 1.4,
+        eats: 1.0,
+        march: 1.0,
         note: "Bows hold ground from behind cover better than they take it; the fight is over one tile, so no range.",
+    },
+    FighterRules {
+        name: "horsemen",
+        attack: 1.25,
+        defence: 0.75,
+        eats: 1.5,
+        march: 2.0,
+        note: "A rider strikes harder than a walker and holds ground worse, eats for a horse as well, and covers two \
+               days of walking in one. Even strengths win fewer clans, and 1.5 and 0.5 take fewer tiles \
+               (relay/specs/551/canvas.md).",
     },
 ];
 
@@ -253,6 +272,26 @@ pub const FIGHT: FightRules = FightRules {
     note: "Tuned on small seed 2's stories (relay/specs/104/glaze.md): at rate 0.2 a fight moves Standing \
            and a party of 2-3 still lasts its contested turns; a beaten stack retreats a step and starves \
            or surrenders at surrender 3 (the stack's and surrender story's armies both do).",
+};
+
+/// The planner's horsemen (`units/ai_riders.rs`).
+pub struct RiderRules {
+    /// People: the smallest party that rides on a rival, for its land or its clans.
+    pub set: f64,
+    /// People: the smallest party that rides to win clans no civ has.
+    pub free: f64,
+    /// People: the most riders a party has.
+    pub most: f64,
+    pub note: &'static str,
+}
+
+pub const RIDERS: RiderRules = RiderRules {
+    set: 3.0,
+    free: 2.0,
+    most: 4.0,
+    note: "Tried on the seven retro maps and twelve others (relay/specs/551/canvas.md). Pairs that raid rivals bring \
+           down 5 of 21 idle led civs where threes bring down 2; pairs kept home wait tens of turns for a third. Six \
+           empty the stores and take no more.",
 };
 
 /// How the planner weighs clan homes (`units::ai_clans`).

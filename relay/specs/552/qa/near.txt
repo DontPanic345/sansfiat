@@ -1,0 +1,8 @@
+small:2 samples 79 no path 0 walk over twice the shortest 0 []
+small:3 samples 73 no path 0 walk over twice the shortest 0 []
+small:6 samples 58 no path 0 walk over twice the shortest 0 []
+small:9 samples 84 no path 0 walk over twice the shortest 23 [{"t":0,"civ":"Gold","steps":5,"days":13.3,"best":5},{"t":5,"civ":"Gold","steps":5,"days":13.3,"best":5}]
+small:61288 samples 64 no path 0 walk over twice the shortest 0 []
+medium:8 samples 93 no path 0 walk over twice the shortest 29 [{"t":10,"civ":"Gold","steps":6,"days":38,"best":13},{"t":15,"civ":"Gold","steps":6,"days":37.7,"best":13}]
+medium:9 samples 91 no path 0 walk over twice the shortest 0 []
+large:8 samples 77 no path 0 walk over twice the shortest 9 [{"t":10,"civ":"Gold","steps":6,"days":30.7,"best":11.3},{"t":65,"civ":"Gold","steps":6,"days":29.3,"best":11.3}]

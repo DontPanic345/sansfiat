@@ -1,0 +1,484 @@
+diff --git a/engine/core/examples/beer.rs b/engine/core/examples/beer.rs
+new file mode 100644
+index 0000000..2aeea29
+--- /dev/null
++++ b/engine/core/examples/beer.rs
+@@ -0,0 +1,66 @@
++//! #553's harness: seven retro maps on the AI, pick to +200, one line a map; sketch numbers from the environment.
++use engine::data::*;
++use engine::judge::Watch;
++use engine::{towns, settle, Action, Config, Phase, World};
++use std::collections::BTreeSet;
++use std::sync::{atomic::{AtomicUsize, Ordering}, Mutex};
++const R: [(&str, u32); 7] = [("large", 8), ("medium", 8), ("medium", 9), ("small", 2), ("small", 3), ("small", 6), ("small", 9)];
++fn main() {
++    let maps: Vec<(&str, u32)> = match std::env::var("SMALL") { Ok(n) => (20..20 + n.parse::<u32>().unwrap()).map(|s| ("small", s)).collect(), Err(_) => R.to_vec() };
++    let sets: Vec<String> = std::env::args().skip(1).collect();
++    let pool = |n: usize, f: &(dyn Fn(usize) + Sync)| { let next = AtomicUsize::new(0); std::thread::scope(|s| for _ in 0..4 { s.spawn(|| loop { let i = next.fetch_add(1, Ordering::SeqCst); if i >= n { break } f(i) }); }) };
++    let picks: Vec<Mutex<Option<World>>> = maps.iter().map(|_| Mutex::new(None)).collect();
++    pool(maps.len(), &|i| {
++        let mut w = World::new(Config { seed: maps[i].1, radius: size_radius(maps[i].0).unwrap(), ..Config::default() });
++        while w.phase == Phase::Pregame { w.run(1); }
++        *picks[i].lock().unwrap() = Some(w);
++    });
++    let out: Mutex<Vec<(usize, usize, Vec<f64>)>> = Mutex::new(vec![]);
++    pool(maps.len() * sets.len(), &|k| {
++        let (m, s) = (k / sets.len(), k % sets.len());
++        let w = picks[m].lock().unwrap().clone().unwrap();
++        SKC.with(|c| c.set(Sk::parse(&sets[s])));
++        let v = one(w);
++        out.lock().unwrap().push((s, m, v));
++    });
++    let mut o = out.into_inner().unwrap();
++    o.sort_by_key(|r| (r.0, r.1));
++    println!("{}", NAMES.iter().map(|n| format!("{n:>9}")).collect::<String>());
++    for (k, set) in sets.iter().enumerate() {
++        let rows: Vec<&Vec<f64>> = o.iter().filter(|r| r.0 == k).map(|r| &r.2).collect();
++        if std::env::var("V").is_ok() { for r in &rows { println!("{}", r.iter().map(|x| format!("{x:9.2}")).collect::<String>()); } }
++        println!("{} {set}", (0..NAMES.len()).map(|i| { let t: f64 = rows.iter().map(|r| r[i]).sum(); if NAMES[i].ends_with('%') { format!("{:9.2}", t / rows.len() as f64) } else { format!("{t:9.1}") } }).collect::<String>());
++    }
++}
++const NAMES: [&str; 17] = ["capT200", "capTurns", "alive", "atciv200", "share%", "atcivAvg", "atcap200", "towns200", "brewers", "beerMade", "feastT", "starve%", "people", "joined", "land", "clans200", "caphomes"];
++fn one(mut w: World) -> Vec<f64> {
++    w.act(Action::ChooseCiv { civ: None }).unwrap();
++    let pick = w.turn;
++    let mut watch = Watch::new(&w);
++    let (mut capt, mut at, mut made, mut feast, mut st, mut ct, mut chg) = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
++    let civm = |w: &World| -> BTreeSet<u32> { engine::civs::alive(w).map(|c| c.market).chain(w.settlements.values().map(|s| s.market)).collect() };
++    let capts = |w: &World| { let caps: BTreeSet<usize> = engine::civs::alive(w).map(|c| c.capital).collect(); towns::towns(w).iter().filter(|t| caps.contains(&t.tile)).count() as f64 };
++    let mut seen: std::collections::BTreeMap<usize, (u32, u32, usize)> = Default::default();
++    let mut own: std::collections::BTreeMap<u32, Option<u32>> = Default::default();
++    while w.turn < pick + 200 {
++        w.run(1); watch.turn(&w);
++        let cm = civm(&w);
++        capt += capts(&w) / 200.0;
++        at += w.clans.values().filter(|c| c.market.is_some_and(|m| cm.contains(&m))).count() as f64 / 200.0;
++        for m in w.markets.values().filter(|m| m.feast > 0.0) { let n = w.clans.values().filter(|c| c.market == Some(m.id)).count(); let e = seen.entry(m.tile).or_insert((w.turn - pick, 0, 0)); e.1 += 1; e.2 = e.2.max(n); }
++        made += w.clans.values().map(|c| c.brew).sum::<f64>() / 200.0;
++        feast += w.markets.values().map(|m| m.feast).sum::<f64>() / 200.0;
++        for c in w.clans.values() { ct += 1.0; st += c.starving as u8 as f64; if own.insert(c.id, c.civ).is_some_and(|o| o != c.civ) { chg += 1.0; } }
++    }
++    let _ = settle::roots(&w, 0);
++    if std::env::var("V").is_ok() { let caps: Vec<String> = w.civs.values().map(|c| format!("{} {} cap {} first/turns/most {:?} settled {}", c.name, c.id, c.capital, seen.get(&c.capital), w.clans.values().filter(|k| k.civ == Some(c.id) && k.settled).count())).collect(); println!("r{} seed {} pick {pick} | {} | tiles {}", w.config.radius, w.config.seed, caps.join(" | "), seen.len()); }
++    let cm = civm(&w);
++    let caps: BTreeSet<u32> = engine::civs::alive(&w).map(|c| c.market).collect();
++    let atn = w.clans.values().filter(|c| c.market.is_some_and(|m| cm.contains(&m))).count() as f64;
++    let capat: BTreeSet<usize> = engine::civs::alive(&w).map(|c| c.capital).collect();
++    vec![capts(&w), capt, caps.len() as f64, atn, 100.0 * atn / w.clans.len() as f64, at,
++        w.clans.values().filter(|c| c.market.is_some_and(|m| caps.contains(&m))).count() as f64,
++        towns::towns(&w).len() as f64, w.clans.values().filter(|c| c.settled && c.fields > 0.0).count() as f64, made, feast, 100.0 * st / ct,
++        w.clans.values().map(|c| c.people).sum(), w.civs.values().map(|c| c.joined as f64).sum(), chg, w.clans.len() as f64,
++        w.clans.values().filter(|c| capat.contains(&c.home)).count() as f64]
++}
+diff --git a/engine/core/examples/led.rs b/engine/core/examples/led.rs
+new file mode 100644
+index 0000000..d89dec2
+--- /dev/null
++++ b/engine/core/examples/led.rs
+@@ -0,0 +1,47 @@
++//! #551's led harness: each civ of the seven retro maps led by a player who raises 2 (or 4) warriors onto the
++//! capital and does nothing more, for 60 turns: the turn after the pick its capital falls. The AI plays the rest.
++//! Copy to engine/core/examples/led.rs (don't commit it there), then from engine/:
++//!   cargo build --release -p engine --example led
++//!   target/release/examples/led off on
++//! `off` is the control (`Config.pack` off). About 30 s a setting. SMALL=12 plays small maps 20 to 31 instead, as packs.rs does.
++use engine::data::*;
++use engine::{units, Action, Config, Order, Phase, UnitKind, World};
++const R: [(&str, u32); 7] = [("large", 8), ("medium", 8), ("medium", 9), ("small", 2), ("small", 3), ("small", 6), ("small", 9)];
++fn main() {
++    let sets: Vec<String> = std::env::args().skip(1).collect();
++    let maps: Vec<(&str, u32)> = match std::env::var("SMALL") { Ok(n) => (20..20 + n.parse::<u32>().unwrap()).map(|s| ("small", s)).collect(), Err(_) => R.to_vec() };
++    let rows: Vec<(String, f64, u32, Option<u32>)> = std::thread::scope(|s| {
++        let runs: Vec<_> = maps.iter().map(|&(size, seed)| (size, seed, &sets)).map(|(size, seed, sets)| s.spawn(move || map(size, seed, sets))).collect();
++        runs.into_iter().flat_map(|r| r.join().unwrap()).collect()
++    });
++    for set in &sets {
++        for want in [2.0, 4.0] {
++            let of: Vec<_> = rows.iter().filter(|r| &r.0 == set && r.1 == want).collect();
++            let mut falls: Vec<(u32, u32)> = of.iter().filter_map(|r| r.3.map(|t| (t, r.2))).collect();
++            falls.sort();
++            println!("{set}, {want} warriors: {} of {} fell, (turn, civ) {falls:?}", falls.len(), of.len());
++        }
++    }
++}
++fn map(size: &str, seed: u32, sets: &[String]) -> Vec<(String, f64, u32, Option<u32>)> {
++    let mut base = World::new(Config { seed, radius: size_radius(size).unwrap(), ..Config::default() });
++    while base.phase == Phase::Pregame { base.run(1); }
++    let civs: Vec<u32> = { let mut c = base.clone(); c.act(Action::ChooseCiv { civ: None }).unwrap(); c.civs.keys().copied().collect() };
++    let mut out = Vec::new();
++    for set in sets { for &me in &civs { for want in [2.0, 4.0] {
++        let mut w = base.clone();
++        SKC.with(|c| c.set(Sk::parse(set)));
++        w.act(Action::ChooseCiv { civ: Some(me) }).unwrap();
++        let pick = w.turn;
++        while w.turn < pick + 60 && !w.civs[&me].is_out() && !matches!(w.phase, Phase::Over(_)) {
++            let army = units::camp(&w, me).map(|u| (u.id, u.people));
++            if army.map_or(0.0, |a| a.1) < want {
++                let order = Order::Raise { n: 1, kind: UnitKind::Camp, fighter: Fighter::Warriors, into: army.map(|a| a.0), at: None };
++                let _ = w.act(Action::Order { civ: me, order });
++            }
++            w.act(Action::EndTurn).unwrap();
++        }
++        out.push((set.clone(), want, me, w.civs[&me].is_out().then(|| w.turn - pick)));
++    }}}
++    out
++}
+diff --git a/engine/core/examples/watch.rs b/engine/core/examples/watch.rs
+new file mode 100644
+index 0000000..b7e2eca
+--- /dev/null
++++ b/engine/core/examples/watch.rs
+@@ -0,0 +1,27 @@
++//! Watches one civ's capital on small 9: beer, the feast and who walks there, beside the control.
++use engine::data::*; use engine::{Action, Config, Phase, World};
++fn main() {
++    let a: Vec<String> = std::env::args().collect();
++    let (seed, k, size) = (a[1].parse().unwrap(), a[2].parse::<usize>().unwrap(), &a[3]);
++    let mut base = World::new(Config { seed, radius: size_radius(size).unwrap(), ..Config::default() });
++    while base.phase == Phase::Pregame { base.run(1); }
++    let civ = *base.civs.keys().nth(k).unwrap();
++    for set in &a[4..] {
++        SKC.with(|c| c.set(Sk::parse(set)));
++        let mut w = base.clone(); w.act(Action::ChooseCiv { civ: Some(civ) }).unwrap(); let pick = w.turn;
++        println!("== {set}: civ {civ} capital {} market {} pick {pick}", w.civs[&civ].capital, w.civs[&civ].market);
++        let mut was: Vec<u32> = vec![];
++        while w.turn < pick + 60 && !matches!(w.phase, Phase::Over(_)) {
++            w.act(Action::EndTurn).unwrap();
++            let c = &w.civs[&civ]; let m = c.market; let cap = c.capital;
++            let now: Vec<u32> = w.clans.values().filter(|c| c.market == Some(m)).map(|c| c.id).collect();
++            let came: Vec<String> = now.iter().filter(|i| !was.contains(i)).map(|i| format!("{i}{}", if w.clans[i].civ == Some(civ) { "" } else { "*" })).collect();
++            let t = w.turn - pick;
++            if t <= 12 || t % 10 == 0 {
++                let br: Vec<String> = w.clans.values().filter(|c| c.brew > 0.01 && c.market == Some(m)).take(4).map(|c| format!("{}:{:.2}/{:.2}", c.id, c.brew, c.store[BEER])).collect();
++                println!("+{t} clans {} homes {} feast {:.2} beer {:.2} brewers {} [{}] came {}", now.len(), w.clans.values().filter(|c| c.home == cap).count(), w.markets[&m].feast, w.civs[&civ].store[BEER], w.clans.values().filter(|c| c.brew > 0.01 && c.civ == Some(civ)).count(), br.join(" "), came.join(","));
++            }
++            was = now;
++        }
++    }
++}
+diff --git a/engine/core/src/actors.rs b/engine/core/src/actors.rs
+index 25bf03c..5360f98 100644
+--- a/engine/core/src/actors.rs
++++ b/engine/core/src/actors.rs
+@@ -125,7 +125,7 @@ pub fn spoil_keeping(store: &mut Basket, back: f64) -> f64 {
+         let rate = match GOOD[g].uses {
+             Use::Food => GOOD[g].spoil * (1.0 - spared),
+             Use::Keeps => GOOD[g].spoil + (1.0 - GOOD[g].spoil) * used,
+-            Use::Arms => GOOD[g].spoil,
++            Use::Arms | Use::Feast => GOOD[g].spoil,
+         };
+         let held_back = if GOOD[g].uses == Use::Keeps && salt > 0.0 { store[g] * back / salt } else { 0.0 };
+         store[g] = held_back + (store[g] - held_back) * (1.0 - rate);
+@@ -157,6 +157,7 @@ pub fn worths(b: &Basket, people: f64) -> Basket {
+         Use::Food => 1.0,
+         Use::Keeps => (loss / KEEPING.want_at).min(1.0),
+         Use::Arms => TOOLS.want * (1.0 - tooled(b, people)),
++        Use::Feast => 0.0,
+     })
+ }
+ 
+@@ -184,7 +185,7 @@ pub fn keeps_back(b: &Basket, people: f64) -> Basket {
+         let want = match GOOD[g].uses {
+             Use::Keeps => &mut need,
+             Use::Arms => &mut tools,
+-            Use::Food => return 0.0,
++            Use::Food | Use::Feast => return 0.0,
+         };
+         let kept = b[g].min(*want);
+         *want -= kept;
+@@ -210,6 +211,7 @@ pub fn civ_holds(cap: f64) -> Basket {
+         Use::Food => f64::INFINITY,
+         Use::Keeps => KEEPING.civ_turns * cap / KEEPING.keeps,
+         Use::Arms => ARMS.hold,
++        Use::Feast => sk().cap,
+     })
+ }
+ 
+diff --git a/engine/core/src/clans.rs b/engine/core/src/clans.rs
+index 1ce0646..fb453b3 100644
+--- a/engine/core/src/clans.rs
++++ b/engine/core/src/clans.rs
+@@ -93,6 +93,8 @@ pub struct Clan {
+     /// The days this turn's children cost it, out of its next harvest's labour (`CLAN.child_days`).
+     #[serde(default, skip_serializing_if = "crate::settling::is_none")]
+     pub nursing: f64,
++    #[serde(skip)]
++    pub brew: f64,
+     /// People born to it, and people it lost to crowding, this turn (`eat`): the judge's readings.
+     #[serde(skip)]
+     pub born: f64,
+@@ -208,6 +210,7 @@ pub fn new_clan(id: u32, home: usize, people: f64) -> Clan {
+         settled: false,
+         settle_run: 0,
+         nursing: 0.0,
++        brew: 0.0,
+         born: 0.0,
+         crowded: 0.0,
+     }
+@@ -235,6 +238,16 @@ pub fn harvest(w: &mut World) {
+     // Pass one reaps every clan before any take or field total is written: each reads last turn's
+     // `Tile.field` (the room `fields::room` leaves it) and the stock, and a clan gathers only its own
+     // claims, so no two clans read one stock.
++    for c in w.clans.values_mut() {
++        c.brew = 0.0;
++        if sk().on > 0.0 && c.settled && c.fields > 0.0 && !c.starving {
++            let days = sk().share * c.people * CLAN.work;
++            let spare = (c.store[GRAIN] + c.harvest[GRAIN] - sk().keep * c.people).max(0.0);
++            let room = (sk().hold * c.people - c.store[BEER]).max(0.0);
++            let made = (days / (sk().day * DAY)).min(spare / sk().grain).min(room);
++            c.brew = made;
++        }
++    }
+     let mut reaps: Vec<(u32, Walks, Vec<f64>, reap::Reaped)> = Vec::new();
+     for id in shuffled(w) {
+         let c = &w.clans[&id];
+@@ -298,6 +311,11 @@ pub fn harvest(w: &mut World) {
+         let (larder, herd) = (c.larder(), c.stock());
+         c.carry = reaped.carry;
+         c.basket = std::array::from_fn(|f| larder[f] + food[f] + reaped.dug[f]);
++        c.brew = c.brew.min((c.basket[GRAIN] - sk().keep * people).max(0.0) / sk().grain);
++        if sk().fed > 0.0 { c.brew = c.brew.min((nutrition(&c.basket, people) - sk().fed * people).max(0.0) / CLAN.excess_value / sk().grain); }
++        c.basket[BEER] += c.brew;
++        c.basket[GRAIN] -= c.brew * sk().grain;
++        c.harvest[GRAIN] = (c.harvest[GRAIN] - c.brew * sk().grain).max(0.0);
+         if exchange {
+             // Each source's dig arrives in the clan's one place for its wares.
+             let mut held = c.store;
+diff --git a/engine/core/src/data/civs.rs b/engine/core/src/data/civs.rs
+index a1f353e..2c3adf4 100644
+--- a/engine/core/src/data/civs.rs
++++ b/engine/core/src/data/civs.rs
+@@ -24,7 +24,7 @@ pub struct CivRules {
+ }
+ 
+ pub const CIV: CivRules = CivRules {
+-    endowment: [0.0, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
++    endowment: [0.0, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     bridge_span: 1,
+     levy: 0.2,
+     levy_goods: 1.0,
+diff --git a/engine/core/src/data/goods.rs b/engine/core/src/data/goods.rs
+index a8fdd00..151f219 100644
+--- a/engine/core/src/data/goods.rs
++++ b/engine/core/src/data/goods.rs
+@@ -10,6 +10,8 @@ pub enum Use {
+     /// Raises the strength of the warriors raised from the store it lies in, and is used up at the
+     /// raising (`ARMS`).
+     Arms,
++    /// Drunk at a feast.
++    Feast,
+ }
+ 
+ /// A row of the goods table. Eating, spoiling, `market::total` and the market's worth read it. The
+@@ -36,7 +38,7 @@ const fn food(name: &'static str) -> Good {
+ /// at a fifth of food's weight, and a store loses none of either but by using it. A day of work at a
+ /// source gives 0.25 of obsidian and 0.75 of salt: a pan gives three times a hill, so enough salt reaches a
+ /// civ's store to pay an army abroad.
+-pub const GOOD: [Good; 8] = [
++pub const GOOD: [Good; 9] = [
+     food("game"),
+     food("grain"),
+     food("fruit"),
+@@ -45,6 +47,7 @@ pub const GOOD: [Good; 8] = [
+     Good { name: "animals", weight: 0.5, spoil: 0.1, eaten: true, uses: Use::Food, dig: 0.0 },
+     Good { name: "salt", weight: 0.2, spoil: 0.0, eaten: false, uses: Use::Keeps, dig: 0.75 },
+     Good { name: "obsidian", weight: 0.2, spoil: 0.0, eaten: false, uses: Use::Arms, dig: 0.25 },
++    Good { name: "beer", weight: 0.5, spoil: 0.3, eaten: false, uses: Use::Feast, dig: 0.0 },
+ ];
+ pub const N: usize = GOOD.len();
+ /// The goods' names, in the table's order.
+@@ -91,6 +94,12 @@ pub const SHELLFISH: usize = 4;
+ pub const ANIMALS: usize = 5;
+ pub const SALT: usize = 6;
+ pub const OBSIDIAN: usize = 7;
++pub const BEER: usize = 8;
++#[derive(Clone, Copy)]
++pub struct Sk { pub on: f64, pub share: f64, pub day: f64, pub grain: f64, pub hold: f64, pub keep: f64, pub cap: f64, pub gift: f64, pub draw: f64, pub each: f64, pub worth: f64, pub home: f64, pub all: f64, pub yld: f64, pub reach: f64, pub fed: f64, pub mem: f64, pub any: f64, }
++impl Sk { pub fn parse(t: &str) -> Sk { let v = |k: &str, d: f64| t.split_whitespace().filter_map(|x| x.split_once('=')).find(|x| x.0 == k).map_or(d, |x| x.1.parse().unwrap()); Sk { on: v("ON", 1.0), share: v("SHARE", 0.1), day: v("DAYB", 0.5), grain: v("GRAIN", 1.0), hold: v("HOLD", 0.5), keep: v("KEEP", 0.4), cap: v("CAP", 20.0), gift: v("GIFT", 4.0), draw: v("DRAW", 7.0), each: v("EACH", 0.1), worth: v("WORTH", 3.0), home: v("HOME_", 0.0), all: v("ALL", 0.0), yld: v("YLD", 1.0), reach: v("REACH", 0.0), fed: v("FED", 0.0), mem: v("MEM", 0.0), any: v("ANY", 0.0), } } }
++thread_local! { pub static SKC: std::cell::Cell<Sk> = std::cell::Cell::new(Sk::parse("ON=0")); }
++pub fn sk() -> Sk { SKC.with(|c| c.get()) }
+ 
+ /// Where the goods that aren't eaten come from, and how a clan gathers them (`map.rs`, `reap::reap`).
+ pub struct SourceRules {
+diff --git a/engine/core/src/data/map.rs b/engine/core/src/data/map.rs
+index b907782..ebf7414 100644
+--- a/engine/core/src/data/map.rs
++++ b/engine/core/src/data/map.rs
+@@ -31,28 +31,28 @@ pub const TERRAIN: [Terrain; 8] = [
+         color: "#c9b77a",
+         land: true,
+         move_cost: Some(1.0 * DAY),
+-        food: [1.0, 0.0, 0.0, 4.0, 3.0, 0.0, 0.0, 0.0],
++        food: [1.0, 0.0, 0.0, 4.0, 3.0, 0.0, 0.0, 0.0, 0.0],
+     },
+     Terrain {
+         name: "plains",
+         color: "#9cbf5a",
+         land: true,
+         move_cost: Some(1.0 * DAY),
+-        food: [3.0, 4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
++        food: [3.0, 4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     },
+     Terrain {
+         name: "forest",
+         color: "#3f7a3a",
+         land: true,
+         move_cost: Some(2.0 * DAY),
+-        food: [3.0, 0.0, 4.0, 0.0, 0.0, 0.0, 0.0, 0.0],
++        food: [3.0, 0.0, 4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     },
+     Terrain {
+         name: "hills",
+         color: "#8a7a5c",
+         land: true,
+         move_cost: Some(2.0 * DAY),
+-        food: [2.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
++        food: [2.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     },
+     Terrain { name: "mountain", color: "#6e6a73", land: false, move_cost: None, food: [0.0; N] },
+     Terrain { name: "desert", color: "#e0cf94", land: true, move_cost: Some(2.0 * DAY), food: [0.0; N] },
+@@ -61,7 +61,7 @@ pub const TERRAIN: [Terrain; 8] = [
+         color: "#5b8c78",
+         land: true,
+         move_cost: Some(3.0 * DAY),
+-        food: [2.0, 2.0, 0.0, 4.0, 3.0, 0.0, 0.0, 0.0],
++        food: [2.0, 2.0, 0.0, 4.0, 3.0, 0.0, 0.0, 0.0, 0.0],
+     },
+ ];
+ 
+@@ -192,7 +192,7 @@ pub struct Features {
+     pub river: [f64; N],
+ }
+ 
+-pub const FEATURES: Features = Features { river: [0.0, 1.0, 0.0, 5.0, 0.0, 0.0, 0.0, 0.0] };
++pub const FEATURES: Features = Features { river: [0.0, 1.0, 0.0, 5.0, 0.0, 0.0, 0.0, 0.0, 0.0] };
+ 
+ pub struct RiverRules {
+     /// Extra days a step to enter a river tile off its course, unless a trail bridges it.
+@@ -223,6 +223,7 @@ pub const FOOD: [Food; N] = [
+     Food { regen: 0.0, breeds: false, restock: 0.0 },
+     Food { regen: 0.0, breeds: false, restock: 0.0 },
+     Food { regen: 0.0, breeds: false, restock: 0.0 },
++    Food { regen: 0.0, breeds: false, restock: 0.0 },
+ ];
+ 
+ /// The range a tile's fertility scales its caps by.
+diff --git a/engine/core/src/gifts.rs b/engine/core/src/gifts.rs
+index 92900a4..76fdca7 100644
+--- a/engine/core/src/gifts.rs
++++ b/engine/core/src/gifts.rs
+@@ -230,3 +230,28 @@ pub fn near_words(w: &World, civ: u32, near: Option<Near>) -> String {
+         if n.clans == 1 { "" } else { "s" }
+     )
+ }
++
++pub fn feast(w: &mut World, mid: u32, ids: &[u32]) {
++    w.markets.get_mut(&mid).unwrap().feast *= sk().mem;
++    if !w.phase.playing() || sk().on == 0.0 { return; }
++    let Some((civ, tile)) = crate::civs::alive(w).find(|c| c.market == mid).map(|c| (c.id, c.capital))
++        .or_else(|| settle::of_market(w, mid).map(|s| (s.civ, s.tile))) else { return };
++    if sk().reach > 0.0 && w.civs[&civ].capital != tile { return; }
++    let people: f64 = ids.iter().map(|i| w.clans[i].people).sum();
++    if people <= 0.0 { return; }
++    let held = settle::store(w, civ, tile).map_or(0.0, |s| s.store[BEER]);
++    let give = held.min(sk().gift);
++    if give < 0.05 { return; }
++    ledger::with(w, civ, tile, ledger::Cause::Gift, |a| a.store[BEER] -= give);
++    w.markets.get_mut(&mid).unwrap().feast += (1.0 - sk().mem) * (give / (sk().each * people)).min(1.0);
++    let sum: f64 = ids.iter().filter(|i| w.clans[i].civ != Some(civ)).map(|i| w.clans[i].people).sum();
++    let to = if sk().all > 0.0 { people } else { sum };
++    if to <= 0.0 { return; }
++    for i in ids {
++        let c = w.clans.get_mut(i).unwrap();
++        if c.civ == Some(civ) { continue; }
++        let lean = leaning::gift_leaning(sk().worth * give * c.people / to, c.people, false);
++        *c.leaning.entry(civ).or_insert(0.0) += lean;
++        *c.gifts.entry(civ).or_insert(0.0) += lean;
++    }
++}
+diff --git a/engine/core/src/homes.rs b/engine/core/src/homes.rs
+index 27825f7..590a437 100644
+--- a/engine/core/src/homes.rs
++++ b/engine/core/src/homes.rs
+@@ -107,7 +107,8 @@ pub fn step(w: &World, prices: &mut Prices, c: &Clan, changed: &[usize]) -> Opti
+     }
+     let value = |prices: &mut Prices, home: usize, territory: &[usize]| {
+         let (routes, gain) = prices.routes(w, c, home);
+-        reap::could_reap(w, c.id, c.people, &c.larder(), &routes, home, territory, Split::planned(c)) + gain / c.people
++        let at = c.market.and_then(|m| w.markets.get(&m)).map_or(0.0, |m| sk().home * m.feast / (1.0 + f64::from(steps(w, home, m.tile))));
++        at + reap::could_reap(w, c.id, c.people, &c.larder(), &routes, home, territory, Split::planned(c)) + gain / c.people
+     };
+     // The territory from `home`: the changed territory with `home` in it, less the tiles another clan
+     // holds other than the home, trimmed to the radius.
+@@ -139,7 +140,7 @@ pub fn step(w: &World, prices: &mut Prices, c: &Clan, changed: &[usize]) -> Opti
+         weigh(prices, home, land(home), "moved its home to the middle of its land");
+     }
+     let festival = c.market.and_then(|m| w.markets.get(&m)).map(|m| m.tile);
+-    if let Some(t) = festival.filter(|&t| farmer && t != c.home) {
++    if let Some(t) = festival.filter(|&t| (farmer || sk().any > 0.0) && t != c.home) {
+         let d = steps(w, c.home, t);
+         let near = neighbours(w, c.home)
+             .filter(|&n| TERRAIN[w.tiles[n].terrain].land && passable(w, n) && steps(w, n, t) < d)
+diff --git a/engine/core/src/jobs.rs b/engine/core/src/jobs.rs
+index 4213f0a..95b6afd 100644
+--- a/engine/core/src/jobs.rs
++++ b/engine/core/src/jobs.rs
+@@ -71,7 +71,7 @@ pub fn of_clan(
+ ) -> Jobs {
+     let c = w.clans.get(&id);
+     let dig = !c.is_some_and(|c| c.starving);
+-    let nursing = c.map_or(0.0, |c| c.nursing);
++    let nursing = c.map_or(0.0, |c| c.nursing + c.brew * sk().day * DAY);
+     jobs(w, people, routes, tiles, yearly, split, gathers, dig, nursing)
+ }
+ 
+diff --git a/engine/core/src/markets.rs b/engine/core/src/markets.rs
+index c2e14d2..d817f97 100644
+--- a/engine/core/src/markets.rs
++++ b/engine/core/src/markets.rs
+@@ -53,6 +53,8 @@ pub struct Market {
+     /// This turn's clearings here, each row's net and the prices it cleared at (`judge_trade`). Derived, not
+     /// saved: the judge reads it in the turn, so the exchange-off control has its trade group too.
+     #[serde(skip)]
++    pub feast: f64,
++    #[serde(skip)]
+     pub cleared: Vec<Cleared>,
+ }
+ 
+@@ -74,7 +76,7 @@ pub fn reach(w: &World, tile: usize) -> BTreeMap<usize, f64> {
+ /// surplus.
+ pub fn desire(m: &Market, surplus: bool) -> f64 {
+     let company = MARKET.company * m.traders.min(MARKET.company_cap) as f64;
+-    MARKET.desire + company + if surplus { MARKET.gather_bonus } else { 0.0 }
++    MARKET.desire + company + if surplus { MARKET.gather_bonus } else { 0.0 } + sk().draw * m.feast
+ }
+ 
+ /// What a clan brings to a festival: the share of its food, the people who walk it there (one for each
+@@ -405,6 +407,7 @@ fn clear_at(w: &mut World, mid: u32, ids: &[u32]) {
+         let spare = gifts::spare(w, civ, tile);
+         gifts::give(w, civ, mid, tile, ids, &mut kept[..ids.len()], spare);
+     }
++    crate::gifts::feast(w, mid, ids);
+     let m = w.markets.get_mut(&mid).unwrap();
+     let c = clear(&brought, &worths, &m.prices, &Params::default());
+     if c.cleared {
+@@ -646,6 +649,7 @@ pub fn raise(w: &mut World, tile: usize) -> u32 {
+         town: false,
+         wares: 0.0,
+         ware: [0.0; N],
++        feast: 0.0,
+         cleared: Vec::new(),
+     };
+     w.markets.insert(id, m);
+diff --git a/engine/core/src/stage.rs b/engine/core/src/stage.rs
+index 64755d5..d4d6d9c 100644
+--- a/engine/core/src/stage.rs
++++ b/engine/core/src/stage.rs
+@@ -409,6 +409,7 @@ pub fn open_market(w: &mut World, tile: usize) -> u32 {
+         id,
+         tile,
+         founded: 0,
++        feast: 0.0,
+         prices: [1.0; N],
+         goods: Vec::new(),
+         activity: 2.0 * crate::data::MARKET.min_attendance,

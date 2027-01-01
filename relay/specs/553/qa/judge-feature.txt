@@ -1,0 +1,18 @@
+turn 249 (+0): civ 347 9.9%, civ 348 6.3%, civ 349 13.6%; leader civ 349
+turn 259 (+10): civ 347 12.1%, civ 348 14.1%, civ 349 17.0%; leader civ 349
+turn 269 (+20): civ 347 0.0%, civ 348 20.1%, civ 349 16.3%; leader civ 348
+turn 279 (+30): civ 347 0.0%, civ 348 21.0%, civ 349 20.1%; leader civ 348
+turn 289 (+40): civ 347 0.0%, civ 348 25.5%, civ 349 27.2%; leader civ 349
+turn 299 (+50): civ 347 0.0%, civ 348 28.2%, civ 349 33.4%; leader civ 349
+led civ 348: Standing at +55 36.2% (rank 1) in the game, 20.7% (rank 2) with every civ on the AI, 10.0% (rank 3) idle led civ
+end (game / control / idle): conquest +55 rank 1 / goes on +55 rank 2 / goes on +55 rank 3
+land (game / control): 28 / 81 tiles claimed
+doubt (game / control): lead changes 5 / 2, spread +55 0.362 / 0.285, swings 1 / 1
+motion (game / control): clans changed 116 / 79, people 741.4 / 475.5, land tiles 182 / 163, clans left 0 / 0, claimed tiles taken 26 / 20
+fight (game / control): people fallen 1.80 / 14.39, tiles taken 0 / 4, armies surrendered 0 / 1
+fight by civ (game): 347: fallen 0.75 taken 0 surrendered 0; 348: fallen 0.00 taken 0 surrendered 0; 349: fallen 1.05 taken 0 surrendered 0
+fields (game / control): farming share at +200 - / -, field tiles at +200 - / -, store turns at a pack 36 / 45 of 55
+trade (game): army-turns fed at a foreign market 5 (food 6.0 of 24.9 needed), at its own 0, unit-turns trading 5; trades 7489, largest count share at +200 beer 0.0%, by worth beer 0.0%
+settling, led civ (game / control): settled at +100 - / -, at +200 - / -, settles 7 / 8, back to gathering 3 / 1; towns at +200 0 / 0, capital towns 0 / 0
+player orders: 680 (disband 13, move 603, raise 60, route 1, setFeast 1, setGift 2), 1236.36 per 100 turns; turns with none 23 of 55, longest run 3
+player lines: 0 refused, 50 noted

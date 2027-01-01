@@ -142,9 +142,13 @@ pub(crate) fn judge_game(args: &[String]) -> Result<(), String> {
                 acted = true;
                 *by_kind.entry(order.kind().to_string()).or_insert(0) += 1;
             }
-            Action::SetKeep { .. } | Action::SetGift { .. } => {
+            Action::SetKeep { .. } | Action::SetGift { .. } | Action::SetFeast { .. } => {
                 acted = true;
-                let kind = if matches!(a, Action::SetKeep { .. }) { "setKeep" } else { "setGift" };
+                let kind = match a {
+                    Action::SetKeep { .. } => "setKeep",
+                    Action::SetGift { .. } => "setGift",
+                    _ => "setFeast",
+                };
                 *by_kind.entry(kind.to_string()).or_insert(0) += 1;
             }
         }

@@ -75,7 +75,7 @@ try {
   need(rows.length > 5 && alone, `each of the ${rows.length} pressable things has a selector that picks it alone`);
   const actions = await page.eval(`game.ui('action')`);
   const named = (a) => actions.find((r) => r.action === a);
-  for (const a of ['gift-minus-1', 'gift-plus-1', 'keep-minus-1', 'keep-plus-1']) need(!!named(a), `the civ's row has ${a}`);
+  for (const a of ['gift-minus-1', 'gift-plus-1']) need(!!named(a), `the civ's row has ${a}`);
   need(actions.every((r) => r.selector.includes('[data-action=')), 'each action button is picked by its data-action');
   need((await page.eval(`document.getElementById('detail').dataset.key`)) === `civ:${me}`, 'the panel carries its key');
   await page.shot(join(out, 'civ-panel.png'), 1);

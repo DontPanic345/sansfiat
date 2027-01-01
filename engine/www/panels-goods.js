@@ -5,15 +5,22 @@ import { f2 } from './panels.js';
 
 const cap = (g) => `${g[0].toUpperCase()}${g.slice(1)}`;
 
-/** A number row for each of salt and obsidian in a store: with `always`, a row for each even at 0; else only
- *  when held. With `at` (the store's tile) each row picks its good: a click shows its chains on the map, and a
+/** What each ware is for, as its row's tooltip says it. */
+const WORDS = {
+  salt: (what) => `Salt in ${what}: it keeps the food there from spoiling, and is used up doing it`,
+  obsidian: (what, rules) => `Obsidian in ${what}: a warrior raised from the store takes ${rules.arms.each} of it for a blade`,
+  beer: (what, rules) => `Beer in ${what}: a civ gives it at its market for a feast, which draws clans there. It isn’t food for hunger and spoils fast, ${Math.round(100 * rules.beer.spoil)}% a turn where grain spoils ${Math.round(100 * rules.beer.food_spoil)}%`,
+};
+
+/** A number row for each ware (salt, obsidian, beer) in a store: with `always` true, a row for each even at 0;
+ *  else when held, or when `always(f)` says so. With `at` (the store's tile) each row picks its good: a click shows its chains on the map, and a
  *  second click clears them (`ctx.good`, marked). */
 export function wareRows(ctx, store, always, what, at = null) {
   return ctx.goods
     .map((g, f) => ({ g, f }))
-    .filter(({ f }) => f >= ctx.rules.foods && (always || store[f] > 0.005))
+    .filter(({ f }) => f >= ctx.rules.foods && (always === true || store[f] > 0.005 || (!!always && always(f))))
     .map(({ g, f }) => {
-      const tip = f === ctx.rules.foods ? `Salt in ${what}: it keeps the food there from spoiling, and is used up doing it` : `Obsidian in ${what}: a warrior raised from the store takes ${ctx.rules.arms.each} of it for a blade`;
+      const tip = WORDS[g](what, ctx.rules);
       const row = { label: cap(g), value: f2(store[f]), tip };
       if (at == null) return row;
       const picked = ctx.good?.store === at && ctx.good.name === g;

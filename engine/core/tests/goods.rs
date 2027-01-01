@@ -20,7 +20,7 @@ fn basket(food: f64, salt: f64, obsidian: f64) -> Basket {
 
 #[test]
 fn every_good_has_a_use_and_only_food_is_eaten() {
-    assert_eq!(GOODS, ["game", "grain", "fruit", "fish", "shellfish", "salt", "obsidian"]);
+    assert_eq!(GOODS, ["game", "grain", "fruit", "fish", "shellfish", "animals", "salt", "obsidian", "beer"]);
     for g in &GOOD {
         assert_eq!(g.eaten, g.uses == Use::Food, "{}", g.name);
     }
@@ -133,13 +133,23 @@ fn obsidian_tools_a_clans_gathering_and_wears_out() {
         w.tiles[t].stock[GAME] = 1000.0;
     }
     let c = &w.clans[&id];
-    let (_, yearly) = engine::clans::walks(&w, c.home, &c.territory);
+    let (_, yearly) = engine::reap::walks(&w, c.home, &c.territory);
     let gathers = vec![true; c.territory.len()];
     let food = |store: &Basket| {
         let c = &w.clans[&id];
         // Sixty people who walk a route of most of their days: short of their target, so labour sets the take.
         let routes = [engine::actors::Route { to: at(1, 0), path: vec![at(1, 0)], cost: 180.0 * DAY }];
-        let r = engine::clans::reap(&w, id, 60.0, store, &routes, &c.territory, &yearly, 0.0, &gathers);
+        let r = engine::reap::reap(
+            &w,
+            id,
+            60.0,
+            store,
+            &routes,
+            &c.territory,
+            &yearly,
+            engine::reap::Split::default(),
+            &gathers,
+        );
         total(&r.food())
     };
     let bare = food(&[0.0; N]);
@@ -192,4 +202,41 @@ fn obsidian_in_the_store_arms_the_warriors_raised_from_it() {
     assert!((armed - 1.5 / (before + 2.0)).abs() < 1e-9, "armed share {armed}");
     let strong = fight::might(u);
     assert!((strong.0 / plain.0 - (1.0 + (ARMS.edge - 1.0) * armed)).abs() < 1e-9, "{strong:?} against {plain:?}");
+}
+
+/// The army's whole strength, entrenchment left out: the preview is held to it.
+fn strength(w: &World, id: u32) -> (f64, f64) {
+    let u = &w.units[&id];
+    let still = fight::entrenched(u.camp().unwrap().still);
+    let (attack, defence) = fight::might(u);
+    (attack * u.people, defence / still * u.people)
+}
+
+#[test]
+fn the_raise_preview_equals_the_strength_the_raise_adds() {
+    let (mut w, ids, _) = three();
+    let red = ids[0];
+    let id = units::camp(&w, red).unwrap().id;
+    // A second clan at the capital's market, so two can give.
+    let second = put(&mut w, &[at_big(-5, 2)], 8.0);
+    let market = w.civs[&red].market;
+    let c = w.clans.get_mut(&second).unwrap();
+    (c.civ, c.market) = (Some(red), Some(market));
+    let store = &mut w.civs.get_mut(&red).unwrap().store;
+    store[OBSIDIAN] = ARMS.each;
+    store[GRAIN] += 4.0 * units::pack_cap(1.0);
+    for into in [Some(id), None] {
+        let mut v = w.clone();
+        let adds = units::raise_adds(&v, red, 2, Fighter::Warriors, into, None).unwrap();
+        assert_eq!((adds.people, adds.armed), (2.0, 1.0), "obsidian for one of two");
+        assert!(adds.obsidian_attack > 0.0 && adds.obsidian_defence > 0.0);
+        let before = into.map_or((0.0, 0.0), |i| strength(&v, i));
+        units::raise(&mut v, red, 2, Fighter::Warriors, into, None).unwrap();
+        let new = into.unwrap_or_else(|| *v.units.keys().max().unwrap());
+        let after = strength(&v, new);
+        assert!((after.0 - before.0 - adds.attack).abs() < 1e-9, "attack {after:?} {before:?} {adds:?}");
+        assert!((after.1 - before.1 - adds.defence).abs() < 1e-9, "defence {after:?} {before:?} {adds:?}");
+    }
+    let archers = units::raise_adds(&w, red, 2, Fighter::Archers, None, None).unwrap();
+    assert_eq!((archers.armed, archers.obsidian_attack), (0.0, 0.0), "obsidian arms warriors only");
 }

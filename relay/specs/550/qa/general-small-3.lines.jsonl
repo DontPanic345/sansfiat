@@ -1,0 +1,241 @@
+{"turn":179,"line":"view","result":"ok"}
+{"turn":179,"line":"note meant: grow my share by winning unaligned clans did: raise a warrior army to stand on clan 8 home at 462, two turns away surprised: clans 24 and 5 pay no levy because they do not trade at my market","result":"noted"}
+{"turn":179,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":179,"line":"view","result":"ok"}
+{"turn":179,"line":"map","result":"ok"}
+{"turn":179,"line":"note meant: win clan 8 did: march army to 462, its home, with a raise of 1 more warrior not yet; one warrior suffices for a clan surprised: capital held by army counts, pack is 5 turns","result":"noted"}
+{"turn":179,"line":"{\"type\":\"move\",\"unit\":180,\"to\":462}","result":"ok"}
+{"turn":182,"line":"end 3","result":"ok"}
+{"turn":182,"line":"note meant: win clan 16 did: march to 398 and stand one turn there surprised: clans switched to herding on their own right away; clan 8 joined with 1.84 levy","result":"noted"}
+{"turn":182,"line":"{\"type\":\"move\",\"unit\":180,\"to\":398}","result":"ok"}
+{"turn":184,"line":"end 2","result":"ok"}
+{"turn":184,"line":"note meant: several clan collectors at once did: send army 180 to clan 2 and raise three more one-warrior armies since each one wins a clan in a few turns and the store is 22 food surprised: a single warrior on a home wins the clan with no resistance","result":"noted"}
+{"turn":184,"line":"{\"type\":\"move\",\"unit\":180,\"to\":368}","result":"ok"}
+{"turn":184,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":184,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":184,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":184,"line":"view","result":"ok"}
+{"turn":184,"line":"note meant: collect the eastern and northern clans did: send the three new armies to clans 11, 15 and 29 while army 180 takes clan 2 surprised: raising costs 5 food each and the store goes to 7","result":"noted"}
+{"turn":184,"line":"{\"type\":\"move\",\"unit\":189,\"to\":576}","result":"ok"}
+{"turn":184,"line":"{\"type\":\"move\",\"unit\":190,\"to\":578}","result":"ok"}
+{"turn":184,"line":"{\"type\":\"move\",\"unit\":191,\"to\":679}","result":"ok"}
+{"turn":187,"line":"end 3","result":"ok"}
+{"turn":187,"line":"view","result":"ok"}
+{"turn":187,"line":"note meant: every one-warrior army takes one clan after another did: retarget the four armies to the nearest unaligned clans and raise two more for the center surprised: Gold fell to 0.0 percent, probably taken by Red; Red is at 16.6","result":"noted"}
+{"turn":187,"line":"{\"type\":\"move\",\"unit\":180,\"to\":307}","result":"ok"}
+{"turn":187,"line":"{\"type\":\"move\",\"unit\":191,\"to\":702}","result":"ok"}
+{"turn":187,"line":"{\"type\":\"move\",\"unit\":189,\"to\":612}","result":"ok"}
+{"turn":187,"line":"{\"type\":\"move\",\"unit\":190,\"to\":637}","result":"ok"}
+{"turn":187,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":187,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":187,"line":"note meant: collect the center and east too did: send army 200 to clan 14 and army 201 to clan 186, then end three turns while all six march, nothing else to order until they arrive surprised: nothing","result":"noted"}
+{"turn":187,"line":"{\"type\":\"move\",\"unit\":200,\"to\":373}","result":"ok"}
+{"turn":187,"line":"{\"type\":\"move\",\"unit\":201,\"to\":533}","result":"ok"}
+{"turn":190,"line":"end 3","result":"ok"}
+{"turn":190,"line":"note meant: keep far armies alive did: read why army 189 goes hungry before acting surprised: armies with 38 day supply lines are hungry with empty packs","result":"noted"}
+{"turn":190,"line":"why 189","result":"ok"}
+{"turn":190,"line":"why 166","result":"ok"}
+{"turn":190,"line":"why 189","result":"ok"}
+{"turn":190,"line":"why 166","result":"ok"}
+{"turn":190,"line":"view","result":"ok"}
+{"turn":190,"line":"note meant: stop the far armies starving did: turn foraging on for all six and end two turns surprised: far armies are cut off and hungry after one turn of march past their pack, the why says the line cannot carry a turn of food","result":"noted"}
+{"turn":190,"line":"{\"type\":\"switches\",\"unit\":180,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":190,"line":"{\"type\":\"switches\",\"unit\":189,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":190,"line":"{\"type\":\"switches\",\"unit\":190,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":190,"line":"{\"type\":\"switches\",\"unit\":191,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":190,"line":"{\"type\":\"switches\",\"unit\":200,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":190,"line":"{\"type\":\"switches\",\"unit\":201,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":192,"line":"end 2","result":"ok"}
+{"turn":192,"line":"note meant: keep the sweep going now that hunger only sends warriors home to their clans did: raise four more one-warrior armies with the 25 food and view the unaligned clans to pick targets surprised: hungry armies 189 and 190 disbanded and their people rejoined clan 37, so a starved collector costs almost nothing","result":"noted"}
+{"turn":192,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":192,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":192,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":192,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":192,"line":"note meant: win the next ring of clans did: send all armies to the nearest unaligned homes and end three turns, no other order raises Standing while they march and the store is empty surprised: Red reaches 17 clans from Gold lands","result":"noted"}
+{"turn":192,"line":"{\"type\":\"switches\",\"unit\":216,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":192,"line":"{\"type\":\"switches\",\"unit\":217,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":192,"line":"{\"type\":\"switches\",\"unit\":218,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":192,"line":"{\"type\":\"switches\",\"unit\":219,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":192,"line":"{\"type\":\"move\",\"unit\":216,\"to\":222}","result":"ok"}
+{"turn":192,"line":"{\"type\":\"move\",\"unit\":217,\"to\":225}","result":"ok"}
+{"turn":192,"line":"{\"type\":\"move\",\"unit\":218,\"to\":562}","result":"ok"}
+{"turn":192,"line":"{\"type\":\"move\",\"unit\":219,\"to\":612}","result":"ok"}
+{"turn":192,"line":"{\"type\":\"move\",\"unit\":180,\"to\":339}","result":"ok"}
+{"turn":192,"line":"{\"type\":\"move\",\"unit\":191,\"to\":726}","result":"ok"}
+{"turn":192,"line":"{\"type\":\"move\",\"unit\":201,\"to\":750}","result":"ok"}
+{"turn":195,"line":"end 3","result":"ok"}
+{"turn":195,"line":"note meant: more collectors and watch Red did: raise three armies, keep the capital in mind since Red is 11 steps off surprised: Blue took 3 Red tiles just by standing there","result":"noted"}
+{"turn":195,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":195,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":195,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":195,"line":"note meant: sweep the center and far east did: assign the new armies and retarget the finished ones, end three turns while they march surprised: clan 183 was taken by Red before my army got there","result":"noted"}
+{"turn":195,"line":"{\"type\":\"switches\",\"unit\":223,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":195,"line":"{\"type\":\"switches\",\"unit\":224,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":195,"line":"{\"type\":\"switches\",\"unit\":225,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":195,"line":"{\"type\":\"move\",\"unit\":223,\"to\":373}","result":"ok"}
+{"turn":195,"line":"{\"type\":\"move\",\"unit\":224,\"to\":376}","result":"ok"}
+{"turn":195,"line":"{\"type\":\"move\",\"unit\":225,\"to\":661}","result":"ok"}
+{"turn":195,"line":"{\"type\":\"move\",\"unit\":180,\"to\":250}","result":"ok"}
+{"turn":195,"line":"{\"type\":\"move\",\"unit\":191,\"to\":732}","result":"ok"}
+{"turn":195,"line":"{\"type\":\"move\",\"unit\":201,\"to\":754}","result":"ok"}
+{"turn":198,"line":"end 3","result":"ok"}
+{"turn":198,"line":"view","result":"ok"}
+{"turn":198,"line":"note meant: keep collecting unaligned clans did: raise what the store allows, send each finished army to the nearest large unaligned home, end three turns surprised: Blue jumped to 29 percent; army 216 met Red at (-6, -3) and retreated","result":"noted"}
+{"turn":198,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":198,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":198,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":198,"line":"{\"type\":\"switches\",\"unit\":180,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":198,"line":"{\"type\":\"move\",\"unit\":180,\"to\":249}","result":"ok"}
+{"turn":198,"line":"{\"type\":\"switches\",\"unit\":201,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":198,"line":"{\"type\":\"move\",\"unit\":201,\"to\":733}","result":"ok"}
+{"turn":198,"line":"{\"type\":\"switches\",\"unit\":229,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":198,"line":"{\"type\":\"move\",\"unit\":229,\"to\":171}","result":"ok"}
+{"turn":198,"line":"{\"type\":\"switches\",\"unit\":230,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":198,"line":"{\"type\":\"move\",\"unit\":230,\"to\":765}","result":"ok"}
+{"turn":198,"line":"{\"type\":\"switches\",\"unit\":231,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":198,"line":"{\"type\":\"move\",\"unit\":231,\"to\":532}","result":"ok"}
+{"turn":201,"line":"end 3","result":"ok"}
+{"turn":201,"line":"view","result":"ok"}
+{"turn":201,"line":"note meant: keep the sweep rolling did: raise every army the store affords and send idle ones to unaligned homes, end three turns, no other lever adds people faster surprised: hungry collectors disband and return home at no loss","result":"noted"}
+{"turn":201,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":201,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":201,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":201,"line":"{\"type\":\"switches\",\"unit\":201,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":201,"line":"{\"type\":\"move\",\"unit\":201,\"to\":731}","result":"ok"}
+{"turn":201,"line":"{\"type\":\"switches\",\"unit\":216,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":201,"line":"{\"type\":\"move\",\"unit\":216,\"to\":373}","result":"ok"}
+{"turn":201,"line":"{\"type\":\"switches\",\"unit\":235,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":201,"line":"{\"type\":\"move\",\"unit\":235,\"to\":284}","result":"ok"}
+{"turn":201,"line":"{\"type\":\"switches\",\"unit\":236,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":201,"line":"{\"type\":\"move\",\"unit\":236,\"to\":661}","result":"ok"}
+{"turn":201,"line":"{\"type\":\"switches\",\"unit\":237,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":201,"line":"{\"type\":\"move\",\"unit\":237,\"to\":504}","result":"ok"}
+{"turn":204,"line":"end 3","result":"ok"}
+{"turn":204,"line":"view","result":"ok"}
+{"turn":204,"line":"note meant: keep the sweep rolling did: raise every army the store affords and send idle ones to unaligned homes, end three turns, no other lever adds people faster surprised: hungry collectors disband and return home at no loss","result":"noted"}
+{"turn":204,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":204,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":204,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":204,"line":"{\"type\":\"switches\",\"unit\":201,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":204,"line":"{\"type\":\"move\",\"unit\":201,\"to\":732}","result":"ok"}
+{"turn":204,"line":"{\"type\":\"switches\",\"unit\":229,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":204,"line":"{\"type\":\"move\",\"unit\":229,\"to\":373}","result":"ok"}
+{"turn":204,"line":"{\"type\":\"switches\",\"unit\":230,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":204,"line":"{\"type\":\"move\",\"unit\":230,\"to\":612}","result":"ok"}
+{"turn":204,"line":"{\"type\":\"switches\",\"unit\":240,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":204,"line":"{\"type\":\"move\",\"unit\":240,\"to\":532}","result":"ok"}
+{"turn":204,"line":"{\"type\":\"switches\",\"unit\":241,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":204,"line":"{\"type\":\"move\",\"unit\":241,\"to\":314}","result":"ok"}
+{"turn":204,"line":"{\"type\":\"switches\",\"unit\":242,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":204,"line":"{\"type\":\"move\",\"unit\":242,\"to\":640}","result":"ok"}
+{"turn":207,"line":"end 3","result":"ok"}
+{"turn":207,"line":"view","result":"ok"}
+{"turn":207,"line":"note meant: keep adding unaligned clans did: raise from the store, redirect idle collectors, end three turns; watching Red armies and the capital line in the view surprised: nothing","result":"noted"}
+{"turn":207,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":207,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":207,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":207,"line":"{\"type\":\"switches\",\"unit\":201,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":207,"line":"{\"type\":\"move\",\"unit\":201,\"to\":687}","result":"ok"}
+{"turn":207,"line":"{\"type\":\"switches\",\"unit\":229,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":207,"line":"{\"type\":\"move\",\"unit\":229,\"to\":284}","result":"ok"}
+{"turn":207,"line":"{\"type\":\"switches\",\"unit\":248,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":207,"line":"{\"type\":\"move\",\"unit\":248,\"to\":196}","result":"ok"}
+{"turn":207,"line":"{\"type\":\"switches\",\"unit\":249,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":207,"line":"{\"type\":\"move\",\"unit\":249,\"to\":661}","result":"ok"}
+{"turn":207,"line":"{\"type\":\"switches\",\"unit\":250,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":207,"line":"{\"type\":\"move\",\"unit\":250,\"to\":504}","result":"ok"}
+{"turn":210,"line":"end 3","result":"ok"}
+{"turn":210,"line":"view","result":"ok"}
+{"turn":210,"line":"note meant: keep adding unaligned clans did: raise from the store, redirect idle collectors, end three turns; watching Red armies and the capital line in the view surprised: nothing","result":"noted"}
+{"turn":210,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":210,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":210,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":210,"line":"{\"type\":\"switches\",\"unit\":253,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":210,"line":"{\"type\":\"move\",\"unit\":253,\"to\":637}","result":"ok"}
+{"turn":210,"line":"{\"type\":\"switches\",\"unit\":254,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":210,"line":"{\"type\":\"move\",\"unit\":254,\"to\":532}","result":"ok"}
+{"turn":210,"line":"{\"type\":\"switches\",\"unit\":255,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":210,"line":"{\"type\":\"move\",\"unit\":255,\"to\":284}","result":"ok"}
+{"turn":213,"line":"end 3","result":"ok"}
+{"turn":213,"line":"view","result":"ok"}
+{"turn":213,"line":"note meant: keep adding unaligned clans did: raise from the store, redirect idle collectors, end three turns; watching Red armies and the capital line in the view surprised: nothing","result":"noted"}
+{"turn":213,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":213,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":213,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":213,"line":"{\"type\":\"switches\",\"unit\":248,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":213,"line":"{\"type\":\"move\",\"unit\":248,\"to\":314}","result":"ok"}
+{"turn":213,"line":"{\"type\":\"switches\",\"unit\":257,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":213,"line":"{\"type\":\"move\",\"unit\":257,\"to\":504}","result":"ok"}
+{"turn":213,"line":"{\"type\":\"switches\",\"unit\":258,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":213,"line":"{\"type\":\"move\",\"unit\":258,\"to\":612}","result":"ok"}
+{"turn":213,"line":"{\"type\":\"switches\",\"unit\":259,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":213,"line":"{\"type\":\"move\",\"unit\":259,\"to\":661}","result":"ok"}
+{"turn":216,"line":"end 3","result":"ok"}
+{"turn":216,"line":"view","result":"ok"}
+{"turn":216,"line":"note meant: keep adding unaligned clans did: raise from the store, redirect idle collectors, end three turns; watching Red armies and the capital line in the view surprised: nothing","result":"noted"}
+{"turn":216,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":216,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":216,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":216,"line":"{\"type\":\"switches\",\"unit\":264,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":216,"line":"{\"type\":\"move\",\"unit\":264,\"to\":532}","result":"ok"}
+{"turn":216,"line":"{\"type\":\"switches\",\"unit\":265,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":216,"line":"{\"type\":\"move\",\"unit\":265,\"to\":284}","result":"ok"}
+{"turn":216,"line":"{\"type\":\"switches\",\"unit\":266,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":216,"line":"{\"type\":\"move\",\"unit\":266,\"to\":640}","result":"ok"}
+{"turn":219,"line":"end 3","result":"ok"}
+{"turn":219,"line":"view","result":"ok"}
+{"turn":219,"line":"note meant: extend my reach so armies can get to the south and east did: try a signpost far east at tile 590 as a second supply base, and read why on my civ and on Red surprised: unaligned count has sat at 54 for 15 turns","result":"noted"}
+{"turn":219,"line":"{\"type\":\"signpost\",\"tile\":590}","result":"refused: a signpost stands where a clan can live: on land it can walk"}
+{"turn":219,"line":"{\"type\":\"signpost\",\"tile\":400}","result":"refused: a signpost stands where a clan can live: on land it can walk"}
+{"turn":219,"line":"why 175","result":"ok"}
+{"turn":219,"line":"why 174","result":"ok"}
+{"turn":219,"line":"view","result":"ok"}
+{"turn":219,"line":"note meant: take Red clans too since the why shows an army on a Red home frees it, which lowers Red and adds to me did: raise what the store affords and send idle armies to the nearest unaligned or Red home, end three turns surprised: signposts were refused on tiles 590 and 400 as not walkable land","result":"noted"}
+{"turn":219,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":219,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":219,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":219,"line":"{\"type\":\"switches\",\"unit\":268,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":219,"line":"{\"type\":\"move\",\"unit\":268,\"to\":198}","result":"ok"}
+{"turn":219,"line":"{\"type\":\"switches\",\"unit\":269,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":219,"line":"{\"type\":\"move\",\"unit\":269,\"to\":80}","result":"ok"}
+{"turn":219,"line":"{\"type\":\"switches\",\"unit\":270,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":219,"line":"{\"type\":\"move\",\"unit\":270,\"to\":637}","result":"ok"}
+{"turn":222,"line":"end 3","result":"ok"}
+{"turn":222,"line":"view","result":"ok"}
+{"turn":222,"line":"note meant: take Red clans too since the why shows an army on a Red home frees it, which lowers Red and adds to me did: raise what the store affords and send idle armies to the nearest unaligned or Red home, end three turns surprised: signposts were refused on tiles 590 and 400 as not walkable land","result":"noted"}
+{"turn":222,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":222,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":222,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":222,"line":"{\"type\":\"switches\",\"unit\":275,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":222,"line":"{\"type\":\"move\",\"unit\":275,\"to\":172}","result":"ok"}
+{"turn":222,"line":"{\"type\":\"switches\",\"unit\":276,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":222,"line":"{\"type\":\"move\",\"unit\":276,\"to\":532}","result":"ok"}
+{"turn":222,"line":"{\"type\":\"switches\",\"unit\":277,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":222,"line":"{\"type\":\"move\",\"unit\":277,\"to\":60}","result":"ok"}
+{"turn":225,"line":"end 3","result":"ok"}
+{"turn":225,"line":"view","result":"ok"}
+{"turn":225,"line":"note meant: take Red clans too since the why shows an army on a Red home frees it, which lowers Red and adds to me did: raise what the store affords and send idle armies to the nearest unaligned or Red home, end three turns surprised: signposts were refused on tiles 590 and 400 as not walkable land","result":"noted"}
+{"turn":225,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":225,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":225,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":225,"line":"{\"type\":\"switches\",\"unit\":269,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":225,"line":"{\"type\":\"move\",\"unit\":269,\"to\":103}","result":"ok"}
+{"turn":225,"line":"{\"type\":\"switches\",\"unit\":281,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":225,"line":"{\"type\":\"move\",\"unit\":281,\"to\":637}","result":"ok"}
+{"turn":225,"line":"{\"type\":\"switches\",\"unit\":282,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":225,"line":"{\"type\":\"move\",\"unit\":282,\"to\":199}","result":"ok"}
+{"turn":225,"line":"{\"type\":\"switches\",\"unit\":283,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":225,"line":"{\"type\":\"move\",\"unit\":283,\"to\":80}","result":"ok"}
+{"turn":228,"line":"end 3","result":"ok"}
+{"turn":228,"line":"note meant: play on to 100 turns did: the game reports Blue won at turn 228 when Red capital fell, try ending a turn surprised: Red was eliminated though no army of mine was sent at its capital on purpose","result":"noted"}
+{"turn":229,"line":"end 1","result":"ok"}
+{"turn":229,"line":"why 174","result":"ok"}
+{"turn":229,"line":"why 175","result":"ok"}
+{"turn":229,"line":"note checkpoint: standing 41.8 at turn +49 (6.4 at the pick) raising: one-warrior armies standing one turn on unaligned or Red clan homes, and natural clan growth blocking: levy from near clans only limits raises to about one a turn, far armies starve after about 5 turns next: the game is over (Blue won at turn 228), so no further play. The 25-turn checkpoint was not written when due; at turn +25 Standing was 35.4, raised by the same sweep","result":"noted"}
+{"turn":229,"line":"note could not tell: gift: which clans trade at my market, so the gift could ever reach one","result":"noted"}
+{"turn":229,"line":"note could not tell: claim and guard: whether claiming far clan homes would make them join or pay levy","result":"noted"}
+{"turn":229,"line":"note could not tell: armies: how far an army can march before its line fails, and how many warriors a clan capture or a fight with Red needs","result":"noted"}
+{"turn":229,"line":"note could not tell: forage switch: how much food foraging brings, or whether it changed anything for hungry armies","result":"noted"}
+{"turn":229,"line":"note could not tell: signpost: which tiles are legal sites, and whether a signpost would supply an army","result":"noted"}
+{"turn":229,"line":"note could not tell: scout: what a route would gain Standing, so it was left idle","result":"noted"}
+{"turn":229,"line":"note could not tell: capital: whether Red militia or an army would hold its capital before one of my single warriors walked onto it","result":"noted"}

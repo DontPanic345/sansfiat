@@ -8,6 +8,19 @@ export function draw(ctx, model, view) {
   const px = 1 / view.k;
   const { v } = model;
   const hl = view.highlight;
+  if (view.sites) {
+    // Where an armed signpost would draw a daughter: lit, the nearest with a heavier edge.
+    ctx.fillStyle = 'rgba(143,255,143,0.38)';
+    ctx.strokeStyle = '#8fff8f';
+    view.sites.forEach(([i], n) => {
+      if (!view.onScreen(i)) return;
+      ctx.lineWidth = Math.max(px * (n === 0 ? 3 : 1), 0.06);
+      ctx.beginPath();
+      view.hexAt(ctx, i, 0.92);
+      ctx.fill();
+      ctx.stroke();
+    });
+  }
   if (hl) {
     let tile = -1;
     if (hl.tiles) {

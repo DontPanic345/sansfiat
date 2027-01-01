@@ -3,6 +3,7 @@
   "clanStarving": "clan-starving.ogg",
   "clanMoved": "clan-moved.ogg",
   "clanFarming": "clan-farming.ogg",
+  "clanHerding": "clan-farming.ogg",
   "clanSettled": "hearth-tamed.ogg",
   "clanGathers": "clan-moved.ogg",
   "clanMerged": "clan-merged.ogg",
@@ -35,6 +36,7 @@
   "deployed": "deployed.ogg",
   "held": "held.ogg",
   "lineCut": "line-cut.ogg",
+  "routeCut": "line-cut.ogg",
   "clanLeft": "clan-left.ogg",
   "clanFreed": "clan-left.ogg",
   "claimTaken": "claim-taken.ogg",
@@ -43,8 +45,12 @@
   "retreated": "retreated.ogg",
   "tileTaken": "tile-taken.ogg",
   "archersRaised": "archers-raised.ogg",
+  "horsemenRaised": "warriors-raised.ogg",
+  "packAnimals": "warriors-raised.ogg",
   "armySurrendered": "army-surrendered.ogg",
   "capitalFell": "capital-fell.ogg",
+  "capitalThreatened": "skirmish.ogg",
   "settlementFounded": "settlement-founded.ogg",
-  "settlementTaken": "settlement-taken.ogg"
+  "settlementTaken": "settlement-taken.ogg",
+  "feastHeld": "feast-held.ogg"
 }

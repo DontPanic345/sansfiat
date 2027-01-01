@@ -2,7 +2,9 @@
 // civ's colour, multiplied in so the figure's shading shows through. Units on a tile stand side by side, every figure's
 // middle within the tile's hex, and a click cycles them (as now). A hungry one is edged red, the selected one white. A lone
 // unit's people sit beside its figure; a stack's sit over each figure, one row higher each: one decimal under ten, whole
-// above, and an army's archers split off as "6+2" with a small bow. Every number draws after every figure, so no figure
+// above, and an army's kinds split off as "6+2+3" (warriors, archers, horsemen; zeros at the end left off), with a small bow
+// for archers and a horse's head over the other shoulder for horsemen. An army with pack animals has a small laden beast
+// beside it. Every number draws after every figure, so no figure
 // covers one. A fallen civ draws nothing. Every number of the figures is in FIGURE.
 
 export const name = 'units';
@@ -31,6 +33,12 @@ export const FIGURE = {
   bowX: 0.4, // an archers' bow: its centre from the slot's point, in `s` (over the figure's right shoulder, clear of the number before it)
   bowY: -1.55,
   bowR: 0.45, // the bow's radius, in `s`
+  horseX: -0.5, // a horse's head: its centre from the slot's point, in `s` (over the shoulder opposite the bow)
+  horseY: -1.6,
+  horse: 1.0, // its height, in `s`
+  beastX: -1.1, // a laden beast's middle from the slot's point, in `s` (beside the figure, away from a lone unit's number)
+  beast: 1.35, // its length, in `s`
+  mark: 1.6, // the pale edge of those two, in css px
   reach: 4, // a tile's units cull while their drawing is on the canvas: a stack's figures and numbers reach this far from its tile, in `s`
 };
 
@@ -38,11 +46,42 @@ const HUNGRY = '#ff2a2a';
 const SELECTED = '#ffffff';
 const EDGE = 'rgba(24,14,4,0.9)';
 
-/** An army's people as the figure's number: its warriors, and its archers split off ("6+2") when it has any. */
+/** An army's people as the figure's number: its warriors, and its archers and horsemen split off ("6+2+3"), with zeros at
+ *  the end left off and a zero between kept ("6+0+3"). */
 export function countLabel(u) {
-  const [w = u.people, a = 0] = u.stack ?? [];
-  const num = (x) => (x < 9.95 ? (Math.round(x * 10) / 10).toFixed(1) : String(Math.round(x)));
-  return a >= 0.05 ? `${num(w)}+${num(a)}` : num(u.people);
+  const num = (x) => (x < 0.05 ? '0' : x < 9.95 ? (Math.round(x * 10) / 10).toFixed(1) : String(Math.round(x)));
+  const stack = [...(u.stack ?? [])];
+  while (stack.length && stack[stack.length - 1] < 0.05) stack.pop();
+  return stack.length > 1 ? stack.map(num).join('+') : num(u.people);
+}
+
+/** A side view's outline, facing left: points in a unit box, x from -0.5 to 0.5 and y from -0.5 to 0.5. */
+const HORSE = [
+  [0.34, 0.5], [-0.04, 0.5], [0.02, 0.12], [-0.12, 0.06], [-0.34, 0.16], [-0.44, 0.0], [-0.12, -0.3], [-0.06, -0.5],
+  [0.06, -0.34], [0.24, -0.24], [0.36, 0.08],
+];
+/** A pack donkey, facing left: two long ears, its neck up, four legs, and on its back the bundle `LOAD`. */
+const BEAST = [
+  [-0.5, -0.06], [-0.38, -0.24], [-0.4, -0.5], [-0.31, -0.3], [-0.23, -0.5], [-0.2, -0.24], [-0.1, 0.02], [0.3, 0.02],
+  [0.44, 0.1], [0.5, 0.36], [0.4, 0.2], [0.37, 0.5], [0.27, 0.5], [0.24, 0.24], [0.17, 0.5], [0.09, 0.5], [0.08, 0.24],
+  [-0.06, 0.24], [-0.07, 0.5], [-0.16, 0.5], [-0.19, 0.24], [-0.24, 0.5], [-0.33, 0.5], [-0.27, 0.06], [-0.34, -0.08],
+  [-0.44, 0.04],
+];
+const LOAD = [[-0.08, 0.02], [-0.1, -0.2], [0.0, -0.32], [0.24, -0.32], [0.34, -0.2], [0.32, 0.02]];
+const PALE = '#fff3dc';
+const DARK = '#1c1206';
+
+/** `shape` drawn `fill` with an `edge` round it, `size` world units across its box, centred on (x, y). */
+function mark(ctx, shape, x, y, size, k, fill = DARK, edge = PALE) {
+  ctx.beginPath();
+  shape.forEach(([px, py], i) => ctx[i ? 'lineTo' : 'moveTo'](x + px * size, y + py * size));
+  ctx.closePath();
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = edge;
+  ctx.lineWidth = (2 * FIGURE.mark) / k;
+  ctx.stroke();
+  ctx.fillStyle = fill;
+  ctx.fill();
 }
 
 let measurer = null;
@@ -124,6 +163,16 @@ function paint(ctx, model, view, { only = null, colour = null, numbers = true, e
   }
   const labels = [];
   if (numbers) {
+    // What an army has besides its figure: a laden beast at its feet for pack animals, a horse's head over its left
+    // shoulder for horsemen. Before the numbers, so neither covers one.
+    for (const { u, x, y } of places) {
+      if ((u.beasts ?? 0) >= 0.05) {
+        const bx = x + FIGURE.beastX * s, by = y + (FIGURE.feet - FIGURE.beast / 2) * s;
+        mark(ctx, BEAST, bx, by, FIGURE.beast * s, k);
+        mark(ctx, LOAD, bx, by, FIGURE.beast * s, k, '#e0a850', DARK);
+      }
+      if ((u.stack?.[2] ?? 0) >= 0.05) mark(ctx, HORSE, x + FIGURE.horseX * s, y + FIGURE.horseY * s, FIGURE.horse * s, k);
+    }
     for (const { u, x, y, top, row, n } of places) {
       const label = countLabel(u);
       // A lone unit's number stands beside its figure; a stack's stands over it, a row higher for each figure.
@@ -137,11 +186,12 @@ function paint(ctx, model, view, { only = null, colour = null, numbers = true, e
       const { width, asc, desc } = measure(label, s * FIGURE.font);
       const [bx, by] = toCanvas(view, n > 1 ? tx - width / 2 : tx, ty - asc);
       const box = { x: bx, y: by, w: width * k * dpr, h: (asc + desc) * k * dpr };
-      labels.push({ unit: u.id, label, box });
+      const archers = (u.stack?.[1] ?? 0) >= 0.05, horse = (u.stack?.[2] ?? 0) >= 0.05, beast = (u.beasts ?? 0) >= 0.05;
+      labels.push({ unit: u.id, label, box, bow: archers, horse, beast });
       ctx.strokeText(label, tx, ty);
       ctx.fillText(label, tx, ty);
       // Archers: a small bow over the figure's right shoulder.
-      if (u.stack && u.stack[1] >= 0.05) {
+      if (archers) {
         ctx.beginPath();
         ctx.arc(x + FIGURE.bowX * s, y + FIGURE.bowY * s, FIGURE.bowR * s, -Math.PI / 2, Math.PI / 2);
         ctx.strokeStyle = '#fff';

@@ -8,3 +8,7 @@ publish.workspace = true
 serde.workspace = true
 libm = "0.2"
 serde_json.workspace = true
+
+# A test loads a world from its JSON and runs it on: it has to read each float back to the same bits.
+[dev-dependencies]
+serde_json = { workspace = true, features = ["float_roundtrip"] }

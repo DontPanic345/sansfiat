@@ -1,0 +1,399 @@
+{
+  "name": "rival-land-cuts-a-route",
+  "claim": "A rival's claim across a trading walk cuts it: no days, no load, and the tile marked.",
+  "map": [
+    "       ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    " ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "~ . . . . . . . . . . . . ~ ~",
+    " ~ ~ ~ ~ ~ . ~ ~ ~ ~ ~ ~ ~ ~",
+    "  ~ ~ ~ ~ . ~ ~ ~ ~ ~ ~ ~ ~",
+    "   ~ ~ ~ ~ . ~ ~ ~ ~ ~ ~ ~",
+    "    ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "     ~ ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "      ~ ~ ~ ~ ~ ~ ~ ~ ~",
+    "       ~ ~ ~ ~ ~ ~ ~ ~"
+  ],
+  "marks": [
+    "       . . . . . . . .",
+    "      . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "    . . . . . . . . . . .",
+    "   . . . . . . . . . . . .",
+    "  . . . . . . . . . . . . .",
+    " . . . . . . . . . . . . . .",
+    ". h A . . . x . . . M p q . .",
+    " . . . . . a . . . . . . . .",
+    "  . . . . b . . . . . . . .",
+    "   . . . . B . . . . . . .",
+    "    . . . . . . . . . . .",
+    "     . . . . . . . . . .",
+    "      . . . . . . . . .",
+    "       . . . . . . . ."
+  ],
+  "civs": [
+    {
+      "mark": "A"
+    },
+    {
+      "mark": "B"
+    }
+  ],
+  "markets": [
+    {
+      "mark": "M"
+    }
+  ],
+  "people": 8,
+  "lead": 0,
+  "food": [
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "A"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "B"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "p"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "p"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "p"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "p"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "p"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "q"
+      },
+      "good": 0,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "q"
+      },
+      "good": 1,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "q"
+      },
+      "good": 2,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "q"
+      },
+      "good": 3,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "q"
+      },
+      "good": 4,
+      "amount": 40
+    },
+    {
+      "at": {
+        "mark": "h"
+      },
+      "good": 0,
+      "amount": 3
+    },
+    {
+      "at": {
+        "mark": "h"
+      },
+      "good": 1,
+      "amount": 3
+    },
+    {
+      "at": {
+        "mark": "h"
+      },
+      "good": 2,
+      "amount": 3
+    },
+    {
+      "at": {
+        "mark": "h"
+      },
+      "good": 3,
+      "amount": 3
+    },
+    {
+      "at": {
+        "mark": "h"
+      },
+      "good": 4,
+      "amount": 3
+    }
+  ],
+  "clans": [
+    {
+      "home": {
+        "mark": "h"
+      },
+      "tiles": [
+        {
+          "mark": "h"
+        }
+      ],
+      "people": 8,
+      "civ": 0,
+      "market": 0,
+      "salt": 40,
+      "route": {
+        "to": {
+          "mark": "M"
+        },
+        "share": 0.3,
+        "rate": 0.3
+      }
+    },
+    {
+      "home": {
+        "mark": "p"
+      },
+      "tiles": [
+        {
+          "mark": "p"
+        }
+      ],
+      "people": 8
+    },
+    {
+      "home": {
+        "mark": "q"
+      },
+      "tiles": [
+        {
+          "mark": "q"
+        }
+      ],
+      "people": 8
+    }
+  ],
+  "orders": [
+    {
+      "turn": 1,
+      "civ": 1,
+      "order": {
+        "type": "claim",
+        "tiles": [
+          {
+            "mark": "a"
+          },
+          {
+            "mark": "b"
+          },
+          {
+            "mark": "x"
+          }
+        ]
+      }
+    }
+  ],
+  "turns": 2,
+  "holds": [
+    {
+      "at": 1,
+      "fact": {
+        "all": [
+          {
+            "clan": {
+              "routed": {
+                "at": {
+                  "mark": "h"
+                },
+                "to": {
+                  "mark": "M"
+                }
+              }
+            }
+          },
+          {
+            "clan": {
+              "load": {
+                "at": {
+                  "mark": "h"
+                },
+                "gt": 0.01
+              }
+            }
+          },
+          {
+            "clan": {
+              "bought": {
+                "at": {
+                  "mark": "h"
+                },
+                "gt": 0.01
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": 2,
+      "fact": {
+        "all": [
+          {
+            "clan": {
+              "cut": {
+                "at": {
+                  "mark": "h"
+                },
+                "tile": {
+                  "mark": "x"
+                }
+              }
+            }
+          },
+          {
+            "clan": {
+              "tradeDays": {
+                "at": {
+                  "mark": "h"
+                },
+                "eq": 0
+              }
+            }
+          },
+          {
+            "clan": {
+              "load": {
+                "at": {
+                  "mark": "h"
+                },
+                "eq": 0
+              }
+            }
+          },
+          {
+            "not": {
+              "clan": {
+                "routed": {
+                  "at": {
+                    "mark": "h"
+                  },
+                  "to": {
+                    "mark": "M"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "events": {
+              "kind": "routeCut",
+              "at": {
+                "mark": "x"
+              },
+              "eq": 1
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

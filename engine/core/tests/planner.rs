@@ -40,7 +40,7 @@ fn orders(seen: &[Decision]) -> Vec<&Order> {
 /// A store and a levy that feed anything the planner could want this turn.
 fn rich(w: &mut World, civ: u32) {
     let c = w.civs.get_mut(&civ).unwrap();
-    c.store = [0.0, CIV.store_cap, 0.0, 0.0, 0.0, 0.0, 0.0];
+    c.store = [0.0, CIV.store_cap, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
     c.levied = 100.0;
 }
 
@@ -60,9 +60,9 @@ fn stand(w: &mut World, civ: u32, tile: usize, people: f64) -> u32 {
     let id = put_camp(w, civ, tile);
     let u = camp_mut(w, id);
     u.actor.people = people;
-    u.actor.store = [0.0, units::pack_cap(people), 0.0, 0.0, 0.0, 0.0, 0.0];
+    u.actor.store = [0.0, units::pack_cap(people), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
     let c = u.camp_mut().unwrap();
-    c.stack = [people, 0.0];
+    c.stack = [people, 0.0, 0.0];
     c.dest = None;
     id
 }
@@ -78,11 +78,11 @@ fn garrison(w: &mut World, civ: u32, people: f64) -> u32 {
     u.actor.people = people;
     u.actor.home = tile;
     u.actor.territory = vec![tile];
-    u.actor.store = [0.0, units::pack_cap(people), 0.0, 0.0, 0.0, 0.0, 0.0];
+    u.actor.store = [0.0, units::pack_cap(people), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
     u.hungry = 0;
     u.banked = 0.0;
     let c = u.camp_mut().unwrap();
-    c.stack = [people, 0.0];
+    c.stack = [people, 0.0, 0.0];
     c.held = vec![tile];
     c.guard = vec![0.0];
     c.dest = None;
@@ -152,7 +152,7 @@ fn it_raises_what_its_levy_feeds_and_sends_a_warrior_home_when_the_store_cannot(
     assert_eq!(w.units[&army].people, 4.0);
     // A levy that doesn't: none.
     w.civs.get_mut(&red).unwrap().levied = 1.0;
-    w.civs.get_mut(&red).unwrap().store = [0.0, 30.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    w.civs.get_mut(&red).unwrap().store = [0.0, 30.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
     let seen = planned(&mut w, red);
     assert!(!orders(&seen).iter().any(|o| matches!(o, Order::Raise { kind: units::UnitKind::Camp, .. })), "{seen:?}");
     // A store that can't feed its mouths a turn: a warrior goes home.
@@ -188,8 +188,8 @@ fn an_army_marches_onto_a_rivals_land_it_outweighs_and_pillages_it() {
     assert_ne!(to, w.civs[&blue].capital);
     // Standing on it, with room in its pack: it pillages.
     let army = stand(&mut w, red, to, 4.0);
-    w.units.get_mut(&army).unwrap().actor.store = [0.0, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0];
-    w.tiles[to].stock = [0.0, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    w.units.get_mut(&army).unwrap().actor.store = [0.0, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    w.tiles[to].stock = [0.0, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
     let seen = planned(&mut w, red);
     assert!(orders(&seen).iter().any(|o| matches!(o, Order::Pillage { unit } if *unit == army)), "{seen:?}");
 }
@@ -325,4 +325,45 @@ fn a_place_changes_only_past_the_margin() {
     assert_eq!(rank_changes(&game[..3], 1), 1, "passed by more than {}", JUDGE.lead_margin);
     assert_eq!(rank_changes(&game, 1), 2, "and one change for the turn it passes both");
     assert_eq!(rank_changes(&game, 2), 1);
+}
+
+#[test]
+fn a_civ_with_a_herd_raises_riders_and_sends_a_party_and_one_without_never_does() {
+    for herd in [12.0, 0.0] {
+        let (mut w, ids, clans) = watched();
+        let red = ids[0];
+        for id in ids {
+            let capital = w.civs[&id].capital;
+            stand(&mut w, id, capital, 4.0);
+        }
+        let mut seen = Vec::new();
+        for _ in 0..4 {
+            rich(&mut w, red);
+            let clan = w.clans.get_mut(&clans[0]).unwrap();
+            clan.people = 80.0;
+            clan.herds = if herd > 0.0 { 0.5 } else { 0.0 };
+            clan.actor.store[ANIMALS] = herd;
+            seen.extend(planned(&mut w, red));
+        }
+        let orders = orders(&seen);
+        let raised = orders.iter().filter(|o| matches!(o, Order::Raise { fighter: Fighter::Horsemen, .. })).count();
+        if herd == 0.0 {
+            assert_eq!(raised, 0, "no herd, no riders: {seen:?}");
+            continue;
+        }
+        let party =
+            w.units.values().find(|u| u.civ == red && u.camp().is_some_and(|c| c.stack[2] > 0.0)).expect("a party");
+        assert_eq!((raised, party.people), (RIDERS.most as usize, RIDERS.most));
+        let to = party.dest().expect("the party rides");
+        assert_ne!(claim::tile_civ(&w, to), Some(red), "off its own land");
+        // Far from home with a turn's food, it turns back.
+        let id = party.id;
+        let far = at_big(6, 0);
+        let u = camp_mut(&mut w, id);
+        u.actor.home = far;
+        u.actor.store = [0.0, 1.6 * RIDERS.most, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+        u.camp_mut().unwrap().dest = Some(to);
+        planned(&mut w, red);
+        assert_eq!(w.units[&id].dest(), Some(w.civs[&red].capital), "{:?}", w.units[&id]);
+    }
 }

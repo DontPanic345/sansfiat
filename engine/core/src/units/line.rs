@@ -7,7 +7,7 @@ use std::cmp::Reverse;
 use std::collections::{BTreeMap, BinaryHeap};
 
 use super::{UnitKind, EPS};
-use crate::actors::{stride, walk_cost, Actor, Carrier};
+use crate::actors::{stride, walk_cost, Carrier};
 use crate::civs;
 use crate::claim;
 use crate::data::*;
@@ -18,7 +18,7 @@ use crate::settle;
 use crate::world::World;
 
 /// Whether a camp may walk onto tile `i`: passable land, or a built pass over a mountain.
-pub(super) fn walkable(w: &World, i: usize) -> bool {
+pub(crate) fn walkable(w: &World, i: usize) -> bool {
     passable(w, i) && (TERRAIN[w.tiles[i].terrain].land || w.tiles[i].trail)
 }
 
@@ -54,7 +54,7 @@ pub fn line_from(w: &World, unit: u32, tile: usize) -> Option<(f64, f64)> {
 /// Whether a unit standing on `tile` has no line, or one that carries less than what its people eat
 /// in a turn: the line's reach from there.
 pub fn past_reach(w: &World, unit: u32, tile: usize) -> bool {
-    let eats = w.units.get(&unit).map_or(0.0, |u| u.people * UNIT.food);
+    let eats = w.units.get(&unit).map_or(0.0, |u| u.eats());
     line_from(w, unit, tile).is_none_or(|(_, carry)| carry < eats)
 }
 
@@ -72,11 +72,11 @@ fn line_at(w: &World, unit: u32, from: usize, hold: bool) -> Option<(Vec<usize>,
     let store = line_among(w, unit, from, hold, &stores(w, unit));
     let u = w.units.get(&unit)?;
     let Some((end, food)) = exchange::market_end(w, u) else { return store };
-    let eats = u.people * UNIT.food;
+    let eats = u.eats();
     let feeds = |held: f64, carry: f64| held.min(carry).min(eats);
     let mut best = store.map(|(tiles, cost, carry)| {
         let end = tiles.last().copied().unwrap_or(from);
-        let held = settle::store(w, u.civ, end).map_or(0.0, total);
+        let held = settle::store(w, u.civ, end).map_or(0.0, |s| total(&s.store));
         (feeds(held, carry), tiles, cost, carry)
     });
     if let Some((tiles, cost, carry)) = line_among(w, unit, from, hold, &[(end, true)]) {
@@ -91,10 +91,10 @@ fn line_at(w: &World, unit: u32, from: usize, hold: bool) -> Option<(Vec<usize>,
 /// Unit `unit`'s civ's stores, by tile, each with whether it holds a turn of the unit's food.
 fn stores(w: &World, unit: u32) -> Vec<(usize, bool)> {
     let Some(u) = w.units.get(&unit) else { return Vec::new() };
-    let eats = u.people * UNIT.food;
+    let eats = u.eats();
     settle::roots(w, u.civ)
         .into_iter()
-        .map(|s| (s, settle::store(w, u.civ, s).is_some_and(|s| total(s) + EPS >= eats)))
+        .map(|s| (s, settle::store(w, u.civ, s).is_some_and(|s| total(&s.store) + EPS >= eats)))
         .collect()
 }
 
@@ -144,8 +144,7 @@ fn line_among(w: &World, unit: u32, from: usize, hold: bool, ends: &[(usize, boo
     }
     let (_, cost, tiles) = best?;
     let cost = walk_cost(cost, 1.0);
-    let carry =
-        if cost > 0.0 { u.people * UNIT.labour * Actor::carry(Carrier::Warrior).load / cost } else { f64::INFINITY };
+    let carry = if cost > 0.0 { u.people * UNIT.labour * u.carry(Carrier::Warrior).load / cost } else { f64::INFINITY };
     Some((tiles, cost, carry))
 }
 
@@ -158,12 +157,19 @@ pub fn store_of(w: &World, unit: u32) -> Option<usize> {
 /// The ring of civ `civ`: every walkable tile (land, or a built pass) from which a line may reach one
 /// of its stores (the tiles `line_at` accepts, reading held ground), with the share of an army's days
 /// its line takes to feed it there: `UNIT.food × walk_cost(path cost, 1) / (UNIT.labour × load)`, where
-/// `load` is a warrior's (`Actor::carry`), the cost of the cheapest line to any store, priced as `line_at`
+/// `load` is a warrior's (`Carrier::Warrior.base()`), the cost of the cheapest line to any store, priced as `line_at`
 /// prices it. A store is 0. Inside the
 /// ring the share is under one; it has no army size in it, so one map serves every army and scout of
 /// the civ. A fallen civ has none.
 pub fn ring(w: &World, civ: u32) -> BTreeMap<usize, f64> {
     ring_from(w, civ, &settle::roots(w, civ))
+}
+
+/// The ring of unit `unit`: its civ's, each share times its `Unit::stretch`. Empty for no unit.
+pub fn ring_of(w: &World, unit: u32) -> BTreeMap<usize, f64> {
+    let Some(u) = w.units.get(&unit) else { return BTreeMap::new() };
+    let stretch = u.stretch();
+    ring(w, u.civ).into_iter().map(|(i, share)| (i, share * stretch)).collect()
 }
 
 /// The ring of `civ`'s capital alone: what `ring` is for a civ with no settlement.
@@ -224,7 +230,7 @@ fn ring_from(w: &World, civ: u32, stores: &[usize]) -> BTreeMap<usize, f64> {
         if let Some((_, cost)) = b {
             if walkable(w, i) {
                 let cost = walk_cost(*cost, 1.0);
-                out.insert(i, UNIT.food * cost / (UNIT.labour * Actor::carry(Carrier::Warrior).load));
+                out.insert(i, UNIT.food * cost / (UNIT.labour * Carrier::Warrior.base().load));
             }
         }
     }
@@ -239,18 +245,19 @@ pub fn cut_off(w: &World, unit: u32) -> bool {
 
 pub(super) fn cut_by(w: &World, unit: u32, hold: bool) -> bool {
     match (line_by(w, unit, hold), w.units.get(&unit)) {
-        (Some((_, _, carry)), Some(u)) => carry + EPS < u.people * UNIT.food,
+        (Some((_, _, carry)), Some(u)) => carry + EPS < u.eats(),
         _ => true,
     }
 }
 
 /// How many turns it takes to walk `path` from `from` with `banked` already banked, as the
-/// `units` step does it; 0 for an empty path.
-pub fn turns(w: &World, path: &[usize], from: usize, banked: f64) -> u32 {
+/// `units` step does it for a unit that walks `march` days for a day's labour (`Unit::march`); 0 for
+/// an empty path.
+pub fn turns(w: &World, path: &[usize], from: usize, banked: f64, march: f64) -> u32 {
     let (mut rest, mut at, mut banked, mut n) = (path, from, banked, 0);
     while !rest.is_empty() {
-        // Every warrior walks, so the camp moves at one person's pace whatever its size.
-        let (taken, left) = stride(w, at, rest, banked + UNIT.labour, 0.0);
+        // Everyone walks, so the camp moves at one person's pace whatever its size.
+        let (taken, left) = stride(w, at, rest, banked + UNIT.labour * march, 0.0);
         if taken > 0 {
             at = rest[taken - 1];
         }

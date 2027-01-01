@@ -3,7 +3,7 @@
 
 use serde::{Deserialize, Deserializer, Serialize};
 
-use crate::data::{GOODS, N, OBSIDIAN, SALT};
+use crate::data::{Fighter, ANIMALS, BEER, GOODS, N, OBSIDIAN, SALT};
 use crate::lots::Lots;
 use crate::stage::Stage;
 use crate::units;
@@ -31,6 +31,31 @@ pub struct ClanSpec {
     /// The share of the clan's days to fields (`Clan.fields`) when the stage is built; the notch moves it after.
     #[serde(default)]
     pub fields: f64,
+    /// Whether it is settled (`Clan.settled`) when the stage is built.
+    #[serde(default)]
+    pub settled: bool,
+    /// The share of the clan's days its herd takes (`Clan.herds`) when the stage is built; above 0 it has
+    /// a herd at its start (`herds::start`). The notch moves the share after.
+    #[serde(default)]
+    pub herds: f64,
+    /// The beer in its store when the stage is built.
+    #[serde(default)]
+    pub beer: f64,
+    /// The salt in its store when the stage is built, dug at its home.
+    #[serde(default)]
+    pub salt: f64,
+    /// A trading route it has walked before the stage begins.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub route: Option<RouteSpec>,
+}
+
+/// A route from the clan's festival (`market`) to the market on `to`, which has brought `rate` food a day over
+/// enough trips to be read: the clan gives it `share` of its days (`trading::start`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RouteSpec {
+    pub to: TileRef,
+    pub share: f64,
+    pub rate: f64,
 }
 
 /// A signpost of civ `civ` (by its place in `civs`) on `at`, posted without the order's checks.
@@ -119,6 +144,16 @@ pub struct ArmySpec {
     pub people: f64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pack: Option<f64>,
+    /// Its pack animals (`Actor.beasts`).
+    #[serde(default)]
+    pub beasts: f64,
+    /// Whether it takes them from its store, as `Order::Pack` sets it.
+    #[serde(default)]
+    pub packs: bool,
+    /// What its people are (warriors by default). Horsemen are an army of their own beside the civ's
+    /// walkers (`Stage::army_of`), and take no mount from a clan.
+    #[serde(default)]
+    pub fighter: Fighter,
 }
 
 /// A worn trail on `at` when the stage is built: its traffic set to `walks` people-walks, and a trail
@@ -141,9 +176,9 @@ pub struct ScoutSpec {
     pub dest: Option<TileRef>,
 }
 
-/// A civ's store set to `food` grain when the stage is built (its other goods are dropped), with `salt` and
-/// `obsidian` (each dug at the stage's first source of it, so its lots have a source). With `every_turn`, the
-/// stage's hand keeps it at `food` before every turn: the runner reads that, not `from_spec`.
+/// A civ's store set to `food` grain and `animals` when the stage is built (its other goods are dropped), with `salt` and
+/// `obsidian` (each dug at the stage's first source of it, so its lots have a source) and `beer`. With `every_turn`, the
+/// stage's hand keeps it at `food` and `beer` before every turn: the runner reads that, not `from_spec`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct StoreSpec {
@@ -155,6 +190,10 @@ pub struct StoreSpec {
     pub salt: f64,
     #[serde(default)]
     pub obsidian: f64,
+    #[serde(default)]
+    pub animals: f64,
+    #[serde(default)]
+    pub beer: f64,
 }
 
 /// A stage's data form: one JSON object builds the same stage in the CLI, the tests and the page.
@@ -186,6 +225,9 @@ pub struct StageSpec {
     pub rivers: Vec<RiverSpec>,
     #[serde(default)]
     pub civs: Vec<TileRef>,
+    /// Markets of no civ, opened before the civs.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub markets: Vec<TileRef>,
     #[serde(default)]
     pub people: Option<f64>,
     #[serde(default)]
@@ -279,6 +321,10 @@ impl Stage {
             stage.world.tiles[i].traffic = tr.walks;
             stage.world.tiles[i].trail = true;
         }
+        for m in &spec.markets {
+            let t = stage.tile(m)?;
+            crate::stage::open_market(&mut stage.world, t);
+        }
         let mut ids = Vec::new();
         if !spec.civs.is_empty() {
             let people = spec.people.ok_or("civs need people")?;
@@ -294,6 +340,12 @@ impl Stage {
             let tiles = k.tiles.iter().map(|r| stage.tile(r)).collect::<Result<Vec<_>, _>>()?;
             let id = stage.living_clan(home, &tiles, k.people);
             stage.world.clans.get_mut(&id).unwrap().fields = k.fields;
+            stage.world.clans.get_mut(&id).unwrap().store[BEER] = k.beer;
+            stage.world.clans.get_mut(&id).unwrap().settled = k.settled;
+            if k.herds > 0.0 {
+                stage.world.clans.get_mut(&id).unwrap().herds = k.herds;
+                crate::herds::start(&mut stage.world, id);
+            }
             if let Some(n) = k.civ {
                 let civ = *ids.get(n).ok_or(format!("clans: there is no civ {n}"))?;
                 stage.world.clans.get_mut(&id).unwrap().civ = Some(civ);
@@ -302,6 +354,17 @@ impl Stage {
                 let civ = *ids.get(n).ok_or(format!("clans: there is no civ {n}"))?;
                 let market = stage.world.civs[&civ].market;
                 stage.world.clans.get_mut(&id).unwrap().market = Some(market);
+            }
+            if k.salt > 0.0 {
+                let c = stage.world.clans.get_mut(&id).unwrap();
+                c.store[SALT] = k.salt;
+                c.actor.lots.mix(SALT, 0.0, k.salt, &Lots::dug(SALT, home));
+            }
+            if let Some(r) = &k.route {
+                let to = stage.tile(&r.to)?;
+                let market = stage.world.markets.values().find(|m| m.tile == to).map(|m| m.id);
+                let market = market.ok_or("route: no market on its tile")?;
+                crate::trading::start(&mut stage.world, id, market, r.share, r.rate)?;
             }
         }
         for p in &spec.signposts {
@@ -320,7 +383,10 @@ impl Stage {
         for a in &spec.armies {
             let civ = *ids.get(a.civ).ok_or(format!("armies: there is no civ {}", a.civ))?;
             let tile = stage.tile(&a.at)?;
-            let id = stage.army(civ, tile, a.people);
+            let id = stage.army_of(civ, tile, a.people, a.fighter);
+            let u = stage.world.units.get_mut(&id).expect("the army");
+            u.actor.beasts = a.beasts;
+            u.camp_mut().expect("an army").packs = a.packs;
             if let Some(pack) = a.pack {
                 let u = stage.world.units.get_mut(&id).expect("the army");
                 u.actor.store = [0.0; N];
@@ -346,6 +412,8 @@ impl Stage {
             let c = stage.world.civs.get_mut(&civ).expect("the civ");
             c.actor.store = [0.0; N];
             c.actor.store[1] = st.food;
+            c.actor.store[ANIMALS] = st.animals;
+            c.actor.store[BEER] = st.beer;
             c.actor.lots = Lots::default();
             for (g, amount) in [(SALT, st.salt), (OBSIDIAN, st.obsidian)] {
                 let source = stage.world.tiles.iter().position(|t| t.source == Some(g));
@@ -355,6 +423,8 @@ impl Stage {
                 }
             }
         }
+        // What the setup raised and set is the stage's start, not its first turn's doing.
+        stage.world.ledger = Default::default();
         Ok(stage)
     }
 }

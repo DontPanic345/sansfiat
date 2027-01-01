@@ -1,6 +1,4 @@
-use engine::data::{
-    ARMS, CIV, FIELD, FIGHT, FIGHTERS, LEANING, NOTES, PREGAME, SETTLE, SETTLING, SIZES, TENDING, TRAIL, UNIT,
-};
+use engine::data::{ANIMALS, PACK, TRAIL};
 use engine::inspect;
 use engine::map::Tile;
 use engine::over::{self, Why};
@@ -8,14 +6,16 @@ use engine::script::Lead;
 use engine::stage::{Stage, StageSpec};
 use engine::units::UnitKind;
 use engine::{
-    civs, fields, markets, outlook, settle, stats, units, Action, Basket, Config, Phase, Save, World, FOODS, GOODS,
+    civs, fields, herds, markets, outlook, settle, stats, units, Action, Basket, Config, Phase, Save, World, GOODS,
     TERRAIN,
 };
 use std::collections::BTreeMap;
 
 use wasm_bindgen::prelude::*;
 
+mod rules;
 mod stage_test;
+mod stores;
 use engine::stage_test::Run;
 
 #[wasm_bindgen]
@@ -79,11 +79,12 @@ impl Sim {
     /// What never changes after generation, as columns (one array per field, indexed by tile):
     /// `{radius, q, r, terrain, fertility, river, flow (-1 for none), lake, flood, zone
     /// (0 open, 1 valley, 2 sealed, 3 neck), pass, wild_grain, trail_cost, span, ground (the field days
-    /// the tile takes a turn, `fields::ground`), source (the name of the good the tile is a source of, or null)}`. The page asks once per map.
+    /// the tile takes a turn, `fields::ground`), graze (the animals the tile carries, `herds::graze`), source (the name of the good the tile is a source of, or null)}`. The page asks once per map.
     pub fn layout(&self) -> String {
         let t = &self.world.tiles;
         let col = |f: &dyn Fn(&Tile) -> serde_json::Value| -> Vec<serde_json::Value> { t.iter().map(f).collect() };
         let ground: Vec<f64> = (0..t.len()).map(|i| fields::ground(&self.world, i)).collect();
+        let graze: Vec<f64> = (0..t.len()).map(|i| herds::graze(&self.world, i)).collect();
         serde_json::json!({
             "radius": self.world.config.radius,
             "q": col(&|t| t.q.into()),
@@ -100,6 +101,7 @@ impl Sim {
             "trail_cost": col(&|t| t.trail_cost.into()),
             "span": col(&|t| t.span.into()),
             "ground": ground,
+            "graze": graze,
             "source": col(&|t| t.source.map(|g| GOODS[g]).into()),
         })
         .to_string()
@@ -121,17 +123,18 @@ impl Sim {
     /// (the food the player set it to, null for the default), gift
     /// (the most it gives a turn), gift_reach (the clans not its own at its capital market, which its gift
     /// reaches: `civs::gift_reach`), posted (food posted to its market last turn), given (food given
-    /// last turn), joined (clans joined since founding), gifted (food given since founding), living
-    /// (`{gathering, farming, army, settled}`: its people by how they live, in its clans that gather, in
-    /// its settled clans, which farm, or in its units (camps and scouts), and its settled clans
-    /// (`settling::living`)); for the led civ also reach_line and capital_line
+    /// last turn), the rows of `stores::civ_row`, joined (clans joined since founding), gifted (food given since founding), living
+    /// (`{gathering, farming, herding, army, settled}`: its people by how they live, in its clans that gather,
+    /// in its settled clans, which farm, in its herders that aren't settled, or in its units (camps and scouts),
+    /// and its settled clans (`settling::living`)); for the led civ also reach_line and capital_line
     /// (`outlook::reach_line`, `outlook::capital_line`)}}`. Each
     /// clan in `clans` carries `leaning` (civ id to leaning; empty for a clan with a civ), `routes`
     /// (its festival route: `[{to, path, cost}]`, the path from home, so its walk is home then the path),
     /// `levied` (the food it paid in levy this turn, null when it paid none), `land` (the civ whose land
-    /// its home is on, or null), `fields` (its share of its days on fields) and `plots` (`[[tile, days, grain]]`, its field tiles
-    /// this turn, from `fields::plots`).
-    /// `markets` is `{id: market}`, each market with `clans` (the clans whose festival it is).
+    /// its home is on, or null), `brew` (`stores::brew`), `fields` (its share of its days on fields), `plots` (`[[tile, days, grain]]`, its field tiles
+    /// this turn, from `fields::plots`) and `herd` (`{animals, carries, took}`: its breeding stock, what its land
+    /// carries and the animals its last harvest took; null with no herding share).
+    /// `markets` is `{id: market}`, the rows of `stores::markets`.
     /// `rules()` gives `join`, the leaning a clan joins a civ at, for the tints. `units` is the camps,
     /// `{id: camp}`, a camp being its engine fields (`kind`, `people` (warriors), `home`, `store` (the
     /// pack, a basket), `dest`, `banked`, `hungry`, `auto_forage`, `auto_supply`, `routes`, ...) and
@@ -148,6 +151,7 @@ impl Sim {
     /// `search` is null without a route, else `{next, left, known}`: `next` the tiles the search will try
     /// in its order, `left` the unrevealed mountains it leaves (`{tile, through}`, cheapest first, ten at
     /// most), and `known` the known route's cost. A scout's `dest` is the tile it marches to with no route.
+    /// An army has the rows of `stores::army_row`, a route's way those of `stores::way`.
     /// `clan_civ` is `[clan, civ]` for every clan with a civ. `over` is null in a game still going, else
     /// `{winner, why: "conquest" | "limit" | "fell", by, turn}`: `by` the civ that took the led civ's capital
     /// (for "fell", else null), `turn` the world's turn the game ended on. `limit` is `{turns, at}`: the turn
@@ -194,7 +198,7 @@ impl Sim {
                     "keep": civs::keep(w, c.id),
                     "keep_set": c.keep,
                     "gift": c.gift,
-                    "gift_reach": civs::gift_reach(w, c.id),
+                    "gift_reach": engine::gifts::gift_reach(w, c.id),
                     "posted": c.posted,
                     "given": c.given,
                     "joined": c.joined,
@@ -203,9 +207,10 @@ impl Sim {
                     "pressed": c.pressed,
                     "besieged": c.besieged,
                     "fallen": c.fallen,
-                    "living": { "gathering": l.gathering, "farming": l.farming, "army": l.army, "settled": l.settled },
+                    "living": { "gathering": l.gathering, "farming": l.farming, "herding": l.herding, "army": l.army, "settled": l.settled },
                 });
                 let mut row = row;
+                stores::civ_row(w, c, &mut row);
                 if w.player == Some(c.id) && !c.is_out() {
                     row["reach_line"] = outlook::reach_line(w, c.id).into();
                     row["capital_line"] = outlook::capital_line(w, c.id).into();
@@ -220,19 +225,27 @@ impl Sim {
             .values()
             .map(|u| {
                 let mut row = serde_json::to_value(u).unwrap();
-                let need = u.people * UNIT.food;
+                let need = u.eats();
                 let held: f64 = u.store.iter().sum();
                 row["tile"] = u.tile().into();
-                row["pack_cap"] = units::pack_cap(u.people).into();
+                stores::army_row(w, u, &mut row);
+                row["pack_cap"] = units::cap_of(u).into();
+                if u.camp().is_some() {
+                    row["beasts_max"] = (PACK.each * u.people).into();
+                    row["saves"] = engine::pack::saves(w, u.id).into();
+                    row["keeping"] = engine::pack::keeping(u.beasts).into();
+                    row["march"] = u.march().into();
+                }
                 row["food_turns"] = if need > 0.0 { held / need } else { 0.0 }.into();
                 row["line"] = units::line(w, u.id)
                     .map(|(path, cost, carry)| serde_json::json!({ "path": path, "cost": cost, "carry": carry }))
                     .into();
                 row["draws_on"] = units::store_of(w, u.id)
                     .map(|tile| {
-                        let capital = w.civs.get(&u.civ).is_some_and(|c| c.capital == tile);
-                        let label = if capital { "capital" } else { "settlement" };
-                        serde_json::json!({ "tile": tile, "label": label, "name": settle::store_name(w, u.civ, tile) })
+                        let seat = settle::seat(w, u.civ, tile);
+                        let label = if seat.as_ref().is_some_and(|s| s.settlement.is_none()) { "capital" } else { "settlement" };
+                        let name = seat.map_or_else(String::new, |s| s.name(w));
+                        serde_json::json!({ "tile": tile, "label": label, "name": name })
                     })
                     .into();
                 row["buys_at"] = units::line(w, u.id)
@@ -248,7 +261,7 @@ impl Sim {
                     .into();
                 if let (UnitKind::Scout, Some((from, to))) = (u.kind(), u.scout().and_then(|s| s.route)) {
                     let plan = units::route_plan(w, u.civ, from, to);
-                    let way = |p: &Option<(Vec<usize>, f64)>| p.as_ref().map(|(path, cost)| serde_json::json!({ "path": path, "cost": cost }));
+                    let way = |p: &Option<(Vec<usize>, f64)>| stores::way(w, u.civ, p);
                     row["plan"] = serde_json::json!({ "known": way(&plan.known), "possible": way(&plan.possible), "candidates": plan.candidates });
                 }
                 if u.kind() == UnitKind::Scout {
@@ -304,29 +317,28 @@ impl Sim {
                 let mut row = serde_json::to_value(k).unwrap();
                 row["fields"] = k.fields.into();
                 row["plots"] = serde_json::to_value(fields::plots(w, k)).unwrap();
+                row["herd"] = (k.herds > 0.0)
+                    .then(|| {
+                        serde_json::json!({
+                            "animals": k.stock(), "carries": k.carry, "took": k.harvest[ANIMALS],
+                            "festival": markets::beast_load(w, k),
+                        })
+                    })
+                    .into();
+                row["brew"] = stores::brew(k);
                 row["levied"] = w.levied.get(&k.id).copied().into();
                 row["land"] = engine::claim::tile_civ(w, k.home).into();
                 (k.id, row)
             })
             .collect();
-        // Each festival with the clans that go to it.
-        let by_market = markets::by_market(w);
-        let markets: BTreeMap<u32, serde_json::Value> = w
-            .markets
-            .values()
-            .map(|m| {
-                let mut row = serde_json::to_value(m).unwrap();
-                row["clans"] = by_market.get(&m.id).cloned().unwrap_or_default().into();
-                (m.id, row)
-            })
-            .collect();
+        let markets = stores::markets(w);
         // Each town: its festival's tile and market, and the clans living on the tile.
         let towns: Vec<serde_json::Value> = engine::towns::towns(w)
             .iter()
             .map(|t| serde_json::json!({ "tile": t.tile, "market": t.market, "clans": t.clans }))
             .collect();
         // Each settlement's panel, and each civ's signposts with what the tile is worth as a site.
-        let settlements = engine::settle::panels(w);
+        let settlements = stores::settlements(w);
         let signposts: Vec<serde_json::Value> = w
             .civs
             .values()
@@ -384,10 +396,28 @@ impl Sim {
     #[wasm_bindgen(js_name = lineFrom)]
     pub fn line_from(&self, unit: u32, tile: usize) -> String {
         let w = &self.world;
-        let eats = w.units.get(&unit).map_or(0.0, |u| u.people * UNIT.food);
+        let eats = w.units.get(&unit).map_or(0.0, |u| u.eats());
         let json = units::line_from(w, unit, tile)
             .map(|(cost, carry)| serde_json::json!({ "cost": cost, "carry": carry, "eats": eats }));
         serde_json::to_string(&json).unwrap()
+    }
+
+    /// What a raise order's action would add to an army's strength (`stores::raise_adds`), as JSON.
+    #[wasm_bindgen(js_name = raiseAdds)]
+    pub fn raise_adds(&self, action: &str) -> String {
+        stores::raise_adds(&self.world, action).to_string()
+    }
+
+    /// What a signpost of the led civ on `tile` would give (`stores::signpost`), as JSON.
+    pub fn signpost(&self, tile: usize) -> String {
+        stores::signpost(&self.world, tile).to_string()
+    }
+
+    /// The tiles where a signpost of the led civ would draw a daughter (`settle::sites`), as JSON
+    /// `[[tile, worth], …]`, nearest first; empty when no civ is led.
+    pub fn sites(&self) -> String {
+        let sites = self.world.player.map_or_else(Vec::new, |civ| engine::settle::sites(&self.world, civ));
+        serde_json::to_string(&sites).unwrap()
     }
 
     /// A civ's ring: every land tile its line can feed an army from, as JSON `[[tile, share], …]`, the share
@@ -398,25 +428,34 @@ impl Sim {
         serde_json::to_string(&pairs).unwrap()
     }
 
+    /// A unit's ring, as `ring` gives a civ's, at its own stretch: what it eats against what its people
+    /// and animals carry (`units::ring_of`).
+    #[wasm_bindgen(js_name = ringOf)]
+    pub fn ring_of(&self, unit: u32) -> String {
+        let pairs: Vec<(usize, f64)> = units::ring_of(&self.world, unit).into_iter().collect();
+        serde_json::to_string(&pairs).unwrap()
+    }
+
     /// A unit's route to its `dest`, as JSON `{path: [tiles after its own], cost, turns}`; `null` when
     /// it has no destination (or no route).
     pub fn route(&self, unit: u32) -> String {
         let w = &self.world;
         let json = units::route(w, unit).map(|(path, cost)| {
             let u = &w.units[&unit];
-            let turns = units::turns(w, &path, u.tile(), u.banked);
+            let turns = units::turns(w, &path, u.tile(), u.banked, u.march());
             serde_json::json!({ "path": path, "cost": cost, "turns": turns })
         });
         serde_json::to_string(&json).unwrap()
     }
 
-    /// The cheapest route a unit could take from tile `from` to tile `to`, for a hover preview, as
-    /// `route` gives it; `null` when there is none.
-    pub fn path(&self, from: usize, to: usize) -> String {
+    /// The cheapest route unit `unit` could take from tile `from` to tile `to`, for a hover preview, as
+    /// `route` gives it (a walker's turns with no unit); `null` when there is none.
+    pub fn path(&self, from: usize, to: usize, unit: Option<u32>) -> String {
         let w = &self.world;
         let n = w.tiles.len();
         let json = if from < n && to < n { units::path_between(w, from, to) } else { None }.map(|(path, cost)| {
-            let turns = units::turns(w, &path, from, 0.0);
+            let march = unit.and_then(|id| w.units.get(&id)).map_or(1.0, |u| u.march());
+            let turns = units::turns(w, &path, from, 0.0, march);
             serde_json::json!({ "path": path, "cost": cost, "turns": turns })
         });
         serde_json::to_string(&json).unwrap()
@@ -511,51 +550,4 @@ pub fn terrain() -> String {
         .map(|t| serde_json::json!({ "name": t.name, "color": t.color, "land": t.land, "move_cost": t.move_cost }))
         .collect();
     serde_json::to_string(&rows).unwrap()
-}
-
-/// `[{name, radius}]` as JSON: the map sizes a player can pick.
-#[wasm_bindgen]
-pub fn sizes() -> String {
-    let rows: Vec<_> =
-        SIZES.iter().map(|(name, radius)| serde_json::json!({ "name": name, "radius": radius })).collect();
-    serde_json::to_string(&rows).unwrap()
-}
-
-/// The goods' names (the foods, then salt and obsidian), in the order of every basket, as JSON.
-#[wasm_bindgen]
-pub fn goods() -> String {
-    serde_json::to_string(&GOODS).unwrap()
-}
-
-/// Rules the page needs to read the world, as JSON: `{tame_turns, players, unit_labour, unit_food,
-/// hungry_turns, store_cap, join, levy, gift_max, notes_shown, save_version, fighters, fight, foods (how many of `goods()` are foods, which come first), arms {edge, each}}`. `join` is the
-/// leaning at which a clan joins a civ and `levy` the share of what it brings to market a civ's clan pays; `gift_max` is the most a civ can give a turn (its store cap);
-/// `notes_shown` is how many reasons the panel shows. `fighters` is `[{name, attack, defence}]` in
-/// `Fighter` order (strength per person attacking and defending); `fight` is `{entrench, entrench_cap,
-/// hungry, surrender}`: a defender's strength gained per turn still and its cap, the factor on an army
-/// hungry last turn, and the hungry turns that surrender it. `field` is `{farmer}`: the share of its days from
-/// which a clan is a farmer (`FIELD.farmer`).
-#[wasm_bindgen]
-pub fn rules() -> String {
-    serde_json::json!({
-        "tame_turns": TENDING.tame_turns,
-        "players": PREGAME.players,
-        "unit_labour": UNIT.labour,
-        "unit_food": UNIT.food,
-        "hungry_turns": UNIT.hungry_turns,
-        "store_cap": CIV.store_cap,
-        "join": LEANING.join,
-        "levy": CIV.levy,
-        "gift_max": CIV.store_cap,
-        "notes_shown": NOTES.shown,
-        "save_version": engine::world::SAVE_VERSION,
-        "fighters": FIGHTERS.iter().map(|f| serde_json::json!({ "name": f.name, "attack": f.attack, "defence": f.defence })).collect::<Vec<_>>(),
-        "fight": { "entrench": FIGHT.entrench, "entrench_cap": FIGHT.entrench_cap, "hungry": FIGHT.hungry, "surrender": FIGHT.surrender },
-        "field": { "farmer": FIELD.farmer },
-        "settling": { "farms": SETTLING.farms, "gathers": SETTLING.gathers },
-        "signposts": SETTLE.signposts,
-        "foods": FOODS.len(),
-        "arms": { "edge": ARMS.edge, "each": ARMS.each },
-    })
-    .to_string()
 }

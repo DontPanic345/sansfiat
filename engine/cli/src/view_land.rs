@@ -35,7 +35,7 @@ pub(crate) fn settle_lines(w: &World, me: u32) -> String {
     for s in &w.civs[&me].signposts {
         out += &format!(
             "signpost at {}: posted {} turn(s) ago, the tile would feed a daughter {:.0}% of her need; your clans that \
-             divide or move on may go there, and the first to settle founds a settlement\n",
+             divide or move on may go there, and the first to live there founds a settlement\n",
             tile(w, s.tile),
             w.turn - s.turn,
             settle::worth(w, s.tile) * 100.0
@@ -67,9 +67,10 @@ pub(crate) fn settle_lines(w: &World, me: u32) -> String {
             p.land.len(),
             tiles(w, &p.land)
         );
-        if let Some(lots) = crate::view_goods::settlement_lots(w, p.tile) {
+        if let Some(lots) = settle::seat(w, p.civ, p.tile).map(|s| &s.actor.lots) {
             out += &crate::view_goods::store_chains(w, me, &p.store, lots);
         }
+        out += &crate::view_goods::ledger_line(w, me, p.tile);
     }
     out
 }

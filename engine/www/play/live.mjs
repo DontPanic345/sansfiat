@@ -8,13 +8,14 @@
 //   look | lead NAME|watch | click T | right T | drag T1 T2 | key NAME | button LABEL | tip T|SELECTOR
 //   (a bar's chip is a button by its civ's name: `button NAME` selects that civ, as its chip does)
 //   stepper LABEL N [OPTION] [go] | end [N] | shot NAME [SCALE] | save FILE | load FILE | stop
-//   inspect T | where T | list KIND | ui [FILTER] | press SELECTOR | select #ID
+//   inspect T | where T | list KIND | ui [FILTER] | ring | press SELECTOR | select #ID
 // A tile T is `q,r` as the panel and tooltip write it, a tile index (the text view's), `@x,y[,SCALE]` in a screenshot's
 // pixels (SCALE is that shot's, 0.5 by default), or `#ID`, the tile a unit, clan, civ, market or settlement stands on.
 // The queries print only their answer: `inspect T` the thing as JSON (as `sansfiat inspect` prints it; `#ID` the subject,
 // else the tile), `where T` its tile and screen point, `list KIND` (units, clans, civs, markets, settlements) a line each,
 // and `ui [FILTER]` what can be pressed now, a line each, its selector first; `press SELECTOR` clicks one with the pointer,
-// and `select #ID` clicks its tile until the stack there comes round to it. After each command it prints the turn, the Standing, the panel, the feed
+// and `ring` counts the drawn ring's
+// tiles, `select #ID` clicks its tile until the stack there comes round to it. After each command it prints the turn, the Standing, the panel, the feed
 // items new since the last command, an open alert and page errors; each command and its printout is a JSON line in
 // D/live.lines.jsonl. `save` writes a file `sansfiat judge FILE` reads. Screenshots are PNGs in D.
 import { createServer, request } from 'node:http';
@@ -137,6 +138,7 @@ async function serve(query) {
       const w = await page.eval(`game.where(${JSON.stringify(await targetOf(t))})`);
       return `${w.kind}${w.id != null ? ` ${w.id}` : ''} at tile ${w.tile} ${at(w)}: screen ${w.x},${w.y}${w.onScreen ? '' : ' (off the map: click centres it)'}`;
     },
+    ring: async () => page.eval(`(() => { const r = game.map.ring; if (!r) return 'no ring drawn'; return 'the drawn ring: ' + [...r.shares.values()].filter((s) => s < 1).length + ' tiles'; })()`),
     list: async ([kind]) => {
       const rows = await page.eval(`game.list(${JSON.stringify(kind)})`);
       const more = (r) => Object.entries(r).filter(([k]) => k !== 'id' && k !== 'at').map(([k, v]) => `${k} ${typeof v === 'number' ? Math.round(v * 10) / 10 : v}`).join(', ');

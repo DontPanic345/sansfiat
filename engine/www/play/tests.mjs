@@ -1,5 +1,5 @@
 // The Tests screen (#546): the stage tests core lists, one of them watched on its map and held to its
-// holds. Start's Tests button opens the list; the list has the eleven tests by name, the first named
+// holds. Start's Tests button opens the list; the list has every test by name, the first named
 // scout-crosses-a-pass with its claim. Choosing ring-starves-an-army draws its map (not blank), turn 0 of 9, every
 // hold pending; Step moves it a turn; Again and Play run it to the end: Passed, every hold held, and the page's state
 // says passed. A copy of it with its surrender hold moved from turn 9 to turn 8 fails at turn 8 and the result names
@@ -43,6 +43,17 @@ const NAMES = [
   'line-finds-another-store',
   'army-wins-a-clan',
   'nobody-wins-a-shared-home',
+  'herd-grows-to-its-grass',
+  'herder-holds-wide-land',
+  'animals-widen-a-line',
+  'horsemen-outmarch-walkers',
+  'gift-at-a-settlement',
+  'beer-is-not-eaten',
+  'feast-draws-a-clan',
+  'a-dry-feast-loses-its-clan',
+  'rival-land-cuts-a-route',
+  'route-walks-round-rival-land',
+  'trading-makes-no-goods',
 ];
 const TEST = 'ring-starves-an-army';
 // The ring's surrender hold: by turn 9.
@@ -53,7 +64,7 @@ try {
   // Start's Tests button opens the list.
   await page.button('Tests');
   await page.until("document.body.dataset.screen === 'tests'");
-  need((await page.eval('game.tests().map((t) => t.name)')).join() === NAMES.join(), 'the list holds the eleven tests in order');
+  need((await page.eval('game.tests().map((t) => t.name)')).join() === NAMES.join(), 'the list holds every test in order');
 
   // ?tests&pace: the list, and the pace a played turn takes (20 ms, so a whole test plays in seconds).
   await page.goto('?tests&pace=20');
@@ -93,6 +104,20 @@ try {
   need((await page.eval(HOLDS)).every((s) => s === 'held'), 'every hold on the screen is held');
   need((await page.eval("document.getElementById('tests-play').textContent")) === 'Play', 'Play is Play again once the test is done');
   await page.shot(join(out, 'tests-ring-passed.png'), 1);
+
+  // The pack animals' and the horsemen's tests play to their pass too.
+  for (const name of ['animals-widen-a-line', 'horsemen-outmarch-walkers']) {
+    await page.goto('?tests&pace=20');
+    await page.until("document.body.dataset.screen === 'tests'");
+    await page.eval(`document.querySelector('[data-test="${name}"]').click()`);
+    await page.button('Play');
+    await page.until("document.body.dataset.testDone === 'true'", 60_000);
+    const s = await page.eval('game.testState()');
+    need(s.passed === true && s.holds.every((h) => h.state === 'held'), `played through, ${name} passes`);
+  }
+  await page.goto('?tests&pace=20');
+  await page.until("document.body.dataset.screen === 'tests'");
+  await page.eval(`document.querySelector('[data-test="${TEST}"]').click()`);
 
   // A copy with the surrender hold moved from turn 9 to turn 8 fails at turn 8 and names the hold.
   await page.eval(`(() => { const t = game.tests().find((x) => x.name === '${TEST}'); const c = JSON.parse(t.json);

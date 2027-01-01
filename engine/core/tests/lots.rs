@@ -72,7 +72,8 @@ fn a_clearing_hands_every_buyer_the_sellers_pooled_with_the_market_added() {
     assert_eq!(out[0], rows[0], "a seller's shares stay as they are");
 }
 
-/// Every store's wares carry lots that sum to 1 and start at a source of the good.
+/// Every store's wares carry lots that sum to 1, and a dug good's start at a source of it (beer's start at
+/// the home it was brewed at).
 fn check(w: &World) {
     let stores = |label: String, store: &Basket, lots: &Lots| {
         for g in (0..N).filter(|&g| !GOOD[g].eaten && store[g] > 1e-9) {
@@ -85,7 +86,9 @@ fn check(w: &World) {
                 GOODS[g]
             );
             for l in lots.of(g) {
-                assert_eq!(w.tiles[l.source].source, Some(g), "turn {}: {label}'s lot starts at a source", w.turn);
+                if GOOD[g].dig > 0.0 {
+                    assert_eq!(w.tiles[l.source].source, Some(g), "turn {}: {label}'s lot starts at a source", w.turn);
+                }
                 assert!(l.markets.len() <= LOTS.chain);
             }
         }

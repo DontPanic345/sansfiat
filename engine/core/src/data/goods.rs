@@ -10,6 +10,8 @@ pub enum Use {
     /// Raises the strength of the warriors raised from the store it lies in, and is used up at the
     /// raising (`ARMS`).
     Arms,
+    /// Drunk at a feast (`beer.rs`).
+    Feast,
 }
 
 /// A row of the goods table. Eating, spoiling, `market::total` and the market's worth read it. The
@@ -24,22 +26,28 @@ pub struct Good {
     /// Whether people eat it: only eaten goods feed, fill a pack and count in a store's food.
     pub eaten: bool,
     pub uses: Use,
+    /// Units of it a day of work at its source gives (`jobs::jobs`): 0 for a good with no source.
+    pub dig: f64,
 }
 
 const fn food(name: &'static str) -> Good {
-    Good { name, weight: 1.0, spoil: 0.1, eaten: true, uses: Use::Food }
+    Good { name, weight: 1.0, spoil: 0.1, eaten: true, uses: Use::Food, dig: 0.0 }
 }
 
 /// Salt and obsidian are light for what they do, and keep: a clan's carriers bring them to a festival
-/// at a fifth of food's weight, and a store loses none of either but by using it.
-pub const GOOD: [Good; 7] = [
+/// at a fifth of food's weight, and a store loses none of either but by using it. A day of work at a
+/// source gives 0.25 of obsidian and 0.75 of salt: a pan gives three times a hill, so enough salt reaches a
+/// civ's store to pay an army abroad.
+pub const GOOD: [Good; 9] = [
     food("game"),
     food("grain"),
     food("fruit"),
     food("fish"),
     food("shellfish"),
-    Good { name: "salt", weight: 0.2, spoil: 0.0, eaten: false, uses: Use::Keeps },
-    Good { name: "obsidian", weight: 0.2, spoil: 0.0, eaten: false, uses: Use::Arms },
+    Good { name: "animals", weight: 0.5, spoil: 0.1, eaten: true, uses: Use::Food, dig: 0.0 },
+    Good { name: "salt", weight: 0.2, spoil: 0.0, eaten: false, uses: Use::Keeps, dig: 0.75 },
+    Good { name: "obsidian", weight: 0.2, spoil: 0.0, eaten: false, uses: Use::Arms, dig: 0.25 },
+    Good { name: "beer", weight: 0.5, spoil: 0.3, eaten: false, uses: Use::Feast, dig: 0.0 },
 ];
 pub const N: usize = GOOD.len();
 /// The goods' names, in the table's order.
@@ -53,7 +61,7 @@ pub const GOODS: [&str; N] = {
     out
 };
 /// How many goods are eaten: the first rows of `GOOD`, as the const check below holds.
-pub const FOOD_N: usize = 5;
+pub const FOOD_N: usize = 6;
 const _: () = {
     let mut g = 0;
     while g < N {
@@ -83,10 +91,12 @@ pub const GRAIN: usize = 1;
 pub const FRUIT: usize = 2;
 pub const FISH: usize = 3;
 pub const SHELLFISH: usize = 4;
-pub const SALT: usize = 5;
-pub const OBSIDIAN: usize = 6;
+pub const ANIMALS: usize = 5;
+pub const SALT: usize = 6;
+pub const OBSIDIAN: usize = 7;
+pub const BEER: usize = 8;
 
-/// Where the goods that aren't eaten come from, and how a clan gathers them (`map.rs`, `clans::reap`).
+/// Where the goods that aren't eaten come from, and how a clan gathers them (`map.rs`, `reap::reap`).
 pub struct SourceRules {
     /// Salt sources per `SMALL_TILES` tiles, on coast and marsh tiles.
     pub salt: usize,
@@ -94,10 +104,6 @@ pub struct SourceRules {
     pub obsidian: usize,
     /// The share of its days a clan gives the gathering of a source it holds: a job in its split.
     pub share: f64,
-    /// Units of obsidian a day of work at its source gives.
-    pub a_day: f64,
-    /// Units of salt a day of work at a pan gives.
-    pub salt_a_day: f64,
     /// A clan gathers a source's good only while it holds less than this of it a person.
     pub hold: f64,
     /// What a clan reckons a unit of a source's good at, in food, when it weighs holding the tile.
@@ -107,9 +113,7 @@ pub struct SourceRules {
 /// Twelve salt pans and five obsidian hills on a small map: salt is common along the shore and obsidian
 /// rare, so most civs trade for obsidian or go without. A twentieth of a holder's days gives a clan of eight
 /// about 0.45 of obsidian a turn: the share a holder can give without starving more than the control (0.1 did).
-/// A pan gives three times that: enough salt reaches a civ's store to pay an army abroad.
-pub const SOURCE: SourceRules =
-    SourceRules { salt: 12, obsidian: 5, share: 0.05, a_day: 0.25, salt_a_day: 0.75, hold: 0.5, worth: 0.5 };
+pub const SOURCE: SourceRules = SourceRules { salt: 12, obsidian: 5, share: 0.05, hold: 0.5, worth: 0.5 };
 
 /// How salt keeps a store (`actors::spoil`).
 pub struct KeepingRules {
@@ -147,7 +151,7 @@ pub struct ArmsRules {
 /// stand in for numbers. A store holds blades for eighty: a civ keeps what its levy brings.
 pub const ARMS: ArmsRules = ArmsRules { each: 0.5, edge: 1.25, hold: 40.0 };
 
-/// How obsidian blades help a clan gather (`clans::reap`, `actors::worths`).
+/// How obsidian blades help a clan gather (`reap::reap`, `actors::worths`).
 pub struct ToolRules {
     /// Obsidian a person's tools take: a clan with this much a person gathers at the full `gain`.
     pub each: f64,
@@ -176,3 +180,15 @@ pub struct LotsRules {
 /// of a mixed store spread thin fast, and a chain longer than six markets is past what a clan's festival
 /// and a camp's march join up in a few turns.
 pub const LOTS: LotsRules = LotsRules { most: 4, chain: 6 };
+
+/// How a clan visiting a second market fits what it buys to what its walkers carry (`markets::clearing`).
+pub struct VisitRules {
+    /// The most times its market clears again with a smaller offer.
+    pub rounds: usize,
+    /// The part of the fitting offer it tries next.
+    pub trim: f64,
+}
+
+/// A smaller offer sells dearer, so its part shrinks by about the root of the cut: each clearing halves what is
+/// still too heavy, by ratio. Aiming a hundredth under ends that in about ten, even at a hundred times the load.
+pub const VISIT: VisitRules = VisitRules { rounds: 12, trim: 0.99 };

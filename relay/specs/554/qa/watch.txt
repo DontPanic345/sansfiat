@@ -1,0 +1,140 @@
+== small 2 trade=true turns=300
+ clans 181 people 1125 starving 2926/51274 = 5.71%
+ route-turns 828 offered 795 gained 776 gave-for-nothing 0 food/day 0.111 (net 148.5 over 1335 days)
+ empty offers 33; missing row with both markets cleared 0 []
+ full traders 0 [] max share 0.40 max route age 23
+ over-labour 394 max balance err 1.17e-14 dup rows 0 missing row 33 bad pair 0 bad path ends 0 rival inner after turn 2
+ share next turn after a gaining trip up/same/down [163, 229, 15]; after a no-gain trip [0, 0, 0]
+ cuts 1 [(59, 449, Some(132), Some(454))]
+ 5 no-gain trips running 0 []
+ +50: starving 618/8028 routes 224 | +100: starving 551/8416 routes 155 | +150: starving 393/8486 routes 119 | +200: starving 346/8675 routes 63 | +250: starving 451/8733 routes 152 | +300: starving 567/8936 routes 115
+== small 2 trade=false turns=300
+ clans 188 people 1116 starving 2650/54489 = 4.86%
+ route-turns 0 offered 0 gained 0 gave-for-nothing 0 food/day 0.000 (net 0.0 over 0 days)
+ empty offers 0; missing row with both markets cleared 0 []
+ full traders 0 [] max share 0.00 max route age 0
+ over-labour 372 max balance err 1.07e-14 dup rows 0 missing row 0 bad pair 0 bad path ends 0 rival inner after turn 0
+ share next turn after a gaining trip up/same/down [0, 0, 0]; after a no-gain trip [0, 0, 0]
+ cuts 0 []
+ 5 no-gain trips running 0 []
+ +50: starving 696/8285 routes 0 | +100: starving 566/9036 routes 0 | +150: starving 464/9244 routes 0 | +200: starving 266/9388 routes 0 | +250: starving 270/9363 routes 0 | +300: starving 388/9173 routes 0
+== medium 9 trade=true turns=300
+ clans 229 people 1372 starving 3079/68632 = 4.49%
+ route-turns 2126 offered 1887 gained 1716 gave-for-nothing 2 food/day 0.061 (net 305.1 over 4974 days)
+ empty offers 239; missing row with both markets cleared 0 []
+ full traders 0 [] max share 0.50 max route age 83
+ over-labour 547 max balance err 3.49e-14 dup rows 0 missing row 42 bad pair 0 bad path ends 0 rival inner after turn 0
+ share next turn after a gaining trip up/same/down [570, 476, 107]; after a no-gain trip [63, 43, 36]
+ cuts 0 []
+ 5 no-gain trips running 5 [(21, 661, 0.0, 0.05, 0.0), (22, 456, 0.0, 0.2, 0.0), (24, 100, 0.010226410582287659, 0.15000000000000002, 0.0), (38, 100, 0.011376152307726798, 0.35, 0.0), (254, 1289, 0.0, 0.25, 0.0)]
+ +50: starving 620/10666 routes 429 | +100: starving 417/11466 routes 330 | +150: starving 484/11781 routes 373 | +200: starving 568/11826 routes 236 | +250: starving 499/11558 routes 312 | +300: starving 491/11335 routes 446
+== medium 9 trade=false turns=300
+ clans 240 people 1357 starving 2968/68541 = 4.33%
+ route-turns 0 offered 0 gained 0 gave-for-nothing 0 food/day 0.000 (net 0.0 over 0 days)
+ empty offers 0; missing row with both markets cleared 0 []
+ full traders 0 [] max share 0.00 max route age 0
+ over-labour 499 max balance err 1.57e-14 dup rows 0 missing row 0 bad pair 0 bad path ends 0 rival inner after turn 0
+ share next turn after a gaining trip up/same/down [0, 0, 0]; after a no-gain trip [0, 0, 0]
+ cuts 0 []
+ 5 no-gain trips running 0 []
+ +50: starving 633/10547 routes 0 | +100: starving 644/11670 routes 0 | +150: starving 478/11662 routes 0 | +200: starving 350/11498 routes 0 | +250: starving 489/11579 routes 0 | +300: starving 374/11585 routes 0
+== small 3 trade=true turns=300
+ clans 108 people 577 starving 1051/32128 = 3.27%
+ route-turns 752 offered 707 gained 680 gave-for-nothing 1 food/day 0.080 (net 107.7 over 1340 days)
+ empty offers 45; missing row with both markets cleared 0 []
+ full traders 0 [] max share 0.35 max route age 47
+ over-labour 109 max balance err 3.29e-14 dup rows 0 missing row 26 bad pair 0 bad path ends 0 rival inner after turn 0
+ share next turn after a gaining trip up/same/down [132, 247, 14]; after a no-gain trip [2, 16, 0]
+ cuts 0 []
+ 5 no-gain trips running 0 []
+ +50: starving 278/5098 routes 124 | +100: starving 267/5437 routes 69 | +150: starving 193/5502 routes 145 | +200: starving 99/5393 routes 174 | +250: starving 122/5397 routes 140 | +300: starving 92/5301 routes 100
+== small 3 trade=false turns=300
+ clans 117 people 580 starving 1335/32901 = 4.06%
+ route-turns 0 offered 0 gained 0 gave-for-nothing 0 food/day 0.000 (net 0.0 over 0 days)
+ empty offers 0; missing row with both markets cleared 0 []
+ full traders 0 [] max share 0.00 max route age 0
+ over-labour 137 max balance err 1.35e-14 dup rows 0 missing row 0 bad pair 0 bad path ends 0 rival inner after turn 0
+ share next turn after a gaining trip up/same/down [0, 0, 0]; after a no-gain trip [0, 0, 0]
+ cuts 0 []
+ 5 no-gain trips running 0 []
+ +50: starving 263/5044 routes 0 | +100: starving 134/5114 routes 0 | +150: starving 243/5395 routes 0 | +200: starving 282/5721 routes 0 | +250: starving 233/5748 routes 0 | +300: starving 180/5879 routes 0
+== small 6 trade=true turns=300
+ clans 144 people 762 starving 2227/41361 = 5.38%
+ route-turns 1237 offered 1212 gained 1180 gave-for-nothing 5 food/day 0.078 (net 162.7 over 2091 days)
+ empty offers 25; missing row with both markets cleared 0 []
+ full traders 0 [] max share 0.35 max route age 78
+ over-labour 298 max balance err 1.15e-14 dup rows 0 missing row 21 bad pair 0 bad path ends 0 rival inner after turn 9
+ share next turn after a gaining trip up/same/down [197, 266, 26]; after a no-gain trip [1, 1, 0]
+ cuts 4 [(200, 648, Some(473), Some(411)), (236, 649, Some(442), Some(411)), (254, 787, Some(346), Some(411)), (261, 787, Some(346), Some(411))]
+ 5 no-gain trips running 0 []
+ +50: starving 431/6326 routes 196 | +100: starving 494/6839 routes 180 | +150: starving 377/6921 routes 237 | +200: starving 360/7024 routes 222 | +250: starving 295/7084 routes 200 | +300: starving 270/7167 routes 202
+== small 6 trade=false turns=300
+ clans 141 people 702 starving 2502/41535 = 6.02%
+ route-turns 0 offered 0 gained 0 gave-for-nothing 0 food/day 0.000 (net 0.0 over 0 days)
+ empty offers 0; missing row with both markets cleared 0 []
+ full traders 0 [] max share 0.00 max route age 0
+ over-labour 242 max balance err 9.77e-15 dup rows 0 missing row 0 bad pair 0 bad path ends 0 rival inner after turn 0
+ share next turn after a gaining trip up/same/down [0, 0, 0]; after a no-gain trip [0, 0, 0]
+ cuts 0 []
+ 5 no-gain trips running 0 []
+ +50: starving 419/6388 routes 0 | +100: starving 468/6699 routes 0 | +150: starving 462/7023 routes 0 | +200: starving 409/7185 routes 0 | +250: starving 402/7120 routes 0 | +300: starving 342/7120 routes 0
+== small 9 trade=true turns=300
+ clans 160 people 937 starving 2730/47214 = 5.78%
+ route-turns 1546 offered 1410 gained 1362 gave-for-nothing 2 food/day 0.094 (net 339.3 over 3627 days)
+ empty offers 136; missing row with both markets cleared 0 []
+ full traders 0 [] max share 0.50 max route age 127
+ over-labour 499 max balance err 1.51e-14 dup rows 0 missing row 30 bad pair 0 bad path ends 0 rival inner after turn 4
+ share next turn after a gaining trip up/same/down [419, 177, 156]; after a no-gain trip [14, 15, 17]
+ cuts 2 [(36, 417, Some(480), Some(347)), (51, 417, Some(510), Some(347))]
+ 5 no-gain trips running 0 []
+ +50: starving 562/7372 routes 439 | +100: starving 545/7779 routes 298 | +150: starving 546/7938 routes 242 | +200: starving 377/8151 routes 179 | +250: starving 358/8029 routes 170 | +300: starving 342/7945 routes 218
+== small 9 trade=false turns=300
+ clans 157 people 940 starving 2044/47834 = 4.27%
+ route-turns 0 offered 0 gained 0 gave-for-nothing 0 food/day 0.000 (net 0.0 over 0 days)
+ empty offers 0; missing row with both markets cleared 0 []
+ full traders 0 [] max share 0.00 max route age 0
+ over-labour 356 max balance err 1.42e-14 dup rows 0 missing row 0 bad pair 0 bad path ends 0 rival inner after turn 0
+ share next turn after a gaining trip up/same/down [0, 0, 0]; after a no-gain trip [0, 0, 0]
+ cuts 0 []
+ 5 no-gain trips running 0 []
+ +50: starving 572/7688 routes 0 | +100: starving 339/8241 routes 0 | +150: starving 260/8146 routes 0 | +200: starving 275/7822 routes 0 | +250: starving 334/7953 routes 0 | +300: starving 264/7984 routes 0
+== medium 8 trade=true turns=300
+ clans 339 people 1797 starving 4596/98178 = 4.68%
+ route-turns 2218 offered 2181 gained 2121 gave-for-nothing 0 food/day 0.082 (net 294.7 over 3594 days)
+ empty offers 37; missing row with both markets cleared 0 []
+ full traders 0 [] max share 0.45 max route age 25
+ over-labour 551 max balance err 1.54e-14 dup rows 0 missing row 4 bad pair 0 bad path ends 0 rival inner after turn 1
+ share next turn after a gaining trip up/same/down [518, 411, 90]; after a no-gain trip [1, 5, 2]
+ cuts 0 []
+ 5 no-gain trips running 0 []
+ +50: starving 858/15211 routes 446 | +100: starving 990/15964 routes 369 | +150: starving 861/16407 routes 393 | +200: starving 630/16689 routes 318 | +250: starving 664/16862 routes 341 | +300: starving 593/17045 routes 351
+== medium 8 trade=false turns=300
+ clans 336 people 1784 starving 3524/97099 = 3.63%
+ route-turns 0 offered 0 gained 0 gave-for-nothing 0 food/day 0.000 (net 0.0 over 0 days)
+ empty offers 0; missing row with both markets cleared 0 []
+ full traders 0 [] max share 0.00 max route age 0
+ over-labour 463 max balance err 1.42e-14 dup rows 0 missing row 0 bad pair 0 bad path ends 0 rival inner after turn 0
+ share next turn after a gaining trip up/same/down [0, 0, 0]; after a no-gain trip [0, 0, 0]
+ cuts 0 []
+ 5 no-gain trips running 0 []
+ +50: starving 846/15400 routes 0 | +100: starving 604/15778 routes 0 | +150: starving 507/16159 routes 0 | +200: starving 530/16355 routes 0 | +250: starving 509/16581 routes 0 | +300: starving 528/16826 routes 0
+== large 8 trade=true turns=300
+ clans 784 people 4543 starving 10125/228711 = 4.43%
+ route-turns 5726 offered 5483 gained 5427 gave-for-nothing 4 food/day 0.070 (net 627.1 over 8935 days)
+ empty offers 243; missing row with both markets cleared 0 []
+ full traders 0 [] max share 0.40 max route age 81
+ over-labour 1301 max balance err 3.64e-14 dup rows 0 missing row 57 bad pair 0 bad path ends 0 rival inner after turn 0
+ share next turn after a gaining trip up/same/down [856, 1304, 156]; after a no-gain trip [17, 36, 14]
+ cuts 0 []
+ 5 no-gain trips running 3 [(21, 1355, -0.005894511925805159, 0.1, -0.0002675584180976667), (204, 146, 0.025860482954009213, 0.1, 0.0), (246, 146, 0.03288703257551647, 0.1, 0.0)]
+ +50: starving 1966/36321 routes 1310 | +100: starving 1639/37808 routes 1124 | +150: starving 1893/38322 routes 971 | +200: starving 1599/38303 routes 788 | +250: starving 1507/38694 routes 735 | +300: starving 1521/39263 routes 798
+== large 8 trade=false turns=300
+ clans 769 people 4518 starving 8241/227112 = 3.63%
+ route-turns 0 offered 0 gained 0 gave-for-nothing 0 food/day 0.000 (net 0.0 over 0 days)
+ empty offers 0; missing row with both markets cleared 0 []
+ full traders 0 [] max share 0.00 max route age 0
+ over-labour 1165 max balance err 2.68e-13 dup rows 0 missing row 0 bad pair 0 bad path ends 0 rival inner after turn 0
+ share next turn after a gaining trip up/same/down [0, 0, 0]; after a no-gain trip [0, 0, 0]
+ cuts 0 []
+ 5 no-gain trips running 0 []
+ +50: starving 1827/36503 routes 0 | +100: starving 1425/37552 routes 0 | +150: starving 1359/37731 routes 0 | +200: starving 1384/38238 routes 0 | +250: starving 1266/38390 routes 0 | +300: starving 980/38698 routes 0

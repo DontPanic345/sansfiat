@@ -1,16 +1,18 @@
 //! The text view of the led civ: what a player of the page can see, in text, read at every decision
 //! by `play`. Every number is read off the world; nothing here changes it.
 
-use engine::data::{Fighter, CIV, FIGHT, LEANING, SETTLE, SETTLING, UNIT};
+use engine::data::{Fighter, CIV, FIGHT, LEANING, SETTLING};
 use engine::data::{ARMS, GOOD, KEEPING, N};
 use std::collections::BTreeMap;
 
 use engine::market::total;
 use engine::over::{self, Why};
 use engine::units::{self, Unit, UnitKind};
-use engine::{civs, claim, fields, markets, settle, stats, towns, Action, Clan, Event, Order, Phase, World, GOODS};
+use engine::{civs, claim, fields, markets, settle, stats, towns, Clan, Event, Phase, World, GOODS};
 
-use crate::view_land::{claim_lines, claim_orders, home_orders, settle_lines};
+use crate::view_clans::{fields_text, herd_text, levy_text, trade_text, way_text};
+use crate::view_land::{claim_lines, settle_lines};
+use crate::view_orders::legal;
 
 /// The largest clans the view names.
 const CLANS_NAMED: usize = 5;
@@ -18,18 +20,6 @@ const CLANS_NAMED: usize = 5;
 const REACH_NAMED: usize = 8;
 /// The events about the led civ the feed shows, the newest first.
 const FEED_SHOWN: usize = 12;
-
-/// A clan's fields this turn for its line, `, fields 3 tiles, 9.4 days, 6.1 grain`; empty for a clan with no share.
-fn fields_text(w: &World, k: &Clan) -> String {
-    if k.fields <= 0.0 {
-        return String::new();
-    }
-    let plots = fields::plots(w, k);
-    let days: f64 = plots.iter().map(|p| p.1).sum();
-    let grain: f64 = plots.iter().map(|p| p.2).sum();
-    let tiles = if plots.len() == 1 { "tile" } else { "tiles" };
-    format!(", fields {} {tiles}, {days:.1} days, {grain:.1} grain", plots.len())
-}
 
 /// A tile as the view names it: its id and its hex.
 pub(crate) fn tile(w: &World, i: usize) -> String {
@@ -89,16 +79,6 @@ fn roster_lines(w: &World, me: u32) -> String {
     out
 }
 
-/// What a civ's clan paid in levy last turn, or why it paid nothing.
-fn levy_text(w: &World, k: &Clan) -> String {
-    let capital = k.civ.and_then(|c| w.civs.get(&c)).map(|c| c.market);
-    match w.levied.get(&k.id) {
-        Some(paid) => format!("paid {paid:.2} food in levy"),
-        None if k.market.is_some() && k.market == capital => "paid no levy".to_string(),
-        None => "pays no levy: it doesn't trade at the capital's market".to_string(),
-    }
-}
-
 /// Whether event `e` is about civ `me`: its civ, one of its units, or one of its clans.
 fn about(w: &World, me: u32, e: &Event) -> bool {
     e.civ == Some(me)
@@ -144,20 +124,16 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     let c = &w.civs[&me];
     out += &format!("store {:.1} food: {}\n", total(&c.store), crate::view_goods::stock(&c.store));
     out += &crate::view_goods::store_chains(w, me, &c.store, &c.actor.lots);
+    out += &crate::view_goods::ledger_line(w, me, c.capital);
     out += &sources(w, me);
     let set = match c.keep {
         Some(k) => format!("set to {k:.1}"),
         None => format!("not set: the default, a full pack for its camps, {:.1} now", civs::keep(w, me)),
     };
-    let reach = civs::gift_reach(w, me);
-    let reaches = match reach {
-        0 => "reaches no clan at your market".to_string(),
-        1 => "reaches 1 clan".to_string(),
-        n => format!("reaches {n} clans"),
-    };
+    let reaches = engine::gifts::reach_words(w, me);
     out += &format!(
         "keep {:.1} in force ({set}); gift {:.1} a turn, the most {:.0}, {reaches}: gave {:.1}, left {:.1}; last turn \
-         posted {:.1}; since founding gave {:.1}, clans joined {}; ",
+         posted {:.1}; since founding gave {:.1}, clans joined {}; {}; ",
         civs::keep(w, me),
         c.gift,
         CIV.store_cap,
@@ -165,7 +141,8 @@ pub(crate) fn text(w: &World, since: usize) -> String {
         (c.gift - c.given).max(0.0),
         c.posted,
         c.gifted,
-        c.joined
+        c.joined,
+        crate::view_goods::feast_words(w, me)
     );
 
     out +=
@@ -188,11 +165,12 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     let levy = clans.iter().filter_map(|k| w.levied.get(&k.id)).fold(0.0, |a, p| a + p);
     let l = engine::settling::living(w, me);
     out += &format!(
-        "clans: {} with {people:.1} people, {on_land} with their home on your land; they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
+        "clans: {} with {people:.1} people, {on_land} with their home on your land; they paid {levy:.1} food in levy last turn; living: gathering {:.1} people, farming {:.1} in {} settled clan(s), herding {:.1}, in the army {:.1} (a clan settles after {} turns with {:.0}% or more of its days on fields, and goes back after {} under {:.0}%); the largest:\n",
         clans.len(),
         l.gathering,
         l.farming,
         l.settled,
+        l.herding,
         l.army,
         SETTLING.settle_after,
         SETTLING.farms * 100.0,
@@ -202,13 +180,16 @@ pub(crate) fn text(w: &World, since: usize) -> String {
     for k in clans.iter().take(CLANS_NAMED) {
         let home = if claim::tile_civ(w, k.home) == Some(me) { "on your land" } else { "off your land" };
         out += &format!(
-            "  clan {} at {}: {:.1} people, {}, fed {:.2}{}, {home}, {}\n",
+            "  clan {} at {}: {:.1} people, {}, fed {:.2}{}{}{}{}, {home}, {}\n",
             k.id,
             tile(w, k.home),
             k.people,
-            if k.settled { "settled" } else { "gathering" },
+            way_text(k),
             k.fed_ratio,
             fields_text(w, k),
+            herd_text(k),
+            crate::view_goods::brew_text(k),
+            trade_text(w, k),
             levy_text(w, k)
         );
     }
@@ -235,14 +216,20 @@ pub(crate) fn text(w: &World, since: usize) -> String {
             w.civs.keys().map(|c| format!("civ {c} {:.2}", k.leaning.get(c).copied().unwrap_or(0.0))).collect();
         let trades = match k.market {
             Some(m) if m == c.market => "trades at your market, so your gift reaches it".to_string(),
+            Some(m) if settle::of(w, me).any(|s| s.market == m) => {
+                "trades at your settlement's market, so your gift reaches it".to_string()
+            }
             Some(m) => format!("trades at market {m}, so your gift doesn't reach it"),
             None => "trades at no market, so your gift doesn't reach it".to_string(),
         };
         out += &format!(
-            "  clan {id} at {}, {:.1} people{}: {}; {trades}\n",
+            "  clan {id} at {}, {:.1} people{}{}{}{}: {}; {trades}\n",
             tile(w, k.home),
             k.people,
             fields_text(w, k),
+            herd_text(k),
+            crate::view_goods::brew_text(k),
+            trade_text(w, k),
             legs.join(", ")
         );
     }
@@ -284,7 +271,7 @@ fn draws_on(w: &World, u: &Unit) -> String {
         Some((path, cost, _)) => {
             let at = path.last().copied().unwrap_or(u.home);
             let days = if path.is_empty() { String::new() } else { format!(", {cost:.1} days") };
-            format!("draws on {}{days}", settle::store_name(w, u.civ, at))
+            format!("draws on {}{days}", settle::seat(w, u.civ, at).map_or_else(String::new, |s| s.name(w)))
         }
         None => "draws on no store".to_string(),
     }
@@ -332,18 +319,28 @@ fn unit_line(w: &World, u: &Unit) -> String {
         UnitKind::Camp => {
             let cs = u.camp().expect("a camp");
             let pack: f64 = u.store.iter().sum();
-            let need = u.people * UNIT.food;
+            let need = u.eats();
             let feeds = if need > 0.0 { pack / need } else { 0.0 };
             let line = match units::line(w, u.id) {
                 None => "no line".to_string(),
                 Some((path, _, carry)) if carry.is_infinite() => {
                     let end = path.last().copied().unwrap_or(u.home);
-                    match settle::store(w, u.civ, end) {
-                        Some(_) => format!("at {}, no limit", settle::store_name(w, u.civ, end)),
+                    match settle::seat(w, u.civ, end) {
+                        Some(s) => format!("at {}, no limit", s.name(w)),
                         None => format!("at the market at {}, no limit", tile(w, end)),
                     }
                 }
                 Some((_, cost, carry)) => format!("line {cost:.1} days, carries {carry:.1} food a turn"),
+            };
+            let pay = match engine::exchange::pay_why(w, u.id) {
+                Ok(p) => {
+                    let what: Vec<String> = (0..N)
+                        .filter(|&g| p.wares[g] > 1e-9)
+                        .map(|g| format!("{:.2} {}", p.wares[g], GOODS[g]))
+                        .collect();
+                    format!("paid {} to buy at {}", what.join(" and "), tile(w, w.markets[&p.market].tile))
+                }
+                Err(why) => format!("pay none: {why}"),
             };
             let cut = if units::cut_off(w, u.id) { ", cut off" } else { "" };
             let cut_at = units::cut_at(w, u.id)
@@ -363,13 +360,21 @@ fn unit_line(w: &World, u: &Unit) -> String {
             let bows = if cs.bows { ", making bows" } else { "" };
             let bows = format!("{bows}, {:.0}% armed with obsidian", cs.armed * 100.0);
             let dest = cs.dest.map_or("none".to_string(), |t| tile(w, t));
+            let beasts = format!(
+                ", pack animals {:.1} (packing {}), saving {:.1} days a turn, keeping {:.1}",
+                u.beasts,
+                if cs.packs { "on" } else { "off" },
+                engine::pack::saves(w, u.id),
+                engine::pack::keeping(u.beasts)
+            );
             format!(
-                "  army {} at {}: {:.1} warriors, {:.1} archers, pack {pack:.1} of {:.1} ({feeds:.1} turns){wares}, entrenched {} turns{bows}, dest {dest}, {line}, {draws}{cut}{cut_at}, hungry {} turns, zone {}, held {}\n",
+                "  army {} at {}: {:.1} warriors, {:.1} archers, {:.1} horsemen, pack {pack:.1} of {:.1} ({feeds:.1} turns){wares}{beasts}, entrenched {} turns{bows}, dest {dest}, {line}, {draws}{cut}{cut_at}, hungry {} turns, {pay}, zone {}, held {}\n",
                 u.id,
                 tile(w, u.tile()),
                 cs.stack[Fighter::Warriors.index()],
                 cs.stack[Fighter::Archers.index()],
-                units::pack_cap(u.people),
+                cs.stack[Fighter::Horsemen.index()],
+                units::cap_of(u),
                 cs.still,
                 u.hungry,
                 tiles(w, &u.territory),
@@ -381,7 +386,9 @@ fn unit_line(w: &World, u: &Unit) -> String {
                 Some((from, to)) => {
                     let plan = units::route_plan(w, u.civ, from, to);
                     let cost = |p: &Option<(Vec<usize>, f64)>| {
-                        p.as_ref().map_or("none".to_string(), |(_, c)| format!("{c:.1} days"))
+                        p.as_ref().map_or("none".to_string(), |(_, c)| {
+                            format!("{c:.1} days ({} turns)", units::route_turns(*c))
+                        })
                     };
                     format!(
                         "route {} to {}, known route {}, possible route {}, {} tiles to search",
@@ -398,8 +405,13 @@ fn unit_line(w: &World, u: &Unit) -> String {
                 },
             };
             let store = match units::store_walk(w, u.id) {
-                Some((at, path, _)) if path.is_empty() => format!("at {}", settle::store_name(w, u.civ, at)),
-                Some((at, _, n)) => format!("{n} turns' walk from {}", settle::store_name(w, u.civ, at)),
+                Some((at, path, _)) if path.is_empty() => {
+                    format!("at {}", settle::seat(w, u.civ, at).map_or_else(String::new, |s| s.name(w)))
+                }
+                Some((at, _, n)) => format!(
+                    "{n} turns' walk from {}",
+                    settle::seat(w, u.civ, at).map_or_else(String::new, |s| s.name(w))
+                ),
                 None => "no walk to a store".to_string(),
             };
             format!(
@@ -429,137 +441,6 @@ fn feed(w: &World, me: u32, since: usize) -> String {
         let mark = if e.alert { "!" } else { " " };
         out += &format!("  {:>5} {mark} {}\n", e.turn, e.text(w));
     }
-    out
-}
-
-/// The legal orders and actions, each as its JSON with what it needs filled in: a tile order with a
-/// placeholder tile and the tiles it would accept, and only where `validate` passes it now.
-fn legal(w: &World, me: u32) -> String {
-    let ok = |o: Order| w.validate(&Action::Order { civ: me, order: o }).is_ok();
-    let mut out = String::from("legal orders:\n");
-    if ok(Order::Raise { n: 1, kind: UnitKind::Camp, fighter: Fighter::Warriors, into: None, at: None }) {
-        out += "  {\"type\":\"raise\",\"n\":1}  warriors, into a new army at your capital\n";
-    }
-    if ok(Order::Raise { n: 1, kind: UnitKind::Camp, fighter: Fighter::Archers, into: None, at: None }) {
-        out += "  {\"type\":\"raise\",\"n\":1,\"fighter\":\"archers\"}  archers, into a new army at your capital\n";
-    }
-    for s in settle::of(w, me) {
-        let at = s.tile;
-        let raise = |kind, fighter| Order::Raise { n: 1, kind, fighter, into: None, at: Some(at) };
-        if ok(raise(UnitKind::Camp, Fighter::Warriors)) {
-            out += &format!(
-                "  {{\"type\":\"raise\",\"n\":1,\"at\":{at}}}  warriors, into a new army at your settlement at {}\n",
-                tile(w, at)
-            );
-        }
-        if ok(raise(UnitKind::Scout, Fighter::Warriors)) {
-            out += &format!("  {{\"type\":\"raise\",\"n\":1,\"kind\":\"scout\",\"at\":{at}}}  a scout, from your settlement at {}\n", tile(w, at));
-        }
-    }
-    for u in w.units.values().filter(|u| u.civ == me && u.kind() == UnitKind::Camp) {
-        let id = u.id;
-        for f in Fighter::ALL {
-            let name = f.rules().name;
-            let order = Order::Raise { n: 1, kind: UnitKind::Camp, fighter: f, into: Some(id), at: None };
-            if ok(order) {
-                let fighter = if f == Fighter::Warriors { String::new() } else { format!(",\"fighter\":\"{name}\"") };
-                out += &format!("  {{\"type\":\"raise\",\"n\":1{fighter},\"into\":{id}}}  {name} into army {id}\n");
-            }
-        }
-    }
-    let claimed = w.civs[&me].claim.clone();
-    if ok(Order::Claim { tiles: claimed }) {
-        out += &claim_orders(w, me);
-    }
-    out += &home_orders(w, me);
-    if settle::open(w) {
-        let posts = &w.civs[&me].signposts;
-        if posts.len() < SETTLE.signposts {
-            let sites: Vec<usize> = units::signpost_sites(w, me).into_iter().take(6).map(|(_, t)| t).collect();
-            let good = if sites.is_empty() { "none free nearby".to_string() } else { tiles(w, &sites) };
-            out += &format!(
-                "  {{\"type\":\"signpost\",\"tile\":<tile>}}  a place for your clans to settle: land nobody lives on, {} \
-                 steps or more from every capital and settlement (you keep {} at a time, {} now); good sites: {good}\n",
-                SETTLE.spacing,
-                SETTLE.signposts,
-                posts.len()
-            );
-        }
-        for s in posts {
-            out += &format!("  {{\"type\":\"unpost\",\"tile\":{}}}  removes your signpost\n", s.tile);
-        }
-    }
-    for u in w.units.values().filter(|u| u.civ == me) {
-        let id = u.id;
-        let near: Vec<usize> = engine::land::neighbours(w, u.tile()).collect();
-        match u.kind() {
-            UnitKind::Camp => {
-                if ok(Order::Disband { unit: id, n: None, fighter: None }) {
-                    out += &format!("  {{\"type\":\"disband\",\"unit\":{id}}}\n");
-                }
-                for f in Fighter::ALL {
-                    if ok(Order::Disband { unit: id, n: None, fighter: Some(f) }) {
-                        out += &format!(
-                            "  {{\"type\":\"disband\",\"unit\":{id},\"fighter\":\"{}\"}}  its {}\n",
-                            f.rules().name,
-                            f.rules().name
-                        );
-                    }
-                }
-                let mut to: Vec<usize> = near.clone();
-                to.push(units::post(w, me));
-                let places: Vec<usize> = to.into_iter().filter(|&t| ok(Order::Move { unit: id, to: t })).collect();
-                if !places.is_empty() {
-                    out += &format!("  {{\"type\":\"move\",\"unit\":{id},\"to\":<tile>}}  to: {}\n", tiles(w, &places));
-                }
-                let zone: Vec<usize> =
-                    near.iter().copied().filter(|&t| ok(Order::Zone { unit: id, tiles: vec![t] })).collect();
-                if !zone.is_empty() {
-                    out += &format!(
-                        "  {{\"type\":\"zone\",\"unit\":{id},\"tiles\":[<tile>]}}  tiles: {}\n",
-                        tiles(w, &zone)
-                    );
-                }
-                if ok(Order::Zone { unit: id, tiles: Vec::new() }) {
-                    out += &format!("  {{\"type\":\"zone\",\"unit\":{id},\"tiles\":[]}}  undeploys\n");
-                }
-                out += &format!(
-                    "  {{\"type\":\"switches\",\"unit\":{id},\"forage\":<true or false>,\"supply\":<true or false>}}\n"
-                );
-                for (kind, o) in [
-                    ("resupply", Order::Resupply { unit: id }),
-                    ("forage", Order::Forage { unit: id }),
-                    ("pillage", Order::Pillage { unit: id }),
-                ] {
-                    if ok(o) {
-                        out += &format!("  {{\"type\":\"{kind}\",\"unit\":{id}}}\n");
-                    }
-                }
-            }
-            UnitKind::Scout => {
-                let from = u.tile();
-                let places: Vec<usize> =
-                    near.iter().copied().filter(|&t| ok(Order::Route { unit: id, from, to: t })).collect();
-                if !places.is_empty() {
-                    out += &format!(
-                        "  {{\"type\":\"route\",\"unit\":{id},\"from\":{from},\"to\":<tile>}}  to: any tile it may route to, such as {}\n",
-                        tiles(w, &places)
-                    );
-                }
-                if u.scout().is_some_and(|s| s.route.is_some()) {
-                    out += &format!("  {{\"type\":\"clearRoute\",\"unit\":{id}}}\n");
-                }
-            }
-        }
-    }
-    let keep = Action::SetKeep { food: Some(0.0) };
-    if w.validate(&keep).is_ok() {
-        out += "  {\"type\":\"setKeep\",\"food\":<0 or more, or null for the camp's full pack>}\n";
-    }
-    if w.validate(&Action::SetGift { food: 0.0 }).is_ok() {
-        out += &format!("  {{\"type\":\"setGift\",\"food\":<0 to {:.0}>}}\n", CIV.store_cap);
-    }
-    out += "  end [N]: end N turns (1 by default)\n";
     out
 }
 
@@ -602,7 +483,7 @@ mod tests {
         w.clans.insert(id, c);
         settle::step(w);
         let sid = settle::at(w, t).expect("a settlement").id;
-        w.settlements.get_mut(&sid).unwrap().store = [40.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+        w.settlements.get_mut(&sid).unwrap().store = [40.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
         let army = stage.army(red, t, 3.0);
         let view = text(stage.world(), 0);
         let line = view.lines().find(|l| l.starts_with(&format!("  army {army} "))).expect("the army's line");

@@ -6,16 +6,19 @@
 //! with its store (`take`).
 
 use std::collections::BTreeMap;
+use std::ops::{Deref, DerefMut};
 
 use serde::{Deserialize, Serialize};
 
+use crate::actors::Actor;
 use crate::claim;
-use crate::clans::site_value;
 use crate::data::*;
 use crate::events::{Event, EventKind};
 use crate::land::{cost_map, passable, steps};
+use crate::ledger;
 use crate::lots::Lots;
 use crate::market::{total, Basket};
+use crate::reap::site_value;
 use crate::rng::rand;
 use crate::world::World;
 
@@ -26,23 +29,82 @@ pub struct Signpost {
     pub turn: u32,
 }
 
-/// A settlement: a civ's market and store away from its capital.
+/// A settlement: a civ's market and store away from its capital. Its store is its actor's (`Deref`
+/// to `Actor`): no people, its home its tile, its market the one it never fades. Its JSON is one
+/// flat object (see `SettlementFlat`).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(from = "SettlementFlat", into = "SettlementFlat")]
 pub struct Settlement {
     pub id: u32,
     pub civ: u32,
     pub tile: usize,
-    /// Its market; it never fades.
+    /// Its market; it never fades. The actor's `market` is the same market.
     pub market: u32,
     /// The turn it was founded.
     pub founded: u32,
-    /// What the levy at its market has paid in, less what spoiled.
-    pub store: Basket,
     /// Goods cut by the cap last turn.
     pub lost: f64,
-    /// Where the wares in its store came from (`lots.rs`).
+    /// The settlement as an actor: what the levy at its market has paid in, less what spoiled, and
+    /// where the wares in it came from (`lots.rs`).
+    pub actor: Actor,
+}
+
+impl Deref for Settlement {
+    type Target = Actor;
+    fn deref(&self) -> &Actor {
+        &self.actor
+    }
+}
+
+impl DerefMut for Settlement {
+    fn deref_mut(&mut self) -> &mut Actor {
+        &mut self.actor
+    }
+}
+
+/// A settlement's JSON: the fields it has always written, in that order. The actor's store and lots
+/// are written as `store` and `lots`; its home is `tile` and its market `market`, so the actor is
+/// built from those when the settlement is read.
+#[derive(Clone, Serialize, Deserialize)]
+struct SettlementFlat {
+    id: u32,
+    civ: u32,
+    tile: usize,
+    market: u32,
+    founded: u32,
+    store: Basket,
+    lost: f64,
     #[serde(default, skip_serializing_if = "Lots::is_empty")]
-    pub lots: Lots,
+    lots: Lots,
+}
+
+impl From<Settlement> for SettlementFlat {
+    fn from(s: Settlement) -> Self {
+        SettlementFlat {
+            id: s.id,
+            civ: s.civ,
+            tile: s.tile,
+            market: s.market,
+            founded: s.founded,
+            store: s.actor.store,
+            lost: s.lost,
+            lots: s.actor.lots,
+        }
+    }
+}
+
+impl From<SettlementFlat> for Settlement {
+    fn from(f: SettlementFlat) -> Self {
+        Settlement {
+            id: f.id,
+            civ: f.civ,
+            tile: f.tile,
+            market: f.market,
+            founded: f.founded,
+            lost: f.lost,
+            actor: Actor { store: f.store, lots: f.lots, market: Some(f.market), ..Actor::new(f.tile, 0.0) },
+        }
+    }
 }
 
 /// Whether civs post signposts: `Config.signposts`.
@@ -70,38 +132,67 @@ pub fn roots(w: &World, civ: u32) -> Vec<usize> {
     w.civs.get(&civ).map(|c| c.capital).into_iter().chain(of(w, civ).map(|s| s.tile)).collect()
 }
 
-/// `civ`'s store on `tile`: the capital's, or a settlement's of its own there.
-pub fn store(w: &World, civ: u32, tile: usize) -> Option<&Basket> {
-    let c = w.civs.get(&civ)?;
-    if c.capital == tile {
-        return Some(&c.store);
+/// Where `civ`'s store on `tile` is: `Some(None)` at its capital, `Some(Some(id))` at its settlement
+/// `id` there, and `None` with no store there. The one place that tells a capital's store from a
+/// settlement's.
+fn locate(w: &World, civ: u32, tile: usize) -> Option<Option<u32>> {
+    if w.civs.get(&civ)?.capital == tile {
+        return Some(None);
     }
-    of(w, civ).find(|s| s.tile == tile).map(|s| &s.store)
+    of(w, civ).find(|s| s.tile == tile).map(|s| Some(s.id))
+}
+
+/// The upkeep of `civ`'s store on `tile` (`actors::upkeep`), with what spoiled and what was over `cap`
+/// in the ledger. Returns the food lost to the cap.
+pub(crate) fn keep_store(w: &mut World, civ: u32, tile: usize, back: f64, cap: f64) -> f64 {
+    let Some(actor) = store_mut(w, civ, tile) else { return 0.0 };
+    let before = actor.store;
+    let over = crate::actors::upkeep(actor, back, cap);
+    let spoiled: Basket = std::array::from_fn(|g| actor.store[g] + over[g] - before[g]);
+    ledger::record(w, civ, tile, ledger::Cause::Spoiled, &spoiled);
+    ledger::record(w, civ, tile, ledger::Cause::Over, &over.map(|v| -v));
+    total(&over)
+}
+
+/// A store and what it is: the actor it is, its cap, and the settlement it is (`None` at the capital).
+pub struct Seat<'a> {
+    pub actor: &'a Actor,
+    /// `CIV.store_cap` at a capital, `SETTLE.store_cap` at a settlement.
+    pub cap: f64,
+    pub settlement: Option<u32>,
+}
+
+impl Seat<'_> {
+    /// What the store is called: "its capital", or "its settlement at (q, r)".
+    pub fn name(&self, w: &World) -> String {
+        match self.settlement {
+            None => "its capital".to_string(),
+            Some(_) => format!("its settlement at {}", w.at(self.actor.home)),
+        }
+    }
+}
+
+/// The store of `civ` on `tile`, what it is, as `Seat`: the capital's, or a settlement's of its own there.
+pub fn seat(w: &World, civ: u32, tile: usize) -> Option<Seat<'_>> {
+    Some(match locate(w, civ, tile)? {
+        None => Seat { actor: &w.civs[&civ].actor, cap: CIV.store_cap, settlement: None },
+        Some(id) => {
+            let s = &w.settlements[&id];
+            Seat { actor: &s.actor, cap: SETTLE.store_cap, settlement: Some(id) }
+        }
+    })
+}
+
+/// `civ`'s store on `tile` (`seat`), to read.
+pub fn store(w: &World, civ: u32, tile: usize) -> Option<&Actor> {
+    seat(w, civ, tile).map(|s| s.actor)
 }
 
 /// As `store`, to draw on or fill.
-pub fn store_mut(w: &mut World, civ: u32, tile: usize) -> Option<&mut Basket> {
-    if w.civs.get(&civ)?.capital == tile {
-        return w.civs.get_mut(&civ).map(|c| &mut c.store);
-    }
-    w.settlements.values_mut().find(|s| s.civ == civ && s.tile == tile).map(|s| &mut s.store)
-}
-
-/// The market of `civ`'s store on `tile`: the capital's, or the settlement's.
-pub fn store_market(w: &World, civ: u32, tile: usize) -> Option<u32> {
-    let c = w.civs.get(&civ)?;
-    if c.capital == tile {
-        return Some(c.market);
-    }
-    of(w, civ).find(|s| s.tile == tile).map(|s| s.market)
-}
-
-/// What `civ`'s store on `tile` is called: "its capital", or "its settlement at (q, r)".
-pub fn store_name(w: &World, civ: u32, tile: usize) -> String {
-    if w.civs.get(&civ).is_some_and(|c| c.capital == tile) {
-        "its capital".to_string()
-    } else {
-        format!("its settlement at {}", w.at(tile))
+pub fn store_mut(w: &mut World, civ: u32, tile: usize) -> Option<&mut Actor> {
+    match locate(w, civ, tile)? {
+        None => w.civs.get_mut(&civ).map(|c| &mut c.actor),
+        Some(id) => w.settlements.get_mut(&id).map(|s| &mut s.actor),
     }
 }
 
@@ -136,7 +227,7 @@ pub fn check_post(w: &World, civ: u32, tile: usize) -> Result<(), String> {
     }
     stands(w, civ, tile)?;
     if w.clans.values().any(|k| k.home == tile) {
-        return Err("a clan already lives there: a signpost names a place to settle".to_string());
+        return Err("a clan already lives there: a signpost names a place to live".to_string());
     }
     if c.signposts.iter().any(|s| s.tile == tile) {
         return Err("a signpost already stands there".to_string());
@@ -175,9 +266,26 @@ pub fn unpost(w: &mut World, civ: u32, tile: usize) {
 }
 
 /// What `tile` is worth as a site: how well it alone would feed a daughter of `CLAN.split_at / 2`
-/// people with an empty store (`clans::site_value`), 1 feeding her in full.
+/// people with an empty store (`reap::site_value`), 1 feeding her in full.
 pub fn worth(w: &World, tile: usize) -> f64 {
     site_value(w, 0, tile, CLAN.split_at / 2.0, &[0.0; N])
+}
+
+/// The tiles where a signpost of `civ` would draw a daughter as things stand: it may post there
+/// (`check_post`), the tile would feed her (`SETTLE.fed`), and she can walk there within `SETTLE.reach`
+/// from a home of the civ's clans. Nearest its capital or a settlement first, then the best fed.
+pub fn sites(w: &World, civ: u32) -> Vec<(usize, f64)> {
+    let homes: Vec<usize> = w.clans.values().filter(|k| k.civ == Some(civ)).map(|k| k.home).collect();
+    let mut sites: Vec<(usize, f64)> = cost_map(w, &homes, SETTLE.reach, |i| passable(w, i))
+        .into_keys()
+        .filter(|&t| w.tiles[t].claim.is_none() && check_post(w, civ, t).is_ok())
+        .map(|t| (t, worth(w, t)))
+        .filter(|&(_, v)| v > SETTLE.fed)
+        .collect();
+    let roots = roots(w, civ);
+    let near = |t: usize| roots.iter().map(|&r| steps(w, r, t)).min();
+    sites.sort_by(|a, b| near(a.0).cmp(&near(b.0)).then(b.1.total_cmp(&a.1)).then(a.0.cmp(&b.0)));
+    sites
 }
 
 /// Why a signpost on `tile` draws nobody, or `None` while it can draw a clan: a clan lives on the tile
@@ -282,9 +390,18 @@ pub fn found(w: &mut World, civ: u32, tile: usize, clan: u32) -> u32 {
     w.next_id += 1;
     w.settlements.insert(
         id,
-        Settlement { id, civ, tile, market, founded: w.turn, store: [0.0; N], lost: 0.0, lots: Lots::default() },
+        Settlement {
+            id,
+            civ,
+            tile,
+            market,
+            founded: w.turn,
+            lost: 0.0,
+            actor: Actor { market: Some(market), ..Actor::new(tile, 0.0) },
+        },
     );
     w.civs.get_mut(&civ).unwrap().signposts.retain(|s| s.tile != tile);
+    ledger::forget(w, civ, tile);
     if claim::may_claim(w, civ) {
         claim::join(w, civ, tile);
     }
@@ -292,9 +409,10 @@ pub fn found(w: &mut World, civ: u32, tile: usize, clan: u32) -> u32 {
     k.market = Some(market);
     k.market_turns = 0;
     k.routes.clear();
-    w.emit(Event::new(EventKind::SettlementFounded, tile).civ(civ).clan(clan).market(market));
+    let parent = w.clans[&clan].parent;
+    w.emit(Event::new(EventKind::SettlementFounded, tile).civ(civ).clan(clan).market(market).other(parent));
     let (at, name) = (w.at(tile), w.civs[&civ].name.clone());
-    w.note(civ, format!("clan {clan} settled at its signpost at {at}: a settlement is founded"));
+    w.note(civ, format!("clan {clan} lives at its signpost at {at}: a settlement is founded"));
     w.note(clan, format!("founded {name}'s settlement at {at}: it came to live at the signpost"));
     w.note(id, format!("founded by clan {clan} of {name}"));
     id
@@ -309,6 +427,8 @@ pub fn take(w: &mut World, id: u32, by: u32, unit: u32) {
         let owner = std::mem::replace(&mut s.civ, by);
         (owner, s.tile, total(&s.store))
     };
+    ledger::forget(w, owner, tile);
+    ledger::forget(w, by, tile);
     let claim = w.civs[&owner].claim.clone();
     let without: Vec<usize> = claim.iter().copied().filter(|&t| t != tile).collect();
     let kept = claim::connected_part(w, owner, &without);
@@ -330,20 +450,21 @@ pub fn take(w: &mut World, id: u32, by: u32, unit: u32) {
 /// festivals from then on.
 pub fn fallen(w: &mut World, civ: u32) {
     w.civs.get_mut(&civ).unwrap().signposts.clear();
+    let tiles: Vec<usize> = of(w, civ).map(|s| s.tile).collect();
+    for tile in tiles {
+        ledger::forget(w, civ, tile);
+    }
     w.settlements.retain(|_, s| s.civ != civ);
 }
 
 /// The civs' part of the `civs` step for settlements: each store spoils and what is over
 /// `SETTLE.store_cap` is lost.
 pub fn upkeep(w: &mut World) {
-    let backs: Vec<f64> = w.settlements.values().map(|s| crate::exchange::pay_back(w, s.civ, s.tile)).collect();
-    for (s, back) in w.settlements.values_mut().zip(backs) {
-        crate::actors::spoil_keeping(&mut s.store, back);
-        let all = total(&s.store);
-        s.lost = (all - SETTLE.store_cap).max(0.0);
-        if s.lost > 0.0 {
-            crate::market::take(&mut s.store, s.lost);
-        }
+    let stores: Vec<(u32, u32, usize)> = w.settlements.values().map(|s| (s.id, s.civ, s.tile)).collect();
+    let backs: Vec<f64> = stores.iter().map(|&(_, civ, tile)| crate::exchange::pay_back(w, civ, tile)).collect();
+    for ((id, civ, tile), back) in stores.into_iter().zip(backs) {
+        let lost = keep_store(w, civ, tile, back, SETTLE.store_cap);
+        w.settlements.get_mut(&id).unwrap().lost = lost;
     }
 }
 

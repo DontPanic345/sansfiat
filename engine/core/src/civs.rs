@@ -12,8 +12,10 @@ use crate::claim;
 use crate::data::*;
 use crate::events::{Event, EventKind};
 use crate::land::{cost_map, is_hearth, passable, path, steps};
+use crate::ledger;
 use crate::lots::Lots;
 use crate::market::{add, take, total, Basket};
+use crate::markets::clearing::{Owner, Row};
 use crate::markets::reach;
 use crate::units::{self, Counters};
 use crate::world::{Phase, World};
@@ -47,6 +49,8 @@ pub struct Civ {
     pub keep: Option<f64>,
     /// The most food it gives a turn to unaligned clans at its market.
     pub gift: f64,
+    /// The most beer each of its stores gives a turn at its own market (`beer.rs`).
+    pub beer: f64,
     /// Food it posted to its market's clearing last turn.
     pub posted: f64,
     /// Food it gave last turn.
@@ -101,6 +105,14 @@ impl DerefMut for Civ {
     }
 }
 
+fn feast_gift() -> f64 {
+    FEAST.gift
+}
+
+fn is_feast_gift(beer: &f64) -> bool {
+    *beer == FEAST.gift
+}
+
 /// A civ's JSON: the fields a civ has always written, in that order. `store` is the actor's, and
 /// the civ's home is its `capital`, so the actor is built from those two when the civ is read.
 #[derive(Clone, Serialize, Deserialize)]
@@ -122,6 +134,8 @@ struct CivFlat {
     keep: Option<f64>,
     #[serde(default)]
     gift: f64,
+    #[serde(default = "feast_gift", skip_serializing_if = "is_feast_gift")]
+    beer: f64,
     #[serde(default)]
     posted: f64,
     #[serde(default)]
@@ -161,6 +175,7 @@ impl From<Civ> for CivFlat {
             army: c.army,
             keep: c.keep,
             gift: c.gift,
+            beer: c.beer,
             posted: c.posted,
             given: c.given,
             joined: c.joined,
@@ -185,12 +200,13 @@ impl From<CivFlat> for Civ {
             market: f.market,
             capital: f.capital,
             founded: f.founded,
-            actor: Actor { store: f.store, lots: f.lots, ..Actor::new(f.capital, 0.0) },
+            actor: Actor { store: f.store, lots: f.lots, market: Some(f.market), ..Actor::new(f.capital, 0.0) },
             lost: f.lost,
             clan: f.clan,
             army: f.army,
             keep: f.keep,
             gift: f.gift,
+            beer: f.beer,
             posted: f.posted,
             given: f.given,
             joined: f.joined,
@@ -256,13 +272,14 @@ pub fn found(w: &mut World) {
             market: mid,
             capital,
             founded: w.turn,
-            actor: Actor { store: CIV.endowment, ..Actor::new(capital, 0.0) },
+            actor: Actor { store: CIV.endowment, market: Some(mid), ..Actor::new(capital, 0.0) },
             lost: 0.0,
             clan: 0,
             army: Counters::default(),
             revealed: BTreeSet::new(),
             keep: None,
             gift: LEANING.gift_default,
+            beer: FEAST.gift,
             posted: 0.0,
             given: 0.0,
             joined: 0,
@@ -415,12 +432,13 @@ pub fn fall(w: &mut World, civ: u32, by: u32) {
         .map(|u| u.id)
         .collect();
     for id in armies {
-        let room = (units::pack_cap(w.units[&id].people) - total(&w.units[&id].store)).max(0.0);
+        let room = (units::cap_of(&w.units[&id]) - total(&w.units[&id].store)).max(0.0);
         let amount = room.min(total(&w.civs[&civ].store));
         let got = take(&mut w.civs.get_mut(&civ).unwrap().store, amount);
         add(&mut w.units.get_mut(&id).unwrap().store, &got);
     }
     w.civs.get_mut(&civ).unwrap().store = [0.0; N];
+    ledger::forget(w, civ, capital);
     w.emit(Event::new(EventKind::CapitalFell, capital).civ(civ).other(by));
     let (name, taker) = (w.civs[&civ].name.clone(), w.civs[&by].name.clone());
     let at = w.at(capital);
@@ -469,21 +487,18 @@ pub(crate) fn repair(w: &mut World) {
 }
 
 /// The food `civ` keeps in its store out of posting and gifts: what the player set, else what its
-/// camp needs: a full pack for its warriors (a new camp's with none), and 0 with `Config.army` off.
+/// armies need: a full pack for each (a new army's with none), and 0 with `Config.army` off.
 pub fn keep(w: &World, civ: u32) -> f64 {
     let Some(c) = w.civs.get(&civ).filter(|c| !c.is_out()) else { return 0.0 };
     match c.keep {
         Some(k) => k,
         None if !w.config.army => 0.0,
-        None => units::pack_cap(units::camp(w, civ).map_or(f64::from(UNIT.first), |u| u.people)),
+        None => {
+            let armies = w.units.values().filter(|u| u.civ == civ && u.camp().is_some());
+            let packs = armies.map(units::cap_of).reduce(|a, b| a + b);
+            packs.unwrap_or_else(|| units::pack_cap(f64::from(UNIT.first)))
+        }
     }
-}
-
-/// The clans not `civ`'s own whose market is now its capital market: the clans its gift reaches
-/// next time the market meets. Derived, never saved.
-pub fn gift_reach(w: &World, civ: u32) -> usize {
-    let Some(c) = w.civs.get(&civ) else { return 0 };
-    w.clans.values().filter(|k| k.market == Some(c.market) && k.civ != Some(civ)).count()
 }
 
 /// The levy at market `mid`, a capital's or a settlement's: each clan there that is the civ's pays
@@ -497,24 +512,20 @@ pub fn levy(w: &mut World, mid: u32) {
     if !w.config.army {
         return;
     }
-    let seat = crate::settle::of_market(w, mid).map(|s| (s.civ, Some(s.id)));
-    let Some((civ, settlement)) = seat.or_else(|| alive(w).find(|c| c.market == mid).map(|c| (c.id, None))) else {
+    let Some(civ) =
+        crate::settle::of_market(w, mid).map(|s| s.civ).or_else(|| alive(w).find(|c| c.market == mid).map(|c| c.id))
+    else {
         return;
     };
+    let Some(tile) = w.markets.get(&mid).map(|m| m.tile) else { return };
+    let Some(seat) = crate::settle::seat(w, civ, tile) else { return };
+    let (settlement, held, cap, mut stored) = (seat.settlement, total(&seat.actor.store), seat.cap, seat.actor.store);
     if w.civs.get(&civ).is_none_or(|c| c.is_out() || (settlement.is_none() && c.besieged)) {
         return;
     }
     let ids: Vec<u32> =
         w.clans.values().filter(|c| c.market == Some(mid) && c.civ == Some(civ)).map(|c| c.id).collect();
-    let (held, cap) = match settlement {
-        Some(s) => (total(&w.settlements[&s].store), SETTLE.store_cap),
-        None => (total(&w.civs[&civ].store), CIV.store_cap),
-    };
     let mut room = (cap - held).max(0.0);
-    let mut stored = match settlement {
-        Some(s) => w.settlements[&s].store,
-        None => w.civs[&civ].store,
-    };
     let mut paid_by = Vec::new();
     for id in ids {
         let c = w.clans.get_mut(&id).unwrap();
@@ -538,31 +549,21 @@ pub fn levy(w: &mut World, mid: u32) {
         }
         let sum = crate::market::total(&paid);
         let lots = if w.config.exchange { Some(w.clans[&id].lots.clone()) } else { None };
-        match settlement {
-            Some(s) => {
-                let seat = w.settlements.get_mut(&s).unwrap();
-                if let Some(lots) = &lots {
-                    seat.lots.arrive(&seat.store, &paid, lots);
-                }
-                add(&mut seat.store, &paid);
-                *w.settle_levied.entry(s).or_insert(0.0) += sum;
+        ledger::with(w, civ, tile, ledger::Cause::Levy, |store| {
+            if let Some(lots) = &lots {
+                let before = store.store;
+                store.lots.arrive(&before, &paid, lots);
             }
-            None => {
-                let civ_state = w.civs.get_mut(&civ).unwrap();
-                if let Some(lots) = &lots {
-                    let held = civ_state.store;
-                    civ_state.actor.lots.arrive(&held, &paid, lots);
-                }
-                add(&mut civ_state.store, &paid);
-                civ_state.levied += sum;
-            }
+            add(&mut store.store, &paid);
+        })
+        .expect("the store the levy finds");
+        if let Some(s) = settlement {
+            *w.settle_levied.entry(s).or_insert(0.0) += sum;
+        } else {
+            w.civs.get_mut(&civ).unwrap().levied += sum;
         }
         w.levied.insert(id, sum);
         paid_by.push((id, share < CIV.levy));
-    }
-    let place = if settlement.is_some() { "a settlement's market" } else { "its market" };
-    if !paid_by.is_empty() {
-        w.note(civ, format!("collected its levy at {place}"));
     }
     let name = w.civs[&civ].name.clone();
     let whose = if settlement.is_some() { format!("{name}'s settlement") } else { name };
@@ -576,6 +577,19 @@ pub fn levy(w: &mut World, mid: u32) {
     }
 }
 
+/// `civ`'s row in the clearing at its capital's market: `spare` food taken out of its store there, against what
+/// the store still holds. `None` when it takes none.
+pub(crate) fn post(w: &mut World, civ: u32, spare: f64) -> Option<Row> {
+    let capital = w.civs[&civ].capital;
+    let brought =
+        ledger::with(w, civ, capital, ledger::Cause::Market, |a| take(&mut a.store, spare)).expect("a capital's store");
+    let c = w.civs.get_mut(&civ).unwrap();
+    c.posted = total(&brought);
+    let kept = c.store;
+    let worth = crate::actors::civ_worths(&kept, CIV.store_cap);
+    (c.posted > 0.0).then_some(Row { owner: Owner::Civ(civ), brought, kept, worth })
+}
+
 /// The `civs` step, after eating: each civ's own clan is checked, its store spoils and what is
 /// over the cap is lost.
 pub fn upkeep(w: &mut World) {
@@ -584,15 +598,9 @@ pub fn upkeep(w: &mut World) {
     let ids: Vec<u32> = alive(w).map(|c| c.id).collect();
     for id in ids {
         let back = crate::exchange::pay_back(w, id, w.civs[&id].capital);
-        let civ = w.civs.get_mut(&id).unwrap();
-        crate::actors::spoil_keeping(&mut civ.store, back);
-        let total = total(&civ.store);
-        let mut lost = 0.0;
-        if total > CIV.store_cap {
-            take(&mut civ.store, total - CIV.store_cap);
-            lost = total - CIV.store_cap;
-        }
-        civ.lost = lost;
+        let tile = w.civs[&id].capital;
+        let lost = crate::settle::keep_store(w, id, tile, back, CIV.store_cap);
+        w.civs.get_mut(&id).unwrap().lost = lost;
         if lost > 0.0 {
             w.note(id, "its store is over its cap: food is lost".to_string());
         }

@@ -6,12 +6,14 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::actors::{walk_cost, Actor, Carrier};
+use crate::actors::{walk_cost, Carrier};
 use crate::civs;
 use crate::data::*;
 use crate::land::cost_map;
+use crate::ledger;
 use crate::lots::{self, Lots};
-use crate::market::{add, total, wares, Basket};
+use crate::market::{add, total, wares, Basket, FOOD_WORTH};
+use crate::markets::clearing::{Owner, Row};
 use crate::markets::Market;
 use crate::settle;
 use crate::units::{cap_of, line, Unit, UnitKind};
@@ -33,21 +35,6 @@ pub struct Stall {
     pub food: Basket,
 }
 
-/// A unit in a clearing: what its pack brings, and what stays in it.
-pub struct UnitRow {
-    pub id: u32,
-    pub brought: Basket,
-    pub kept: Basket,
-}
-
-/// Whose lots a clearing's row holds.
-#[derive(Clone, Copy, Debug)]
-pub enum Owner {
-    Clan(u32),
-    Unit(u32),
-    Civ(u32),
-}
-
 /// What army `id`'s civ pays it this turn (`pay_plan`): the market it pays for, the store it pays from, the
 /// path cost of the line home to that store, and the wares.
 pub struct PayPlan {
@@ -55,15 +42,6 @@ pub struct PayPlan {
     pub store: usize,
     pub cost: f64,
     pub wares: Basket,
-}
-
-/// The lots of civ `civ`'s store on `tile`: the capital's or a settlement's of its own there.
-pub fn store_lots(w: &World, civ: u32, tile: usize) -> Option<&Lots> {
-    let c = w.civs.get(&civ)?;
-    if c.capital == tile {
-        return Some(&c.actor.lots);
-    }
-    settle::of(w, civ).find(|s| s.tile == tile).map(|s| &s.lots)
 }
 
 /// The start of the `trade` step: no unit has traded yet this turn.
@@ -124,18 +102,27 @@ pub fn market_end(w: &World, u: &Unit) -> Option<(usize, f64)> {
 /// weight in food; the best by that
 /// measure goes first, until what the pack has room for, less what its stall and its wares already buy, is met.
 pub fn pay_plan(w: &World, id: u32) -> Option<PayPlan> {
-    let u = w.units.get(&id)?;
-    if !w.config.exchange || u.kind() != UnitKind::Camp {
-        return None;
+    pay_why(w, id).ok()
+}
+
+/// `pay_plan`, or why the army is paid nothing.
+pub fn pay_why(w: &World, id: u32) -> Result<PayPlan, &'static str> {
+    let u = w.units.get(&id).filter(|u| u.kind() == UnitKind::Camp).ok_or("only an army is paid")?;
+    if !w.config.exchange {
+        return Err("armies are not paid in this game");
     }
-    let eats = u.people * UNIT.food;
-    let (path, cost, carry) = line::store_line(w, id)?;
+    let eats = u.eats();
+    let (path, cost, carry) = line::store_line(w, id).ok_or("its line is cut: no store can pay it")?;
     if carry + 1e-9 >= eats {
-        return None;
+        return Err("its line feeds it");
     }
     let store = path.last().copied().unwrap_or(u.home);
-    let held = settle::store(w, u.civ, store)?;
-    let reach = u.people * UNIT.labour * Actor::carry(Carrier::Warrior).load / eats / 2.0;
+    let none = "the store it draws on holds no salt or obsidian";
+    let held = &settle::store(w, u.civ, store).ok_or(none)?.store;
+    if wares(held) <= 1e-9 {
+        return Err(none);
+    }
+    let reach = u.people * UNIT.labour * u.carry(Carrier::Warrior).load / eats / 2.0;
     let near = cost_map(w, &[u.home], reach, |i| line::may_cross(w, u.civ, i));
     let pays = |m: &Market, g: usize| {
         !GOOD[g].eaten && held[g] > 1e-9 && m.goods.contains(&g) && food_price(m, g) / GOOD[g].weight > 1.0
@@ -145,7 +132,8 @@ pub fn pay_plan(w: &World, id: u32) -> Option<PayPlan> {
         .values()
         .filter(|m| may_end(w, u, m) && (0..N).any(|g| pays(m, g)))
         .filter_map(|m| near.get(&m.tile).map(|&c| (c, m)))
-        .min_by(|a, b| a.0.total_cmp(&b.0).then(a.1.id.cmp(&b.1.id)))?
+        .min_by(|a, b| a.0.total_cmp(&b.0).then(a.1.id.cmp(&b.1.id)))
+        .ok_or("no market in its reach trades what the store holds")?
         .1;
     let room = (cap_of(u) - total(&u.store)).max(0.0);
     let mut want = room - stall_at(u, m.id) - worth_at(m, &u.store);
@@ -160,7 +148,10 @@ pub fn pay_plan(w: &World, id: u32) -> Option<PayPlan> {
         wares[g] = held[g].min(want / food_price(m, g));
         want -= wares[g] * food_price(m, g);
     }
-    (wares.iter().sum::<f64>() > 1e-9).then_some(PayPlan { market: m.id, store, cost, wares })
+    if wares.iter().sum::<f64>() <= 1e-9 {
+        return Err("its pack and stall already hold what fills it");
+    }
+    Ok(PayPlan { market: m.id, store, cost, wares })
 }
 
 /// The salt civ `civ`'s store on `tile` keeps back from its keeping this turn: what its armies' pay would take
@@ -183,18 +174,20 @@ pub fn pay_back(w: &World, civ: u32, tile: usize) -> f64 {
 pub fn pay(w: &mut World, id: u32, labour: f64) -> f64 {
     let Some(plan) = pay_plan(w, id) else { return 0.0 };
     let weight: f64 = (0..N).map(|g| plan.wares[g] * GOOD[g].weight).sum();
-    let full = walk_cost(plan.cost, weight) / Actor::carry(Carrier::Warrior).load;
+    let full = walk_cost(plan.cost, weight) / w.units[&id].carry(Carrier::Warrior).load;
     let share = if full > labour { (labour / full).max(0.0) } else { 1.0 };
     let wares: Basket = plan.wares.map(|v| v * share);
     if wares.iter().sum::<f64>() <= 1e-9 {
         return 0.0;
     }
     let civ = w.units[&id].civ;
-    let from = store_lots(w, civ, plan.store).cloned().unwrap_or_default();
-    let store = settle::store_mut(w, civ, plan.store).expect("planned: a store");
-    for g in 0..N {
-        store[g] = (store[g] - wares[g]).max(0.0);
-    }
+    let from = settle::store(w, civ, plan.store).map(|s| s.lots.clone()).unwrap_or_default();
+    ledger::with(w, civ, plan.store, ledger::Cause::Pay, |a| {
+        for g in 0..N {
+            a.store[g] = (a.store[g] - wares[g]).max(0.0);
+        }
+    })
+    .expect("planned: a store");
     let u = w.units.get_mut(&id).unwrap();
     let held = u.actor.store;
     u.actor.lots.arrive(&held, &wares, &from);
@@ -204,7 +197,7 @@ pub fn pay(w: &mut World, id: u32, labour: f64) -> f64 {
     }
     let what: Vec<String> =
         (0..N).filter(|&g| wares[g] > 1e-9).map(|g| format!("{:.2} {}", wares[g], GOODS[g])).collect();
-    let name = settle::store_name(w, civ, plan.store);
+    let name = settle::seat(w, civ, plan.store).map_or_else(String::new, |s| s.name(w));
     let at = w.at(w.markets[&plan.market].tile);
     w.note(id, format!("{name} paid it {} to buy food at the festival at {at}", what.join(" and ")));
     full * share
@@ -214,7 +207,7 @@ pub fn pay(w: &mut World, id: u32, labour: f64) -> f64 {
 /// where `may_end` allows it, with wares in their pack. An army brings its wares, scaled down together to what buys
 /// its pack's room less what its stall holds at the market's last prices (all of them when the market has traded
 /// nothing yet). It keeps its food and the rest.
-pub fn unit_rows(w: &World, mid: u32) -> Vec<UnitRow> {
+pub fn unit_rows(w: &World, mid: u32) -> Vec<Row> {
     let m = &w.markets[&mid];
     w.units
         .values()
@@ -231,51 +224,79 @@ pub fn unit_rows(w: &World, mid: u32) -> Vec<UnitRow> {
             let value: f64 = (0..N).map(|g| held[g] * food_price(m, g)).sum();
             let scale = if m.goods.is_empty() || value <= want { 1.0 } else { want / value };
             let brought: Basket = held.map(|v| v * scale);
-            Some(UnitRow { id: u.id, brought, kept: std::array::from_fn(|g| u.store[g] - brought[g]) })
+            Some(Row {
+                owner: Owner::Unit(u.id),
+                brought,
+                kept: std::array::from_fn(|g| u.store[g] - brought[g]),
+                worth: FOOD_WORTH,
+            })
         })
         .collect()
 }
 
-/// Puts each unit's part of a clearing where it goes: its wares, kept and unsold, in its pack, and the food it
+/// Puts unit `id`'s part of a clearing where it goes: its wares, kept and unsold, in its pack, and the food it
 /// bought in its stall at the market; and notes the trade.
-pub fn apply_units(w: &mut World, mid: u32, rows: &[UnitRow], after: &[Basket]) {
+pub(crate) fn settle_unit(w: &mut World, mid: u32, id: u32, row: &Row, after: &Basket) {
     let at = w.at(w.markets[&mid].tile);
-    for (row, after) in rows.iter().zip(after) {
-        let food: Basket = std::array::from_fn(|g| if GOOD[g].eaten { after[g] } else { 0.0 });
-        let got = total(&food);
-        let sold: Basket = std::array::from_fn(|g| (row.brought[g] - after[g]).max(0.0));
-        let u = w.units.get_mut(&row.id).unwrap();
-        u.actor.store = std::array::from_fn(|g| row.kept[g] + after[g] - food[g]);
-        match u.stall.as_mut().filter(|s| s.market == mid) {
-            Some(s) => add(&mut s.food, &food),
-            None if got > 1e-9 => u.stall = Some(Stall { market: mid, food }),
-            None => {}
-        }
-        u.traded = Some(UnitTrade { market: mid, food: got, sold });
-        if got > 1e-9 {
-            let what: Vec<&str> = (0..N).filter(|&g| sold[g] > 1e-9).map(|g| GOODS[g]).collect();
-            w.note(row.id, format!("bought {got:.1} food at the festival at {at} with {}", what.join(" and ")));
-        }
+    let food: Basket = std::array::from_fn(|g| if GOOD[g].eaten { after[g] } else { 0.0 });
+    let got = total(&food);
+    let sold: Basket = std::array::from_fn(|g| (row.brought[g] - after[g]).max(0.0));
+    let u = w.units.get_mut(&id).unwrap();
+    u.actor.store = std::array::from_fn(|g| row.kept[g] + after[g] - food[g]);
+    match u.stall.as_mut().filter(|s| s.market == mid) {
+        Some(s) => add(&mut s.food, &food),
+        None if got > 1e-9 => u.stall = Some(Stall { market: mid, food }),
+        None => {}
+    }
+    u.traded = Some(UnitTrade { market: mid, food: got, sold });
+    if got > 1e-9 {
+        let what: Vec<&str> = (0..N).filter(|&g| sold[g] > 1e-9).map(|g| GOODS[g]).collect();
+        w.note(id, format!("bought {got:.1} food at the festival at {at} with {}", what.join(" and ")));
     }
 }
 
-/// Writes each row's lots after the clearing at `mid` (`lots::cleared`): `owners` are the rows' holders, in
-/// row order, `kept` what each held back (and the civ row's store).
-pub fn pass_lots(w: &mut World, mid: u32, owners: &[Owner], kept: &[Basket], brought: &[Basket], after: &[Basket]) {
-    let lots_of = |w: &World, o: &Owner| -> Lots {
-        match *o {
-            Owner::Clan(id) => w.clans[&id].lots.clone(),
-            Owner::Unit(id) => w.units[&id].lots.clone(),
-            Owner::Civ(id) => w.civs[&id].actor.lots.clone(),
-        }
+/// The lots of what `owner` holds.
+fn lots_of(w: &World, owner: Owner) -> &Lots {
+    match owner {
+        Owner::Clan(id) => &w.clans[&id].actor.lots,
+        Owner::Unit(id) => &w.units[&id].actor.lots,
+        Owner::Civ(id) => &w.civs[&id].actor.lots,
+    }
+}
+
+/// Of what each row sold at `mid`, the wares its lots say last changed hands at another market; `after` is each
+/// row's part. Read it before `pass_lots` adds `mid` to them. A ware that has never been traded hasn't crossed.
+pub(crate) fn crossed(w: &World, mid: u32, rows: &[Row], after: &[Basket]) -> Vec<Basket> {
+    let far = |owner: Owner, g: usize| -> f64 {
+        let lots = lots_of(w, owner).of(g);
+        lots.filter(|l| l.markets.last().is_some_and(|&m| m != mid)).map(|l| l.share).sum()
     };
-    let rows: Vec<Lots> = owners.iter().map(|o| lots_of(w, o)).collect();
-    let out = lots::cleared(&rows, kept, brought, after, mid);
-    for ((o, new), old) in owners.iter().zip(out).zip(rows) {
+    rows.iter()
+        .zip(after)
+        .map(|(row, after)| {
+            std::array::from_fn(|g| {
+                let sold = row.brought[g] - after[g];
+                if GOOD[g].eaten || sold <= 0.0 {
+                    0.0
+                } else {
+                    sold * far(row.owner, g)
+                }
+            })
+        })
+        .collect()
+}
+
+/// Writes each row's lots after the clearing at `mid` (`lots::cleared`), where `after` is each row's part.
+pub(crate) fn pass_lots(w: &mut World, mid: u32, rows: &[Row], after: &[Basket]) {
+    let held: Vec<Lots> = rows.iter().map(|r| lots_of(w, r.owner).clone()).collect();
+    let kept: Vec<Basket> = rows.iter().map(|r| r.kept).collect();
+    let brought: Vec<Basket> = rows.iter().map(|r| r.brought).collect();
+    let out = lots::cleared(&held, &kept, &brought, after, mid);
+    for ((row, new), old) in rows.iter().zip(out).zip(held) {
         if new == old {
             continue;
         }
-        match *o {
+        match row.owner {
             Owner::Clan(id) => w.clans.get_mut(&id).unwrap().actor.lots = new,
             Owner::Unit(id) => w.units.get_mut(&id).unwrap().actor.lots = new,
             Owner::Civ(id) => w.civs.get_mut(&id).unwrap().actor.lots = new,

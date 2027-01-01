@@ -1,0 +1,34 @@
+--- a/engine/core/src/markets.rs
++++ b/engine/core/src/markets.rs
+@@ -440,7 +440,30 @@
+         gifts::give(w, civ, mid, tile, ids, &mut kept[..ids.len()], spare);
+     }
+     let m = w.markets.get_mut(&mid).unwrap();
+-    let c = clear(&brought, &worths, &m.prices, &Params::default());
++    let mut c = clear(&brought, &worths, &m.prices, &Params::default());
++    for round in 0..12 {
++        let mut changed = false;
++        for (i, id) in traders.iter().enumerate() {
++            let row = tr + i;
++            let trip = w.clans[id].trading.as_ref().unwrap();
++            let capacity = trip.walkers() * trip.load;
++            let weight = crate::market::weight(&c.after[row]);
++            if weight <= capacity + 1e-9 {
++                continue;
++            }
++            let share = if round == 11 { 0.0 } else { 0.99 * capacity / weight };
++            for g in 0..N {
++                let held = brought[row][g] * (1.0 - share);
++                kept[row][g] += held;
++                brought[row][g] -= held;
++            }
++            changed = true;
++        }
++        if !changed {
++            break;
++        }
++        c = clear(&brought, &worths, &m.prices, &Params::default());
++    }
+     m.supply = crate::market::sum(&brought);
+     let all: f64 = brought.iter().map(total).sum();
+     m.want = std::array::from_fn(|g| if all > 0.0 { (brought.iter().zip(&worths).map(|(b, x)| total(b) * x[g] * x[g]).sum::<f64>() / all).sqrt() } else { 0.0 });

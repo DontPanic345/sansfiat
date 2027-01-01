@@ -11,7 +11,7 @@
 
 use std::fs;
 
-use engine::actors::{walk_cost, Actor, Carrier};
+use engine::actors::{walk_cost, Carrier};
 use engine::data::{Fighter, SIZES, UNIT};
 use engine::market::total;
 use engine::over::Why;
@@ -113,8 +113,7 @@ impl Story {
         let ok = |t: usize| {
             units::path_between(&self.w, t, cap).is_some_and(|(_, c)| {
                 let cost = walk_cost(c, 1.0);
-                cost <= 0.0
-                    || people * UNIT.labour * Actor::carry(Carrier::Warrior).load / cost + 1e-9 >= people * UNIT.food
+                cost <= 0.0 || people * UNIT.labour * Carrier::Warrior.base().load / cost + 1e-9 >= people * UNIT.food
             })
         };
         let way = self.way();
@@ -126,7 +125,7 @@ impl Story {
     fn stage_then_push(&mut self, target: usize) {
         let Some((id, home, people, pack, marching, key, still)) = self.camp().map(|u| {
             let c = u.camp().expect("an army");
-            (u.id, u.home, u.people, total(&u.store), c.dest.is_some(), units::pack_cap(u.people), c.still)
+            (u.id, u.home, u.people, total(&u.store), c.dest.is_some(), units::cap_of(u), c.still)
         }) else {
             return;
         };

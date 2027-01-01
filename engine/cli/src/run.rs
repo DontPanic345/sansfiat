@@ -15,6 +15,14 @@ pub(crate) fn run(args: &[String]) -> Result<(), String> {
         if out.flag(flag) {
             continue;
         }
+        if flag == "--no-beer" {
+            config.beer = false;
+            continue;
+        }
+        if flag == "--no-trade" {
+            config.trade = false;
+            continue;
+        }
         let value = it.next().ok_or(format!("{flag} needs a value\n{USAGE}"))?;
         let bad = |_| format!("{flag}: not a number: {value}");
         match flag.as_str() {

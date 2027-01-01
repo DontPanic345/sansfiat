@@ -10,6 +10,7 @@ pub(crate) fn bench(args: &[String]) -> Result<(), String> {
     let mut after: Option<u32> = None;
     let mut seeds: Vec<u32> = Vec::new();
     let mut radius = Config::default().radius;
+    let mut trade = true;
     let mut it = args.iter();
     while let Some(a) = it.next() {
         match a.as_str() {
@@ -17,6 +18,7 @@ pub(crate) fn bench(args: &[String]) -> Result<(), String> {
             "--after" => after = Some(it.next().and_then(|v| v.parse().ok()).ok_or("--after needs a number")?),
             "--radius" => radius = it.next().and_then(|v| v.parse().ok()).ok_or("--radius needs a number")?,
             "--size" => radius = size(it.next().ok_or("--size needs a name")?)?,
+            "--no-trade" => trade = false,
             s => seeds.push(s.parse().map_err(|_| format!("not a seed: {s}\n{USAGE}"))?),
         }
     }
@@ -27,7 +29,7 @@ pub(crate) fn bench(args: &[String]) -> Result<(), String> {
         seeds = vec![1, 2, 3];
     }
     for seed in seeds {
-        let config = Config { seed, radius, army: true, gifts: true, zone: true, ..Config::default() };
+        let config = Config { seed, radius, army: true, gifts: true, zone: true, trade, ..Config::default() };
         if let Some(after) = after {
             bench_after(config, after)?;
             continue;
