@@ -32,7 +32,7 @@ random draw. The other commands are below.
 
 ## How to grade a head
 
-One run of the `grade` workflow (`relay/grade/grade.workflow.yml`, which lives in `.github/workflows/grade.yml`) grades one
+One run of the `grade` workflow (`.github/workflows/grade.yml`) grades one
 head and writes its results folder.
 
 - **Dispatch** (from `main`, the only place the two model jobs can read the `relay` environment's token): Actions, `grade`,

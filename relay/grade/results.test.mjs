@@ -116,7 +116,7 @@ test('look and review run the stand-in claude with only the screenshots and the 
 });
 
 test('the workflow runs only the review and look jobs through claude, and they run from main only', () => {
-  const y = readFileSync(join(here, 'grade.workflow.yml'), 'utf8');
+  const y = readFileSync(join(here, '../../.github/workflows/grade.yml'), 'utf8');
   const jobs = y.split(/\n  (?=[a-z]+:\n    (?:needs|runs-on))/);
   const withClaude = jobs.filter((j) => /\bclaude\b|models\.mjs/.test(j.replace(/^#.*$/gm, ''))).map((j) => j.match(/^(\w+):/)?.[1]).filter(Boolean);
   assert.deepEqual(withClaude.sort(), ['look', 'review']);
