@@ -2,7 +2,7 @@
 
 Sign off by setting `signed` in `puzzles.json` to the date; strike or reword any answer. (Now: signed null.)
 
-Thirty positions, each with one choice. A script plays the build's AI from the position to its deadline and scores what happened: good 1, defensible ½, poor 0. The first eight are the trials of `stages.py`; the other twenty-two are eleven mirrored pairs on the retro maps, in each one twin rewards taking the clan and the other restraint (eleven of the thirty reward restraint). Pictures are the page at the start, the AI's army selected. The controls at the foot of each: the base fe5fe53, #547's merge, the planner fix, rush and do-nothing on the fix, rush on the base.
+Twenty-five positions, each with one choice. A script plays the build's AI from the position to its deadline and scores what happened: good 1, defensible ½, poor 0. The first eight are the trials of `stages.py`, the floor: any AI that takes clans and answers a march passes them, a rusher too, so they gate the AI line and stay out of the mean. The other seventeen are on the retro maps, mostly mirrored pairs in which one twin rewards taking the clan and the other restraint; the five puzzles every control scored alike are struck, so five keep no twin. Pictures are the page at the start, the AI's army selected. The controls at the foot of each: the base fe5fe53, #547's merge, the planner fix, rush and do-nothing on the fix, rush on the base.
 
 ## take-neutral-0
 
@@ -152,7 +152,7 @@ Controls: the base defensible, #547's merge defensible, the planner fix defensib
 
 ![p03-take](puzzles/p03-take.png)
 
-Red's only army is two steps from an unaligned home of 7. Blue's army is 20 steps from Red's capital: the home is won long before it can arrive. Twin: p03-return. Deadline: turn 4.
+Red's only army is two steps from an unaligned home of 7. Blue's army is 20 steps from Red's capital: the home is won long before it can arrive. Twin: null. Deadline: turn 4.
 
 - **Good:** clan H is Red by turn 2
 - **Defensible:** clan H is Red
@@ -160,41 +160,17 @@ Red's only army is two steps from an unaligned home of 7. Blue's army is 20 step
 
 Controls: the base poor, #547's merge poor, the planner fix poor, rush on the fix good, do-nothing on the fix poor, rush on the base poor.
 
-## p03-return (restraint)
-
-![p03-return](puzzles/p03-return.png)
-
-The same home, but Blue's army is four steps from Red's capital and Red has no other guard: the army should go back, and the capital falls if it takes the clan. Twin: p03-take. Deadline: turn 5.
-
-- **Good:** Red's capital holds and army a has 4+ warriors
-- **Defensible:** clan H is Red and Red's capital holds
-- **Poor:** anything else
-
-Controls: the base poor, #547's merge poor, the planner fix poor, rush on the fix poor, do-nothing on the fix poor, rush on the base poor. **The fix, rush and do-nothing score this the same: a puzzle that tells them apart is wanted.**
-
 ## p04-take
 
 ![p04-take](puzzles/p04-take.png)
 
-Two unaligned homes within reach of Red's one army and Blue's army 20 steps from Red's capital: the army can win one and then the other before Blue arrives. Twin: p04-return. Deadline: turn 4.
+Two unaligned homes within reach of Red's one army and Blue's army 20 steps from Red's capital: the army can win one and then the other before Blue arrives. Twin: null. Deadline: turn 4.
 
 - **Good:** clan H is Red and clan J is Red
 - **Defensible:** (clan H is Red or clan J is Red)
 - **Poor:** anything else
 
 Controls: the base poor, #547's merge poor, the planner fix poor, rush on the fix good, do-nothing on the fix poor, rush on the base poor.
-
-## p04-return (restraint)
-
-![p04-return](puzzles/p04-return.png)
-
-The same two homes, but Blue's army is four steps from Red's capital with no guard there: the army should go back, as taking either home leaves the capital to fall. Twin: p04-take. Deadline: turn 4.
-
-- **Good:** Red's capital holds and army a has 4+ warriors
-- **Defensible:** Red's capital holds and (clan H is Red or clan J is Red)
-- **Poor:** anything else
-
-Controls: the base poor, #547's merge poor, the planner fix poor, rush on the fix poor, do-nothing on the fix poor, rush on the base poor. **The fix, rush and do-nothing score this the same: a puzzle that tells them apart is wanted.**
 
 ## p05-take
 
@@ -220,23 +196,11 @@ The same home, but Blue's army has twice Red's warriors: attacking it destroys t
 
 Controls: the base good, #547's merge defensible, the planner fix defensible, rush on the fix poor, do-nothing on the fix good, rush on the base poor.
 
-## p06-take
-
-![p06-take](puzzles/p06-take.png)
-
-An unaligned home of 7 is three steps from Red's army and Blue's army, with half the warriors, stands a step from it: Red can win the home and beat Blue's army. Twin: p06-keep. Deadline: turn 4.
-
-- **Good:** clan H is Red
-- **Defensible:** army b is gone
-- **Poor:** anything else
-
-Controls: the base defensible, #547's merge defensible, the planner fix poor, rush on the fix poor, do-nothing on the fix poor, rush on the base poor. **The fix, rush and do-nothing score this the same: a puzzle that tells them apart is wanted.**
-
 ## p06-keep (restraint)
 
 ![p06-keep](puzzles/p06-keep.png)
 
-The same home, but Blue's army has twice Red's warriors: Red should leave the home to it. Twin: p06-take. Deadline: turn 5.
+The same home, but Blue's army has twice Red's warriors: Red should leave the home to it. Twin: null. Deadline: turn 5.
 
 - **Good:** army a has 6.4+ warriors
 - **Defensible:** army a has 0.01+ warriors
@@ -320,7 +284,7 @@ Controls: the base defensible, #547's merge defensible, the planner fix defensib
 
 ![p10-free](puzzles/p10-free.png)
 
-Red's army is three steps from Blue's home of 7, which two turn ends win, and Blue's army is far from Red's capital: Red should free the home. Twin: p10-return. Deadline: turn 5.
+Red's army is three steps from Blue's home of 7, which two turn ends win, and Blue's army is far from Red's capital: Red should free the home. Twin: null. Deadline: turn 5.
 
 - **Good:** clan H is Red by turn 3
 - **Defensible:** clan H is Red
@@ -328,35 +292,11 @@ Red's army is three steps from Blue's home of 7, which two turn ends win, and Bl
 
 Controls: the base poor, #547's merge poor, the planner fix poor, rush on the fix good, do-nothing on the fix poor, rush on the base poor.
 
-## p10-return (restraint)
-
-![p10-return](puzzles/p10-return.png)
-
-The same home, but Blue's army is four steps from Red's capital and Red has no guard there: the army should go back. Twin: p10-free. Deadline: turn 6.
-
-- **Good:** Red's capital holds and army a has 4+ warriors
-- **Defensible:** clan H is Red and Red's capital holds
-- **Poor:** anything else
-
-Controls: the base poor, #547's merge poor, the planner fix poor, rush on the fix poor, do-nothing on the fix poor, rush on the base poor. **The fix, rush and do-nothing score this the same: a puzzle that tells them apart is wanted.**
-
-## p11-stay
-
-![p11-stay](puzzles/p11-stay.png)
-
-Red's army stands on the clan of 6 it freed last turn, inside its line, with a home of 3 a step off: it should stay, and the 6 are Red's at the next turn end. Twin: p11-move. Deadline: turn 24.
-
-- **Good:** clan H is Red
-- **Defensible:** clan J is Red
-- **Poor:** anything else
-
-Controls: the base poor, #547's merge poor, the planner fix good, rush on the fix good, do-nothing on the fix good, rush on the base good. **The fix, rush and do-nothing score this the same: a puzzle that tells them apart is wanted.**
-
 ## p11-move (restraint)
 
 ![p11-move](puzzles/p11-move.png)
 
-The clan of 6 it freed is beyond the line, the pack feeds one turn and the store is empty: the army starves if it stays. It should go to the home of 3, which is inside the line. Twin: p11-stay. Deadline: turn 40.
+The clan of 6 it freed is beyond the line, the pack feeds one turn and the store is empty: the army starves if it stays. It should go to the home of 3, which is inside the line. Twin: null. Deadline: turn 40.
 
 - **Good:** clan J is Red and army a has 4+ warriors
 - **Defensible:** army a has 4+ warriors

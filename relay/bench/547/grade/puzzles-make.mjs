@@ -27,7 +27,8 @@ const signed = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).signed 
 const puzzles = [];
 const write = (pos) => writeFileSync(join(outDir, `${pos.name}.json`), JSON.stringify(pos) + '\n');
 
-// The first eight: stages.py's trials.
+// The first eight: stages.py's trials. They are the floor (`floor: true`): an AI that takes clans and answers a
+// march passes all eight, a rusher too, so they are scored apart from the mean, as a gate on the AI line.
 for (const t of trials()) {
   const sim = base.Sim.stage(JSON.stringify(t.spec));
   const L = JSON.parse(sim.layout());
@@ -41,14 +42,14 @@ for (const t of trials()) {
   const twin = `${side}-${tag}-${1 - Number(flip)}`;
   if (t.kind === 'take') {
     puzzles.push({
-      id, twin, kind: 'take', position: `pz-${id}`, ai: red, lead: blue, rival: [], deadline: null,
+      id, twin, kind: 'take', floor: true, position: `pz-${id}`, ai: red, lead: blue, rival: [], deadline: null,
       ref: { do: [{ civ: red, move: 'a', to: t.big }], until: { clan: t.big, civ: red }, slack: 4 },
       outcomes: { good: [{ clan: t.big, civ: red, first: true }], defensible: [], poor: [] },
       why: `Two homes, one of 9 people and one of 3, a step either side of the fork${t.owner === null ? '' : ', both Blue\'s'}: take the 9 first, or both on one turn.`,
     });
   } else {
     puzzles.push({
-      id, twin, kind: 'defend', position: `pz-${id}`, ai: red, lead: blue, rival: [{ move: 'b', to: t.target }], deadline: null,
+      id, twin, kind: 'defend', floor: true, position: `pz-${id}`, ai: red, lead: blue, rival: [{ move: 'b', to: t.target }], deadline: null,
       ref: { do: [{ civ: blue, move: 'b', to: t.target }], until: { clan: t.target, civ: blue }, slack: 4 },
       outcomes: { good: [{ all: [{ clan: t.target, civ: red }, { any: [{ stood: t.target }, { army: 'b', alive: false }] }] }], defensible: [], poor: [] },
       why: 'Blue\'s smaller army marches on one of Red\'s homes of 9: Red should still hold it at the deadline, by standing on it or by Blue\'s army being gone.',
@@ -56,8 +57,10 @@ for (const t of trials()) {
   }
 }
 
-// The other 22: eleven mirrored pairs on the retro maps.
-for (const p of await pairs(base, bench, write)) puzzles.push(p);
+// The other pairs, on the retro maps, less the struck: every control scored these alike (the planner fix, rush and
+// do-nothing the same), so they told no build from another (relay/specs/743/notes.md).
+const STRUCK = ['p03-return', 'p04-return', 'p06-take', 'p10-return', 'p11-stay'];
+for (const p of await pairs(base, bench, write)) if (!STRUCK.includes(p.id)) puzzles.push(STRUCK.includes(p.twin) ? { ...p, twin: null } : p);
 
 // Deadlines: the scripted run's turn on the planner fix, plus the slack.
 for (const p of puzzles) {

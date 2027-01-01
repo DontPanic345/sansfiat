@@ -173,11 +173,14 @@ export function shares(rows) {
   return { build: by.build.length ? mean(by.build) : null, base: by.base.length ? mean(by.base) : null };
 }
 
-/** Jobs for the matches of `maps` over `salts`: one process a map and a slice of its seats (so the cores stay busy). */
-export function matchJobs(engineDir, maps, salts, after) {
+/**
+ * Jobs for the matches of `maps` over `salts`: one process a map and a slice of its seats (so the cores stay busy).
+ * `opponents` is `defend` (the other civs answer for their clans) or `plain` (the base planner alone).
+ */
+export function matchJobs(engineDir, maps, salts, after, opponents = 'defend') {
   const exe = join(resolve(engineDir), 'target/release/examples/grade_match');
   return maps.flatMap(([size, seed]) =>
-    salts.map((salt) => ({ cmd: exe, args: [size, String(seed), 'all', String(salt), 'both', String(after)], cwd: resolve(engineDir), kind: 'match', map: `${size}:${seed}`, salt })),
+    salts.map((salt) => ({ cmd: exe, args: [size, String(seed), 'all', String(salt), 'both', String(after), opponents], cwd: resolve(engineDir), kind: 'match', map: `${size}:${seed}`, salt })),
   );
 }
 
@@ -218,7 +221,7 @@ export async function runMatches(opts) {
   const probeName = cfg.matches?.probe ?? 'probe';
   const rivalName = cfg.matches?.rival ?? 'rival';
   const benchRoot = resolve(bench, '..'); // a benchmark's folder holds grade.py, rival.rs and probe.rs (bench is its grade/)
-  const res = { head: opts.head ?? null, salts, after, maps: maps.map((m) => m.join(':')) };
+  const res = { head: opts.head ?? null, salts, after, opponents: cfg.matches?.opponents ?? 'defend', maps: maps.map((m) => m.join(':')) };
 
   const g = graft(engine, cfg.base, repo);
   const examples = join(engine, 'core/examples');
@@ -259,7 +262,7 @@ export async function runMatches(opts) {
   const first = await pool((opts.matchesOnly ? [] : maps).map(([size, seed]) => ({ cmd: join(exe, rivalName), args: [String(seed), String(RADIUS[size]), '200', '1', 'ai'], cwd: engine, kind: 'seat', size, seed })));
   for (const r of first) seats.set(`${r.job.size}:${r.job.seed}`, r.rows[0]?.civs ?? 0);
   jobs.push(...rivalJobs(engine, maps, (s, d) => seats.get(`${s}:${d}`), rivalName));
-  if (compiled.ok && g.ok && !res.notPlayed) jobs.push(...matchJobs(engine, [...maps].sort((a, b) => order[a[0]] - order[b[0]]), salts, after));
+  if (compiled.ok && g.ok && !res.notPlayed) jobs.push(...matchJobs(engine, [...maps].sort((a, b) => order[a[0]] - order[b[0]]), salts, after, cfg.matches?.opponents ?? 'defend'));
   jobs.sort((a, b) => weight(b) - weight(a));
   const done = await pool(jobs);
 
