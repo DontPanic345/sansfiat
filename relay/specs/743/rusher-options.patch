@@ -1,0 +1,140 @@
+diff --git a/engine/core/src/clans.rs b/engine/core/src/clans.rs
+index e593229..61a1708 100644
+--- a/engine/core/src/clans.rs
++++ b/engine/core/src/clans.rs
+@@ -63,6 +63,8 @@ pub struct Clan {
+     /// whom, and when (`leaning::army`). Cleared by any join.
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub freed: Option<crate::leaning::army::Freed>,
++    #[serde(default, skip_serializing)]
++    pub loose: u32,
+     /// The clan it divided from or sent out as a daughter; its daughters leave with it.
+     #[serde(default)]
+     pub parent: Option<u32>,
+@@ -165,6 +167,7 @@ pub fn new_clan(id: u32, home: usize, people: f64) -> Clan {
+         market_turns: 0,
+         drawn: 0,
+         freed: None,
++        loose: 0,
+         parent: None,
+         fields: 0.0,
+         sown: Vec::new(),
+diff --git a/engine/core/src/leaning/army.rs b/engine/core/src/leaning/army.rs
+index 6e1d67a..fea064d 100644
+--- a/engine/core/src/leaning/army.rs
++++ b/engine/core/src/leaning/army.rs
+@@ -40,6 +40,41 @@ pub fn win(w: &mut World) {
+         }
+     }
+     let ids: Vec<u32> = w.clans.keys().copied().collect();
++    // RESIST: an army wins a home only with this many people for each person there not its own.
++    let resist = crate::knob("GR_RESIST");
++    if resist > 0.0 {
++        let mut folk: BTreeMap<(usize, u32), f64> = BTreeMap::new();
++        for (home, civs) in &camps {
++            for by in civs {
++                let n: f64 = w.clans.values().filter(|c| c.home == *home && c.civ != Some(*by)).map(|c| c.people).sum();
++                folk.insert((*home, *by), n);
++            }
++        }
++        for ((home, by), n) in folk {
++            let a: f64 = w.units.values().filter(|u| u.home == home && u.civ == by && u.camp().is_some()).map(|u| u.people).sum();
++            if a + EPS < resist * n {
++                camps.remove(&home);
++            }
++        }
++    }
++    // LOOSE: a clan off its civ's land, with no army of the civ within 2 steps, goes free after this many turns.
++    let loose = crate::knob("GR_LOOSE") as u32;
++    if loose > 0 {
++        for id in &ids {
++            let (home, civ) = (w.clans[id].home, w.clans[id].civ);
++            let Some(civ) = civ else { continue };
++            let on = civs::tile_civ(w, home) == Some(civ)
++                || w.civs.get(&civ).is_some_and(|c| c.capital == home)
++                || w.units.values().any(|u| u.civ == civ && u.camp().is_some() && crate::land::steps(w, u.home, home) <= 2);
++            let c = w.clans.get_mut(id).unwrap();
++            c.loose = if on { 0 } else { c.loose + 1 };
++            if c.loose >= loose {
++                c.loose = 0;
++                c.civ = None;
++                c.drawn = 0;
++            }
++        }
++    }
+     for id in ids {
+         let (home, own, freed) = {
+             let c = &w.clans[&id];
+diff --git a/engine/core/src/lib.rs b/engine/core/src/lib.rs
+index 77c1bd5..8d40bbf 100644
+--- a/engine/core/src/lib.rs
++++ b/engine/core/src/lib.rs
+@@ -62,3 +62,10 @@ pub use over::{Over, Why};
+ pub use pregame::End;
+ pub use units::{Counters, Unit, UnitKind};
+ pub use world::{Action, Phase, Save, World, TURN};
++
++/// Scratch: a prototype knob from the environment.
++pub fn knob(k: &str) -> f64 {
++    use std::sync::OnceLock;
++    static K: OnceLock<std::collections::HashMap<String, f64>> = OnceLock::new();
++    K.get_or_init(|| std::env::vars().filter(|(k, _)| k.starts_with("GR_")).filter_map(|(k, v)| v.parse().ok().map(|v| (k, v))).collect()).get(k).copied().unwrap_or(0.0)
++}
+diff --git a/engine/core/src/units/camp.rs b/engine/core/src/units/camp.rs
+index 75ee21e..bc9626e 100644
+--- a/engine/core/src/units/camp.rs
++++ b/engine/core/src/units/camp.rs
+@@ -428,7 +428,15 @@ pub(super) fn camp_turn(w: &mut World, id: u32, left: f64) {
+     }
+     if hungry >= UNIT.hungry_turns {
+         w.civs.get_mut(&civ).unwrap().army.starved += 1;
+-        disband(w, id, Some(1), true);
++        if crate::knob("GR_DEAD") > 0.0 {
++            let u = w.units.get_mut(&id).unwrap();
++            u.take_people(1.0);
++            if u.people <= EPS {
++                w.units.remove(&id);
++            }
++        } else {
++            disband(w, id, Some(1), true);
++        }
+     }
+ }
+ 
+diff --git a/relay/grade/matches.rs b/relay/grade/matches.rs
+index 31844cc..23717b0 100644
+--- a/relay/grade/matches.rs
++++ b/relay/grade/matches.rs
+@@ -61,6 +61,24 @@ fn defend(w: &mut World, me: Option<u32>, owner: &mut BTreeMap<u32, u32>) {
+         goals.sort();
+         goals.dedup_by_key(|g| g.1);
+         let mut free: Vec<(u32, usize)> = w.units.values().filter(|u| u.civ == civ && u.camp().is_some()).map(|u| (u.id, u.home)).collect();
++        // RAID: a rival capital with none of its armies as near as this civ's nearest free army is marched on first.
++        if engine::knob("GR_RAID") > 0.0 {
++            let reach = engine::knob("GR_RAID") as i32;
++            let open = w
++                .civs
++                .values()
++                .filter(|o| o.id != civ && !o.is_out())
++                .filter_map(|o| {
++                    let (d, unit, k) = free.iter().enumerate().map(|(k, f)| (land::steps(w, f.1, o.capital), f.0, k)).min()?;
++                    let guard = w.units.values().filter(|u| u.civ == o.id && u.camp().is_some()).map(|u| land::steps(w, u.home, o.capital)).min().unwrap_or(i32::MAX);
++                    (d <= reach && guard >= d).then_some((d, unit, k, o.capital))
++                })
++                .min();
++            if let Some((_, unit, k, to)) = open {
++                free.remove(k);
++                let _ = w.order(civ, Order::Move { unit, to });
++            }
++        }
+         for (_, to) in goals {
+             let Some(k) = free.iter().enumerate().map(|(k, f)| (land::steps(w, f.1, to), f.0, k)).filter(|x| x.0 <= REACH).min().map(|x| x.2) else { continue };
+             let (unit, _) = free.remove(k);
+@@ -138,6 +156,7 @@ fn main() {
+                     json!({
+                         "map": format!("{size}:{}", config.seed), "seat": seat, "salt": salt, "mode": if base { "base" } else { "build" },
+                         "civ": me, "turn": w.turn, "place": place, "civs": standing.len(),
++                        "out": w.civs.get(&me.unwrap_or(0)).is_none_or(|c| c.is_out()),
+                         "share": if total > 0.0 { mine.max(0.0) / total } else { 0.0 },
+                         "standing": standing.iter().map(|(c, s)| (c.to_string(), json!(s))).collect::<serde_json::Map<_, _>>(),
+                     })

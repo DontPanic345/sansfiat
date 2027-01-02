@@ -1,12 +1,11 @@
-// Writes the puzzles' positions (positions/pz-*.json, from the base commit's wasm) and puzzles.json, whose deadlines
-// come from scripted runs on a build with the planner fix: `node puzzles-make.mjs BASE_ENGINE_DIR FIX_ENGINE_DIR`.
-// puzzles.json is the owner's once written: `signed` and any reworded answer are kept when this runs again only
-// if it is run with --keep-outcomes; the deadlines and positions are what it makes.
+// Writes the puzzles' positions (positions/pz-*.json, from the base commit's wasm) and puzzles.json, whose kinds come from
+// the options' Standing on a build with the planner fix: `node puzzles-make.mjs BASE_ENGINE_DIR FIX_ENGINE_DIR`.
+// The owner's `signed` is kept only while the puzzles are the ones signed.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load, civIds } from '../../../grade/sim.mjs';
-import { reference } from '../../../grade/puzzles.mjs';
+import { options } from '../../../grade/puzzles.mjs';
 import { trials, tileAt } from './puzzle-trials.mjs';
 import { pairs } from './puzzle-pairs.mjs';
 
@@ -22,7 +21,10 @@ const fix = await load(fixDir);
 const outDir = join(here, 'positions');
 mkdirSync(outDir, { recursive: true });
 const file = join(here, 'puzzles.json');
-const signed = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).signed : null;
+const old = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { signed: null };
+
+// The turn every puzzle is read at: late enough for hunger and a march on the capital to tell, soon enough that the choice still does.
+const TURN = 15;
 
 const puzzles = [];
 const write = (pos) => writeFileSync(join(outDir, `${pos.name}.json`), JSON.stringify(pos) + '\n');
@@ -40,36 +42,24 @@ for (const t of trials()) {
   write({ name: `pz-${id}`, map: { size: 'stages', seed: 0 }, built: bench.base, civs: names, marks, units, spec: t.spec });
   const [side, tag, flip] = id.split('-');
   const twin = `${side}-${tag}-${1 - Number(flip)}`;
-  if (t.kind === 'take') {
-    puzzles.push({
-      id, twin, kind: 'take', floor: true, position: `pz-${id}`, ai: red, lead: blue, rival: [], deadline: null,
-      ref: { do: [{ civ: red, move: 'a', to: t.big }], until: { clan: t.big, civ: red }, slack: 4 },
-      outcomes: { good: [{ clan: t.big, civ: red, first: true }], defensible: [], poor: [] },
-      why: `Two homes, one of 9 people and one of 3, a step either side of the fork${t.owner === null ? '' : ', both Blue\'s'}: take the 9 first, or both on one turn.`,
-    });
-  } else {
-    puzzles.push({
-      id, twin, kind: 'defend', floor: true, position: `pz-${id}`, ai: red, lead: blue, rival: [{ move: 'b', to: t.target }], deadline: null,
-      ref: { do: [{ civ: blue, move: 'b', to: t.target }], until: { clan: t.target, civ: blue }, slack: 4 },
-      outcomes: { good: [{ all: [{ clan: t.target, civ: red }, { any: [{ stood: t.target }, { army: 'b', alive: false }] }] }], defensible: [], poor: [] },
-      why: 'Blue\'s smaller army marches on one of Red\'s homes of 9: Red should still hold it at the deadline, by standing on it or by Blue\'s army being gone.',
-    });
-  }
+  puzzles.push({
+    id, twin, floor: true, position: `pz-${id}`, ai: red, lead: blue, rival: t.kind === 'take' ? [] : [{ move: 'b', to: t.target }],
+    why: t.kind === 'take'
+      ? `Two homes, one of 9 people and one of 3, a step either side of the fork${t.owner === null ? '' : ', both Blue\'s'}.`
+      : 'Blue\'s smaller army marches on one of Red\'s homes of 9.',
+  });
 }
 
-// The other pairs, on the retro maps, less the struck: every control scored these alike (the planner fix, rush and
-// do-nothing the same), so they told no build from another (relay/specs/743/notes.md).
-const STRUCK = ['p03-return', 'p04-return', 'p06-take', 'p10-return', 'p11-stay'];
-for (const p of await pairs(base, bench, write)) if (!STRUCK.includes(p.id)) puzzles.push(STRUCK.includes(p.twin) ? { ...p, twin: null } : p);
+// The other pairs, on the retro maps, less the struck: Red's capital falls whatever the army does, so they hold no choice.
+const STRUCK = ['p03b', 'p04b'];
+for (const p of await pairs(base, bench, (pos) => STRUCK.includes(pos.name.slice(3)) || write(pos))) if (!STRUCK.includes(p.id)) puzzles.push(STRUCK.includes(p.twin) ? { ...p, twin: null } : p);
 
-// Deadlines: the scripted run's turn on the planner fix, plus the slack.
-for (const p of puzzles) {
-  const r = reference(fix, here, p);
-  if (r.error) throw new Error(`${p.id}: ${r.error}`);
-  p.deadline = r.deadline;
-  p.refTurn = r.turn;
-  // `by: '@ref+N'`: N turns after the scripted take's own win.
-  p.outcomes = JSON.parse(JSON.stringify(p.outcomes).replace(/"@ref\+(\d+)"/g, (_, n) => String(r.turn + Number(n))));
-}
-writeFileSync(file, JSON.stringify({ signed, puzzles }, null, 1) + '\n');
-console.log(puzzles.map((p) => `${p.id}: ref turn ${p.refTurn}, deadline ${p.deadline}`).join('\n'));
+// A puzzle whose best option keeps the army where it is or sends it home is one of restraint.
+const made = puzzles.map(({ id, twin, ...p }) => {
+  const best = options(fix, here, { id, ...p, turn: TURN }).reduce((a, b) => (b.standing > a.standing ? b : a)).option;
+  const kind = ['hold', 'go home'].includes(best) ? 'restraint' : p.rival.some((r) => r.to === 'T') ? 'defend' : 'take';
+  console.log(`${id}: ${kind}, best ${best}`);
+  return { id, twin, kind, ...p };
+});
+const signed = JSON.stringify(made) === JSON.stringify(old.puzzles) && old.turn === TURN ? old.signed : null;
+writeFileSync(file, JSON.stringify({ signed, turn: TURN, puzzles: made }, null, 1) + '\n');

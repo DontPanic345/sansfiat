@@ -51,7 +51,7 @@
     "opponents": "defend"
   },
   "verdicts": {
-    "puzzles": 0.6,
+    "puzzles": 0.8,
     "floor": 0.75
   },
   "patch": [

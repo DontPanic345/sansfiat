@@ -12,6 +12,7 @@
 //     {freedClan: "one more turn"}       the clan the army freed has a line in the view with `turn` beside the led civ's name
 //                                        or a synonym of the bench's, where the view says one more turn makes it the army's
 //   {sweep: {...}}  `sansfiat sweep --judge --json`: each map's led civ has a row whose key names reach, with a Standing and a rank
+//                   (the binary is built with the sweep's maps cut to the small ones, by `smallSweep`)
 //
 // A game where the clan is never freed gives "not reached", not "not met".
 import { spawnSync } from 'node:child_process';
@@ -203,6 +204,19 @@ export function reachOk(row) {
   const standing = findField(row, 'standing').some((h) => finite(h.value)) || Object.keys(row).some((k) => /standing|share/i.test(k) && finite(row[k]));
   const rank = findField(row, 'rank').some((h) => Number.isInteger(h.value) && h.value >= 1) || Object.keys(row).some((k) => /rank|place/i.test(k) && Number.isInteger(row[k]));
   return { standing, rank };
+}
+
+const RETRO = /pub const RETRO: \[\(&str, &\[u32\]\); \d+\] = \[(\("small", &\[[\d, ]+\]\)).*\];/;
+
+/** Cuts the retro maps a build's sweep plays to the small ones, in `engineDir`'s source, before its CLI is built: the
+ *  sweep check reads each row's shape, which the medium and large maps only repeat. False, and no change, when the
+ *  list isn't where it was. */
+export function smallSweep(engineDir) {
+  const file = join(engineDir, 'core/src/stage.rs');
+  const src = readFileSync(file, 'utf8');
+  if (!RETRO.test(src)) return false;
+  writeFileSync(file, src.replace(RETRO, 'pub const RETRO: [(&str, &[u32]); 1] = [$1];'));
+  return true;
 }
 
 /** Runs a benchmark's `kind: "cli"` checks on the build whose binary is `cli`. `only` lists check ids. */

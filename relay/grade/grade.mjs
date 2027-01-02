@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { load } from './sim.mjs';
 import { runRules } from './rules.mjs';
 import { runPage } from './page.mjs';
-import { runCli } from './cli.mjs';
+import { runCli, smallSweep } from './cli.mjs';
 import { runPuzzles } from './puzzles.mjs';
 import { runMatches } from './matches.mjs';
 import { spawnSync } from 'node:child_process';
@@ -46,8 +46,7 @@ const COMMANDS = {
     }
   },
   async puzzles(o) {
-    const mod = await load(o.engine);
-    const { results, summary } = runPuzzles(mod, resolve(o.bench), o.only ? o.only.split(',') : null);
+    const { results, summary } = await runPuzzles(resolve(o.engine), resolve(o.bench), o.only ? o.only.split(',') : null);
     for (const r of results) console.log(JSON.stringify(r));
     console.log(JSON.stringify({ puzzles: summary }));
     if (summary.note) console.log(summary.note);
@@ -71,6 +70,10 @@ const COMMANDS = {
       if (r.status !== 0) throw new Error(`the patch doesn't apply: ${r.stderr.trim()}`);
     }
     if (o.decoy && o.decoy !== 'none') applyDecoy(o.decoy, join(resolve(o.head), 'engine'));
+  },
+  /** Cuts the sweep's maps to the small ones in a head's checkout, after its page is built and before its CLI is. */
+  async 'small-sweep'(o) {
+    console.log(smallSweep(join(resolve(o.head), 'engine')) ? 'the sweep plays the small maps' : 'the map list is not where it was: the sweep plays them all');
   },
   /** Joins the parts of a run (`--parts DIR`, a folder a part) into its results folder. */
   async results(o) {
@@ -101,9 +104,9 @@ function summary(r) {
 
 const o = args(process.argv.slice(2));
 const cmd = COMMANDS[o._[0]];
-const needs = { prepare: ['head'], results: ['bench', 'parts', 'head', 'out'] }[o._[0]] ?? ['bench', 'engine'];
+const needs = { prepare: ['head'], 'small-sweep': ['head'], results: ['bench', 'parts', 'head', 'out'] }[o._[0]] ?? ['bench', 'engine'];
 if (!cmd || needs.some((k) => !o[k])) {
-  console.error(`usage: node grade.mjs ${Object.keys(COMMANDS).join('|')} --bench DIR --engine DIR [--out DIR] (prepare: --head DIR [--patch FILE] [--decoy NAME]; results: --bench --parts --head --out [--patch --decoy --jobs --run --models])`);
+  console.error(`usage: node grade.mjs ${Object.keys(COMMANDS).join('|')} --bench DIR --engine DIR [--out DIR] (prepare: --head DIR [--patch FILE] [--decoy NAME]; small-sweep: --head DIR; results: --bench --parts --head --out [--patch --decoy --jobs --run --models])`);
   process.exit(2);
 }
 try {

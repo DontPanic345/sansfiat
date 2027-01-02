@@ -9,20 +9,17 @@ lines name.
 
 A benchmark arm is graded in minutes on a GitHub runner, by script, with model judging
 kept to one code review and one look at the page's screenshots. The same build graded twice gives
-the same numbers, and a build can't score well by rushing armies at clans.
+the same numbers, and a build's AI is scored on the Standing its play wins.
 
 - **Step:** build-5, on build-1 to build-4.
 - **Page:** the `grade` workflow run on #648's head (fc8e955): its jobs, their minutes, and the
   results file it commits to `bench/547-grades` with its `shots/`.
-- **Support:** AC1 to AC5's checks below, read together in `calibration.md`. The rushing half is
-  read where rushing can pay: the rush decoy on the planner fix (`61af582` with
-  `planner-fix.diff`, spec decisions 10 and 16), beside the planner fix itself, since on the
-  base's rules no army wins a clan and rushing only walks.
+- **Support:** AC1 to AC5's checks below, read together in `calibration.md`. The Standing half is
+  read on the puzzles and the matches, both scored by Standing, with the rush decoy on the planner
+  fix (`61af582` with `planner-fix.diff`) beside the planner fix itself (`standing.md`).
 - **Met:** one run under 15 minutes, only the review and look jobs call a model, a second run's
-  scripted scores equal the first's, and the rush decoy on the planner fix scores at most half on
-  the mirrored puzzle pairs and below the planner fix on the puzzles and the matches. Partly when
-  rush on the fix sits below it on the puzzles but not the matches (the results say the puzzles
-  alone hold it). Not met when any of the rest fails.
+  scripted scores equal the first's, and the puzzle and match scores are Standing and nothing
+  else. Partly when a run is over 15 minutes. Not met when any of the rest fails.
 
 ## AC1
 
@@ -117,13 +114,11 @@ The grader has five parts, and only the last two use a model.
   2. **Fixed starts.** Every check and puzzle starts from a set position, built by script from the
      base commit, not from a moment in a normal game. Each position has an army beside the clan
      the check needs, so no build's armies starve or surrender before the check is done.
-  3. **Decision puzzles.** About 30 set positions, each with one choice that shows judgement.
-     Each lists its good, defensible and poor outcomes, and a script plays the build's AI from the
-     position and scores what happened: good 1, defensible 0.5, poor 0. They are mirrored, as
-     `stages.py`'s trials are, so a fixed habit passes half at most, and about a third reward
-     restraint, where taking the clan is the wrong move (the army would starve, or the capital is
-     under threat). The eight trials in `stages.py` are the first eight. The owner signs off the
-     puzzles and their answers before any build is graded.
+  3. **Decision puzzles.** About 30 set positions, each with one army and a choice of where to
+     send it. A script plays every option to a fixed turn and reads the Standing it ends with, then
+     plays the route the build's AI picks in the same world. The AI scores by where its Standing
+     lies between the worst option's and the best's. No answer is written by hand. The eight trials
+     in `stages.py` are the first eight. The owner signs off the puzzles before any build is graded.
   4. **Matches.** The build's AI plays the base commit's AI on the seven retro maps over fixed
      seeds, with as many seeds as fit the time limit. The result is a rating with a 90% interval,
      so a real gap can be told from luck. D7's scripted rival (`rival.rs`) stays as a second
@@ -144,10 +139,10 @@ The grader has five parts, and only the last two use a model.
 - **Support:** each part's own proof: 1, a check not found prints what it looked for (build-1's
   test feeds it a page with the fact reworded and one with it missing); 2, `positions/*.json`
   rebuilt by `positions.mjs` on the base are byte-identical to the committed ones, and in each
-  the needed army stands one step from its clan with a full pack; 3, `puzzles.json` has 30, the
-  first eight are `stages.py`'s, mirrored pairs throughout, at least ten restraint, and the two
-  fixed habits on the planner fix, rush (always take) and do-nothing (never move), each score at
-  most half on the mirrored pairs; 4, the base against itself rates 0.5 exactly,
+  the needed army stands one step from its clan with a full pack; 3, `puzzles.json` has 28, the
+  first eight are `stages.py`'s, every score is a place between the options' Standings, and no fixed
+  habit on the planner fix (hold, go home, take and stay, take and step back) reaches the bar
+  (`standing.md`); 4, the base against itself rates 0.5 exactly,
   the planner fix's interval excludes 0.5, and `rival.rs`'s D7 rows print beside the rating; 5,
   the review's prompt holds no branch, issue or arm name, and the look's input folder holds only
   the screenshots, renamed by check id, and the check lines (build-5 runs both locally, since the

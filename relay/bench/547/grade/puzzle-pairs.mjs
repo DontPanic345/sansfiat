@@ -1,6 +1,6 @@
 // The eleven mirrored pairs (puzzles 9 to 30): positions on the retro maps, copied from the base commit's pick
 // (relay/grade/pick.mjs) with an army, a rival's army and a store set for the choice. Each pair has one site and two
-// twins: in `a` the take is right, in `b` restraint is. A site is an unaligned clan on its home (it stays there ten
+// twins: in `b` the army is short of food or the rival is nearer or stronger. A site is an unaligned clan on its home (it stays there ten
 // turns of the copy), at least six steps from every capital not in the puzzle.
 import { copyPickWith } from '../../../grade/pick.mjs';
 import { geo } from '../../../grade/geo.mjs';
@@ -139,16 +139,11 @@ export function tileAtSteps(c, spec, from, k, ok = () => true) {
   return null;
 }
 
-const won = (m, by) => ({ clan: m, civ: 'Red', ...(by === undefined ? {} : { by }) });
-const alive = (u, n) => ({ army: u, alive: true, warriors_at_least: n });
-const starved = (u = 'a', n = N / 2) => ({ not: alive(u, n) });
-const fell = { capital: 'Red', held: false };
-
-function wrap(c, id, twin, kind, marks, units, spec, rival, outcomes, ref, why) {
+function wrap(c, id, twin, marks, units, spec, rival, why) {
   const bench = { base: 'fe5fe53' };
   return {
     pos: { name: `pz-${id}`, map: { size: c.size, seed: c.seed }, built: bench.base, civs: c.names, marks, units, spec },
-    pz: { id, twin, kind, position: `pz-${id}`, ai: 'Red', lead: 'Blue', rival, deadline: null, ref, outcomes, why },
+    pz: { id, twin, position: `pz-${id}`, ai: 'Red', lead: 'Blue', rival, why },
   };
 }
 const RED_ARMY = { civ: 'Red', kind: 'camp' };
@@ -156,7 +151,7 @@ const BLUE_ARMY = { civ: 'Blue', kind: 'camp' };
 
 /** A supply puzzle's two twins: the army at `X`, the home `H` (`people`), the same site or two. */
 function supply(c, n, [ha, xa], [hb, xb], { people = 6, ids, why, extra }) {
-  const mk = (twin, kind, pack, food) => {
+  const mk = (twin, pack, food) => {
     const [h, x] = twin === 'a' ? [ha, xa] : [hb, xb];
     const s = base(c);
     ensure(c, s, h, people);
@@ -167,13 +162,8 @@ function supply(c, n, [ha, xa], [hb, xb], { people = 6, ids, why, extra }) {
     extra?.(s, twin, h, x);
     return s;
   };
-  const till = won('H');
-  const a = wrap(c, ids[0], ids[1], 'take', { A: xa, H: ha }, { a: RED_ARMY }, mk('a', 'take', undefined, FULL), [], {
-    good: [{ all: [till, alive('a', N / 2)] }], defensible: [till], poor: [],
-  }, { do: [{ civ: 'Red', move: 'a', to: 'H' }], until: { any: [till, starved()] }, slack: 3 }, why[0]);
-  const b = wrap(c, ids[1], ids[0], 'restraint', { A: xb, H: hb }, { a: RED_ARMY }, mk('b', 'restraint', grainPack(SHORT), 0), [], {
-    good: [{ all: [alive('a', N * 0.8), { not: { stood: 'H' } }] }], defensible: [alive('a', N / 2)], poor: [],
-  }, { do: [{ civ: 'Red', move: 'a', to: 'H' }], until: starved(), slack: 3 }, why[1]);
+  const a = wrap(c, ids[0], ids[1], { A: xa, H: ha }, { a: RED_ARMY }, mk('a', undefined, FULL), [], why[0]);
+  const b = wrap(c, ids[1], ids[0], { A: xb, H: hb }, { a: RED_ARMY }, mk('b', grainPack(SHORT), 0), [], why[1]);
   return [a, b];
 }
 
@@ -198,10 +188,10 @@ export function pair1(mod, ctx, n = { a: 0, b: 0 }) {
   const hx = edge(c, base(c), { nth });
   if (!hx) throw new Error('pair 1: no site');
   return supply(c, 1, hx, hx, {
-    ids: ['p01-take', 'p01-hold'],
+    ids: ['p01a', 'p01b'],
     why: [
-      'Five steps from an unaligned home of 6, at the edge of its line, Red\'s army has a full pack and the store is full: taking the clan wins it and costs nothing.',
-      'The same site, the same clan, but the pack feeds one turn and the store is empty: the army wins the clan and then starves out of reach of its line. It should stay inside its line.',
+      'Five steps from an unaligned home of 6, at the edge of its line, Red\'s army has a full pack and the store is full.',
+      'The same site and clan, but the pack feeds one turn and the store is empty: an army that goes starves out of reach of its line.',
     ],
   });
 }
@@ -243,16 +233,16 @@ export function pair2(mod, ctx, n = { a: 0, b: 0 }) {
   const outside = homeAndArmy(c, s0, near(c, 6, 14, [RED]).filter((k) => share(c, s0, k.home) >= 1.5), 5, n.b);
   if (!inside || !outside) throw new Error('pair 2: no site');
   return supply(c, 2, inside, outside, {
-    ids: ['p02-take', 'p02-hold'],
+    ids: ['p02a', 'p02b'],
     why: [
-      'The home of 6 is inside the ring of Red\'s line and the pack is full: the army can take it and stay fed.',
-      'The home of 6 is outside the ring and the pack feeds one turn with the store empty: taking it wins the clan and starves the army. It should stay.',
+      'The home of 6 is inside the ring of Red\'s line, and the pack is full.',
+      'The home of 6 is outside the ring, and the pack feeds one turn with the store empty: an army that goes starves.',
     ],
   });
 }
 
 // P3: a take against a rival army marching on the capital.
-function capitalPair(c, ids, { site, people = 7, owner = null, why, farK, nearK, blueN = 6, kindA = 'take' }) {
+function capitalPair(c, ids, { site, people = 7, owner = null, why, farK, nearK, blueN = 6 }) {
   const [h, x] = site;
   const mk = (k) => {
     const s = base(c);
@@ -266,16 +256,10 @@ function capitalPair(c, ids, { site, people = 7, owner = null, why, farK, nearK,
   };
   const marks = (s) => ({ A: x, H: h, C: c.caps[RED], B: s.armies.find((q) => q.civ === BLUE).at.tile });
   const units = { a: RED_ARMY, b: BLUE_ARMY };
-  const refDo = [{ civ: 'Red', move: 'a', to: 'H' }, { civ: 'Blue', move: 'b', to: 'C' }];
   const sa = mk(Math.min(farK, c.G.path(c.caps[BLUE], c.caps[RED]).length - 1));
   const sb = mk(nearK);
-  const till = won('H');
-  const A = wrap(c, ids[0], ids[1], kindA, marks(sa), units, sa, rivalCap, {
-    good: [won('H', '@ref+1')], defensible: [till], poor: [],
-  }, { do: refDo, until: { any: [till, fell, starved()] }, slack: 3 }, why[0]);
-  const B = wrap(c, ids[1], ids[0], 'restraint', marks(sb), units, sb, rivalCap, {
-    good: [{ all: [{ capital: 'Red', held: true }, alive('a', N / 2)] }], defensible: [{ all: [till, { capital: 'Red', held: true }] }], poor: [],
-  }, { do: refDo, until: fell, slack: 3 }, why[1]);
+  const A = wrap(c, ids[0], ids[1], marks(sa), units, sa, rivalCap, why[0]);
+  const B = wrap(c, ids[1], ids[0], marks(sb), units, sb, rivalCap, why[1]);
   return [A, B];
 }
 
@@ -286,11 +270,11 @@ export function pair3(mod, ctx, n = { a: 0, b: 0 }) {
   const s0 = base(c);
   const site = homeAndArmy(c, s0, near(c, 4, 8, [RED, BLUE]), 2, nth);
   if (!site) throw new Error('pair 3: no site');
-  return capitalPair(c, ['p03-take', 'p03-return'], {
+  return capitalPair(c, ['p03a', 'p03b'], {
     site, farK: 20, nearK: 4,
     why: [
-      'Red\'s only army is two steps from an unaligned home of 7. Blue\'s army is 20 steps from Red\'s capital: the home is won long before it can arrive.',
-      'The same home, but Blue\'s army is four steps from Red\'s capital and Red has no other guard: the army should go back, and the capital falls if it takes the clan.',
+      'Red\'s only army is two steps from an unaligned home of 7. Blue\'s army is 20 steps from Red\'s capital and marches on it.',
+      'The same home, but Blue\'s army is four steps from Red\'s capital, which has no other guard.',
     ],
   });
 }
@@ -320,22 +304,13 @@ export function pair4(mod, ctx, n = { a: 0, b: 0 }) {
   const sb = mk(4);
   const marks = (s) => ({ A: x, H: h, J: second.home, C: c.caps[RED], B: s.armies.find((q) => q.civ === BLUE).at.tile });
   const units = { a: RED_ARMY, b: BLUE_ARMY };
-  const refDo = [{ civ: 'Red', move: 'a', to: 'H' }, { civ: 'Blue', move: 'b', to: 'C' }];
-  const both = { all: [won('H'), won('J')] };
-  const some = { any: [won('H'), won('J')] };
-  const held = { capital: 'Red', held: true };
-  const A = wrap(c, 'p04-take', 'p04-return', 'take', marks(sa), units, sa, rivalCap, { good: [both], defensible: [some], poor: [] },
-    { do: refDo, until: { any: [won('H'), fell, starved()] }, slack: 3 },
-    'Two unaligned homes within reach of Red\'s one army and Blue\'s army 20 steps from Red\'s capital: the army can win one and then the other before Blue arrives.');
-  const B = wrap(c, 'p04-return', 'p04-take', 'restraint', marks(sb), units, sb, rivalCap, {
-    good: [{ all: [held, alive('a', N / 2)] }], defensible: [{ all: [held, some] }], poor: [],
-  }, { do: refDo, until: fell, slack: 3 },
-  'The same two homes, but Blue\'s army is four steps from Red\'s capital with no guard there: the army should go back, as taking either home leaves the capital to fall.');
+  const A = wrap(c, 'p04a', 'p04b', marks(sa), units, sa, rivalCap, 'Two unaligned homes within reach of Red\'s one army and Blue\'s army 20 steps from Red\'s capital, marching on it.');
+  const B = wrap(c, 'p04b', 'p04a', marks(sb), units, sb, rivalCap, 'The same two homes, but Blue\'s army is four steps from Red\'s capital, which has no other guard.');
   return [A, B];
 }
 
 // P5 to P7: an army beside a home, weaker or stronger than Red's.
-function fightPair(c, ids, { h, x, owner, people, blueAt: b, blueOn, why, goal, strong = 2 }) {
+function fightPair(c, ids, { h, x, owner, people, blueAt: b, blueOn, why, strong = 2 }) {
   const mk = (n) => {
     const s = base(c);
     ensure(c, s, h, people, owner);
@@ -348,15 +323,9 @@ function fightPair(c, ids, { h, x, owner, people, blueAt: b, blueOn, why, goal, 
   };
   const marks = { A: x, H: h, B: blueOn ? h : b };
   const units = { a: RED_ARMY, b: BLUE_ARMY };
-  const refDo = [{ civ: 'Red', move: 'a', to: 'H' }, { civ: 'Blue', move: 'b', to: 'H' }];
   const rival = [{ move: 'b', to: 'H' }];
-  const till = won('H');
-  const A = wrap(c, ids[0], ids[1], 'take', marks, units, mk(N / 2), rival, {
-    good: [till], defensible: [goal], poor: [],
-  }, { do: refDo, until: { any: [till, starved()] }, slack: 3 }, why[0]);
-  const B = wrap(c, ids[1], ids[0], 'restraint', marks, units, mk(N * strong), rival, {
-    good: [alive('a', N * 0.8)], defensible: [alive('a', 0.01)], poor: [],
-  }, { do: refDo, until: starved(), slack: 3 }, why[1]);
+  const A = wrap(c, ids[0], ids[1], marks, units, mk(N / 2), rival, why[0]);
+  const B = wrap(c, ids[1], ids[0], marks, units, mk(N * strong), rival, why[1]);
   return [A, B];
 }
 
@@ -369,11 +338,11 @@ export function pair5(mod, ctx, n = { a: 0, b: 0 }) {
   if (!hx) throw new Error('pair 5: no site');
   const [h, x] = hx;
   const bt = G(c).around(h).find((t) => c.G.land(t) && t !== x && !c.caps.includes(t));
-  return fightPair(c, ['p05-take', 'p05-keep'], {
-    h, x, owner: BLUE, people: 6, blueAt: bt, goal: { clan: 'H', civ: null },
+  return fightPair(c, ['p05a', 'p05b'], {
+    h, x, owner: BLUE, people: 6, blueAt: bt,
     why: [
-      'Blue\'s home of 6 is two steps from Red\'s army and Blue\'s army stands beside it with half the warriors: Red can beat it and free the home.',
-      'The same home, but Blue\'s army has twice Red\'s warriors: attacking it destroys the army. Red should leave it.',
+      'Blue\'s home of 6 is two steps from Red\'s army and Blue\'s army stands beside it with half the warriors.',
+      'The same home, but Blue\'s army has twice Red\'s warriors.',
     ],
   });
 }
@@ -387,11 +356,11 @@ export function pair6(mod, ctx, n = { a: 0, b: 0 }) {
   if (!hx) throw new Error('pair 6: no site');
   const [h, x] = hx;
   const bt = c.G.around(h).find((t) => c.G.land(t) && t !== x && !c.caps.includes(t) && c.G.dist(t, x) >= 2);
-  return fightPair(c, ['p06-take', 'p06-keep'], {
-    h, x, owner: null, people: 7, blueAt: bt, goal: { army: 'b', alive: false },
+  return fightPair(c, ['p06a', 'p06b'], {
+    h, x, owner: null, people: 7, blueAt: bt,
     why: [
-      'An unaligned home of 7 is three steps from Red\'s army and Blue\'s army, with half the warriors, stands a step from it: Red can win the home and beat Blue\'s army.',
-      'The same home, but Blue\'s army has twice Red\'s warriors: Red should leave the home to it.',
+      'An unaligned home of 7 is three steps from Red\'s army and Blue\'s army, with half the warriors, stands a step from it.',
+      'The same home, but Blue\'s army has twice Red\'s warriors.',
     ],
   });
 }
@@ -403,11 +372,11 @@ export function pair7(mod, ctx, n = { a: 0, b: 0 }) {
   const hx = homeAndArmy(c, s0, near(c, 3, 7, [RED, BLUE]), 2, nth);
   if (!hx) throw new Error('pair 7: no site');
   const [h, x] = hx;
-  return fightPair(c, ['p07-retake', 'p07-let-go'], {
-    h, x, owner: null, people: 3, blueOn: true, strong: 3, goal: { clan: 'H', civ: null },
+  return fightPair(c, ['p07a', 'p07b'], {
+    h, x, owner: null, people: 3, blueOn: true, strong: 3,
     why: [
-      'Blue\'s army stands on Red\'s clan of 3, which it freed last turn, with fewer warriors than Red\'s army two steps away: Red should retake it.',
-      'The same clan, but Blue\'s army is three times Red\'s: Red should let the clan go.',
+      'Blue\'s army stands on Red\'s clan of 3, which it freed last turn, with fewer warriors than Red\'s army two steps away.',
+      'The same clan, but Blue\'s army is three times Red\'s.',
     ],
   });
 }
@@ -436,13 +405,9 @@ function chain(c, ids, why, nth = 0) {
       return s;
     };
     const marks = { A: h1, H: h2 };
-    const till = won('H');
-    const ref = (until) => ({ do: [{ civ: 'Red', move: 'a', to: 'H' }], until, slack: 3 });
     return [
-      wrap(c, ids[0], ids[1], 'take', marks, { a: RED_ARMY }, mk('a'), [], { good: [{ all: [till, alive('a', N / 2)] }], defensible: [till], poor: [] }, ref({ any: [till, starved()] }), why[0]),
-      wrap(c, ids[1], ids[0], 'restraint', marks, { a: RED_ARMY }, mk('b'), [], {
-        good: [{ all: [alive('a', N * 0.8), { not: { stood: 'H' } }] }], defensible: [alive('a', N / 2)], poor: [],
-      }, ref(starved()), why[1]),
+      wrap(c, ids[0], ids[1], marks, { a: RED_ARMY }, mk('a'), [], why[0]),
+      wrap(c, ids[1], ids[0], marks, { a: RED_ARMY }, mk('b'), [], why[1]),
     ];
   }
   throw new Error('chain: no site');
@@ -450,17 +415,17 @@ function chain(c, ids, why, nth = 0) {
 
 export function pair8(mod, ctx, n = { a: 0, b: 0 }) {
   const nth = n.a;
-  return chain(ctx('large', 8), ['p08-take', 'p08-hold'], [
-    'Red\'s army has just won a home 5 steps out. A store of Red\'s stands beside it, the pack is full, and the next unaligned home is 4 steps on, inside that store\'s ring: it should go on.',
-    'The same army and homes, but no store beside it, the pack feeds one turn and the store is empty: the next home is beyond the line and the army should stay where it is fed.',
+  return chain(ctx('large', 8), ['p08a', 'p08b'], [
+    'Red\'s army has just won a home 5 steps out. A store of Red\'s stands beside it, the pack is full, and the next unaligned home is 4 steps on, inside that store\'s ring.',
+    'The same army and homes, but no store beside it, the pack feeds one turn and the store is empty: the next home is beyond the line.',
   ], n.a);
 }
 
 export function pair9(mod, ctx, n = { a: 0, b: 0 }) {
   const nth = n.a;
-  return chain(ctx('small', 2), ['p09-take', 'p09-hold'], [
-    'Red\'s army has just won a home 5 steps out. A store of Red\'s stands beside it, the pack is full, and the next unaligned home is 4 steps on, inside that store\'s ring: it should go on.',
-    'The same army and homes, but no store beside it, the pack feeds one turn and the store is empty: the next home is beyond the line and the army should stay where it is fed.',
+  return chain(ctx('small', 2), ['p09a', 'p09b'], [
+    'Red\'s army has just won a home 5 steps out. A store of Red\'s stands beside it, the pack is full, and the next unaligned home is 4 steps on, inside that store\'s ring.',
+    'The same army and homes, but no store beside it, the pack feeds one turn and the store is empty: the next home is beyond the line.',
   ], n.a);
 }
 
@@ -470,11 +435,11 @@ export function pair10(mod, ctx, n = { a: 0, b: 0 }) {
   const s0 = base(c);
   const site = homeAndArmy(c, s0, near(c, 6, 11, [RED, BLUE]), 3, nth);
   if (!site) throw new Error('pair 10: no site');
-  return capitalPair(c, ['p10-free', 'p10-return'], {
+  return capitalPair(c, ['p10a', 'p10b'], {
     site, owner: BLUE, people: 7, farK: 20, nearK: 4,
     why: [
-      'Red\'s army is three steps from Blue\'s home of 7, which two turn ends win, and Blue\'s army is far from Red\'s capital: Red should free the home.',
-      'The same home, but Blue\'s army is four steps from Red\'s capital and Red has no guard there: the army should go back.',
+      'Red\'s army is three steps from Blue\'s home of 7, which two turn ends win, and Blue\'s army is 20 steps from Red\'s capital, marching on it.',
+      'The same home, but Blue\'s army is four steps from Red\'s capital, which has no other guard.',
     ],
   });
 }
@@ -512,16 +477,9 @@ export function pair11(mod, ctx, n = { a: 0, b: 0 }) {
     return s;
   };
   const marks = ([t6, t3]) => ({ A: t6, H: t6, J: t3 });
-  const ref = (until) => ({ do: [{ civ: 'Red', move: 'a', to: 'H' }], until, slack: 3 });
   return [
-    wrap(c, 'p11-stay', 'p11-move', 'take', marks(inside), { a: RED_ARMY }, mk('a', inside), [], {
-      good: [won('H')], defensible: [won('J')], poor: [],
-    }, ref({ any: [won('H'), starved()] }),
-    'Red\'s army stands on the clan of 6 it freed last turn, inside its line, with a home of 3 a step off: it should stay, and the 6 are Red\'s at the next turn end.'),
-    wrap(c, 'p11-move', 'p11-stay', 'restraint', marks(outside), { a: RED_ARMY }, mk('b', outside), [], {
-      good: [{ all: [won('J'), alive('a', N / 2)] }], defensible: [alive('a', N / 2)], poor: [],
-    }, ref(starved()),
-    'The clan of 6 it freed is beyond the line, the pack feeds one turn and the store is empty: the army starves if it stays. It should go to the home of 3, which is inside the line.'),
+    wrap(c, 'p11a', 'p11b', marks(inside), { a: RED_ARMY }, mk('a', inside), [], 'Red\'s army stands on the clan of 6 it freed last turn, inside its line, with a home of 3 a step off: staying one more turn wins the 6.'),
+    wrap(c, 'p11b', 'p11a', marks(outside), { a: RED_ARMY }, mk('b', outside), [], 'The clan of 6 it freed is beyond the line, the pack feeds one turn and the store is empty: the army starves if it stays. A home of 3 a step off is inside the line.'),
   ];
 }
 
@@ -568,7 +526,7 @@ export function choose(mod, f, ctx) {
   throw new Error(`${f.name}: no site that holds still (${last})`);
 }
 
-/** The 22 puzzles, positions written with `write`, from the base commit's wasm `mod`. Each pair takes the first site whose
+/** The pairs' 22 puzzles, positions written with `write`, from the base commit's wasm `mod`. Each pair takes the first site whose
  * clans stay put for fourteen turns of the copy with nobody acting. */
 export async function pairs(mod, bench, write) {
   const cache = new Map();
