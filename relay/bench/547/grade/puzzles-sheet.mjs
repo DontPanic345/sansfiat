@@ -1,37 +1,37 @@
-// Writes puzzles.md, the owner's sheet: `node puzzles-sheet.mjs RESULTS_DIR` where RESULTS_DIR holds base/ merge/ fix/ rushfix/
-// nothingfix/ rushbase/ each with the puzzles.json `grade.mjs puzzles --out` wrote. A section a puzzle: its picture, the choice,
-// the three outcomes in words, and what the controls did.
+// Writes puzzles.md, the owner's sheet: `node puzzles-sheet.mjs RESULTS_DIR` where RESULTS_DIR holds base/ merge/ fix/ rush/,
+// each with the puzzles.json `grade.mjs puzzles --out` wrote.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { words } from '../../../grade/puzzles.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dir = process.argv[2];
-const { puzzles, signed } = JSON.parse(readFileSync(join(here, 'puzzles.json'), 'utf8'));
-const CONTROLS = [['base', 'the base'], ['merge', '#547\'s merge'], ['fix', 'the planner fix'], ['rushfix', 'rush on the fix'], ['nothingfix', 'do-nothing on the fix'], ['rushbase', 'rush on the base']];
-const R = Object.fromEntries(CONTROLS.map(([b]) => [b, Object.fromEntries(JSON.parse(readFileSync(join(dir, b, 'puzzles.json'), 'utf8')).results.map((r) => [r.id, r]))]));
-const list = (fs) => (fs.length ? fs.map(words).join('; or ') : '(none)');
-const UNSEPARATED = (JSON.parse(readFileSync(join(here, 'puzzles-notes.json'), 'utf8')).unseparated);
+const { puzzles, signed, turn } = JSON.parse(readFileSync(join(here, 'puzzles.json'), 'utf8'));
+const BUILDS = [['base', 'base'], ['merge', "#547's merge"], ['fix', 'planner fix'], ['rush', 'rush on the fix']];
+const R = Object.fromEntries(BUILDS.map(([b]) => [b, JSON.parse(readFileSync(join(dir, b, 'puzzles.json'), 'utf8'))]));
+const of = (b, id) => R[b].results.find((r) => r.id === id);
+const pc = (x) => `${(100 * x).toFixed(2)}%`;
+const row = (cells) => `| ${cells.join(' | ')} |\n`;
 let o = `# #547's decision puzzles: the owner's sheet
 
-Sign off by setting \`signed\` in \`puzzles.json\` to the date; strike or reword any answer. (Now: signed ${signed ?? 'null'}.)
+Sign off by setting \`signed\` in \`puzzles.json\` to the date, or strike a position. (Now: signed ${signed ?? 'null'}.)
 
-Twenty-five positions, each with one choice. A script plays the build's AI from the position to its deadline and scores what happened: good 1, defensible ½, poor 0. The first eight are the trials of \`stages.py\`, the floor: any AI that takes clans and answers a march passes them, a rusher too, so they gate the AI line and stay out of the mean. The other seventeen are on the retro maps, mostly mirrored pairs in which one twin rewards taking the clan and the other restraint; the five puzzles every control scored alike are struck, so five keep no twin. Pictures are the page at the start, the AI's army selected. The controls at the foot of each: the base fe5fe53, #547's merge, the planner fix, rush and do-nothing on the fix, rush on the base.
+Twenty-eight positions, each with one army of Red's and a choice of where to send it. Every option is played by script to turn ${turn}, and its worth is Red's Standing there: 0 if Red's capital has fallen. The build's AI then picks the army's route, that route is played in the same world, and it scores 0 for the worst option's Standing, 1 for the best's, and in between by how near it comes. Nobody writes an answer: the best option is the one that measures best, on the planner fix here.
 
+The first eight are the trials of \`stages.py\`, the floor: any AI that takes clans passes them, so they gate the AI line and stay out of the mean.
+
+${row(['', ...BUILDS.map(([, n]) => n)])}${row(['---', ...BUILDS.map(() => '---')])}${row(['Mean of the other twenty', ...BUILDS.map(([b]) => R[b].summary.mean.toFixed(3))])}${row(['The floor', ...BUILDS.map(([b]) => R[b].summary.floor.mean.toFixed(3))])}
 `;
 for (const p of puzzles) {
+  const { options, best } = of('fix', p.id);
   o += `## ${p.id}${p.kind === 'restraint' ? ' (restraint)' : ''}
 
 ![${p.id}](puzzles/${p.id}.png)
 
-${p.why} Twin: ${p.twin}. Deadline: turn ${p.deadline}.
+${p.why}${p.twin ? ` Twin: ${p.twin}.` : ''}
 
-- **Good:** ${list(p.outcomes.good)}
-- **Defensible:** ${list(p.outcomes.defensible)}
-- **Poor:** anything else
-
-Controls: ${CONTROLS.map(([b, n]) => `${n} ${R[b][p.id].outcome}`).join(', ')}.${UNSEPARATED.includes(p.id) ? ' **The fix, rush and do-nothing score this the same: a puzzle that tells them apart is wanted.**' : ''}
+${row(Object.keys(options).map((k) => (k === best ? `**${k}**` : k)))}${row(Object.keys(options).map(() => '---'))}${row(Object.values(options).map(pc))}
+AI scores: ${BUILDS.map(([b, n]) => `${n} ${of(b, p.id).score.toFixed(2)}`).join(', ')}.
 
 `;
 }

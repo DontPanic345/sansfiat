@@ -17,12 +17,12 @@ git worktree add -q --detach "$work/head" "$sha"
 ln -s "$ROOT/target" "$work/head/engine/target"
 job() { local n=$1; shift; local s=$(date +%s); "$@"; local rc=$?; printf '%s\t%s\t%s\t%s\n' "$n" "$s" "$(date +%s)" "$rc" >> "$times"; return 0; }
 g() { node "$repo/relay/grade/grade.mjs" "$@"; }
-build() { g prepare --head "$work/head" --patch "${PATCH:+$repo/$PATCH}" --decoy "$DECOY" && (cd "$work/head/engine" && ./build-web.sh && cargo build --release -p sansfiat); }
+build() { g prepare --head "$work/head" --patch "${PATCH:+$repo/$PATCH}" --decoy "$DECOY" && (cd "$work/head/engine" && ./build-web.sh && cp core/src/stage.rs "$work/stage.rs" && g small-sweep --head "$work/head" && cargo build --release -p sansfiat; rc=$?; cp "$work/stage.rs" core/src/stage.rs; exit $rc); }
 job build build
 job rules g rules --bench "$benchdir" --engine "$work/head/engine" --out "$parts/part-rules"
 job page g page --bench "$benchdir" --engine "$work/head/engine" --out "$parts/part-page"
 job puzzles g puzzles --bench "$benchdir" --engine "$work/head/engine" --out "$parts/part-puzzles"
-# NO_SWEEP=1 (the default for random and rush on a patched head) plays only the text view (P7t, P8t): `sweep --judge` takes 19 minutes on the planner fix's planner, and a decoy's P12 is not read.
+# NO_SWEEP=1 (the default for random and rush on a patched head, whose P12 is not read) plays only the text view (P7t, P8t).
 [ -n "$PATCH" ] && { [ "$DECOY" = random ] || [ "$DECOY" = rush ]; } && NO_SWEEP=1
 job cli g cli --bench "$benchdir" --engine "$work/head/engine" --out "$parts/part-cli" ${NO_SWEEP:+--only P7t,P8t}
 rm -f "$parts/part-cli/sweep.json"

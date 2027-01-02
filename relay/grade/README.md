@@ -157,28 +157,23 @@ check of the line is, partly when some are, not met when none.
 
 ## Decision puzzles: `puzzles.json`
 
-Set positions, each with one choice that shows judgement. `{signed: null, puzzles: [...]}`; the owner writes the date
-in `signed`. Until then `grade.mjs puzzles` prints "puzzles not signed off". A puzzle:
+Set positions, each with one army and a choice of where to send it, scored by Standing.
+`{signed: null, turn: TURNS, puzzles: [...]}`; the owner writes the date in `signed`. Until then `grade.mjs puzzles` prints
+"puzzles not signed off". A puzzle:
 
 ```
-{id, twin, kind: "take" | "defend" | "restraint", floor?, position, ai: CIV, lead: CIV, rival: [{move: UNIT, to: MARK}],
- deadline: TURNS, outcomes: {good: [FACT], defensible: [FACT], poor: []}, why, ref: {do, until, slack}}
+{id, twin, kind: "take" | "defend" | "restraint", floor?, position, ai: CIV, lead: CIV, rival: [{move: UNIT, to: MARK}], why}
 ```
 
-- `position` is a position of the benchmark (`positions/<name>.json`, the format above). The runner stages it with the AI on
-  (`Sim.stage`) with `lead` as the led civ, so the build's planner plays `ai` and every civ not led; `lead` is the scripted rival.
-- `rival` steps are given to the lead civ's orders every turn before it ends (a move of a named unit to a mark; an army that is gone is
-  skipped). Turns end to `deadline`, and the outcomes are read there.
-- `outcomes` are checked at the deadline, good first, then defensible; neither is poor (`poor` is documentation). A list is any of its facts.
-- A fact: `{clan: MARK, civ: CIV|null, by?: TURN, first?: true}` (the clan on the mark's home is the civ's at the deadline, or was
-  when it left its home; `by`: it had the civ by that turn; `first`: won no later than any other clan the civ won),
-  `{army: UNIT, alive?: bool, warriors_at_least?: N}` (UNIT names an army of the position's `units`), `{capital: CIV, held: true}`,
-  `{stood: MARK}` (an army of `ai` ended a turn on it), combined with `all`, `any` and `not`. A clan is whatever lives on the mark's home tile, by its people.
-- `ref` is how the deadline was set: the scripted take (`do` steps `{civ, move, to}` given to any civ through a stage test's orders,
-  AI off) until the fact in `until` holds, plus `slack` turns. `puzzles-make.mjs BASE FIX` writes the positions, runs `ref` on a build
-  with the planner fix and writes `deadline` and `refTurn`.
-- The score: good 1, defensible 0.5, poor 0, per puzzle, as the mean and the mean by kind. A position that doesn't stage or play scores
-  poor with `error`. Nothing is random: the same head scores the same.
+- `position` is a position of the benchmark (`positions/<name>.json`, the format above); the choice is its army `a`'s.
+- The options are played by script with the AI off, `rival`'s steps given each turn: hold, go home to the capital, and for each
+  other mark go there and stay, or go there and step back. Each ends at `turn` with the Standing of `ai`, 0 once its capital falls.
+- The build's own AI plays the same position with every civ but `lead` on the AI. Where it sends the army each turn is then played
+  in the same quiet world as the options, so its Standing differs from theirs by the army's route alone.
+- The score is where that Standing lies between the worst option (0) and the best (1), per puzzle, as the mean and the mean by kind. A
+  position that doesn't stage or play scores 0 with `error`. Nothing is random: the same head scores the same.
+- `puzzles-make.mjs BASE FIX` writes the positions and `puzzles.json`. `kind` is `restraint` where the best option on a build
+  with the planner fix is to hold or go home.
 - `puzzles-sheet.mjs RESULTS` writes the owner's sheet `puzzles.md` (with `shots.mjs`' pictures); a spec places one camp per civ, so a
   position has at most one army for the AI's civ.
 
@@ -210,9 +205,9 @@ seats still play the true base planner.
 marked `floor`; `verdicts.floor` is the share the `floor` puzzles want. A floor puzzle is one any clan-taking AI passes, a
 rusher too (#547's eight staged trials), so it gates the line and stays out of the mean. The AI line is met when the AI
 floor check (E10) is met, the puzzle mean is at least the bar with the floor at least its share, and the matches' interval
-lies above 0.5; partly when E10 is met and one of the other two holds. The retro puzzles are mirrored, so a habit scores
-about half: the bar is 0.6, clearly above a habit. On #547's puzzles the planner fix scores 0.559, the merge and rush 0.529,
-the base 0.412: none meets it. The puzzles are the owner's to strike or replace, so the bar moves with them.
+lies above 0.5; partly when E10 is met and one of the other two holds. The bar is 0.8. On #547's puzzles the
+best fixed habit, always taking the clan and staying, scores 0.630; rush scores 0.755, the planner fix 0.839, the merge 0.830 and the base
+0.396. The puzzles are the owner's to strike or replace, so the bar moves with them.
 
 The matches' other civs play the base planner with a defence on top (`matches.opponents`, `defend` by default, or `plain`):
 each turn a civ's nearest army goes back to a clan it lost and to its own clans with another civ's army near
