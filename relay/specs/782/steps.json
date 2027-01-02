@@ -1,0 +1,18 @@
+[
+  {
+    "id": "build-1",
+    "title": "Fix the herd, the market's prices and empty walks, and pin all seven findings",
+    "part": "ford",
+    "model": "sonnet",
+    "effort": "medium",
+    "points": 6,
+    "why": "Open 0, New 1, Miss 3, Reach 2. The three code fixes are a sketch already run on 16 maps; the build finishes it, writes about nine tests and takes the readings. Miss 3 with Open 0 stays a ford: the real-map counts and the page cases are already named with the numbers to expect. Sonnet should manage it in one session; the risk is the tests, which must fail with their fix undone. About 14 files and 500 lines: 5 engine files and data/goods.rs (about 130), tests in 5 files (about 250), save and led-game pins, any page script whose staged numbers move, readings.md. No engine/AGENTS.md change."
+  },
+  {
+    "id": "review",
+    "title": "Review the piece",
+    "model": "opus",
+    "effort": "medium",
+    "why": "The clearing is what every market runs, and four of the seven tests can't fail on main, so the review judges whether each test bites and whether the undone part of a trade is fair to its buyers."
+  }
+]
