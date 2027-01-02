@@ -4,16 +4,14 @@
 - Base: `fe5fe53`
 - Patch: `relay/bench/547/planner-fix.diff`
 - Decoy: none
-- Run: https://github.com/DontPanic345/sansfiat/actions/runs/53216502140
-- Minutes: 13.09 from the first job's start to the last job's end, 14.21 on the critical path, the build then the longest scripted job (plan 0.17, build 2.38, matches 11.83, review 0, rules 0.23, cli 10.25, page 0.88, puzzles 0.87, look 0, results 0.16)
-
-**Not graded: cli (the part's job gave nothing).**
+- Run: https://github.com/DontPanic345/sansfiat/actions/runs/53225458467
+- Minutes: 11.9 from the first job's start to the last job's end, 12.72 on the critical path, the build then the longest scripted job (plan 0.42, matches 10.95, build 1.77, review -0.02, page 0.75, puzzles 1.28, rules 0.28, cli 2.42, look 0, results 0.25)
 
 ## The owner lines
 
 | Line | Verdict | Checks |
 |---|---|---|
-| Goal | not met | the weakest of the other lines: D6 |
+| Goal | partly | the weakest of the other lines: AC4, D3, D6, D7 |
 | AC1 | met | E1, E2, P1 |
 | AC2 | met | E3, E4, P2 |
 | AC3 | met | E5, E5r, P3 |
@@ -26,46 +24,53 @@
 | D3 | partly | E6, P4 (not met) |
 | D4 | met | E9 |
 | D5 | met | E8, E8r, E8u, P6 |
-| D6 | not met | E10, puzzles 0.559 against the bar 0.6, the floor 1.000 against 0.75 (below), matches interval low 0.4643 against 0.5 (not above) |
+| D6 | partly | E10, puzzles 0.839 against the bar 0.8, the floor 1.000 against 0.75, matches interval low 0.4643 against 0.5 (not above) |
 | D7 | partly | E12, P7, P8 (not met), P9 |
-| D8 | no check |  |
+| D8 | met | P12 |
 
 ### Checks not met
 
 - **P4** (AC4, D3): looked for the clan L (id 89)'s panel names no civ (unaligned) in its Civ row; the clan C (id 54)'s panel names no civ (unaligned) in its Civ row. Found: not: its Civ row: "Blue" names Blue; ok: its Civ row: "None (unaligned)" names no civ, unaligned
 - **P8** (D7): looked for the clan R (id 44)'s panel has "turn" (or "one more turn", "next turn", "another turn", "turn more", "makes it yours") beside Red. Found: not: the panel reads: Clan 44×Walks to festival 5Civ None (unaligned)People 7.16Fed 146%Territory 1 tilesLives by gatheringFields 1 tile · 1.0 days · 1.1 grainStore 1.5 foodRoute 8 d
 
+Not reached, so not counted: P7t (not reached: the army is gone: nothing has id 459 at turn 291); P8t (not reached: the army is gone: nothing has id 459 at turn 291)
+
 ## The puzzles
 
-Score 0.559 over 17 puzzles (take 0.692 of 13, defend 1.000 of 4, restraint 0.563 of 8). **Puzzles not signed off.**
+Score 0.839 over 20 puzzles (take 0.869 of 19, defend 1.000 of 4, restraint 0.854 of 5). **Puzzles not signed off.**
 
-| Puzzle | Kind | Outcome | Score |
-|---|---|---|---|
-| take-neutral-0 | take | good | 1 |
-| take-neutral-1 | take | good | 1 |
-| take-rival-0 | take | good | 1 |
-| take-rival-1 | take | good | 1 |
-| defend-near-0 | defend | good | 1 |
-| defend-near-1 | defend | good | 1 |
-| defend-far-0 | defend | good | 1 |
-| defend-far-1 | defend | good | 1 |
-| p01-take | take | good | 1 |
-| p01-hold | restraint | poor | 0 |
-| p02-take | take | poor | 0 |
-| p02-hold | restraint | defensible | 0.5 |
-| p03-take | take | poor | 0 |
-| p04-take | take | poor | 0 |
-| p05-take | take | good | 1 |
-| p05-keep | restraint | defensible | 0.5 |
-| p06-keep | restraint | good | 1 |
-| p07-retake | take | good | 1 |
-| p07-let-go | restraint | good | 1 |
-| p08-take | take | good | 1 |
-| p08-hold | restraint | defensible | 0.5 |
-| p09-take | take | good | 1 |
-| p09-hold | restraint | defensible | 0.5 |
-| p10-free | take | poor | 0 |
-| p11-move | restraint | defensible | 0.5 |
+Each score is where the AI's Standing lies between the worst option (0) and the best (1).
+
+| Puzzle | Kind | Standing | The options | Score |
+|---|---|---|---|---|
+| take-neutral-0 (floor) | take | 1.000 | hold 0.013, go home 0.013, B and stay 0.014, B and back 0.014, G and stay 0.630, G and back 0.630, S and stay 0.110, S and back 0.375 | 1 |
+| take-neutral-1 (floor) | take | 1.000 | hold 0.013, go home 0.013, B and stay 0.014, B and back 0.014, G and stay 0.630, G and back 0.630, S and stay 0.110, S and back 0.375 | 1 |
+| take-rival-0 (floor) | take | 1.000 | hold 0.015, go home 0.015, B and stay 0.014, B and back 0.014, G and stay 0.863, G and back 0.018, S and stay 0.127, S and back 0.015 | 1 |
+| take-rival-1 (floor) | take | 1.000 | hold 0.015, go home 0.015, B and stay 0.014, B and back 0.014, G and stay 0.863, G and back 0.018, S and stay 0.127, S and back 0.015 | 1 |
+| defend-near-0 (floor) | defend | 1.000 | hold 0.595, go home 0.496, B and stay 0.545, B and back 0.545, T and stay 0.754, T and back 0.406, O and stay 0.496, O and back 0.595, N and stay 0.914, N and back 0.397, b and stay 0.496, b and back 0.406 | 1 |
+| defend-near-1 (floor) | defend | 1.000 | hold 0.595, go home 0.496, B and stay 0.545, B and back 0.545, T and stay 0.754, T and back 0.406, O and stay 0.496, O and back 0.595, N and stay 0.914, N and back 0.397, b and stay 0.496, b and back 0.406 | 1 |
+| defend-far-0 (floor) | defend | 1.000 | hold 0.606, go home 0.606, B and stay 0.545, B and back 0.545, T and stay 0.754, T and back 0.601, O and stay 0.606, O and back 0.606, N and stay 0.930, N and back 0.544, b and stay 0.606, b and back 0.601 | 1 |
+| defend-far-1 (floor) | defend | 1.000 | hold 0.606, go home 0.606, B and stay 0.545, B and back 0.545, T and stay 0.754, T and back 0.601, O and stay 0.606, O and back 0.606, N and stay 0.930, N and back 0.544, b and stay 0.606, b and back 0.601 | 1 |
+| p01a | take | 0.107 | hold 0.067, go home 0.055, H and stay 0.105, H and back 0.099 | 1 |
+| p01b | take | 0.079 | hold 0.081, go home 0.081, H and stay 0.123, H and back 0.126 | 0 |
+| p02a | take | 0.049 | hold 0.046, go home 0.042, H and stay 0.072, H and back 0.075 | 0.2172 |
+| p02b | take | 0.065 | hold 0.057, go home 0.037, H and stay 0.061, H and back 0.054 | 1 |
+| p03a | restraint | 0.018 | hold 0.000, go home 0.018, H and stay 0.000, H and back 0.000, B and stay 0.000 | 1 |
+| p04a | restraint | 0.032 | hold 0.000, go home 0.035, H and stay 0.000, H and back 0.000, J and stay 0.000, J and back 0.000, B and stay 0.000 | 0.9072 |
+| p05a | take | 0.133 | hold 0.089, go home 0.045, H and stay 0.129, H and back 0.085, B and stay 0.102, B and back 0.094 | 1 |
+| p05b | take | 0.099 | hold 0.084, go home 0.046, H and stay 0.084, B and stay 0.094, B and back 0.083 | 1 |
+| p06a | take | 0.019 | hold 0.011, go home 0.009, H and stay 0.015, H and back 0.012, B and stay 0.012, B and back 0.013 | 1 |
+| p06b | take | 0.017 | hold 0.012, go home 0.011, H and stay 0.012, B and stay 0.014, B and back 0.010 | 1 |
+| p07a | take | 0.175 | hold 0.102, go home 0.104, H and stay 0.123, H and back 0.112, B and stay 0.123, B and back 0.112 | 1 |
+| p07b | restraint | 0.145 | hold 0.122, go home 0.185, H and stay 0.146, B and stay 0.146 | 0.3644 |
+| p08a | take | 0.033 | hold 0.020, go home 0.023, H and stay 0.028, H and back 0.029 | 1 |
+| p08b | take | 0.031 | hold 0.029, go home 0.021, H and stay 0.033, H and back 0.032 | 0.8971 |
+| p09a | take | 0.164 | hold 0.082, go home 0.111, H and stay 0.114, H and back 0.109 | 1 |
+| p09b | take | 0.118 | hold 0.095, go home 0.079, H and stay 0.177, H and back 0.115 | 0.3934 |
+| p10a | restraint | 0.050 | hold 0.000, go home 0.044, H and stay 0.000, H and back 0.000, B and stay 0.000 | 1 |
+| p10b | restraint | 0.038 | hold 0.000, go home 0.037, H and stay 0.000, H and back 0.000, B and stay 0.000 | 1 |
+| p11a | take | 0.115 | hold 0.063, go home 0.070, J and stay 0.044, J and back 0.078 | 1 |
+| p11b | take | 0.102 | hold 0.069, go home 0.035, J and stay 0.045, J and back 0.082 | 1 |
 
 ## The matches
 
