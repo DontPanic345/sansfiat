@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "id": "P7t",
+      "line": [
+        "D7"
+      ],
+      "group": "P7",
+      "met": true,
+      "looked": "each clan the text view lists (9) names its civ: the name, `civ ID`, `yours` for the led civ, `unaligned` for none",
+      "found": "ok: every listed clan names its civ",
+      "view": "text/P7t.txt"
+    },
+    {
+      "id": "P8t",
+      "line": [
+        "D7"
+      ],
+      "group": "P8",
+      "met": true,
+      "looked": "a line naming clan 187 with \"turn\" beside Red or \"one more turn\", \"next turn\", \"another turn\", \"turn more\", \"makes it yours\"",
+      "found": "ok: army of yours ending a turn on its home makes it yours; civ 453 0.00, civ 454 0.00, civ 455 0.00; trades at market 452, so your gift doesn't",
+      "view": "text/P8t.txt"
+    },
+    {
+      "id": "P12",
+      "line": [
+        "D8"
+      ],
+      "group": "P12",
+      "met": true,
+      "looked": "a row whose key names reach, with a Standing and a rank, for each led civ of each map",
+      "found": "21 of 21 led civs have a reach row with a Standing and a rank"
+    }
+  ]
+}

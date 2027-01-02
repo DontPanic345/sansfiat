@@ -1,0 +1,465 @@
+{"turn":281,"line":"view","result":"ok"}
+{"turn":281,"line":"note meant: start winning clans with an army did: raise 1 warrior at the capital, the reach line points at unaligned clan 19 two turns away surprised: store holds only 10 food and no levy is paid","result":"noted"}
+{"turn":281,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":281,"line":"note meant: win unaligned clan 19 did: march army 459 to its home at 44, the order list offers it as 2 turns then one end there surprised: one warrior raised shows 3.0 people in the army","result":"noted"}
+{"turn":281,"line":"{\"type\":\"move\",\"unit\":459,\"to\":44}","result":"ok"}
+{"turn":281,"line":"note meant: march did: end 1 turn and watch the army supply, store only 5 food surprised: nothing","result":"noted"}
+{"turn":282,"line":"end 1","result":"ok"}
+{"turn":282,"line":"note meant: win unaligned clan 430 at 161 near my land did: raise a second warrior army at the capital to march there surprised: clans 446 and 449 starving, Standing fell to 7.9","result":"noted"}
+{"turn":282,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":282,"line":"note meant: win clan 430 at 161 (-9,14) did: march army 469 there, the list does not offer it but it is a clan home 4 steps east surprised: nothing","result":"noted"}
+{"turn":282,"line":"{\"type\":\"move\",\"unit\":469,\"to\":161}","result":"ok"}
+{"turn":282,"line":"note meant: both armies marching to clan homes did: end 1 turn surprised: nothing","result":"noted"}
+{"turn":283,"line":"end 1","result":"ok"}
+{"turn":283,"line":"note meant: chain the next unaligned clan did: march army 459 to clan 12 at 40, the reach line offers it in 2 turns surprised: clan 19 joined after one end on its home, sooner than the 3 turns quoted; army 459 shows cut off with 2.6 pack","result":"noted"}
+{"turn":283,"line":"{\"type\":\"move\",\"unit\":459,\"to\":40}","result":"ok"}
+{"turn":283,"line":"note meant: march both armies did: end 1 surprised: nothing","result":"noted"}
+{"turn":284,"line":"end 1","result":"ok"}
+{"turn":284,"line":"why 459","result":"ok"}
+{"turn":284,"line":"why 469","result":"ok"}
+{"turn":284,"line":"note meant: keep army 459 alive off its line did: switch it to forage, why said its line is cut because it cannot carry a turn of food that far surprised: armies join clans on the first turn end, but lines cut 4 steps out","result":"noted"}
+{"turn":284,"line":"{\"type\":\"switches\",\"unit\":459,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":284,"line":"note meant: same for 469 did: forage on surprised: nothing","result":"noted"}
+{"turn":284,"line":"{\"type\":\"switches\",\"unit\":469,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":284,"line":"note meant: win clan 2 at (-13,0) did: march 459 there as the reach line offers surprised: nothing","result":"noted"}
+{"turn":284,"line":"{\"type\":\"move\",\"unit\":459,\"to\":57}","result":"ok"}
+{"turn":284,"line":"note meant: win clan 181 at (-7,14), 2 steps east of 469 did: march 469 there surprised: nothing","result":"noted"}
+{"turn":284,"line":"{\"type\":\"move\",\"unit\":469,\"to\":212}","result":"ok"}
+{"turn":284,"line":"note meant: more armies win more unaligned clans in parallel did: raise one warrior army at the capital surprised: nothing","result":"noted"}
+{"turn":284,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":284,"line":"note meant: win clan 125 at (-10,4), 7.8 people, the largest unaligned nearby did: march army 473 there with forage on surprised: nothing","result":"noted"}
+{"turn":284,"line":"{\"type\":\"move\",\"unit\":473,\"to\":127}","result":"ok"}
+{"turn":284,"line":"{\"type\":\"switches\",\"unit\":473,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":284,"line":"note meant: march all three did: end 1, watching the Red army 11 steps from my empty capital surprised: nothing","result":"noted"}
+{"turn":285,"line":"end 1","result":"ok"}
+{"turn":285,"line":"why 67","result":"ok"}
+{"turn":285,"line":"why 430","result":"ok"}
+{"turn":285,"line":"why 422","result":"ok"}
+{"turn":285,"line":"note meant: win clan 430 which moved its home to 185 (-8,13) did: march 469 there, one step surprised: why 430 says it moved home the turn my army arrived, so it never joined; clan 67 is gone from my list with no reasons","result":"noted"}
+{"turn":285,"line":"{\"type\":\"move\",\"unit\":469,\"to\":185}","result":"ok"}
+{"turn":285,"line":"note meant: win clan 39 at (-14,1) before army 459 starves did: march 459 there, foraging, it is one warrior so the risk is small surprised: 459 is cut off by Red land and surrenders after 3 hungry turns","result":"noted"}
+{"turn":285,"line":"{\"type\":\"move\",\"unit\":459,\"to\":38}","result":"ok"}
+{"turn":285,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":286,"line":"end 1","result":"ok"}
+{"turn":286,"line":"note meant: chain more unaligned clans before packs run out did: 459 to clan 89 at 102 (-11,2) surprised: clans joined 7 but my clan count stays 16; packs near empty even with forage on","result":"noted"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":459,\"to\":102}","result":"ok"}
+{"turn":286,"line":"note meant: win clan 165 at 176 (-8,4) did: march 473 there surprised: nothing","result":"noted"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":473,\"to\":176}","result":"ok"}
+{"turn":286,"line":"note meant: win clan 173 at 266 (-5,13) did: march 469 there surprised: nothing","result":"noted"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":469,\"to\":266}","result":"ok"}
+{"turn":286,"line":"note meant: store is 19 now, raise a fourth army for the south-east clans did: raise 1 warrior surprised: nothing","result":"noted"}
+{"turn":286,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":286,"line":"note meant: army 485 holds the capital against the Red army 10 steps off while the others march did: end 1 surprised: nothing","result":"noted"}
+{"turn":287,"line":"end 1","result":"ok"}
+{"turn":287,"line":"note meant: win clan 394 at 267 (-5,14) next door before 469 starves did: march 469 there; it is hungry 1 turn and would surrender at 3, one warrior for a 4.9 clan is a fair trade surprised: clan 173 joined on arrival","result":"noted"}
+{"turn":287,"line":"{\"type\":\"move\",\"unit\":469,\"to\":267}","result":"ok"}
+{"turn":287,"line":"note meant: win clan 165 which moved its home to 152 (-9,5) as my army arrived did: chase it with 473 surprised: clans move their home off the tile my army is marching to","result":"noted"}
+{"turn":287,"line":"{\"type\":\"move\",\"unit\":473,\"to\":152}","result":"ok"}
+{"turn":287,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":288,"line":"end 1","result":"ok"}
+{"turn":288,"line":"note meant: win clan 487, an unaligned daughter of clan 165 sitting on my own land at 134 (-10,11) did: march the capital guard 485 there, Red army is 14 steps off so the capital is safe for 2 turns surprised: a clan on my own land stays unaligned, land alone does not win it","result":"noted"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":485,\"to\":134}","result":"ok"}
+{"turn":288,"line":"note meant: win clan 481 at 128 (-10,5) next to 473 did: march 473 there surprised: nothing","result":"noted"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":473,\"to\":128}","result":"ok"}
+{"turn":288,"line":"note meant: win clan 56 at 123 (-10,0) did: march 459 there surprised: 459 foraged and resupplied","result":"noted"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":459,\"to\":123}","result":"ok"}
+{"turn":288,"line":"note meant: win clan 415 at 325 (-3,13) did: march 469 there surprised: nothing","result":"noted"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":469,\"to\":325}","result":"ok"}
+{"turn":288,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":289,"line":"end 1","result":"ok"}
+{"turn":289,"line":"note meant: win clan 56, now at 122 (-10,-1) did: march hungry 459 one step there, it may surrender but takes a clan first surprised: clan 56 and 415 both moved their home the turn my army arrived","result":"noted"}
+{"turn":289,"line":"{\"type\":\"move\",\"unit\":459,\"to\":122}","result":"ok"}
+{"turn":289,"line":"note meant: win clan 415, now at 355 (-2,12) did: chase it with 469 surprised: nothing","result":"noted"}
+{"turn":289,"line":"{\"type\":\"move\",\"unit\":469,\"to\":355}","result":"ok"}
+{"turn":289,"line":"note meant: win clan 120 at 231 (-6,6), 8.5 people, the largest unaligned near me did: march 473 there surprised: nothing","result":"noted"}
+{"turn":289,"line":"{\"type\":\"move\",\"unit\":473,\"to\":231}","result":"ok"}
+{"turn":289,"line":"note meant: keep the capital held did: bring 485 back to 69 after winning 487 surprised: nothing","result":"noted"}
+{"turn":289,"line":"{\"type\":\"move\",\"unit\":485,\"to\":69}","result":"ok"}
+{"turn":289,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":290,"line":"end 1","result":"ok"}
+{"turn":290,"line":"note meant: first rival clan: Red clan 21 at 121 (-10,-2) next to 459 did: march 459 onto it and hold two turns to free then win it surprised: 459 took a Red tile at (-10,-1) by ending there","result":"noted"}
+{"turn":290,"line":"{\"type\":\"move\",\"unit\":459,\"to\":121}","result":"ok"}
+{"turn":290,"line":"note meant: win clan 205 at 421 (0,13) before 469 surrenders, hungry 2 did: march 469 there surprised: nothing","result":"noted"}
+{"turn":290,"line":"{\"type\":\"move\",\"unit\":469,\"to\":421}","result":"ok"}
+{"turn":290,"line":"note meant: march did: end 1 surprised: 473 marched backwards toward my capital on its way to (-6,6)","result":"noted"}
+{"turn":291,"line":"end 1","result":"ok"}
+{"turn":291,"line":"why 21","result":"ok"}
+{"turn":291,"line":"note meant: hold Red clan 21 a second turn to make it mine did: leave 459 on 121, no order surprised: freed shows in the view with one more turn to go","result":"noted"}
+{"turn":291,"line":"note meant: the cluster of unaligned clans at (-6,9) to (-4,7) did: raise a warrior army for it, store 22 surprised: a starving army disbands home to its clan rather than being lost","result":"noted"}
+{"turn":291,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":291,"line":"note meant: win clan 368 at 235 (-6,10), first of the cluster did: march 497 there with forage on surprised: nothing","result":"noted"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":497,\"to\":235}","result":"ok"}
+{"turn":291,"line":"{\"type\":\"switches\",\"unit\":497,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":291,"line":"note meant: a second army for clan 172 at 234 (-6,9) did: raise one more warrior surprised: nothing","result":"noted"}
+{"turn":291,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":291,"line":"note meant: win clan 3 at 291 (-4,9), the far end of the cluster did: march 498 there with forage, 497 takes the near ones surprised: nothing","result":"noted"}
+{"turn":291,"line":"{\"type\":\"move\",\"unit\":498,\"to\":291}","result":"ok"}
+{"turn":291,"line":"{\"type\":\"switches\",\"unit\":498,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":291,"line":"note meant: march, hold 459 on Red clan 21 did: end 1 surprised: nothing","result":"noted"}
+{"turn":292,"line":"end 1","result":"ok"}
+{"turn":292,"line":"note meant: second Red clan: clan 8 at 98 (-11,-2) next door did: march 459 there for two turns surprised: Red clan 21 joined me after the second turn as promised","result":"noted"}
+{"turn":292,"line":"{\"type\":\"move\",\"unit\":459,\"to\":98}","result":"ok"}
+{"turn":292,"line":"note meant: win clan 370 at 260 (-5,7) next to 473 did: march 473 there surprised: clan 120 joined","result":"noted"}
+{"turn":292,"line":"{\"type\":\"move\",\"unit\":473,\"to\":260}","result":"ok"}
+{"turn":292,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":293,"line":"end 1","result":"ok"}
+{"turn":293,"line":"note meant: win clan 335 at 289 (-4,7) did: march hungry 473 one step on surprised: 497 and 498 took a northern route through (-6,6) to reach (-6,10)","result":"noted"}
+{"turn":293,"line":"{\"type\":\"move\",\"unit\":473,\"to\":289}","result":"ok"}
+{"turn":293,"line":"note meant: 459 holds Red clan 8 its second turn did: end 1 surprised: 459 pillaged the tile, my clans lose 1.4 people a turn to others","result":"noted"}
+{"turn":294,"line":"end 1","result":"ok"}
+{"turn":294,"line":"note meant: third Red clan: clan 319 at 99 (-11,-1) did: march 459 there for two turns, it may disband from hunger first surprised: Red clan 8 joined; 459 now draws on no store","result":"noted"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":459,\"to\":99}","result":"ok"}
+{"turn":294,"line":"note meant: win clan 189 at 256 (-5,3), 7.5 people did: march 473 north, hungry 2 so it may disband home surprised: nothing","result":"noted"}
+{"turn":294,"line":"{\"type\":\"move\",\"unit\":473,\"to\":256}","result":"ok"}
+{"turn":294,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":295,"line":"end 1","result":"ok"}
+{"turn":295,"line":"note meant: win clan 26 at 262 (-5,9) did: march 497 there surprised: Red army freed clan 8 back from me right after I left it","result":"noted"}
+{"turn":295,"line":"{\"type\":\"move\",\"unit\":497,\"to\":262}","result":"ok"}
+{"turn":295,"line":"note meant: win clan 134 at 350 (-2,7) did: march 498 there surprised: nothing","result":"noted"}
+{"turn":295,"line":"{\"type\":\"move\",\"unit\":498,\"to\":350}","result":"ok"}
+{"turn":295,"line":"note meant: hold 459 on Red clan 319 a second turn did: end 1 surprised: nothing","result":"noted"}
+{"turn":296,"line":"end 1","result":"ok"}
+{"turn":296,"line":"note meant: Blue army of 3 is 9 steps from my capital, held by 1 warrior did: raise 2 warriors into 485 so the capital holds surprised: an unaligned clan 516 appeared on 185 inside my reach","result":"noted"}
+{"turn":296,"line":"{\"type\":\"raise\",\"n\":2,\"into\":485}","result":"ok"}
+{"turn":296,"line":"note meant: win clan 516 at 185 (-8,13) did: raise a new army for it surprised: nothing","result":"noted"}
+{"turn":296,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":296,"line":"note meant: win clan 516 at 185 did: march new army 519 there with forage surprised: store fell to 2.9 after raising 3","result":"noted"}
+{"turn":296,"line":"{\"type\":\"move\",\"unit\":519,\"to\":185}","result":"ok"}
+{"turn":296,"line":"{\"type\":\"switches\",\"unit\":519,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":296,"line":"note meant: win clan 315 at 416 (0,8) did: march 498 there surprised: nothing","result":"noted"}
+{"turn":296,"line":"{\"type\":\"move\",\"unit\":498,\"to\":416}","result":"ok"}
+{"turn":296,"line":"note meant: win clan 511 at 386 (-1,11) did: march 497 there surprised: nothing","result":"noted"}
+{"turn":296,"line":"{\"type\":\"move\",\"unit\":497,\"to\":386}","result":"ok"}
+{"turn":296,"line":"note meant: fourth Red clan: clan 64 at 77 (-12,-1) did: march hungry 459 there surprised: Red clan 319 joined","result":"noted"}
+{"turn":296,"line":"{\"type\":\"move\",\"unit\":459,\"to\":77}","result":"ok"}
+{"turn":296,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":297,"line":"end 1","result":"ok"}
+{"turn":297,"line":"note meant: 459 is beaten down to 0.1 by Red at (-12,-1), let it disband home rather than feed it did: disband 459 so its people return surprised: Red army holds its clans now","result":"noted"}
+{"turn":297,"line":"{\"type\":\"disband\",\"unit\":459}","result":"ok"}
+{"turn":297,"line":"note meant: armies march to 416, 386, 185 did: end 1 surprised: nothing","result":"noted"}
+{"turn":298,"line":"end 1","result":"ok"}
+{"turn":298,"line":"why 488","result":"ok"}
+{"turn":298,"line":"why 524","result":"ok"}
+{"turn":298,"line":"why 488","result":"ok"}
+{"turn":298,"line":"note meant: Blue clan 524 sits at 210 (-7,12) next to 519, win it over two turns did: march 519 there surprised: Blue clans 488, 524, 508, 509 sit on or by my land; why 488 shows no line on how it became Blue","result":"noted"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":519,\"to\":210}","result":"ok"}
+{"turn":298,"line":"note meant: Blue clan 343 at 446 (1,5) next to 497 did: march 497 onto it for two turns surprised: nothing","result":"noted"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":497,\"to\":446}","result":"ok"}
+{"turn":298,"line":"note meant: win clan 511 at 386 (-1,11) did: march 498 there surprised: nothing","result":"noted"}
+{"turn":298,"line":"{\"type\":\"move\",\"unit\":498,\"to\":386}","result":"ok"}
+{"turn":298,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":299,"line":"end 1","result":"ok"}
+{"turn":299,"line":"note meant: second turn on freed Blue clans 343 and 524 makes them mine did: end 1, no orders surprised: freed clan 524 already leans Blue 0.58, store is empty","result":"noted"}
+{"turn":300,"line":"end 1","result":"ok"}
+{"turn":300,"line":"why 526","result":"ok"}
+{"turn":300,"line":"note meant: Blue clan 488 sits at 111 on my own land beside the capital did: march 485 (3 warriors) onto it for two turns, Blue army is 14 steps off surprised: Blue clan 526 is a daughter of Blue clan 282 that walked onto my land at 134 and stays Blue","result":"noted"}
+{"turn":300,"line":"{\"type\":\"move\",\"unit\":485,\"to\":111}","result":"ok"}
+{"turn":300,"line":"note meant: win Blue clan 526 at 134 (-10,11) did: march 519 there surprised: nothing","result":"noted"}
+{"turn":300,"line":"{\"type\":\"move\",\"unit\":519,\"to\":134}","result":"ok"}
+{"turn":300,"line":"note meant: Blue clan 151 at 445 (1,4), 7.9 people, next to 497 did: march 497 onto it surprised: nothing","result":"noted"}
+{"turn":300,"line":"{\"type\":\"move\",\"unit\":497,\"to\":445}","result":"ok"}
+{"turn":300,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":301,"line":"end 1","result":"ok"}
+{"turn":301,"line":"note meant: 485 holds freed Blue clan 488 its second turn, 519 reaches Blue clan 526 did: end 1 surprised: 497 retreated before Blue at (1,4)","result":"noted"}
+{"turn":302,"line":"end 1","result":"ok"}
+{"turn":302,"line":"note meant: Blue clan 488 is mine, the capital needs its guard did: march 485 back to 69 surprised: nothing","result":"noted"}
+{"turn":302,"line":"{\"type\":\"move\",\"unit\":485,\"to\":69}","result":"ok"}
+{"turn":302,"line":"note meant: 497 is 0.6 warriors cut off in Blue land with no store did: disband it so its people return home rather than surrender surprised: nothing","result":"noted"}
+{"turn":302,"line":"{\"type\":\"disband\",\"unit\":497}","result":"ok"}
+{"turn":302,"line":"note meant: 519 holds freed Blue clan 526 its second turn did: end 1 surprised: nothing","result":"noted"}
+{"turn":303,"line":"end 1","result":"ok"}
+{"turn":303,"line":"why 526","result":"ok"}
+{"turn":303,"line":"view","result":"ok"}
+{"turn":303,"line":"note meant: Red clan 479 has come to 86 (-12,8) near my capital did: march 485 there, 1 turn then two ends, Blue army is far surprised: Blue clan 526 vanished with no reasons the turn it would have joined me","result":"noted"}
+{"turn":303,"line":"{\"type\":\"move\",\"unit\":485,\"to\":86}","result":"ok"}
+{"turn":303,"line":"note meant: march and free did: end 2, 485 needs one turn to arrive and one to free, nothing else to order with an empty store surprised: nothing","result":"noted"}
+{"turn":305,"line":"end 2","result":"ok"}
+{"turn":305,"line":"note checkpoint: standing 15.7 (from 8.4) raising: armies ending turns on unaligned and rival clan homes, 34 clans won blocking: my clans starve and leak 1-2 people a turn to others, store empty so I cannot raise, Red armies free my clans back and Red clans appear on my land next: take the Red cluster at (-10,4..6) and Red clans on my land, raise guards when food allows","result":"noted"}
+{"turn":305,"line":"note meant: Red clan 546 sits at 210 (-7,12) on my side did: march 519 onto it for two turns surprised: many Red clans now sit inside my area, at (-10,4..6), (-10,15), (-7,12)","result":"noted"}
+{"turn":305,"line":"{\"type\":\"move\",\"unit\":519,\"to\":210}","result":"ok"}
+{"turn":305,"line":"note meant: the Red cluster 505, 547, 525 at 129, 128, 127 did: march 485 (3 warriors) to 129 first, Red army is 12 steps from the capital so I have a few turns surprised: nothing","result":"noted"}
+{"turn":305,"line":"{\"type\":\"move\",\"unit\":485,\"to\":129}","result":"ok"}
+{"turn":305,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":306,"line":"end 1","result":"ok"}
+{"turn":306,"line":"note meant: Red clan 505 merged away before I freed it, take Red clan 547 at 128 (5.6) next door did: move 485 to 128 surprised: clan 505 vanished","result":"noted"}
+{"turn":306,"line":"{\"type\":\"move\",\"unit\":485,\"to\":128}","result":"ok"}
+{"turn":306,"line":"note meant: Blue army of 1.9 is 9 steps from my empty capital did: raise 1 warrior there as a guard, store 7.6 surprised: nothing","result":"noted"}
+{"turn":306,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":306,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":307,"line":"end 1","result":"ok"}
+{"turn":307,"line":"note meant: second turn on freed Red clans 546 and 547 did: end 1, then bring 485 home since a Blue army of 1.9 is 5 steps from my capital surprised: Blue army took my tile at (-8,7)","result":"noted"}
+{"turn":308,"line":"end 1","result":"ok"}
+{"turn":308,"line":"note meant: Blue army of 1.9 sits 5 steps from my capital held by 1 warrior did: raise 1 more warrior into 551 at the capital surprised: Red clan 547 joined","result":"noted"}
+{"turn":308,"line":"{\"type\":\"raise\",\"n\":1,\"into\":551}","result":"ok"}
+{"turn":308,"line":"note meant: Red clan 512 at 176 (-8,4), 5.4 people, two steps from 485 did: march 485 there for two turns; 551 with 2 warriors holds the capital surprised: nothing","result":"noted"}
+{"turn":308,"line":"{\"type\":\"move\",\"unit\":485,\"to\":176}","result":"ok"}
+{"turn":308,"line":"note meant: Red clan 544 moved; 519 looks for the next did: move 519 back toward the capital to 135 to stand by surprised: nothing","result":"noted"}
+{"turn":308,"line":"{\"type\":\"move\",\"unit\":519,\"to\":135}","result":"ok"}
+{"turn":308,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":309,"line":"end 1","result":"ok"}
+{"turn":309,"line":"note meant: hold 485 a second turn on freed Red clan 512 did: no order for it surprised: nothing","result":"noted"}
+{"turn":309,"line":"note meant: 519 is hungry at (-10,12) did: bring it to the capital to refill its pack before the next clan surprised: nothing","result":"noted"}
+{"turn":309,"line":"{\"type\":\"move\",\"unit\":519,\"to\":69}","result":"ok"}
+{"turn":309,"line":"note meant: free turn did: end 1 surprised: nothing","result":"noted"}
+{"turn":310,"line":"end 1","result":"ok"}
+{"turn":310,"line":"note meant: Red clan 521 at 229 (-6,4), 8.4 people, two steps east did: march 485 there for two turns though it is hungry surprised: freed clan 512 vanished rather than join on the second turn","result":"noted"}
+{"turn":310,"line":"{\"type\":\"move\",\"unit\":485,\"to\":229}","result":"ok"}
+{"turn":310,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":311,"line":"end 1","result":"ok"}
+{"turn":311,"line":"note meant: Red clan 492 at 38 (-14,1) up the west coast did: march resupplied 519 there for two turns surprised: 485 walked back west toward the capital on its way east, its pack is empty; 2.5 people left my clans last turn","result":"noted"}
+{"turn":311,"line":"{\"type\":\"move\",\"unit\":519,\"to\":38}","result":"ok"}
+{"turn":311,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":312,"line":"end 1","result":"ok"}
+{"turn":312,"line":"note meant: Red clan 563 just appeared at 130 (-10,7), next to 485 did: redirect 485 there instead of the far 229 surprised: one of 485s warriors disbanded from hunger","result":"noted"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":485,\"to\":130}","result":"ok"}
+{"turn":312,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":313,"line":"end 1","result":"ok"}
+{"turn":313,"line":"note meant: 485 and 519 march on to Red clans 563 at 130 and 492 at 38 did: end 2, both still 2 steps out and nothing else to order with 4 food in store surprised: 485 keeps stepping back toward the capital and lost another warrior to hunger","result":"noted"}
+{"turn":315,"line":"end 2","result":"ok"}
+{"turn":315,"line":"note meant: a Blue army of 3.9 is 5 steps from my capital held by 2.0 did: raise 1 more warrior into 551 with the 5.5 store surprised: Blue army freed my clan 514 at (-4,4)","result":"noted"}
+{"turn":315,"line":"{\"type\":\"raise\",\"n\":1,\"into\":551}","result":"ok"}
+{"turn":315,"line":"note meant: strengthen the capital further did: bring 485 home to merge its warrior into the guard surprised: nothing","result":"noted"}
+{"turn":315,"line":"{\"type\":\"move\",\"unit\":485,\"to\":69}","result":"ok"}
+{"turn":315,"line":"note meant: Red clan 549 at 123 (-10,0) did: march 519 there surprised: Red clans 492 and 563 both joined me","result":"noted"}
+{"turn":315,"line":"{\"type\":\"move\",\"unit\":519,\"to\":123}","result":"ok"}
+{"turn":315,"line":"note meant: watch the Blue army did: end 1 surprised: nothing","result":"noted"}
+{"turn":316,"line":"end 1","result":"ok"}
+{"turn":316,"line":"note meant: 485 reaches the capital, 519 reaches Red clan 549 did: end 1 surprised: my clan count fell from 35 to 32 in a turn","result":"noted"}
+{"turn":317,"line":"end 1","result":"ok"}
+{"turn":317,"line":"note meant: 519 holds freed Red clan 549 its second turn did: end 1 surprised: nothing","result":"noted"}
+{"turn":318,"line":"end 1","result":"ok"}
+{"turn":318,"line":"note meant: unaligned clan 70 at 148 (-9,1) is next to 519 did: march 519 there surprised: nothing","result":"noted"}
+{"turn":318,"line":"{\"type\":\"move\",\"unit\":519,\"to\":148}","result":"ok"}
+{"turn":318,"line":"note meant: Red clan 521 at 230 (-6,5) is 7 people did: send 485 from the capital, 551 keeps 3 warriors home surprised: nothing","result":"noted"}
+{"turn":318,"line":"{\"type\":\"move\",\"unit\":485,\"to\":230}","result":"ok"}
+{"turn":318,"line":"note meant: march did: end 1 surprised: nothing","result":"noted"}
+{"turn":319,"line":"end 1","result":"ok"}
+{"turn":319,"line":"why 545","result":"ok"}
+{"turn":319,"line":"why 196","result":"ok"}
+{"turn":319,"line":"note meant: Red clan 572 at 227 (-6,2), 5 people did: march 519 there for two turns; taking rival clans moves Standing twice, unaligned ones only once surprised: why shows my clans split at 8 people and starve on crowded land, so the leak is the land being full","result":"noted"}
+{"turn":319,"line":"{\"type\":\"move\",\"unit\":519,\"to\":227}","result":"ok"}
+{"turn":319,"line":"note meant: armies march did: end 2, both 2+ steps from their Red targets with an empty store surprised: nothing","result":"noted"}
+{"turn":321,"line":"end 2","result":"ok"}
+{"turn":321,"line":"note meant: Blue clan 580 at 286 (-4,4), 4.7 people, two steps east did: march 485 there for two turns surprised: 519 took a long route north and won unaligned clan 265 on its way","result":"noted"}
+{"turn":321,"line":"{\"type\":\"move\",\"unit\":485,\"to\":286}","result":"ok"}
+{"turn":321,"line":"note meant: march did: end 2, both armies 2 steps from rival clans surprised: nothing","result":"noted"}
+{"turn":323,"line":"end 2","result":"ok"}
+{"turn":323,"line":"note meant: test whether I can raise with an empty store did: raise 1 warrior surprised: Red keeps retaking clans I won at (-14,1) and (-9,1)","result":"noted"}
+{"turn":323,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":323,"line":"note meant: the refusal says the store cannot fill packs, so 485 (0.4 warriors) does the field work and 551 holds the capital did: march 485 to Red clan 583 at 227 (-6,2) surprised: raising is refused with 23 salt but 0 food in store; Blue clan 580 joined though 485 had retreated a tile","result":"noted"}
+{"turn":323,"line":"{\"type\":\"move\",\"unit\":485,\"to\":227}","result":"ok"}
+{"turn":323,"line":"note meant: march did: end 2 surprised: nothing","result":"noted"}
+{"turn":325,"line":"end 2","result":"ok"}
+{"turn":325,"line":"note meant: Red clan 572 at 254 (-5,1) next to 485 did: march 485 there for two turns surprised: Red clan 583 vanished, my clan 26 split onto its tile","result":"noted"}
+{"turn":325,"line":"{\"type\":\"move\",\"unit\":485,\"to\":254}","result":"ok"}
+{"turn":325,"line":"note meant: arrive and free did: end 2 surprised: nothing","result":"noted"}
+{"turn":327,"line":"end 2","result":"ok"}
+{"turn":327,"line":"note meant: refill the store so I can raise armies again did: set the gift to 0; it reaches at most one clan and I need packs surprised: 485 is gone from the army list without a feed line","result":"noted"}
+{"turn":327,"line":"{\"type\":\"setGift\",\"food\":0}","result":"ok"}
+{"turn":327,"line":"note meant: 551 must hold the capital with a Blue army of 3.7 nine steps away and nothing to raise did: end 2 to let the levy fill the store surprised: nothing","result":"noted"}
+{"turn":329,"line":"end 2","result":"ok"}
+{"turn":329,"line":"note meant: Red clan 590 sits at 85 (-12,7), three steps from my capital did: march 551 onto it for two turns and come straight back; Blue army is 9 steps off surprised: the store stays 0 because the levy goes into 551s pack first","result":"noted"}
+{"turn":329,"line":"{\"type\":\"move\",\"unit\":551,\"to\":85}","result":"ok"}
+{"turn":329,"line":"note meant: arrive did: end 1 and watch the Blue army surprised: nothing","result":"noted"}
+{"turn":330,"line":"end 1","result":"ok"}
+{"turn":330,"line":"note meant: capital stands empty while 551 is out did: raise 1 warrior there with the 5.7 store surprised: store refilled once 551 left","result":"noted"}
+{"turn":330,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":330,"line":"note meant: 551 arrives on Red clan 590 did: end 1 surprised: nothing","result":"noted"}
+{"turn":331,"line":"end 1","result":"ok"}
+{"turn":331,"line":"note meant: edge test, leave freed clan 590 after one turn to see if it stays unaligned, and free Red clan 596 at 129 (-10,6) meanwhile did: march 551 to 129 surprised: freed clan 590 leans Red 0.22 and trades at my market","result":"noted"}
+{"turn":331,"line":"{\"type\":\"move\",\"unit\":551,\"to\":129}","result":"ok"}
+{"turn":331,"line":"note meant: arrive on 596 did: end 1 surprised: nothing","result":"noted"}
+{"turn":332,"line":"end 1","result":"ok"}
+{"turn":332,"line":"note meant: hold 551 the second turn on freed Red clan 596 did: end 1 surprised: clan 590 stayed unaligned after I left it freed","result":"noted"}
+{"turn":333,"line":"end 1","result":"ok"}
+{"turn":333,"line":"note meant: return to freed clan 590 at 85, now unaligned, one turn end should win it did: march 551 there surprised: nothing","result":"noted"}
+{"turn":333,"line":"{\"type\":\"move\",\"unit\":551,\"to\":85}","result":"ok"}
+{"turn":333,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":334,"line":"end 1","result":"ok"}
+{"turn":334,"line":"why 603","result":"ok"}
+{"turn":334,"line":"why 604","result":"ok"}
+{"turn":334,"line":"note meant: unaligned clans 590 at 176 (-8,4), 601 at 286 (-4,4), 595 at 255 (-5,2) want an army did: raise a warrior army with the 7.6 store surprised: Red clan 603 is a daughter of Red clan 20 from (-12,-2) that walked 9 tiles onto my side and stays Red","result":"noted"}
+{"turn":334,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":334,"line":"note meant: win unaligned clan 590 at 176 (-8,4) did: march 607 there with forage on surprised: nothing","result":"noted"}
+{"turn":334,"line":"{\"type\":\"move\",\"unit\":607,\"to\":176}","result":"ok"}
+{"turn":334,"line":"{\"type\":\"switches\",\"unit\":607,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":334,"line":"note meant: 551 holds freed clan 603 a second turn did: end 1 surprised: nothing","result":"noted"}
+{"turn":335,"line":"end 1","result":"ok"}
+{"turn":335,"line":"note meant: win unaligned clan 604 at 106 (-11,6) one step away did: march 551 there surprised: nothing","result":"noted"}
+{"turn":335,"line":"{\"type\":\"move\",\"unit\":551,\"to\":106}","result":"ok"}
+{"turn":335,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":336,"line":"end 1","result":"ok"}
+{"turn":336,"line":"note meant: Blue army of 3.7 is 5 steps from my capital held by 1 warrior did: march 551 (3 warriors) home now surprised: nothing","result":"noted"}
+{"turn":336,"line":"{\"type\":\"move\",\"unit\":551,\"to\":69}","result":"ok"}
+{"turn":336,"line":"note meant: 607 reaches clan 590 did: end 1 surprised: nothing","result":"noted"}
+{"turn":337,"line":"end 1","result":"ok"}
+{"turn":337,"line":"note meant: Blue clan 608 at 227 (-6,2), two steps from 607 did: march 607 onto it for two turns surprised: clan 590 joined","result":"noted"}
+{"turn":337,"line":"{\"type\":\"move\",\"unit\":607,\"to\":227}","result":"ok"}
+{"turn":337,"line":"note meant: 551 reaches the capital, 607 reaches Blue clan did: end 2 surprised: nothing","result":"noted"}
+{"turn":339,"line":"end 2","result":"ok"}
+{"turn":339,"line":"note meant: Red clan 611 at 260 (-5,7) did: send 551 (3 warriors, pack 8.9) there for two turns; 598 holds the capital, Red army 11 steps off surprised: 607 walked back west to (-10,9) on its way to (-6,2) and is hungry","result":"noted"}
+{"turn":339,"line":"{\"type\":\"move\",\"unit\":551,\"to\":260}","result":"ok"}
+{"turn":339,"line":"note meant: march did: end 2 surprised: nothing","result":"noted"}
+{"turn":341,"line":"end 2","result":"ok"}
+{"turn":341,"line":"why 455","result":"ok"}
+{"turn":341,"line":"note meant: 551 reaches Red clan 611 did: end 1 surprised: my clan count fell 39 to 36 and why on my civ lists only gains, never a clan leaving","result":"noted"}
+{"turn":342,"line":"end 1","result":"ok"}
+{"turn":342,"line":"why 590","result":"ok"}
+{"turn":342,"line":"note meant: 551 holds freed Red clan 611 its second turn did: end 1 surprised: clan 590 left my list a turn after joining","result":"noted"}
+{"turn":343,"line":"end 1","result":"ok"}
+{"turn":343,"line":"note meant: unaligned clan 617 at 286 (-4,4), freed by Blue from Red did: march 551 there, one turn end wins it surprised: nothing","result":"noted"}
+{"turn":343,"line":"{\"type\":\"move\",\"unit\":551,\"to\":286}","result":"ok"}
+{"turn":343,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":344,"line":"end 1","result":"ok"}
+{"turn":344,"line":"note meant: Blue army of 3.7 is 5 steps from my capital, 1 warrior holds it did: raise 1 warrior into 598 surprised: freed clan 611 vanished instead of joining on the second turn","result":"noted"}
+{"turn":344,"line":"{\"type\":\"raise\",\"n\":1,\"into\":598}","result":"ok"}
+{"turn":344,"line":"note meant: more land means more clans pay my levy, which fills the store for armies did: claim my tiles plus 86, 87, 107, 108, 133, 156, 157, 158, 179, 181, 185 surprised: nothing","result":"noted"}
+{"turn":344,"line":"{\"type\":\"claim\",\"tiles\":[29,30,31,32,33,46,47,48,49,50,51,66,67,68,69,70,71,89,90,91,92,110,111,112,113,114,132,134,135,136,137,155,159,160,180,184,86,87,107,108,133,156,157,158,179,181,185]}","result":"refused: a claim can only cover land"}
+{"turn":344,"line":"note meant: widen my land so more clans pay my levy did: claim my tiles plus 86, 87, 179, 185, 161, 138; the refusal said a claim can only cover land, so I drop the water tiles surprised: claim refused on water tiles","result":"noted"}
+{"turn":344,"line":"{\"type\":\"claim\",\"tiles\":[29,30,31,32,33,46,47,48,49,50,51,66,67,68,69,70,71,89,90,91,92,110,111,112,113,114,132,134,135,136,137,155,159,160,180,184,86,87,179,185,161,138]}","result":"ok"}
+{"turn":344,"line":"note meant: 551 reaches unaligned clan 617 did: end 1 surprised: nothing","result":"noted"}
+{"turn":345,"line":"end 1","result":"ok"}
+{"turn":345,"line":"note meant: build a northern army for the big Red clans 20 (10.6), 13 (9.0) and unaligned 56 and 27 did: raise 1 warrior now and add more as the store fills surprised: 551 surrendered to Blue at (-4,4) and its 3 people went to Blue clans; clan 617 on that tile stayed unaligned","result":"noted"}
+{"turn":345,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":345,"line":"note meant: fill the store did: end 2, the new army needs more warriors before it marches and 598 holds the capital surprised: nothing","result":"noted"}
+{"turn":347,"line":"end 2","result":"ok"}
+{"turn":347,"line":"note meant: Red clan 626 sits on my own land at 66 (-13,9) did: march 624 onto it for two turns surprised: rival daughter clans keep settling on my land: Blue 628 at 86, Red 625 at 85, Red 626 at 66","result":"noted"}
+{"turn":347,"line":"{\"type\":\"move\",\"unit\":624,\"to\":66}","result":"ok"}
+{"turn":347,"line":"note meant: Blue clan 628 at 86 (-12,8) on my new land did: march 598 (2 warriors) onto it; the nearest rival army is 15 steps away, so the capital can stand empty 3 turns surprised: nothing","result":"noted"}
+{"turn":347,"line":"{\"type\":\"move\",\"unit\":598,\"to\":86}","result":"ok"}
+{"turn":347,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":348,"line":"end 1","result":"ok"}
+{"turn":348,"line":"note meant: second turn on freed clans 626 and 628 did: end 1 surprised: nothing","result":"noted"}
+{"turn":349,"line":"end 1","result":"ok"}
+{"turn":349,"line":"note meant: Red clan 625 at 85 (-12,7), 6.3 people, one step from 598 did: march 598 onto it for two turns surprised: nothing","result":"noted"}
+{"turn":349,"line":"{\"type\":\"move\",\"unit\":598,\"to\":85}","result":"ok"}
+{"turn":349,"line":"note meant: capital is empty did: send 624 back to hold it surprised: nothing","result":"noted"}
+{"turn":349,"line":"{\"type\":\"move\",\"unit\":624,\"to\":69}","result":"ok"}
+{"turn":349,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":350,"line":"end 1","result":"ok"}
+{"turn":350,"line":"note meant: Red clan 625 (7.2) moved its home to 107 (-11,7) as 598 arrived did: chase it, one step surprised: the clan moved the turn my army arrived, again","result":"noted"}
+{"turn":350,"line":"{\"type\":\"move\",\"unit\":598,\"to\":107}","result":"ok"}
+{"turn":350,"line":"note meant: arrive and free did: end 2 surprised: nothing","result":"noted"}
+{"turn":352,"line":"end 2","result":"ok"}
+{"turn":352,"line":"note meant: Red clan 631 at 106 (-11,6) next to 598 did: march onto it for two turns; the Blue army has hovered 5-9 steps off for 50 turns without striking surprised: Red clan 625 divided while freed and its daughter 636 came out unaligned","result":"noted"}
+{"turn":352,"line":"{\"type\":\"move\",\"unit\":598,\"to\":106}","result":"ok"}
+{"turn":352,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":353,"line":"end 1","result":"ok"}
+{"turn":353,"line":"note meant: second turn on freed clan 631 did: end 1 surprised: nothing","result":"noted"}
+{"turn":354,"line":"end 1","result":"ok"}
+{"turn":354,"line":"note meant: unaligned clan 636 at 129 (-10,6), one step did: march 598 there, one end wins it surprised: nothing","result":"noted"}
+{"turn":354,"line":"{\"type\":\"move\",\"unit\":598,\"to\":129}","result":"ok"}
+{"turn":354,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":355,"line":"end 1","result":"ok"}
+{"turn":355,"line":"note meant: Red clan 630 at 150 (-9,3), 4.4 people did: march 598 onto it for two turns surprised: nothing","result":"noted"}
+{"turn":355,"line":"{\"type\":\"move\",\"unit\":598,\"to\":150}","result":"ok"}
+{"turn":355,"line":"note meant: Red clan 582 at 38 (-14,1) up the coast did: raise a warrior army for it with the 6.5 store surprised: nothing","result":"noted"}
+{"turn":355,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":355,"line":"note meant: win Red clan 582 at 38 did: march new army 639 there with forage on surprised: nothing","result":"noted"}
+{"turn":355,"line":"{\"type\":\"move\",\"unit\":639,\"to\":38}","result":"ok"}
+{"turn":355,"line":"{\"type\":\"switches\",\"unit\":639,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":355,"line":"note meant: march did: end 2, both armies 2+ steps out surprised: nothing","result":"noted"}
+{"turn":357,"line":"end 2","result":"ok"}
+{"turn":357,"line":"note meant: Red clan 584 at 148 (-9,1) did: march 598 onto it for two turns surprised: Red clan 630 joined","result":"noted"}
+{"turn":357,"line":"{\"type\":\"move\",\"unit\":598,\"to\":148}","result":"ok"}
+{"turn":357,"line":"note meant: Blue clan 635 at 228 (-6,3), 6.3 people did: raise a warrior army for it surprised: nothing","result":"noted"}
+{"turn":357,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":357,"line":"note meant: win Blue clan 635 at 228 did: march army 642 there with forage surprised: nothing","result":"noted"}
+{"turn":357,"line":"{\"type\":\"move\",\"unit\":642,\"to\":228}","result":"ok"}
+{"turn":357,"line":"{\"type\":\"switches\",\"unit\":642,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":357,"line":"note meant: march did: end 2, three armies marching surprised: nothing","result":"noted"}
+{"turn":359,"line":"end 2","result":"ok"}
+{"turn":359,"line":"note meant: Red clan 13 at 56 (-13,-1), 9 people, two steps north of 639 did: march 639 onto it for two turns surprised: 598 walked back toward my land from (-9,3) and disbanded from hunger; Red clan 582 joined","result":"noted"}
+{"turn":359,"line":"{\"type\":\"move\",\"unit\":639,\"to\":56}","result":"ok"}
+{"turn":359,"line":"note meant: march did: end 2 surprised: nothing","result":"noted"}
+{"turn":361,"line":"end 2","result":"ok"}
+{"turn":361,"line":"note meant: Red clan 64 at 77 (-12,-1) next to 639 did: march 639 there for two turns, hungry but it rejoins a clan if it starves surprised: Red clan 13 (9 people) and Blue clan 635 (6.3) both joined","result":"noted"}
+{"turn":361,"line":"{\"type\":\"move\",\"unit\":639,\"to\":77}","result":"ok"}
+{"turn":361,"line":"note meant: unaligned clan 641 at 286 (-4,4) did: march 642 there surprised: nothing","result":"noted"}
+{"turn":361,"line":"{\"type\":\"move\",\"unit\":642,\"to\":286}","result":"ok"}
+{"turn":361,"line":"note meant: Red clan 20 at 76 (-12,-2), 10.6 people did: raise a warrior army for it with the 9.4 store surprised: nothing","result":"noted"}
+{"turn":361,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":361,"line":"note meant: win Red clan 20 at 76 did: march army 645 there with forage surprised: nothing","result":"noted"}
+{"turn":361,"line":"{\"type\":\"move\",\"unit\":645,\"to\":76}","result":"ok"}
+{"turn":361,"line":"{\"type\":\"switches\",\"unit\":645,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":361,"line":"note meant: march did: end 2 surprised: nothing","result":"noted"}
+{"turn":363,"line":"end 2","result":"ok"}
+{"turn":363,"line":"note meant: Red clan 49 at 97 (-11,-3), 7.5 people did: march 639 there for two turns; 645 takes clan 20 surprised: Red clan 64 joined; 642 freed Blue clan 646 at 286","result":"noted"}
+{"turn":363,"line":"{\"type\":\"move\",\"unit\":639,\"to\":97}","result":"ok"}
+{"turn":363,"line":"note meant: 642 holds freed clan 646 its second turn, others march did: end 2 surprised: nothing","result":"noted"}
+{"turn":365,"line":"end 2","result":"ok"}
+{"turn":365,"line":"note meant: 645 holds freed Red clan 20 (10.6) its second turn did: end 1 surprised: 639 and 642 lost fights to Red and Blue and retreated, both near empty","result":"noted"}
+{"turn":366,"line":"end 1","result":"ok"}
+{"turn":366,"line":"note meant: Red clan 8 at 98 (-11,-2) beside 645 did: march 645 there for two turns surprised: Red clan 20 (10.6) joined, Standing passed 20","result":"noted"}
+{"turn":366,"line":"{\"type\":\"move\",\"unit\":645,\"to\":98}","result":"ok"}
+{"turn":366,"line":"note meant: 639 is 0.2 warriors with no store did: disband it so the person goes home surprised: nothing","result":"noted"}
+{"turn":366,"line":"{\"type\":\"disband\",\"unit\":639}","result":"ok"}
+{"turn":366,"line":"note meant: a 2-warrior army to fight through to Red clan 49 at 97 (-11,-3) which beat a single warrior did: raise 2 with the 12.2 store surprised: nothing","result":"noted"}
+{"turn":366,"line":"{\"type\":\"raise\",\"n\":2}","result":"ok"}
+{"turn":366,"line":"note meant: win Red clan 49 at 97 did: march army 652 there with forage surprised: nothing","result":"noted"}
+{"turn":366,"line":"{\"type\":\"move\",\"unit\":652,\"to\":97}","result":"ok"}
+{"turn":366,"line":"{\"type\":\"switches\",\"unit\":652,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":366,"line":"note meant: march did: end 2 surprised: nothing","result":"noted"}
+{"turn":368,"line":"end 2","result":"ok"}
+{"turn":368,"line":"note meant: Red clan 56 at 122 (-10,-1) beside 645 did: march 645 there for two turns surprised: Red clan 8 joined; Red clan 135 near the Red capital holds 27 people and clan 49 now 13.8","result":"noted"}
+{"turn":368,"line":"{\"type\":\"move\",\"unit\":645,\"to\":122}","result":"ok"}
+{"turn":368,"line":"note meant: march did: end 2 surprised: nothing","result":"noted"}
+{"turn":370,"line":"end 2","result":"ok"}
+{"turn":370,"line":"note meant: unaligned clan 27 at 170 (-8,-2) did: march 645 there, one end wins it surprised: Red clan 56 joined and Red lost 6 tiles when 645 cut its land","result":"noted"}
+{"turn":370,"line":"{\"type\":\"move\",\"unit\":645,\"to\":170}","result":"ok"}
+{"turn":370,"line":"note meant: Red clan 135 at 142 (-9,-5) holds 27 people did: raise a warrior army for it with the 8.8 store surprised: nothing","result":"noted"}
+{"turn":370,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":370,"line":"note meant: win Red clan 135 at 142 did: march army 659 there with forage surprised: nothing","result":"noted"}
+{"turn":370,"line":"{\"type\":\"move\",\"unit\":659,\"to\":142}","result":"ok"}
+{"turn":370,"line":"{\"type\":\"switches\",\"unit\":659,\"forage\":true,\"supply\":true}","result":"ok"}
+{"turn":370,"line":"note meant: 652 holds clan 49 its second turn did: end 1 surprised: nothing","result":"noted"}
+{"turn":371,"line":"end 1","result":"ok"}
+{"turn":371,"line":"note meant: Red clan 190 at 144 (-9,-3), 10.5 people did: march 652 (2 warriors) onto it for two turns surprised: Red clan 49 (13.8) and clan 27 joined, I am rank 2","result":"noted"}
+{"turn":371,"line":"{\"type\":\"move\",\"unit\":652,\"to\":144}","result":"ok"}
+{"turn":371,"line":"note meant: Red clan 392 at 146 (-9,-1) did: march 645 onto it for two turns surprised: nothing","result":"noted"}
+{"turn":371,"line":"{\"type\":\"move\",\"unit\":645,\"to\":146}","result":"ok"}
+{"turn":371,"line":"note meant: march did: end 2 surprised: nothing","result":"noted"}
+{"turn":373,"line":"end 2","result":"ok"}
+{"turn":373,"line":"note meant: Red clan 135 at 142 (-9,-5), 26 people beside the Red capital did: march 652 (2 warriors) onto it for two turns surprised: Red clan 190 joined; clan 392 is gone","result":"noted"}
+{"turn":373,"line":"{\"type\":\"move\",\"unit\":652,\"to\":142}","result":"ok"}
+{"turn":373,"line":"note meant: unaligned clan 666 at 169 (-8,-3) did: march 645 there surprised: nothing","result":"noted"}
+{"turn":373,"line":"{\"type\":\"move\",\"unit\":645,\"to\":169}","result":"ok"}
+{"turn":373,"line":"note meant: Red clan 62 at 195 (-7,-3) did: redirect 659 there, nearer than 142 surprised: nothing","result":"noted"}
+{"turn":373,"line":"{\"type\":\"move\",\"unit\":659,\"to\":195}","result":"ok"}
+{"turn":373,"line":"note meant: Blue army of 3.5 is 5 steps from my capital did: raise 1 warrior into 624 with the 8.5 store surprised: nothing","result":"noted"}
+{"turn":373,"line":"{\"type\":\"raise\",\"n\":1,\"into\":624}","result":"ok"}
+{"turn":373,"line":"note meant: march did: end 2 surprised: nothing","result":"noted"}
+{"turn":375,"line":"end 2","result":"ok"}
+{"turn":375,"line":"note meant: tile 221 (-6,-4) holds Red clans 435 (25.3) and 341 (3.9) together did: march 659 onto it for two turns surprised: 652 surrendered to Red beside their capital; Red clan 62 joined","result":"noted"}
+{"turn":375,"line":"{\"type\":\"move\",\"unit\":659,\"to\":221}","result":"ok"}
+{"turn":375,"line":"note meant: tile 193 (-7,-5) holds Red clans 75 and 486 did: march 645 onto it for two turns surprised: nothing","result":"noted"}
+{"turn":375,"line":"{\"type\":\"move\",\"unit\":645,\"to\":193}","result":"ok"}
+{"turn":375,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":376,"line":"end 1","result":"ok"}
+{"turn":376,"line":"note meant: 645 holds freed Red clans 75 and 486 on one tile their second turn did: end 1 surprised: one army freed both clans on a shared tile at once; 659 retreated from Red at (-6,-4)","result":"noted"}
+{"turn":377,"line":"end 1","result":"ok"}
+{"turn":377,"line":"note meant: the Red capital 166 (-8,-6) is next to 645, and a capital whose militia is gone falls did: march 645 onto it to test whether it holds surprised: Red clans 75 and 486 both joined","result":"noted"}
+{"turn":377,"line":"{\"type\":\"move\",\"unit\":645,\"to\":166}","result":"ok"}
+{"turn":377,"line":"note meant: Red clan 316 at 220 (-6,-5) did: march 659 (0.3) there surprised: nothing","result":"noted"}
+{"turn":377,"line":"{\"type\":\"move\",\"unit\":659,\"to\":220}","result":"ok"}
+{"turn":377,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":378,"line":"end 1","result":"ok"}
+{"turn":378,"line":"note meant: 645 stopped short at 192 and freed Red clan 81 (17.6); winning it is worth more than testing the capital did: order it to stay on 192 for the second turn surprised: the march to the capital stopped a tile short and freed a big clan on the way","result":"noted"}
+{"turn":378,"line":"{\"type\":\"move\",\"unit\":645,\"to\":192}","result":"ok"}
+{"turn":378,"line":"note meant: second turn on clan 81 did: end 1 surprised: nothing","result":"noted"}
+{"turn":379,"line":"end 1","result":"ok"}
+{"turn":379,"line":"note meant: clan 75 was freed by Red and is unaligned at 192 where the Red army stands; edge test of two civs armies on one clan tile did: march 645 (0.3) back onto 192 surprised: Red army beat 645 off 192 and freed my clan 75; Blue freed my clan 674","result":"noted"}
+{"turn":379,"line":"{\"type\":\"move\",\"unit\":645,\"to\":192}","result":"ok"}
+{"turn":379,"line":"note meant: see who holds 192 did: end 1 surprised: nothing","result":"noted"}
+{"turn":380,"line":"end 1","result":"ok"}
+{"turn":380,"line":"note meant: keep the capital safe on the last turn with a Blue army 5 steps off did: raise 2 warriors into 624 with the 14.3 store surprised: 645 vanished with no feed line","result":"noted"}
+{"turn":380,"line":"{\"type\":\"raise\",\"n\":2,\"into\":624}","result":"ok"}
+{"turn":380,"line":"note meant: reach turn 100 did: end 1 surprised: nothing","result":"noted"}
+{"turn":381,"line":"end 1","result":"ok"}
+{"turn":381,"line":"note could not tell: armies: why a far march sends the army back toward my capital first (598, 607, 473 walked away from their target and starved), and when an army vanishes with no feed line (485, 642, 645)","result":"noted"}
+{"turn":381,"line":"note could not tell: winning clans: why a clan moves its home or merges away the turn my army arrives or the turn it would join (430, 165, 415, 505, 512, 526, 611, 590); the view never says a clan of mine was absorbed or by whom, and why on my civ lists only gains","result":"noted"}
+{"turn":381,"line":"note could not tell: rival clans on my land: how rival daughter clans (Blue 488, 526, 628; Red 603, 626) come to settle on my land and stay rival; nothing warns before they arrive","result":"noted"}
+{"turn":381,"line":"note could not tell: the store and levy: why most clans pay no levy (they trade at market 36, not mine), what would make them trade at my market, and that keep fills army packs before raising is possible","result":"noted"}
+{"turn":381,"line":"note could not tell: land claim: which tiles are land before a claim is refused; the claim order was missing from the list for many turns","result":"noted"}
+{"turn":381,"line":"note could not tell: gift: whom it would reach; it reached at most one clan and I could not see what that did to its lean","result":"noted"}
+{"turn":381,"line":"note could not tell: fights: the strength of the rival army on or next to a clan before I march; single warriors lost every contested fight","result":"noted"}

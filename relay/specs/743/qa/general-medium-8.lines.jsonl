@@ -1,0 +1,358 @@
+{"turn":280,"line":"view","result":"ok"}
+{"turn":280,"line":"note meant: get a feel for my army options did: raise one warrior to march to clan 234, as the view suggests armies on a clan home win it surprised: no clan in reach of my market, levy 0","result":"noted"}
+{"turn":280,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":280,"line":"note meant: win the nearest unaligned clan with the army did: try marching army 750 to clan 440 at 180 (-17,15), next to my capital, instead of the listed clan 234 three turns off surprised: reach only offers clan 234 though clans 440, 614, 342 sit beside my capital","result":"noted"}
+{"turn":280,"line":"{\"type\":\"move\",\"unit\":750,\"to\":180}","result":"ok"}
+{"turn":280,"line":"note meant: see whether an army on clan 440 home wins it did: end 1 turn with army 750 marching to 180 surprised: the move to an unlisted clan tile was accepted","result":"noted"}
+{"turn":281,"line":"end 1","result":"ok"}
+{"turn":281,"line":"why 750","result":"ok"}
+{"turn":281,"line":"map","result":"ok"}
+{"turn":281,"line":"note meant: win a clan fast did: redirect army 750 to clan 307 at 378 (-11,12), 7.1 people, which reach says is 2 turns away surprised: why says 180 is 15 steps away though it looks beside my capital: mountains or water between","result":"noted"}
+{"turn":281,"line":"{\"type\":\"move\",\"unit\":750,\"to\":378}","result":"ok"}
+{"turn":281,"line":"note meant: keep the march short did: end 1 turn surprised: nothing","result":"noted"}
+{"turn":282,"line":"end 1","result":"ok"}
+{"turn":282,"line":"note meant: reach clan 307 and stand a turn on its home did: end 2 turns, the army is on the march with its line drawing on the capital surprised: clan 468 divided, so my clans grow on their own","result":"noted"}
+{"turn":284,"line":"end 2","result":"ok"}
+{"turn":284,"line":"note meant: reconnect army 750 and hold the clan 307 I just won did: claim 378 (-11,12) and 379 (-11,13) beside my land so the army is no longer cut off surprised: the army won clan 307 in one turn but is cut off since its tile is outside my land","result":"noted"}
+{"turn":284,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,379,378]}","result":"refused: a claim can only cover land"}
+{"turn":284,"line":"note meant: reconnect army 750 did: claim 378 alone added to my land surprised: 379 is not land","result":"noted"}
+{"turn":284,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,378]}","result":"refused: a claim must be joined to the capital or a settlement: (-11, 12) is not"}
+{"turn":284,"line":"note meant: reconnect army 750 did: claim 343 (-12,13) and 378 (-11,12), which join my land to the army surprised: claims must touch the capital tile by tile","result":"noted"}
+{"turn":284,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,343,378]}","result":"refused: a claim can only cover land"}
+{"turn":284,"line":"note meant: reconnect army 750 did: claim 342 (-12,12), which touches 308 of mine, and 378 surprised: 343 is water","result":"noted"}
+{"turn":284,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,342,378]}","result":"ok"}
+{"turn":284,"line":"note meant: keep winning clans with army 750 did: march it to clan 352 at 412 (-10,9), 2 turns, the next clan reach names surprised: nothing","result":"noted"}
+{"turn":284,"line":"{\"type\":\"move\",\"unit\":750,\"to\":412}","result":"ok"}
+{"turn":284,"line":"note meant: win a second clan at once and keep the capital held did: raise one more warrior into a new army at the capital, store is 10 surprised: nothing","result":"noted"}
+{"turn":284,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":284,"line":"note meant: win clan 424 at 418 (-10,15), right next to my land at 381 did: march army 770 there surprised: reach only lists one target per army","result":"noted"}
+{"turn":284,"line":"{\"type\":\"move\",\"unit\":770,\"to\":418}","result":"ok"}
+{"turn":284,"line":"why 770","result":"ok"}
+{"turn":284,"line":"note meant: let both armies reach their clans did: end 2 turns; 750 marches to clan 352, 770 to clan 424, 7 steps surprised: 7 steps to a tile beside my land","result":"noted"}
+{"turn":286,"line":"end 2","result":"ok"}
+{"turn":286,"line":"note meant: keep 750 winning clans did: march it to clan 445 at 568 (-6,7), 1 turn, it forages on the way since its pack is empty and the line is cut surprised: store fell to 2.9, the armies draw it down","result":"noted"}
+{"turn":286,"line":"{\"type\":\"move\",\"unit\":750,\"to\":568}","result":"ok"}
+{"turn":286,"line":"note meant: armies reach their clans did: end 1 turn surprised: nothing","result":"noted"}
+{"turn":287,"line":"end 1","result":"ok"}
+{"turn":287,"line":"note meant: feed hungry army 750 before it starves did: order it to forage at (-6,7) surprised: it went hungry despite foraging on the way; the line is 43 days long","result":"noted"}
+{"turn":287,"line":"{\"type\":\"forage\",\"unit\":750}","result":"ok"}
+{"turn":287,"line":"note meant: win clan 228 at 420 (-10,17) did: march army 770 there, 1 turn, as reach says surprised: nothing","result":"noted"}
+{"turn":287,"line":"{\"type\":\"move\",\"unit\":770,\"to\":420}","result":"ok"}
+{"turn":287,"line":"why 750","result":"ok"}
+{"turn":287,"line":"note meant: 750 forages to eat and 770 wins clan 228 did: end 1 turn surprised: nothing","result":"noted"}
+{"turn":288,"line":"end 1","result":"ok"}
+{"turn":288,"line":"why 750","result":"ok"}
+{"turn":288,"line":"note meant: win clan 668 at 528 (-7,8), next tile did: march army 750 there; it was resupplied this turn so it can go on surprised: hungry count shows 2 though the feed says resupplied","result":"noted"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":750,\"to\":528}","result":"ok"}
+{"turn":288,"line":"note meant: win clan 64 at 423 (-10,20) did: march army 770 there, 1 turn surprised: nothing","result":"noted"}
+{"turn":288,"line":"{\"type\":\"move\",\"unit\":770,\"to\":423}","result":"ok"}
+{"turn":288,"line":"note meant: both armies arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":289,"line":"end 1","result":"ok"}
+{"turn":289,"line":"note meant: replace army 750, which went home hungry with no loss, so I keep winning a clan a turn did: raise one warrior at the capital with a thin store surprised: a hungry army disbands into its clan rather than dying, so short raids cost little","result":"noted"}
+{"turn":289,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":289,"line":"note meant: find out whether a lower keep lets me raise with a thin store did: set keep to 1 surprised: raising needs a full pack of 5 from the store","result":"noted"}
+{"turn":289,"line":"{\"type\":\"setKeep\",\"food\":1}","result":"ok"}
+{"turn":289,"line":"note meant: raise a raider did: try raise 1 again surprised: nothing","result":"noted"}
+{"turn":289,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":289,"line":"note meant: learn why my clans pay no levy did: why on clan 109 and the civ surprised: the levy is 2 a turn from 20 clans","result":"noted"}
+{"turn":289,"line":"why 109","result":"ok"}
+{"turn":289,"line":"why 746","result":"ok"}
+{"turn":289,"line":"note meant: let the store fill so I can raise more raiders did: set keep to 20, since the civ posts spare food above keep to its market where it reaches no clan surprised: why says the civ posts spare food to its market","result":"noted"}
+{"turn":289,"line":"{\"type\":\"setKeep\",\"food\":20}","result":"ok"}
+{"turn":289,"line":"note meant: win clan 16 at 388 (-11,22) did: march army 770 there before it starves surprised: nothing","result":"noted"}
+{"turn":289,"line":"{\"type\":\"move\",\"unit\":770,\"to\":388}","result":"ok"}
+{"turn":289,"line":"note meant: store fills, 770 wins clan 16 did: end 1 surprised: nothing","result":"noted"}
+{"turn":290,"line":"end 1","result":"ok"}
+{"turn":290,"line":"note meant: squeeze one more clan from army 770 before hunger sends it home did: march to clan 37 at 540 (-7,20) surprised: the store barely grows: 2.6 levy but it rose only 0.2","result":"noted"}
+{"turn":290,"line":"{\"type\":\"move\",\"unit\":770,\"to\":540}","result":"ok"}
+{"turn":290,"line":"note meant: see if 770 wins before it disbands did: end 1 surprised: nothing","result":"noted"}
+{"turn":291,"line":"end 1","result":"ok"}
+{"turn":291,"line":"note meant: build the store to 5 for the next raider did: end 2 turns, no army is out and nothing else can be ordered that adds food surprised: the store does not grow with a 2.0 levy","result":"noted"}
+{"turn":293,"line":"end 2","result":"ok"}
+{"turn":293,"line":"note meant: bring my own clans into the market so they pay levy and take gifts did: route the scout from the capital 212 to clan 109 home 309 (-13,14), building a trail surprised: the store went to 0 and clans 163, 112 starve; most of my clans do not trade at my market","result":"noted"}
+{"turn":293,"line":"{\"type\":\"route\",\"unit\":749,\"from\":212,\"to\":309}","result":"ok"}
+{"turn":293,"line":"note meant: let the scout build the trail and the store refill did: end 2 turns; nothing can be raised with an empty store surprised: nothing","result":"noted"}
+{"turn":295,"line":"end 2","result":"ok"}
+{"turn":295,"line":"note meant: let the levy feed the scout so it can build the trail toward clan 109 did: end 3 turns; with an empty store no raise or route can start surprised: only clan 163 at the capital trades at my market","result":"noted"}
+{"turn":298,"line":"end 3","result":"ok"}
+{"turn":298,"line":"why 746","result":"ok"}
+{"turn":298,"line":"why 749","result":"ok"}
+{"turn":298,"line":"why 163","result":"ok"}
+{"turn":298,"line":"note meant: watch where the levy goes did: end 1 turn and read the store surprised: the store reads 0 though the levy was 0.7 and the scout is gone","result":"noted"}
+{"turn":299,"line":"end 1","result":"ok"}
+{"turn":299,"line":"note meant: fill the store to the 5 food a raider pack needs did: end 4 turns; with 0.7 in store no raise, route or gift can act, and the levy comes in at festivals only surprised: the levy lands in bursts, not each turn","result":"noted"}
+{"turn":303,"line":"end 4","result":"ok"}
+{"turn":303,"line":"note meant: bring the unaligned clans just north and west of my capital onto my land so they lean my way and join did: claim 211, 210 (clan 614), 209 (clan 626), 208 (clan 380), 181, 180 (clan 440) on top of my land surprised: my armies cannot reach these clans by road, but the claim may","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,342,378,211,210,209,208,181,180]}","result":"refused: a claim can only cover land"}
+{"turn":303,"line":"note meant: test which tiles west of my capital I can claim did: claim 211 on top of my land surprised: a wider claim was refused as not land","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,342,378,211]}","result":"refused: a claim can only cover land"}
+{"turn":303,"line":"note meant: test which tiles west of my capital I can claim did: claim 181 on top of my land surprised: a wider claim was refused as not land","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,342,378,181]}","result":"refused: a claim can only cover land"}
+{"turn":303,"line":"note meant: test which tiles west of my capital I can claim did: claim 182 on top of my land surprised: a wider claim was refused as not land","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,344,345,346,381,342,378,182]}","result":"refused: a claim can only cover land"}
+{"turn":303,"line":"note meant: put unaligned clans 234 and 398 on my land so they lean my way, and cover clans 424 and 228 I won did: claim east 382, 383, 418, 419, 420, 455, 494 (clan 234), 534 (clan 398) surprised: tiles west of the capital are not land I can claim","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,382,383,418,419,420,455,494,534]}","result":"refused: a claim can only cover land"}
+{"turn":303,"line":"note meant: find which neighbouring tiles I may claim did: claim 382 on top of my land surprised: every wider claim so far says not land","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,382]}","result":"refused: a claim can only cover land"}
+{"turn":303,"line":"note meant: find which neighbouring tiles I may claim did: claim 418 on top of my land surprised: every wider claim so far says not land","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,418]}","result":"ok"}
+{"turn":303,"line":"note meant: find which neighbouring tiles I may claim did: claim 377 on top of my land surprised: every wider claim so far says not land","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377]}","result":"ok"}
+{"turn":303,"line":"note meant: find which neighbouring tiles I may claim did: claim 341 on top of my land surprised: every wider claim so far says not land","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,341]}","result":"refused: a claim can only cover land"}
+{"turn":303,"line":"note meant: grow my land toward the unaligned clans east did: claim tile 418 added to my land surprised: some tiles near my land are water","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418]}","result":"ok"}
+{"turn":303,"line":"note meant: grow my land toward the unaligned clans east did: claim tile 419 added to my land surprised: some tiles near my land are water","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419]}","result":"ok"}
+{"turn":303,"line":"note meant: grow my land toward the unaligned clans east did: claim tile 420 added to my land surprised: some tiles near my land are water","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420]}","result":"ok"}
+{"turn":303,"line":"note meant: grow my land toward the unaligned clans east did: claim tile 417 added to my land surprised: some tiles near my land are water","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417]}","result":"ok"}
+{"turn":303,"line":"note meant: grow my land toward the unaligned clans east did: claim tile 416 added to my land surprised: some tiles near my land are water","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,416]}","result":"refused: a claim can only cover land"}
+{"turn":303,"line":"note meant: grow my land toward the unaligned clans east did: claim tile 456 added to my land surprised: some tiles near my land are water","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,456]}","result":"ok"}
+{"turn":303,"line":"note meant: grow my land toward the unaligned clans east did: claim tile 455 added to my land surprised: some tiles near my land are water","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,456,455]}","result":"ok"}
+{"turn":303,"line":"note meant: grow my land toward the unaligned clans east did: claim tile 454 added to my land surprised: some tiles near my land are water","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,456,455,454]}","result":"refused: a claim can only cover land"}
+{"turn":303,"line":"note meant: grow my land toward the unaligned clans east did: claim tile 494 added to my land surprised: some tiles near my land are water","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,456,455,494]}","result":"ok"}
+{"turn":303,"line":"note meant: grow my land toward the unaligned clans east did: claim tile 493 added to my land surprised: some tiles near my land are water","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,456,455,494,493]}","result":"refused: a claim can only cover land"}
+{"turn":303,"line":"note meant: grow my land toward the unaligned clans east did: claim tile 495 added to my land surprised: some tiles near my land are water","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,456,455,494,495]}","result":"ok"}
+{"turn":303,"line":"note meant: grow my land toward the unaligned clans east did: claim tile 534 added to my land surprised: some tiles near my land are water","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,456,455,494,495,534]}","result":"ok"}
+{"turn":303,"line":"note meant: grow my land toward the unaligned clans east did: claim tile 533 added to my land surprised: some tiles near my land are water","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,456,455,494,495,534,533]}","result":"refused: a claim can only cover land"}
+{"turn":303,"line":"note meant: grow my land toward the unaligned clans east did: claim tile 532 added to my land surprised: some tiles near my land are water","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,456,455,494,495,534,532]}","result":"refused: a claim must be joined to the capital or a settlement: (-7, 12) is not"}
+{"turn":303,"line":"note meant: settle my land did: set claim to all accepted tiles surprised: nothing","result":"noted"}
+{"turn":303,"line":"{\"type\":\"claim\",\"tiles\":[212,213,214,243,244,245,246,275,276,277,278,279,308,309,310,311,312,342,344,345,346,378,381,377,418,419,420,417,456,455,494,495,534]}","result":"ok"}
+{"turn":303,"line":"note meant: see if clans 234 and 398, now on my land, lean my way did: end 1 turn surprised: the claim took 10 tiles east with no cost shown","result":"noted"}
+{"turn":304,"line":"end 1","result":"ok"}
+{"turn":304,"line":"note meant: reach 5 food to raise the next raider did: end 2 turns, the store is 3.1 and no other order adds people surprised: clan count went from 22 to 21","result":"noted"}
+{"turn":306,"line":"end 2","result":"ok"}
+{"turn":306,"line":"note meant: reach 5 food did: end 2 turns, store 3.8, nothing else to order surprised: nothing","result":"noted"}
+{"turn":308,"line":"end 2","result":"ok"}
+{"turn":308,"line":"note meant: reach 5 food did: end 1 turn surprised: nothing","result":"noted"}
+{"turn":309,"line":"end 1","result":"ok"}
+{"turn":309,"line":"note meant: win clan 234 on my east land did: raise a warrior if the store holds 5 surprised: nothing","result":"noted"}
+{"turn":309,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":309,"line":"note meant: reach 5 food did: end 1 turn, 4.6 in store surprised: nothing","result":"noted"}
+{"turn":310,"line":"end 1","result":"ok"}
+{"turn":310,"line":"note meant: win clan 234 did: raise a warrior surprised: nothing","result":"noted"}
+{"turn":310,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":310,"line":"note meant: reach 5 food did: end 1 turn, 4.8 in store surprised: nothing","result":"noted"}
+{"turn":311,"line":"end 1","result":"ok"}
+{"turn":311,"line":"note meant: win clan 234 did: raise a warrior surprised: nothing","result":"noted"}
+{"turn":311,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":311,"line":"note meant: check that keep is not holding back the raise did: set keep back to the default (null) surprised: raise refused at 5.0 in store","result":"noted"}
+{"turn":311,"line":"{\"type\":\"setKeep\",\"food\":null}","result":"ok"}
+{"turn":311,"line":"note meant: win clan 234 did: raise a warrior surprised: nothing","result":"noted"}
+{"turn":311,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":311,"line":"note meant: get just over 5 food did: end 1 turn surprised: the store at 5.0 still cannot fill one pack","result":"noted"}
+{"turn":312,"line":"end 1","result":"ok"}
+{"turn":312,"line":"note meant: win clan 234 did: raise a warrior surprised: nothing","result":"noted"}
+{"turn":312,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":312,"line":"note meant: win clan 234 at 494 (-8,14), now on my land did: march army 823 there, 3 turns surprised: nothing","result":"noted"}
+{"turn":312,"line":"{\"type\":\"move\",\"unit\":823,\"to\":494}","result":"ok"}
+{"turn":312,"line":"note meant: march did: end 3 turns, the army is on the march and the store is empty so nothing else can be ordered surprised: nothing","result":"noted"}
+{"turn":315,"line":"end 3","result":"ok"}
+{"turn":315,"line":"note meant: win clan 398 at 534 (-7,14) did: march army 823 there, 1 turn surprised: the army reads cut off though 494 is on my claim","result":"noted"}
+{"turn":315,"line":"{\"type\":\"move\",\"unit\":823,\"to\":534}","result":"ok"}
+{"turn":315,"line":"note meant: arrive and win did: end 1 surprised: nothing","result":"noted"}
+{"turn":316,"line":"end 1","result":"ok"}
+{"turn":316,"line":"note meant: win clan 570 at 658 (-4,12), 7.2 people did: march army 823 there, 1 turn, before its pack runs dry surprised: nothing","result":"noted"}
+{"turn":316,"line":"{\"type\":\"move\",\"unit\":823,\"to\":658}","result":"ok"}
+{"turn":316,"line":"note meant: arrive and win did: end 1 surprised: nothing","result":"noted"}
+{"turn":317,"line":"end 1","result":"ok"}
+{"turn":317,"line":"note meant: win clan 573 at 745 (-2,10), 7.1 people, before hunger sends the army home did: march 823 there, 1 turn surprised: nothing","result":"noted"}
+{"turn":317,"line":"{\"type\":\"move\",\"unit\":823,\"to\":745}","result":"ok"}
+{"turn":317,"line":"note meant: arrive and win did: end 1 surprised: nothing","result":"noted"}
+{"turn":318,"line":"end 1","result":"ok"}
+{"turn":318,"line":"note meant: try one more clan, 576 at 792 (-1,11), with army 823 at hunger 2; if it disbands its man goes home, no loss did: march there surprised: one warrior won 4 clans on one 5-food pack","result":"noted"}
+{"turn":318,"line":"{\"type\":\"move\",\"unit\":823,\"to\":792}","result":"ok"}
+{"turn":318,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":319,"line":"end 1","result":"ok"}
+{"turn":319,"line":"note meant: keep 823 winning clans nearby; reach names a far clan but clan 665 at 841 (0,13) is two tiles off did: march there surprised: the army ate again at clan 576 and its hunger reset","result":"noted"}
+{"turn":319,"line":"{\"type\":\"move\",\"unit\":823,\"to\":841}","result":"ok"}
+{"turn":319,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":320,"line":"end 1","result":"ok"}
+{"turn":320,"line":"why 823","result":"ok"}
+{"turn":320,"line":"note meant: win clan 356 at 532 (-7,12), 2 steps from the army did: march 823 there; clan 665 turned out 25 steps away round water surprised: the march to 841 led back west","result":"noted"}
+{"turn":320,"line":"{\"type\":\"move\",\"unit\":823,\"to\":532}","result":"ok"}
+{"turn":320,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":321,"line":"end 1","result":"ok"}
+{"turn":321,"line":"note meant: let 823 reach clan 356 if hunger allows did: end 1 turn surprised: the route to 532 runs back through 494, water between","result":"noted"}
+{"turn":322,"line":"end 1","result":"ok"}
+{"turn":322,"line":"note checkpoint: standing 10.5 (from 4.2 at the pick) raising: one-warrior armies walking onto unaligned clan homes, a clan a turn, plus my clans growing and dividing blocking: the store gets 0.7 a turn of levy because only clan 163 trades at my market, so a 5-food raider pack takes 6 turns; water makes marches long next: raise each time the store reaches 5 and claim land along the way so armies stay supplied","result":"noted"}
+{"turn":322,"line":"note meant: reach 5 food did: end 2 turns, store 4.3 and nothing else to order surprised: army 823 went home from hunger before reaching 356","result":"noted"}
+{"turn":324,"line":"end 2","result":"ok"}
+{"turn":324,"line":"note meant: next raider did: raise a warrior surprised: nothing","result":"noted"}
+{"turn":324,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":324,"line":"note meant: reach 5 food did: end 2 turns surprised: nothing","result":"noted"}
+{"turn":326,"line":"end 2","result":"ok"}
+{"turn":326,"line":"note meant: next raider did: raise a warrior surprised: nothing","result":"noted"}
+{"turn":326,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":326,"line":"note meant: win the cluster of clans in the south-east, starting with 401 at 386 (-11,20), near clans 16 and 64 I won before did: march army 834 there surprised: I lead on Standing now, 10.6 to Red 10.5","result":"noted"}
+{"turn":326,"line":"{\"type\":\"move\",\"unit\":834,\"to\":386}","result":"ok"}
+{"turn":326,"line":"why 834","result":"ok"}
+{"turn":326,"line":"note meant: march to clan 401 did: end 3 turns, army on the march and the store empty surprised: nothing","result":"noted"}
+{"turn":329,"line":"end 3","result":"ok"}
+{"turn":329,"line":"note meant: reach clan 401 did: end 2 turns, on the march surprised: army is cut off on my own claim at (-10,15)","result":"noted"}
+{"turn":331,"line":"end 2","result":"ok"}
+{"turn":331,"line":"note meant: win clan 37 at 540 (-7,20), 7.2 people did: march 834 there, 1 turn surprised: nothing","result":"noted"}
+{"turn":331,"line":"{\"type\":\"move\",\"unit\":834,\"to\":540}","result":"ok"}
+{"turn":331,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":332,"line":"end 1","result":"ok"}
+{"turn":332,"line":"note meant: win clan 6 at 666 (-4,20) did: march 834 there, 1 turn, hunger 1 so it has a turn or two left surprised: nothing","result":"noted"}
+{"turn":332,"line":"{\"type\":\"move\",\"unit\":834,\"to\":666}","result":"ok"}
+{"turn":332,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":333,"line":"end 1","result":"ok"}
+{"turn":333,"line":"note meant: try clan 48 at 665 (-4,19), the next tile, before hunger sends 834 home did: march there surprised: nothing","result":"noted"}
+{"turn":333,"line":"{\"type\":\"move\",\"unit\":834,\"to\":665}","result":"ok"}
+{"turn":333,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":334,"line":"end 1","result":"ok"}
+{"turn":334,"line":"note meant: start a settlement east so my clans there have a market and store near them did: signpost tile 495 surprised: the view says no good sites nearby","result":"noted"}
+{"turn":334,"line":"{\"type\":\"signpost\",\"tile\":495}","result":"ok"}
+{"turn":334,"line":"note meant: start a settlement east so my clans there have a market and store near them did: signpost tile 456 surprised: the view says no good sites nearby","result":"noted"}
+{"turn":334,"line":"{\"type\":\"signpost\",\"tile\":456}","result":"ok"}
+{"turn":334,"line":"note meant: start a settlement east so my clans there have a market and store near them did: signpost tile 419 surprised: the view says no good sites nearby","result":"noted"}
+{"turn":334,"line":"{\"type\":\"signpost\",\"tile\":419}","result":"ok"}
+{"turn":334,"line":"note meant: start a settlement east so my clans there have a market and store near them did: signpost tile 417 surprised: the view says no good sites nearby","result":"noted"}
+{"turn":334,"line":"{\"type\":\"signpost\",\"tile\":417}","result":"refused: a civ keeps 3 signposts at a time: remove one first"}
+{"turn":334,"line":"note meant: fill the store to 5 for the next raider and let clans take up the signposts did: end 3 turns; with 3.8 food nothing can be raised surprised: three signposts were all accepted","result":"noted"}
+{"turn":337,"line":"end 3","result":"ok"}
+{"turn":337,"line":"note meant: next raider did: raise a warrior surprised: nothing","result":"noted"}
+{"turn":337,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":337,"line":"note meant: reach 5 food did: end 2 turns surprised: nothing","result":"noted"}
+{"turn":339,"line":"end 2","result":"ok"}
+{"turn":339,"line":"note meant: next raider did: raise a warrior surprised: nothing","result":"noted"}
+{"turn":339,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":339,"line":"note meant: sweep the dense south cluster (clans 133, 68, 571, 48, 66, 47, 3) with army 841 did: march to clan 133 at 462 (-9,21) first surprised: nothing","result":"noted"}
+{"turn":339,"line":"{\"type\":\"move\",\"unit\":841,\"to\":462}","result":"ok"}
+{"turn":339,"line":"why 841","result":"ok"}
+{"turn":339,"line":"note meant: march to clan 133, 15 steps did: end 4 turns, the army is on the march and the store is empty surprised: nothing","result":"noted"}
+{"turn":343,"line":"end 4","result":"ok"}
+{"turn":343,"line":"note meant: reach clan 133 did: end 1 surprised: the walk ate the whole pack before arriving","result":"noted"}
+{"turn":344,"line":"end 1","result":"ok"}
+{"turn":344,"line":"note meant: try clan 68 at 501 (-8,21), next tile, at hunger 2 did: march 841 there surprised: nothing","result":"noted"}
+{"turn":344,"line":"{\"type\":\"move\",\"unit\":841,\"to\":501}","result":"ok"}
+{"turn":344,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":345,"line":"end 1","result":"ok"}
+{"turn":345,"line":"note meant: win clan 48 at 665 (-4,19) did: march 841 there, 1 turn, it was resupplied surprised: hunger reset to 0 after the resupply","result":"noted"}
+{"turn":345,"line":"{\"type\":\"move\",\"unit\":841,\"to\":665}","result":"ok"}
+{"turn":345,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":346,"line":"end 1","result":"ok"}
+{"turn":346,"line":"note meant: win clan 3 at 753 (-2,19) did: march 841 there, 1 turn surprised: nothing","result":"noted"}
+{"turn":346,"line":"{\"type\":\"move\",\"unit\":841,\"to\":753}","result":"ok"}
+{"turn":346,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":347,"line":"end 1","result":"ok"}
+{"turn":347,"line":"note meant: clan 3 moved its home to (-2,19); follow it did: march 841 to 754 surprised: the clan moved off the tile I marched to","result":"noted"}
+{"turn":347,"line":"{\"type\":\"move\",\"unit\":841,\"to\":754}","result":"ok"}
+{"turn":347,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":348,"line":"end 1","result":"ok"}
+{"turn":348,"line":"note meant: win clan 42 at 848 (0,20) did: march 841 there, 1 turn, resupplied again surprised: three clans sharing one home joined at once","result":"noted"}
+{"turn":348,"line":"{\"type\":\"move\",\"unit\":841,\"to\":848}","result":"ok"}
+{"turn":348,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":349,"line":"end 1","result":"ok"}
+{"turn":349,"line":"note meant: win clan 59 at 937 (2,16) did: march 841 there, 1 turn surprised: nothing","result":"noted"}
+{"turn":349,"line":"{\"type\":\"move\",\"unit\":841,\"to\":937}","result":"ok"}
+{"turn":349,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":350,"line":"end 1","result":"ok"}
+{"turn":350,"line":"note meant: win clan 110 at 797 (-1,16), 7.7 people, and step off Red land where a hungry army surrenders did: march 841 there surprised: the view warns it is cut off by Red land and surrenders at 3 hungry turns","result":"noted"}
+{"turn":350,"line":"{\"type\":\"move\",\"unit\":841,\"to\":797}","result":"ok"}
+{"turn":350,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":351,"line":"end 1","result":"ok"}
+{"turn":351,"line":"note checkpoint: standing 13.5 raising: raiders of one warrior win 3 to 7 clans each in the south and east; 23 clans joined since the pick blocking: the store fills at about 0.4 a turn, so a raider every 12 turns; Red army freed clan 59 near its land next: raise at 5 food and sweep 66, 571, 360 in the south, then 110, 9, 34 east","result":"noted"}
+{"turn":352,"line":"end 1","result":"ok"}
+{"turn":352,"line":"note meant: next raider did: raise a warrior surprised: nothing","result":"noted"}
+{"turn":352,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":352,"line":"note meant: find a short march to clans south of my capital did: march army 848 to clan 470 at 217 (-16,21) surprised: nothing","result":"noted"}
+{"turn":352,"line":"{\"type\":\"move\",\"unit\":848,\"to\":217}","result":"ok"}
+{"turn":352,"line":"why 848","result":"ok"}
+{"turn":352,"line":"note meant: try clan 360 at 316 (-13,21) instead; 470 is 28 steps round water did: march army 848 there surprised: 470 is 28 steps away","result":"noted"}
+{"turn":352,"line":"{\"type\":\"move\",\"unit\":848,\"to\":316}","result":"ok"}
+{"turn":352,"line":"why 848","result":"ok"}
+{"turn":352,"line":"note meant: pick the nearest dense cluster for army 848 did: test march to 304 surprised: south clans are 14 to 28 steps","result":"noted"}
+{"turn":352,"line":"{\"type\":\"move\",\"unit\":848,\"to\":304}","result":"ok"}
+{"turn":352,"line":"why 848","result":"ok"}
+{"turn":352,"line":"note meant: pick the nearest dense cluster for army 848 did: test march to 409 surprised: south clans are 14 to 28 steps","result":"noted"}
+{"turn":352,"line":"{\"type\":\"move\",\"unit\":848,\"to\":409}","result":"ok"}
+{"turn":352,"line":"why 848","result":"ok"}
+{"turn":352,"line":"note meant: pick the nearest dense cluster for army 848 did: test march to 528 surprised: south clans are 14 to 28 steps","result":"noted"}
+{"turn":352,"line":"{\"type\":\"move\",\"unit\":848,\"to\":528}","result":"ok"}
+{"turn":352,"line":"why 848","result":"ok"}
+{"turn":352,"line":"note meant: sweep the north-east cluster (668, 245, 728, 739, 347) did: march army 848 to clan 668 at 528 (-7,8), 9 steps, the shortest I found surprised: nothing","result":"noted"}
+{"turn":352,"line":"{\"type\":\"move\",\"unit\":848,\"to\":528}","result":"ok"}
+{"turn":352,"line":"note meant: on the march did: end 2 turns, nothing else to order with an empty store surprised: nothing","result":"noted"}
+{"turn":354,"line":"end 2","result":"ok"}
+{"turn":354,"line":"note meant: reach clan 668 did: end 2 turns, on the march over rough ground surprised: two turns covered only 3 tiles","result":"noted"}
+{"turn":356,"line":"end 2","result":"ok"}
+{"turn":356,"line":"note meant: win clan 245 at 611 (-5,8), which reach names next did: march 848 there surprised: reach no longer names clan 668","result":"noted"}
+{"turn":356,"line":"{\"type\":\"move\",\"unit\":848,\"to\":611}","result":"ok"}
+{"turn":356,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":357,"line":"end 1","result":"ok"}
+{"turn":357,"line":"note meant: win clan 347 at 608 (-5,5) before hunger sends 848 home did: march there surprised: nothing","result":"noted"}
+{"turn":357,"line":"{\"type\":\"move\",\"unit\":848,\"to\":608}","result":"ok"}
+{"turn":357,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":358,"line":"end 1","result":"ok"}
+{"turn":358,"line":"note meant: fill the store to 5 for the next raider did: end 4 turns; store 3.4 at about 0.4 a turn, no order adds people until then surprised: hunger hit before 347","result":"noted"}
+{"turn":362,"line":"end 4","result":"ok"}
+{"turn":362,"line":"note meant: next raider did: raise a warrior surprised: nothing","result":"noted"}
+{"turn":362,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":362,"line":"note meant: reach 5 food did: end 1 surprised: nothing","result":"noted"}
+{"turn":363,"line":"end 1","result":"ok"}
+{"turn":363,"line":"note meant: next raider did: raise a warrior surprised: nothing","result":"noted"}
+{"turn":363,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":363,"line":"note meant: get just over 5 food did: end 1 surprised: 5.0 shown still is not enough, it must round down from below 5","result":"noted"}
+{"turn":364,"line":"end 1","result":"ok"}
+{"turn":364,"line":"note meant: next raider did: raise a warrior surprised: nothing","result":"noted"}
+{"turn":364,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":364,"line":"note meant: win clan 356 at 532 (-7,12), then the clans round (-8,5) did: march army 857 there, 4 turns surprised: nothing","result":"noted"}
+{"turn":364,"line":"{\"type\":\"move\",\"unit\":857,\"to\":532}","result":"ok"}
+{"turn":364,"line":"note meant: on the march did: end 4 turns, nothing else can be ordered with 0.2 in store surprised: nothing","result":"noted"}
+{"turn":368,"line":"end 4","result":"ok"}
+{"turn":368,"line":"note meant: pick the nearest clan for army 857 did: test march to 528 surprised: nothing","result":"noted"}
+{"turn":368,"line":"{\"type\":\"move\",\"unit\":857,\"to\":528}","result":"ok"}
+{"turn":368,"line":"why 857","result":"ok"}
+{"turn":368,"line":"note meant: pick the nearest clan for army 857 did: test march to 485 surprised: nothing","result":"noted"}
+{"turn":368,"line":"{\"type\":\"move\",\"unit\":857,\"to\":485}","result":"ok"}
+{"turn":368,"line":"why 857","result":"ok"}
+{"turn":368,"line":"note meant: pick the nearest clan for army 857 did: test march to 446 surprised: nothing","result":"noted"}
+{"turn":368,"line":"{\"type\":\"move\",\"unit\":857,\"to\":446}","result":"ok"}
+{"turn":368,"line":"why 857","result":"ok"}
+{"turn":368,"line":"note meant: pick the nearest clan for army 857 did: test march to 742 surprised: nothing","result":"noted"}
+{"turn":368,"line":"{\"type\":\"move\",\"unit\":857,\"to\":742}","result":"ok"}
+{"turn":368,"line":"why 857","result":"ok"}
+{"turn":368,"line":"note meant: win clan 668 at 528 (-7,8), 5 steps did: march army 857 there; it was resupplied at 356 surprised: nothing","result":"noted"}
+{"turn":368,"line":"{\"type\":\"move\",\"unit\":857,\"to\":528}","result":"ok"}
+{"turn":368,"line":"note meant: on the march did: end 2 surprised: nothing","result":"noted"}
+{"turn":370,"line":"end 2","result":"ok"}
+{"turn":370,"line":"note meant: try clan 347 at 608 (-5,5) at hunger 2 did: march 857 there; if hunger sends it home the man goes back to his clan surprised: nothing","result":"noted"}
+{"turn":370,"line":"{\"type\":\"move\",\"unit\":857,\"to\":608}","result":"ok"}
+{"turn":370,"line":"note meant: arrive did: end 1 surprised: nothing","result":"noted"}
+{"turn":371,"line":"end 1","result":"ok"}
+{"turn":371,"line":"note meant: fill the store for one last raider did: end 3 turns; 3.8 in store and nothing else to order surprised: nothing","result":"noted"}
+{"turn":374,"line":"end 3","result":"ok"}
+{"turn":374,"line":"note meant: last raider did: raise a warrior surprised: nothing","result":"noted"}
+{"turn":374,"line":"{\"type\":\"raise\",\"n\":1}","result":"refused: the store can't fill their packs"}
+{"turn":374,"line":"note meant: reach 5 food did: end 2 turns surprised: nothing","result":"noted"}
+{"turn":376,"line":"end 2","result":"ok"}
+{"turn":376,"line":"note meant: last raider did: raise a warrior surprised: nothing","result":"noted"}
+{"turn":376,"line":"{\"type\":\"raise\",\"n\":1}","result":"ok"}
+{"turn":376,"line":"note meant: win one more clan in the turns left: clan 601 at 304 (-13,9), 10 steps, the nearest unaligned home did: march army 866 there surprised: nothing","result":"noted"}
+{"turn":376,"line":"{\"type\":\"move\",\"unit\":866,\"to\":304}","result":"ok"}
+{"turn":376,"line":"note meant: on the march did: end 3 turns, the army is marching and the store is empty surprised: nothing","result":"noted"}
+{"turn":379,"line":"end 3","result":"ok"}
+{"turn":379,"line":"note meant: reach the 100th turn with 866 still marching on clan 601 did: end 1 surprised: the march over the hills is slow","result":"noted"}
+{"turn":380,"line":"end 1","result":"ok"}
+{"turn":380,"line":"note checkpoint: standing 14.1 (4.2 at the pick), leading Red 10.9 raising: one-warrior raiders walking onto unaligned clan homes, 26 clans joined blocking: a 0.4-a-turn store refill and long marches round water and hills next: none, game over at 100","result":"noted"}
+{"turn":380,"line":"note could not tell: armies: how many steps a march takes before ordering it (clans that look adjacent were 15 to 28 steps away), and why an army on my own claim reads cut off from its capital","result":"noted"}
+{"turn":380,"line":"note could not tell: gift and levy: why my clans on my own land do not trade at the capital market, and what would bring them into it; the gift reached no clan the whole game","result":"noted"}
+{"turn":380,"line":"note could not tell: claim: which tiles count as land; tiles next to my capital were refused as not land with no map of which are water or mountain","result":"noted"}
+{"turn":380,"line":"note could not tell: keep: whether keep did anything; changing it never changed the store, and the store at a shown 5.0 could not fill a 5.0 pack","result":"noted"}
+{"turn":380,"line":"note could not tell: signpost: whether my three signposts did anything; no settlement or feed line came from them","result":"noted"}
+{"turn":380,"line":"note could not tell: scout: that an idle scout at the capital eats the store and starves; it lost its people before I knew a route needed food","result":"noted"}

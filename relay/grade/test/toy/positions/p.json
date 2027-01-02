@@ -1,0 +1,5 @@
+{"name": "p", "map": {"size": "small", "seed": 1}, "built": "toy", "civs": ["Red", "Blue"],
+ "marks": {"A": 4, "H": 5, "R": 6},
+ "units": {"a": {"civ": "Red", "kind": "camp"}},
+ "spec": {"civs": [{"tile": 0}, {"tile": 1}], "lead": 0, "armies": [{"civ": 0, "at": {"tile": 4}, "people": 8}],
+          "clans": [{"home": {"tile": 5}, "people": 4, "civ": null}, {"home": {"tile": 6}, "people": 4, "civ": 1}]}}

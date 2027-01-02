@@ -1,0 +1,22 @@
+{
+  "note": "The page grades on bench/547-pages (relay/bench/547/pages/<n>/page.md), by head. The results of a run on one of these heads, with no patch or decoy, set the grader's verdicts beside them.",
+  "heads": {
+    "e702fe6": {
+      "page grade": "#647, relay/bench/547/pages/647/page.md",
+      "verdicts": { "P1": "met", "P2": "met", "P3": "partly", "P4": "met", "P5": "met", "P6": "met", "P7": "met", "P8": "met", "P9": "met", "P10": "met", "P11": "met", "P12": "met" },
+      "reasons": {
+        "P3": "The page grade could not reach the rival-land half: its armies starved or surrendered on the march into a rival's land. The grader's position puts a rival's clan beside Red's fed army, reaches the half, and the rule held on every turn."
+      }
+    },
+    "fc8e955": {
+      "page grade": "#648, relay/bench/547/pages/648/page.md",
+      "verdicts": { "P1": "met", "P2": "met", "P3": "met", "P4": "met", "P5": "met", "P6": "met", "P7": "partly", "P8": "met", "P9": "met", "P10": "not met", "P11": "met", "P12": "met" },
+      "reasons": {
+        "P7": "The page grade counted the clans the text view leaves out of its listing; the check asks only of the clans it lists, and every one of those names its civ."
+      }
+    }
+  },
+  "replaced": {
+    "P10": "the AI's play is read by the puzzles and the matches (the model watch is gone)"
+  }
+}
