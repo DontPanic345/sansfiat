@@ -149,8 +149,9 @@ function render(j, { bench, review, lookRows, o }) {
   const pz = s.puzzles;
   if (pz?.summary) {
     add(`Score ${pct(pz.summary.mean)} over ${pz.summary.n} puzzles (${Object.entries(pz.summary.byKind ?? {}).map(([k, v]) => `${k} ${pct(v.mean)} of ${v.n}`).join(', ')}).${pz.summary.signed ? ` Signed off ${pz.summary.signed}.` : ' **Puzzles not signed off.**'}`, '');
-    add('| Puzzle | Kind | Outcome | Score |', '|---|---|---|---|');
-    for (const r of pz.results) add(`| ${r.id} | ${r.kind} | ${r.outcome ?? r.error ?? ''} | ${r.score} |`);
+    add('Each score is where the AI\'s Standing lies between the worst option (0) and the best (1).', '');
+    add('| Puzzle | Kind | Standing | The options | Score |', '|---|---|---|---|---|');
+    for (const r of pz.results) add(`| ${r.id}${r.floor ? ' (floor)' : ''} | ${r.kind} | ${r.error ?? pct(r.standing)} | ${Object.entries(r.options ?? {}).map(([k, v]) => `${k} ${pct(v)}`).join(', ')} | ${r.score} |`);
   } else add('Not played.');
   add('', '## The matches', '');
   const m = s.matches;

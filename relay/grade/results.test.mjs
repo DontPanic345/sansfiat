@@ -51,7 +51,7 @@ function parts(dir, { models }) {
   w('part-page/page.json', { results: [{ ...chk('P1', ['AC1'], true), shot: 'shots/P1.png' }] });
   w('part-page/shots/P1.png', 'png');
   w('part-cli/cli.json', { results: [] });
-  w('part-puzzles/puzzles.json', { results: [{ id: 'a', kind: 'take', outcome: 'good', score: 1 }], summary: { n: 1, mean: 1, byKind: { take: { n: 1, mean: 1 } }, signed: null, note: 'puzzles not signed off' } });
+  w('part-puzzles/puzzles.json', { results: [{ id: 'a', kind: 'take', standing: 0.2, options: { hold: 0.1, 'H and stay': 0.2 }, score: 1 }], summary: { n: 1, mean: 1, byKind: { take: { n: 1, mean: 1 } }, signed: null, note: 'puzzles not signed off' } });
   w('part-matches/matches.json', { matches: { rating: 0.6, lo: 0.55, hi: 0.65, elo: 70, eloLo: 30, eloHi: 110, games: 4, pairs: 2, ties: 0 }, minutes: 3.3, compileSeconds: 30, readings: { d7: [], checks: [], lines: {} } });
   if (models) {
     w('part-review/review.md', 'a review\nScore: 3/6\n');

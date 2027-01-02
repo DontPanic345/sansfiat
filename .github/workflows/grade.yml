@@ -111,10 +111,10 @@ jobs:
         with:
           tool: wasm-bindgen-cli@0.2.128
       - name: Build the page and the CLI
-        working-directory: head/engine
         run: |
-          ./build-web.sh
-          cargo build --release -p sansfiat
+          head/engine/build-web.sh
+          node relay/grade/grade.mjs small-sweep --head head
+          cd head/engine && cargo build --release -p sansfiat
       - uses: actions/upload-artifact@v4
         with:
           name: build
