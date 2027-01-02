@@ -1,0 +1,16 @@
+large:8 pick 309: herders with no animals 0; route-turns 4944, offered nothing 0; obsidian past 100x 158, a visitor's 0; army-turns over one animal a person 0; starving 0.0469
+medium:8 pick 280: herders with no animals 0; route-turns 1811, offered nothing 0; obsidian past 100x 1, a visitor's 0; army-turns over one animal a person 0; starving 0.0372
+medium:9 pick 294: herders with no animals 0; route-turns 1305, offered nothing 0; obsidian past 100x 83, a visitor's 2; army-turns over one animal a person 0; starving 0.0472
+small:2 pick 281: herders with no animals 0; route-turns 1246, offered nothing 0; obsidian past 100x 2, a visitor's 0; army-turns over one animal a person 0; starving 0.0541
+small:200 pick 238: herders with no animals 0; route-turns 683, offered nothing 0; obsidian past 100x 1, a visitor's 0; army-turns over one animal a person 0; starving 0.0615
+small:201 pick 258: herders with no animals 0; route-turns 643, offered nothing 0; obsidian past 100x 14, a visitor's 1; army-turns over one animal a person 0; starving 0.0595
+small:202 pick 225: herders with no animals 0; route-turns 380, offered nothing 0; obsidian past 100x 117, a visitor's 2; army-turns over one animal a person 0; starving 0.0735
+small:203 pick 223: herders with no animals 0; route-turns 876, offered nothing 0; obsidian past 100x 36, a visitor's 0; army-turns over one animal a person 0; starving 0.0508
+small:204 pick 208: herders with no animals 0; route-turns 688, offered nothing 0; obsidian past 100x 0, a visitor's 0; army-turns over one animal a person 0; starving 0.0535
+small:205 pick 243: herders with no animals 0; route-turns 519, offered nothing 0; obsidian past 100x 0, a visitor's 0; army-turns over one animal a person 0; starving 0.0353
+small:206 pick 186: herders with no animals 0; route-turns 677, offered nothing 0; obsidian past 100x 0, a visitor's 0; army-turns over one animal a person 0; starving 0.0573
+small:207 pick 266: herders with no animals 0; route-turns 575, offered nothing 0; obsidian past 100x 0, a visitor's 0; army-turns over one animal a person 0; starving 0.0768
+small:3 pick 179: herders with no animals 0; route-turns 421, offered nothing 0; obsidian past 100x 3, a visitor's 0; army-turns over one animal a person 0; starving 0.0482
+small:48 pick 238: herders with no animals 0; route-turns 647, offered nothing 0; obsidian past 100x 0, a visitor's 0; army-turns over one animal a person 0; starving 0.0512
+small:6 pick 250: herders with no animals 0; route-turns 493, offered nothing 0; obsidian past 100x 1, a visitor's 0; army-turns over one animal a person 0; starving 0.0631
+small:9 pick 249: herders with no animals 0; route-turns 949, offered nothing 0; obsidian past 100x 28, a visitor's 1; army-turns over one animal a person 0; starving 0.0544

@@ -1,0 +1,235 @@
+diff --git a/engine/core/src/civs.rs b/engine/core/src/civs.rs
+index aac7fc4..052e615 100644
+--- a/engine/core/src/civs.rs
++++ b/engine/core/src/civs.rs
+@@ -501,6 +501,19 @@ pub fn keep(w: &World, civ: u32) -> f64 {
+     }
+ }
+ 
++/// What the levy at clan `c`'s festival has room for of each good that isn't eaten: none where its own civ
++/// levies nothing.
++pub(crate) fn levy_room(w: &World, c: &crate::Clan) -> Basket {
++    let none = [0.0; N];
++    let (Some(civ), Some(m)) = (c.civ, c.market.and_then(|m| w.markets.get(&m))) else { return none };
++    let Some(seat) = crate::settle::seat(w, civ, m.tile).filter(|_| w.config.army) else { return none };
++    if w.civs.get(&civ).is_none_or(|k| k.is_out() || (seat.settlement.is_none() && k.besieged)) {
++        return none;
++    }
++    let holds = crate::actors::civ_holds(seat.cap);
++    std::array::from_fn(|g| if GOOD[g].eaten { 0.0 } else { (holds[g] - seat.actor.store[g]).max(0.0) })
++}
++
+ /// The levy at market `mid`, a capital's or a settlement's: each clan there that is the civ's pays
+ /// `CIV.levy` of the food it brought into the store there (the civ's at its capital, the settlement's own), in
+ /// id order until the store is at its cap (`CIV.store_cap`, `SETTLE.store_cap`), and `CIV.levy_goods` of the salt
+diff --git a/engine/core/src/clans.rs b/engine/core/src/clans.rs
+index f16dae8..f20a0ac 100644
+--- a/engine/core/src/clans.rs
++++ b/engine/core/src/clans.rs
+@@ -265,6 +265,7 @@ pub fn harvest(w: &mut World) {
+     // `Tile.field` (the room `fields::room` leaves it) and the stock, and a clan gathers only its own
+     // claims, so no two clans read one stock.
+     beer::plan(w);
++    let mut stayed = Vec::new();
+     let mut reaps: Vec<(u32, Walks, Vec<f64>, reap::Reaped)> = Vec::new();
+     for id in shuffled(w) {
+         let c = &w.clans[&id];
+@@ -275,7 +276,17 @@ pub fn harvest(w: &mut World) {
+             reap::Reaped::empty(walks.tiles.len())
+         } else {
+             let gathers: Vec<bool> = walks.tiles.iter().map(|&t| homes::gathers(w, id, t)).collect();
+-            reap::reap(w, id, c.people, &c.larder(), &c.routes, &walks.tiles, &yearly, Split::actual(c), &gathers)
++            let reap =
++                |split| reap::reap(w, id, c.people, &c.larder(), &c.routes, &walks.tiles, &yearly, split, &gathers);
++            let split = Split::actual(c);
++            let reaped = reap(split);
++            // A trader with nothing to carry stays and works.
++            if c.trading.is_some() && split.trade > 0.0 && !crate::trading::laden(w, c, &reaped) {
++                stayed.push(id);
++                reap(Split { trade: 0.0, ..split })
++            } else {
++                reaped
++            }
+         };
+         reaps.push((id, walks, yearly, reaped));
+     }
+@@ -345,6 +356,9 @@ pub fn harvest(w: &mut World) {
+         c.sown = sown;
+         crate::trading::walked(w, id);
+     }
++    for id in stayed {
++        crate::trading::stay(w, id);
++    }
+     fields::index_sowers(w);
+ }
+ 
+diff --git a/engine/core/src/herds.rs b/engine/core/src/herds.rs
+index 8326b35..18f7d27 100644
+--- a/engine/core/src/herds.rs
++++ b/engine/core/src/herds.rs
+@@ -48,6 +48,9 @@ pub fn breed(head: f64, carry: f64) -> f64 {
+ /// What the harvest may take of a herd of `head` that bred `change`: what stands past `HERD.keep` of
+ /// `carry`.
+ pub fn take(head: f64, change: f64, carry: f64) -> f64 {
++    if carry <= 0.0 {
++        return 0.0;
++    }
+     (head + change - HERD.keep * carry).max(0.0)
+ }
+ 
+diff --git a/engine/core/src/markets/clearing.rs b/engine/core/src/markets/clearing.rs
+index 4a91f51..cd87f07 100644
+--- a/engine/core/src/markets/clearing.rs
++++ b/engine/core/src/markets/clearing.rs
+@@ -180,39 +180,62 @@ fn visit_row(clan: &Clan, v: &Visit) -> Row {
+     Row { owner: Owner::Clan(clan.id), brought, kept, worth: v.worth }
+ }
+ 
+-/// Clears `rows` at `prices` so that every visitor can carry home its part. `visiting` holds each visitor's row
+-/// and capacity. A visitor whose part is too heavy leaves some of its offer at home and the market clears again,
+-/// so nothing is cut from a part once allotted. After `VISIT.rounds`, one still too heavy offers nothing.
++/// Clears `rows` once, from `prices`, with every visitor's whole offer there, then fits each visitor's trade to
++/// what its walkers carry. `visiting` holds each visitor's row and capacity. One whose part is too heavy leaves at
++/// home what it doesn't sell, and of its exchange only the part whose return it can carry stands, at the market's
++/// prices: those who hold what it sold hand back the rest, each by its share, for the goods that paid for it. So
++/// a small load never makes a ware look scarce. Past `VISIT.rounds` one still too heavy trades nothing.
+ fn clear_within(rows: &mut [Row], visiting: &[(usize, f64)], prices: &Basket) -> Clearing {
+-    let mut start = *prices;
++    let brought: Vec<Basket> = rows.iter().map(|r| r.brought).collect();
++    let worths: Vec<Basket> = rows.iter().map(|r| r.worth).collect();
++    let mut c = clear(&brought, &worths, prices, &Params::default());
+     let mut round = 0;
+     loop {
+-        let brought: Vec<Basket> = rows.iter().map(|r| r.brought).collect();
+-        let worths: Vec<Basket> = rows.iter().map(|r| r.worth).collect();
+-        let c = clear(&brought, &worths, &start, &Params::default());
+         let mut fits = true;
+         for &(i, capacity) in visiting {
+-            let heavy = weight(&c.after[i]);
+-            // Its own offer fits by `visit_row`, to a rounding.
+-            if heavy <= capacity * (1.0 + 1e-12) {
++            if weight(&c.after[i]) <= capacity * (1.0 + 1e-12) {
+                 continue;
+             }
+             fits = false;
+-            let part = if round < VISIT.rounds { VISIT.trim * capacity / heavy } else { 0.0 };
++            // What it doesn't sell stays at home.
+             let row = &mut rows[i];
++            let bought: Basket = std::array::from_fn(|g| (c.after[i][g] - row.brought[g]).max(0.0));
++            let sold: Basket = std::array::from_fn(|g| (row.brought[g] - c.after[i][g]).max(0.0));
++            let part = if round < VISIT.rounds { (capacity / weight(&bought)).min(1.0) } else { 0.0 };
++            let value: f64 = (0..N).map(|g| sold[g] * c.prices[g]).sum();
+             for g in 0..N {
+-                let held = row.kept[g] + row.brought[g];
+-                row.brought[g] *= part;
+-                row.kept[g] = held - row.brought[g];
++                row.kept[g] += row.brought[g] - part * sold[g];
++                row.brought[g] = part * sold[g];
++                c.after[i][g] = part * bought[g];
++            }
++            // Those who hold what it sold hand back the part it can't be paid for, and get their goods back.
++            let undone = 1.0 - part;
++            if undone <= 0.0 || value <= 0.0 {
++                continue;
++            }
++            for g in (0..N).filter(|&g| sold[g] > 0.0) {
++                let all: f64 = c.after.iter().enumerate().filter(|&(j, _)| j != i).map(|(_, a)| a[g]).sum();
++                let worth = sold[g] * c.prices[g] / value;
++                let had: Vec<f64> = c.after.iter().map(|a| a[g]).collect();
++                for (j, a) in c.after.iter_mut().enumerate().filter(|&(j, _)| j != i) {
++                    let share = undone * had[j] / all;
++                    a[g] = (a[g] - share * sold[g]).max(0.0);
++                    for f in 0..N {
++                        a[f] += share * worth * bought[f];
++                    }
++                }
+             }
+         }
+         if fits {
+-            return c;
++            break;
+         }
+-        // The next clearing is near this one.
+-        start = c.prices;
+         round += 1;
+     }
++    if round > 0 {
++        let bought = |g: usize| rows.iter().zip(&c.after).map(|(r, a)| (a[g] - r.brought[g]).max(0.0)).sum();
++        c.volume = std::array::from_fn(bought);
++    }
++    c
+ }
+ 
+ /// One clearing at `mid`: the rows of the clans whose festival it is, then of the units whose line ends there
+@@ -231,7 +254,19 @@ fn clear_at(
+         .map(|id| {
+             let row = clan_row(w, &w.clans[id], mid);
+             match visits.get(id).filter(|v| v.from == mid) {
+-                Some(v) => Row { worth: v.worth_home, ..row },
++                Some(v) => {
++                    let mut row = Row { worth: v.worth_home, ..row };
++                    // What it is about to carry isn't for sale here.
++                    if !trips.contains_key(id) && w.markets.contains_key(&v.to) {
++                        let load = visit_row(&w.clans[id], v).brought;
++                        for g in 0..N {
++                            let held = load[g].min(row.brought[g]);
++                            row.brought[g] -= held;
++                            row.kept[g] += held;
++                        }
++                    }
++                    row
++                }
+                 None => row,
+             }
+         })
+diff --git a/engine/core/src/trading.rs b/engine/core/src/trading.rs
+index 8180294..4dba571 100644
+--- a/engine/core/src/trading.rs
++++ b/engine/core/src/trading.rs
+@@ -579,6 +579,30 @@ pub(crate) fn walked(w: &mut World, id: u32) {
+     }
+ }
+ 
++/// Whether `c` has a ware to carry on its route once it has reaped `r`.
++pub(crate) fn laden(w: &World, c: &Clan, r: &reap::Reaped) -> bool {
++    let Some(t) = &c.trading else { return false };
++    let (Some(a), Some(b)) = (w.markets.get(&t.home), w.markets.get(&t.market)) else { return false };
++    let mut store = c.store;
++    actors::wear_tools(&mut store, c.people);
++    let food = r.food();
++    let held: Basket = std::array::from_fn(|g| if g == ANIMALS { 0.0 } else { store[g] } + food[g] + r.dug[g]);
++    let back = actors::keeps_back(&held, c.people);
++    // A festival that clears first levies its civ's clans before they set out.
++    let levied = if t.home < t.market { civs::levy_room(w, c) } else { [0.0; N] };
++    wares().any(|g| {
++        let spare = held[g] - back[g];
++        spare - (spare * CIV.levy_goods).min(levied[g]) > 1e-9 && price(b, g, 0.0) > price(a, g, 0.0)
++    })
++}
++
++/// Clan `id` had nothing to carry, so it stayed: its route has shown that it brings nothing (`empty`).
++pub(crate) fn stay(w: &mut World, id: u32) {
++    if let Some(t) = w.clans.get_mut(&id).and_then(|c| c.trading.as_mut()) {
++        (t.full, t.turns) = (0.0, t.turns + 1);
++    }
++}
++
+ /// Each trading clan's trip to its second market this turn, by clan.
+ pub(crate) fn visits(w: &World) -> BTreeMap<u32, Visit> {
+     let mut out = BTreeMap::new();
+@@ -610,12 +634,12 @@ pub(crate) fn record(w: &mut World, trips: &BTreeMap<u32, Trip>) {
+         t.offer = trip.map_or([0.0; N], |x| x.offer);
+         t.back = trip.map_or([0.0; N], |x| x.back);
+         t.realised = 0.0;
+-        let (Some(trip), Some(a)) = (trip, markets.get(&t.home)) else { continue };
+-        let net = trip.net();
+-        t.realised = (0..N).map(|g| net[g] * if GOOD[g].eaten { 1.0 } else { price(a, g, basket[g]) }).sum();
+         if t.days <= 0.0 {
+             continue;
+         }
++        let (Some(trip), Some(a)) = (trip, markets.get(&t.home)) else { continue };
++        let net = trip.net();
++        t.realised = (0..N).map(|g| net[g] * if GOOD[g].eaten { 1.0 } else { price(a, g, basket[g]) }).sum();
+         let bought: Basket = std::array::from_fn(|g| net[g].max(0.0));
+         let sold: Basket = std::array::from_fn(|g| (-net[g]).max(0.0));
+         let rate = t.realised / t.days;
