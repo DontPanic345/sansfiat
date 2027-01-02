@@ -1,77 +1,54 @@
-# build-1: the seven fixes and their tests
+# Build the seven fixes and their repros
 
-Seven findings of M6 get a test each. Three need code, which `relay/specs/782/sketch.diff` holds, already run on 16 maps. Four hold on main and need only the test. `spec.md` says why for each.
+Use the owner's answer on AC1. `spec-review.md` gives the three current-main passes, their actual failing revisions, a remaining pack bug and the paired price and labour cases. The engine tree on this branch starts at c55761c. Apply only `git apply relay/specs/782/reviewed.diff` in a clean tree. It is a measured prototype for F1, F6 and F7. The original `sketch.diff` still pays days for empty walks.
 
-## 1. The code
+## Rules and stage repros
 
-`git apply relay/specs/782/sketch.diff`, then make it yours: read it, finish it, keep its behaviour.
+Use production orders and turn steps on a staged world. Each new test takes seconds. Use `core/stage` and its fact list for player-visible fixtures where supported. For stock, clearing rows and the bounded CLI render, read the same staged world through the Rust integration/CLI harness. Exercise the failure before relying on an assertion.
 
-- **F1** `herds.rs`: `take` is 0 when `carry` is 0. Correct the docs of `breed` and `take` ("the whole stock is there to take") and the module's.
-- **F6** `markets/clearing.rs`, `clear_within`: one `clear` with every visitor's whole offer; then each visitor too heavy leaves at home what it doesn't sell, and only the part of its exchange whose return fits its walkers stands. The rest is handed back among the other rows by what each holds of the ware sold, at the clearing's prices, so goods balance exactly and nobody gains. `m.prices` are the first clearing's. Split the undoing into its own function. `VISIT.trim` has no reader: remove it, and rewrite the notes on `VISIT` and `VisitRules` in `data/goods.rs`. `VISIT.rounds` stays at 12.
-- **F7** three places:
-  - `clearing.rs`, `clear_at`: a clan's row at its own festival holds back the load it is about to carry (`visit_row`), unless its trip has already cleared this turn.
-  - `clans.rs`, `harvest`: a trader with nothing to carry (`trading::laden`) is reaped again with no trading days, and `trading::stay` marks its route empty, so the next `go` ends it.
-  - `civs.rs`, `levy_room`: what the levy at its festival will take first. `laden` counts it when that festival clears before the second market (the lower id). `levy` itself doesn't change.
-- In `trading::record` the sketch only moves the `days <= 0` check up; drop that if nothing needs it.
+1. **Herd.** Set up a stocked herder with its days spent on routes or children. Run harvest, then restore time and grazing and observe growth. Verify zero herd work on the first turn, and check both harvest and remaining stock. Keep the separate zero-stock job-choice case in `core/tests/herds.rs` by starting it with a genuinely empty herd. Change the zero-carry expectation in the logistic-step test. Fix the `herds.rs` comments on breed and take.
+2. **Pack.** In `core/tests/pack.rs`, use the over-cap state left by losses: five people, seven beasts, packs on, with a supplied store line. Run loading through `units::step`. Check wear, the cap, the store's gain, and total animals including the army's pack. Main leaves 6.3 beasts. In `core/src/pack.rs` let the signed difference at the existing transfer put its excess in that store. Retain the cut-line check, the off order, starvation/disband and combat casualty accounting. Also exercise an actual loss from a full pack and keep the existing casualty test.
+3. **Scout.** The stage in `scout-crosses-a-pass.json` gives a legal route across a pass without a trail. In the CLI view tests give the order, assert the pass is on the plan and call the actual text renderer with a bounded wait. Check the displayed cost and turns. On the old rendering a hung test must fail in seconds. A test just calling `route_turns` misses the regression.
+4. **Gift.** On the stage in `core/tests/gifts.rs`, have a store with no eligible visitor of its own. Provide eligible markets across water, on a short expensive walk and on a longer cheaper one. Independently check the path costs, selected store, market and actual path length. A scene with no reachable eligible market yields no hint.
+5. **Empty route.** In a staged world give a route a valuable recent history, then take away its outgoing wares. Record the empty result and advance through the next job choice, including before the trial ends. Ensure the original pair cannot gain days and is dropped. Keep another destination out of this fixture. Test through normal steps. The two existing `trading::tests::an_empty_trip_*` tests are support.
+6. **Market.** In `core/tests/trading.rs` use `scene(false, 2.0)`, with capacities 0.5 and 1,000 on cloned worlds. Confirm the same outbound offer fits either way, the unconstrained return exceeds 0.5, and the small trip actually sells salt. Prices at the far market agree good by good. Check both load limits, conserved goods, nonnegative holdings, lots, recorded visitor rows and volume on the settled trade. Include competing visitors and both market orders. A buyer or visitor with zero budget cannot receive other people's wares from a load adjustment. Keep `market::allot` as the common settlement at the full-offer prices with the original eligible goods. Remove the unused VisitRules and VISIT data after checking readers.
+7. **Walk.** Test the two causes separately. At a home-first festival the clan reserves wares after the levy, buys food at home, and actually carries its reserved load to the far festival. Preserve the ability to load newly bought wares. A household or prior levy that leaves no load sends nobody: compare job days, traffic and harvest with the same clan working without a route. Cover far-first too, including a positive load which comes back unsold. Keep stock, work, actual offer and path traffic consistent. A stay records an empty observation for the next choice. The same pair ends; a different profitable pair can still be chosen.
 
-F2, F3, F4 and F5 need no code: `fight::fall` and `muster::disband_kind`, `units::route_turns` in `cli/src/view.rs`, `gifts::gift_near`, `trading::empty` and `learned`.
+## Finish the probe
 
-No new number, rule, lever or design prose. If a step seems to need one, stop and record why.
+Keep the load calculation shared where possible. `laden` measures weight after tool wear, the projected harvest, the household keep and any earlier levy. Reuse the larder (a nonherder's animals are food) and the existing load/keep/levy calculations. Cover a full levy store and multiple clans sharing its room. Preserve the household keep and levy at packing time, and keep reserved quantities available through home settlement. Keep later purchases eligible. The visitor's row and the recorded trip describe the same goods.
 
-## 2. The tests
+Place new cargo helpers in `core/src/trading/load.rs`. If adding to the harvest or levy in their over-600-line parents, split the relevant functions to `core/src/clans/harvest.rs` and `core/src/civs/levy.rs`. Keep the existing public entry points. Use the market's existing rationing in `market.rs`; avoid a second implementation in clearing. Update `engine/AGENTS.md` within its byte budget if module locations change. Format and check the probe as normal code.
 
-On a staged world (`Stage`, `core/tests/common`, or a `core/stage/*.json` where its facts already say it). Seconds each.
+Bump the replay version once for the digest change. Update the native save and led game pins and the version asserted in `engine/www/check.mjs`. Retune any moved page fixture against the same behaviour. Run `engine/check.sh` once on the finished engine.
 
-- **F1** `core/tests/herds.rs`: a herder whose routes or children take every day of a turn keeps its animals, and breeds again when its days return. Two tests there pin the old rule and change with it: `a_herd_breeds_by_the_logistic_step…` (its `take(7, 0, 0)` line) and `a_clan_whose_herd_is_gone…` (set the herd to 0 by hand; the rest still holds).
-- **F2** `core/tests/pack.rs`: an army at one animal a person loses people to hunger over several turns of `units::step`, and never leads more than one a person. `core/tests/fight.rs` covers a fight.
-- **F3** the tests in `cli/src/view.rs`: on the stage of `scout-crosses-a-pass`, after its route order, `text` returns and names the route's turns. Run it on a thread with a time limit, so a hang fails.
-- **F4** `core/tests/gifts.rs`: two markets with visitors, the nearer across water. `gift_near` names the one that can be walked to, with the steps of that walk.
-- **F5** `core/tests/trading.rs`: a clan on a route whose wares run out. Over the next turns its share never rises, and the route ends.
-- **F6** `core/tests/trading.rs`, with `scene`: the far market has plenty of food and two clans that want the ware. Its prices after a trip with a small `capacity` equal those after the same trip with room for everything, and both loads still fit.
-- **F7** `core/tests/trading.rs`, two tests. A trader whose home festival clears first and wants its ware still carries it to the far market. A trader whose household or levy takes every ware has no trading days that turn and its harvest is what it would be with no route.
+## Readings
 
-For each, run it with its fix undone (F1, F6, F7: main's code; the others: put the fault back by hand) and put the failing assertion in the table below. Undo that before you commit.
+Put the seven rows (including each test's actual main result), the scripted page readings, the paired counts and an account of any drift in `relay/specs/782/readings.md`. Keep the reproducible page script in this directory. Exercise the original QA chips, rows and orders on the page. A real-map price observation should identify what a visitor sold. Use `game.inspect('#350').cleared` for the settled rows and `.state.prices` for prices.
 
-## 3. The rest
-
-- The world moves: `SAVE_VERSION` to 52, its pins in `cli/tests/save.rs`, and the led game's baseline in `cli/tests/digest_game.rs`. Update any page script whose staged numbers move; change what it expects only where one of these fixes is the reason.
-- `engine/AGENTS.md` is 8,171 bytes of 8,192. Nothing here needs a line in it.
-- `engine/check.sh` whole, once, before you finish. Run it in the background and wait with one call.
-
-## 4. The readings
-
-In `relay/specs/782/readings.md`:
-
-1. The table of the seven tests: name, what was undone, the assertion that failed.
-2. The page readings below, main's number beside each where it is given.
-3. `cases.rs` on the 16 maps of `cases.txt`, four at a time: copy it to `engine/core/examples/qa_cases.rs`, and delete that copy before you commit. It takes about two minutes.
-4. `sansfiat sweep --judge --json`, once, in the background, saved as `judge.json.gz`, and its `judge --compare` with `relay/specs/554/judge.json.gz`. Report panics, digest mismatches, starving and the scores. It is a check of health: don't tune to it.
-
-## Lines you own, from `checks.md`
-
-Page games are watched: `node www/play/live.mjs start "?size=medium&seed=9&run=1"`, then `lead watch`, `end N`, `inspect '#ID'`. Turns and IDs are the sketch's. If they have moved, run `cases.rs` and use the ones it names. Readings go in `relay/specs/782/readings.md`.
+Use `cases.rs` as a temporary example on the seven retro maps, small 48 and small 200–207 from pick to +200. Record main from `cases.txt`, the reviewed probe from `reviewed-cases.txt` and the final build. Extend the reader for actual herd work, paired empty-route choices, high and low prices and the first failing turn. Keep the original “offered nothing” measure including tiny loads. The short page cases and tests show the rule; the counts catch exceptions. Run the judge once for health and save the compressed report in this directory. For `judge --compare`, decompress both the branch report and the control `relay/specs/554/judge.json.gz` to JSON. Give old and new scores and health in the readings.
 
 ## Goal
 
 Every `fix` finding of M6 below works as the line it names says.
 
 - **Step:** build-1.
-- **Page:**
-  - F1, small 2: clan 449 at turn 286 and 287. It has no herding days at 287 (`carry` 0) and keeps its herd, 2.01 animals to 1.50. Main shows 0. Select it: the Herd row counts the animals.
-  - F2, small 2: army 468 at turn 310 and 311 loses people (3.8 to 3.1) and leads no more than one animal a person.
-  - F3: `www/play/route.mjs` passes: a scout's route across a pass shows its turns. The text view prints the same route and returns (test).
-  - F4: `www/play/gift.mjs` passes: the Gift row skips the nearer market across the sea.
-  - F5, medium 9: every clan whose trip offered nothing, or who stayed home, has no larger share the next turn.
-  - F6, medium 9: market 350 at turns 295 and 297. Obsidian reads about 1.6 and 1.7; main reads 239.7 and 26,667.7. Clans 387 and 400 stand in its panel as visitors with obsidian brought.
-  - F7, medium 9: clan 557 at turn 297 has a trading share, 0 trading days and its days in its other jobs. Clan 75 at turn 295 walks to market 160 with an offer above 0.
-- **Support:** `cases.rs` on the seven retro maps and small 48, 200 to 207, main beside the branch; `sweep --judge` for health.
-- **Met:** herders with no animals 0; armies over one animal a person 0; offered nothing under 1% of route-turns (main 4.9%); obsidian past 100x with a visitor's obsidian there under 20 market-turns over the 16 maps (main 116). Not met: any page reading above shows main's number, or a count stays near main's.
+- **Page:** Use `engine/www/play.mjs`. Start a fresh game for each seed and role. Watch medium 9 (pick 294) and small 2 (pick 281). Lead Red on medium 8 (pick 280). End turns to the stated turn. Record the ID, before and after values, selection and actions. Where later turns diverge, use the same event on the same seed and report both turns.
+- **Met:** Each of the following must hold.
+  1. On medium 9 follow clan 75 from 311 to 312. Inspect herd work and breeding stock and select its Herd row. A stocked herder with no herding work keeps breeding stock through harvest. Hunger can eat its lean share. Failure is the whole stock going into the harvest. Separately start the empty-stock stage on the page and advance to the next job choice. Its herding share drops or it acquires real stock.
+  2. On small 2 follow army 468 across a loss (try turns 300–301). Record positive animals before the loss, people and beasts after it, and verify the army stays within `PACK.each`. On the stage put an already over-cap packed army on a supplied store line and advance through loading. Inspect both ends. The store receives the entire excess after wear and the army pays keeping on the animals left. A capped carry display with surplus animals still held fails.
+  3. On medium 8 select scout 747, press Route to… and click 212 from 1184. The known route includes trails to lay and both routes show turns. Save the led game from before the order and send the same order through `sansfiat play --game` under a deadline. Check the costs and turns against the panel. A frozen text view fails even if the page answers.
+  4. In a fresh medium 8 game open Red's Gift row. At the pick it names market 89 at (10, 11), five walk steps from the capital. Select scout 747, issue Move to that market and check its destination. Compare the named cost with the minimum over eligible foreign-clan markets and all Red's stores using independent path queries. Also run `www/play/gift.mjs` with the nearer market across the sea. An unreachable, more expensive or wrong-length walk fails.
+  5. On medium 9 inspect clan 557's share, home, destination, offer, worked trade days and route history at 297. End a turn and inspect it again. That empty route loses its share at the next choice. Check the same route pair for every empty result or stay over the run, including a route still on trial. A new destination is a new choice. A continuing empty pair credited with earnings or more days fails.
+  6. Select medium 9 market 350, end through 295–297, and inspect obsidian, salt and the visiting rows' offers and net trades. Record an actual exchange of obsidian and both sides of it. On main obsidian goes from 3.00 to 26,667.69 in one turn. Match the staged constrained and unconstrained prices for identical posted supply. Shrinking a return must preserve the full-offer quote, per-good conservation and both load limits, including with competing visitors. A quiet price caused by eliminating the trade fails.
+  7. On medium 9 select clan 75 at 295 and 557 at 297. The first pays days and carries wares to 160. The second stays and works. Inspect the job breakdown, offer, return and visitor row. A paid trip with no outbound load fails even if it brings something back. Over the 16 maps every paid trip carries wares by the finding's own measure (`weight(offer) > 1e-9`). Check that paid nonempty trade survives on each map.
+- **Support:** Seven stage repros, plus the watch from the pick to +200 on the seven retro seeds, small 48 and small 200–207. Compare with main in `cases.txt`. Count empty herders and over-cap armies, track the same empty route to its next choice, count paid empty trips and log the first offender. For prices report high and low obsidian separately and visitor supply, alongside market 350's actual sale. The historical “past 100x” count includes prices below 0.01 as well as above 100. Both counts and the judge are supporting readings. Neither a percentage allowance for empty trips nor an aggregate price band settles a finding.
 
 ## AC1
 
 Each finding's repro is a test on the stage that fails on main and passes here.
 
-- **Step:** build-1.
-- **Page:** nothing of its own: the Goal's page readings show the same seven behaviours.
-- **Support:** the seven tests, and `readings.md`'s table of each test's failure. F1, F6 and F7 are run against c55761c's code. F2, F3, F4 and F5 already hold there, so each is run with its fix undone.
-- **Met:** seven tests pass on the branch, and the table quotes each one's failing assertion. Not met: a test that passes with its fix undone, or a finding with no test.
+- **Step:** build-1, subject to the owner's baseline decision.
+- **Page:** Play the seven cases above. Correlate each failing stage assertion with the corresponding trip, gift, herd, army or route in the page evidence. For the text hang the test calls the text renderer after the same order the page shows.
+- **Support:** Run the same repro and assertion on the piece and a clean c55761c. Record the fixture, command, revision, observed values and assertion result for each. A compilation error, incompatible save or missing stage fact proves no behaviour. Test helpers may be brought over on their own. F3–F5 already work on c55761c. Historical QA controls for them are listed in `spec-review.md`.
+- **Met:** Every repro fails its behavioural assertion on main and passes on the branch, and the page shows the corresponding working case. A green main row leaves AC1 unmet as written. If the owner changes the baseline, quote the amended line here and in the brief and record both current-main and historical results.
